@@ -20,10 +20,10 @@
    PICTURE: each item drawn as its own object — a defib monitor, a mark sheet
    COLOUR and TYPE: white paper, sumi ink, one vermilion seal; Dela Gothic One titles + Zen Kaku Gothic New
    LAYOUT: seal + title band, then the board of works by shelf (category), footer log */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#18181b,#ececee);--mut:light-dark(#5b5b63,#a2a2ab);--line:light-dark(#e2e2e6,#2c2c31);--panel:light-dark(#f4f4f6,#1b1b1f);--seal:#e0401c;--sealt:#fff;--scr:#10241a;--scrt:#8ff0b0}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#18181b,#ececee);--mut:light-dark(#3d3d45,#cfcfd6);--line:light-dark(#e2e2e6,#2c2c31);--panel:light-dark(#f4f4f6,#1b1b1f);--seal:#e0401c;--sealt:#fff;--scr:#10241a;--scrt:#8ff0b0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);word-break:auto-phrase;line-break:strict;font:17px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--seal);outline-offset:3px}
@@ -38,7 +38,7 @@ a{color:inherit}
 .mast .wrap{display:flex;gap:clamp(16px,3vw,32px);align-items:center;flex-wrap:wrap}
 .seal{flex:none;width:clamp(76px,10vw,112px);height:auto;aspect-ratio:1;border-radius:24%;box-shadow:0 12px 26px -16px rgba(0,0,0,.6)}
 .mast h1{font-size:clamp(36px,6vw,56px)}
-.mast p{margin:10px 0 0;color:var(--mut);max-width:42em}
+.mast p{margin:10px 0 0;color:var(--mut);font-size:17px;max-width:42em}
 .mast .who{flex:1 1 320px}
 .free{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}.free li{font-weight:700;font-size:15px;padding:4px 14px;border-radius:999px;background:var(--seal);color:var(--sealt);white-space:nowrap}.free li+li{background:var(--ink);color:var(--bg)}
 </style>
@@ -60,13 +60,13 @@ a{color:inherit}
 .work .pic{background:var(--panel);border-bottom:2px solid var(--ink);aspect-ratio:16/8;position:relative}
 .work .pic svg{position:absolute;inset:0;width:100%;height:100%}
 .work .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
-.work h3{font-size:clamp(24px,2.6vw,30px)}
-.work p{margin:0;color:var(--mut)}
+.work h3{font:700 clamp(24px,2.6vw,28px)/1.25 "Zen Kaku Gothic New",sans-serif}
+.work p{margin:0;color:var(--mut);font-size:16.5px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.tags li{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.tags li{font-size:14px;color:var(--ink);padding:2px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
 .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px;font-weight:700}
 .go span:last-child{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:50%;background:var(--seal);color:var(--sealt);font-size:20px}
-.when{font-weight:400;font-size:14px;color:var(--mut)}
+.when{font-weight:500;font-size:15px;color:var(--mut)}
 .empty{margin-top:18px;padding:22px;border:2px dashed var(--line);border-radius:18px;color:var(--mut)}
 </style>
 <main class="wrap">
@@ -74,9 +74,9 @@ a{color:inherit}
 </main>
 
 <style>
-.foot{margin-top:clamp(40px,6vw,72px);border-top:2px solid var(--ink);padding:24px 0 40px;color:var(--mut);font-size:14px}
+.foot{margin-top:clamp(40px,6vw,72px);border-top:2px solid var(--ink);padding:24px 0 40px;color:var(--mut);font-size:15.5px}
 .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-.foot h2{font-size:18px;color:var(--ink);margin-bottom:8px}
+.foot h2{font:700 18px "Zen Kaku Gothic New",sans-serif;color:var(--ink);margin-bottom:8px}
 .foot ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .foot time{font-variant-numeric:tabular-nums;margin-inline-end:10px;white-space:nowrap}
 @media(max-width:700px){.foot .wrap{grid-template-columns:1fr}}
