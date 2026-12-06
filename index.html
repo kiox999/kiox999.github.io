@@ -115,9 +115,13 @@ const WORKS=[
    tags:['輸液・シリンジポンプ','酸素','胸腔ドレーン','人工呼吸器','除細動器・蘇生モニター','動脈ライン'],date:'2026-12-04'},
   {title:'専門医試験 演習',href:'/senmoni/',pic:'sheet',
    text:'内科・小児科・救急科の専門医試験に向けた問題演習です。科目を切り替えて解けます。',
-   tags:['内科','小児科','救急科','科目切替'],date:'2026-12-04'}
+   tags:['内科','小児科','救急科','科目切替'],date:'2026-12-04'},
+  {title:'Five Nights at Hospital',href:'/fnah/',pic:'phs',
+   text:'ひとりで当直する夜、鳴り続けるPHSをさばくゲームです。どれから折り返すか、電話で済ませるか診に行くかを選びます。全5夜、解説付き。',
+   tags:['当直','病棟コール','トリアージ','ゲーム'],date:'2026-12-07'}
 ];
 const LOG=[
+  {date:'2026-12-07',text:'当直ゲーム「Five Nights at Hospital」を掲載しました。'},
   {date:'2026-12-04',text:'カシオレ工房を開設しました。「医療機器道場」と「専門医試験 演習」を掲載しています。'}
 ];
 
@@ -140,6 +144,22 @@ monitor:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hid
  <rect x="322" y="152" width="22" height="14" rx="3" fill="#2a9a58"/><rect x="350" y="152" width="22" height="14" rx="3" fill="#f4f4f0" stroke="currentColor" stroke-width="1.5"/>
  <path d="M90 186 C60 196 52 222 80 226" fill="none" stroke="currentColor" stroke-width="3"/>
  <rect x="110" y="182" width="196" height="10" rx="5" fill="#b9bcb5"/>
+</svg>`,
+phs:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <rect x="60" y="14" width="360" height="212" rx="14" fill="#14161d"/>
+ <circle cx="352" cy="62" r="20" fill="#e9e3c8" opacity=".85"/><circle cx="361" cy="56" r="18" fill="#14161d"/>
+ <g fill="#2b3040"><rect x="84" y="150" width="46" height="60" rx="2"/><rect x="340" y="120" width="58" height="90" rx="2"/></g>
+ <g fill="#f2c94c" opacity=".8"><rect x="92" y="160" width="9" height="9"/><rect x="350" y="132" width="10" height="10"/><rect x="376" y="164" width="10" height="10"/></g>
+ <g transform="rotate(-8 240 124)">
+  <rect x="196" y="20" width="10" height="34" rx="4" fill="#3a3f4c"/>
+  <rect x="186" y="44" width="108" height="176" rx="16" fill="#d9dbd4" stroke="currentColor" stroke-width="3"/>
+  <rect x="200" y="62" width="80" height="58" rx="6" fill="var(--scr)"/>
+  <text x="240" y="86" fill="var(--scrt)" font-family="monospace" font-size="15" text-anchor="middle">着信</text>
+  <text x="240" y="108" fill="var(--scrt)" font-family="monospace" font-size="15" text-anchor="middle">03:12</text>
+  <g fill="#f4f4f0" stroke="currentColor" stroke-width="1.5"><rect x="202" y="132" width="20" height="14" rx="4"/><rect x="230" y="132" width="20" height="14" rx="4"/><rect x="258" y="132" width="20" height="14" rx="4"/><rect x="202" y="154" width="20" height="14" rx="4"/><rect x="230" y="154" width="20" height="14" rx="4"/><rect x="258" y="154" width="20" height="14" rx="4"/><rect x="202" y="176" width="20" height="14" rx="4"/><rect x="230" y="176" width="20" height="14" rx="4"/><rect x="258" y="176" width="20" height="14" rx="4"/></g>
+  <rect x="202" y="198" width="34" height="12" rx="5" fill="#2a9a58"/><rect x="244" y="198" width="34" height="12" rx="5" fill="var(--seal)"/>
+ </g>
+ <g fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"><path d="M158 60q-14 16 -6 38"/><path d="M140 48q-22 26 -10 60"/><path d="M318 44q16 14 12 36"/><path d="M336 30q26 24 18 60"/></g>
 </svg>`,
 sheet:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <ellipse cx="240" cy="220" rx="150" ry="9" fill="currentColor" opacity=".08"/>

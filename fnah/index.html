@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five Nights at Hospital｜当直コールをさばく医療ゲーム｜カシオレ工房</title>
+<meta name="description" content="22時から朝6時まで、ひとりで当直。鳴り続けるPHSに、どれから折り返し、電話で済ませるか診に行くかを選ぶ無料の医療ゲーム。全5夜、症例80以上、解説つき。研修医・看護師の学習用。">
+<link rel="canonical" href="https://kiox999.github.io/fnah/">
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="カシオレ工房">
+<meta property="og:title" content="Five Nights at Hospital ─ 当直コールをさばく医療ゲーム">
+<meta property="og:description" content="鳴り続けるPHS。どれから折り返すか、診に行くか。全5夜の当直ゲーム。無料・登録不要。">
+<meta property="og:url" content="https://kiox999.github.io/fnah/">
+<meta property="og:image" content="https://kiox999.github.io/icons/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE 遊べる教材。夜の病棟の静けさと、PHSが鳴る緊張
+   IDEA 当直医が握りしめる院内PHSと、折り返し待ちのメモ
+   PICTURE 大きなPHS本体（液晶に状態表示）＋保留コールの束
+   COLOUR 消灯後の病棟の黒、液晶の黄緑、非常灯とアラームの赤
+   TYPE DotGothic16（液晶・時計）＋ Zen Kaku Gothic New
+   LAYOUT 上に時計と3つのメーター、左にPHS、右に保留コール。スマホは縦積み */
+:root{color-scheme:dark;--bg:#060908;--pn:#0e1513;--pn2:#15201d;--ln:#243430;--ink:#dfe8e3;--mu:#8fa39b;--lcd:#b9e4a4;--lcdk:#14301d;--red:#ff5a4e;--ok:#7fd6a0;--warm:#f3e7c9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lcd);outline-offset:2px}
+.dot{font-family:"DotGothic16",monospace}
+[hidden]{display:none!important}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:8;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(0,0,0,.72) 100%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;background:#000;opacity:0}
+body.t1::after{animation:lid1 9s infinite}
+body.t2::after{animation:lid2 5s infinite}
+@keyframes lid1{0%,92%,100%{opacity:0}95%{opacity:.55}}
+@keyframes lid2{0%,70%,84%,100%{opacity:.12}76%{opacity:.85}80%{opacity:.3}}
+@keyframes flick{0%,6%,8%,58%,61%,100%{opacity:1}7%{opacity:.35}59%{opacity:.55}60%{opacity:.8}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:18px max(4vw,16px);border-bottom:1px solid var(--ln);background:linear-gradient(#020403,var(--bg))}
+.top h1{margin:0;font-family:"DotGothic16",monospace;font-size:clamp(22px,3vw,30px);font-weight:400;line-height:1.05;color:#f4f1e6;text-shadow:0 0 12px rgba(255,90,78,.55);animation:flick 7s infinite}
+.top h1 small{display:block;font-size:13px;font-weight:400;color:var(--mu);letter-spacing:0;margin-top:4px}
+.clock{font-size:clamp(34px,5vw,48px);color:var(--lcd);line-height:1;white-space:nowrap;text-shadow:0 0 14px rgba(185,228,164,.5)}
+.bar.fat i{background:var(--red)}
+.meters{display:flex;flex-wrap:wrap;gap:10px 22px;margin-left:auto}
+.m{min-width:120px}
+.m b{display:block;font-size:13px;color:var(--mu);font-weight:400}
+.m span{font-size:22px;font-weight:700;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:var(--ln);margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lcd);transition:width .4s}
+</style>
+<header class="top">
+  <h1>Five Nights at Hospital</h1>
+  <div class="clock dot" id="clock">22:00</div>
+  <div class="meters">
+    <div class="m"><b>患者の安全</b><span id="mSafe">0</span></div>
+    <div class="m"><b>看護師の信頼</b><span id="mTrust">60</span><div class="bar"><i id="bTrust" style="width:60%"></i></div></div>
+    <div class="m"><b>眠気</b><span id="mFat">平気</span><div class="bar fat"><i id="bFat" style="width:0%"></i></div></div>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:28px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.phs{position:relative;margin:0 auto;width:min(100%,280px);padding:22px 20px 26px;border-radius:38px 38px 46px 46px;background:linear-gradient(160deg,#e9ece8 0%,#c9cec9 55%,#a9b0aa 100%);box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),inset 4px 4px 0 rgba(255,255,255,.6),0 24px 40px -18px #000;color:#1b211e}
+.phs::before{content:"";position:absolute;top:-34px;right:34px;width:16px;height:46px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#9aa29c,#d8dcd8);z-index:-1}
+.brand{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;color:#4a544e;margin:0 6px 10px}
+.led{width:10px;height:10px;border-radius:50%;background:#59645e;display:inline-block}
+.ring .led{background:var(--red);box-shadow:0 0 10px var(--red);animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.lcd{background:linear-gradient(170deg,#c6ecb2,var(--lcd));color:var(--lcdk);border-radius:10px;padding:12px 14px;min-height:150px;box-shadow:inset 0 3px 8px rgba(0,0,0,.25);font-family:"DotGothic16",monospace;line-height:1.45}
+.lcd .st{font-size:13px;display:flex;justify-content:space-between;opacity:.8}
+.lcd .big{font-size:26px;margin:6px 0 2px}
+.lcd .sub{font-size:15px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin-top:18px}
+.keys span{cursor:pointer;user-select:none;-webkit-user-select:none;height:26px;border-radius:13px;background:linear-gradient(#f4f6f3,#cfd5cf);box-shadow:0 2px 0 #8d958f;display:grid;place-items:center;font-size:13px;color:#3a433e}
+.ring .phs-body{animation:shake .35s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.room{position:relative;width:min(100%,300px);margin:0 auto}
+.room svg{display:block;width:100%;height:auto}
+.room .sh{opacity:0}.room .ws{opacity:0}
+.room .knob{transform-box:fill-box;transform-origin:1.500px center}
+.ev-wagon .ws{opacity:1;animation:wsl 2.6s linear}
+@keyframes wsl{from{transform:translateX(-26px)}to{transform:translateX(84px)}}
+.ev-steps .sh{animation:shw 4s ease-in-out}
+@keyframes shw{0%{opacity:0;transform:translateX(-34px)}30%,72%{opacity:.95;transform:translateX(0)}100%{opacity:0;transform:translateX(34px)}}
+.ev-door .knob{animation:dj 1.8s ease-in-out}
+@keyframes dj{25%,45%{transform:rotate(32deg)}70%,100%{transform:rotate(0)}}
+.ev-flick .slit,.ev-flick .win,.ev-flick .ajar{animation:flk .9s steps(1)}
+@keyframes flk{0%,30%,60%{opacity:0}15%,45%,100%{opacity:.5}}
+.ev-elev .win{animation:flk 1.4s steps(1)}
+.ev-phantom{animation:shake .35s 3}
+.ward{position:relative;width:min(100%,300px);margin:0 auto}
+.ward svg{display:block;width:100%;height:auto}
+.ward .doc{animation:bob 1.6s ease-in-out infinite;transform-origin:118px 178px}
+.ward .arm{animation:arm 1.6s ease-in-out infinite;transform-origin:134px 112px}
+.ward .ecg{stroke-dasharray:90;animation:ecg 1.2s linear infinite}
+@keyframes bob{50%{transform:translateY(2px) rotate(2deg)}}
+@keyframes arm{50%{transform:rotate(-10deg)}}
+@keyframes ecg{from{stroke-dashoffset:90}to{stroke-dashoffset:-90}}
+.wst{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--pn);border:1px solid var(--ln)}
+.wst b{font-size:18px}.wst span{font-family:"DotGothic16",monospace;color:var(--lcd);font-size:18px;white-space:nowrap}
+.whold{margin-top:8px;padding:8px 14px;border-radius:12px;font-size:14px;text-align:center;color:var(--mu);border:1px dashed var(--ln)}
+.whold.on{color:#fff;background:#5a1f1c;border:1px solid var(--red);animation:blink 1s steps(2) infinite}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.btn{min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--ln);background:var(--pn2)}
+.btn:hover{background:#25372f}
+.btn.on{background:var(--lcd);color:var(--lcdk);border-color:var(--lcd)}
+.btn.pri{background:var(--warm);color:#1d1a12;border-color:var(--warm);font-weight:700}
+</style>
+<main class="main">
+  <section id="phsWrap">
+    <div class="phs-body" id="phsBody"><div class="phs">
+      <div class="brand"><span>院内PHS 当直医</span><span class="led"></span></div>
+      <div class="lcd" id="lcd"></div>
+      <div class="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>＊</span><span>0</span><span>＃</span></div>
+    </div></div>
+    <div class="room" id="room" hidden>
+      <svg id="roomSvg" viewBox="0 0 280 230" role="img" aria-label="当直室で仮眠中">
+        <rect width="280" height="230" rx="18" fill="#040706"/>
+        <path d="M0 186h280v26a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z" fill="#080d0c"/>
+        
+        <circle cx="42" cy="58" r="15" fill="#0b1210" stroke="#22322d" stroke-width="2"/><path d="M42 58V48M42 58l7 4" stroke="#8fa39b" stroke-width="2" stroke-linecap="round"/>
+        <rect x="98" y="38" width="84" height="150" fill="#0a110f" stroke="#1c2a26" stroke-width="3"/>
+        <clipPath id="wc"><rect x="120" y="56" width="40" height="52"/></clipPath>
+        <rect x="120" y="56" width="40" height="52" fill="#1a3a31" class="win"/>
+        <g clip-path="url(#wc)"><g class="sh"><circle cx="140" cy="76" r="9" fill="#020403"/><path d="M124 110q0-24 16-24t16 24z" fill="#020403"/></g></g>
+        <rect x="120" y="56" width="40" height="52" fill="none" stroke="#1c2a26" stroke-width="2"/>
+        <circle cx="108" cy="118" r="3.500" fill="#2f4a43"/><rect class="knob" x="108" y="116.500" width="13" height="3" rx="1.500" fill="#3f5f56"/>
+        <rect x="179" y="40" width="3" height="146" fill="#b9e4a4" opacity=".4" class="ajar"/>
+        <rect x="100" y="187" width="80" height="4" fill="#b9e4a4" opacity=".55" class="slit"/>
+        <rect x="100" y="186" width="22" height="6" fill="#040706" class="ws"/>
+        <path d="M0 176h84q10 0 10 10v44H0z" fill="#101a17"/><rect x="6" y="166" width="46" height="16" rx="8" fill="#1b2925"/>
+        <rect x="212" y="168" width="54" height="62" fill="#0e1614"/><rect x="226" y="150" width="14" height="22" rx="3" fill="#aab1ab"/><rect x="229" y="154" width="8" height="7" fill="#5f7a55"/><circle cx="237" cy="166" r="1.5" fill="#3a433e"/>
+      </svg>
+      <div class="wst"><b>仮眠中</b><span id="rFat"></span></div>
+      <div class="whold" id="roomCap"></div>
+    </div>
+    <div class="ward" id="ward" hidden>
+      <svg viewBox="0 0 280 212" role="img" aria-label="病棟で診察中">
+        <rect width="280" height="212" rx="18" fill="#12231f"/>
+        <path d="M0 178h280v16a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z" fill="#1b302b"/>
+        <rect x="176" y="26" width="78" height="62" rx="4" fill="#0a1512" stroke="#2f4a43" stroke-width="3"/>
+        <circle cx="232" cy="48" r="10" fill="#f3e7c9"/><circle cx="237" cy="45" r="9" fill="#0a1512"/>
+        <rect x="18" y="22" width="92" height="30" rx="6" fill="#f3e7c9"/><text id="wName" x="64" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#1d1a12"></text>
+        <line x1="150" y1="60" x2="150" y2="178" stroke="#9db2aa" stroke-width="3"/><rect x="139" y="62" width="22" height="30" rx="5" fill="#bfe6f5"/><path d="M150 92v40q0 14-22 16" fill="none" stroke="#bfe6f5" stroke-width="2"/>
+        <rect x="30" y="150" width="180" height="16" rx="6" fill="#e9ece8"/><rect x="24" y="126" width="12" height="62" rx="4" fill="#9db2aa"/><rect x="206" y="140" width="10" height="48" rx="4" fill="#9db2aa"/>
+        <rect x="40" y="136" width="42" height="16" rx="8" fill="#fff"/><circle cx="66" cy="132" r="12" fill="#e9b9b0"/>
+        <path d="M82 150q4-22 40-20h80q10 0 10 20z" fill="#7fb7a8"/>
+        <rect x="222" y="104" width="46" height="34" rx="4" fill="#0a1512" stroke="#2f4a43" stroke-width="2"/>
+        <polyline class="ecg" points="226,124 234,124 237,112 241,132 244,124 252,124 255,112 259,132 262,124 266,124" fill="none" stroke="#b9e4a4" stroke-width="2"/>
+        <rect x="242" y="138" width="6" height="40" fill="#2f4a43"/>
+        <g class="doc"><circle cx="118" cy="84" r="13" fill="#e9b9b0"/><path d="M105 82q0-17 13-17t13 17q-13-9-26 0z" fill="#2b2b2b"/>
+          <path d="M98 178v-62q0-16 20-16t20 16v62z" fill="#fff"/><rect x="113" y="100" width="10" height="26" fill="#8fc7b9"/>
+          <path class="arm" d="M134 112q18 8 20 28" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle class="arm" cx="154" cy="142" r="5" fill="#e9b9b0"/>
+          <path d="M112 102q-4 16 6 20t6-20" fill="none" stroke="#3a433e" stroke-width="2"/></g>
+        <rect x="100" y="178" width="14" height="10" rx="3" fill="#3a433e"/><rect x="122" y="178" width="14" height="10" rx="3" fill="#3a433e"/>
+      </svg>
+      <div class="wst"><b>診察中</b><span id="wLeft"></span></div>
+      <div class="whold" id="wHold"></div>
+    </div>
+    <div class="ctl">
+      <button class="btn" id="bPause">一時停止</button>
+      <button class="btn" id="bSpeed">速度 ×1</button>
+      <button class="btn" id="bSound">音 オン</button>
+      <button class="btn" id="bQuit">やめる</button>
+    </div>
+  </section>
+
+<style>
+.qh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.qh h2{margin:0;font-size:22px}
+.qh p{margin:0;color:var(--mu);font-size:14px}
+.q{display:grid;gap:10px}
+.call{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--pn);transition:background .2s}
+.call:hover:not(:disabled){background:var(--pn2)}
+.call:disabled{opacity:.5;cursor:not-allowed}
+.call .w{font-size:13px;color:var(--mu)}
+.call .pv{font-size:17px;font-weight:700;grid-column:1}
+.call .wt{grid-row:1/3;grid-column:2;text-align:right;white-space:nowrap;font-size:13px;color:var(--mu)}
+.call .wt b{display:block;font-size:24px;color:var(--ink);font-family:"DotGothic16",monospace;font-weight:400}
+.call.long .wt b{color:var(--red)}
+.call.long{border-color:var(--red);animation:jit .4s infinite}
+@keyframes jit{25%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
+.call .miss{color:var(--red);font-size:12px}
+.call.new{animation:pop .5s}
+@keyframes pop{from{transform:translateY(-8px);opacity:0}}
+.empty{padding:28px 18px;border-radius:14px;border:1px dashed var(--ln);color:var(--mu);text-align:center}
+.log{margin-top:26px}
+.log h3{font-size:15px;color:var(--mu);font-weight:400;margin:0 0 8px}
+.log ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.log li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--ln)}
+.log li span:first-child{font-family:"DotGothic16",monospace;color:var(--mu)}
+.note{margin-top:20px;font-size:13px;color:var(--mu)}
+@media(max-width:700px){.main{grid-template-columns:minmax(0,1fr)}.meters{margin-left:0}}
+</style>
+  <section>
+    <div class="qh"><h2>折り返し待ちのコール</h2><p id="qCount">0件</p></div>
+    <div class="q" id="queue"></div>
+    <div class="log"><h3>今夜の対応</h3><ol id="log"></ol></div>
+    <p class="note">症例と設定はすべて架空で、学習用です。実際の診療では、各施設の指示やガイドラインに従ってください。</p>
+  </section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.84);display:grid;place-items:center;padding:16px;z-index:10}
+.smg{font:inherit;color:inherit;background:none;border:none;padding:0 2px;filter:blur(5px);border-radius:4px;cursor:pointer}
+.smg:focus-visible{outline:2px solid var(--warm)}
+.tired{color:var(--red);font-size:13px;margin:0 0 10px}
+#intro{position:fixed;inset:0;z-index:30;background:#000;display:grid;place-content:center;text-align:center;gap:8px;font-family:"DotGothic16",monospace;color:#f4f1e6}
+#intro[hidden]{display:none}
+#intro b{font-size:clamp(34px,8vw,56px);font-weight:400;animation:flick 2s infinite}
+#intro span{font-size:20px;color:var(--mu)}
+.code{animation:alarm .8s steps(2) infinite}
+@keyframes alarm{50%{background:rgba(120,0,0,.6)}}
+.ov[hidden]{display:none}
+.card{width:min(100%,640px);max-height:calc(100% - 8px);overflow:auto;background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.card h2{margin:0 0 6px;font-size:clamp(24px,3vw,30px);line-height:1.15}
+.card .who{color:var(--mu);font-size:14px}
+.say{margin:14px 0;padding:14px 16px;border-radius:12px;background:var(--pn2);font-size:17px}
+.vit{font-family:"DotGothic16",monospace;color:var(--lcd);font-size:16px;margin:0 0 16px;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:52px;padding:12px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:center}
+.opt:hover{border-color:var(--lcd)}
+.opt small{color:var(--mu);white-space:nowrap}
+.fb{margin-top:14px;padding:16px;border-radius:12px;background:var(--bg)}
+.vd{font-size:22px;font-weight:900}
+.v3{color:var(--ok)}.v1{color:var(--lcd)}.v0{color:var(--warm)}.vx{color:var(--red)}
+.late{color:var(--red);margin-top:8px}
+.rules{margin:14px 0 20px;padding-left:1.2em}
+.rules li{margin:6px 0}
+.rank{font-size:clamp(48px,9vw,72px);font-weight:900;line-height:1;color:var(--lcd)}
+.res{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}
+.res li{padding:12px 14px;border-radius:12px;background:var(--bg);font-size:14px}
+.res li b{font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+</style>
+<style>
+.nights{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:16px 0 6px}
+.nb{text-align:left;padding:14px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);min-height:72px;display:grid;align-content:start;gap:2px}
+.nb b{font-size:18px}
+.nb span{font-size:13px;color:var(--mu)}
+.nb em{font-style:normal;font-size:13px;color:var(--lcd)}
+.nb:hover:not(:disabled){border-color:var(--lcd)}
+.nb:disabled{opacity:.45;cursor:not-allowed}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--warm);color:#1d1a12;margin-left:6px;white-space:nowrap}
+.opt.rec{border-color:var(--warm)}
+.step{font-size:13px;color:var(--lcd);margin:0 0 4px}
+.code .card{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.code h2{color:var(--red)}
+.fu{margin-top:6px;padding-left:1em;color:var(--mu)}
+.night-name{color:var(--lcd);font-size:14px}
+.rank span{display:block;font-size:22px;margin-top:6px}
+.rank.fail{color:var(--red)}
+</style>
+<div id="intro" hidden></div>
+<div class="ov" id="ovStart"><div class="card" id="startCard"></div></div>
+<div class="ov" id="ovCall" hidden><div class="card" id="callCard"></div></div>
+<div class="ov" id="ovEnd" hidden><div class="card" id="endCard"></div></div>
+
+<script>
+{
+const CASES=[
+{id:'chest',w:'5階東',n:'佐藤',p:'72歳男性　糖尿病・高血圧、肺炎で入院4日目',pre:'胸が苦しいと言ってます',txt:'15分くらい前から胸が締め付けられるそうです。冷や汗もかいてます。',v:'BP 152/88　HR 98　SpO2 95%(室内気)　RR 20　BT 36.8',lv:1,max:15,late:'到着が遅れ、その間にST上昇が進行。再灌流までの時間が延びた。',o:[
+["12誘導心電図をとってもらい、診に行く","go",15,3,"冷汗を伴う胸痛はまずACS。到着前に心電図をとってもらえば10分以内に判読できる。モニター装着、トロポニン、胸部X線も。"],
+["ニトログリセリンを舌下してもらい、診に行く","go",15,0,"診に行くのは正しいが、心電図より先にニトロを使うと、右室梗塞や低血圧のときに危険。まず心電図。"],
+["胸部X線と採血をオーダーし、結果が出たら診に行く","tel",4,-2,"結果を待つ間に時間を失う。心電図は10分以内に。"],
+["酸素を始めてもらい、痛みが続くなら再度連絡してもらう","tel",3,-3,"冷汗を伴う胸痛を電話で済ませてはいけない。"]],
+f:[{q:"12誘導心電図が届きました。所見は？",d:"II・III・aVFでST上昇、I・aVLでST低下",o:[
+["下壁のST上昇型心筋梗塞",2,"II・III・aVFのST上昇に、対側（I・aVL）のST低下。下壁STEMI。"],
+["急性心膜炎",-2,"心膜炎は広い範囲の誘導でST上昇し、対側性のST低下は乏しい。PR低下を伴うことが多い。"],
+["側壁の非ST上昇型心筋梗塞",-1,"I・aVLのST低下は、下壁のST上昇の鏡像。主役はII・III・aVFの上昇。"],
+["早期再分極",-2,"胸痛と冷汗があり、対側性の変化もある。"]]},
+{q:"次にすることは？",o:[
+["循環器内科に緊急カテーテルを依頼する",2,"Door-to-balloon 90分以内が目標。下壁梗塞では右側胸部誘導（V4R）で右室梗塞の合併も確認し、あればニトロや利尿薬で血圧が下がりやすいので注意。"],
+["トロポニンの結果を待って、循環器内科に相談する",-2,"STEMIは心電図で診断がつく。採血を待たない。"],
+["ニトログリセリンを舌下し、効き目を見て相談する",-1,"下壁梗塞は右室梗塞を合併しやすく、ニトロで血圧が下がる。相談を遅らせない。"],
+["ヘパリンを始め、朝いちばんにカテーテルを依頼する",-2,"再灌流は時間との勝負。朝まで待たない。"]]}]},
+{id:'fn',w:'7階西',n:'高橋',p:'58歳女性　悪性リンパ腫、化学療法後10日目',pre:'熱が38.3℃です',txt:'さっき悪寒がありました。昨日の採血で好中球は300くらいでした。',v:'BP 108/64　HR 112　SpO2 97%　RR 22　BT 38.3',lv:1,max:30,late:'抗菌薬の開始が大きく遅れ、敗血症性ショックに進行した。',o:[
+["診に行き、血培2セットをとって抗菌薬を始める","go",20,3,"発熱性好中球減少症は内科エマージェンシー。血培2セットのあと、1時間以内の抗菌薬開始を目指す。頻脈・頻呼吸もあり、敗血症への進行に注意。"],
+["血培2セットをとってもらい、結果を見て抗菌薬を決める","tel",4,-2,"培養の結果を待つと1日以上遅れる。発熱性好中球減少症は、結果を待たずに1時間以内に始める。"],
+["診に行き、採血とCTで熱源を調べてから抗菌薬を決める","go",30,0,"熱源の検索は大事だが、抗菌薬を遅らせる理由にはならない。血培をとったらすぐ始める。"],
+["解熱薬を使い、朝いちばんに主治医に診てもらう","tel",2,-3,"解熱で熱型が隠れ、抗菌薬も遅れる。FNで朝まで待つのは危険。"]],
+f:[{q:"血培2セットをとりました。最初の抗菌薬は？",d:"βラクタムアレルギーなし　耐性菌の既往なし　血圧は保たれている",o:[
+["セフェピム",2,"抗緑膿菌作用のあるβラクタムの単剤が基本。セフェピム、タゾバクタム・ピペラシリン、カルバペネムなどから選ぶ。"],
+["ピペラシリン・タゾバクタム",2,"これも標準的な選択肢。抗緑膿菌活性のあるβラクタム単剤。"],
+["メロペネム",2,"これも第一選択の一つ。抗緑膿菌作用のあるβラクタム（セフェピム、タゾバクタム・ピペラシリン、カルバペネムなど）の単剤から、施設の耐性菌の状況で選ぶ。"],
+["セフトリアキソン",-2,"緑膿菌をカバーしない。"],
+["バンコマイシン",-2,"グラム陰性桿菌が外れる。MRSAリスク、カテーテル感染、ショックの時に「追加」する薬。"]]},
+{q:"2時間後、BP 84/48・HR 124 になりました。まずすることは？",o:[
+["細胞外液を急速に投与する",2,"敗血症性ショックへの進行。30mL/kgを目安に急速輸液し、ICU・上級医に相談。乳酸値も確認し、輸液に反応しなければノルアドレナリン。ショック時はMRSAカバーの追加を考える。"],
+["ノルアドレナリンを始める",0,"必要になることは多いが、まず輸液。反応が乏しければ早めに併用する。"],
+["抗菌薬をメロペネムに変更する",-1,"抗菌薬を変えるだけでは循環は戻らない。まず輸液と蘇生。"],
+["ヒドロコルチゾンを静注する",-1,"輸液と昇圧薬に反応しないショックで考える。順番が早い。"]]}]},
+{id:'spo2',w:'4階東',n:'鈴木',p:'81歳男性　誤嚥性肺炎で入院2日目',pre:'サチュレーションが88%です',txt:'ナースコールで呼ばれて行ったら、息が苦しそうでした。今は酸素なしです。',v:'BP 134/72　HR 106　SpO2 88%(室内気)　RR 28　BT 38.0',lv:1,max:15,late:'低酸素が続き意識レベルが低下。気管挿管が必要になった。',o:[
+["酸素を鼻カニュラで始めてもらい、診に行く","go",20,3,"まず酸素。目標SpO2は94〜98%（CO2貯留リスクがあれば88〜92%）。診察、血液ガス、胸部X線、吸引の要否を確認。"],
+["リザーバーマスク10Lで始めてもらい、SpO2が上がれば様子を見る","tel",3,-1,"酸素は必要だが、原因を診なければ次の手が打てない。CO2が溜まる人では高流量が危険なことも。"],
+["痰を吸引してもらい、30分後にSpO2を再検してもらう","tel",2,-2,"吸引は効くかもしれないが、呼吸数28・SpO2 88%は診察が必要。"],
+["胸部X線をとってもらってから、診に行く","go",25,0,"診に行くのは正しいが、X線を待つぶん遅れる。先に酸素を。"]],
+f:[{q:"酸素開始前の動脈血ガスです。評価は？",d:"pH 7.32　PaCO2 52　PaO2 48　HCO3⁻ 26（室内気）",o:[
+["急性呼吸性アシドーシス、A-aDO2は開大",2,"HCO3⁻はほとんど上がっておらず急性。A-aDO2＝150−52/0.8−48＝約37と開大しており、低換気だけでなく肺のガス交換障害（肺炎）がある。"],
+["急性呼吸性アシドーシス、A-aDO2は正常",-1,"A-aDO2が開大しているので、低換気だけでは説明できない。"],
+["慢性呼吸性アシドーシス、A-aDO2は開大",-1,"慢性ならHCO3⁻はもっと上がる（PaCO2 10上昇あたり約3.5）。急性ならおよそ1。"],
+["代謝性アシドーシスの呼吸性代償",-2,"HCO3⁻は下がっていない。PaCO2の上昇が主体。"]]},
+{q:"酸素2Lで30分後、SpO2 90%・RR 30、本人が疲れてきました。次は？",o:[
+["NPPVを考えて上級医に相談する",2,"呼吸仕事量が増えて疲れてきており、換気補助が必要なサイン。吸引や胸部X線で原因を確かめ、ICU相談や挿管の希望を含めた方針の確認も。CO2貯留があるのでHFNCより換気補助のNPPVが合う。"],
+["HFNCに変えて経過を見る",0,"酸素化はよくなるが、CO2が貯まって疲れてきている。換気を助けるNPPVが合う。"],
+["リザーバーマスク15Lに上げる",-2,"CO2が上がっており、酸素だけでは疲弊とCO2ナルコーシスの危険。"],
+["落ち着かないので、少量の鎮静薬を使う",-2,"呼吸抑制で一気に悪化する。"]]}]},
+{id:'hk',w:'6階西',n:'田中',p:'76歳女性　CKD G4、心不全',pre:'夜の採血でカリウムが6.4でした',txt:'臨時採血の結果です。症状は特にないそうです。',v:'BP 128/70　HR 54　SpO2 96%　RR 16',lv:1,max:30,late:'心電図の確認が遅れ、徐脈が進んでモニターアラームが鳴った。',o:[
+["12誘導心電図をとってもらい、診に行く","go",15,3,"K 6.0以上は心電図で緊急度を判断。溶血による偽性高Kも確認。"],
+["採血をとり直してもらい、診に行く","go",15,1,"診に行くのは正しい。偽性高Kの確認も必要だが、HR 54の徐脈があるので、先に心電図を。"],
+["陽イオン交換樹脂を内服してもらい、朝に再検する","tel",3,-2,"陽イオン交換樹脂は効き始めが遅い。HR 54と徐脈があり、心電図の確認が先。"],
+["フロセミドを静注してもらい、2時間後に再検する","tel",3,-2,"CKD G4では効果が限られる。まず心電図で緊急度を確かめる。"]],
+f:[{q:"12誘導心電図が届きました。最初の治療は？",d:"テント状T波　QRS幅 0.10秒　洞調律 HR 54",o:[
+["グルコン酸カルシウムを静注する",2,"心電図変化があれば、まずカルシウムで心筋の膜を安定化（効果は数分で出て30〜60分）。並行してGI療法（インスリン＋ブドウ糖）でKを細胞内へ。"],
+["GI療法（インスリン＋ブドウ糖）を行う",0,"Kは下がるが、心電図変化がある時はまずカルシウムで心筋保護を。"],
+["炭酸水素ナトリウムを静注する",-2,"アシドーシスがなければ効果は乏しい。第一選択ではない。"],
+["フロセミドを静注する",-2,"CKD G4では効果が限られ、即効性もない。"]]},
+{q:"カリウムはいったん下がりました。次に考えることは？",o:[
+["カリウムを体の外に出す方法",2,"カルシウムとGI療法は時間稼ぎ。原因（RAS阻害薬・K保持性利尿薬・腎機能悪化・食事）を確かめ、吸着薬・利尿・透析などKを体から出す手段を腎臓内科と相談。"],
+["GI療法を数時間ごとに繰り返す",-1,"Kが細胞内に移るだけで体外には出ていない。低血糖のリスクも。"],
+["グルコン酸カルシウムを追加する",-1,"カルシウムは心筋を守るだけで、Kは下がらない。"],
+["下がったので、朝まで経過を見る",-2,"細胞の中に移っただけで、数時間で戻る。"]]}]},
+{id:'fall',w:'3階東',n:'伊藤',p:'86歳女性　大腿骨頸部骨折術後、心房細動でDOAC内服中',pre:'転んで頭をぶつけました',txt:'トイレに行こうとして転んだみたいです。おでこに小さなこぶがあります。本人は大丈夫と言ってます。',v:'BP 146/80　HR 84　SpO2 96%　JCS 0',lv:2,max:45,late:'診察が遅れ、その間に傾眠傾向に。CTで急性硬膜下血腫が見つかった。',o:[
+["診に行き、神経所見をとって頭部CTを撮る","go",25,3,"抗凝固薬内服中の高齢者の頭部打撲は、症状がなくても頭部CTを考える（遅れて出血することもある）。術後の股関節など他の受傷部位も確認。"],
+["意識と瞳孔を1時間ごとにみてもらい、変化があれば呼んでもらう","tel",2,-1,"観察だけでは不十分。抗凝固薬内服中は頭蓋内出血のハイリスク。"],
+["診に行き、神経所見に異常がなければ経過観察にする","go",15,0,"診察するのは正しいが、抗凝固薬を飲んでいる高齢者は、所見がなくても頭部CTを考える。"],
+["打ったところを冷やしてもらい、朝に主治医へ報告する","def",1,-3,"抗凝固薬内服中の頭部打撲。朝まで待たない。"]],
+f:[{q:"頭部CTで薄い急性硬膜下血腫（厚さ4mm）。意識は清明。次は？",o:[
+["DOACを中止して、脳神経外科に相談する",2,"抗凝固薬内服中の頭蓋内出血は、休薬と中和薬の検討が必要。拡大がないか再CTも。"],
+["DOACは続け、6時間後にCTを再検する",-2,"出血が広がる危険が高い。"],
+["ビタミンKを静注する",-1,"ビタミンKはワルファリンの拮抗薬。DOACには効かない。"],
+["DOACを中止し、朝に脳神経外科へ紹介する",-1,"中止は正しいが、抗凝固薬内服中の頭蓋内出血は広がりやすい。夜間でも相談する。"]]}]},
+{id:'hypo',w:'5階西',n:'渡辺',p:'64歳男性　2型糖尿病、インスリン使用中',pre:'血糖が52です',txt:'少し冷や汗があります。意識ははっきりしていて、普通に話せます。',v:'BP 138/76　HR 92　血糖 52 mg/dL',lv:2,max:20,late:'対応が遅れ、血糖が30台まで低下して意識が朦朧とした。',o:[
+["ブドウ糖を内服してもらい、15分後に再検してもらう","tel",3,3,"意識清明で飲み込めるなら内服でよい。戻らなければ繰り返す。インスリン量や食事量の見直しは朝に申し送り。SU薬なら遷延に注意。"],
+["診に行き、50%ブドウ糖を静注する","go",15,1,"誤りではないが、内服できるなら電話指示で十分。意識障害や内服困難なら静注。"],
+["ジュースを飲んでもらい、朝食前に再検してもらう","tel",2,-1,"糖分をとるのはよいが、再検が遅すぎる。15分後に確かめる。"],
+["今夜のインスリンを中止にして、朝まで様子を見る","tel",2,-3,"いま低血糖の症状がある。まず糖を。"]]},
+{id:'delir',w:'4階西',n:'山本',p:'79歳男性　胃切除術後2日目',pre:'不穏で点滴を抜こうとしてます',txt:'大きな声を出して、ベッドから降りようとしています。昨日の夜は落ち着いていました。',v:'BP 162/90　HR 110　SpO2 91%(鼻カニュラ1L)　BT 37.9',lv:2,max:30,late:'対応前に点滴とドレーンを自己抜去してしまった。',o:[
+["診に行き、不穏の原因を探す","go",20,3,"SpO2 91%、頻脈、微熱がヒント。術後せん妄の裏に肺炎や縫合不全が隠れていることもある。薬はその後。探すのは低酸素・感染・痛み・尿閉・低血糖など。"],
+["診に行き、ハロペリドールを点滴する","go",20,-1,"診に行くのは正しいが、原因を探す前に鎮静すると、低酸素や感染を見逃す。"],
+["点滴を守るために、身体抑制をしてもらう","tel",2,-2,"抑制は最終手段で、医師の診察と判断が要る。原因もわからないまま。"],
+["睡眠薬を追加してもらう","tel",2,-3,"ベンゾジアゼピンはせん妄を悪化させる。"]],
+f:[{q:"右下肺にcrackles、腹部は平坦・軟。せん妄の原因として最も考えるのは？",o:[
+["術後肺炎",2,"低酸素と感染がせん妄を起こしている。胸部X線、血液検査、血培を。原因の治療がせん妄の治療になる。"],
+["縫合不全",-1,"術後せん妄では必ず考えるが、腹部所見は乏しく、肺の所見がある。"],
+["オピオイドの副作用",-1,"原因になりうるが、発熱・低酸素・cracklesがそろっている。"],
+["環境の変化による不眠",-2,"頻脈・微熱・低酸素がある。"]]}]},
+{id:'death',w:'8階東',n:'中村',p:'90歳女性　膵癌終末期、DNAR',pre:'呼吸が止まりました（DNARの方です）',txt:'ご家族がそばにいらっしゃいます。お看取りをお願いします。',v:'心拍・呼吸ともに停止',lv:3,max:60,late:'到着まで1時間以上かかり、ご家族を長く待たせてしまった。',o:[
+["手が空きしだい伺い、死亡確認をする","go",20,3,"急ぐ処置はないが、ご家族を長く待たせない。心音・呼吸音・瞳孔を確認し、時刻をお伝えする。命に関わるコールがあればそちらが先でよい。"],
+["モニターの波形で確認してもらい、時刻を記録してもらう","tel",1,-3,"死亡確認は、医師が診察して行う。"],
+["朝まで待ってもらい、主治医に確認してもらう","def",1,-3,"ご家族が朝まで待つことになる。当直の大切な仕事。"],
+["胸骨圧迫を始めてもらい、すぐ行く","go",20,-3,"DNARの意思が確認されている。蘇生は本人と家族の意思に反する。"]]},
+{id:'htn',w:'6階東',n:'小林',p:'70歳女性　胆管炎で入院中、高血圧の既往',pre:'血圧が182/96です',txt:'自覚症状は特にないそうです。眠れなくて何度もトイレに行ってるみたいです。',v:'BP 182/96　HR 80　SpO2 97%',lv:4,max:999,o:[
+["頭痛・胸痛・麻痺の有無を聞いてもらい、30分後に再検してもらう","tel",3,3,"症状も臓器障害もない高血圧を夜間に急いで下げる必要はない。痛み・不安・尿意・内服忘れを確認。"],
+["ニカルジピンを静注してもらう","tel",2,-2,"無症候の高血圧を急に下げると、脳や心臓の虚血を起こしうる。"],
+["手持ちの降圧薬を1錠追加で飲んでもらう","tel",2,-1,"症状のない高血圧に、夜間の追加の降圧は基本的に要らない。下がりすぎることがある。"],
+["診に行く","go",15,1,"丁寧だが、症状がなければ電話で足りることが多い。"]]},
+{id:'insom',w:'3階西',n:'加藤',p:'82歳男性　腰椎圧迫骨折',pre:'眠れないそうです',txt:'指示簿の眠剤はもう使いました。まだ起きていて、何かもらえないかと言ってます。',v:'BP 128/70　HR 72',lv:4,max:999,o:[
+["眠れない理由を聞いてもらい、薬は追加しない","tel",2,3,"高齢者への眠剤追加は転倒・せん妄のもと。痛みが原因なら鎮痛薬を考える。"],
+["ベンゾジアゼピン系の睡眠薬を追加する","tel",2,-2,"高齢者へのベンゾ追加は転倒・せん妄のリスク。"],
+["抗ヒスタミン薬を睡眠薬がわりに使う","tel",2,-2,"高齢者では、抗コリン作用でせん妄や尿閉を起こす。"],
+["診に行く","go",15,0,"悪くはないが、もっと大事なコールが待っている夜もある。"]]},
+{id:'line',w:'5階東',n:'吉田',p:'66歳男性　肺炎',pre:'点滴が漏れたので入れ直してほしいです',txt:'抗菌薬は終わっていて、次は朝6時です。維持輸液が少し残っています。',v:'BP 124/70　HR 78',lv:4,max:999,o:[
+["維持液は止めてもらい、手が空いたら入れに行く","tel",2,3,"次の投与まで時間がある。ほかを片づけてからでよい、と伝えるのも立派なトリアージ。"],
+["すぐ入れに行く","go",15,1,"誤りではないが、急ぎのコールがあればそちらが先。"],
+["朝6時の抗菌薬の前に、日勤の医師に入れてもらう","def",1,-1,"朝6時はまだ当直の時間。間に合わないかもしれない。"],
+["抗菌薬を内服に変えて、点滴はやめる","tel",2,-2,"治療の内容を、当直医の都合で変えない。"]]},
+{id:'olig',w:'4階西',n:'山口',p:'74歳男性　大腸切除術後1日目、尿道カテーテル留置中',pre:'尿が4時間で40mLしか出てません',txt:'お腹の張りは少しだけで、血圧はいつもどおりです。',v:'BP 112/64　HR 98　尿量 10 mL/h',lv:2,max:60,late:'対応が遅れ、朝の採血でクレアチニンが上がっていた。',o:[
+["診に行き、カテーテルの閉塞と脱水の有無を確かめる","go",15,3,"まずカテーテルの屈曲・閉塞（腎後性）を除外し、術後の脱水や出血（腎前性）を評価。HR 98とやや頻脈。"],
+["カテーテルの閉塞をみてもらい、なければ輸液を増やす","tel",2,1,"方向は正しいが、出血や心不全を見落とさないよう一度は診たい。"],
+["フロセミドを静注してもらう","tel",2,-3,"術後乏尿の多くは脱水。利尿薬で悪化させる。"],
+["2時間後の尿量で、もう一度判断する","tel",1,-1,"すでに4時間少ない。原因を確かめないまま待つと腎障害が進む。"]]},
+{id:'pofev',w:'3階東',n:'松本',p:'45歳女性　腹腔鏡下胆嚢摘出術後1日目',pre:'熱が38.1℃あります',txt:'傷はきれいで、痛みも軽いそうです。夕食も少し食べられてます。',v:'BP 118/70　HR 86　SpO2 98%　RR 16　BT 38.1',lv:3,max:120,o:[
+["全身状態と創をみてもらい、解熱鎮痛薬で様子を見る","tel",3,3,"術後48時間以内の発熱は手術侵襲によることが多い。全身状態がよければ経過観察でよい。"],
+["診に行き、血培・胸部X線・腹部CTで熱源を調べる","go",25,-1,"全身状態良好な術後早期の発熱に、全例で精査は過剰。"],
+["抗菌薬を広域のものに変更する","tel",2,-2,"感染の証拠がない。術後早期の発熱の多くは手術侵襲による。"],
+["診に行き、創と腹部を診察する","go",15,1,"丁寧だが、全身状態がよければ電話で足りる。"]]},
+{id:'const',w:'6階東',n:'井上',p:'78歳女性　心不全で入院中',pre:'3日便が出てないので、何か出せますか',txt:'お腹は張ってなくて、吐き気もないです。',v:'BP 120/68　HR 74',lv:4,max:999,o:[
+["腹痛と嘔吐がないか聞いてもらい、指示簿の下剤を使う","tel",2,3,"症状がなければ下剤でよい。腹痛・嘔吐・膨満があれば腸閉塞を考える。腎機能が悪ければ酸化マグネシウムは高Mg血症に注意。"],
+["グリセリン浣腸をしてもらう","tel",2,0,"使えなくはないが、心不全の高齢者では血圧の変動に注意。まず内服の下剤で。"],
+["診に行く","go",15,0,"悪くはないが、電話で足りる内容。"],
+["朝、主治医に伝える","def",1,0,"待てる内容ではあるが、その場で解決できた。"]]},
+{id:'seiz',w:'小児病棟',n:'森',p:'5歳男児　肺炎で入院中、熱性けいれんの既往あり',pre:'けいれんしてます！',txt:'3分前から全身をガクガクさせてます。呼びかけに反応しません。',v:'HR 160　SpO2 89%　BT 39.4',lv:1,max:10,late:'到着が遅れ、けいれんが30分以上続いた（けいれん重積）。',o:[
+["酸素と側臥位を指示し、すぐ行く","go",20,3,"5分以上続くけいれんは止めにいく。気道確保・酸素・血糖測定を並行して。"],
+["ジアゼパム坐薬を入れてもらい、止まらなければ行く","tel",2,-2,"坐薬は効くまで時間がかかる。いま続いているけいれんは、静注などで止めにいく。"],
+["5分たっても止まらなければ、また連絡してもらう","tel",1,-3,"もう3分経っている。到着までの時間も考えて動く。"],
+["解熱薬の坐薬を入れてもらい、すぐ行く","go",20,0,"行くのは正しいが、解熱薬ではけいれんは止まらない。指示するなら酸素と体位。"]],
+f:[{q:"到着時もけいれんが続いています（開始から7分）。点滴ルートあり。最初の薬は？",o:[
+["ミダゾラムを静注",2,"第一選択はベンゾジアゼピン。呼吸抑制に備えてバッグバルブマスクを準備。ルートがなければミダゾラムの頬粘膜・鼻腔投与。"],
+["ホスフェニトインを静注",0,"第二段階の薬。まずベンゾジアゼピン。"],
+["フェノバルビタールを静注",0,"第二段階の薬。まずベンゾジアゼピン。"],
+["ジアゼパム坐薬を挿入",-1,"ルートがあるなら静注。坐薬は効くまで時間がかかる。"]]}]},
+{id:'anaph',w:'7階東',n:'清水',p:'48歳女性　蜂窩織炎、抗菌薬を初めて点滴中',pre:'点滴の後から全身に発疹が出て、息苦しそうです',txt:'抗菌薬を始めて10分くらいで顔が赤くなって、ゼーゼーしてます。',v:'BP 82/50　HR 126　SpO2 91%　RR 26',lv:1,max:10,late:'アドレナリンが遅れ、血圧がさらに低下した。',o:[
+["点滴を止めてアドレナリンを筋注してもらい、すぐ行く","go",20,3,"皮膚症状＋呼吸器症状＋血圧低下はアナフィラキシー。原因薬を止め、仰臥位・下肢挙上、酸素、細胞外液の急速投与。"],
+["点滴を止めて抗ヒスタミン薬とステロイドを点滴してもらい、すぐ行く","go",20,-1,"行くのは正しいが、アドレナリンが遅れる。抗ヒスタミン薬とステロイドは補助。"],
+["点滴を止めて酸素を始めてもらい、30分後に再評価する","tel",2,-4,"血圧低下があり、待つ余裕はない。"],
+["点滴を止めて細胞外液を全開にしてもらい、血圧が戻るか見る","tel",2,-2,"輸液は必要だが、アドレナリンなしでは足りない。"]],
+f:[{q:"アドレナリンの投与は？",o:[
+["0.5mgを太ももに筋注",2,"0.01mg/kg（成人は最大0.5mg）を大腿前外側に筋注するのが第一選択。効果不十分なら5〜15分ごとに反復。"],
+["0.5mgを上腕に皮下注",-1,"皮下注は吸収が遅い。筋注で。"],
+["1mgを静注",-2,"心停止の時の量。アナフィラキシーでの静注ボーラスは不整脈や高血圧の危険。"],
+["0.1mgを静注",-1,"静注は、心停止が迫るときや筋注を繰り返しても反応しないときに、モニター下で少量ずつ。第一選択は筋注。"]]}]},
+{id:'stroke',w:'6階西',n:'池田',p:'71歳男性　心房細動（抗凝固薬は未導入）、腎盂腎炎で入院中',pre:'右手が動かなくて、ろれつが回ってません',txt:'20分前の巡視では普通に話していました。',v:'BP 178/94　HR 92(不整)　SpO2 96%　JCS 1',lv:1,max:15,late:'到着と画像検査が遅れ、血栓溶解療法の時間枠を逃した。',o:[
+["最後に普段どおりだった時刻を確かめてもらい、すぐ行く","go",20,3,"院内発症の脳卒中。最終健常時刻が治療の鍵。血栓溶解・血栓回収は時間との勝負。院内の脳卒中コールがあれば要請する。"],
+["ニカルジピンで血圧を下げてもらい、すぐ行く","go",20,-1,"行くのは正しいが、診断の前に血圧を下げない。"],
+["頭部MRIを朝いちばんに予約する","def",1,-4,"時間に依存する治療を逃す。"],
+["血糖を測ってもらい、正常なら朝まで経過を見る","tel",2,-3,"血糖の測定は正しいが、正常なら脳卒中としてすぐ動く。"]],
+f:[{q:"到着しました。画像検査の前に確かめるのは？",o:[
+["血糖値",2,"低血糖は片麻痺を起こしうる（stroke mimic）。必ず最初に。"],
+["凝固検査の結果",-1,"採血は出すが、結果を待って画像を遅らせない。"],
+["12誘導心電図",-1,"必要だが、画像のあとでよい。"],
+["頸動脈エコー",-1,"急性期の判断には使わない。"]]},
+{q:"頭部CTで出血なし。最終健常から50分。次は？",o:[
+["血栓溶解療法と血栓回収の適応を検討する",2,"発症4.5時間以内なら血栓溶解療法、主幹動脈閉塞なら血栓回収を、脳卒中チームと検討。禁忌の確認も。"],
+["アスピリンを内服させる",-1,"血栓溶解の適応判断が先。"],
+["ヘパリンを始める",-2,"急性期の抗凝固開始は出血リスク。"],
+["収縮期血圧を140未満まで下げる",-1,"血栓溶解を行う場合の目標は185/110未満。下げすぎると梗塞が広がる。"]]}]},
+{id:'gib',w:'5階西',n:'石川',p:'67歳男性　アルコール多飲歴、腰痛でNSAIDs内服中',pre:'黒い便がたくさん出て、ふらついてます',txt:'トイレで倒れそうになりました。顔色が悪いです。',v:'BP 96/58　HR 118　SpO2 97%　RR 22',lv:1,max:15,late:'到着が遅れ、トイレで失神。血圧が70台まで下がった。',o:[
+["点滴を2本とって細胞外液を始めてもらい、すぐ行く","go",20,3,"黒色便＋頻脈・低血圧は、上部消化管出血によるショックの兆し。"],
+["PPIを静注してもらい、すぐ行く","go",20,0,"行くのは正しいが、PPIだけでは循環は戻らない。向かう前の指示は、点滴の確保と輸液。"],
+["採血してもらい、ヘモグロビンの結果を見て判断する","tel",3,-2,"急な出血の直後はヘモグロビンが下がらない。バイタルで判断する。"],
+["次の便の色を確かめてから、また連絡してもらう","tel",2,-3,"ショック指数（HR/収縮期血圧）が1.2。待てない。"]],
+f:[{q:"輸液で血圧は100台に戻りました。次の一手は？",o:[
+["消化器内科に緊急内視鏡を相談する",2,"輸液で循環を安定させ、血液型・交差試験、PPI静注をしつつ消化器内科へ。Hb 7未満を目安に輸血。飲酒歴があり、静脈瘤の可能性も考える。"],
+["トラネキサム酸を投与する",-1,"上部消化管出血へのトラネキサム酸は有効性が示されていない。内視鏡が先。"],
+["胃管を入れて胃を洗う",-1,"止血の効果はなく、勧められていない。"],
+["朝いちばんの内視鏡を予約する",-2,"ショック指数1.2の出血は朝まで待てない。"]]}]},
+{id:'af',w:'4階東',n:'岡田',p:'69歳女性　肺炎で入院中、心機能は正常',pre:'モニターで脈が150くらいです',txt:'少しドキドキするそうですが、会話はできています。',v:'BP 124/76　HR 148(不整)　SpO2 95%',lv:2,max:30,late:'対応が遅れ、息切れと血圧低下が出てきた。',o:[
+["12誘導心電図をとってもらい、診に行く","go",15,3,"頻脈の評価は12誘導から。症状と血圧で、安定か不安定かを判断する。"],
+["ランジオロールを少量から始めてもらう","tel",2,-1,"まだ診断がついていない。心電図を見て、誘因を確かめてから。"],
+["ベラパミルを静注してもらい、診に行く","go",15,-1,"診に行くのは正しいが、診断の前に薬を使わない。幅の広い頻拍なら危険。"],
+["血圧は保たれているので、モニターで朝まで見る","def",1,-2,"HR 150が続くのを放置しない。"]],
+f:[{q:'心電図は心房細動（HR 148）。血圧は安定。まずすることは？',o:[
+['誘因を探す（発熱・脱水・低酸素・電解質）',2,'頻脈性AFは誘因の治療が土台。肺炎の悪化、脱水、低K・低Mg、甲状腺機能などを確認し、いつから始まったか（48時間以内か）も確かめる。'],
+['同期電気ショックで洞調律に戻す',-1,'低血圧・ショック・心不全・虚血があれば適応。今は安定しており、発症時刻も不明で塞栓の危険もある。'],
+['アデノシンを急速静注して止める',-2,'心房細動は止まらない（発作性上室頻拍に使う薬）。'],
+['ヘパリンで抗凝固を先に始める',-1,'抗凝固はCHA2DS2-VAScなどで考えるが、夜間にまず行うことではない。誘因の検索が先。']]},
+{q:'誘因は肺炎の悪化と脱水。輸液と抗菌薬を見直してもHR 140台。心機能は正常。レートコントロールは？',o:[
+['ランジオロールの持続静注',2,'心機能が保たれていればβ遮断薬で。低血圧に注意して少量から。まずはHR 110未満を目標に。'],
+['ジルチアゼムの静注',2,'心機能が保たれていればCa拮抗薬も選択肢。EFが低下した心不全では陰性変力作用に注意。'],
+['アミオダロンの静注',0,'使えなくはないが洞調律に戻ることがあり、発症時刻不明では塞栓の危険。心機能低下例で考える薬。'],
+['アデノシンの静注',-2,'心房細動は止まらない。']]},
+{q:'レートコントロールの目標は？',o:[
+['安静時HR 110未満',2,'急性期はまず安静時110未満を目安にする（緩やかな管理）。動悸などの症状が残れば、さらに下げる。下げすぎによる低血圧・徐脈に注意。'],
+['安静時HR 60未満',-1,'下げすぎ。低血圧や徐脈を招く。'],
+['安静時HR 130未満',-1,'まだ速い。頻脈が続くと心不全を招く。'],
+['洞調律に戻るまで増量する',-2,'レートコントロールの目的は心拍数を抑えること。洞調律に戻すのはリズムコントロール。']]}]},
+{id:'transf',w:'7階西',n:'藤田',p:'60歳男性　骨髄異形成症候群、赤血球輸血中',pre:'輸血中に熱が38.6℃、寒気があります',txt:'輸血を始めて20分くらいです。',v:'BP 102/60　HR 110　SpO2 95%　BT 38.6',lv:1,max:15,late:'輸血が続けられ、血圧が低下した。',o:[
+["輸血を止めて生食でルートを保ち、診に行く","go",15,3,"輸血中の発熱はまず中止。急性溶血（ABO不適合）・細菌汚染・TRALIを除外する。"],
+["解熱薬を使い、輸血は続けてもらう","tel",2,-3,"原因を確かめずに続けるのは危険。"],
+["輸血の速度を半分に落として続けてもらう","tel",2,-2,"まず中止。"],
+["輸血を止めて抗ヒスタミン薬を使ってもらい、診に行く","go",15,0,"止めて診るのは正しい。ただ、溶血や細菌汚染を考える場面なので、アレルギーと決めつけない。ルートは生食で保つ。"]],
+f:[{q:"到着しました。まず確かめることは？",o:[
+["患者と血液製剤の照合",2,"ABO不適合輸血がいちばん危険。氏名・血液型の照合を最初に。製剤とバッグは輸血部へ、血培と溶血の検査も。"],
+["胸部X線での肺水腫の有無",0,"TRALIや循環過負荷の評価には必要だが、まずは照合。"],
+["血液培養",0,"細菌汚染を考えて必要だが、まずは照合。"],
+["尿の色",0,"溶血の手がかりになるが、まずは照合。"]]}]},
+{id:'nausea',w:'5階東',n:'青木',p:'55歳女性　肺炎',pre:'吐き気止めをもらえますか',txt:'少しムカムカするそうです。お腹は痛くないそうです。',v:'BP 122/74　HR 80',lv:4,max:999,o:[
+["腹痛・嘔吐の回数・排便を聞いてもらい、指示簿の制吐薬を使う","tel",2,3,"症状が軽く腹痛がなければ制吐薬でよい。"],
+["診に行き、腹部CTを撮る","go",20,-1,"過剰。"],
+["制吐薬は使わず、朝まで様子を見てもらう","def",1,-1,"その場で楽にできる。"],
+["絶食にして、点滴を増やす","tel",2,-1,"軽い吐き気だけなら過剰。"]]},
+{id:'dvt',w:'3階東',n:'村上',p:'52歳男性　人工膝関節置換術後1日目',pre:'傷が痛くて眠れないそうです',txt:'指示簿の痛み止めは4時間前に使いました。ふくらはぎも痛いと言ってます。',v:'BP 140/84　HR 102　SpO2 94%',lv:2,max:45,late:'診察が遅れ、その後に息切れが出現。肺塞栓が見つかった。',o:[
+["診に行き、創とふくらはぎを診察する","go",15,3,"術後・ふくらはぎの痛み・頻脈・SpO2低めは、深部静脈血栓症や肺塞栓を疑うサイン。下肢エコー、Dダイマー、必要なら造影CT。"],
+["鎮痛薬を追加してもらう","tel",2,-1,"痛みはとれても、血栓を見逃す。"],
+["創を冷やして足を上げてもらい、朝に診察する","def",1,-2,"危険なサインが並んでいる。"],
+["診に行き、創を確認して鎮痛薬を追加する","go",15,0,"診に行くのは正しいが、ふくらはぎの痛み・頻脈・SpO2低めを見落とさない。深部静脈血栓症を確かめる。"]]},
+{id:'inr',w:'6階東',n:'木村',p:'80歳男性　心房細動でワルファリン内服中',pre:'PT-INRが5.2でした',txt:'出血はないです。今夜のワルファリンはまだ飲んでいません。',v:'BP 130/72　HR 76',lv:3,max:120,o:[
+["今夜のワルファリンを中止し、出血がないか確かめて朝に再検","tel",3,3,"出血がなくINR 4.5〜10なら、休薬して再検。出血リスクが高ければビタミンK少量内服も考える。"],
+["ビタミンK 10mgを静注する","tel",2,-1,"出血がなければ過剰。再開後にワルファリンが効きにくくなる。"],
+["ワルファリンを半量にして内服してもらう","tel",1,-2,"INR 5.2で続けるとさらに延びる。いったん休薬。"],
+["診に行き、新鮮凍結血漿を輸血する","go",20,-2,"出血がなければ要らない。"]]},
+{id:'leave',w:'4階西',n:'斎藤',p:'66歳男性　胆管炎で入院2日目、抗菌薬点滴中',pre:'帰りたいと言って荷物をまとめています',txt:'「仕事があるから」と言っています。熱は下がってきています。',v:'BP 128/76　HR 88　BT 37.4',lv:3,max:60,late:'説明を受けられないまま、患者は無断で離院してしまった。',o:[
+["会いに行き、帰りたい理由を聞く","go",20,3,"意思決定能力（せん妄ではないか）を確かめ、話を聞く。それでも帰るなら、リスクの説明と記録、自主退院の手続き。そのうえで、治療を続ける必要と、帰った場合のリスクを説明する。"],
+["帰れない理由を、看護師から説明してもらう","tel",1,-1,"医師が直接話を聞く場面。理由を聞かずに止めても伝わらない。"],
+["希望どおり退院とし、内服の抗菌薬を処方する","tel",3,-2,"リスクの説明も、意思決定能力の確認もしていない。"],
+["鎮静薬を使って、朝まで休んでもらう","tel",1,-3,"意思決定能力のある患者への鎮静は不適切。"]]},
+{id:'pe',w:'3階東',n:'原田',p:'68歳女性　人工股関節置換術後5日目',pre:'歩いたあと急に息が苦しくなりました',txt:'リハビリで歩いた直後からです。胸も痛いそうです。',v:'BP 98/60　HR 124　SpO2 86%(室内気)　RR 30',lv:1,max:15,late:'到着が遅れ、血圧がさらに下がってショックに。',o:[
+["酸素を始めてもらい、すぐ行く","go",20,3,"術後・突然の呼吸困難・頻脈・低酸素は、まず肺塞栓を疑う。酸素、心電図、心エコー、造影CT。循環が不安定なら上級医・循環器へ。"],
+["安静にして、ゆっくり呼吸するよう声をかけてもらう","tel",2,-4,"SpO2 86%は過換気では説明できない。"],
+["胸部X線をとってもらってから、診に行く","go",25,0,"診に行くのは正しいが、肺塞栓はX線で異常が出にくい。待たずに酸素を始めて向かう。"],
+["鎮痛薬を使い、10分後にSpO2を再検してもらう","tel",2,-3,"低酸素の原因を確かめていない。"]],
+f:[{q:"血圧は保たれ、造影CTで両側の肺動脈に血栓。治療は？",o:[
+["ヘパリンで抗凝固を始める",2,"循環が保たれた肺塞栓は抗凝固が基本。術後なので出血リスクを外科と確認。"],
+["血栓溶解療法を行う",-1,"ショックを伴う高リスク例で考える。術後早期は出血の危険が大きい。"],
+["下大静脈フィルターを入れる",-1,"抗凝固ができないときの選択肢。"],
+["出血が怖いので、酸素だけで経過を見る",-2,"治療しない肺塞栓は再発して命に関わる。出血のリスクは外科と相談する。"]]}]},
+{id:'dka',w:'5階西',n:'西村',p:'24歳女性　1型糖尿病、胃腸炎で入院。夕方からインスリンを打てていない',pre:'吐き続けていて、血糖が480です',txt:'呼吸が深くて速いです。ぐったりしています。',v:'BP 96/58　HR 122　RR 28（深い）　血糖 480 mg/dL',lv:1,max:20,late:'脱水とアシドーシスが進み、意識レベルが下がった。',o:[
+["診に行き、血液ガスとケトンを確かめて生食を始める","go",25,3,"嘔吐・高血糖・深く速い呼吸は糖尿病性ケトアシドーシス。まず細胞外液の補充。"],
+["スライディングスケールどおり、速効型インスリンを皮下注してもらう","tel",2,-2,"DKAは皮下注では追いつかない。脱水とKの評価が先。"],
+["制吐薬を使い、落ち着いたらインスリンを打ってもらう","tel",2,-3,"嘔吐の原因はDKA。"],
+["インスリンの持続静注を始めてもらい、診に行く","go",25,-1,"診に行くのは正しいが、輸液とKの確認より先にインスリンを始めると、低Kで不整脈を起こす。"]],
+f:[{q:'血液ガスです。インスリン持続静注の前にすることは？',d:'pH 7.12　HCO3⁻ 8　K 3.1　血糖 480',o:[
+['カリウムを補充する',2,'インスリンでKが細胞内に入り、致死的な低Kになる。K 3.5未満ならインスリンは待って、まず補充。'],
+['すぐにインスリンを始める',-2,'低Kが悪化して不整脈の危険。'],
+['炭酸水素ナトリウムで補正する',-1,'pH 7.0未満の重いアシドーシスに限る。'],
+['ブドウ糖を投与する',-1,'血糖が200〜250程度まで下がってから併用する。']]}]},
+{id:'opioid',w:'8階東',n:'岡本',p:'72歳男性　肺癌、今日からモルヒネ持続皮下注を増量',pre:'呼びかけても起きません。呼吸が1分に6回です',txt:'さっきまでは会話できていました。',v:'SpO2 84%　RR 6　瞳孔は両側とも縮瞳',lv:1,max:10,late:'呼吸が止まり、バッグバルブマスクでの換気が必要になった。',o:[
+["モルヒネを止めて気道確保と酸素を指示し、すぐ行く","go",20,3,"呼吸数低下・縮瞳・意識障害はオピオイド過量。まず換気を助ける。"],
+["酸素を増やしてもらい、SpO2が上がれば様子を見る","tel",2,-3,"換気が足りていない。酸素だけではCO2が貯まる。"],
+["ナロキソンを1アンプル静注してもらい、すぐ行く","go",20,0,"行くのは正しいが、換気を助けるのが先。癌性疼痛では一気に拮抗しない。"],
+["モルヒネの流量を半分に下げてもらう","tel",1,-3,"いま換気が足りていない。減量では間に合わない。"]],
+f:[{q:"ナロキソンの使い方は？",o:[
+["薄めて少量ずつ、呼吸数を見ながら静注",2,"癌性疼痛の患者で一気に拮抗すると、激しい痛みと離脱症状が出る。作用時間が短いので、再び眠り込むことにも注意。"],
+["1アンプルを一気に静注",-1,"痛みと離脱症状が一気に出る。"],
+["1アンプルを筋注",-1,"量の調節ができず、痛みと離脱症状が出る。"],
+["意識がはっきりするまで繰り返し静注",-1,"目標は意識ではなく呼吸数。覚醒させると痛みが戻る。"]]}]},
+{id:'brady',w:'6階西',n:'柴田',p:'79歳女性　めまいで入院、β遮断薬内服中',pre:'脈が32で、ふらふらすると言ってます',txt:'さっきトイレで倒れそうになりました。',v:'BP 82/50　HR 32　SpO2 95%',lv:1,max:15,late:'失神して転倒した。',o:[
+["12誘導心電図をとってもらい、すぐ行く","go",20,3,"症状と低血圧を伴う徐脈は不安定。原因（薬剤・高K・虚血）も探す。"],
+["今夜のβ遮断薬を中止にして、朝まで様子を見る","tel",2,-3,"今まさに不安定。"],
+["足を上げて、30分後に血圧と脈を再検してもらう","tel",1,-3,"低血圧を伴う徐脈は待てない。"],
+["細胞外液を全開で入れてもらい、すぐ行く","go",20,-1,"行くのは正しいが、徐脈が原因の低血圧は輸液では戻らない。心不全を招く。"]],
+f:[{q:"心電図は完全房室ブロック。アトロピンは効きませんでした。次は？",o:[
+["経皮ペーシングを始めて、循環器内科に連絡",2,"高度の房室ブロックにアトロピンは効きにくい。経皮ペーシングかカテコラミン持続でつなぎ、経静脈ペーシングへ。"],
+["アトロピンを最大量まで繰り返す",-1,"総量3mgまで使えるが、高度ブロックでは期待しにくい。"],
+["イソプレナリンを使い、朝に循環器内科へ相談",-1,"つなぎの薬にはなるが、朝まで待たない。経静脈ペーシングが必要。"],
+["アミオダロンを静注",-2,"徐脈を悪化させる。"]]}]},
+{id:'vt',w:'4階東',n:'平野',p:'66歳男性　陳旧性心筋梗塞、心不全で入院',pre:'モニターで幅の広い頻拍です。意識はあります',txt:'冷や汗をかいて、気分が悪いそうです。',v:'BP 84/52　HR 188　SpO2 93%',lv:1,max:10,late:'心室細動に移行した。',o:[
+["除細動器を用意してもらい、すぐ行く","go",20,3,"脈のある心室頻拍。低血圧と冷汗があり不安定。"],
+["アミオダロンを点滴で始めてもらい、すぐ行く","go",20,0,"行くのは正しいが、血圧84・冷汗は不安定。薬より電気ショックの準備を。"],
+["ベラパミルを静注してもらう","tel",2,-4,"心室頻拍にベラパミルは禁忌。循環虚脱を起こす。"],
+["12誘導心電図をとってもらい、届いたら判断する","tel",3,-2,"心電図は役に立つが、血圧84で冷汗がある。待たずに向かう。"]],
+f:[{q:"到着時も意識はあり、血圧は80台。どうする？",o:[
+["鎮静して同期電気ショック",2,"不安定な頻拍は同期電気ショック。意識があれば鎮静・鎮痛を。"],
+["非同期で電気ショック",-1,"脈のある頻拍に非同期で流すと、R on Tから心室細動になりうる。"],
+["アミオダロンを点滴",-1,"安定していれば選択肢。血圧80台で冷汗があれば、電気ショックが先。"],
+["アデノシンを静注",-1,"心室頻拍には効かないことが多い。"]]}]},
+{id:'plug',w:'7階東',n:'村田',p:'70歳男性　気管切開あり、肺炎で入院',pre:'気切の患者さんがSpO2 80%です',txt:'吸引チューブが奥に入りません。顔色が悪いです。',v:'SpO2 80%　HR 130　RR 36',lv:1,max:10,late:'低酸素が続いて徐脈になった。',o:[
+["内筒を抜いてみるよう伝え、すぐ行く","go",20,3,"吸引チューブが入らないのは、カニューレの閉塞か逸脱。内筒を抜く。だめならカニューレを抜いて、気切孔か口から換気。"],
+["酸素を10Lに上げてもらい、すぐ行く","go",20,0,"行くのは正しいが、詰まっていれば酸素は届かない。内筒を抜く指示を。"],
+["ネブライザーで痰をやわらかくしてもらう","tel",1,-3,"間に合わない。"],
+["生食を気管内に入れて、もう一度吸引してもらう","tel",1,-2,"チューブが入らない時点で、閉塞か逸脱。吸引を繰り返す間に悪化する。"]]},
+{id:'neck',w:'3階西',n:'上田',p:'52歳女性　甲状腺全摘術、今日の午後に手術',pre:'首が腫れてきて、息がしづらいそうです',txt:'声もかすれてきました。',v:'SpO2 93%　HR 112　RR 26',lv:1,max:10,late:'気道が塞がり、緊急の気道確保が必要になった。',o:[
+["執刀医と麻酔科に連絡してもらい、すぐ行く","go",25,3,"術後出血による頸部血腫。気道が潰れる前に、ベッドサイドで創を開いて減圧する。挿管は早めに。"],
+["首を冷やして、30分後に首まわりを測ってもらう","tel",1,-4,"数分で気道閉塞に至る。"],
+["頸部CTをとってもらい、結果を見て判断する","tel",2,-3,"CTに行く間に窒息する。"],
+["ステロイドを静注してもらい、すぐ行く","go",25,0,"行くのは正しいが、血腫による圧迫はステロイドでは解けない。創を開ける準備を。"]]},
+{id:'apnea',w:'小児病棟',n:'堀',p:'生後2か月男児　RSウイルス細気管支炎で入院',pre:'ときどき呼吸が止まります',txt:'20秒くらい止まって顔色が悪くなりました。刺激したら戻りました。',v:'SpO2 88〜95%　HR 110〜170　RR 60',lv:1,max:10,late:'無呼吸が増え、徐脈を伴うようになった。',o:[
+["酸素とバッグマスクを用意してもらい、すぐ行く","go",25,3,"乳児早期のRS感染は無呼吸を起こす。繰り返すならHFNC・CPAP・挿管を考え、上級医やPICUに相談。"],
+["刺激で戻るうちは、モニターで見てもらう","tel",1,-3,"繰り返す無呼吸は、呼吸の補助が要るサイン。"],
+["鼻汁を吸引してもらい、診に行く","go",25,1,"吸引は役に立つし、向かうのも正しい。ただ、無呼吸に備えて酸素とバッグマスクを用意しておきたい。"],
+["酸素を1L増やしてもらう","tel",1,-2,"無呼吸は酸素だけでは防げない。"]]},
+{id:'croup',w:'小児病棟',n:'堀',p:'2歳女児　発熱と咳で入院',pre:'咳が犬の鳴き声みたいで、息を吸うとき音がします',txt:'寝ていても音がして、胸がへこんでいます。',v:'SpO2 95%　HR 150　RR 40',lv:2,max:20,late:'陥没呼吸が強くなり、SpO2が下がってきた。',o:[
+["泣かせないよう伝えて、診に行く","go",20,3,"安静時の吸気性喘鳴と陥没呼吸は、中等症以上のクループ。泣くと悪化するので、保護者の抱っこのままで。治療はアドレナリン吸入とステロイド。"],
+["部屋を加湿してもらい、様子を見る","tel",1,-2,"安静時にも喘鳴があり、薬による治療が必要。"],
+["のどの奥を舌圧子で見てもらう","tel",1,-3,"急性喉頭蓋炎が否定できないとき、のどへの刺激は窒息の危険。"],
+["気管支拡張薬を吸入してもらい、診に行く","go",20,0,"診に行くのは正しいが、吸気性喘鳴は上気道の狭窄。気管支拡張薬は効かない。"]]},
+{id:'retention',w:'4階西',n:'野口',p:'71歳男性　鼠径ヘルニア術後（脊髄くも膜下麻酔）',pre:'手術から8時間、尿が出ていません',txt:'下腹部が張って痛いそうです。',v:'BP 150/88　HR 96',lv:3,max:90,o:[
+["診に行き、膀胱エコーで尿のたまり具合を確かめる","go",15,3,"脊麻後や鼠径部の手術後は尿閉が多い。エコーで尿のたまり具合を確かめてから導尿。繰り返すならカテーテル留置も。"],
+["水分を多めにとってもらい、2時間待つ","tel",1,-2,"出せないのに入れると悪化する。"],
+["利尿薬を使ってもらう","tel",1,-3,"出口が詰まっている。"],
+["鎮痛薬を使い、朝まで様子を見る","tel",1,-2,"痛みの原因は尿閉。膀胱が伸びきってしまう。"]]},
+{id:'ileus',w:'4階東',n:'菅原',p:'77歳男性　大腸切除術後3日目',pre:'3回吐いて、お腹が張っています',txt:'吐いたものは緑色です。おならは出ていません。',v:'BP 118/70　HR 104　SpO2 94%',lv:2,max:40,late:'吐いたものを誤嚥し、SpO2が下がった。',o:[
+["絶飲食にしてもらい、診に行く","go",20,3,"術後の胆汁性嘔吐・腹部膨満・排ガスなしは腸閉塞やイレウス。誤嚥を防ぐため胃管で減圧。縫合不全や絞扼の所見も確かめる。"],
+["メトクロプラミドを使ってもらう","tel",2,-2,"機械的な閉塞があれば、蠕動を促す薬は避ける。誤嚥の危険も残る。"],
+["制吐薬を使ってもらい、診に行く","go",20,0,"診に行くのは正しいが、閉塞があるなら蠕動を促す制吐薬は避ける。まず絶飲食。"],
+["絶飲食にしてもらい、朝の回診で相談する","def",1,-1,"絶飲食は正しいが、誤嚥の危険があり、胃管を考える場面。診察を。"]]},
+{id:'hypok',w:'6階東',n:'石井',p:'68歳女性　心不全、利尿薬を増量中',pre:'カリウムが2.6でした',txt:'症状はないです。モニターで期外収縮がときどき出ています。',v:'BP 112/66　HR 88',lv:2,max:60,late:'心室期外収縮が増え、連発が出た。',o:[
+["モニターをつけ、薄めたKClを末梢からゆっくり点滴する","tel",4,3,"K 3.0未満や不整脈があれば点滴で補充。末梢からは濃度40mEq/L以下・速度20mEq/時以下。Mgも確かめる（低いと治りにくい）。"],
+["KClを側管から静注する","tel",1,-4,"心停止を起こす。絶対に行わない。"],
+["カリウム製剤を内服で追加し、朝に再検する","tel",2,-1,"軽ければ内服でよいが、2.6で期外収縮がある。点滴とモニターを。"],
+["利尿薬を中止にして、朝に再検する","def",1,-2,"原因への対応は正しいが、補充が要る。"]]},
+{id:'pain',w:'8階西',n:'松田',p:'58歳男性　膵癌、オキシコドン徐放錠を内服中',pre:'レスキューを飲んでも痛いそうです',txt:'1時間前に使いました。いつもの背中の痛みで、10のうち8だそうです。',v:'BP 138/80　HR 96　RR 16',lv:3,max:45,late:'痛みで眠れないまま、長く待たせてしまった。',o:[
+["いつもの痛みか確かめ、レスキューをもう1回使ってもらう","tel",3,3,"内服のレスキューは1時間あければ追加できる。回数が多ければ、定時薬の増量を朝に申し送る。いつもと違う痛みなら診察を。"],
+["次の定時薬まで待ってもらう","tel",1,-3,"痛みを我慢させる理由はない。"],
+["アセトアミノフェンを点滴してもらう","tel",2,0,"併用はできるが、まずレスキューの追加を。"],
+["睡眠薬を追加してもらう","tel",2,-2,"痛みの治療になっていない。"]]},
+{id:'rash',w:'5階東',n:'青木',p:'34歳女性　腎盂腎炎、抗菌薬2日目',pre:'体に赤いぶつぶつが出て、かゆいそうです',txt:'息苦しさや口の腫れはないです。',v:'BP 116/70　HR 82　SpO2 98%',lv:3,max:60,o:[
+["呼吸と血圧を確かめ、抗菌薬を止めて抗ヒスタミン薬を使う","tel",3,3,"皮疹だけでバイタルが安定していれば軽い薬疹。原因薬をやめて別の抗菌薬に。息苦しさ・血圧低下・粘膜疹が出たらすぐ連絡を。"],
+["アドレナリンを筋注してもらう","tel",2,-2,"皮膚症状だけではアナフィラキシーにあたらない。"],
+["抗ヒスタミン薬を使い、抗菌薬は続ける","tel",2,-2,"原因の薬を続けると悪化する。"],
+["ステロイドを点滴してもらう","tel",2,-1,"軽い薬疹に全身ステロイドは過剰。まず原因薬の中止。"]]},
+{id:'clabsi',w:'7階西',n:'藤田',p:'63歳男性　中心静脈カテーテル留置中、高カロリー輸液',pre:'ガタガタ震えて、39.2℃あります',txt:'さっきまで元気でした。',v:'BP 104/60　HR 118　SpO2 96%　RR 22',lv:2,max:30,late:'血圧が下がり、敗血症性ショックになった。',o:[
+["診に行き、血培を2セットとる","go",20,3,"悪寒戦慄は菌血症のサイン。中心静脈カテーテルがあれば、カテーテル関連血流感染を疑う。1セットはカテーテルからとる。"],
+["解熱薬を使い、熱が下がらなければ診に行く","tel",1,-3,"悪寒戦慄に頻脈・頻呼吸。敗血症を疑う。"],
+["血培を1セットとってもらい、朝に結果を見る","tel",2,-2,"1セットでは汚染と区別できない。悪寒戦慄があり、診察も必要。"],
+["抗菌薬を始めてもらってから、診に行く","go",20,-1,"診に行くのは正しいが、血培は抗菌薬の前にとる。順番が逆。"]],
+f:[{q:"刺入部に発赤と膿。血圧は輸液で安定しました。カテーテルは？",o:[
+["抜去して、先端を培養に出す",2,"刺入部に感染があれば抜去。黄色ブドウ球菌・カンジダ・緑膿菌や敗血症でも抜去。高カロリー輸液中はカンジダも考える。"],
+["抗菌薬ロックで温存する",-1,"長期留置で代わりがないときの手段。刺入部に膿があれば抜去。"],
+["ガイドワイヤーで入れ替える",-1,"感染があるときに同じ経路は使わない。"],
+["血培の結果が出るまで残す",-1,"刺入部に膿があれば、結果を待たずに抜く。"]]}]},
+{id:'hyperglyc',w:'5階東',n:'吉田',p:'60歳男性　2型糖尿病、ステロイド内服中',pre:'寝る前の血糖が380です',txt:'症状はないです。スライディングスケールの上限を超えています。',v:'BP 130/78　HR 80',lv:4,max:999,o:[
+["症状がないか聞いてもらい、速効型インスリンを少なめに追加する","tel",3,3,"症状のない高血糖は急がない。寝る前の追加は少なめに（夜間の低血糖を避ける）。嘔吐や意識障害があればDKA・HHSを考える。"],
+["スケールの最大量の2倍を打ってもらう","tel",2,-2,"夜間の低血糖の危険。"],
+["今夜は何もせず、朝の血糖で判断する","def",1,0,"症状がなければ大きな害はないが、症状の確認はしておきたい。"],
+["診に行く","go",15,0,"症状がなければ電話で足りる。"]]},
+{id:'epistaxis',w:'6階西',n:'長谷川',p:'75歳男性　抗血小板薬内服中',pre:'鼻血が止まりません',txt:'10分くらい出ています。ティッシュを詰めて上を向いています。',v:'BP 168/90　HR 84',lv:3,max:60,o:[
+["座って下を向き、小鼻を15分つまみ続けてもらう","tel",3,3,"鼻出血の多くは鼻の入口近くから。座って前かがみで小鼻を押さえる。上を向くと血を飲み込む。止まらなければ診察。"],
+["上を向いて、鼻の付け根を冷やしてもらう","tel",1,-2,"上を向くと血を飲み込んで吐く。押さえるのは小鼻。"],
+["降圧薬を使ってもらう","tel",2,-1,"血圧は不安で上がっている。まず圧迫止血。"],
+["ガーゼを鼻の奥まで詰めてもらう","tel",2,-1,"見えないまま詰めると粘膜を傷つける。まず圧迫。"]]},
+{id:'withdrawal',w:'4階西',n:'大野',p:'54歳男性　大酒家、骨折で入院3日目',pre:'手が震えて、虫が見えると言っています',txt:'汗びっしょりで、落ち着きません。',v:'BP 172/98　HR 124　BT 37.8',lv:2,max:30,late:'けいれん発作を起こした。',o:[
+["診に行き、ベンゾジアゼピンを使う","go",20,3,"入院2〜3日目の振戦・発汗・幻視・頻脈はアルコール離脱。ベンゾジアゼピンが第一選択。ブドウ糖より先にビタミンB1。"],
+["ハロペリドールを点滴してもらう","tel",2,-2,"けいれんを起こしやすくする。離脱にはベンゾジアゼピン。"],
+["身体抑制をしてもらう","tel",1,-3,"原因の治療になっていない。"],
+["診に行き、ハロペリドールを使う","go",20,-1,"診に行くのは正しいが、アルコール離脱にハロペリドール単独はけいれんを起こしやすくする。ベンゾジアゼピンを。"]]},
+{id:'family',w:'7階東',n:'清水',p:'82歳女性　肺炎で入院、状態は安定',pre:'ご家族が、今すぐ先生から説明してほしいと',txt:'遠方から来られた息子さんです。主治医の説明は明日の予定です。',v:'バイタルは安定',lv:4,max:999,o:[
+["手が空いたら伺うと伝えてもらい、今の状態を説明する","tel",2,3,"当直医は今の状態の説明まで。治療方針は主治医から、と伝えるのが安全。急ぐコールがあれば後でよい。"],
+["当直医は説明できないと伝えてもらう","tel",1,-2,"不信感につながる。短くても顔を出す。"],
+["すぐ伺い、今後の治療方針まで話し合う","go",30,-1,"主治医のいない場で方針を変えると混乱する。"],
+["主治医に電話して、今から来てもらう","tel",3,-2,"状態は安定している。夜間に呼び出す場面ではない。"]]},
+{id:'hipfx',w:'6階東',n:'小川',p:'84歳女性　肺炎で入院中、骨粗鬆症',pre:'ベッドの脇で転んで、足の付け根が痛いそうです',txt:'頭は打っていません。右足が外を向いていて、動かせません。',v:'BP 144/82　HR 92',lv:3,max:60,late:'強い痛みのまま、長く待たせてしまった。',o:[
+["診に行き、股関節のX線を撮る","go",20,3,"足が短く外向きで動かせないのは、大腿骨近位部骨折。X線と鎮痛、絶飲食にして朝に整形外科へ。"],
+["湿布を貼ってもらい、朝に診察する","def",1,-2,"骨折を見逃す。痛みも放置になる。"],
+["診に行き、歩けるかどうかを確かめる","go",15,-2,"診に行くのは正しいが、骨折が疑われるのに歩かせると、骨のずれが悪化する。"],
+["鎮痛薬を使い、朝いちばんにX線を撮る","tel",2,-1,"鎮痛は必要だが、骨折の診断と安静の指示が遅れる。"]]},
+{id:'sepsis',w:'6階東',n:'今井',p:'83歳女性　腎盂腎炎で今日入院、抗菌薬は開始済み',pre:'血圧が78/44で、ぐったりしています',txt:'夕方は会話できていました。手足が冷たいです。',v:'BP 78/44　HR 128　SpO2 94%　RR 26　BT 39.4',lv:1,max:15,late:'ショックが長引き、尿が出なくなった。',o:[
+['細胞外液を全開で始めてもらい、すぐ行く','go',20,3,'敗血症性ショック。まず急速輸液（30mL/kgが目安）。乳酸、血培の再検、尿路の閉塞がないかも確かめる。'],
+['抗菌薬を広域のものに変えてもらい、すぐ行く','go',20,0,'行くのは正しいが、向かう前に頼むべきは輸液。抗菌薬の見直しは診てから。'],
+['解熱薬を使ってもらい、血圧を再検してもらう','tel',2,-3,'解熱薬で血圧はさらに下がりうる。ショックの対応を。'],
+['足を上げてもらい、30分後に再検してもらう','tel',1,-3,'頻脈・頻呼吸・末梢の冷たさがそろっている。待たない。']],
+f:[{q:'輸液を2L入れても BP 82/46。次は？',o:[
+['ノルアドレナリンを始める',2,'輸液に反応しなければ、早めにノルアドレナリン。平均血圧65以上が目標。末梢の点滴からでも始められる。'],
+['細胞外液をさらに2L入れる',-1,'反応が乏しいのに入れ続けると肺水腫になる。'],
+['ドパミンを始める',-1,'不整脈が多く、第一選択ではない。'],
+['アルブミン製剤を入れる',-1,'第一選択ではない。まず昇圧薬。']]},
+{q:'尿路感染のショックで、画像で確かめたいのは？',o:[
+['尿管結石などによる尿路の閉塞',2,'閉塞のある腎盂腎炎は、尿管ステントや腎瘻で尿を逃がさないと治らない。泌尿器科へ。'],
+['腎臓の大きさの左右差',-1,'治療を変えるのは、閉塞があるかどうか。'],
+['膀胱の壁の厚さ',-1,'治療を変えるのは、閉塞があるかどうか。'],
+['腎のう胞の有無',-1,'治療を変えるのは、閉塞があるかどうか。']]}]},
+{id:'hypona',w:'5階西',n:'久保',p:'74歳女性　肺炎で入院、朝の採血でNa 112',pre:'けいれんして、今は呼びかけへの反応が鈍いです',txt:'1分くらいで止まりました。昼から頭痛と吐き気があったそうです。',v:'BP 136/80　HR 96　SpO2 95%　JCS 20',lv:1,max:15,late:'もう一度けいれんし、意識レベルがさらに下がった。',o:[
+['酸素と側臥位を指示し、すぐ行く','go',20,3,'けいれんと意識障害を伴う低Na血症は緊急。気道を守り、診察して3%食塩水を考える。'],
+['生理食塩水を全開で入れてもらい、すぐ行く','go',20,-1,'行くのは正しいが、SIADHでは生食でNaがさらに下がることがある。使うなら3%食塩水。'],
+['水分制限にして、朝に再検してもらう','tel',1,-3,'けいれんを起こしている。朝まで待てない。'],
+['ジアゼパムを静注してもらい、止まっていれば様子を見る','tel',2,-2,'けいれんはもう止まっている。原因の低Naを治す。']],
+f:[{q:'治療は？',o:[
+['3%食塩水を100〜150mL、10〜20分で投与',2,'重い症状があれば、3%食塩水をまとめて投与する。まずNaを4〜6上げるのが目標。'],
+['生理食塩水を500mL、急速に投与',-1,'濃度が足りない。SIADHでは逆効果のことも。'],
+['フロセミドを静注',-1,'単独では治療にならない。'],
+['トルバプタンを内服',-1,'急ぐ場面の薬ではなく、上がりすぎる危険もある。']]},
+{q:'補正で気をつける上限は？',o:[
+['24時間で10mEq/L以内',2,'急ぎすぎると浸透圧性脱髄症候群を起こす。24時間で10（リスクが高ければ8）以内。'],
+['24時間で20mEq/L以内',-1,'速すぎる。'],
+['12時間で正常値まで',-2,'速すぎる。浸透圧性脱髄症候群の危険。'],
+['症状が消えるまでは上限なし',-2,'症状がとれても、上げすぎれば浸透圧性脱髄症候群を起こす。']]}]},
+{id:'tpx',w:'7階西',n:'安藤',p:'62歳男性　夕方に右鎖骨下から中心静脈カテーテルを挿入',pre:'急に息が苦しくなって、血圧も下がっています',txt:'右の胸が動いていないように見えます。',v:'BP 84/50　HR 132　SpO2 86%　RR 34',lv:1,max:10,late:'血圧がさらに下がり、脈が触れにくくなった。',o:[
+['酸素を全開にしてもらい、すぐ行く','go',20,3,'カテーテル挿入後の呼吸苦と血圧低下は、緊張性気胸を考える。'],
+['胸部X線をとってもらってから、診に行く','go',25,-1,'行くのは正しいが、緊張性気胸はX線を待たずに脱気する。'],
+['カテーテルから細胞外液を全開で入れてもらう','tel',2,-2,'原因を解かないと血圧は戻らない。'],
+['体を起こして酸素を始めてもらい、10分後に再検','tel',2,-4,'数分で心停止に至りうる。']],
+f:[{q:'右の呼吸音が聞こえず、頸静脈が張っています。次は？',o:[
+['その場で脱気する',2,'緊張性気胸は診察で診断する。X線を待たずに穿刺して脱気し、続いて胸腔ドレーンを入れる。'],
+['ポータブルX線で確かめてから脱気する',-2,'待つ間に心停止する。'],
+['気管挿管して陽圧換気を始める',-2,'陽圧換気は緊張性気胸を悪化させる。'],
+['中心静脈カテーテルを抜く',-1,'原因の処置にならない。']]}]},
+{id:'asthma',w:'5階東',n:'横山',p:'38歳女性　気管支喘息、肺炎で入院',pre:'ゼーゼーして、苦しくて話せないそうです',txt:'吸入を1回しましたが、よくなりません。',v:'BP 138/84　HR 128　SpO2 89%　RR 32',lv:1,max:15,late:'呼吸が弱くなり、意識がぼんやりしてきた。',o:[
+['酸素とβ2刺激薬の吸入を始めてもらい、すぐ行く','go',20,3,'会話ができない・SpO2 90%未満は大発作。吸入は20分ごとに繰り返し、全身ステロイドを。'],
+['吸入をもう1回してもらい、30分後に連絡してもらう','tel',2,-2,'大発作を電話で済ませない。'],
+['ステロイドを点滴してもらい、効くのを待つ','tel',2,-2,'ステロイドは効くまで数時間かかる。吸入の繰り返しと酸素が先。'],
+['不安が強そうなので、抗不安薬を使ってもらう','tel',1,-4,'呼吸を抑えて致命的になる。']],
+f:[{q:'吸入を3回繰り返しました。喘鳴が弱くなり、うとうとしています。',o:[
+['気管挿管の準備をして、上級医を呼ぶ',2,'喘鳴が聞こえなくなって意識が落ちるのは、換気がほとんどできていないサイン。'],
+['よくなってきたので、吸入の間隔をあける',-2,'改善ではなく悪化。'],
+['アミノフィリンを追加して経過を見る',-1,'待つ場面ではない。'],
+['鎮静してNPPVを始める',-1,'意識が落ちた喘息にNPPVは危険。']]}]},
+{id:'bleed',w:'4階東',n:'金子',p:'66歳男性　肝切除術、今日の午後に手術',pre:'ドレーンから血がどんどん出ています',txt:'この1時間で300mLです。顔色が悪く、冷や汗をかいています。',v:'BP 86/52　HR 130　SpO2 96%　RR 24',lv:1,max:10,late:'血圧が60台まで下がった。',o:[
+['細胞外液を全開にして執刀医に連絡してもらい、すぐ行く','go',25,3,'術後出血による出血性ショック。輸液、輸血の準備、止血（再手術）の判断を急ぐ。'],
+['ドレーンをクランプしてもらい、すぐ行く','go',25,-1,'行くのは正しいが、クランプしても出血は止まらない。量がわからなくなるだけ。'],
+['採血してもらい、ヘモグロビンを見て輸血を決める','tel',3,-2,'急な出血ではヘモグロビンはすぐ下がらない。バイタルで動く。'],
+['トラネキサム酸を点滴してもらい、30分後の排液量を聞く','tel',2,-3,'待つ間にショックが進む。']],
+f:[{q:'輸血の準備で正しいのは？',o:[
+['赤血球・新鮮凍結血漿・血小板をバランスよく',2,'大量出血では、赤血球だけでなく凝固因子と血小板も早めに補う。'],
+['まず赤血球だけを、ヘモグロビン10になるまで',-1,'凝固因子が薄まって、さらに出血する。'],
+['細胞外液を4L入れてから考える',-2,'血が薄まり体も冷えて、凝固が悪くなる。'],
+['アルブミン製剤で血圧を保つ',-1,'酸素を運べず、凝固因子も補えない。']]}]},
+{id:'dissect',w:'6階西',n:'木下',p:'70歳男性　高血圧、腰椎の手術前で入院中',pre:'背中が急に裂けるように痛いそうです',txt:'痛みが胸から背中に移ってきたと言っています。',v:'BP 右 188/104、左 142/80　HR 104　SpO2 97%',lv:1,max:15,late:'痛みが強まり、片足が冷たくなってきた。',o:[
+['両腕の血圧をもう一度測ってもらい、すぐ行く','go',20,3,'突然の、移動する背部痛と血圧の左右差は大動脈解離。降圧と鎮痛をしながら造影CTへ。'],
+['12誘導心電図をとってもらい、異常がなければ様子を見る','tel',3,-2,'心電図が正常でも解離は否定できない。'],
+['ニトログリセリンを舌下してもらい、効き目を聞く','tel',2,-2,'反射性の頻脈で解離が進むことがある。'],
+['湿布と鎮痛薬を使ってもらい、朝に整形外科へ伝える','def',1,-4,'腰の病気の痛みと決めつけない。']],
+f:[{q:'造影CTでStanford B型の解離。まず何を下げる？',o:[
+['心拍数を、β遮断薬で',2,'先に心拍数（60/分が目安）を下げ、続いて収縮期血圧を100〜120に。血管拡張薬を先に使うと、反射性の頻脈で血管の壁への負担が増える。'],
+['血圧を、ニカルジピンで',-1,'降圧は必要だが、β遮断薬が先。'],
+['痛みを、NSAIDsで',-1,'鎮痛は必要だが、オピオイドで。降圧も同時に。'],
+['血圧を、ニトログリセリンで',-1,'単独では反射性の頻脈を招く。β遮断薬が先。']]}]},
+{id:'epidural',w:'3階西',n:'三浦',p:'64歳女性　結腸切除術後1日目、硬膜外カテーテルで鎮痛中。抗凝固薬の予防投与あり',pre:'両足に力が入らないそうです',txt:'夕方は歩けていました。背中も痛いと言っています。',v:'BP 124/72　HR 88',lv:1,max:20,late:'麻痺が進み、手術までの時間が延びた。',o:[
+['硬膜外への注入を止めてもらい、すぐ行く','go',20,3,'硬膜外カテーテルが入っている人の新しい麻痺と背部痛は、硬膜外血腫を考える。緊急MRIと、麻酔科・整形外科への連絡。'],
+['鎮痛薬を追加してもらい、すぐ行く','go',20,0,'行くのは正しいが、まず注入を止めて、麻痺が戻るかを見る。'],
+['硬膜外の流量を半分にしてもらい、2時間後に再評価する','tel',2,-3,'局所麻酔が効きすぎただけと決めつけない。血腫なら数時間で元に戻らなくなる。'],
+['湿布を貼ってもらい、朝にリハビリへ相談する','def',1,-4,'緊急の病態。']]},
+{id:'chf',w:'6階東',n:'今井',p:'78歳男性　慢性心不全、肺炎で入院',pre:'横になると苦しくて、座っています',txt:'ゼーゼーして、ピンク色の痰が出ています。',v:'BP 176/102　HR 118　SpO2 89%(鼻カニュラ2L)　RR 30',lv:2,max:20,late:'SpO2がさらに下がり、意識がぼんやりしてきた。',o:[
+['座らせたまま酸素を増やしてもらい、診に行く','go',20,3,'起坐呼吸と泡のような痰は急性心不全。'],
+['フロセミドを静注してもらい、1時間後に尿量を聞く','tel',3,-1,'利尿薬は使うが、SpO2 89%・呼吸数30は診察が必要。'],
+['気管支拡張薬を吸入してもらい、診に行く','go',20,0,'行くのは正しいが、この喘鳴は心不全によるもの。吸入では治らない。'],
+['点滴の速度を上げて、痰を出しやすくする','tel',1,-4,'心不全を悪化させる。']],
+f:[{q:'血圧 180/100、両側にcrackles。最初の治療は？',o:[
+['硝酸薬とNPPV',2,'血圧が高い急性心不全は、血管を広げることと陽圧換気が中心。体液が多ければ利尿薬を加える。'],
+['フロセミドを大量に',-1,'体液が多いとは限らない。まず血管を広げる。'],
+['モルヒネ',-1,'呼吸を抑えるので、決まって使う薬ではない。'],
+['β遮断薬で心拍数を下げる',-2,'急性期に始めると悪化する。']]}]},
+{id:'chesttube',w:'7階東',n:'中野',p:'59歳男性　気胸で胸腔ドレーン留置中',pre:'ドレーンが抜けてしまいました',txt:'寝返りで引っ張ったようです。本人は息苦しくないと言っています。',v:'BP 128/76　HR 92　SpO2 95%',lv:2,max:30,late:'気胸が広がり、SpO2が下がってきた。',o:[
+['刺入部をガーゼで覆って押さえてもらい、診に行く','go',20,3,'まず孔をふさぐ。診察とX線で、入れ直しが必要かを判断する。'],
+['抜けた管を、同じ孔から入れ直してもらう','tel',1,-4,'不潔な管を入れると膿胸になる。'],
+['酸素を始めてもらい、30分後にSpO2を聞く','tel',2,-2,'孔をふさぐ指示と診察が要る。'],
+['苦しくなければ、朝にX線を撮る','def',1,-2,'気胸が広がる危険がある。孔もふさがっていない。']]},
+{id:'htnemerg',w:'5階西',n:'久保',p:'61歳男性　慢性腎臓病、降圧薬を自分でやめていた',pre:'血圧が224/128で、頭が痛くて吐いています',txt:'目がかすむとも言っています。',v:'BP 224/128　HR 96　SpO2 97%',lv:2,max:20,late:'けいれんを起こした。',o:[
+['診に行き、神経所見を確かめる','go',20,3,'頭痛・嘔吐・視力障害を伴う高血圧は、臓器障害のある高血圧緊急症。持続静注で、最初の1時間は25%以内の降圧にとどめる。'],
+['ニフェジピンのカプセルを舌下してもらう','tel',1,-3,'急に下がりすぎて、脳梗塞や心筋梗塞を起こす。行わない。'],
+['制吐薬と鎮痛薬を使ってもらい、30分後に再検','tel',2,-2,'症状は血圧によるもの。'],
+['手持ちの降圧薬を飲んでもらい、朝に再検','def',1,-2,'臓器障害があり、内服で様子を見る場面ではない。']]},
+{id:'mederr',w:'4階西',n:'関',p:'72歳女性　2型糖尿病',pre:'インスリンを4単位のところ、40単位打ってしまいました',txt:'10分前です。今は症状はありません。申し訳ありません。',v:'BP 130/74　HR 80　血糖 168 mg/dL',lv:2,max:20,late:'血糖が40台まで下がり、冷や汗と震えが出た。',o:[
+['ブドウ糖入りの点滴を始めて30分ごとに血糖を測ってもらい、診に行く','go',15,3,'速効型でも数時間は効く。低血糖になる前から糖を入れ、こまめに測る。報告してくれたことをねぎらい、責めない。'],
+['症状が出たら、ブドウ糖を飲んでもらう','tel',2,-2,'40単位では重い低血糖がほぼ確実。先回りする。'],
+['1時間後に血糖を測ってもらう','tel',1,-2,'間隔が長く、備えもない。'],
+['夜食をとってもらい、朝に血糖を測る','def',1,-3,'夜のうちに重い低血糖になる。']]},
+{id:'clot',w:'4階西',n:'関',p:'76歳男性　前立腺の手術後、尿道カテーテル留置中',pre:'尿が出なくなって、下腹が痛いそうです',txt:'夕方から血尿が濃くなっていました。カテーテルの中に血のかたまりが見えます。',v:'BP 152/88　HR 100',lv:3,max:60,late:'痛みが強まり、冷や汗をかいていた。',o:[
+['診に行き、カテーテルから膀胱を洗う','go',20,3,'血のかたまりによる膀胱タンポナーデ。洗って出す。だめなら太いカテーテルに替え、泌尿器科へ。'],
+['利尿薬を使ってもらう','tel',1,-3,'出口が詰まっている。'],
+['鎮痛薬を使い、朝に泌尿器科へ伝える','tel',2,-2,'膀胱が伸びきって、痛みが続く。'],
+['カテーテルを抜いてもらう','tel',1,-2,'自分では出せず、入れ直しも難しくなる。']]},
+{id:'coffee',w:'8階西',n:'松田',p:'80歳男性　脳梗塞で入院、経鼻胃管で栄養中',pre:'胃管からコーヒー色のものが少し引けました',txt:'量は20mLくらいです。お腹は痛がっていません。',v:'BP 126/70　HR 82　SpO2 96%',lv:3,max:90,o:[
+['次の栄養は止め、バイタルを2時間ごとにみてもらう','tel',3,3,'少量でバイタルが安定していれば、栄養を止めてPPIを使い、朝にヘモグロビンを確かめる。量が増える・頻脈・血圧低下があれば連絡してもらう。'],
+['診に行き、緊急内視鏡を依頼する','go',25,-1,'少量でバイタルが安定している。夜間の緊急内視鏡は過剰。'],
+['そのまま次の栄養を入れてもらう','tel',1,-2,'出血が続いているかもしれない。'],
+['胃管を抜いてもらう','tel',1,-1,'出血の量を見る手段がなくなる。']]},
+{id:'lowbp',w:'6階東',n:'小川',p:'85歳女性　心不全、降圧薬を3種類内服',pre:'眠っていますが、血圧が84/50です',txt:'いつもは110くらいです。起こすのは気が引けて……。',v:'BP 84/50　HR 62　SpO2 96%',lv:3,max:60,late:'朝まで低血圧が続き、起きたときにふらついて転んだ。',o:[
+['起こして、意識・手足の温かさ・尿量を確かめてもらう','tel',3,3,'眠っているときは血圧が下がる。起こして意識がはっきりし、手足が温かく尿が出ていれば、朝の降圧薬を相談して経過を見る。'],
+['起こさずに、1時間後にもう一度測ってもらう','tel',1,-1,'ショックの始まりを見逃すかもしれない。まず起こす。'],
+['細胞外液を500mL、急速に入れてもらう','tel',2,-2,'心不全がある。評価なしに入れない。'],
+['診に行く','go',15,1,'丁寧だが、まず看護師に確かめてもらえば足りることが多い。']]},
+{id:'pedfever',w:'小児病棟',n:'堀',p:'3歳男児　肺炎で入院3日目、抗菌薬投与中',pre:'熱が39.6℃に上がりました',txt:'水分はとれていて、アニメを見ています。お母さんが心配しています。',v:'HR 138　SpO2 97%　RR 30',lv:4,max:999,o:[
+['機嫌・水分・呼吸を確かめてもらい、つらそうなら解熱薬を使う','tel',2,3,'熱の高さよりも全身状態で判断する。機嫌がよく水分がとれていれば急がない。解熱薬は、つらさをとるために使う。'],
+['抗菌薬を広域のものに変更する','tel',2,-2,'3日目の発熱だけでは変えない。朝に主治医と評価する。'],
+['氷水で全身を冷やしてもらう','tel',1,-2,'震えを起こして、かえって熱が上がる。'],
+['診に行き、採血と血培をとる','go',20,-1,'全身状態がよければ、夜間の採血は要らない。']]},
+{id:'eol',w:'8階東',n:'岡本',p:'77歳男性　肺癌終末期、DNAR。オピオイドは使っていない',pre:'息が苦しいと言って、眠れません',txt:'ご家族が付き添っています。酸素は3Lです。',v:'SpO2 91%　HR 104　RR 28',lv:3,max:45,late:'苦しいまま長く待たせてしまい、ご家族も疲れきっていた。',o:[
+['診に行き、少量のモルヒネを考える','go',20,3,'終末期の呼吸困難には少量のオピオイドが効く。体の向き、風を送ること、不安への対応も。ご家族にも声をかける。'],
+['酸素を10Lに上げてもらう','tel',1,-1,'数値は上がっても、苦しさはとれないことが多い。'],
+['睡眠薬を使ってもらう','tel',2,-1,'眠れない原因は呼吸困難。まずそちらを和らげる。'],
+['DNARなので、朝まで様子を見る','def',1,-3,'DNARは蘇生をしないという意味。苦しさをとる治療はやめない。']]},
+{id:'x_storm',ex:true,w:'3階西',n:'上田',p:'41歳女性　バセドウ病（内服を自分でやめていた）、虫垂切除術後1日目',pre:'熱が40℃で、落ち着かず話がまとまりません',txt:'汗びっしょりで、下痢もしています。',v:'BP 158/62　HR 164(不整)　SpO2 96%　RR 28　BT 40.1',lv:1,max:15,late:'心不全を起こし、血圧が下がった。',o:[
+['体を冷やし始めてもらい、すぐ行く','go',25,3,'バセドウ病の治療中断に、手術の侵襲が加わった。高熱、著しい頻脈、意識の変化、下痢がそろえば甲状腺クリーゼ。'],
+['血培をとって抗菌薬を広域に変えてもらい、すぐ行く','go',25,0,'術後の感染も考えるが、HR 164・下痢・不穏は敗血症だけでは説明しにくい。甲状腺の病歴に注目する。'],
+['ハロペリドールを使ってもらい、落ち着かなければ行く','tel',2,-3,'術後せん妄と決めつけない。'],
+['解熱薬を使ってもらい、1時間後に再検','tel',2,-3,'待てない。アスピリンは遊離ホルモンを増やすので避ける。']],
+f:[{q:'甲状腺クリーゼと考えました。治療の組み合わせは？',o:[
+["抗甲状腺薬、無機ヨウ素、ステロイド、β遮断薬",2,"ホルモンの合成を抗甲状腺薬で、放出を無機ヨウ素で抑え、ステロイドとβ遮断薬を併用する。冷却と輸液、誘因の治療も同時に。"],
+["β遮断薬で心拍数を下げ、残りは朝に内分泌内科へ",-1,"心拍数は下がるが、ホルモンの合成と放出を止めていない。"],
+["抗甲状腺薬だけを通常量で再開する",-1,"量が足りず、放出も抑えられない。大量の抗甲状腺薬に無機ヨウ素とステロイドを併せる。"],
+["アスピリンで解熱し、抗菌薬を広域に変える",-2,"アスピリンは遊離ホルモンを増やす。解熱はアセトアミノフェンと冷却で。"]]}]},
+{id:'x_adrenal',ex:true,w:'6階西',n:'柴田',p:'68歳女性　関節リウマチでプレドニゾロン10mgを長期内服。胃腸炎で入院し、2日前から内服できていない',pre:'血圧が76/40で、ぐったりしています',txt:'吐き気とお腹の痛みを訴えています。熱は37.4℃です。',v:'BP 76/40　HR 112　SpO2 97%　血糖 58　Na 126　K 5.4',lv:1,max:15,late:'輸液だけでは血圧が戻らず、意識が落ちた。',o:[
+['細胞外液を全開で始めてもらい、すぐ行く','go',20,3,'ステロイドを長く飲んでいた人の中断に、低血圧・低血糖・低Na・高Kがそろった。副腎クリーゼ。輸液とヒドロコルチゾンを急ぐ。'],
+['昇圧薬を始めてもらい、すぐ行く','go',20,0,'行くのは正しいが、副腎クリーゼは昇圧薬が効きにくい。まず輸液、そしてステロイド。'],
+['ブドウ糖を静注してもらい、血糖を再検してもらう','tel',2,-2,'低血糖への対応は必要だが、ショックがある。'],
+['制吐薬を使ってもらい、朝に内服を再開する','def',1,-4,'朝まで待てない。']],
+f:[{q:'輸液に加えて、すぐ使う薬は？',o:[
+['ヒドロコルチゾン100mgを静注',2,'副腎クリーゼは、検査の結果を待たずにヒドロコルチゾン。'],
+['プレドニゾロン10mgを内服で再開',-1,'量が足りず、吐いていて吸収も当てにならない。'],
+['デキサメタゾンを少量静注し、迅速ACTH試験の結果を待つ',-1,'長期内服の中断という病歴で診断はつく。試験を待たない。'],
+['ノルアドレナリンを始め、ステロイドは反応を見てから',-2,'ステロイドなしでは昇圧薬が効きにくい。']]}]},
+{id:'x_wernicke',ex:true,w:'4階西',n:'大野',p:'58歳男性　大酒家、食事がとれず入院。ブドウ糖入りの点滴を3日間',pre:'ぼんやりして、ふらついて歩けません',txt:'目の動きがおかしい気がします。物が二重に見えると言っています。',v:'BP 118/70　HR 98　BT 36.4　血糖 112',lv:2,max:30,late:'意識がさらに悪くなり、健忘が残った。',o:[
+['診に行き、目の動きと歩き方を確かめる','go',20,3,'低栄養の大酒家に、ブドウ糖だけを入れ続けた。意識障害・眼球運動障害・失調はウェルニッケ脳症。'],
+['アルコール離脱として、ベンゾジアゼピンを使ってもらう','tel',2,-2,'離脱は頻脈・発汗・振戦が主体。目の症状と失調は説明できない。'],
+['頭部CTをとってもらい、結果を見て判断する','tel',3,-1,'脳卒中の除外は大事だが、CTでは診断できず、治療が遅れる。'],
+['転ばないよう見守ってもらい、朝に脳神経内科へ相談','def',1,-3,'遅れると健忘が残る。']],
+f:[{q:'治療は？',o:[
+['ビタミンB1を大量に静注',2,'疑った時点で、検査を待たずにB1を大量に（1回500mgを1日3回など）。ブドウ糖より先に。'],
+['ビタミンB1を通常量、内服で',-1,'吸収が悪く、量も足りない。'],
+['ビタミンB12を筋注',-2,'別の病気の治療。'],
+['血中のB1濃度を測り、低ければ補充',-2,'結果を待つ間に元に戻らなくなる。']]}]},
+{id:'x_sma',ex:true,w:'5階西',n:'西村',p:'79歳女性　心房細動（抗凝固薬は手術前で休薬中）、白内障手術のため入院',pre:'急にお腹がすごく痛いそうです',txt:'のたうち回っています。でも、お腹を押しても柔らかくて、あまり痛がりません。',v:'BP 148/86　HR 118(不整)　SpO2 97%　BT 36.6',lv:1,max:20,late:'腸の壊死が進み、広い範囲の切除が必要になった。',o:[
+['痛みの場所と経過を聞いてもらい、すぐ行く','go',20,3,'心房細動に、突然の激しい腹痛と乏しい所見。上腸間膜動脈の塞栓を考える。'],
+['鎮痙薬を使ってもらい、30分後に様子を聞く','tel',2,-3,'痛みの強さと所見の乏しさのずれが、いちばん危ないサイン。'],
+['腹部X線をとってもらい、異常がなければ様子を見る','tel',3,-2,'早い時期のX線は正常。'],
+['浣腸をして、便が出るか見てもらう','tel',2,-3,'腸の血流が止まっている。']],
+f:[{q:'診断のための検査は？',o:[
+['造影CT',2,'動脈相を含む造影CTで血管の閉塞を見る。腎機能を気にして遅らせない。同時に外科と放射線科へ連絡する。'],
+['単純CT',-1,'血管の閉塞はわからない。'],
+['腹部エコー',-1,'腸のガスで見えないことが多い。'],
+['乳酸値が上がるのを確かめてから、造影CT',-2,'乳酸が上がるのは壊死が進んでから。']]}]},
+{id:'x_last',ex:true,w:'3階東',n:'原田',p:'70歳女性　体重42kg。人工膝関節置換術後、病棟で大腿神経ブロックを追加した直後',pre:'口のまわりがしびれて、耳鳴りがするそうです',txt:'ブロックをした先生は手術室に戻りました。少し興奮しています。',v:'BP 162/94　HR 108　SpO2 98%',lv:1,max:10,late:'けいれんし、続いて心室性不整脈が出た。',o:[
+['酸素を始めてもらい、すぐ行く','go',20,3,'ブロック直後の、口のまわりのしびれ・耳鳴り・興奮は、局所麻酔薬中毒の始まり。けいれんと循環虚脱に進む。'],
+['不安が強そうなので、抗不安薬を使ってもらう','tel',1,-2,'原因を見誤っている。診察と準備が必要。'],
+['しびれはブロックが効いているためなので、様子を見てもらう','tel',1,-4,'太もものブロックで口はしびれない。'],
+['血圧が高いので、降圧薬を使ってもらう','tel',2,-3,'このあと循環虚脱に進みうる。']],
+f:[{q:'到着直後に全身けいれん。気道確保とベンゾジアゼピンに加えて、用意する薬は？',o:[
+['20%脂肪乳剤',2,'局所麻酔薬中毒には脂肪乳剤（1.5mL/kgを急速に投与し、続いて持続）。'],
+['リドカイン',-2,'局所麻酔薬そのもの。不整脈が出ても使わない。'],
+['プロポフォールの持続',-1,'脂肪乳剤の代わりにはならず、循環を抑える。'],
+['フェニトイン',-1,'ナトリウムチャネルを抑えて、悪化させる。']]}]},
+{id:'x_tls',ex:true,w:'7階西',n:'藤田',p:'52歳男性　バーキットリンパ腫、昨日から化学療法を開始',pre:'尿が出なくなって、手がつると言っています',txt:'夕方の採血の結果が出ました。',v:'K 6.8　P 9.2　Ca 6.1　尿酸 14.8　Cr 3.1（昨日 0.9）',lv:1,max:15,late:'心室頻拍が出た。',o:[
+['12誘導心電図をとってもらい、すぐ行く','go',20,3,'腫瘍崩壊症候群。高K・高P・低Ca・高尿酸・急性腎障害。まず高Kの緊急対応。'],
+['手がつるので、カルシウム製剤を点滴してもらう','tel',2,-1,'高Pのときにカルシウムを入れると、リン酸カルシウムが沈着する。使うのは心電図変化や強い症状があるとき。診察が必要。'],
+['利尿薬を使ってもらい、尿が出るか見る','tel',2,-2,'尿が出ないのは腎障害のため。高Kが待てない。'],
+['輸液を増やしてもらい、朝に再検','def',1,-3,'K 6.8は待てない。']],
+f:[{q:'高Kの緊急対応をしました。尿は出ないままです。次は？',o:[
+['透析を腎臓内科に相談',2,'尿が出ない腫瘍崩壊症候群の高K・高Pは、透析でないと体の外に出せない。'],
+['ラスブリカーゼを使って経過を見る',-1,'尿酸は下がるが、KとPは下がらない。'],
+['アロプリノールを増量',-1,'すでにできた尿酸は下がらない。'],
+['炭酸水素ナトリウムで尿をアルカリにする',-1,'リン酸カルシウムが沈着しやすくなる。勧められていない。']]}]},
+{id:'x_fat',ex:true,w:'3階東',n:'伊藤',p:'24歳男性　交通事故で大腿骨骨幹部骨折、明日手術の予定（牽引中）',pre:'息が苦しいと言って、つじつまの合わないことを話します',txt:'けがから36時間です。胸とわきの下に、赤い点々が出ています。',v:'BP 122/70　HR 124　SpO2 87%(室内気)　RR 32　BT 38.2',lv:1,max:15,late:'低酸素が進み、気管挿管が必要になった。',o:[
+['酸素を始めてもらい、すぐ行く','go',20,3,'長い骨の骨折から1〜3日後の、呼吸不全・意識の変化・点状出血。脂肪塞栓症候群。'],
+['落ち着かないので鎮静薬を使ってもらい、すぐ行く','go',20,-1,'行くのは正しいが、不穏の原因は低酸素。鎮静で呼吸が止まる。'],
+['鎮痛薬のせいかもしれないので、減らして様子を見る','tel',2,-3,'SpO2 87%と点状出血は説明できない。'],
+['抗菌薬を始めてもらい、朝に胸部X線をとる','def',2,-3,'肺炎と決めつけない。朝まで待てない。']],
+f:[{q:'治療の中心は？',o:[
+['酸素と呼吸の管理',2,'特別な薬はなく、支える治療が中心。必要なら人工呼吸。骨折を早めに固定することが予防になる。'],
+['ヘパリンで抗凝固',-1,'血栓ではないので効かず、外傷後は出血する。'],
+['血栓溶解療法',-2,'血栓ではない。出血の危険。'],
+['大量のステロイド',-1,'効果ははっきりしていない。']]}]},
+{id:'x_air',ex:true,w:'7階東',n:'村田',p:'66歳男性　内頸静脈の中心静脈カテーテルを、座ったまま抜いた直後',pre:'抜いたとたんに、息が苦しいと言って倒れました',txt:'刺入部はガーゼで押さえています。顔色が真っ青です。',v:'BP 78/46　HR 136　SpO2 82%',lv:1,max:6,late:'心停止した。',o:[
+['頭を低くして左を下に寝かせてもらい、すぐ行く','go',20,3,'座ったまま抜いた直後の虚脱は空気塞栓。左側臥位・頭低位で、空気を右室の出口から遠ざける。孔は密閉し、酸素は高濃度で。'],
+['頭を高くして酸素を始めてもらい、すぐ行く','go',20,-1,'行くのは正しいが、頭を高くすると空気がさらに入り、肺動脈へ流れる。'],
+['迷走神経反射として、足を上げて様子を見てもらう','tel',1,-3,'SpO2 82%は反射では説明できない。'],
+['胸部X線をとってもらい、気胸がないか見る','tel',2,-3,'待つ間に心停止する。']]},
+{id:'sah',w:'5階東',n:'横山',p:'49歳女性　高血圧、腎盂腎炎で入院中',pre:'突然、頭がものすごく痛いと言って吐きました',txt:'「バットで殴られたみたい」と言っています。首の後ろも痛いそうです。',v:'BP 196/108　HR 64　SpO2 97%　JCS 1',lv:1,max:15,late:'意識レベルが急に下がった（再出血）。',o:[
+['暗くして静かに寝かせてもらい、すぐ行く','go',20,3,'突然の、人生最悪の頭痛はくも膜下出血を考える。刺激を避け、頭部CTへ。再出血を防ぐため、鎮痛と降圧を急ぐ。'],
+['鎮痛薬と制吐薬を使ってもらい、30分後に様子を聞く','tel',2,-3,'突然発症の激しい頭痛を、電話で済ませない。'],
+['血圧が高いので、ニカルジピンを始めてもらい、落ち着いたら行く','tel',3,-1,'降圧は必要になるが、診察と頭部CTを遅らせない。'],
+['頭部CTを朝いちばんに予約する','def',1,-4,'再出血は発症から数時間に多い。']],
+f:[{q:'頭部CTで、くも膜下出血。脳神経外科に連絡しました。待つ間にすることは？',o:[
+['鎮痛・鎮静と降圧',2,'再出血の予防が最優先。痛みと興奮を抑え、血圧を下げる。'],
+['腰椎穿刺で髄液を確かめる',-2,'CTで診断がついている。穿刺は再出血や脳ヘルニアの危険。'],
+['頭を高くして、積極的に体を動かす',-1,'安静にする。刺激は再出血の誘因。'],
+['抗血小板薬を内服させる',-2,'出血を悪化させる。']]}]},
+{id:'hypocoma',w:'6階西',n:'木下',p:'77歳女性　2型糖尿病でSU薬内服、食事がとれていなかった',pre:'呼びかけても起きません。血糖が28です',txt:'いびきのような呼吸をしています。点滴は入っています。',v:'BP 148/82　HR 104　SpO2 93%　血糖 28 mg/dL',lv:1,max:10,late:'低血糖が長引き、けいれんを起こした。',o:[
+['50%ブドウ糖を静注してもらい、すぐ行く','go',20,3,'意識のない低血糖は、すぐブドウ糖を静注する。SU薬による低血糖は長引くので、ブドウ糖の持続と頻回の測定が要る。'],
+['ブドウ糖を口に入れてもらい、15分後に再検してもらう','tel',2,-3,'意識がない人に飲ませると誤嚥する。'],
+['酸素を始めてもらい、頭部CTを予約する','tel',3,-2,'血糖28が原因。まずブドウ糖。'],
+['ブドウ糖入りの点滴に替えてもらい、1時間後に再検する','tel',2,-1,'維持液の糖では足りない。50%ブドウ糖の静注を。']]},
+{id:'angio',w:'6階東',n:'今井',p:'63歳男性　高血圧、3日前からACE阻害薬を開始',pre:'唇と舌が腫れて、声がこもっています',txt:'かゆみや発疹はないです。つばが飲み込みにくいそうです。',v:'BP 142/86　HR 98　SpO2 96%　RR 22',lv:1,max:10,late:'喉が腫れて息ができなくなり、緊急の気道確保が必要になった。',o:[
+['体を起こしてもらい、気道確保の準備を頼んで、すぐ行く','go',20,3,'ACE阻害薬による血管性浮腫。声の変化と飲み込みにくさは、喉まで腫れているサイン。気道の確保が最優先。'],
+['抗ヒスタミン薬を使ってもらい、1時間後に様子を聞く','tel',2,-3,'このタイプの浮腫には効きにくい。気道が塞がる前に診る。'],
+['ステロイドを点滴してもらい、すぐ行く','go',20,0,'行くのは正しいが、ステロイドの効果は当てにならない。先に頼むのは気道確保の準備。'],
+['口の中を冷やしてもらい、朝に耳鼻科へ相談','def',1,-4,'数時間で気道が塞がりうる。']]},
+{id:'status',w:'8階西',n:'松田',p:'56歳男性　脳腫瘍の術後7日目、抗てんかん薬を内服中',pre:'全身のけいれんが、5分たっても止まりません',txt:'顔色が悪くなってきました。点滴は入っています。',v:'SpO2 86%　HR 138　BP 178/100',lv:1,max:10,late:'けいれんが30分以上続いた。',o:[
+['酸素と体の向きを指示してジアゼパムを用意してもらい、すぐ行く','go',20,3,'5分以上続くけいれんは、てんかん重積として止めにいく。第一選択はベンゾジアゼピンの静注。血糖も測る。'],
+['抗てんかん薬の内服を追加してもらう','tel',1,-4,'けいれん中は飲めない。'],
+['もう5分待って、止まらなければ連絡してもらう','tel',1,-3,'5分を超えたら自然には止まりにくい。'],
+['頭部CTをとってもらい、結果を見て判断する','tel',3,-3,'けいれんを止めるのが先。']],
+f:[{q:'ジアゼパムを2回使っても止まりません。次の薬は？',o:[
+['ホスフェニトインまたはレベチラセタムを静注',2,'ベンゾジアゼピンで止まらなければ、第二段階の抗てんかん薬へ。'],
+['ジアゼパムを3回目、4回目と繰り返す',-1,'呼吸抑制が強くなる。次の段階へ進む。'],
+['フェニトインを急速に静注',-1,'急速静注は血圧低下と不整脈を起こす。速度を守る。'],
+['筋弛緩薬でけいれんを止める',-2,'見かけが止まるだけで、脳の発作は続く。']]}]},
+{id:'hemopt',w:'7階東',n:'中野',p:'68歳男性　右肺の肺癌、放射線治療中',pre:'血をコップ1杯くらい吐きました',txt:'咳と一緒に、真っ赤な血が出ています。まだ出そうです。',v:'BP 132/78　HR 116　SpO2 89%(鼻カニュラ2L)　RR 28',lv:1,max:10,late:'血が気道に詰まり、SpO2がさらに下がった。',o:[
+['右を下にして寝かせてもらい、すぐ行く','go',20,3,'大量喀血でいちばん怖いのは窒息。出血している側を下にして、健康な肺に血が流れ込まないようにする。'],
+['座らせて、鎮咳薬を使ってもらう','tel',2,-2,'咳を止めすぎると血が出せない。診察も必要。'],
+['左を下にして寝かせてもらい、すぐ行く','go',20,-1,'行くのは正しいが、向きが逆。健康な左肺に血が流れ込む。'],
+['止血薬を点滴してもらい、30分後に量を聞く','tel',2,-3,'待つ間に窒息する。']]},
+{id:'tampo',w:'4階東',n:'金子',p:'74歳女性　今日の午後にペースメーカーを植え込んだ',pre:'血圧が下がって、息が苦しいそうです',txt:'首の血管が張っています。手足が冷たいです。',v:'BP 82/60　HR 118　SpO2 95%　RR 26',lv:1,max:10,late:'血圧がさらに下がり、意識がなくなった。',o:[
+['循環器内科に連絡してもらい、すぐ行く','go',25,3,'リード留置後の低血圧・頸静脈の怒張・小さい脈圧は、心タンポナーデを考える。心エコーで確かめ、心嚢ドレナージ。'],
+['細胞外液を全開にしてもらい、30分後に血圧を聞く','tel',2,-2,'輸液は時間稼ぎにはなるが、原因を解かないと戻らない。'],
+['利尿薬を使ってもらう','tel',1,-4,'心不全と決めつけない。前負荷を下げると急に悪くなる。'],
+['胸部X線をとってもらってから、診に行く','go',30,-1,'行くのは正しいが、X線ではわからず、待つ間に悪化する。']]},
+{id:'nf',w:'3階東',n:'原田',p:'61歳男性　糖尿病、右下腿の蜂窩織炎で昨日入院',pre:'足の痛みがどんどん強くなっています',txt:'赤いところの外まで痛がります。紫色の水ぶくれが出てきました。',v:'BP 96/58　HR 124　BT 39.2',lv:2,max:30,late:'ショックが進み、切断を考える範囲まで広がった。',o:[
+['診に行き、皮膚の色と痛みの範囲を確かめる','go',20,3,'見た目に合わない強い痛み、紫色の水疱、頻脈と低血圧。壊死性軟部組織感染を考え、外科にすぐ相談する。治療は切開とデブリードマン。'],
+['鎮痛薬を増やしてもらい、朝に皮膚科へ相談','def',2,-3,'数時間で広がる。'],
+['抗菌薬を広域のものに変えてもらう','tel',2,-1,'抗菌薬は必要だが、それだけでは治らない。外科的な処置が要る。'],
+['足を上げて冷やしてもらい、2時間後に範囲を聞く','tel',1,-3,'待つ間に壊死が広がる。']]},
+{id:'compart',w:'3階西',n:'三浦',p:'19歳男性　脛骨骨折、今日ギプス固定',pre:'足がすごく痛くて、痛み止めが効きません',txt:'足の指がしびれると言っています。指を動かすと痛がります。',v:'BP 138/80　HR 108',lv:2,max:30,late:'しびれが麻痺に変わり、筋肉の壊死が始まった。',o:[
+['診に行き、ギプスを割る準備をしてもらう','go',20,3,'鎮痛薬が効かない痛み、しびれ、指を伸ばしたときの痛みはコンパートメント症候群。まずギプスや包帯をゆるめ、整形外科へ。'],
+['足を高く上げて、鎮痛薬を追加してもらう','tel',2,-2,'心臓より高く上げると血流がさらに減る。痛みを隠すだけになる。'],
+['足先の脈が触れるなら、朝まで様子を見る','def',1,-3,'脈は最後まで触れる。脈があっても否定できない。'],
+['冷やしてもらい、1時間後にもう一度聞く','tel',1,-2,'数時間で筋肉が壊死する。']]},
+{id:'hypercap',w:'7階西',n:'安藤',p:'79歳男性　COPD、肺炎で入院。夕方、SpO2が低くて酸素を5Lに上げた',pre:'いびきをかいて、呼んでも起きません',txt:'SpO2は99%あります。顔が赤くて、汗をかいています。',v:'BP 156/84　HR 104　SpO2 99%(マスク5L)　RR 10',lv:2,max:20,late:'呼吸がさらに弱くなり、気管挿管が必要になった。',o:[
+['酸素を下げてもらい、診に行く','go',20,3,'COPDに酸素を多く流したあとの意識障害は、CO2ナルコーシス。目標のSpO2は88〜92%。血液ガスを確かめ、NPPVを考える。'],
+['SpO2がよいので、そのまま朝まで寝かせておく','def',1,-4,'SpO2 99%は安心材料にならない。呼吸数10・意識障害は危険。'],
+['酸素を止めてもらい、30分後に聞く','tel',1,-2,'急に止めると低酸素になる。下げるのは少しずつ。診察も必要。'],
+['睡眠薬の影響を考えて、頭部CTを予約する','tel',3,-2,'経過からCO2の貯留を先に考える。']]},
+{id:'glaucoma',w:'5階西',n:'久保',p:'71歳女性　今日、内視鏡検査で鎮痙薬（抗コリン薬）を使った',pre:'頭が痛くて吐いています。右目も痛いそうです',txt:'右目が赤くて、かすんで見えないと言っています。',v:'BP 168/92　HR 88',lv:2,max:60,late:'眼圧が高いまま時間がたち、視力が戻りにくくなった。',o:[
+['診に行き、目の赤みと瞳孔を確かめる','go',15,3,'抗コリン薬のあとの、目の痛み・充血・かすみ・頭痛・嘔吐は急性緑内障発作。瞳孔が中くらいに開いて動かない。眼科に夜間でも連絡する。'],
+['頭痛薬と制吐薬を使ってもらい、朝に様子を聞く','def',2,-3,'目の症状を見落とさない。'],
+['片頭痛として、トリプタンを使ってもらう','tel',2,-2,'目の充血と視力低下は説明できない。'],
+['血圧が高いので、降圧薬を使ってもらう','tel',2,-2,'血圧は痛みで上がっている。']]},
+{id:'torsion',w:'小児病棟',n:'堀',p:'12歳男児　喘息で入院中',pre:'急にお腹の下のほうが痛いと言って、吐きました',txt:'よく聞いたら、左の陰嚢が痛いそうです。恥ずかしがって言わなかったみたいです。',v:'HR 118　BP 118/70　BT 36.8',lv:2,max:30,late:'時間がたち、精巣を残せなくなった。',o:[
+['診に行き、陰嚢を診察する','go',15,3,'思春期の突然の陰嚢痛と嘔吐は精巣捻転。発症から6時間が目安。泌尿器科にすぐ連絡する。'],
+['胃腸炎として、制吐薬を使ってもらう','tel',2,-3,'腹痛の訴えだけで判断しない。'],
+['冷やしてもらい、朝に泌尿器科へ相談','def',1,-4,'朝では間に合わない。'],
+['尿検査を出してもらい、結果を見て判断する','tel',3,-2,'検査を待つ時間がない。']]},
+{id:'intuss',w:'小児病棟',n:'森',p:'11か月男児　胃腸炎で入院',pre:'急に激しく泣いて、少しすると静かになる、を繰り返しています',txt:'泣くとき足を縮めます。吐いて、顔色も悪いです。',v:'HR 150　SpO2 98%　BT 37.4',lv:2,max:30,late:'血便が出て、ぐったりしてきた。',o:[
+['診に行き、お腹を触って腹部エコーをする','go',20,3,'15〜20分おきの激しい啼泣と嘔吐は腸重積。血便は遅れて出る。エコーで確かめ、整復へ。'],
+['胃腸炎の痛みとして、様子を見てもらう','tel',1,-3,'泣き方の周期性が手がかり。'],
+['浣腸をして、便の色を見てもらう','tel',2,-1,'血便の確認にはなるが、診断にはエコーが要る。診察を。'],
+['解熱鎮痛薬の坐薬を使ってもらう','tel',1,-2,'原因を確かめていない。']]},
+{id:'nms',w:'4階西',n:'大野',p:'46歳男性　統合失調症、肺炎で入院。3日前に抗精神病薬を増量',pre:'熱が39.8℃で、体がこわばっています',txt:'汗びっしょりで、ぼんやりしています。手足を曲げようとすると固いです。',v:'BP 172/98　HR 128　BT 39.8　CK 8,400',lv:2,max:30,late:'腎障害が進み、尿が出なくなった。',o:[
+['抗精神病薬を止めてもらい、診に行く','go',20,3,'抗精神病薬の増量後の、高熱・筋強剛・意識の変化・高CK。悪性症候群。原因薬の中止、冷却、十分な輸液。ダントロレンを考える。'],
+['肺炎の悪化として、抗菌薬を変えてもらう','tel',2,-2,'筋強剛と高CKは説明できない。'],
+['落ち着かないので、抗精神病薬を追加してもらう','tel',1,-4,'原因薬を増やすことになる。'],
+['解熱薬を使ってもらい、1時間後に体温を聞く','tel',1,-2,'解熱薬は効きにくい。原因薬の中止と冷却・輸液を。']]},
+{id:'peg',w:'8階東',n:'岡本',p:'83歳男性　胃瘻で栄養中（造設から半年）',pre:'胃瘻のチューブが抜けてしまいました',txt:'体の向きを変えたときに抜けたようです。出血はありません。',v:'BP 124/70　HR 78',lv:3,max:90,late:'瘻孔が縮んで、チューブを入れ直せなくなった。',o:[
+['診に行き、細いカテーテルを入れて孔を保つ','go',15,3,'胃瘻の孔は数時間で縮む。造設から時間がたっていれば、尿道カテーテルなどを入れて孔を保ち、朝に入れ替える。'],
+['ガーゼを当ててもらい、朝に入れ直す','def',1,-2,'朝には孔がふさがっている。'],
+['抜けたチューブを、看護師にそのまま戻してもらう','tel',1,-2,'腹腔内に入る危険がある。医師が確かめて入れる。'],
+['今夜の栄養は中止にして、点滴に替える','tel',2,-1,'栄養の中止は必要だが、孔を保つ処置が抜けている。']]},
+{id:'highk',w:'6階東',n:'石井',p:'72歳男性　CKD G3、ARB内服中',pre:'夕方の採血で、カリウムが5.7でした',txt:'症状はないです。採血のとき、時間がかかったと聞いています。',v:'BP 134/78　HR 72　SpO2 97%',lv:3,max:90,o:[
+['12誘導心電図をとってもらい、変化がなければ朝に再検する','tel',3,3,'5台後半で症状も心電図変化もなければ、急がない。採血に手間取ったなら溶血による見かけの高値も考える。ARBは朝に相談。'],
+['グルコン酸カルシウムを静注してもらう','tel',2,-1,'心電図変化がなければ要らない。'],
+['GI療法を始めてもらい、1時間ごとに血糖を測る','tel',3,-1,'この値で症状がなければ過剰。低血糖の危険もある。'],
+['診に行く','go',15,1,'丁寧だが、心電図を確かめてもらえば足りることが多い。']]},
+{id:'anemia',w:'5階東',n:'青木',p:'69歳女性　慢性腎臓病の貧血で通院中、肺炎で入院',pre:'夕方の採血で、ヘモグロビンが6.8でした',txt:'先週は7.2でした。黒い便や出血はないそうです。本人は眠っています。',v:'BP 122/70　HR 84　SpO2 97%',lv:3,max:120,o:[
+['息切れ・胸の症状・便の色を聞いてもらい、変わりなければ朝に相談する','tel',3,3,'ゆっくり進んだ貧血でバイタルが安定していれば、夜間に急いで輸血する必要はない。出血の兆しと心臓の症状だけ確かめる。'],
+['赤血球を2単位、すぐ輸血する','go',25,-1,'急な出血や症状がなければ、夜間の緊急輸血は要らない。朝に主治医と決める。'],
+['鉄剤を静注してもらう','tel',2,-1,'腎性貧血が主体。夜間に始める治療ではない。'],
+['起こして、もう一度採血してもらう','tel',2,-1,'先週と大きく変わっていない。再検の意味は薄い。']]},
+{id:'cough',w:'5階西',n:'西村',p:'44歳男性　肺炎、抗菌薬で解熱してきた',pre:'咳がひどくて眠れないそうです',txt:'痰はあまり出ないそうです。息苦しさはないと言っています。',v:'BP 118/72　HR 82　SpO2 97%　RR 16',lv:4,max:999,o:[
+['息苦しさとSpO2を確かめてもらい、指示簿の鎮咳薬を使う','tel',2,3,'呼吸の状態がよければ、鎮咳薬で休んでもらってよい。'],
+['胸部X線をとる','go',20,-1,'呼吸状態がよく、解熱もしている。夜間には要らない。'],
+['睡眠薬を使ってもらう','tel',2,-1,'眠れない原因は咳。まず咳を抑える。'],
+['朝まで我慢してもらう','def',1,-1,'その場で楽にできる。']]},
+{id:'phleb',w:'6階西',n:'柴田',p:'58歳女性　胆嚢炎、末梢から抗菌薬を点滴中',pre:'点滴の入っているところが、赤く腫れて痛いそうです',txt:'血管に沿って赤くなっています。熱はありません。次の抗菌薬は朝6時です。',v:'BP 120/72　HR 76　BT 36.7',lv:4,max:999,o:[
+['その点滴は抜いてもらい、朝の投与までに入れ直す','tel',2,3,'静脈炎。抜いて冷やし、別の場所に入れ直す。次の投与まで時間があれば急がない。'],
+['痛み止めを使って、そのまま使い続ける','tel',1,-2,'炎症が進み、血栓や感染のもとになる。'],
+['抗菌薬を広域のものに変える','tel',2,-2,'点滴による静脈炎で、感染の悪化ではない。'],
+['すぐ入れ直しに行く','go',15,1,'誤りではないが、急ぐコールがあればそちらが先。']]},
+{id:'npo',w:'4階西',n:'関',p:'65歳男性　明日の朝、全身麻酔で手術',pre:'お腹がすいて眠れない、何か食べたいと言っています',txt:'21時から絶食の指示です。水は飲んでいます。',v:'BP 126/74　HR 70',lv:4,max:999,o:[
+['絶食の理由を説明してもらい、水分は指示の時刻まで飲んでよいと伝える','tel',2,3,'全身麻酔の前の絶食は誤嚥を防ぐため。水は指示された時刻まで飲める。'],
+['少しなら、とゼリーを許可する','tel',1,-3,'麻酔のときの誤嚥につながる。手術が延期になる。'],
+['睡眠薬を使ってもらう','tel',2,-1,'まず理由を説明する。術前の薬は麻酔科の指示に合わせる。'],
+['診に行って説明する','go',15,0,'悪くはないが、電話で足りる。']]},
+{id:'pedvomit',w:'小児病棟',n:'森',p:'4歳女児　胃腸炎で入院、点滴は夕方に抜けた',pre:'また吐きました。点滴を入れ直しますか',txt:'今日3回目です。顔色はよくて、おもちゃで遊んでいます。おしっこも出ています。',v:'HR 110　BT 37.6　体重は入院時と変わらず',lv:4,max:999,o:[
+['経口補水液を、スプーン1杯ずつ数分おきに飲ませてもらう','tel',2,3,'活気があり尿も出ていれば、軽い脱水まで。少量ずつ頻回の経口補水がまず試す治療。飲めない・ぐったり・尿が出ないなら連絡してもらう。'],
+['すぐ点滴を入れ直しに行く','go',20,0,'誤りではないが、この状態なら経口補水を先に試せる。'],
+['制吐薬の坐薬を使い、朝まで飲ませない','tel',1,-2,'飲ませないと脱水が進む。'],
+['好きなジュースを好きなだけ飲ませてもらう','tel',1,-2,'一度に多く飲むと吐く。糖分の多い飲み物は下痢を悪くする。']]},
+{id:'x_methb',ex:true,w:'7階西',n:'藤田',p:'54歳男性　気管支鏡検査で、のどに局所麻酔薬のスプレーを繰り返し使った',pre:'唇が紫色で、SpO2が85%から上がりません',txt:'酸素を10Lにしても85%のままです。本人はそこまで苦しそうではありません。',v:'BP 128/76　HR 108　SpO2 85%(リザーバー10L)　RR 22',lv:1,max:15,late:'意識がぼんやりしてきた。',o:[
+['酸素を続けてもらい、すぐ行く','go',20,3,'酸素を増やしても上がらないSpO2 85%前後と、局所麻酔薬の使用歴。メトヘモグロビン血症を考える。'],
+['気胸を疑って、胸部X線をとってもらってから行く','go',25,0,'行くのは正しく、気胸の除外も要る。ただ、酸素に反応しない85%という数字が手がかり。'],
+['機械の故障を考えて、別の指で測り直してもらう','tel',1,-2,'チアノーゼがある。測り直しで済ませない。'],
+['気管支拡張薬を吸入してもらう','tel',2,-2,'気道の病気では、酸素にある程度は反応する。']],
+f:[{q:'血液ガス：PaO2 280、SaO2（計算値）99%。採った血は、チョコレート色です。治療は？',o:[
+['メチレンブルーを静注',2,'PaO2は高いのにSpO2が低い「飽和度のずれ」と、チョコレート色の血。メトヘモグロビン血症の治療はメチレンブルー。'],
+['気管挿管して、酸素100%で換気',-1,'PaO2はすでに十分高い。酸素を運べないことが問題。'],
+['赤血球を輸血',-1,'重症でメチレンブルーが使えないときの手段。'],
+['ヒドロキソコバラミンを静注',-2,'シアン中毒の薬。']]}]},
+{id:'x_ss',ex:true,w:'5階東',n:'横山',p:'37歳女性　うつ病でSSRIを内服中。MRSA感染症に、昨日からリネゾリドを開始',pre:'熱が39.4℃で、手足がぴくぴく動いています',txt:'落ち着かず、汗びっしょりです。下痢もしています。',v:'BP 168/96　HR 132　BT 39.4　瞳孔は開いている',lv:1,max:20,late:'体温が41℃を超え、けいれんを起こした。',o:[
+['リネゾリドとSSRIを止めてもらい、すぐ行く','go',20,3,'SSRIにリネゾリド（MAO阻害作用がある）が加わった。高熱、ミオクローヌス、発汗、下痢、散瞳はセロトニン症候群。'],
+['感染の悪化として、解熱薬と血培を指示する','tel',3,-2,'ぴくつき・散瞳・下痢は感染では説明しにくい。薬の組み合わせに気づく。'],
+['不穏に、ハロペリドールを使ってもらう','tel',2,-2,'体温の調節を乱し、悪性症候群との区別も難しくする。使うならベンゾジアゼピン。'],
+['体を冷やしてもらい、1時間後に体温を聞く','tel',1,-2,'冷却は必要だが、原因の薬を止めないと進む。']],
+f:[{q:'悪性症候群と区別する手がかりは？',o:[
+['腱反射の亢進とクローヌス',2,'セロトニン症候群は、数時間〜1日で起こり、腱反射亢進・クローヌス（とくに下肢）が目立つ。悪性症候群は数日かけて起こり、鉛管のような筋強剛と反射の低下。'],
+['体温の高さ',-1,'どちらも高熱になる。'],
+['CKの上昇',-1,'どちらでも上がる。'],
+['頻脈と血圧の変動',-1,'どちらにもある。']]}]},
+{id:'x_cauda',ex:true,w:'3階西',n:'上田',p:'52歳男性　腰椎椎間板ヘルニアで入院、明後日に手術の予定',pre:'尿が出ないので、導尿してもらえますか',txt:'腰の痛みは今夜のほうが強いそうです。お尻のあたりがしびれると言っています。',v:'BP 136/82　HR 86',lv:1,max:30,late:'排尿の障害と足の麻痺が、手術をしても残った。',o:[
+['診に行き、お尻のまわりの感覚と足の力を確かめる','go',20,3,'腰痛に、尿閉とお尻のまわり（サドル型）のしびれ。馬尾症候群。緊急MRIと、整形外科への連絡。手術は早いほどよい。'],
+['導尿してもらい、朝に主治医へ伝える','def',2,-3,'尿は出せても、原因の圧迫は進む。'],
+['鎮痛薬のせいかもしれないので、薬を変えて様子を見る','tel',2,-3,'しびれは説明できない。'],
+['診に行き、導尿して膀胱エコーで残尿を測る','go',15,0,'行くのは正しいが、尿閉の原因を探す診察が抜けている。']]},
+{id:'x_wpw',ex:true,w:'4階東',n:'平野',p:'28歳男性　虫垂炎の術後。若いころから、ときどき動悸があった',pre:'脈が220くらいで、ばらばらです',txt:'動悸がして、ふらふらすると言っています。モニターの波形は、幅が広かったり狭かったりします。',v:'BP 92/60　HR 220前後(不整)　SpO2 97%',lv:1,max:10,late:'心室細動に移行した。',o:[
+['除細動器を用意してもらい、すぐ行く','go',20,3,'とても速く、不規則で、QRSの幅が変わる頻拍。副伝導路（WPW症候群）のある心房細動を考える。'],
+['ベラパミルを静注してもらう','tel',2,-4,'房室結節を抑える薬は、副伝導路を通る興奮を増やして心室細動を起こす。禁忌。'],
+['アデノシンを急速に静注してもらう','tel',2,-3,'同じ理由で危険。'],
+['ランジオロールを少量から始めてもらい、すぐ行く','go',20,-1,'行くのは正しいが、β遮断薬も房室結節を抑える。避ける。']],
+f:[{q:'到着時も頻拍が続き、血圧は80台。どうする？',o:[
+['同期電気ショック',2,'不安定なら同期電気ショック。安定していれば、副伝導路を抑える薬（プロカインアミドなど）。'],
+['ジゴキシンを静注',-2,'房室結節を抑え、副伝導路の伝導を速める。'],
+['ジルチアゼムを静注',-2,'房室結節を抑える薬は禁忌。'],
+['迷走神経刺激を試す',-1,'効かず、時間を失う。']]}]}
+];
+const CODEO=[['すぐ駆けつけ、除細動器を持ってきてもらう','go',35,3,'当直医がまず向かう。質の高い胸骨圧迫を途切れさせない。'],['ほかの医師に任せて、今のコールを続ける','def',1,-4,'コードブルーには当直医が向かう。']];
+const CODES=[
+{id:'codeVF',code:true,w:'5階東',n:'当直看護師',p:'74歳男性　心不全で入院中',pre:'コードブルー！',txt:'巡視で反応がなく、呼吸もありません。胸骨圧迫を始めています！',v:'除細動器を準備中',lv:1,max:5,late:'到着が遅れた。',o:CODEO,
+f:[{q:"モニター波形は心室細動。最初にすることは？",o:[
+["電気ショックを行い、すぐ胸骨圧迫を再開",2,"VFは除細動が最優先。ショックの後はリズムを確認せず、すぐ胸骨圧迫を2分。"],
+["アドレナリン1mgを静注",-1,"ショック適応のリズムでは除細動が先。アドレナリンは2回目のショックの後から。"],
+["気管挿管を先に行う",-1,"除細動と胸骨圧迫を遅らせない。"],
+["アミオダロン300mgを静注",-1,"3回目のショックの後に考える薬。"]]},
+{q:"2分後もVF。2回目のショックのあとに使う薬は？",o:[
+["アドレナリン1mg",2,"VF/無脈性VTのアルゴリズムどおり。3回目のショック後もVFならアミオダロン300mg。"],
+["アミオダロン300mg",-1,"3回目のショックのあとで考える。"],
+["アトロピン1mg",-2,"心停止には推奨されない。"],
+["リドカイン",-1,"アミオダロンの代わりに使う薬。まずアドレナリン。"]]}]},
+{id:'codePEA',code:true,w:'3階西',n:'当直看護師',p:'70歳女性　胃切除術後2日目',pre:'コードブルー！',txt:'反応がなく、脈が触れません。胸骨圧迫を始めています！',v:'モニターには波形が出ている',lv:1,max:5,late:'到着が遅れた。',o:CODEO,
+f:[{q:"モニターは整った波形（HR 110）ですが、脈は触れません。対応は？",o:[
+["胸骨圧迫を続け、アドレナリン1mgを静注",2,"無脈性電気活動（PEA）。電気ショックの適応はない。CPRとアドレナリン、そして原因を探す。"],
+["電気ショックを行う",-2,"PEAと心静止はショックの適応ではない。"],
+["波形があるので、圧迫を止めて血圧を測る",-2,"脈が触れなければ心停止。"],
+["アトロピン1mgを静注",-1,"心停止には勧められていない。"]]},
+{q:"術後2日目のPEA。まず探す原因は？",o:[
+["出血と肺塞栓",2,"5H5Tで考える。術後は循環血液量の減少（出血）と肺塞栓が代表。エコーで腹腔内出血・右室の拡大・心嚢液を確かめる。"],
+["緊張性気胸と低体温",-1,"5H5Tには含まれるが、この経過でまず考えるのは出血と肺塞栓。"],
+["高カリウム血症と薬物中毒",-1,"5H5Tには含まれるが、この経過でまず考えるのは出血と肺塞栓。"],
+["心筋梗塞と心タンポナーデ",-1,"5H5Tには含まれるが、この経過でまず考えるのは出血と肺塞栓。"]]}]},
+{id:'codePed',code:true,w:'小児病棟',n:'当直看護師',p:'8か月男児　細気管支炎で入院',pre:'コードブルー！',txt:'顔色が真っ青で、心拍が40台です！',v:'バッグマスク換気を開始',lv:1,max:5,late:'到着が遅れた。',o:CODEO,
+f:[{q:"酸素とバッグマスク換気をしてもHR 45。手足は冷たく、脈は弱い。次は？",o:[
+["胸骨圧迫を始める",2,"小児は、十分な酸素化と換気をしてもHR 60未満で循環が悪ければ胸骨圧迫。原因の多くは低酸素。"],
+["アドレナリンを静注する",-1,"必要になるが、まず胸骨圧迫。"],
+["アトロピンを静注する",-1,"まず換気と胸骨圧迫。"],
+["換気を続けて、心拍が上がるのを待つ",-2,"HR 60未満で循環不良なら、圧迫を始める。"]]},
+{q:"2人で行うときの圧迫と換気の比と、薬剤は？",o:[
+["15:2、アドレナリン0.01mg/kg",2,"小児の2人法は15:2。アドレナリンは0.01mg/kgを3〜5分ごと。"],
+["30:2、アドレナリン0.01mg/kg",-1,"30:2は1人で行うとき。2人なら15:2。"],
+["15:2、アドレナリン0.1mg/kg",-1,"10倍の量。"],
+["3:1、アドレナリン0.01mg/kg",-1,"3:1は新生児の蘇生。"]]}]}];
+
+const NIGHTS=[
+{n:6,pairs:1,mul:1.6,code:0,lv1:1,line:[55,75,90],t:'1夜目',s:'はじめての当直',d:'コールは少なめ。急ぐ患者さんも少し待ってくれます。'},
+{n:8,pairs:2,mul:1.3,code:0,lv1:2,line:[52,72,88],t:'2夜目',s:'慣れてきた頃',d:'同時に鳴ることが増えてきます。'},
+{n:10,pairs:3,mul:1.1,code:0,lv1:4,line:[47,65,82],t:'3夜目',s:'金曜の夜',d:'急ぐコールと待てるコールが入り混じります。'},
+{n:12,pairs:4,mul:1.0,code:1,lv1:5,line:[42,60,76],t:'4夜目',s:'嵐の前',d:'コードブルーがかかることがあります。'},
+{n:14,pairs:5,mul:.85,code:2,lv1:7,line:[35,52,65],t:'5夜目',s:'全部鳴る夜',d:'休む暇はありません。コードブルーは2回。'},
+{extra:true,n:18,pairs:7,mul:.7,code:3,lv1:9,line:[35,47,58],t:'Extra Night',s:'年越し当直',d:''}];
+const BASE=NIGHTS.filter(n=>!n.extra);
+
+const $=id=>document.getElementById(id);
+const fmt=m=>{m=Math.floor(m)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TT={go:3,tel:1,def:-2};
+const RANKS=[[.85,'S','頼れる当直医。看護師さんが次も組みたいと言っています。'],[.65,'A','安定した当直。いくつか判断を見直すともっとよくなります。'],[.45,'B','なんとか朝を迎えました。解説を読み返しましょう。'],[-99,'C','ヒヤリとする夜でした。急ぐべきサインを復習しましょう。']];
+let S,actx=null,sound=true,timer=null,cur=null;
+let prog={un:1,best:{}};
+try{const p=JSON.parse(localStorage.getItem('tc_v3')||'null');if(p&&p.un)prog=p}catch(e){}
+const save=()=>{try{localStorage.setItem('tc_v3',JSON.stringify(prog))}catch(e){}};
+const byId=id=>CASES.find(c=>c.id===id)||CODES.find(c=>c.id===id);
+function deal(){
+  const u=shuf(CASES.filter(c=>c.lv===1&&!c.ex)),o=shuf(CASES.filter(c=>c.lv!==1&&!c.ex));
+  prog.plan=BASE.map(N=>u.splice(0,N.lv1).concat(o.splice(0,N.n-N.lv1)).map(c=>c.id));
+  const cd=shuf(CODES).map(c=>c.id);prog.codes=BASE.map(N=>cd.splice(0,N.code));save();
+}
+function planOK(){return prog.plan&&prog.plan.length===BASE.length&&prog.plan.every((p,i)=>p.length===BASE[i].n&&p.every(byId))&&prog.codes&&prog.codes.length===BASE.length&&prog.codes.every((p,i)=>p.length===BASE[i].code&&p.every(byId))}
+if(!planOK())deal();
+
+function newNight(ni){
+  const N=NIGHTS[ni];
+  if(!planOK())deal();
+  const EX=CASES.filter(c=>c.ex);const pick=N.extra?shuf(EX.concat(shuf(CASES.filter(c=>c.lv===1&&!c.ex)).slice(0,2),shuf(CASES.filter(c=>c.lv!==1&&!c.ex)).slice(0,N.n-EX.length-2))):shuf(prog.plan[ni].map(byId));
+  const codeIds=N.extra?CODES.map(c=>c.id):prog.codes[ni];
+  const na=N.n-N.pairs,anchors=[1332+Math.random()*12];
+  for(let i=1;i<na;i++)anchors.push(1370+Math.random()*400);
+  anchors.sort((a,b)=>a-b);
+  const counts=shuf(Array.from({length:na},(_,i)=>i<N.pairs?2:1));
+  const sched=[];let k=0;
+  anchors.forEach((a,i)=>{for(let c=0;c<counts[i]&&k<pick.length;c++)sched.push({c:pick[k++],at:Math.round(a+c*(1+Math.random()*5))})});
+  codeIds.forEach(id=>sched.push({c:byId(id),at:Math.round(1420+Math.random()*300)}));
+  sched.sort((a,b)=>a.at-b.at);
+  S={ni,mul:N.mul,t:1320,end:1800,speed:1,paused:false,busy:0,busyAt:'',queue:[],log:[],sched,safety:0,trust:ni===0?60:Math.round((60+(typeof prog.trust==='number'?prog.trust:60))/2),sleep:0,fat:ni*6,missed:[],modal:false,done:false,consult:N.extra?0:3};
+}
+
+function beep(code){
+  if(!sound||!actx)return;
+  try{const seq=code?[0,.12,.24,.36,.48,.6]:[0,.18,.36];seq.forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=code?(i%2?660:880):(i%2?988:1319);g.gain.value=.04;o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.1)})}catch(e){}
+}
+
+const lvl=()=>S.fat>=65?2:S.fat>=35?1:0;
+const tl=()=>S.trust>=75?2:S.trust<=40?0:1;
+const goMin=o=>o[1]==='go'&&tl()===2?o[2]-5:o[2];
+const addFat=n=>{S.fat=Math.max(0,Math.min(100,S.fat+n))};
+function tone(f,d,g,type,when){if(!sound||!actx)return;try{const o=actx.createOscillator(),a=actx.createGain();o.type=type||'sine';o.frequency.value=f;a.gain.value=g;o.connect(a);a.connect(actx.destination);const s=actx.currentTime+(when||0);o.start(s);a.gain.setValueAtTime(g,s);a.gain.exponentialRampToValueAtTime(.0001,s+d);o.stop(s+d+.02)}catch(e){}}
+let drone=null,beatAt=0,evAt=0,nbuf=null;
+function noise(d,g,freq,type,when,q){if(!sound||!actx)return;try{if(!nbuf){nbuf=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate);const ch=nbuf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}
+  const s=actx.createBufferSource();s.buffer=nbuf;const f=actx.createBiquadFilter();f.type=type||'lowpass';f.frequency.value=freq;f.Q.value=q||1;const a=actx.createGain();const st=actx.currentTime+(when||0);a.gain.setValueAtTime(.0001,st);a.gain.linearRampToValueAtTime(g,st+Math.min(.05,d/3));a.gain.exponentialRampToValueAtTime(.0001,st+d);s.connect(f);f.connect(a);a.connect(actx.destination);s.start(st,Math.random());s.stop(st+d+.05)}catch(e){}}
+function creak(when){if(!sound||!actx)return;try{const o=actx.createOscillator(),a=actx.createGain(),f=actx.createBiquadFilter();o.type='sawtooth';f.type='bandpass';f.frequency.value=700;f.Q.value=6;const st=actx.currentTime+(when||0);o.frequency.setValueAtTime(210,st);o.frequency.linearRampToValueAtTime(120,st+.5);o.frequency.linearRampToValueAtTime(170,st+.9);a.gain.setValueAtTime(.0001,st);a.gain.linearRampToValueAtTime(.05,st+.15);a.gain.exponentialRampToValueAtTime(.0001,st+1);o.connect(f);f.connect(a);a.connect(actx.destination);o.start(st);o.stop(st+1.05)}catch(e){}}
+const EVS=[
+ ['wagon',2800,'ワゴンの音が、廊下を通りすぎていく',()=>{noise(2.6,.05,260);for(let i=0;i<9;i++)noise(.05,.035,1800,'bandpass',.2+i*.27+Math.random()*.08,4)}],
+ ['steps',4200,'足音が近づいて、ドアの前で止まった',()=>{for(let i=0;i<5;i++)noise(.09,.03+i*.012,140,'lowpass',i*.55);for(let i=0;i<4;i++)noise(.09,.07-i*.014,140,'lowpass',3+i*.5)}],
+ ['stairs',2600,'階段を、誰かが下りていく',()=>{for(let i=0;i<9;i++)noise(.07,.06-i*.005,200-i*8,'lowpass',i*.26)}],
+ ['door',1900,'ドアノブが、ゆっくり回って、戻った',()=>{creak(0);noise(.08,.05,900,'bandpass',1.2,3)}],
+ ['slam',1200,'どこかで扉が閉まった',()=>{noise(.3,.11,120);noise(.6,.03,500,'bandpass',.05,2)}],
+ ['call',1600,'遠くでナースコールが鳴って、すぐ止まった',()=>{tone(784,.35,.025,'sine',0);tone(659,.5,.025,'sine',.38)}],
+ ['flick',1000,'廊下の明かりが、一瞬消えた',()=>{tone(100,.3,.02,'square',0);tone(100,.2,.02,'square',.45)}],
+ ['elev',1800,'だれも呼んでいないエレベーターが、この階に止まった',()=>{tone(1047,.6,.03,'sine',0);noise(1.2,.03,300,'lowpass',.5)}]];
+function roomEvent(){
+  let ev=EVS[Math.floor(Math.random()*EVS.length)];
+  if(prog.un<NIGHTS.length&&Math.random()<.04)ev=['phantom',1400,'机のPHSに、非通知の着信の跡がある。「1231＃」',()=>{tone(1319,.1,.012,'square',0)}];
+  else if(lvl()>=1&&Math.random()<.2)ev=['phantom',1400,'……PHSが鳴った気がした。気のせいだ',()=>{[0,.18,.36].forEach((d,i)=>tone(i%2?988:1319,.1,.012,'square',d))}];
+  const sv=$('roomSvg');sv.setAttribute('class','ev-'+ev[0]);$('roomCap').textContent=ev[2];ev[3]();
+  setTimeout(()=>{sv.setAttribute('class','');},ev[1]);
+}
+function setDrone(on){try{if(on&&!drone&&actx){const g=actx.createGain();g.gain.value=.018;g.connect(actx.destination);drone={g,o:[41,43.5,82.3].map(f=>{const o=actx.createOscillator();o.type='sawtooth';o.frequency.value=f;const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=160;o.connect(lp);lp.connect(g);o.start();return o})}}else if(!on&&drone){drone.o.forEach(o=>o.stop());drone=null}}catch(e){drone=null}}
+function tick(){
+  if(!S||S.paused||S.modal||S.done)return;
+  const dt=.15*S.speed;S.t+=dt;
+  while(S.sched.length&&S.sched[0].at<=S.t){const x=S.sched.shift();
+    if(!x.c.code&&lvl()===2&&Math.random()<.35){S.missed.push({x,show:S.t+4,k:'miss'});continue}
+    if(!x.c.code&&tl()===0){S.missed.push({x,show:S.t+5,k:'shy'});continue}
+    if(tl()===2&&x.c.lv===1&&!x.c.code)x.flag=true;
+    x.fresh=true;if(x.c.code)S.queue.unshift(x);else S.queue.push(x);beep(x.c.code)}
+  for(let i=S.missed.length-1;i>=0;i--)if(S.missed[i].show<=S.t){const m=S.missed.splice(i,1)[0],x=m.x;x.fresh=true;x[m.k||'miss']=true;S.queue.push(x);beep(false)}
+  addFat(S.busy>0?dt*.2:S.queue.length?dt*.15:-dt*.12);
+  const now=Date.now();if(!S.busy&&!S.queue.length&&now>evAt){evAt=now+7000+Math.random()*9000;roomEvent()}
+  if((lvl()===2||S.queue.some(x=>S.t-x.at>=20))&&now-beatAt>900){beatAt=now;tone(52,.18,.09);tone(46,.2,.07,'sine',.16)}
+  const ci=S.queue.findIndex(x=>x.c.code);
+  if(ci>=0){render();openCall(ci);return}
+  if(S.busy>0){S.busy-=dt;if(S.busy<=0)S.busy=0}
+  else if(!S.queue.length)S.sleep+=dt;
+  if(S.t>=S.end)finish();
+  render();
+}
+
+function render(){
+  $('clock').textContent=fmt(S.t);
+  $('mSafe').textContent=(S.safety>0?'+':'')+S.safety;
+  const tr=Math.max(0,Math.min(100,Math.round(S.trust)));
+  $('mTrust').textContent=tr+'　'+['薄い','ふつう','厚い'][tl()];$('bTrust').style.width=tr+'%';
+  const lv=lvl();$('mFat').textContent=['平気','眠い','限界'][lv];$('bFat').style.width=Math.round(S.fat)+'%';document.body.classList.toggle('t1',lv===1);document.body.classList.toggle('t2',lv===2);
+  $('phsWrap').classList.toggle('ring',S.queue.length>0);
+  const inW=S.busy>0,nap=!inW&&!S.queue.length;$('ward').hidden=!inW;$('room').hidden=!nap;$('phsBody').hidden=inW||nap;
+  if(nap)$('rFat').textContent=S.fat<1?'眠気なし':'眠気 '+Math.round(S.fat)+'%　回復中';
+  if(inW){$('wName').textContent=S.busyAt;$('wLeft').textContent='あと'+Math.ceil(S.busy)+'分';const h=$('wHold');h.classList.toggle('on',S.queue.length>0);h.textContent=S.queue.length?`PHSが鳴っています　保留${S.queue.length}件`:'PHSは静かです'}
+  const nn=NIGHTS[S.ni];let l;
+  if(S.busy)l=`<div class="st"><span>${fmt(S.t)}</span><span>保留 ${S.queue.length}件</span></div><div class="big">診察中</div><div class="sub">${esc(S.busyAt)}にいます<br>あと${Math.ceil(S.busy)}分</div>`;
+  else if(S.queue.length){const x=S.queue[S.queue.length-1];l=`<div class="st"><span>${fmt(S.t)}</span><span>着信 ${S.queue.length}件</span></div><div class="big">${esc(x.c.w)}</div><div class="sub">${esc(x.c.n)}看護師<br>折り返してください</div>`}
+  else l=`<div class="st"><span>${fmt(S.t)}</span><span>${nn.t}</span></div><div class="big">仮眠中…</div><div class="sub">${IDLE[Math.floor(S.t/40)%IDLE.length]}</div>`;
+  if(eggAt>Date.now())l='<div class="st"><span>非通知</span><span>1231</span></div><div class="big">EXTRA NIGHT</div><div class="sub">……つながった。<br>夜の一覧を見ること</div>';
+  $('lcd').innerHTML=l;
+  $('qCount').textContent=S.queue.length+'件'+(S.busy?'（診察中は折り返せません）':'');
+  $('queue').innerHTML=S.queue.length?S.queue.map((x,i)=>{const w=Math.floor(S.t-x.at);return `<button class="call${x.fresh?' new':''}${w>=30?' long':''}" data-i="${i}" ${S.busy?'disabled':''}><span class="w">${esc(x.c.w)}・${esc(x.c.n)}看護師・${fmt(x.at)}着信${x.miss?' <span class="miss">眠くて気づくのが遅れた</span>':''}${x.shy?' <span class="miss">遠慮されて連絡が遅れた</span>':''}${x.flag?' <span class="miss">看護師「急ぎです」</span>':''}</span><span class="pv">「${esc(x.c.pre)}」</span><span class="wt">待ち<b>${w}分</b></span></button>`}).join(''):'<div class="empty">折り返し待ちのコールはありません</div>';
+  S.queue.forEach(x=>x.fresh=false);
+  $('log').innerHTML=S.log.slice().reverse().map(r=>`<li><span>${fmt(r.at)}</span><span class="${r.vc}">${r.vl}</span><span>${esc(r.c.w)}「${esc(r.c.pre)}」</span></li>`).join('');
+  $('bPause').textContent=S.paused?'再開':'一時停止';
+  $('bPause').classList.toggle('on',S.paused);
+  $('bSpeed').textContent='速度 ×'+S.speed;
+}
+
+const IDLE=['廊下の非常灯だけが点いている','どこかでナースコールが鳴って、止まった','当直室の時計の音がやけに大きい','誰もいない廊下を、ワゴンの音が通りすぎた','窓の外は真っ暗だ'];
+function smudge(text,n){const tk=text.split('　');if(n<=0||tk.length<2)return esc(text);const idx=shuf(tk.map((_,i)=>i)).slice(0,Math.min(n,tk.length-1));return tk.map((x,i)=>idx.includes(i)?`<button class="smg" aria-label="かすんだ文字を読む">${esc(x)}</button>`:esc(x)).join('　')}
+function bindSmudge(){$('callCard').querySelectorAll('.smg').forEach(b=>b.onclick=()=>{const s=document.createElement('span');s.textContent=b.textContent;b.replaceWith(s);S.t+=1;render()})}
+const tiredNote=()=>lvl()?'<p class="tired">眠気で文字がかすむ。かすんだ所はタップすると読めるが、1分かかる。</p>':'';
+const verdict=s=>s>=3?['◎ 最善','v3']:s>=0?['○ 悪くない','v1']:s>=-2?['△ もう一歩','v0']:['× 危険','vx'];
+const fverdict=s=>s>=2?['◎ 正解','v3']:s>=0?['○ 惜しい','v1']:s>=-1?['△ もう一歩','v0']:['× 誤り','vx'];
+
+function openCall(i){
+  const x=S.queue[i];if(!x||(S.busy&&!x.c.code))return;
+  S.modal=true;const c=x.c,wait=Math.floor(S.t-x.at);
+  $('ovCall').classList.toggle('code',!!c.code);
+  const opts=shuf(c.o.map((o,k)=>({o,k})));
+  const best=c.o.findIndex(o=>o[3]===3);
+  $('callCard').innerHTML=`<p class="who">${fmt(S.t)}　${esc(c.w)}　${esc(c.n)}${c.code?'':'看護師から（'+wait+'分待たせています）'}</p><h2>「${esc(c.pre)}」</h2>${c.code?'':tiredNote()}<p class="who">${c.code?esc(c.p):smudge(c.p,lvl()===2?1:0)}</p><div class="say">${esc(c.txt)}</div><p class="vit">${c.code?esc(c.v):smudge(c.v,lvl())}</p><div class="opts">${opts.map(({o,k})=>`<button class="opt" data-k="${k}"><span>${esc(o[0])}<span class="tag" hidden>上級医のおすすめ</span></span><small>${o[1]==='go'?'診に行く 約'+goMin(o)+'分':o[1]==='tel'?'電話で指示':'朝に回す'}</small></button>`).join('')}</div>${c.code?'':`<div class="row"><button class="btn" id="bConsult" ${S.consult?'':'disabled'}>${NIGHTS[S.ni].extra?'上級医は電話に出ない':'上級医に相談（残り'+S.consult+'回）'}</button></div>`}`;
+  $('ovCall').hidden=false;bindSmudge();
+  if(c.code){[0,.5,1,1.5].forEach(d=>{tone(880,.22,.08,'sawtooth',d);tone(660,.22,.08,'sawtooth',d+.25)})}
+  $('callCard').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(i,+b.dataset.k));
+  const bc=$('bConsult');
+  if(bc)bc.onclick=()=>{if(!S.consult)return;S.consult--;S.trust-=5;const b=$('callCard').querySelector(`.opt[data-k="${best}"]`);b.classList.add('rec');b.querySelector('.tag').hidden=false;bc.disabled=true;bc.textContent='上級医「その対応でいいよ」';render()};
+  $('callCard').querySelector('.opt').focus();
+}
+
+function choose(i,k){
+  const x=S.queue[i],c=x.c,o=c.o[k],wait=S.t-x.at;
+  const late=!!c.late&&!c.code&&wait>c.max*S.mul;
+  let s=o[3];if(late)s-=3;
+  S.safety+=s;S.trust+=TT[o[1]]+(o[3]<=-3?-4:0)+(late?-3:0);addFat(c.code?8:o[1]==='go'?4:2);
+  const [vl,vc]=verdict(o[3]);
+  const rec={at:x.at,c,o,s,late,vl,vc,fu:[]};
+  S.log.push(rec);S.queue.splice(i,1);
+  cur={c,o,rec,dur:goMin(o)};
+  const deep=c.f&&o[3]>=1;
+  $('callCard').innerHTML=`<p class="who">${esc(c.w)}「${esc(c.pre)}」</p><h2>${esc(o[0])}</h2><div class="fb"><div class="vd ${vc}">${vl}</div><p>${esc(o[4])}</p>${late?`<p class="late">対応の遅れ：${esc(c.late)}</p>`:''}${o[1]==='go'&&!deep?`<p class="who">これから約${goMin(o)}分、${esc(c.w)}で診察します。その間、ほかのコールには出られません。</p>`:''}</div><div class="row">${deep?`<button class="btn pri" id="bNext">${o[1]==='go'?'病棟へ向かう':'つづきへ'}（つづきの問題 ${c.f.length}問）</button>`:`<button class="btn pri" id="bNext">電話を切る</button>`}</div>`;
+  $('bNext').focus();
+  $('bNext').onclick=()=>deep?followUp(0):hang();
+}
+
+function followUp(j){
+  const {c,rec}=cur,f=c.f[j];
+  const opts=shuf(f.o.map((o,k)=>({o,k})));
+  $('callCard').innerHTML=`<p class="step">つづきの問題 ${j+1}／${c.f.length}　${esc(c.w)}</p><h2>${esc(f.q)}</h2>${f.d?`<p class="vit">${c.code?esc(f.d):smudge(f.d,lvl()===2?1:0)}</p>`:''}<div class="opts">${opts.map(({o,k})=>`<button class="opt" data-k="${k}"><span>${esc(o[0])}</span></button>`).join('')}</div>`;
+  bindSmudge();
+  $('callCard').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const o=f.o[+b.dataset.k];S.safety+=o[1];rec.s+=o[1];rec.fu.push({q:f.q,a:o[0],s:o[1]});
+    const [vl,vc]=fverdict(o[1]);const ans=f.o.find(x=>x[1]===2);
+    const last=j+1>=c.f.length;
+    $('callCard').innerHTML=`<p class="step">つづきの問題 ${j+1}／${c.f.length}</p><h2>${esc(o[0])}</h2><div class="fb"><div class="vd ${vc}">${vl}</div><p>${esc(o[2])}</p>${o[1]<2?`<p class="who">正解：${esc(ans[0])}</p>`:''}</div><div class="row"><button class="btn pri" id="bNext">${last?'対応を終える':'次へ'}</button></div>`;
+    $('bNext').focus();
+    $('bNext').onclick=()=>last?hang():followUp(j+1);
+    render();
+  });
+  $('callCard').querySelector('.opt').focus();
+}
+
+function hang(){
+  const {c,o,dur}=cur;
+  $('ovCall').hidden=true;S.modal=false;
+  S.busy=(c.code?S.busy:0)+dur;S.busyAt=c.w;cur=null;render();
+}
+
+function finish(){
+  S.done=true;document.body.classList.remove('t1','t2');[523,659,784,1047].forEach((f,i)=>tone(f,.5,.07,'triangle',i*.28));
+  S.queue.forEach(x=>{const p=x.c.lv<=2?-4:x.c.lv===3?-2:0;S.safety+=p;S.log.push({at:x.at,c:x.c,o:null,s:p,late:false,vl:'未対応',vc:'vx',fu:[]})});
+  S.queue=[];
+  const max=S.log.reduce((a,r)=>a+3+2*(r.c.f?r.c.f.length:0),0);
+  const pct=max?S.safety/max:0;
+  const N=NIGHTS[S.ni],p100=Math.round(pct*100);
+  const rk=p100>=N.line[2]?['','S','文句なしの当直でした。']:p100>=N.line[1]?['','A','安定した当直でした。']:p100>=N.line[0]?['','B','なんとか朝を迎えました。']:['','C','患者さんを守りきれませんでした。解説を読んで、もう一度。'];
+  const cleared=rk[1]!=='C';
+  const order='SABC';
+  if(!prog.best[S.ni]||order.indexOf(rk[1])<order.indexOf(prog.best[S.ni]))prog.best[S.ni]=rk[1];
+  const opened=cleared&&S.ni+1<NIGHTS.length&&prog.un<S.ni+2;
+  if(cleared)prog.un=Math.max(prog.un,Math.min(NIGHTS.length,S.ni+2));
+  prog.trust=Math.max(0,Math.min(100,Math.round(S.trust)));
+  save();
+  const tr=Math.max(0,Math.min(100,Math.round(S.trust)));
+  $('endCard').innerHTML=`<p class="who">06:00　${N.t}「${N.s}」終了</p><div class="rank${cleared?'':' fail'}">${cleared?'成功':'失敗'}${cleared?`<span>ランク ${rk[1]}</span>`:''}</div><h2>${rk[2]}</h2><p class="who">得点率 ${p100}%（この夜の成功ライン ${N.line[0]}%、A ${N.line[1]}%、S ${N.line[2]}%）</p><p class="who">患者の安全 ${S.safety>0?'+':''}${S.safety}／${max}　看護師の信頼 ${tr}　仮眠 ${Math.floor(S.sleep/60)}時間${Math.floor(S.sleep%60)}分</p>${opened?(NIGHTS[S.ni+1].extra?'<p class="late">……PHSが、まだ鳴っている。<br>Extra Night が現れた。</p>':`<p class="night-name">${NIGHTS[S.ni+1].t}「${NIGHTS[S.ni+1].s}」に進めるようになりました</p>`):''}${N.extra&&cleared?'<p class="night-name">年が明けた。すべての夜を越えました。おつかれさまでした。</p>':''}<ul class="res">${S.log.slice().sort((a,b)=>a.at-b.at).map(r=>`<li><b>${fmt(r.at)} ${esc(r.c.w)}「${esc(r.c.pre)}」</b> <span class="${r.vc}">${r.vl}</span><br>${r.o?'あなたの対応：'+esc(r.o[0])+'<br>':'折り返さないまま朝を迎えた。<br>'}${r.late?`<span class="late">対応の遅れ：${esc(r.c.late)}</span><br>`:''}<span class="who">最善の対応：${esc(r.c.o.find(o=>o[3]===3)[0])}</span>${r.fu.map(f=>`<div class="fu">${esc(f.q)} → ${esc(f.a)} <span class="${fverdict(f.s)[1]}">${fverdict(f.s)[0]}</span></div>`).join('')}</li>`).join('')}</ul><div class="row">${cleared&&S.ni+1<NIGHTS.length?'<button class="btn pri" id="bNextNight">次の夜へ</button>':''}<button class="btn" id="bAgain">この夜をもう一度</button><button class="btn" id="bSel">夜を選ぶ</button></div>`;
+  $('ovEnd').hidden=false;
+  const go=ni=>{$('ovEnd').hidden=true;begin(ni)};
+  if($('bNextNight'))$('bNextNight').onclick=()=>go(S.ni+1);
+  $('bAgain').onclick=()=>go(S.ni);
+  $('bSel').onclick=()=>{$('ovEnd').hidden=true;showStart()};
+}
+
+function begin(ni){newNight(ni);S.paused=true;evAt=Date.now()+6000;$('roomCap').textContent='当直室。廊下の明かりだけが漏れてくる';render();setDrone(sound);const e=$('intro');e.innerHTML=`<b>22:00</b><span>${NIGHTS[ni].t}　${NIGHTS[ni].s}</span>`;e.hidden=false;setTimeout(()=>{e.hidden=true;S.paused=false;render()},1800)}
+function showStart(){
+  $('startCard').innerHTML=`<h2 id="stTitle">Five Nights at Hospital</h2><p class="who">22時から朝6時まで、ひとりで当直です。病棟からPHSが鳴り続けます。</p><ul class="rules"><li>かかってきたコールは「折り返し待ち」に並びます。<b>どれから折り返すか</b>を選んでください。</li><li>電話で指示すれば数分で終わります。<b>診に行くと15〜25分かかり</b>、その間はほかのコールに出られません。</li><li>急ぐ患者さんを待たせると悪化します。急がないコールは後回しでかまいません。</li><li>適切に動けたコールでは、抗菌薬の選択や血液ガスの評価などの<b>つづきの問題</b>が出ます。</li><li>起きている時間が長いと<b>眠気</b>がたまり、報告の文字がかすんだり、着信に気づくのが遅れたりします。コールがない間は仮眠で回復します。</li><li><b>看護師の信頼</b>は、診に行くと上がり、危ない指示や対応の遅れ、朝に回すことで下がります。厚いと看護師が先回りして準備してくれて診察が5分早く終わり、急ぐコールに「急ぎです」と添えてくれます。薄いと遠慮されて、連絡が5分遅れます。次の夜にも半分引き継がれます。</li><li>朝6時に、患者の安全の得点率が<b>成功ライン</b>を越えていれば成功です。ラインは夜ごとに違い、後の夜ほど低くなります。</li><li>迷ったら上級医に相談できます（一晩に3回まで。看護師の信頼が少し下がります）。</li></ul><div class="nights">${NIGHTS.map((n,i)=>n.extra&&i>=prog.un?'':`<button class="nb" data-n="${i}" ${i<prog.un?'':'disabled'}><b>${n.t}</b><span>${n.s}</span>${i<prog.un?`${prog.best[i]?`<em>${prog.best[i]==='C'?'失敗':'成功　ランク '+prog.best[i]}</em>`:''}`:'<span>前の夜に成功すると選べます</span>'}</button>`).join('')}</div><p class="who">5夜を通して同じコールは出ません。症例はすべて架空です。</p><div class="row"><button class="btn" id="bReset">最初からやり直す（コールを配り直す）</button></div>`;
+  $('startCard').insertAdjacentHTML('beforeend','<p style="margin:14px 0 0;font-size:12px;opacity:.7;text-align:center">学習用のゲームです。実際の診療は、施設の方針と最新のガイドラインに従ってください。'+(/github\.io$/.test(location.hostname)?'<br><a href="/" style="color:inherit">カシオレ工房へ戻る</a>':'')+'</p>');
+  $('bReset').onclick=()=>{prog={un:1,best:{}};deal();showStart()};
+  $('ovStart').hidden=false;
+  $('startCard').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{
+    if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){actx=null}}
+    $('ovStart').hidden=true;begin(+b.dataset.n);
+    if(!timer)timer=setInterval(tick,100);
+  });
+}
+
+let keybuf='',eggAt=0;
+$('phsBody').querySelector('.keys').addEventListener('click',e=>{const k=e.target.closest('span');if(!k)return;const d=k.textContent;tone({'＊':941,'＃':1477}[d]||(697+(+d%4)*70),.12,.03,'sine');keybuf=(keybuf+d).slice(-5);if(keybuf==='1231＃'&&prog.un<NIGHTS.length){prog.un=NIGHTS.length;save();eggAt=Date.now()+6000;[0,.2,.4,.7].forEach((w,i)=>tone([392,330,262,196][i],.5,.05,'triangle',w));render()}});
+$('queue').addEventListener('click',e=>{const b=e.target.closest('.call');if(b)openCall(+b.dataset.i)});
+$('bPause').onclick=()=>{S.paused=!S.paused;render()};
+$('bSpeed').onclick=()=>{S.speed=S.speed===1?2:S.speed===2?4:1;render()};
+let quitAt=0;$('bQuit').onclick=()=>{if(!S||S.done)return;if(Date.now()>quitAt){quitAt=Date.now()+3000;$('bQuit').textContent='もう一度押すとやめる';setTimeout(()=>{$('bQuit').textContent='やめる'},3000);return}quitAt=0;$('bQuit').textContent='やめる';S.done=true;setDrone(false);document.body.classList.remove('t1','t2');$('ovCall').hidden=true;showStart()};
+$('bSound').onclick=()=>{sound=!sound;setDrone(sound&&!!S&&!S.done);$('bSound').textContent='音 '+(sound?'オン':'オフ');$('bSound').classList.toggle('on',!sound)};
+newNight(0);S.paused=true;render();showStart();
+}
+</script>
+</body>
+</html>
