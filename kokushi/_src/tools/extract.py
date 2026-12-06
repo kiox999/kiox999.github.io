@@ -1,0 +1,280 @@
+# -*- coding: utf-8 -*-
+"""厚労省の医師国家試験PDFから問題・正答・別冊画像を取り出す。
+使い方: python3 -I extract.py <回> <PDFの置き場> <出力先>
+PDFは a_01.pdf(問題) a_02.pdf(別冊) … f_02.pdf, seitou.pdf の名前で置く。
+"""
+import sys, re, json, os, io
+import pymupdf as fitz
+from PIL import Image
+
+KAI, SRC, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+os.makedirs(os.path.join(OUT, 'fig'), exist_ok=True)
+os.makedirs(os.path.join(OUT, 'tbl'), exist_ok=True)
+
+FW = 'ａｂｃｄｅｆｇｈｉｊ'
+BODY_MIN = 8.5  # これより小さい字は上付き・下付き
+
+def esc(s):
+    return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+def page_rows(page):
+    """ページ内の文字を行ごとにまとめ、上付き・下付きを <sup><sub> にする"""
+    spans = []
+    for b in page.get_text('dict')['blocks']:
+        for l in b.get('lines', []):
+            for s in l['spans']:
+                if s['text'] == '':
+                    continue
+                spans.append(s)
+    main = [s for s in spans if s['size'] >= BODY_MIN]
+    rows = []  # [baseline, [spans]]
+    for s in sorted(main, key=lambda s: s['origin'][1]):
+        y = s['origin'][1]
+        for r in rows:
+            if abs(r[0] - y) < 3:
+                r[1].append(s); break
+        else:
+            rows.append([y, [s]])
+    for s in spans:
+        if s['size'] >= BODY_MIN:
+            continue
+        y = s['origin'][1]
+        best = min(rows, key=lambda r: abs(r[0] - y), default=None)
+        if best is None or abs(best[0] - y) > 9:
+            continue
+        s = dict(s); s['_k'] = 'sup' if y < best[0] - 1.2 else 'sub'
+        best[1].append(s)
+    out = []
+    for y, ss in sorted(rows, key=lambda r: r[0]):
+        ss.sort(key=lambda s: s['origin'][0])
+        txt = ''; prevx = None
+        for s in ss:
+            t = s['text']
+            if prevx is not None and not s.get('_k') and s['bbox'][0] - prevx > 4 and txt and not txt.endswith((' ', '\u3000')):
+                txt += ' '
+            prevx = s['bbox'][2]
+            k = s.get('_k')
+            if k and t.strip() not in ('', '　'):
+                txt += '<%s>%s</%s>' % (k, esc(t.strip()), k)
+            elif k:
+                txt += ' '
+            else:
+                txt += esc(t)
+        x0 = ss[0]['bbox'][0]
+        top = min(s['bbox'][1] for s in ss); bot = max(s['bbox'][3] for s in ss)
+        bold_num = None
+        if ss[0]['text'].strip() == '' and len(ss) > 1 and (ss[1]['flags'] & 16) and re.fullmatch(r'\d+', ss[1]['text'].strip()):
+            bold_num = int(ss[1]['text'])
+        elif (ss[0]['flags'] & 16) and re.fullmatch(r'\d+', ss[0]['text'].strip()):
+            bold_num = int(ss[0]['text'])
+        out.append({'y': y, 'top': top, 'bot': bot, 'x': x0, 't': txt, 'num': bold_num})
+    return out
+
+def content_drawings(page):
+    """トンボ（裁ち落とし線）を除いた、本文域の線・枠"""
+    res = []
+    for d in page.get_drawings():
+        r = d['rect']
+        if r.x0 < 40 or r.x1 > page.rect.width - 40 or r.y0 < 60 or r.y1 > page.rect.height - 75:
+            continue
+        res.append(r)
+    return res
+
+def load_answers():
+    d = fitz.open(os.path.join(SRC, 'seitou.pdf'))
+    ans = {}
+    for p in d:
+        for m in re.finditer(r'([A-F])(\d{3})\s+([A-J]+|\d+)', p.get_text()):
+            ans['%s%d' % (m.group(1), int(m.group(2)))] = m.group(3)
+    return ans
+
+ANS = load_answers()
+
+def parse_block(blk):
+    d = fitz.open(os.path.join(SRC, blk.lower() + '_01.pdf'))
+    nq = max(int(k[1:]) for k in ANS if k[0] == blk)
+    qs = []; cur = None; stem = None; expect = 1
+    for pi, page in enumerate(d):
+        drw = content_drawings(page)
+        for r in page_rows(page):
+            if r['y'] > page.rect.height - 80:
+                continue  # 柱・ページ番号
+            t = r['t']
+            plain = re.sub(r'<[^>]+>', '', t)
+            if r['num'] == expect and r['x'] < 80:
+                cur = {'no': expect, 'rows': [], 'page': pi, 'top': r['top'], 'pages': [pi], 'stem': stem}
+                cur['rows'].append(re.sub(r'^\s*(<[^>]+>)?\s*%d\s*' % expect, '', t, count=1).lstrip())
+                cur['bot'] = r['bot']
+                qs.append(cur); expect += 1
+                if stem and expect - 1 >= stem['to']:
+                    stem = None
+                continue
+            m = re.search(r'次の文を読み、(\d+)[～、](\d+)', plain)
+            if m and expect >= 1:
+                stem = {'from': int(m.group(1)), 'to': int(m.group(2)), 'rows': [], 'page': pi, 'top': r['top']}
+                cur = None
+                continue
+            if stem is not None and cur is None:
+                stem['rows'].append(t); stem['bot'] = r['bot']
+                continue
+            if cur is None:
+                continue
+            if pi != cur['pages'][-1]:
+                cur['pages'].append(pi)
+            cur['rows'].append(t)
+            cur['bot'] = r['bot']; cur['lastpage'] = pi
+        # 表の検出（本文域の線が問題の範囲にあるか）
+        for q in qs:
+            if q['page'] == pi and drw:
+                hit = [rr for rr in drw if rr.y0 >= q['top'] - 4 and rr.y1 <= q.get('bot', 9999) + 4]
+                if len(hit) >= 2:
+                    q['tbl'] = True
+    assert len(qs) == nq, (blk, len(qs), nq)
+    return d, qs
+
+SEC = re.compile(r'^\s*(現病歴|既往歴|生活歴|家族歴|現\s*症|検査所見|経\s*過|入院後経過|手術所見|病理所見)\s*：')
+def join_rows(rows):
+    out = ''
+    for t in rows:
+        if out and (t.startswith('　') or t.startswith(' 　') or SEC.match(t.replace('　', ' '))):
+            out += '\n' + t.strip(' ').lstrip('　')
+        else:
+            nxt = t.strip(' ') if out else t.strip(' ').lstrip('　')
+            if out and (re.search(r'[A-Za-z0-9,.;:)]$', out) and re.match(r'[A-Za-z(]', nxt) or re.search(r'[0-9]$', out) and re.match(r'[0-9]', nxt)):
+                out += ' '
+            out += nxt
+    out = out.replace('　', ' ').replace('  ', ' ')
+    return out.strip()
+
+def split_q(q):
+    rows = q['rows']
+    # 別冊の参照行を除く
+    rows = [r for r in rows if not re.fullmatch(r'\s*別\s*冊\s*', re.sub('<[^>]+>', '', r).replace('　', ' ')) and not re.fullmatch(r'\s*No\.\s*\d+[\sＡ-ＥA-E、，,]*', re.sub('<[^>]+>', '', r).replace('\u3000', ' '))]
+    calc = any('解答：' in r for r in rows)
+    body, choices = [], []
+    if calc:
+        i = next(k for k, r in enumerate(rows) if '解答：' in r)
+        body = rows[:i]
+        tmpl = ''
+        for r in rows[i:]:
+            p = re.sub('<[^>]+>', '', r).replace('　', '').replace(' ', '')
+            if re.fullmatch(r'[0-9①-⑨]+', p):
+                break
+            tmpl += r.strip().replace('　', '')
+        tmpl = tmpl.replace('解答：', '').replace(' ', '')
+        return join_rows(body), None, tmpl
+    for r in rows:
+        p = re.sub('<[^>]+>', '', r).strip()
+        if p[:1] in FW and (len(p) == 1 or p[1] in '　 '):
+            choices.append(r.strip()[1:].strip().lstrip('　'))
+        elif choices:
+            choices[-1] += '\n' + r.strip().lstrip('　')
+        else:
+            body.append(r)
+    choices = [re.sub(r'(?<=\S)　(?=\S)', '', c).replace('　', ' ').strip() for c in choices]
+    # 「胆　石」のような字送りの空白を詰める
+    choices = [re.sub(r'^(\S)\s(\S)$', r'\1\2', c) for c in choices]
+    return join_rows(body), choices, None
+
+def crop_q(doc, q, name):
+    page = doc[q['page']]
+    clip = fitz.Rect(55, q['top'] - 4, page.rect.width - 45, q['bot'] + 6)
+    if q.get('lastpage', q['page']) != q['page']:
+        clip = fitz.Rect(55, q['top'] - 4, page.rect.width - 45, page.rect.height - 80)
+    pix = page.get_pixmap(dpi=170, clip=clip, colorspace=fitz.csGRAY)
+    im = Image.open(io.BytesIO(pix.tobytes('png')))
+    im.save(os.path.join(OUT, 'tbl', name + '.png'), optimize=True)
+    return 'tbl/' + name + '.png'
+
+def figures(blk):
+    d = fitz.open(os.path.join(SRC, blk.lower() + '_02.pdf'))
+    figs = {}  # 問題番号 -> [画像]
+    for pi, page in enumerate(d):
+        lines = []
+        for b in page.get_text('dict')['blocks']:
+            for l in b.get('lines', []):
+                lines.append(l)
+        # 横向きに印刷されたページ（文字が下から上へ）は、x座標を縦の並びとして扱い、最後に時計回りに回す
+        rot = any(re.match(r'\s*No\.', ''.join(s['text'] for s in l['spans'])) and round(l['dir'][1]) == -1 for l in lines)
+        K = 0 if rot else 1
+        labels = []
+        for l in lines:
+            tx = ''.join(s['text'] for s in l['spans']).replace('\u3000', ' ')
+            if re.match(r'\s*No\.', tx):
+                labels.append({'y': l['bbox'][K], 'no': re.sub(r'\s+', ' ', tx).strip()})
+            m = re.search(r'（\s*[A-F]\s*問題\s*([\d、～]+)\s*）', tx.replace(' ', ''))
+            if m:
+                for lab in labels[::-1]:
+                    if abs(lab['y'] - l['bbox'][K]) < 6 and 'q' not in lab:
+                        lab['q'] = m.group(1); break
+                else:
+                    if labels:
+                        near = min(labels, key=lambda lb: abs(lb['y'] - l['bbox'][K]))
+                        near.setdefault('q', m.group(1))
+        labels.sort(key=lambda a: a['y'])
+        for k, lab in enumerate(labels):
+            if 'q' not in lab:
+                continue
+            y0 = lab['y'] - 4
+            if rot:
+                y1 = labels[k + 1]['y'] - 6 if k + 1 < len(labels) else page.rect.width - 40
+                clip = fitz.Rect(y0, 50, y1, page.rect.height - 80)
+            else:
+                y1 = labels[k + 1]['y'] - 6 if k + 1 < len(labels) else page.rect.height - 78
+                clip = fitz.Rect(40, y0, page.rect.width - 40, y1)
+            pix = page.get_pixmap(dpi=200, clip=clip)
+            im = Image.open(io.BytesIO(pix.tobytes('png'))).convert('RGB')
+            if rot:
+                im = im.rotate(-90, expand=True)
+            g = im.convert('L').point(lambda v: 255 if v < 245 else 0)
+            bb = g.getbbox()
+            if bb:
+                im = im.crop((max(0, bb[0] - 12), max(0, bb[1] - 12), min(im.width, bb[2] + 12), min(im.height, bb[3] + 12)))
+            if im.width > 1100:
+                im = im.resize((1100, round(im.height * 1100 / im.width)), Image.LANCZOS)
+            fn = '%s_%02d_%d.jpg' % (blk, pi + 1, k)
+            im.save(os.path.join(OUT, 'fig', fn), quality=78, optimize=True, progressive=True)
+            nums = []
+            for part in lab['q'].split('、'):
+                if '～' in part:
+                    a, b = part.split('～'); nums += list(range(int(a), int(b) + 1))
+                else:
+                    nums.append(int(part))
+            for n in nums:
+                figs.setdefault(n, []).append({'src': 'fig/' + fn, 'label': lab['no']})
+    return figs
+
+result = {'kai': int(KAI), 'questions': []}
+for blk in 'ABCDEF':
+    doc, qs = parse_block(blk)
+    figs = figures(blk)
+    stems = {}
+    for q in qs:
+        body, choices, tmpl = split_q(q)
+        qid = '%s%d' % (blk, q['no'])
+        a = ANS[qid]
+        item = {'id': qid, 'block': blk, 'no': q['no'], 'stem': body}
+        if q['stem']:
+            st = q['stem']
+            item['case'] = join_rows(st['rows'])
+            item['caseRange'] = [st['from'], st['to']]
+        if tmpl is not None:
+            item['calc'] = tmpl
+            item['answer'] = a
+        else:
+            item['choices'] = choices
+            item['answer'] = [c.lower() for c in a]
+            n_need = len(a)
+            m = re.search(r'(\d)\s*つ選べ', re.sub('<[^>]+>', '', body))
+            item['pick'] = int(m.group(1)) if m else 1
+            assert item['pick'] == n_need, (qid, item['pick'], a)
+            assert len(choices) == 5, (qid, choices)
+        if q.get('tbl') and tmpl is None:
+            item['tbl'] = crop_q(doc, q, qid)
+        if q['no'] in figs:
+            item['figs'] = figs[q['no']]
+        result['questions'].append(item)
+    print(blk, len(qs), 'figs for', len(figs), 'tbl', sum(1 for q in qs if q.get('tbl')))
+
+json.dump(result, open(os.path.join(OUT, 'raw.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+print('total', len(result['questions']))

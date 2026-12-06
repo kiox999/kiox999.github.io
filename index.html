@@ -118,9 +118,13 @@ const WORKS=[
    tags:['内科','小児科','救急科','科目切替'],date:'2026-12-04'},
   {title:'Five Nights at Hospital',href:'/fnah/',pic:'phs',
    text:'当直の夜、鳴り続けるPHSをさばくゲームです。全5夜。',
-   tags:['当直','病棟コール','トリアージ','ゲーム'],date:'2026-12-07'}
+   tags:['当直','病棟コール','トリアージ','ゲーム'],date:'2026-12-07'},
+  {title:'国試過去問 演習',href:'/kokushi/',pic:'booklet',
+   text:'医師国家試験の過去問を、厚労省の問題・別冊画像そのままで解けます。全問に解説と、過去問から作った一問一答つき。',
+   tags:['医師国家試験','第120回','一問一答','別冊画像'],date:'2026-12-07'}
 ];
 const LOG=[
+  {date:'2026-12-07',text:'「国試過去問 演習」を掲載しました。第120回医師国家試験の全400問に解説と一問一答をつけています。'},
   {date:'2026-12-07',text:'当直ゲーム「Five Nights at Hospital」を掲載しました。'},
   {date:'2026-12-04',text:'カシオレ工房を開設しました。「医療機器道場」と「専門医試験 演習」を掲載しています。'}
 ];
@@ -160,6 +164,24 @@ phs:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden=
   <rect x="202" y="198" width="34" height="12" rx="5" fill="#2a9a58"/><rect x="244" y="198" width="34" height="12" rx="5" fill="var(--seal)"/>
  </g>
  <g fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"><path d="M158 60q-14 16 -6 38"/><path d="M140 48q-22 26 -10 60"/><path d="M318 44q16 14 12 36"/><path d="M336 30q26 24 18 60"/></g>
+</svg>`,
+booklet:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <ellipse cx="240" cy="220" rx="160" ry="9" fill="currentColor" opacity=".08"/>
+ <g transform="rotate(4 300 120)">
+  <rect x="246" y="34" width="150" height="176" rx="6" fill="#20252e" stroke="currentColor" stroke-width="3"/>
+  <ellipse cx="292" cy="112" rx="30" ry="52" fill="#5b6270"/><ellipse cx="350" cy="112" rx="30" ry="52" fill="#5b6270"/>
+  <path d="M321 56v120" stroke="#9aa1ad" stroke-width="7" stroke-linecap="round"/>
+  <g fill="none" stroke="#c9ced6" stroke-width="2.5" opacity=".75"><path d="M266 84q55-18 110 0"/><path d="M262 104q59-18 118 0"/><path d="M262 124q59-18 118 0"/><path d="M266 144q55-18 110 0"/></g>
+  <path d="M300 150q22 26 52 4" fill="#d8dce2" opacity=".55"/>
+ </g>
+ <g transform="rotate(-6 180 124)">
+  <rect x="96" y="26" width="168" height="194" rx="5" fill="#fbfbf7" stroke="currentColor" stroke-width="3"/>
+  <text x="180" y="66" fill="#1d3b6e" font-size="16" font-weight="700" text-anchor="middle">医師国家試験</text>
+  <text x="180" y="122" fill="#1d3b6e" font-size="44" font-weight="800" text-anchor="middle" font-family="sans-serif">120</text>
+  <rect x="160" y="138" width="40" height="40" rx="4" fill="none" stroke="#1d3b6e" stroke-width="3"/>
+  <text x="180" y="168" fill="#1d3b6e" font-size="26" font-weight="800" text-anchor="middle" font-family="sans-serif">A</text>
+  <text x="180" y="204" fill="#c0392b" font-size="11" text-anchor="middle">◎指示があるまで開かないこと</text>
+ </g>
 </svg>`,
 sheet:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <ellipse cx="240" cy="220" rx="150" ry="9" fill="currentColor" opacity=".08"/>
