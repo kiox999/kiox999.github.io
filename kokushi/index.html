@@ -317,6 +317,7 @@ body.hlh3 mark.uhl.c3:not(.rev){background:#34B274}
 .kcasehd{font:700 12px var(--sans);color:var(--soft);margin-bottom:6px}
 .kstem{font:600 16px/1.8 var(--sans);white-space:pre-line;margin-bottom:14px}
 .kstem sub,.kcase sub,.kcalc sub{font-size:.7em}.kstem sup,.kcase sup,.kcalc sup{font-size:.7em}
+.kstem u,.kcase u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 img.ktbl{display:block;width:100%;max-width:640px;border-radius:8px;background:#fff;margin:-4px 0 14px;cursor:zoom-in}
 html[data-theme="dark"] img.ktbl{filter:invert(.92) hue-rotate(180deg)}
 .kfigs{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
@@ -715,6 +716,14 @@ button.rankrow:active{filter:brightness(.95)}
 .chicklast{margin-top:10px;text-align:center;font:600 12px var(--sans);color:var(--soft)}
 .shbadge.mb{background:#B45309;color:#fff}
 .shbadge.cu{background:#6D28D9;color:#fff}
+/* ---- Trick mode ---- */
+.trickcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:4px 0 14px;background:var(--card)}
+.trickhd{font:700 13px var(--sans);color:var(--accent);margin-bottom:8px}
+.trickrow{font:400 14px/1.7 var(--sans);margin-bottom:4px}
+.tricklab{display:inline-block;font:600 11px var(--sans);color:var(--soft);min-width:5.5em;margin-right:6px}
+.trickok{display:inline-block;font:700 11px var(--sans);margin-left:8px;padding:1px 7px;border-radius:99px;background:var(--accentSoft);color:var(--accent)}
+.trickwhy{font:400 13px/1.7 var(--sans);color:var(--soft);margin-top:6px}
+.tricktag{display:inline-block;font:700 10.5px var(--sans);margin-left:8px;padding:1px 7px;border-radius:99px;background:var(--accentSoft);color:var(--accent);vertical-align:2px}
 /* ---- Curtain mode ---- */
 .curstem .curact{display:inline}
 .curstem .cnew{animation:curIn .45s ease-out;background:linear-gradient(transparent 62%,var(--accentSoft) 62%)}
@@ -1638,7 +1647,8 @@ function letterOf(c){ return CAT_LETTER[c] || '–'; }
 function qLab(q){ return (q && q.lab) || ('#'+(q?q.id:'')); }
 window.BOARD_QLAB = function(id){ for(var i=0;i<QUESTIONS.length;i++) if(QUESTIONS[i].id===id) return QUESTIONS[i].lab||('#'+id); return '#'+id; };
 /* 問題文：症例の共通部分・本文・表の画像。上付き・下付きは <sup><sub> だけを通す */
-function richText(t){ return esc(t).replace(/&lt;(\/?)(sup|sub)&gt;/g, '<$1$2>'); }
+function plainStem(q){ return q._plain || (q._plain = String(q.stem||'').replace(/<\/?(u|sub|sup)>/g, '')); }
+function richText(t){ return esc(t).replace(/&lt;(\/?)(sup|sub|u)&gt;/g, '<$1$2>'); }
 function stemHtml(q, plain){
   var h = '';
   if(q.case) h += '<div class="kcase"><div class="kcasehd">次の文を読み、'+q.caseRange[0]+'～'+q.caseRange[1]+'の問いに答えよ。</div>'+richText(q.case)+'</div>';
@@ -2430,12 +2440,15 @@ function render(){
 
 /* ---------- session ---------- */
 /* 絞り込み：回・ブロック・必修・問題の形・画像。同じ行の中は「どれか」、行どうしは「かつ」 */
-function qForm(q){ return q.calc ? 'calc' : q.case ? 'long' : (q.qtype === 'clinical' ? 'short' : 'general'); }
+function qForm(q){ return q.calc ? 'calc' : q.case ? 'long' : 'short'; }
+/* 区分：必修（B・E）／医学総論（C・F）／医学各論（A・D）。一般・臨床：症例文があれば臨床 */
+function qSec(q){ return q.hisshu ? 'h' : (q.blk === 'C' || q.blk === 'F') ? 's' : 'k'; }
+function qKind(q){ return (q.case || q.qtype === 'clinical') ? 'r' : 'i'; }
 function matchesQtype(q){
   if(S.kais && S.kais.length && S.kais.indexOf(q.kai) < 0) return false;
   if(S.blocks && S.blocks.length && S.blocks.indexOf(q.blk) < 0) return false;
-  if(S.hs === 'only' && !q.hisshu) return false;
-  if(S.hs === 'not' && q.hisshu) return false;
+  if(S.secs && S.secs.length && S.secs.indexOf(qSec(q)) < 0) return false;
+  if(S.kinds && S.kinds.length && S.kinds.indexOf(qKind(q)) < 0) return false;
   if(S.forms && S.forms.length && S.forms.indexOf(qForm(q)) < 0) return false;
   var im = !!(q.figs && q.figs.length);
   if(S.img === 'yes' && !im) return false;
@@ -2477,7 +2490,7 @@ function buildQueue(){
 }
 function startSession(ids, reviewing){
   if(!ids.length){ alert(S.curtain ? 'Curtain mode で出題できる臨床問題がありません。分野の選択を確認してください。' : '出題できる問題がありません。分野の選択を確認してください。'); return; }
-  S.session = { ids:ids, i:0, picked:[], revealed:false, res:[], reviewing:!!reviewing, t0:Date.now(), qt:Date.now(), combo:0, bestCombo:0, shadow:!!S.shadow, chicken:!!S.chicken, curtain:!!S.curtain, cur:1, timeatk:!!S.timeatk,
+  S.session = { ids:ids, i:0, picked:[], revealed:false, res:[], reviewing:!!reviewing, t0:Date.now(), qt:Date.now(), combo:0, bestCombo:0, shadow:!!S.shadow, chicken:!!S.chicken, curtain:false, trick:!!S.trick, cur:1, timeatk:!!S.timeatk,
                 taEnd: S.timeatk ? Date.now() + (S.taMin||10)*60*1000 : 0,
                 taMin: S.timeatk ? (S.taMin||10) : 0 };
   save(); go('quiz');
@@ -2578,6 +2591,23 @@ function finishTimeAttack(){
   go('result');
 }
 function stripCount(t){ return String(t).replace(/[　\s]*[2-5２-５]つ選べ。?/g,''); }
+/* Trick mode：q.trick = [{l:'c', s:'-'|'+', t:'差し替える文', w:'理由'}]。どれを使うかは問題ごとに1度だけ決めて保存する */
+function trickOf(q, s){
+  if(!s || !s.trick || s.exam || s.tut || !q || q.calc || !q.trick || !q.trick.length) return null;
+  s.tsw = s.tsw || {};
+  if(s.tsw[q.id] === undefined){ s.tsw[q.id] = Math.floor(Math.random() * q.trick.length); save(); }
+  var t = q.trick[s.tsw[q.id]] || q.trick[0];
+  var oi = 'abcdefghij'.indexOf(t.l);
+  return (oi >= 0 && oi < (q.choices||[]).length) ? {oi:oi, l:t.l, t:t.t, w:t.w, ok:t.s === '+'} : null;
+}
+function choiceText(q, oi, s){ var tk = trickOf(q, s); return (tk && tk.oi === oi) ? tk.t : q.choices[oi]; }
+function trickCard(q, s, toDisp){
+  var tk = trickOf(q, s); if(!tk) return '';
+  return '<div class="trickcard"><div class="trickhd">Trick：'+toDisp([tk.l])+' を差し替えていました</div>'
+       + '<div class="trickrow"><span class="tricklab">出題した文</span>'+esc(tk.t)+'<span class="trickok">'+(tk.ok?'正しい':'誤り')+'</span></div>'
+       + '<div class="trickrow"><span class="tricklab">元の選択肢</span>'+esc(q.choices[tk.oi])+'</div>'
+       + (tk.w ? '<div class="trickwhy">'+esc(tk.w)+'</div>' : '') + '</div>';
+}
 function curQ(){ var s=S.session; if(!s) return null; var id=s.ids[s.i]; for(var i=0;i<QUESTIONS.length;i++) if(QUESTIONS[i].id===id) return QUESTIONS[i]; return null; }
 
 /* ---------- 効果音（Web Audio で合成。音声ファイルは使わない） ----------
@@ -2977,6 +3007,7 @@ function submitAnswer(bet){
   var mult = ok ? comboMult(s.combo) : 1;
   var shMult = (ok && s.shadow) ? 1.5 : 1;      /* XX mode の正解は1.5倍（失点は据え置き） */
   if(ok && s.chicken) shMult *= 2.0;           /* Chicken mode は選び直せない難しさぶん高め */
+  if(ok && s.trick && trickOf(q, s)) shMult *= 1.3;   /* Trick mode の正解は1.3倍 */
   var gain = Math.round(base * mult * shMult * cuM);   /* Curtain は失点にも倍率を掛ける */
   var xpBefore = S.xp;
   S.xp = Math.max(0, S.xp + gain);
@@ -3618,7 +3649,7 @@ var REF = window.BOARD_REF || { drugs:[], terms:[] };
 function refQs(keys){
   var out = [];
   QUESTIONS.forEach(function(q){
-    var t = q._txt || (q._txt = [q.stem, (q.choices||[]).join(' '), q.explanation, q.exl||''].concat(q.notes ? Object.keys(q.notes).map(function(k){ return q.notes[k]; }) : []).join(' '));
+    var t = q._txt || (q._txt = [plainStem(q), (q.choices||[]).join(' '), q.explanation, q.exl||''].concat(q.notes ? Object.keys(q.notes).map(function(k){ return q.notes[k]; }) : []).join(' '));
     for(var i=0;i<keys.length;i++) if(keys[i] && t.indexOf(keys[i]) >= 0){ out.push(q.id); return; }
   });
   return out;
@@ -4363,7 +4394,7 @@ var TUTORIAL = [
   { tab:'home', sel:'#homeSetup', t:'出題設定',
     b:'演習量・出題順・問題タイプ・分野をここで選びます。'
      +'演習量は問題数でも時間でも指定できます。'
-     +'「難易度を上げる」では XX mode・Chicken mode・Curtain mode を選べます。' },
+     +'「難易度を上げる」では XX mode・Chicken mode・Trick mode を選べます。' },
   { demo:1, t:'実際に1問解いてみましょう',
     b:'まず、正しいと思う選択肢を選んでください。' },
   { tab:'quiz-explain', sel:'.star', t:'マイリストに保存する',
@@ -4397,7 +4428,7 @@ var TUTORIAL = [
      +'スマホでは、画面の左端からのスワイプ（戻る操作）でも1つ前の画面に戻れます。' },
   { tab:'hub', sel:'#hubCards', t:'トップの画面',
     b:'アプリを開くと最初に出る画面です。カードを押すと演習に入ります。'
-     +'回はひとつにまとめてあり、回・ブロック・必修・問題の形・画像で絞り込めます。' },
+     +'回はひとつにまとめてあり、回・ブロック・必修／総論／各論・一般／臨床・画像で絞り込めます。' },
   { tab:'hub', sel:'#hubXenc', t:'薬剤・略語・検査値を調べる',
     b:'解説に出てくる薬剤・略語・検査値をまとめて調べられます。' },
   { tab:'hub', sel:'#hubFolds', t:'1日の目標',
@@ -5006,20 +5037,23 @@ function renderHome(){
   }
   h += multiRow('回', 'kais', KAIS.map(function(k){ return [k, '第'+k+'回']; }));
   h += multiRow('ブロック', 'blocks', BLKS.map(function(b){ return [b, b]; }));
-  h += oneRow('必修', 'hs', [['','すべて'],['only','必修だけ'],['not','必修以外']]);
-  h += multiRow('問題の形', 'forms', [['general','一般'],['short','臨床（短文）'],['long','長文（連問）'],['calc','計算']]);
+  if(S.hs){ S.secs = S.hs === 'only' ? ['h'] : ['s','k']; delete S.hs; }
+  if(S.forms && (S.forms.indexOf('general') >= 0)){ S.forms = S.forms.filter(function(x){ return x !== 'general'; }); }
+  h += multiRow('区分', 'secs', [['h','必修'],['s','医学総論'],['k','医学各論']]);
+  h += multiRow('一般・臨床', 'kinds', [['i','一般問題'],['r','臨床問題']]);
+  h += multiRow('問題の形', 'forms', [['short','短文'],['long','長文（連問）'],['calc','計算']]);
   h += oneRow('画像', 'img', [['','すべて'],['yes','画像あり'],['no','画像なし']]);
   var nHit = QUESTIONS.filter(function(q){ return S.cats.indexOf(q.category)>=0 && matchesQtype(q); }).length;
   h += '<div class="sub" style="margin:-6px 0 14px">この条件で出題できるのは <b>'+nHit+'</b> 問（分野の選択も含む）</div><div class="chiprow" style="display:none">';
-  if(S.curtain) h += '</div><div class="sub" style="margin:-8px 0 14px">Curtain mode では、区切りを設定した臨床問題だけを出題します</div><div>';
+  if(S.curtain){ S.curtain = 0; save(); }
   /* 2つの高難度モードは同時に使えない（正解数も選択肢も不明では解答できないため）。
      普段は折りたたんでおき、必要なときだけ開く。 */
-  var hardOn = (S.shadow ? 1 : 0) + (S.chicken ? 1 : 0) + (S.curtain ? 1 : 0);
+  var hardOn = (S.shadow ? 1 : 0) + (S.chicken ? 1 : 0) + (S.trick ? 1 : 0);
   h += '</div><details class="hardbox"'+(hardOn?' open':'')+'>'
      + '<summary><span class="hardt">難易度を上げる</span>'
      +   (S.shadow ? '<span class="hardnow">XX</span>' : '')
      +   (S.chicken ? '<span class="hardnow">Chicken</span>' : '')
-     +   (S.curtain ? '<span class="hardnow">Curtain</span>' : '')
+     +   (S.trick ? '<span class="hardnow">Trick</span>' : '')
 
      +   (hardOn ? '' : '<span class="hardoff">オフ</span>')
      + '</summary>'
@@ -5033,11 +5067,11 @@ function renderHome(){
      +   '<span class="sw"><i></i></span>'
      + '</button>'
 
-     + '<button class="shadowtog'+(S.curtain?' on':'')+'" data-curtain="1" style="margin-top:8px">'
-     +   '<span class="stg"><b>Curtain mode<span class="shtag">XP ×1.0〜2.0</span></b><span>臨床問題の問題文を、2〜3回に分けて表示します。第1幕だけで正解を絞り込める問題を選んであります。途中で解答すると、得点と減点の両方に倍率がかかります（第1幕 ×2.0、第2幕 ×1.5、全文 ×1.0）。全文を表示するまで「自信なし」は選べません</span></span>'
+     + (!QUESTIONS.some(function(q){ return q.trick; }) ? '' : '<button class="shadowtog'+(S.trick?' on':'')+'" data-trick="1" style="margin-top:8px">'
+     +   '<span class="stg"><b>Trick mode<span class="shtag">XP ×1.3</span></b><span>どの問題も、選択肢が1つだけ別の文に差し替わります。誤りの選択肢は別の誤り、正しい選択肢は別の正しい文になるので、覚えた答えの記号では解けません。差し替えた選択肢は解答後に示します</span></span>'
      +   '<span class="sw"><i></i></span>'
-     + '</button>'
-     + '<div class="hardnote">3つのモードは、同時に1つだけ使えます。</div>'
+     + '</button>')
+     + '<div class="hardnote">XX mode と Chicken mode は同時に1つだけ使えます。'+(QUESTIONS.some(function(q){ return q.trick; })?'Trick mode はどちらとも組み合わせられます。':'')+'</div>'
      + '</div></details>';
   h += '<details style="margin-top:14px"><summary style="font:600 12px var(--sans);color:var(--accent);cursor:pointer">分野を選ぶ（'+S.cats.length+'/'+CATS.length+'）</summary>'
      + '<div style="display:flex;gap:8px;margin-top:10px"><button class="catbtn catbtn-all" data-catall="1">すべて選択</button><button class="catbtn catbtn-none" data-catall="0">すべて解除</button></div>'
@@ -5134,7 +5168,7 @@ function pcHomeExtra(){
       var q = QUESTIONS.filter(function(x){ return x.id===r.id; })[0]; if(!q) return;
       var t = new Date(r.ts);
       h += '<div class="li" data-open="'+q.id+'"><span class="glyph" style="flex:0 0 auto;color:'+(r.ok?'var(--good)':'var(--bad)')+'">'+(r.ok?'○':'✕')+'</span>'
-         + '<span class="hlmain"><span class="hlt">'+esc(q.stem.slice(0,48))+'</span><span class="hlm">'+esc(catLabel(q.category))+'　'+(t.getMonth()+1)+'/'+t.getDate()+'</span></span></div>';
+         + '<span class="hlmain"><span class="hlt">'+esc(plainStem(q).slice(0,48))+'</span><span class="hlm">'+esc(catLabel(q.category))+'　'+(t.getMonth()+1)+'/'+t.getDate()+'</span></span></div>';
     });
     h += '</div>';
   } else h += '<div class="pcsub">まだ解いた問題がありません。出題設定から始めてください。</div>';
@@ -5159,6 +5193,7 @@ function homeClick(e){
     if(shd){ S.shadow = !S.shadow; if(S.shadow){ S.chicken = 0; S.curtain = 0; } save(); renderHome(); return; }
     var chk = t.closest('[data-chicken]');
     if(chk){ S.chicken = S.chicken ? 0 : 1; if(S.chicken){ S.shadow = false; S.curtain = 0; } save(); renderHome(); return; }
+    var trk = t.closest('[data-trick]'); if(trk){ S.trick = S.trick ? 0 : 1; save(); renderHome(); return; }
     var crt = t.closest('[data-curtain]');
     if(crt){ S.curtain = S.curtain ? 0 : 1; if(S.curtain){ S.shadow = false; S.chicken = 0; } save(); renderHome(); return; }
     var tam = t.closest('[data-tamin]');
@@ -5359,8 +5394,10 @@ function renderQuiz(){
       else if(s.picked.indexOf(L)>=0) cls += ' ng';
       else cls += ' dim';
     } else if(s.picked.indexOf(L)>=0) cls += ' sel';
-    h += '<button class="'+cls+'" data-l="'+L+'"><span class="head"><span class="mk">'+DL+'</span><span class="tx">'+esc(q.choices[oi])+(s.revealed&&isKinki(q,L)?'<span class="kinki">禁忌</span>':'')+'</span></span>';
-    if(s.revealed && q.notes && q.notes[L]) h += '<span class="cnote">'+esc(q.notes[L])+'</span>';
+    var tkq = trickOf(q, s), tkHit = !!(tkq && tkq.oi === oi);
+    h += '<button class="'+cls+'" data-l="'+L+'"><span class="head"><span class="mk">'+DL+'</span><span class="tx">'+esc(choiceText(q, oi, s))+(s.revealed&&tkHit?'<span class="tricktag">Trick</span>':'')+(s.revealed&&!tkHit&&isKinki(q,L)?'<span class="kinki">禁忌</span>':'')+'</span></span>';
+    if(s.revealed && tkHit && tkq.w) h += '<span class="cnote">'+esc(tkq.w)+'</span>';
+    else if(s.revealed && q.notes && q.notes[L]) h += '<span class="cnote">'+esc(q.notes[L])+'</span>';
     h += '</button>';
   });
 
@@ -5385,6 +5422,7 @@ function renderQuiz(){
   }
 
   if(s.revealed){
+    h += trickCard(q, s, toDisp);
     h += pointCard(q.explanation, q.exl);
     if(q.deepdive && !s.tut) h += '<details class="deep"><summary>関連知識を読む ＋</summary>'+deepOwnHtml(q)+formatDeepdive(q.deepdive)+'</details>';
     /* 正解した問題でも「自信がなかった」ものを後で見返せるようにする */
@@ -5576,7 +5614,7 @@ function renderResult(){
        +   starBtn('q', q.id, 'resmk', 'data-mark="'+q.id+'"')
        +   '<button class="resopen" data-open="'+q.id+'">'
        +     '<span class="resj">'+(r.ok?'○':'✕')+'</span>'
-       +     '<span class="resq">'+esc(q.stem.slice(0,30))+(q.stem.length>30?'…':'')+'</span>'
+       +     '<span class="resq">'+esc(plainStem(q).slice(0,30))+(plainStem(q).length>30?'…':'')+'</span>'
        +     '<span class="n">'+letterOf(q.category)+'</span>'
        +     '<span class="n" style="color:var(--soft)">'+qLab(q)+'</span>'
        +   '</button>'
@@ -5622,10 +5660,10 @@ function searchResultsHtml(){
     var wantId = parseInt(idMatch[1],10);
     hits = QUESTIONS.filter(function(q){ return q.id===wantId; });
   } else {
-    hits = QUESTIONS.filter(function(q){ return ((q.case||'')+q.stem+(q.choices||[]).join(' ')+q.explanation+(q.exl||'')+(q.deepOwn||'')+(q.deepdive||'')).toLowerCase().indexOf(qraw.toLowerCase())>=0; }).slice(0,20);
+    hits = QUESTIONS.filter(function(q){ return ((q.case||'')+plainStem(q)+(q.choices||[]).join(' ')+q.explanation+(q.exl||'')+(q.deepOwn||'')+(q.deepdive||'')).toLowerCase().indexOf(qraw.toLowerCase())>=0; }).slice(0,20);
   }
   return '<div class="list">' + (hits.length ? hits.map(function(q){
-    return '<div class="li" data-open="'+q.id+'"><span style="flex:1">'+esc(q.stem.slice(0,34))+(q.stem.length>34?'…':'')+'</span><span class="n">'+letterOf(q.category)+'</span><span class="n" style="color:var(--soft)">'+qLab(q)+'</span></div>';
+    return '<div class="li" data-open="'+q.id+'"><span style="flex:1">'+esc(plainStem(q).slice(0,34))+(plainStem(q).length>34?'…':'')+'</span><span class="n">'+letterOf(q.category)+'</span><span class="n" style="color:var(--soft)">'+qLab(q)+'</span></div>';
   }).join('') : '<div class="li" style="color:var(--soft)">見つかりませんでした</div>') + '</div>';
 }
 function renderStats(){
@@ -5658,7 +5696,7 @@ function renderStats(){
       var tstr = (t.getMonth()+1)+'/'+t.getDate()+' '+('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);
       h += '<div class="li" data-open="'+q.id+'">'
          + '<span class="glyph" style="flex:0 0 auto;color:'+(r.ok?'var(--good)':'var(--bad)')+'">'+(r.ok?'○':'✕')+'</span>'
-         + '<span class="hlmain"><span class="hlt">'+esc(q.stem.slice(0,60))+'</span>'
+         + '<span class="hlmain"><span class="hlt">'+esc(plainStem(q).slice(0,60))+'</span>'
          + '<span class="hlm">'+esc(catLabel(q.category))+'　'+tstr+'</span></span>'
          + '</div>';
     });
@@ -5705,7 +5743,7 @@ function renderStats(){
   if(wrongs.length){
     h += '<details id="wrongDetails"><summary>間違えた問題（'+wrongs.length+'）</summary><div class="list">';
     wrongs.slice(0,20).forEach(function(q){
-      h += '<div class="li" data-open="'+q.id+'"><span style="flex:1">'+esc(q.stem.slice(0,34))+(q.stem.length>34?'…':'')+'</span><span class="n">'+letterOf(q.category)+'</span><span class="n" style="color:var(--soft)">'+qLab(q)+'</span></div>';
+      h += '<div class="li" data-open="'+q.id+'"><span style="flex:1">'+esc(plainStem(q).slice(0,34))+(plainStem(q).length>34?'…':'')+'</span><span class="n">'+letterOf(q.category)+'</span><span class="n" style="color:var(--soft)">'+qLab(q)+'</span></div>';
     });
     h += '</div><div style="margin-top:12px"><button class="cta" data-act="wrongrun">間違えた問題だけ出題する</button></div></details>';
   }
@@ -6169,7 +6207,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "fbb6e9169768";
+<script>window.BOARD_BUILD = "9fce99de6c90";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 </script>
 <script>
@@ -6221,7 +6259,7 @@ var CAT_KOKUSHI = {"消化管":"A","肝・胆・膵":"B","循環器":"C","代謝
 var SUBJECTS = [
   {id:'kokushi', legacy:'kokushi-k120-v1', short:'国試', name:'医師国家試験 過去問', kicker:'118TH – 120TH', title:'国試過去問',
    exam:'医師国家試験', multi:'2つ選べ・3つ選べ', phStudy:'アスピリン、BNP', phSearch:'心房細動', sound:'a',
-   desc:'第118〜120回（2024〜2026年）。回・ブロック・必修・問題の形・画像で絞り込めます。', total:1200, catLetter:CAT_KOKUSHI}
+   desc:'第118〜120回（2024〜2026年）。回・ブロック・必修／総論／各論・一般／臨床・画像で絞り込めます。', total:1200, catLetter:CAT_KOKUSHI}
 ];
 var SKEY = 'kokushi-subject';
 window.BOARD_SUBJECTS = SUBJECTS; window.BOARD_SKEY = SKEY;   /* パソコン版の左メニュー（ほかの科目）が使う */

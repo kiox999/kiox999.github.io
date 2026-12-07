@@ -63,7 +63,7 @@ rsub(r"var SUBJECTS = \[\n.*?\n\];",
 var SUBJECTS = [
   {id:'kokushi', legacy:'kokushi-k120-v1', short:'国試', name:'医師国家試験 過去問', kicker:'118TH – 120TH', title:'国試過去問',
    exam:'医師国家試験', multi:'2つ選べ・3つ選べ', phStudy:'アスピリン、BNP', phSearch:'心房細動', sound:'a',
-   desc:'第118〜120回（2024〜2026年）。回・ブロック・必修・問題の形・画像で絞り込めます。', total:1200, catLetter:CAT_KOKUSHI}
+   desc:'第118〜120回（2024〜2026年）。回・ブロック・必修／総論／各論・一般／臨床・画像で絞り込めます。', total:1200, catLetter:CAT_KOKUSHI}
 ];""", 1, re.S)
 rep("try{ var r = JSON.parse(localStorage.getItem(K)); if(r) for(var k in r) d[k]=r[k]; }catch(e){}",
     "try{ var r = JSON.parse(localStorage.getItem(K) || (SUBJ.legacy ? localStorage.getItem(SUBJ.legacy) : null)); if(r) for(var k in r) d[k]=r[k]; }catch(e){}   /* 回ごとに分けていた頃の第120回の記録を引き継ぐ */")
@@ -86,7 +86,7 @@ for a, b in [
     ("t:'科目を切り替える',\n    b:'「科目切替」を押すと、科目を選ぶ最初の画面に戻ります。'",
      "t:'トップに戻る',\n    b:'「トップ」を押すと、最初の画面に戻ります。解く回は、演習の画面の絞り込みで選べます。'"),
     ("t:'科目を選ぶ画面',\n    b:'アプリを開くと最初に出る画面です。科目のカードを押すと、その科目の演習に入ります。'\n     +'学習の記録と段位は科目ごと、XPは全科目共通です。'",
-     "t:'トップの画面',\n    b:'アプリを開くと最初に出る画面です。カードを押すと演習に入ります。'\n     +'回はひとつにまとめてあり、回・ブロック・必修・問題の形・画像で絞り込めます。'"),
+     "t:'トップの画面',\n    b:'アプリを開くと最初に出る画面です。カードを押すと演習に入ります。'\n     +'回はひとつにまとめてあり、回・ブロック・必修／総論／各論・一般／臨床・画像で絞り込めます。'"),
     ("t:'全科目の事典を検索',\n    b:'内科・小児科・救急科の疾患と、薬剤・略語・検査値を科目をまたいでまとめて調べられます。'",
      "t:'薬剤・略語・検査値を調べる',\n    b:'解説に出てくる薬剤・略語・検査値をまとめて調べられます。'"),
     ("t:'1日の目標とリマインド通知',\n    b:'見出しを押すと開きます。科目ごとの1日の目標と、1日の切り替え時刻を決められます。'\n     +'リマインド通知は、その日まだ1問も解いていないときに、決めた時刻にお知らせします。'",
@@ -105,7 +105,7 @@ rep("function letterOf(c){ return CAT_LETTER[c] || '–'; }",
     "function qLab(q){ return (q && q.lab) || ('#'+(q?q.id:'')); }\n"
     "window.BOARD_QLAB = function(id){ for(var i=0;i<QUESTIONS.length;i++) if(QUESTIONS[i].id===id) return QUESTIONS[i].lab||('#'+id); return '#'+id; };\n"
     "/* 問題文：症例の共通部分・本文・表の画像。上付き・下付きは <sup><sub> だけを通す */\n"
-    "function richText(t){ return esc(t).replace(/&lt;(\\/?)(sup|sub)&gt;/g, '<$1$2>'); }\n"
+    "function richText(t){ return esc(t).replace(/&lt;(\\/?)(sup|sub|u)&gt;/g, '<$1$2>'); }\n"
     "function stemHtml(q, plain){\n"
     "  var h = '';\n"
     "  if(q.case) h += '<div class=\"kcase\"><div class=\"kcasehd\">次の文を読み、'+q.caseRange[0]+'～'+q.caseRange[1]+'の問いに答えよ。</div>'+richText(q.case)+'</div>';\n"
@@ -204,12 +204,15 @@ rep("""function matchesQtype(q){
   var qt = q.qtype || 'general';
   return qt === S.qtype;
 }""", """/* 絞り込み：回・ブロック・必修・問題の形・画像。同じ行の中は「どれか」、行どうしは「かつ」 */
-function qForm(q){ return q.calc ? 'calc' : q.case ? 'long' : (q.qtype === 'clinical' ? 'short' : 'general'); }
+function qForm(q){ return q.calc ? 'calc' : q.case ? 'long' : 'short'; }
+/* 区分：必修（B・E）／医学総論（C・F）／医学各論（A・D）。一般・臨床：症例文があれば臨床 */
+function qSec(q){ return q.hisshu ? 'h' : (q.blk === 'C' || q.blk === 'F') ? 's' : 'k'; }
+function qKind(q){ return (q.case || q.qtype === 'clinical') ? 'r' : 'i'; }
 function matchesQtype(q){
   if(S.kais && S.kais.length && S.kais.indexOf(q.kai) < 0) return false;
   if(S.blocks && S.blocks.length && S.blocks.indexOf(q.blk) < 0) return false;
-  if(S.hs === 'only' && !q.hisshu) return false;
-  if(S.hs === 'not' && q.hisshu) return false;
+  if(S.secs && S.secs.length && S.secs.indexOf(qSec(q)) < 0) return false;
+  if(S.kinds && S.kinds.length && S.kinds.indexOf(qKind(q)) < 0) return false;
   if(S.forms && S.forms.length && S.forms.indexOf(qForm(q)) < 0) return false;
   var im = !!(q.figs && q.figs.length);
   if(S.img === 'yes' && !im) return false;
@@ -236,8 +239,11 @@ rep("""  h += '<div class="setlab">問題の種類</div><div class="chiprow" sty
   }
   h += multiRow('回', 'kais', KAIS.map(function(k){ return [k, '第'+k+'回']; }));
   h += multiRow('ブロック', 'blocks', BLKS.map(function(b){ return [b, b]; }));
-  h += oneRow('必修', 'hs', [['','すべて'],['only','必修だけ'],['not','必修以外']]);
-  h += multiRow('問題の形', 'forms', [['general','一般'],['short','臨床（短文）'],['long','長文（連問）'],['calc','計算']]);
+  if(S.hs){ S.secs = S.hs === 'only' ? ['h'] : ['s','k']; delete S.hs; }
+  if(S.forms && (S.forms.indexOf('general') >= 0)){ S.forms = S.forms.filter(function(x){ return x !== 'general'; }); }
+  h += multiRow('区分', 'secs', [['h','必修'],['s','医学総論'],['k','医学各論']]);
+  h += multiRow('一般・臨床', 'kinds', [['i','一般問題'],['r','臨床問題']]);
+  h += multiRow('問題の形', 'forms', [['short','短文'],['long','長文（連問）'],['calc','計算']]);
   h += oneRow('画像', 'img', [['','すべて'],['yes','画像あり'],['no','画像なし']]);
   var nHit = QUESTIONS.filter(function(q){ return S.cats.indexOf(q.category)>=0 && matchesQtype(q); }).length;
   h += '<div class="sub" style="margin:-6px 0 14px">この条件で出題できるのは <b>'+nHit+'</b> 問（分野の選択も含む）</div><div class="chiprow" style="display:none">';""")
@@ -257,6 +263,7 @@ rep("/* ---- 一問一答 ---- */", """/* ---- 国試：問題文・別冊・計
 .kcasehd{font:700 12px var(--sans);color:var(--soft);margin-bottom:6px}
 .kstem{font:600 16px/1.8 var(--sans);white-space:pre-line;margin-bottom:14px}
 .kstem sub,.kcase sub,.kcalc sub{font-size:.7em}.kstem sup,.kcase sup,.kcalc sup{font-size:.7em}
+.kstem u,.kcase u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 img.ktbl{display:block;width:100%;max-width:640px;border-radius:8px;background:#fff;margin:-4px 0 14px;cursor:zoom-in}
 html[data-theme="dark"] img.ktbl{filter:invert(.92) hue-rotate(180deg)}
 .kfigs{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
@@ -290,6 +297,78 @@ rep("""     + [['dis','疾患',ENCYC.length],['drug','薬剤',DRUGS.length],['te
     """     + [['dis','疾患',ENCYC.length],['drug','薬剤',DRUGS.length],['term','略語・検査値',TERMS.length]].filter(function(t){ return t[0] !== 'dis' || ENCYC.length; }).map(function(t){""")
 rep('''（全科目共通・'+DRUGS.length+'項目）。用量は見本です。''', '''（'+DRUGS.length+'項目）。用量は見本です。''')
 rep('''（全科目共通・'+TERMS.length+'項目）。''', '''（'+TERMS.length+'項目）。''')
+
+# ---- Curtain mode は廃止（ボタンを消し、保存済みの設定も切る） ----
+rep("""     + '<button class="shadowtog'+(S.curtain?' on':'')+'" data-curtain="1" style="margin-top:8px">'
+     +   '<span class="stg"><b>Curtain mode<span class="shtag">XP ×1.0〜2.0</span></b><span>臨床問題の問題文を、2〜3回に分けて表示します。第1幕だけで正解を絞り込める問題を選んであります。途中で解答すると、得点と減点の両方に倍率がかかります（第1幕 ×2.0、第2幕 ×1.5、全文 ×1.0）。全文を表示するまで「自信なし」は選べません</span></span>'
+     +   '<span class="sw"><i></i></span>'
+     + '</button>'
+     + '<div class="hardnote">3つのモードは、同時に1つだけ使えます。</div>'""",
+"""     + '<div class="hardnote">2つのモードは、同時に1つだけ使えます。</div>'""")
+rep("""  if(S.curtain) h += '</div><div class="sub" style="margin:-8px 0 14px">Curtain mode では、区切りを設定した臨床問題だけを出題します</div><div>';
+""", """  if(S.curtain){ S.curtain = 0; save(); }
+""")
+
+# ---- Trick mode：毎問、選択肢を1つだけ作った選択肢に差し替える ----
+# 誤答肢は作った誤答肢と、正答肢は作った正答肢と入れ替えるので、正解の記号は変わらない。
+rep("function curQ(){", """/* Trick mode：q.trick = [{l:'c', s:'-'|'+', t:'差し替える文', w:'理由'}]。どれを使うかは問題ごとに1度だけ決めて保存する */
+function trickOf(q, s){
+  if(!s || !s.trick || s.exam || s.tut || !q || q.calc || !q.trick || !q.trick.length) return null;
+  s.tsw = s.tsw || {};
+  if(s.tsw[q.id] === undefined){ s.tsw[q.id] = Math.floor(Math.random() * q.trick.length); save(); }
+  var t = q.trick[s.tsw[q.id]] || q.trick[0];
+  var oi = 'abcdefghij'.indexOf(t.l);
+  return (oi >= 0 && oi < (q.choices||[]).length) ? {oi:oi, l:t.l, t:t.t, w:t.w, ok:t.s === '+'} : null;
+}
+function choiceText(q, oi, s){ var tk = trickOf(q, s); return (tk && tk.oi === oi) ? tk.t : q.choices[oi]; }
+function trickCard(q, s, toDisp){
+  var tk = trickOf(q, s); if(!tk) return '';
+  return '<div class="trickcard"><div class="trickhd">Trick：'+toDisp([tk.l])+' を差し替えていました</div>'
+       + '<div class="trickrow"><span class="tricklab">出題した文</span>'+esc(tk.t)+'<span class="trickok">'+(tk.ok?'正しい':'誤り')+'</span></div>'
+       + '<div class="trickrow"><span class="tricklab">元の選択肢</span>'+esc(q.choices[tk.oi])+'</div>'
+       + (tk.w ? '<div class="trickwhy">'+esc(tk.w)+'</div>' : '') + '</div>';
+}
+function curQ(){""")
+rep("""    h += '<button class="'+cls+'" data-l="'+L+'"><span class="head"><span class="mk">'+DL+'</span><span class="tx">'+esc(q.choices[oi])+(s.revealed&&isKinki(q,L)?'<span class="kinki">禁忌</span>':'')+'</span></span>';
+    if(s.revealed && q.notes && q.notes[L]) h += '<span class="cnote">'+esc(q.notes[L])+'</span>';""",
+"""    var tkq = trickOf(q, s), tkHit = !!(tkq && tkq.oi === oi);
+    h += '<button class="'+cls+'" data-l="'+L+'"><span class="head"><span class="mk">'+DL+'</span><span class="tx">'+esc(choiceText(q, oi, s))+(s.revealed&&tkHit?'<span class="tricktag">Trick</span>':'')+(s.revealed&&!tkHit&&isKinki(q,L)?'<span class="kinki">禁忌</span>':'')+'</span></span>';
+    if(s.revealed && tkHit && tkq.w) h += '<span class="cnote">'+esc(tkq.w)+'</span>';
+    else if(s.revealed && q.notes && q.notes[L]) h += '<span class="cnote">'+esc(q.notes[L])+'</span>';""")
+rep("""  if(s.revealed){
+    h += pointCard(q.explanation, q.exl);""", """  if(s.revealed){
+    h += trickCard(q, s, toDisp);
+    h += pointCard(q.explanation, q.exl);""")
+rep("chicken:!!S.chicken, curtain:!!S.curtain,", "chicken:!!S.chicken, curtain:false, trick:!!S.trick,")
+rep("""  if(ok && s.chicken) shMult *= 2.0;           /* Chicken mode は選び直せない難しさぶん高め */""", """  if(ok && s.chicken) shMult *= 2.0;           /* Chicken mode は選び直せない難しさぶん高め */
+  if(ok && s.trick && trickOf(q, s)) shMult *= 1.3;   /* Trick mode の正解は1.3倍 */""")
+rep("""  var hardOn = (S.shadow ? 1 : 0) + (S.chicken ? 1 : 0) + (S.curtain ? 1 : 0);""",
+    """  var hardOn = (S.shadow ? 1 : 0) + (S.chicken ? 1 : 0) + (S.trick ? 1 : 0);""")
+rep("""     +   (S.curtain ? '<span class="hardnow">Curtain</span>' : '')""", """     +   (S.trick ? '<span class="hardnow">Trick</span>' : '')""")
+rep("""     + '<div class="hardnote">2つのモードは、同時に1つだけ使えます。</div>'""",
+"""     + (!QUESTIONS.some(function(q){ return q.trick; }) ? '' : '<button class="shadowtog'+(S.trick?' on':'')+'" data-trick="1" style="margin-top:8px">'
+     +   '<span class="stg"><b>Trick mode<span class="shtag">XP ×1.3</span></b><span>どの問題も、選択肢が1つだけ別の文に差し替わります。誤りの選択肢は別の誤り、正しい選択肢は別の正しい文になるので、覚えた答えの記号では解けません。差し替えた選択肢は解答後に示します</span></span>'
+     +   '<span class="sw"><i></i></span>'
+     + '</button>')
+     + '<div class="hardnote">XX mode と Chicken mode は同時に1つだけ使えます。'+(QUESTIONS.some(function(q){ return q.trick; })?'Trick mode はどちらとも組み合わせられます。':'')+'</div>'""")
+rep("""    var crt = t.closest('[data-curtain]');""", """    var trk = t.closest('[data-trick]'); if(trk){ S.trick = S.trick ? 0 : 1; save(); renderHome(); return; }
+    var crt = t.closest('[data-curtain]');""")
+rep("""+'「難易度を上げる」では XX mode・Chicken mode・Curtain mode を選べます。' },""", """+'「難易度を上げる」では XX mode・Chicken mode・Trick mode を選べます。' },""")
+rep("/* ---- Curtain mode ---- */", """/* ---- Trick mode ---- */
+.trickcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:4px 0 14px;background:var(--card)}
+.trickhd{font:700 13px var(--sans);color:var(--accent);margin-bottom:8px}
+.trickrow{font:400 14px/1.7 var(--sans);margin-bottom:4px}
+.tricklab{display:inline-block;font:600 11px var(--sans);color:var(--soft);min-width:5.5em;margin-right:6px}
+.trickok{display:inline-block;font:700 11px var(--sans);margin-left:8px;padding:1px 7px;border-radius:99px;background:var(--accentSoft);color:var(--accent)}
+.trickwhy{font:400 13px/1.7 var(--sans);color:var(--soft);margin-top:6px}
+.tricktag{display:inline-block;font:700 10.5px var(--sans);margin-left:8px;padding:1px 7px;border-radius:99px;background:var(--accentSoft);color:var(--accent);vertical-align:2px}
+/* ---- Curtain mode ---- */""")
+
+# ---- 下線（<u>）：一覧・検索では印を外した文を使う ----
+rep("function richText(t){", "function plainStem(q){ return q._plain || (q._plain = String(q.stem||'').replace(/<\\/?(u|sub|sup)>/g, '')); }\nfunction richText(t){")
+for a, b in [("esc(q.stem.slice(", "esc(plainStem(q).slice("), ("(q.stem.length>", "(plainStem(q).length>"),
+             ("q.stem+(q.choices||[]).join(' ')", "plainStem(q)+(q.choices||[]).join(' ')"), ("[q.stem, (q.choices||[]).join(' ')", "[plainStem(q), (q.choices||[]).join(' ')")]:
+    rep(a, b, s.count(a))
 
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))

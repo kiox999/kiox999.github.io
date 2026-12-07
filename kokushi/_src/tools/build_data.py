@@ -24,6 +24,7 @@ def uni(t):
     t = re.sub(r'<sub>(.*?)</sub>', lambda m: (m.group(1).translate(SUB) if re.fullmatch(r'[0-9+\-－＋=()]+', m.group(1)) else m.group(1)), t)
     t = re.sub(r'<sup>(.*?)</sup>', lambda m: (m.group(1).translate(SUP) if re.fullmatch(r'[0-9+\-－＋=()]+', m.group(1)) else m.group(1)), t)
     t = t.replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&')
+    t = re.sub(r'</u>(\s*)<u>', r'\1', t)  # 行をまたぐ下線はつなげる
     return t
 
 qs, qa_all = [], []
@@ -45,10 +46,23 @@ for KAI in KAIS:
             except Exception as e:
                 raise SystemExit('%s:%d %s' % (fn, ln, e))
             content[o['id']] = o
-    missing = []
+    # Trick mode 用の差し替え選択肢：trick*.tsv に「問題番号 TAB 記号 TAB +か- TAB 文 TAB 理由」
+    trick = {}
+    for fn in sorted(glob.glob(os.path.join(CONTENT, 'trick*.tsv'))):
+        for ln, line in enumerate(open(fn, encoding='utf8'), 1):
+            line = line.rstrip('\n')
+            if not line.strip() or line.startswith('#'):
+                continue
+            f = line.split('\t')
+            if len(f) < 4 or f[2] not in '+-' or not re.fullmatch(r'[a-j]', f[1]):
+                raise SystemExit('%s:%d 書式の誤り' % (fn, ln))
+            trick.setdefault(f[0], []).append({'l': f[1], 's': f[2], 't': f[3].strip(), 'w': (f[4] if len(f) > 4 else '').strip()})
+    missing = []; skipped = []
     sid = 'k%d' % kai
     for r in raw['questions']:
         qid = r['id']; blk = r['block']; no = r['no']
+        if r.get('excluded'):  # 採点除外の問題は収録しない
+            skipped.append(qid); continue
         num = (BI.index(blk) + 1) * 100 + no
         if kai != 120:
             num += kai * 1000
@@ -83,6 +97,12 @@ for KAI in KAIS:
             q['figs'] = [dict(f, src=sid + '/' + f['src']) for f in r['figs']]
         if c.get('k'):
             q['kinki'] = c['k']
+        if qid in trick and q['choices']:
+            for t in trick[qid]:
+                L = 'abcdefghij'.index(t['l'])
+                assert L < len(q['choices']), (KAI, qid, t)
+                assert (t['l'] in corr) == (t['s'] == '+'), (KAI, qid, '正答肢は+、誤答肢は-', t)
+            q['trick'] = trick[qid]
         assert q['category'] in CATS, (KAI, qid, q['category'])
         if c.get('n'):
             assert sorted(c['n'].keys()) == list('abcdefghij')[:len(q['choices'])], (KAI, qid, c['n'].keys())
@@ -105,7 +125,8 @@ for KAI in KAIS:
         if os.path.isdir(dd):
             shutil.rmtree(dd)
         shutil.copytree(os.path.join(BUILD, sub), dd)
-    print(KAI, 'questions', len(raw['questions']), 'missing content', len(missing), (missing[:8] if missing else ''))
+    print(KAI, 'questions', len(raw['questions']) - len(skipped), 'missing content', len(missing), (missing[:8] if missing else ''),
+          'trick', sum(1 for q in qs if q['kai'] == kai and q.get('trick')), ('skipped ' + ','.join(skipped)) if skipped else '')
 
 assert len({q['id'] for q in qs}) == len(qs)
 data = {'raw': {'questions': qs, 'images': {}, 'encyc': []}, 'quickqa': qa_all}

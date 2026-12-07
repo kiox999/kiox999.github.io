@@ -17,15 +17,63 @@ BODY_MIN = 8.5  # これより小さい字は上付き・下付き
 def esc(s):
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
-def page_rows(page):
-    """ページ内の文字を行ごとにまとめ、上付き・下付きを <sup><sub> にする"""
+def underlines(page):
+    """文字の下に引かれた細い横線（下線部を問う問題の下線）"""
+    out = []
+    for d in page.get_drawings():
+        for it in d['items']:
+            if it[0] == 'l':
+                p1, p2 = it[1], it[2]
+                if abs(p1.y - p2.y) < 0.6 and abs(p2.x - p1.x) > 6:
+                    out.append(fitz.Rect(min(p1.x, p2.x), p1.y - 0.3, max(p1.x, p2.x), p1.y + 0.3))
+            elif it[0] == 're':
+                r = it[1]
+                if r.height < 1.6 and r.width > 6:
+                    out.append(fitz.Rect(r))
+    if not out:
+        return out
+    # 表の罫線と区別する：線の長さのほとんどが、すぐ上の文字で埋まっているものだけを下線とみなす
+    chars = [c for b in page.get_text('rawdict')['blocks'] for l in b.get('lines', []) for sp in l['spans']
+             if sp['size'] >= BODY_MIN for c in sp.get('chars', []) if c['c'].strip()]
+    keep = []
+    for u in out:
+        cov = sum(min(c['bbox'][2], u.x1) - max(c['bbox'][0], u.x0) for c in chars
+                  if c['origin'][1] - 0.5 <= u.y0 <= c['origin'][1] + 5 and c['bbox'][2] > u.x0 and c['bbox'][0] < u.x1)
+        if cov >= 0.8 * u.width:
+            keep.append(u)
+    return keep
+
+def is_ul(c, uls):
+    x = (c['bbox'][0] + c['bbox'][2]) / 2; y = c['origin'][1]
+    return any(u.x0 - 0.5 <= x <= u.x1 + 0.5 and y - 0.5 <= u.y0 <= y + 5 for u in uls)
+
+def page_rows(page, uls=None):
+    """ページ内の文字を行ごとにまとめ、上付き・下付きを <sup><sub>、下線を <u> にする"""
+    uls = underlines(page) if uls is None else uls
     spans = []
-    for b in page.get_text('dict')['blocks']:
+    for b in page.get_text('rawdict')['blocks']:
         for l in b.get('lines', []):
             for s in l['spans']:
-                if s['text'] == '':
+                chars = s.get('chars', [])
+                if not chars:
                     continue
-                spans.append(s)
+                # 下線の有無が変わるところで分ける
+                grp = []
+                for c in chars:
+                    u = bool(uls) and s['size'] >= BODY_MIN and is_ul(c, uls)
+                    if grp and grp[-1][0] == u:
+                        grp[-1][1].append(c)
+                    else:
+                        grp.append([u, [c]])
+                for u, cs in grp:
+                    t = ''.join(c['c'] for c in cs)
+                    if t == '':
+                        continue
+                    ss = dict(s); ss.pop('chars', None)
+                    ss['text'] = t; ss['origin'] = cs[0]['origin']
+                    ss['bbox'] = (cs[0]['bbox'][0], s['bbox'][1], cs[-1]['bbox'][2], s['bbox'][3])
+                    if u: ss['_u'] = 1
+                    spans.append(ss)
     main = [s for s in spans if s['size'] >= BODY_MIN]
     rows = []  # [baseline, [spans]]
     for s in sorted(main, key=lambda s: s['origin'][1]):
@@ -58,6 +106,8 @@ def page_rows(page):
                 txt += '<%s>%s</%s>' % (k, esc(t.strip()), k)
             elif k:
                 txt += ' '
+            elif s.get('_u') and t.strip():
+                txt += '<u>' + esc(t) + '</u>'
             else:
                 txt += esc(t)
         x0 = ss[0]['bbox'][0]
@@ -67,6 +117,7 @@ def page_rows(page):
             bold_num = int(ss[1]['text'])
         elif (ss[0]['flags'] & 16) and re.fullmatch(r'\d+', ss[0]['text'].strip()):
             bold_num = int(ss[0]['text'])
+        txt = txt.replace('</u><u>', '')
         out.append({'y': y, 'top': top, 'bot': bot, 'x': x0, 't': txt, 'num': bold_num})
     return out
 
@@ -83,11 +134,12 @@ def content_drawings(page):
 def load_answers():
     """正答値表。正答２・３の欄がある問題（複数の正答を認めた問題）は ALT に入れる"""
     d = fitz.open(os.path.join(SRC, 'seitou.pdf'))
-    toks = [x.strip() for p in d for x in p.get_text().split('\n') if x.strip()]
+    toks = [x for p in d for x in p.get_text().split() if x.strip()]
     ans, alt, cur = {}, {}, None
     for x in toks:
         if re.fullmatch(r'[A-F]\d{3}', x):
             cur = '%s%d' % (x[0], int(x[1:]))
+            NUMS.add(cur)
         elif cur and re.fullmatch(r'[A-J]+|[\d.]+', x):
             if cur in ans:
                 alt.setdefault(cur, []).append(x)
@@ -95,19 +147,21 @@ def load_answers():
                 ans[cur] = x
     return ans, alt
 
+NUMS = set()  # 正答表にある問題番号（採点除外の問題は正答が空）
 ANS, ALT = load_answers()
 
 def parse_block(blk):
     d = fitz.open(os.path.join(SRC, blk.lower() + '_01.pdf'))
-    nq = max(int(k[1:]) for k in ANS if k[0] == blk)
+    nq = max(int(k[1:]) for k in NUMS if k[0] == blk)
     qs = []; cur = None; stem = None; expect = 1
     for pi, page in enumerate(d):
-        rows_p = page_rows(page)
+        uls = underlines(page)
+        rows_p = page_rows(page, uls)
         # 柱（DKIX-…）とページ番号より下は本文ではない。冊子によって位置が違うので柱の行から決める
         fl = [l['bbox'][1] for b in page.get_text('dict')['blocks'] for l in b.get('lines', [])
               if 'DKIX' in ''.join(sp['text'] for sp in l['spans']) and l['bbox'][1] > page.rect.height * 0.6]
         foot = (min(fl) - 6) if fl else page.rect.height - 80
-        drw = [rr for rr in content_drawings(page) if rr.y1 < foot]
+        drw = [rr for rr in content_drawings(page) if rr.y1 < foot and not any(abs(rr.y0 - u.y0) < 1 and abs(rr.x0 - u.x0) < 1 and rr.height < 1.6 for u in uls)]
         for r in rows_p:
             if r['y'] > foot:
                 continue  # 柱・ページ番号
@@ -152,7 +206,8 @@ def join_rows(rows):
             out += '\n' + t.strip(' ').lstrip('　')
         else:
             nxt = t.strip(' ') if out else t.strip(' ').lstrip('　')
-            if out and (re.search(r'[A-Za-z0-9,.;:)]$', out) and re.match(r'[A-Za-z(]', nxt) or re.search(r'[0-9]$', out) and re.match(r'[0-9]', nxt)):
+            o2 = re.sub(r'</?u>', '', out); n2 = re.sub(r'</?u>', '', nxt)
+            if out and (re.search(r'[A-Za-z0-9,.;:)]$', o2) and re.match(r'[A-Za-z(]', n2) or re.search(r'[0-9]$', o2) and re.match(r'[0-9]', n2)):
                 out += ' '
             out += nxt
     out = out.replace('　', ' ').replace('  ', ' ')
@@ -164,7 +219,7 @@ def split_q(q):
     rows = [r for r in rows if not re.fullmatch(r'\s*別\s*冊\s*', re.sub('<[^>]+>', '', r).replace('　', ' ')) and not re.fullmatch(r'\s*No\.\s*\d+[\sＡ-ＥA-E、，,]*', re.sub('<[^>]+>', '', r).replace('\u3000', ' '))]
     def is_tmpl(r):
         t = re.sub('<[^>]+>', '', r).replace('　', '').replace(' ', '')
-        return '解答：' in t or re.search(r'：①[②-⑨]*$', t)
+        return '解答：' in t or re.search(r'：①[②-⑨]*[^①-⑨]{0,8}$', t)
     calc = any(is_tmpl(r) for r in rows)
     body, choices = [], []
     if calc:
@@ -277,8 +332,11 @@ for blk in 'ABCDEF':
     for q in qs:
         body, choices, tmpl = split_q(q)
         qid = '%s%d' % (blk, q['no'])
-        a = ANS[qid]
+        a = ANS.get(qid)
         item = {'id': qid, 'block': blk, 'no': q['no'], 'stem': body}
+        if a is None:  # 採点除外（正答なし）
+            item['excluded'] = True
+            a = ''
         if q['stem']:
             st = q['stem']
             item['case'] = join_rows(st['rows'])
@@ -291,10 +349,10 @@ for blk in 'ABCDEF':
             item['answer'] = [c.lower() for c in a]
             if qid in ALT:
                 item['alt'] = [[c.lower() for c in x] for x in ALT[qid]]
-            n_need = len(a)
+            n_need = len(a) or None
             m = re.search(r'(\d)\s*つ選べ', re.sub('<[^>]+>', '', body))
             item['pick'] = int(m.group(1)) if m else 1
-            assert item['pick'] == n_need, (qid, item['pick'], a)
+            assert n_need is None or item['pick'] == n_need, (qid, item['pick'], a)
             assert len(choices) >= 5, (qid, choices)
         if q.get('tbl') and tmpl is None:
             item['tbl'] = crop_q(doc, q, qid)
