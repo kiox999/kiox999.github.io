@@ -29,7 +29,9 @@ for l in open('abx.txt',encoding='utf8'):
 def addabx(n,b):
     if n not in ABX: return b
     a,c=ABX[n]; USED.add(n)
-    return b.rstrip()+'治療薬の選択：[TABLE]区分|薬\n第一選択|'+a+'\n第二選択|'+c+'[/TABLE]'
+    t='治療薬の選択：[TABLE]区分|薬\n第一選択|'+a
+    if c.strip(): t+='\n場合により|'+c
+    return b.rstrip()+t+'[/TABLE]'
 USED=set()
 out=[];names={}
 for r in rows:
