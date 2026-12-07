@@ -950,6 +950,8 @@ details.shop summary .skprev{width:26px;height:20px;border-radius:6px;display:fl
 .lvlegend{display:flex;flex-direction:column;gap:3px;margin:0 2px 8px;font:400 12px/1.5 var(--sans);color:var(--soft)}
 .lvlegend span{display:flex;align-items:center;gap:6px}.lvlegend .enlv{margin-left:0;width:18px;height:18px;font-size:10px}
 .lvrow{margin-bottom:10px}
+.enmeta{display:none;align-items:center;gap:6px;margin:-4px 0 14px;font:600 12.5px var(--sans);color:var(--soft)}
+.enmeta .enlv{margin-left:0}.enmeta .encat{margin-left:8px}
 .enidxlab{font:700 11.5px var(--sans);color:var(--soft);margin:2px 2px 6px;letter-spacing:.04em}
 .enab{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:var(--bg2,rgba(127,127,127,.15));color:var(--soft);font:600 10.5px/1.6 var(--mono);vertical-align:1px;white-space:nowrap}
 .encat{font:700 10px var(--mono);color:var(--accent);background:var(--accentSoft);
@@ -1308,6 +1310,7 @@ footer.tabs button{font-size:11px}
   #studyResults .encard.open{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
   #studyResults .encard.open>.enbody{position:fixed;top:0;bottom:0;left:calc(var(--pcnav) + 48px + var(--pcen) + 44px);right:0;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;border-top:none;padding:30px 32px 56px 0;background:var(--bg)}
   #studyResults .encard.open>.enbody>*{max-width:1040px}
+  #studyResults .encard.open>.enbody>.enmeta,#xenc .encard.open>.enbody>.enmeta{display:flex}
   #studyResults .encard.open>.enbody::before{content:attr(data-n);display:block;font:700 22px var(--sans);color:var(--ink);margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);max-width:1040px}
   /* 「マーカーあり」「マイリスト」：右の欄に全項目を続けて並べ、左は目次にする */
   #studyResults .ensheet{position:fixed;top:0;bottom:0;left:calc(var(--pcnav) + 48px + var(--pcen) + 44px);right:0;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;padding:30px 32px 56px 0;background:var(--bg)}
@@ -3867,6 +3870,8 @@ function encBodyHtml(e, noQuiz){
     /* 「薬の種類」の項目では、別名ではなく含まれる薬の一般名を並べている */
     if(e.abl.length) h += '<div class="enlabel">'+'国試に出た一般名'+'</div><p class="dnames">'+e.abl.map(esc).join('、')+'</p>';
   }
+  if(e.kind !== 'drug' && ENCYC.indexOf(e) >= 0 && (e.lv || e.c))
+    h += '<div class="enmeta">'+(e.lv ? '<span class="enlv lv'+e.lv+'">'+e.lv.toUpperCase()+'</span><span>ランク'+e.lv.toUpperCase()+'</span>' : '')+(e.c ? '<span class="encat encatn">'+esc(e.c)+'</span>' : '')+'</div>';
   h += '<div data-hl="'+esc(e.n)+'">';
   encycSecs(e.b).forEach(function(sec){
     if(sec.label) h += '<div class="enlabel">'+esc(sec.label)+'</div>';
@@ -6228,7 +6233,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "c96211268f2c";
+<script>window.BOARD_BUILD = "b93833549a34";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
