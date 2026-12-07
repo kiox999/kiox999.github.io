@@ -139,7 +139,20 @@ for KAI in KAIS:
           'trick', sum(1 for q in qs if q['kai'] == kai and q.get('trick')), ('skipped ' + ','.join(skipped)) if skipped else '')
 
 assert len({q['id'] for q in qs}) == len(qs)
-data = {'raw': {'questions': qs, 'images': {}, 'encyc': []}, 'quickqa': qa_all}
+# 事典：医師国家試験出題基準（ガイドライン）の医学各論に載っている疾患（lv＝a/b/cの分類）
+encyc = []
+efn = os.path.join(CROOT, 'encyc.json')
+if os.path.exists(efn):
+    encyc = json.load(open(efn, encoding='utf8'))
+    txt = {}
+    for q in qs:
+        t = ' '.join([re.sub(r'<[^>]+>', '', q.get('stem') or ''), ' '.join(q.get('choices') or []), q.get('explanation') or '', q.get('exl') or ''] + list((q.get('notes') or {}).values()))
+        txt[q['id']] = t
+    for e in encyc:
+        keys = e.pop('_keys', [e['n']])
+        e['q'] = [q['id'] for q in qs if any(k in txt[q['id']] for k in keys)]
+    print('encyc', len(encyc), 'linked', sum(1 for e in encyc if e['q']))
+data = {'raw': {'questions': qs, 'images': {}, 'encyc': encyc}, 'quickqa': qa_all}
 with open(os.path.join(APP, 'data', 'kokushi.js'), 'w', encoding='utf8') as f:
     f.write('window.BOARD_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print('total', len(qs), 'quickqa', len(qa_all), 'ox', sum(1 for x in qa_all if x['t'] == 'ox'), 'ab', sum(1 for x in qa_all if x['t'] == 'ab'))

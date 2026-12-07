@@ -943,6 +943,11 @@ details.shop summary .skprev{width:26px;height:20px;border-radius:6px;display:fl
 .enhead:active{background:var(--deep)}
 .enname{flex:1;font:600 13.5px/1.45 var(--sans);color:var(--ink)}
 .enyomi{display:block;margin-top:2px;color:var(--soft);font:500 10.5px/1.4 var(--sans);letter-spacing:.02em}
+.enlv{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;margin-left:6px;border-radius:6px;font:700 11.5px/1 var(--mono);flex:none;border:1.5px solid currentColor}
+.enlv.lva{color:#c0392b}.enlv.lvb{color:#b7791f}.enlv.lvc{color:var(--soft)}
+.lvlegend{display:flex;flex-direction:column;gap:3px;margin:0 2px 8px;font:400 12px/1.5 var(--sans);color:var(--soft)}
+.lvlegend span{display:flex;align-items:center;gap:6px}.lvlegend .enlv{margin-left:0;height:18px;min-width:18px;font-size:10.5px}
+.lvrow{margin-bottom:6px}
 .enab{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:var(--bg2,rgba(127,127,127,.15));color:var(--soft);font:600 10.5px/1.6 var(--mono);vertical-align:1px;white-space:nowrap}
 .encat{font:700 10px var(--mono);color:var(--accent);background:var(--accentSoft);
        padding:3px 7px;border-radius:6px;flex:0 0 auto}
@@ -3641,9 +3646,9 @@ function renderRank(){
 }
 
 /* ---------- 勉強（疾患事典） ---------- */
-var studyQ = '', studyCat = '', studyOpen = null, studyChildOpen = null, studyChipLeft = 0;
+var studyQ = '', studyCat = '', studyOpen = null, studyChildOpen = null, studyChipLeft = 0, studyLv = '';
 /* 事典のタブ：dis＝疾患（科目ごと）／drug＝薬剤／term＝略語・検査値（薬剤と用語は全科目共通の data/ref.js） */
-var studyTab = 'drug';
+var studyTab = 'dis';
 var REF = window.BOARD_REF || { drugs:[], terms:[] };
 /* 問題文・選択肢・解説にその語が出てくる問題を集める（薬剤・用語の「この項目の問題を解く」用） */
 function refQs(keys){
@@ -3734,6 +3739,7 @@ function studyList(){
   studyItems().forEach(function(e){
     if(studyCat === HLCAT || studyCat === MLCAT){ if(!sheetHas(e)) return; }
     else if(studyCat && catOf(e) !== studyCat) return;
+    if(studyTab==='dis' && studyLv && e.lv !== studyLv) return;
     if(!q){ out.push(e); return; }
     var nm = e.n.toLowerCase();
     var ab = (e.ab||'').toLowerCase();
@@ -3799,7 +3805,12 @@ function renderStudy(){
          return '<button type="button" role="tab" class="sttab'+(studyTab===t[0]?' on':'')+'" data-stab="'+t[0]+'">'+t[1]+'<span>'+t[2]+'</span></button>';
        }).join('') + '</div>';
   if(studyTab==='dis'){
-    h += '<div class="sub" style="margin-bottom:12px">問題の関連知識を疾患ごとにまとめています（全'+ENCYC.length+'項目）。</div><button class="xencgo" type="button" id="xencGo">全科目の事典を検索 ›</button>';
+    h += '<div class="sub" style="margin-bottom:8px">医師国家試験出題基準（医学各論）に載っている疾患をまとめています（全'+ENCYC.length+'項目）。</div>'
+       + '<div class="lvlegend"><span><b class="enlv lva">A</b>頻度が高く、緊急の対応が必要なもの</span><span><b class="enlv lvb">B</b>臨床研修で経験すべきもの</span><span><b class="enlv lvc">C</b>研修の範囲を超え、病名を思い浮かべられればよいもの</span></div>'
+       + '<div class="chiprow lvrow" id="stlv">' + [['','すべて'],['a','A'],['b','B'],['c','C']].map(function(x){
+           var n = x[0] ? ENCYC.filter(function(e){ return !e.p && e.lv === x[0]; }).length : 0;
+           return '<button class="chip'+(studyLv===x[0]?' on':'')+'" data-slv="'+x[0]+'">'+x[1]+(n?' '+n:'')+'</button>';
+         }).join('') + '</div>';
   } else if(studyTab==='drug'){
     h += '<div class="sub" style="margin-bottom:12px">一般名・商品名・略称のどれでも探せます（'+DRUGS.length+'項目）。用量は見本です。実際の投与は最新の添付文書で確認してください。</div>';
   } else {
@@ -3947,6 +3958,7 @@ function studyCardHtml(e){
        + '<button class="enhead" data-en="'+esc(e.n)+'">'
        +   '<span class="enname">'+esc(e.n)+(e.ab?'<span class="enab">'+esc(e.ab)+'</span>':'')+(e.y?'<span class="enyomi">'+esc(e.y)+'</span>':'')+'</span>'
        +   (kids.length ? '<span class="enkids">'+kids.length+'</span>' : '')
+       +   (studyTab==='dis' && e.lv ? '<span class="enlv lv'+e.lv+'" title="出題基準の分類">'+e.lv.toUpperCase()+'</span>' : '')
        +   (studyTab==='dis' ? '<span class="encat">'+esc(letterOf(e.c))+'</span>' : '')
        +   '<span class="enchev">'+(op?'▴':'▾')+'</span>'
        + '</button>';
@@ -4009,6 +4021,10 @@ function studyClick(ev){
       if(studyTab !== tb.dataset.stab){ studyTab = tb.dataset.stab; studyCat = ''; studyQ = ''; studyOpen = null; studyChildOpen = null; studyChipLeft = 0; studyGyo = ''; studyIni = ''; renderStudy(); }
       return;
     }
+    var slv = ev.target.closest('[data-slv]');
+    if(slv){ studyLv = slv.dataset.slv; studyOpen = null; studyGyo = ''; studyIni = '';
+      Array.prototype.forEach.call(document.querySelectorAll('#stlv .chip'), function(b2){ b2.classList.toggle('on', b2.dataset.slv === studyLv); });
+      refreshStudyResults(); return; }
     var sc = ev.target.closest('[data-scat]');
     if(sc){
       if(studyCat !== MLCAT || sc.dataset.scat !== MLCAT) studyMlNames = null;
@@ -4413,7 +4429,8 @@ var TUTORIAL = [
      +'教科書の図などを撮って添付することもできます（1件につき4枚まで）。'
      +'残したメモは成績タブから一覧で読み返せます。' },
   { tab:'study', sel:null, tabfree:1, t:'事典タブ',
-    b:'薬剤と、略語・検査値をまとめた事典です。解説で分からない言葉が出てきたら、ここで調べられます。' },
+    b:'医師国家試験出題基準（医学各論）に載っている疾患をまとめた事典です。A〜Cは出題基準の分類で、上のボタンで絞り込めます。'
+    +'関連する項目は親の項目の中にまとめてあります。各項目から、その疾患が出てくる問題だけを解くこともできます。' },
   { tab:'study', sel:null, t:'マーカーと暗記シート',
     b:'事典と、解答後の「関連知識」の本文は、文字を選ぶと4色のマーカーを引けます。同じメニューからコピーとWeb検索もできます。'
      +'引いた所をタップすると、色替えと消去ができます。'
@@ -6207,7 +6224,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "63fe0349b77c";
+<script>window.BOARD_BUILD = "4cc39bdc514d";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 </script>
 <script>

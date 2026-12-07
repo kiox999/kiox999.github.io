@@ -94,7 +94,7 @@ for a, b in [
     ("t:'端末をまたいで引き継ぐ',\n    b:'Googleでログインすると、学習の記録を別の端末に引き継げます。'\n     +'その下の「お問い合わせ」からは、不具合や問題の誤りを報告できます。'",
      "t:'お問い合わせ',\n    b:'学習の記録はこの端末の中に保存されます。'\n     +'下の「お問い合わせ」からは、不具合や解説の誤りを報告できます。'"),
     ("b:'問題の関連知識を疾患ごとにまとめた事典です。'\n    +'関連する項目は親の項目の中にまとめてあります。各項目から、その疾患の問題だけを解くこともできます。'",
-     "b:'薬剤と、略語・検査値をまとめた事典です。解説で分からない言葉が出てきたら、ここで調べられます。'"),
+     "b:'医師国家試験出題基準（医学各論）に載っている疾患をまとめた事典です。A〜Cは出題基準の分類で、上のボタンで絞り込めます。'\n    +'関連する項目は親の項目の中にまとめてあります。各項目から、その疾患が出てくる問題だけを解くこともできます。'"),
 ]:
     rep(a, b)
 
@@ -291,8 +291,7 @@ rep("""    var qq = e.target.closest('[data-qaquiz]');
     var qq = e.target.closest('[data-qaquiz]');
     if(qq){""")
 
-# 事典：国試版は疾患の事典がないので、薬剤と略語・検査値だけを出す
-rep("var studyTab = 'dis';", "var studyTab = 'drug';")
+# 事典：疾患は医師国家試験出題基準（医学各論）に載っているものだけ。A/B/Cの分類を付ける
 rep("""     + [['dis','疾患',ENCYC.length],['drug','薬剤',DRUGS.length],['term','略語・検査値',TERMS.length]].map(function(t){""",
     """     + [['dis','疾患',ENCYC.length],['drug','薬剤',DRUGS.length],['term','略語・検査値',TERMS.length]].filter(function(t){ return t[0] !== 'dis' || ENCYC.length; }).map(function(t){""")
 rep('''（全科目共通・'+DRUGS.length+'項目）。用量は見本です。''', '''（'+DRUGS.length+'項目）。用量は見本です。''')
@@ -369,6 +368,37 @@ rep("function richText(t){", "function plainStem(q){ return q._plain || (q._plai
 for a, b in [("esc(q.stem.slice(", "esc(plainStem(q).slice("), ("(q.stem.length>", "(plainStem(q).length>"),
              ("q.stem+(q.choices||[]).join(' ')", "plainStem(q)+(q.choices||[]).join(' ')"), ("[q.stem, (q.choices||[]).join(' ')", "[plainStem(q), (q.choices||[]).join(' ')")]:
     rep(a, b, s.count(a))
+
+# ---- 事典：出題基準の分類（A/B/C）の印と絞り込み ----
+rep("""    h += '<div class="sub" style="margin-bottom:12px">問題の関連知識を疾患ごとにまとめています（全'+ENCYC.length+'項目）。</div><button class="xencgo" type="button" id="xencGo">全科目の事典を検索 ›</button>';""",
+    """    h += '<div class="sub" style="margin-bottom:8px">医師国家試験出題基準（医学各論）に載っている疾患をまとめています（全'+ENCYC.length+'項目）。</div>'
+       + '<div class="lvlegend"><span><b class="enlv lva">A</b>頻度が高く、緊急の対応が必要なもの</span><span><b class="enlv lvb">B</b>臨床研修で経験すべきもの</span><span><b class="enlv lvc">C</b>研修の範囲を超え、病名を思い浮かべられればよいもの</span></div>'
+       + '<div class="chiprow lvrow" id="stlv">' + [['','すべて'],['a','A'],['b','B'],['c','C']].map(function(x){
+           var n = x[0] ? ENCYC.filter(function(e){ return !e.p && e.lv === x[0]; }).length : 0;
+           return '<button class="chip'+(studyLv===x[0]?' on':'')+'" data-slv="'+x[0]+'">'+x[1]+(n?' '+n:'')+'</button>';
+         }).join('') + '</div>';""")
+rep("var studyQ = '', studyCat = '', studyOpen = null, studyChildOpen = null, studyChipLeft = 0;",
+    "var studyQ = '', studyCat = '', studyOpen = null, studyChildOpen = null, studyChipLeft = 0, studyLv = '';")
+rep("""    else if(studyCat && catOf(e) !== studyCat) return;
+    if(!q){ out.push(e); return; }""", """    else if(studyCat && catOf(e) !== studyCat) return;
+    if(studyTab==='dis' && studyLv && e.lv !== studyLv) return;
+    if(!q){ out.push(e); return; }""")
+rep("""    var sc = ev.target.closest('[data-scat]');
+    if(sc){""", """    var slv = ev.target.closest('[data-slv]');
+    if(slv){ studyLv = slv.dataset.slv; studyOpen = null; studyGyo = ''; studyIni = '';
+      Array.prototype.forEach.call(document.querySelectorAll('#stlv .chip'), function(b2){ b2.classList.toggle('on', b2.dataset.slv === studyLv); });
+      refreshStudyResults(); return; }
+    var sc = ev.target.closest('[data-scat]');
+    if(sc){""")
+rep("""       +   (studyTab==='dis' ? '<span class="encat">'+esc(letterOf(e.c))+'</span>' : '')""",
+    """       +   (studyTab==='dis' && e.lv ? '<span class="enlv lv'+e.lv+'" title="出題基準の分類">'+e.lv.toUpperCase()+'</span>' : '')
+       +   (studyTab==='dis' ? '<span class="encat">'+esc(letterOf(e.c))+'</span>' : '')""")
+rep(".enab{", """.enlv{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;margin-left:6px;border-radius:6px;font:700 11.5px/1 var(--mono);flex:none;border:1.5px solid currentColor}
+.enlv.lva{color:#c0392b}.enlv.lvb{color:#b7791f}.enlv.lvc{color:var(--soft)}
+.lvlegend{display:flex;flex-direction:column;gap:3px;margin:0 2px 8px;font:400 12px/1.5 var(--sans);color:var(--soft)}
+.lvlegend span{display:flex;align-items:center;gap:6px}.lvlegend .enlv{margin-left:0;height:18px;min-width:18px;font-size:10.5px}
+.lvrow{margin-bottom:6px}
+.enab{""")
 
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))
