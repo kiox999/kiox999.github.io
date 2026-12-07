@@ -28,6 +28,7 @@ def uni(t):
 
 qs, qa_all = [], []
 BI = 'ABCDEF'
+CTAIL = re.compile(r'\s*No\.\s*\d+[Ａ-ＺA-Z①-⑨～、，,\s]*$')  # 最後の選択肢の後ろに付く別冊番号の見出し
 TAIL = re.compile(r'\s*別\s*冊\s*No\.\s*\d+[\sＡ-ＥA-E、，,]*$')
 for KAI in KAIS:
     BUILD, CONTENT = os.path.join(BROOT, KAI), os.path.join(CROOT, KAI)
@@ -62,7 +63,7 @@ for KAI in KAIS:
         q = {'id': num, 'kai': kai, 'lab': '%s%s%d' % (KAI, blk, no), 'blk': blk, 'no': no,
              'category': c.get('c', '医学総論'), 'qtype': 'clinical' if clinical else 'general',
              'difficulty': c.get('d', 'medium'), 'stem': stem,
-             'choices': [uni(x) for x in r.get('choices') or []],
+             'choices': [CTAIL.sub('', uni(x)) for x in r.get('choices') or []],
              'correct': corr,
              'image': None,
              'explanation': c.get('p', '解説を準備中です。'),

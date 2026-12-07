@@ -21,7 +21,7 @@ def rsub(pat, b, n=None, flags=0):
 
 # ---- 見出し・メタ情報 ----
 rsub(r'<meta name="description" content="[^"]*">',
-     '<meta name="description" content="医師国家試験の過去問を、厚生労働省が公開した問題・正答・別冊画像そのままで演習。全問に解説と選択肢ごとの理由、過去問から作った一問一答つき。第120回から収録。">', 1)
+     '<meta name="description" content="医師国家試験の過去問を、厚生労働省が公開した問題・正答・別冊画像そのままで演習。全問に解説と選択肢ごとの理由、過去問から作った一問一答つき。第119回・第120回を収録。">', 1)
 rsub(r'<meta property="og:site_name" content="[^"]*">', '<meta property="og:site_name" content="国試過去問 演習">', 1)
 rsub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="国試過去問 演習 ─ 医師国家試験">', 1)
 rsub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="医師国家試験の過去問を解説・一問一答つきで演習。登録不要・無料。">', 1)
@@ -41,7 +41,7 @@ rsub(r"<script>\n/\* クラウド同期\(任意\)。.*?\n</script>",
 
 # ---- ハブ（回を選ぶ画面） ----
 rep('<div class="hubk">BOARD PREP</div>\n  <h1>専門医試験 演習</h1>\n  <div class="hubsub">科目を選んでください。学習の記録と段位は科目ごと、XPは全科目共通です。</div>',
-    '<div class="hubk">NATIONAL MEDICAL LICENSING EXAM</div>\n  <h1>国試過去問 演習</h1>\n  <div class="hubsub">問題・正答・画像は厚生労働省の公開資料そのまま、解説と一問一答はカシオレ侍の作成です。回はひとつにまとめてあり、解く回は演習の画面で選べます（第119回・第118回を順次追加）。</div>')
+    '<div class="hubk">NATIONAL MEDICAL LICENSING EXAM</div>\n  <h1>国試過去問 演習</h1>\n  <div class="hubsub">問題・正答・画像は厚生労働省の公開資料そのまま、解説と一問一答はカシオレ侍の作成です。回はひとつにまとめてあり、解く回は演習の画面で選べます（第118回も追加予定）。</div>')
 rep('<span>全科目の事典を検索<small>内科・小児科・救急科の疾患と、薬剤・略語・検査値をまとめて調べられます</small></span>',
     '<span>薬剤・略語・検査値を調べる<small>解説に出てくる薬や略語、検査値の読み方をまとめて調べられます</small></span>')
 rep('<div class="hubnote">科目は、画面右上の「科目切替」からいつでも変えられます。</div>',
@@ -61,9 +61,9 @@ rep("(qid ? (h(SUBJ_NAME[subj]||'')+' 問題 #'+qid+' について') : 'お問�
 rsub(r"var SUBJECTS = \[\n.*?\n\];",
      """var CAT_KOKUSHI = {"消化管":"A","肝・胆・膵":"B","循環器":"C","代謝・内分泌":"D","腎":"E","免疫・膠原病":"F","血液":"G","感染症":"H","呼吸器":"I","神経":"J","中毒":"K","救急":"L","麻酔科":"M","医学総論":"N","小児科":"O","婦人科・乳腺外科":"P","産科":"Q","眼科":"R","耳鼻咽喉科":"S","整形外科":"T","精神科":"U","皮膚科":"V","泌尿器科":"W","放射線科":"X","公衆衛生":"公"};
 var SUBJECTS = [
-  {id:'kokushi', legacy:'kokushi-k120-v1', short:'国試', name:'医師国家試験 過去問', kicker:'120TH', title:'国試過去問',
+  {id:'kokushi', legacy:'kokushi-k120-v1', short:'国試', name:'医師国家試験 過去問', kicker:'119TH – 120TH', title:'国試過去問',
    exam:'医師国家試験', multi:'2つ選べ・3つ選べ', phStudy:'アスピリン、BNP', phSearch:'心房細動', sound:'a',
-   desc:'第120回（2026年）。第119回・第118回を順次追加。回・ブロック・必修・問題の形・画像で絞り込めます。', total:400, catLetter:CAT_KOKUSHI}
+   desc:'第119回・第120回（2025〜2026年）。第118回も追加予定。回・ブロック・必修・問題の形・画像で絞り込めます。', total:800, catLetter:CAT_KOKUSHI}
 ];""", 1, re.S)
 rep("try{ var r = JSON.parse(localStorage.getItem(K)); if(r) for(var k in r) d[k]=r[k]; }catch(e){}",
     "try{ var r = JSON.parse(localStorage.getItem(K) || (SUBJ.legacy ? localStorage.getItem(SUBJ.legacy) : null)); if(r) for(var k in r) d[k]=r[k]; }catch(e){}   /* 回ごとに分けていた頃の第120回の記録を引き継ぐ */")

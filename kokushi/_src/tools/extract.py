@@ -102,9 +102,14 @@ def parse_block(blk):
     nq = max(int(k[1:]) for k in ANS if k[0] == blk)
     qs = []; cur = None; stem = None; expect = 1
     for pi, page in enumerate(d):
-        drw = content_drawings(page)
-        for r in page_rows(page):
-            if r['y'] > page.rect.height - 80:
+        rows_p = page_rows(page)
+        # 柱（DKIX-…）とページ番号より下は本文ではない。冊子によって位置が違うので柱の行から決める
+        fl = [l['bbox'][1] for b in page.get_text('dict')['blocks'] for l in b.get('lines', [])
+              if 'DKIX' in ''.join(sp['text'] for sp in l['spans']) and l['bbox'][1] > page.rect.height * 0.6]
+        foot = (min(fl) - 6) if fl else page.rect.height - 80
+        drw = [rr for rr in content_drawings(page) if rr.y1 < foot]
+        for r in rows_p:
+            if r['y'] > foot:
                 continue  # 柱・ページ番号
             t = r['t']
             plain = re.sub(r'<[^>]+>', '', t)
