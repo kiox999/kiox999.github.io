@@ -130,14 +130,11 @@ const WORKS=[
    date:'2026-12-07'},
   {title:'国試過去問 演習',href:'/kokushi/',pic:'booklet',
    text:'医師国家試験の過去問を、厚労省の問題・別冊画像そのままで解けます。全問に解説と、過去問から作った一問一答つき。',
-   date:'2026-12-07'},
-  {title:'昼休みダービー ～食堂優駿～',href:'/derby/',pic:'derby',
-   text:'病院の職員たちが、食堂の「残り1食」をめぐって廊下を走ります。誰が先に着くかをカシスで予想するゲームです。1日3レース、たまに重賞。',
-   date:'2026-12-08'}
+   date:'2026-12-07'}
 ];
 const LOG=[
   {date:'2026-12-08',text:'カシスが、工房のアプリで遊んだ時間でも増えるようになりました（5分ごとに5、1日60まで）。トップページのカシスを押すと、専門医試験 演習と国試過去問 演習のXPと両替できます。'},
-  {date:'2026-12-08',text:'工房共通の通貨「カシス」と、カシスを賭けて遊ぶ「昼休みダービー」を公開しました。カシスは毎日1回もらえます。'},
+  {date:'2026-12-08',text:'工房共通の通貨「カシス」を始めました。トップページのカシスを押すと、残高・履歴の確認とXPとの両替ができます。カシスは毎日1回もらえます。'},
   {date:'2026-12-07',text:'「国試過去問 演習」の Trick mode の差し替え選択肢を全件見直し、ほかの選択肢と同じ文になっていたもの、括弧書きや「必ず」「のみ」などで正誤が分かってしまうもの、正誤が怪しいものを直しました。'},
   {date:'2026-12-07',text:'「国試過去問 演習」に疾患事典を追加しました。医師国家試験出題基準（医学各論）に載っている疾患1,583項目（関連項目166件）を、出題基準のA・B・C分類つきで収録し、分類でも絞り込めます。'},
   {date:'2026-12-07',text:'「国試過去問 演習」に第116回の396問（採点除外の4問を除く）を追加し、第116〜120回の計1,991問になりました。'},
@@ -185,15 +182,6 @@ phs:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden=
   <rect x="202" y="198" width="34" height="12" rx="5" fill="#2a9a58"/><rect x="244" y="198" width="34" height="12" rx="5" fill="var(--seal)"/>
  </g>
  <g fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"><path d="M158 60q-14 16 -6 38"/><path d="M140 48q-22 26 -10 60"/><path d="M318 44q16 14 12 36"/><path d="M336 30q26 24 18 60"/></g>
-</svg>`,
-derby:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
- <rect x="30" y="40" width="420" height="160" rx="10" fill="#dff1e7" stroke="currentColor" stroke-width="3"/>
- ${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${42+i*40}" y="42" width="2" height="156" fill="#bfdccb"/>`).join('')}
- <rect x="436" y="42" width="12" height="156" fill="#fff"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="436" y="${42+i*16}" width="12" height="8" fill="#18181b"/>`).join('')}
- <rect x="372" y="14" width="78" height="26" rx="6" fill="#e0401c"/><text x="411" y="32" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">食堂</text>
- <rect x="30" y="14" width="74" height="26" rx="6" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="67" y="32" fill="#18181b" font-size="14" font-weight="700" text-anchor="middle">病棟3階</text>
- ${[[1,'#e33b2e','#fff',300,62],[2,'#2f6fdd','#fff',338,102],[3,'#f2c400','#18181b',250,142],[4,'#22a05a','#fff',190,180]].map(([n,c,k,x,y])=>`<ellipse cx="${x}" cy="${y+18}" rx="18" ry="4" fill="#000" opacity=".15"/><circle cx="${x}" cy="${y}" r="17" fill="${c}" stroke="#18181b" stroke-width="2.5"/><text x="${x}" y="${y+6}" fill="${k}" font-size="17" font-weight="900" text-anchor="middle">${n}</text><path d="M${x-26} ${y-4}h-16M${x-24} ${y+4}h-24" stroke="#18181b" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>`).join('')}
- <rect x="372" y="186" width="70" height="40" rx="8" fill="#fbfaf6" stroke="currentColor" stroke-width="2.5"/><ellipse cx="407" cy="203" rx="22" ry="9" fill="#d98a2b"/><circle cx="397" cy="200" r="6" fill="#c46f18"/><circle cx="410" cy="198" r="6" fill="#c46f18"/><circle cx="419" cy="203" r="5" fill="#c46f18"/><text x="407" y="222" fill="#18181b" font-size="9" font-weight="700" text-anchor="middle">残り1食</text>
 </svg>`,
 booklet:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <ellipse cx="240" cy="222" rx="170" ry="9" fill="currentColor" opacity=".08"/>
@@ -333,10 +321,9 @@ function renderWallet(){
     <p class="wl-note">10 XP ＝ 1 カシス。両替しても各アプリの累計XPや段位は変わりません。両替の前に、そのアプリを開いているタブは閉じてください（開いたままだと、アプリ側の保存で両替が上書きされることがあります）。</p>
     ${apps}
     <h3>カシスの増やし方</h3>
-    <p class="wl-note">毎日1回30カシス。工房のアプリで遊んだ時間5分ごとに5カシス（1日60まで）。昼休みダービーで当てると増えます。</p>
+    <p class="wl-note">毎日1回30カシス。工房のアプリで遊んだ時間5分ごとに5カシス（1日60まで）。専門医試験 演習・国試過去問 演習のXPから両替しても増やせます。</p>
     <h3>最近の出入り</h3>
-    ${hist?`<ul class="hist">${hist}</ul>`:'<p class="wl-note">まだありません。</p>'}
-    <div class="wl-links"><a href="/derby/">昼休みダービーで遊ぶ</a></div>`;
+    ${hist?`<ul class="hist">${hist}</ul>`:'<p class="wl-note">まだありません。</p>'}`;
 }
 function doExchange(p){
   const a=XPAPPS.find(x=>x.id===p.app);const g=readG(a.key);if(!g)return;
