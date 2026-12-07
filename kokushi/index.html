@@ -3664,10 +3664,10 @@ function refQs(keys){
 }
 var DRUGS = (REF.drugs||[]).map(function(d){
   var br = (d.br||[]).filter(function(x){ return x !== d.n; });   /* 一般名と同じ名前の製品は商品名として出さない */
-  var keys = [d.n].concat(br, d.ab||[]);
+  var keys = [d.n].concat(br, d.ab||[], d.al||[]);
   var nl = d.nl || [];
   return { n:d.n, c:d.c, g:d.g, k:d.k, b:d.b, kind:'drug', chk:d.chk, rel:d.rel||[], br:br, abl:d.ab||[],
-           ab:(d.ab||[]).join('・'), y:(br.length ? '商品名：'+br.join('、') : ''),
+           ab:'', y:(d.ab||[]).join('、')||d.c||'', sk:keys.join(' '),
            keys:keys, link:keys.filter(function(k){ return nl.indexOf(k) < 0; }),
            q:refQs(keys.filter(function(k){ return nl.indexOf(k) < 0; })) };
 });
@@ -3745,9 +3745,9 @@ function studyList(){
     if(studyTab==='dis' && studyLv && e.lv !== studyLv) return;
     if(!q){ out.push(e); return; }
     var nm = e.n.toLowerCase();
-    var ab = (e.ab||'').toLowerCase();
+    var ab = ((e.ab||'')+(e.sk?' '+e.sk:'')).toLowerCase();
     var yo = (e.y||'');
-    var head = re ? (re.test(e.n) || re.test(e.ab||'')) :
+    var head = re ? (re.test(e.n) || re.test((e.ab||'')+' '+(e.sk||''))) :
       (nm.indexOf(q) >= 0 || ab.indexOf(q) >= 0 || (yo && yo.indexOf(q) >= 0) ||
       (qa && (nm.replace(/[\s\-・.]/g,'').indexOf(qa) >= 0 || ab.replace(/[\s\-・.]/g,'').indexOf(qa) >= 0)));
     if(head){ out.push(e); return; }
@@ -3815,11 +3815,11 @@ function renderStudy(){
            return '<button class="chip'+(studyLv===x[0]?' on':'')+'" data-slv="'+x[0]+'">'+(x[0]?'<b class="enlv lv'+x[0]+'">'+x[0].toUpperCase()+'</b>':'')+x[1]+(n?' '+n:'')+'</button>';
          }).join('') + '</div>';
   } else if(studyTab==='drug'){
-    h += '<div class="sub" style="margin-bottom:12px">一般名・商品名・略称のどれでも探せます（'+DRUGS.length+'項目）。用量は見本です。実際の投与は最新の添付文書で確認してください。</div>';
+    h += '<div class="sub" style="margin-bottom:12px">国試の書き方にあわせて、薬の種類（第3世代セフェム、ループ利尿薬など）ごとにまとめています（'+DRUGS.length+'項目）。国試の問題に一般名で出た薬は、その名前も載せています。</div>';
   } else {
     h += '<div class="sub" style="margin-bottom:12px">解説に出てくる略語や計算式・検査値の読み方をまとめています（'+TERMS.length+'項目）。</div>';
   }
-  var ph = studyTab==='drug' ? '一般名・商品名で探す（例：ボスミン、ST合剤）' : (studyTab==='term' ? '略語・検査値で探す（例：FENa、アニオンギャップ）' : '疾患名・キーワードで探す（例：'+SUBJ.phStudy+'）');
+  var ph = studyTab==='drug' ? '薬の種類・一般名で探す（例：セフェム、フロセミド）' : (studyTab==='term' ? '略語・検査値で探す（例：FENa、アニオンギャップ）' : '疾患名・キーワードで探す（例：'+SUBJ.phStudy+'）');
   h += '<input class="search" id="stq" type="search" inputmode="text" lang="ja" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="'+esc(ph)+'" value="'+esc(studyQ)+'">';
   if(studyTab==='dis') h += '<div class="enidxlab" style="margin-top:4px">分野で絞る</div>';
   h += '<div class="scrollwrap"><div class="chiprow chipscroll" id="stcat">' + studyChipsHtml() + '</div></div>';
@@ -3862,10 +3862,10 @@ function encBodyHtml(e, noQuiz){
   var h = '';
   /* 薬剤は、商品名と別名・略称を本文の最初に出す */
   if(e.kind==='drug'){
-    if(!noQuiz) h += '<div class="dclass">'+esc(e.c)+'</div>';   /* カードでは見出しに分類が出ている */
+    if(!noQuiz && e.y !== e.c) h += '<div class="dclass">'+esc(e.c)+'</div>';   /* カードでは見出しに分類が出ている */
     if(e.br.length) h += '<div class="enlabel">商品名</div><p class="dnames">'+e.br.map(esc).join('、')+'</p>';
     /* 「薬の種類」の項目では、別名ではなく含まれる薬の一般名を並べている */
-    if(e.abl.length) h += '<div class="enlabel">'+(/薬の種類/.test(e.c||'') ? '主な薬（一般名）' : '別名・略称')+'</div><p class="dnames">'+e.abl.map(esc).join('、')+'</p>';
+    if(e.abl.length) h += '<div class="enlabel">'+'国試に出た一般名'+'</div><p class="dnames">'+e.abl.map(esc).join('、')+'</p>';
   }
   h += '<div data-hl="'+esc(e.n)+'">';
   encycSecs(e.b).forEach(function(sec){
@@ -6228,7 +6228,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "8dea5e58d666";
+<script>window.BOARD_BUILD = "c96211268f2c";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
@@ -6519,9 +6519,9 @@ function xLoad(done){
     var R = window.BOARD_REF || { drugs:[], terms:[] };
     (R.drugs||[]).forEach(function(d){
       var br = (d.br||[]).filter(function(x){ return x !== d.n; }), ab = d.ab||[];
-      items.push({ s:XREF.drug, n:d.n, k:d.k, ab:ab.join('・'), y:(br.length ? '商品名：'+br.join('、') : ''), c:d.c, g:d.g, p:'', b:d.b||'', nq:0,
+      items.push({ s:XREF.drug, n:d.n, k:d.k, ab:'', y:ab.join('、')||d.c||'', c:d.c, g:d.g, p:'', b:d.b||'', nq:0,
                    br:br, abl:ab, cls:/薬の種類/.test(d.c||''),
-                   key:(d.n+' '+br.join(' ')+' '+ab.join(' ')).toLowerCase(), plain:xPlain(d.b||'') });
+                   key:(d.n+' '+br.join(' ')+' '+ab.join(' ')+' '+(d.al||[]).join(' ')).toLowerCase(), plain:xPlain(d.b||'') });
     });
     [].forEach(function(t){
       items.push({ s:XREF.term, n:t.n, k:t.k, ab:'', y:t.y||'', c:t.c, p:'', b:t.b||'', nq:0,
