@@ -1218,6 +1218,44 @@ function tick(){
   render();
 }
 
+// Keep each pending call's actual button alive between ticks. Replacing the
+// queue every 100 ms can remove a pressed button before pointerup/click.
+const callRows=new Map();
+let emptyQueue=null;
+function renderQueue(){
+  const list=$('queue'),active=new Set(S.queue);
+  for(const [call,row] of callRows){
+    if(!active.has(call)){row.button.remove();callRows.delete(call)}
+  }
+  if(!S.queue.length){
+    if(!emptyQueue){emptyQueue=document.createElement('div');emptyQueue.className='empty';emptyQueue.textContent='折り返し待ちのコールはありません'}
+    if(emptyQueue.parentNode!==list)list.appendChild(emptyQueue);
+    return;
+  }
+  if(emptyQueue&&emptyQueue.parentNode===list)emptyQueue.remove();
+  S.queue.forEach((x,i)=>{
+    let row=callRows.get(x);
+    if(!row){
+      const button=document.createElement('button');
+      button.type='button';button.className='call'+(x.fresh?' new':'');
+      button.innerHTML=`<span class="w">${esc(x.c.w)}・${esc(x.c.n)}看護師・${fmt(x.at)}着信${x.miss?' <span class="miss">眠くて気づくのが遅れた</span>':''}${x.shy?' <span class="miss">遠慮されて連絡が遅れた</span>':''}${x.flag?' <span class="miss">看護師「急ぎです」</span>':''}</span><span class="pv">「${esc(x.c.pre)}」</span><span class="wt">待ち<b></b></span>`;
+      row={button,wait:button.querySelector('.wt b')};
+      callRows.set(x,row);
+      button.addEventListener('click',()=>{
+        // Resolve by call identity, not an index captured before a new arrival.
+        const index=S.queue.indexOf(x);
+        if(index>=0&&!S.modal&&!S.done&&!S.busy)openCall(index);
+      });
+    }
+    const w=Math.floor(S.t-x.at),label=w+'分';
+    if(row.wait.textContent!==label)row.wait.textContent=label;
+    row.button.classList.toggle('long',w>=30);
+    if(row.button.disabled!==!!S.busy)row.button.disabled=!!S.busy;
+    // Do not move an existing button if it's already in the right place.
+    if(list.children[i]!==row.button)list.insertBefore(row.button,list.children[i]||null);
+  });
+}
+
 function render(){
   $('clock').textContent=fmt(S.t);
   $('mSafe').textContent=(S.safety>0?'+':'')+S.safety;
@@ -1241,7 +1279,7 @@ function render(){
   if(eggAt>Date.now())l='<div class="st"><span>非通知</span><span>1231</span></div><div class="big">EXTRA NIGHT</div><div class="sub">……つながった。<br>夜の一覧を見ること</div>';
   $('lcd').innerHTML=l;
   $('qCount').textContent=S.queue.length+'件'+(S.busy?'（診察中は折り返せません）':'');
-  $('queue').innerHTML=S.queue.length?S.queue.map((x,i)=>{const w=Math.floor(S.t-x.at);return `<button class="call${x.fresh?' new':''}${w>=30?' long':''}" data-i="${i}" ${S.busy?'disabled':''}><span class="w">${esc(x.c.w)}・${esc(x.c.n)}看護師・${fmt(x.at)}着信${x.miss?' <span class="miss">眠くて気づくのが遅れた</span>':''}${x.shy?' <span class="miss">遠慮されて連絡が遅れた</span>':''}${x.flag?' <span class="miss">看護師「急ぎです」</span>':''}</span><span class="pv">「${esc(x.c.pre)}」</span><span class="wt">待ち<b>${w}分</b></span></button>`}).join(''):'<div class="empty">折り返し待ちのコールはありません</div>';
+  renderQueue();
   S.queue.forEach(x=>x.fresh=false);
   $('log').innerHTML=S.log.slice().reverse().map(r=>`<li><span>${fmt(r.at)}</span><span class="${r.vc}">${r.vl}</span><span>${esc(r.c.w)}「${esc(r.c.pre)}」</span></li>`).join('');
   $('bPause').textContent=S.paused?'再開':'一時停止';
@@ -1349,7 +1387,6 @@ function showStart(){
 
 let keybuf='',eggAt=0;
 $('phsBody').querySelector('.keys').addEventListener('click',e=>{const k=e.target.closest('button');if(!k)return;const d=k.textContent;tone({'＊':941,'＃':1477}[d]||(697+(+d%4)*70),.12,.03,'sine');keybuf=(keybuf+d).slice(-5);if(keybuf==='1231＃'&&prog.un<NIGHTS.length){prog.un=NIGHTS.length;save();eggAt=Date.now()+6000;[0,.2,.4,.7].forEach((w,i)=>tone([392,330,262,196][i],.5,.05,'triangle',w));render()}});
-$('queue').addEventListener('click',e=>{const b=e.target.closest('.call');if(b)openCall(+b.dataset.i)});
 $('bPause').onclick=()=>{S.paused=!S.paused;setDrone(sound&&!S.paused&&!S.done);render()};
 $('bSpeed').onclick=()=>{S.speed=S.speed===1?2:S.speed===2?4:1;render()};
 let quitAt=0;$('bQuit').onclick=()=>{if(!S||S.done)return;if(Date.now()>quitAt){quitAt=Date.now()+3000;$('bQuit').textContent='もう一度押すとやめる';setTimeout(()=>{$('bQuit').textContent='やめる'},3000);return}quitAt=0;$('bQuit').textContent='やめる';S.done=true;setDrone(false);document.body.classList.remove('t1','t2');$('ovCall').hidden=true;showStart()};
