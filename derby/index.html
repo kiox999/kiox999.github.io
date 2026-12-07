@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昼休みダービー｜カシオレ工房</title>
+<meta name="description" content="病院の職員たちが食堂の「残り1食」をめぐって廊下を走る。誰が先に着くかをカシスで予想するミニゲーム。単勝・2連単・2連複・ワイド・3連複・3連単、1日3レース、たまに重賞。無料・登録不要。">
+<link rel="canonical" href="https://kiox999.github.io/derby/">
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="カシオレ工房">
+<meta property="og:title" content="昼休みダービー ─ 食堂の残り1食は誰の手に">
+<meta property="og:description" content="病院の職員が食堂へ走るレースをカシスで予想。1日3レース、たまに重賞。無料・登録不要。">
+<meta property="og:url" content="https://kiox999.github.io/derby/">
+<meta property="og:image" content="https://kiox999.github.io/derby/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 競馬中継のノリで、病院の昼休みを全力で茶化す。でも誰も下げない
+   IDEA: 競馬新聞と場内実況 ─ 出走表は新聞、レースは病院の廊下をそのままコースにする
+   PICTURE: 病棟から食堂までの廊下、枠色のゼッケンをつけた職員が走る
+   COLOUR and TYPE: 新聞の白と墨、工房の朱、廊下の床のミント、重賞は金。Dela Gothic One の見出し + Zen Kaku Gothic New
+   LAYOUT: 上にレースの切り替え、新聞（出走表）→ 馬券を組む → 廊下コース → 払戻 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#18181b,#ececee);--mut:light-dark(#4a4a52,#c2c2ca);--line:light-dark(#dcdce2,#303036);--panel:light-dark(#f4f4f6,#1d1d21);--paper:light-dark(#fbfaf6,#1a1a1d);--seal:#e0401c;--sealt:#fff;--floor:light-dark(#dff1e7,#18271f);--floor2:light-dark(#cfe8da,#1f3328);--gold:light-dark(#9a6b12,#e7c46a);--goldbg:light-dark(#fff4d6,#3a2f14);--ok:light-dark(#127a45,#5fd497)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;word-break:auto-phrase;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,14px)}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.bar .wrap{display:flex;align-items:center;gap:10px;min-height:58px;flex-wrap:wrap;padding-block:6px}
+.back{display:inline-flex;align-items:center;min-height:40px;padding:2px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar h1{font:400 22px/1 "Dela Gothic One",sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:460px){.bar h1{font-size:16px}.back{padding:2px 10px;font-size:13px}.wallet{padding:3px 10px 3px 4px}.wallet b{font-size:16px}.wallet svg{width:24px;height:24px}}
+.wallet{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 6px;border-radius:999px;background:#2a1430;color:#fff;font-weight:700;white-space:nowrap}
+.wallet svg{width:28px;height:28px}
+.wallet b{font-size:18px}
+.toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:50;background:#2a1430;color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);animation:pop .3s ease-out}
+@keyframes pop{from{transform:translate(-50%,-10px);opacity:0}}
+</style>
+<header class="bar">
+  <div class="wrap">
+    <a class="back" href="/">← カシオレ工房</a>
+    <h1>昼休みダービー</h1>
+    <span class="wallet" title="カシス（工房の共通通貨）">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#4a1d57"/><g fill="#7b2d8e"><circle cx="12" cy="18" r="5.2"/><circle cx="20" cy="18" r="5.2"/><circle cx="16" cy="12" r="5.2"/></g><g fill="#fff" opacity=".55"><circle cx="10.5" cy="16.5" r="1.3"/><circle cx="18.5" cy="16.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></g><path d="M16 7c1-3 4-4 6-4" stroke="#5fae4e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <span><b id="bal" class="num">0</b> カシス</span>
+    </span>
+  </div>
+</header>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.tab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);text-align:start;min-height:64px}
+.tab[aria-current=true]{border-color:var(--ink);background:var(--panel)}
+.tab small{font-size:13px;color:var(--mut);font-weight:700}
+.tab span{font-weight:700;line-height:1.35;font-size:15px;overflow-wrap:anywhere;word-break:normal}
+.tab .st{font-size:13px;font-weight:500;color:var(--mut)}
+.tab .st.win{color:var(--ok);font-weight:700}
+.g{display:inline-block;font:400 12px/1 "Dela Gothic One",sans-serif;padding:3px 7px;border-radius:6px;background:var(--gold);color:var(--bg);margin-inline-end:6px;vertical-align:2px}
+.alldone{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--panel);font-weight:500}
+@media(max-width:560px){.tab{padding:8px 10px}.tab span{font-size:14px}}
+</style>
+<main class="wrap">
+  <nav class="tabs" id="tabs" aria-label="今日のレース"></nav>
+  <div id="alldone"></div>
+  <div id="view"></div>
+</main>
+
+<style>
+.rhead{margin-top:22px;padding:20px 22px;border-radius:18px;background:var(--paper);border:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end}
+.rhead.graded{background:var(--goldbg);border-color:var(--gold)}
+.rhead .no{font-weight:700;color:var(--mut);font-size:14px}
+.rhead h2{font:400 clamp(26px,4.4vw,40px)/1.15 "Dela Gothic One",sans-serif;margin-top:2px}
+.rhead p{margin:6px 0 0;color:var(--mut)}
+.rhead .cap{text-align:right;font-size:14px;color:var(--mut);white-space:nowrap}
+.rhead .cap b{display:block;font-size:20px;color:var(--ink)}
+.fanfare{grid-column:1/-1;font:400 15px "Dela Gothic One",sans-serif;color:var(--gold);letter-spacing:.04em}
+@media(max-width:560px){.rhead{grid-template-columns:1fr}.rhead .cap{text-align:left}}
+/* 新聞（出走表） */
+.paper{margin-top:18px;border-top:3px double var(--ink);border-bottom:3px double var(--ink)}
+.paper h3{font:700 15px "Zen Kaku Gothic New",sans-serif;padding:8px 0;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;gap:10px}
+.paper h3 span{color:var(--mut);font-weight:500}
+.row{display:grid;grid-template-columns:44px 30px minmax(0,1fr) 78px 52px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.gate{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font:400 20px "Dela Gothic One",sans-serif;border:2px solid var(--ink)}
+.mark{font-size:22px;font-weight:900;text-align:center;color:var(--seal)}
+.who b{font-size:17px}
+.who small{color:var(--mut);margin-inline-start:6px;font-size:13px}
+.who p{margin:0;font-size:14px;color:var(--mut);line-height:1.5}
+.cond{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin-inline-end:6px}
+.cond.hot{background:#ffe2d9;color:#9b2a10;border-color:#f5b9a6}
+.cond.cold{background:#e4e7f5;color:#33407a;border-color:#c2c8e8}
+.odds{text-align:right;font:700 20px "Zen Kaku Gothic New",sans-serif}
+.odds small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.pop{text-align:center;font-size:13px;color:var(--mut);white-space:nowrap}
+@media(max-width:560px){.row{grid-template-columns:40px 24px minmax(0,1fr) 64px}.pop{display:none}.gate{width:36px;height:36px;font-size:18px}.odds{font-size:18px}}
+</style>
+
+<style>
+.bet{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.bet{grid-template-columns:1fr}}
+.box{border:2px solid var(--ink);border-radius:18px;padding:16px 18px;background:var(--bg)}
+.box h3{font:400 19px "Dela Gothic One",sans-serif;margin-bottom:10px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.types button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:700}
+.types button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.help{margin:10px 0;font-size:14px;color:var(--mut)}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.picks button{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);text-align:start;position:relative}
+.picks button[aria-pressed=true]{border-color:var(--seal);background:color-mix(in srgb,var(--seal) 9%,var(--bg))}
+.picks .gate{width:30px;height:30px;font-size:15px;border-width:1.5px;flex:none;border-radius:7px}
+.picks span{font-size:14px;font-weight:700;line-height:1.3}
+.picks i{position:absolute;top:-8px;right:-6px;font-style:normal;font-size:12px;font-weight:900;background:var(--seal);color:#fff;border-radius:999px;padding:0 7px;line-height:20px}
+.amts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.amts span{font-size:14px;color:var(--mut);margin-inline-end:4px}
+.amts button{min-height:40px;min-width:56px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-weight:700}
+.amts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.add{width:100%;margin-top:12px;min-height:50px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px}
+.add:disabled,.go:disabled{opacity:.4;cursor:not-allowed}
+.cart{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cart li{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--panel)}
+.cart b{font-size:14px}
+.cart .combo{font-weight:700;font-size:16px}
+.cart small{display:block;color:var(--mut);font-size:13px}
+.cart .amt{text-align:right;font-weight:700;white-space:nowrap}
+.cart .x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px;line-height:1}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+.sum{display:flex;justify-content:space-between;gap:10px;margin:12px 0 0;font-weight:700;flex-wrap:wrap}
+.sum .over{color:var(--seal)}
+.go{width:100%;margin-top:12px;min-height:56px;border-radius:14px;border:0;background:var(--seal);color:#fff;font:400 20px "Dela Gothic One",sans-serif;box-shadow:0 8px 20px -10px rgba(224,64,28,.8)}
+.skip{width:100%;margin-top:8px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:700;color:var(--mut)}
+.calc{color:var(--mut);font-size:14px}
+</style>
+
+<style>
+/* コース（病院の廊下） */
+.course{margin-top:22px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--bg)}
+.signs{position:relative;height:42px;background:var(--panel);border-bottom:2px solid var(--ink)}
+.signs span{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:12px;font-weight:700;white-space:nowrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.signs b{font-weight:700}.signs .s{display:none}@media(max-width:600px){.signs .l{display:none}.signs .s{display:inline}}
+.signs span:first-child{transform:translate(0,-50%)}.signs span:last-child{transform:translate(-100%,-50%);background:var(--seal);color:#fff;border-color:var(--seal)}
+.lanes{position:relative;background:repeating-linear-gradient(90deg,var(--floor) 0 38px,var(--floor2) 38px 40px)}
+.lane{position:relative;height:46px;border-bottom:1px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
+.lane:last-child{border-bottom:0}
+.lane .nm{position:absolute;left:52px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:color-mix(in srgb,var(--ink) 45%,transparent);white-space:nowrap}
+.zone{position:absolute;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.goal{position:absolute;top:0;bottom:0;right:0;width:8px;background:repeating-linear-gradient(0deg,var(--ink) 0 8px,var(--bg) 8px 16px)}
+.tok{position:absolute;top:50%;left:0;width:36px;height:36px;margin-top:-18px;border-radius:50%;display:grid;place-items:center;font:400 17px "Dela Gothic One",sans-serif;border:2px solid var(--ink);box-shadow:0 4px 8px -4px rgba(0,0,0,.5);will-change:transform;z-index:2}
+.bub{position:absolute;bottom:100%;left:50%;transform:translateX(-30%);margin-bottom:6px;background:var(--ink);color:var(--bg);font:700 12px "Zen Kaku Gothic New",sans-serif;padding:3px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:5}
+.lane.first .bub{bottom:auto;top:50%;left:100%;transform:translateY(-50%);margin:0 0 0 6px}
+.call{margin:0;padding:12px 16px;border-top:2px solid var(--ink);font-weight:700;font-size:17px;min-height:56px;display:flex;align-items:center;gap:10px}
+.call::before{content:'実況';flex:none;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--seal);color:#fff}
+.ctl{display:flex;justify-content:flex-end;gap:8px;padding:0 12px 12px}
+.ctl button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:14px}
+</style>
+
+<style>
+/* 結果と払戻 */
+.res{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.res{grid-template-columns:1fr}}
+.podium{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.podium li{display:grid;grid-template-columns:52px 40px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.podium li:last-child{border-bottom:0}
+.podium .pl{font:400 18px "Dela Gothic One",sans-serif}
+.podium li:first-child .pl{color:var(--seal)}
+.podium .gate{width:34px;height:34px;font-size:16px}
+.podium small{color:var(--mut);font-size:13px}
+.pay{width:100%;border-collapse:collapse;font-size:15px}
+.pay th{text-align:left;font-weight:700;padding:6px 8px 6px 0;white-space:nowrap;vertical-align:top}
+.pay td{padding:6px 0;border-bottom:1px solid var(--line)}
+.pay td.y{text-align:right;font-weight:700;white-space:nowrap}
+.pay tr:last-child td{border-bottom:0}
+.mine li.hit{background:color-mix(in srgb,var(--ok) 14%,var(--bg));outline:2px solid var(--ok)}
+.mine .hitmark{color:var(--ok);font-weight:900}
+.net{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--panel);font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.net b.plus{color:var(--ok)}.net b.minus{color:var(--seal)}
+.menu-get{font:400 clamp(20px,3vw,26px)/1.3 "Dela Gothic One",sans-serif;margin:0 0 10px}
+</style>
+
+<style>
+.rules{margin:40px 0 0;padding:22px 0 40px;border-top:2px solid var(--ink);color:var(--mut);font-size:15px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.rules h2{font:700 17px "Zen Kaku Gothic New",sans-serif;color:var(--ink);margin-bottom:6px}
+.rules ul{margin:0;padding-inline-start:1.2em}
+.rules li{margin:3px 0}
+@media(max-width:700px){.rules{grid-template-columns:1fr}}
+</style>
+<footer class="wrap">
+  <div class="rules">
+    <section>
+      <h2>遊び方</h2>
+      <ul>
+        <li>レースは1日3つ。毎日0時に新しい出走表が出ます。ときどき第3レースが重賞になります。</li>
+        <li>賭け方は単勝・2連単・2連複・ワイド・3連複・3連単の6種類。必要な人数より多く選ぶと、その中の組み合わせを全部買う「ボックス」になります。</li>
+        <li>オッズは、そのレースを何千回も走らせた結果から決まります。買ったときのオッズで払い戻します。</li>
+        <li>1レースに賭けられるのは100カシスまで（重賞は200カシスまで）です。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>カシスについて</h2>
+      <ul>
+        <li>カシスはカシオレ工房の共通の通貨です。はじめて来たときに100、毎日1回30もらえます。</li>
+        <li>お金では買えず、換金もできません。遊びのための通貨です。</li>
+        <li>カシスはこの端末のブラウザに保存されます。</li>
+        <li>登場人物はすべて架空です。</li>
+      </ul>
+    </section>
+  </div>
+</footer>
+
+<script src="/common/koubou.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+const E=window.DerbyEngine,K=window.Koubou;
+const STORE='koubou-derby-v1',RATE=1.6,SIMS=4000;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const today=K.today();
+const races=[1,2,3].map(n=>E.makeRace(today,n));
+const oddsCache={};
+let st=loadSt();
+let cur=Math.max(0,races.findIndex(r=>!st.races[r.no]));
+if(races.every(r=>st.races[r.no]))cur=2;
+let selType='tan',sel=[],amt=10,cart=[],racing=false,player=null;
+
+function loadSt(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if(o&&o.date===today&&o.races)return o}catch(e){}return{date:today,races:{}}}
+function saveSt(){try{localStorage.setItem(STORE,JSON.stringify(st))}catch(e){}}
+function showBal(){$('bal').textContent=K.balance().toLocaleString('ja-JP')}
+K.onChange(()=>{if(!racing)showBal()});
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+const gateEl=(r,cls='')=>`<span class="gate ${cls}" style="background:${r.color};color:${r.ink}">${r.gate}</span>`;
+const typeOf=id=>E.TYPES.find(t=>t.id===id);
+function comboText(race,type,s){const t=typeOf(type);const g=s.map(i=>race.runners[i].gate);return t.ordered&&t.n>1?g.join(' → '):g.slice().sort((a,b)=>a-b).join(' - ')}
+function getOdds(race){return oddsCache[race.no]||(oddsCache[race.no]=E.computeOdds(race,SIMS))}
+
+/* 記者の印 */
+function marks(race,od){
+  const r=E.rng(race.seed^0x5bd1e995);
+  const score=race.runners.map((x,i)=>({i,s:(od.counts[E.key('tan',[i])]||0)*(0.75+r()*0.5)})).sort((a,b)=>b.s-a.s);
+  const m={};['◎','○','▲','△','△'].forEach((k,j)=>{if(score[j])m[score[j].i]=k});
+  const rest=score.slice(5);if(rest.length&&r()<0.8)m[rest[Math.floor(r()*rest.length)].i]='☆';
+  return m;
+}
+
+function renderTabs(){
+  $('tabs').innerHTML=races.map((r,i)=>{
+    const s=st.races[r.no];let status='発走前';let cls='';
+    if(s){const net=s.pay-s.stake;status=s.stake?(s.pay?`的中 +${s.pay}`:`はずれ −${s.stake}`):'見るだけ';if(s.pay)cls='win'}
+    return `<button class="tab" type="button" data-i="${i}" aria-current="${i===cur}"><small>第${r.no}レース</small><span>${r.graded?`<i class="g">${esc(r.grade)}</i>`:''}${esc(r.title)}</span><span class="st ${cls}">${esc(status)}</span></button>`}).join('');
+  $('alldone').innerHTML=races.every(r=>st.races[r.no])?`<p class="alldone">今日の3レースはすべて終わりました。明日0時に新しい出走表が出ます。</p>`:'';
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||racing)return;cur=+b.dataset.i;sel=[];cart=[];render()});
+
+function head(race){
+  return `<section class="rhead ${race.graded?'graded':''}">
+    ${race.graded?`<div class="fanfare">重賞 ─ ${esc(race.grade)} ファンファーレ</div>`:''}
+    <div><div class="no">第${race.no}レース ・ 病棟3階 → 職員食堂</div>
+      <h2>${race.graded?`<i class="g">${esc(race.grade)}</i>`:''}${esc(race.title)}</h2>
+      <p>賭けの対象：本日の「${esc(race.menu)}」残り1食。先に食堂に着いた人のもの。</p></div>
+    <div class="cap">1レースの上限<b class="num">${race.cap} カシス</b></div>
+  </section>`;
+}
+
+function paperHTML(race,od){
+  const m=od?marks(race,od):{};
+  const tan=od?race.runners.map((x,i)=>E.oddsOf(od,E.key('tan',[i]))):[];
+  const rank=tan.map((o,i)=>({o,i})).sort((a,b)=>a.o-b.o).reduce((acc,x,j)=>(acc[x.i]=j+1,acc),{});
+  const condCls=c=>/絶好調|好調/.test(c)?'hot':/夜勤明け|当直明け|お疲れ/.test(c)?'cold':'';
+  return `<section class="paper"><h3>出走表<span>${od?'印は工房新聞の記者予想':'オッズを計算しています…'}</span></h3>
+    ${race.runners.map((x,i)=>`<div class="row">${gateEl(x)}<div class="mark">${m[i]||''}</div>
+      <div class="who"><b>${esc(x.name)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}<p><span class="cond ${condCls(x.cond)}">${esc(x.cond)}</span>${esc(x.note)}</p></div>
+      <div class="odds num">${od?tan[i].toFixed(1):'…'}<small>単勝</small></div><div class="pop">${od?rank[i]+'番人気':''}</div></div>`).join('')}
+  </section>`;
+}
+
+function betHTML(race,od){
+  const t=typeOf(selType);
+  const tickets=E.expand(selType,sel);
+  const stake=cart.reduce((a,c)=>a+c.amt,0);
+  const add=tickets.length*amt;
+  const bal=K.balance();
+  const over=stake>race.cap||stake>bal;
+  const orderHint=t.ordered&&t.n>1?`${t.n===2?'1着→2着':'1着→2着→3着'}の順に押してください。`:'';
+  return `<section class="bet">
+    <div class="box"><h3>馬券を組む</h3>
+      <div class="types" role="group" aria-label="賭け方">${E.TYPES.map(x=>`<button type="button" data-type="${x.id}" aria-pressed="${x.id===selType}">${esc(x.name)}</button>`).join('')}</div>
+      <p class="help"><b>${esc(t.name)}</b>：${esc(t.help)}。${orderHint}${t.n+1}人以上選ぶと、その中の組み合わせを全部買う「ボックス」になります。</p>
+      <div class="picks">${race.runners.map((x,i)=>{const k=sel.indexOf(i);return `<button type="button" data-pick="${i}" aria-pressed="${k>=0}">${gateEl(x)}<span>${esc(x.name)}</span>${k>=0&&t.ordered&&t.n>1&&sel.length===t.n?`<i>${k+1}着</i>`:k>=0&&sel.length>t.n?'<i>BOX</i>':''}</button>`}).join('')}</div>
+      <div class="amts" role="group" aria-label="1点あたり"><span>1点あたり</span>${[10,20,50,100].map(a=>`<button type="button" data-amt="${a}" aria-pressed="${a===amt}">${a}</button>`).join('')}</div>
+      <button class="add" id="add" type="button" ${tickets.length&&od?'':'disabled'}>${tickets.length?`買い目に入れる（${tickets.length}点・${add}カシス）`:`${t.n}人選んでください`}</button>
+    </div>
+    <div class="box"><h3>買い目</h3>
+      ${cart.length?`<ul class="cart">${cart.map((c,j)=>`<li><div><b>${esc(typeOf(c.type).name)}</b> <span class="combo num">${esc(comboText(race,c.type,c.sel))}</span><small class="num">オッズ ${c.odds.toFixed(1)} 倍 ・ 当たれば ${Math.floor(c.amt*c.odds)} カシス</small></div><div class="amt num">${c.amt}</div><button class="x" type="button" data-del="${j}" aria-label="消す">×</button></li>`).join('')}</ul>`:`<p class="empty">まだ買い目がありません。左で組んで「買い目に入れる」を押してください。</p>`}
+      <div class="sum"><span>合計 <span class="num ${over?'over':''}">${stake}</span> / 上限 ${race.cap} カシス</span><span>残高 <span class="num">${bal}</span></span></div>
+      ${stake>bal?'<p class="help" style="color:var(--seal)">残高が足りません。</p>':stake>race.cap?'<p class="help" style="color:var(--seal)">このレースの上限を超えています。</p>':''}
+      <button class="go" id="go" type="button" ${cart.length&&!over?'':'disabled'}>この買い目で出走</button>
+      <button class="skip" id="watch" type="button">賭けずにレースを見る</button>
+    </div>
+  </section>`;
+}
+
+function render(){
+  renderTabs();
+  const race=races[cur],done=st.races[race.no];
+  const od=oddsCache[race.no];
+  if(done){renderDone(race,done);return}
+  $('view').innerHTML=head(race)+paperHTML(race,od)+betHTML(race,od);
+  if(!od)setTimeout(()=>{getOdds(race);if(races[cur]===race&&!racing&&!st.races[race.no])render()},30);
+}
+
+$('view').addEventListener('click',e=>{
+  if(racing)return;
+  const race=races[cur];
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.type){selType=b.dataset.type;sel=[];render();return}
+  if(b.dataset.pick!=null){const i=+b.dataset.pick;const k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else sel.push(i);render();return}
+  if(b.dataset.amt){amt=+b.dataset.amt;render();return}
+  if(b.dataset.del!=null){cart.splice(+b.dataset.del,1);render();return}
+  if(b.id==='add'){
+    const od=getOdds(race);
+    E.expand(selType,sel).forEach(s=>{const key=E.key(selType,s);const ex=cart.find(c=>c.key===key);
+      if(ex)ex.amt+=amt;else cart.push({type:selType,sel:s,key,amt,odds:E.oddsOf(od,key)})});
+    sel=[];render();return}
+  if(b.id==='go'){start(race,true);return}
+  if(b.id==='watch'){start(race,false);return}
+  if(b.id==='replay'){replay(race);return}
+});
+
+function start(race,withBets){
+  if(st.races[race.no])return;
+  const tickets=withBets?cart.slice():[];
+  const stake=tickets.reduce((a,c)=>a+c.amt,0);
+  if(stake>race.cap)return;
+  if(stake>0&&!K.spend(stake,`昼休みダービー 第${race.no}R`,'derby')){toast('カシスが足りません');return}
+  showBal();racing=true;
+  const res=E.simulate(race,race.seed,true);
+  const win=new Set(E.winningKeys(res.order));
+  let pay=0;tickets.forEach(t=>{if(win.has(t.key))pay+=Math.floor(t.amt*t.odds)});
+  if(pay>0)K.add(pay,`昼休みダービー 第${race.no}R 払戻`,'derby');
+  st.races[race.no]={tickets,order:res.order,pay,stake};saveSt();
+  cart=[];sel=[];
+  play(race,res,()=>{racing=false;showBal();renderTabs();renderDone(race,st.races[race.no],true);
+    if(pay>0)toast(`的中！ +${pay} カシス`)});
+}
+function replay(race){
+  const res=E.simulate(race,race.seed,true);racing=true;
+  play(race,res,()=>{racing=false;renderDone(race,st.races[race.no])});
+}
+
+/* ---------- レースの演出 ---------- */
+function play(race,res,onEnd){
+  const n=race.runners.length;
+  $('view').innerHTML=head(race)+`<section class="course" aria-label="レース">
+    <div class="signs"><span style="left:6px"><b class="l">病棟3階</b><b class="s">病棟</b></span><span style="left:25%"><b class="l">ナースステーション</b><b class="s">NS</b></span><span style="left:50%"><b class="l">エレベーター</b><b class="s">EV</b></span><span style="left:75%"><b class="l">渡り廊下</b><b class="s">渡り廊下</b></span><span style="left:100%">食堂</span></div>
+    <div class="lanes" id="lanes">
+      <div class="zone" style="left:25%"></div><div class="zone" style="left:50%"></div><div class="zone" style="left:75%"></div><div class="goal"></div>
+      ${race.runners.map((x,i)=>`<div class="lane${i===0?' first':''}"><span class="nm">${x.gate} ${esc(x.name)}</span><div class="tok" id="tok${i}" style="background:${x.color};color:${x.ink}">${x.gate}</div></div>`).join('')}
+    </div>
+    <p class="call" id="call" aria-live="polite">${race.graded?'重賞のファンファーレが鳴り響く……！':'お昼のチャイムが鳴った！'}</p>
+    <div class="ctl"><button type="button" id="ff">結果まで飛ばす</button></div>
+  </section>`;
+  const toks=race.runners.map((x,i)=>$('tok'+i));
+  const lanes=$('lanes');
+  const frames=res.frames,dt=res.dt;
+  const lastT=Math.min(res.times[res.order[Math.min(2,n-1)]]+1.2,frames.length*dt);
+  const evs=res.events.slice().sort((a,b)=>a.t-b.t);let ei=0,lastCall=0,lastLeader=-1;
+  const bubbles={};
+  const t0=performance.now()+900;let stopped=false;
+  function nameOf(i){const x=race.runners[i];return `${x.gate}番 ${x.name}`}
+  function call(t){$('call').textContent=t}
+  function place(t){
+    const W=lanes.clientWidth-44;
+    const f=Math.min(frames.length-1,Math.max(0,t/dt));const a=Math.floor(f),b=Math.min(frames.length-1,a+1),u=f-a;
+    for(let i=0;i<n;i++){const p=frames[a][i]*(1-u)+frames[b][i]*u;toks[i].style.transform=`translateX(${(p/E.L)*W}px)`}
+    return frames[a];
+  }
+  function bubble(i,txt){
+    if(i<0)return;if(bubbles[i])bubbles[i].remove();
+    const d=document.createElement('span');d.className='bub';d.textContent=txt;toks[i].appendChild(d);bubbles[i]=d;
+    setTimeout(()=>{if(d.parentNode)d.remove()},1800);
+  }
+  function finish(){
+    if(stopped)return;stopped=true;place(frames.length*dt);
+    const w=race.runners[res.order[0]];
+    call(`ゴール！ 1着は${w.gate}番 ${w.name}！ 「${race.menu}」は${w.name}のものに！`);
+    setTimeout(onEnd,1400);
+  }
+  function tick(now){
+    if(stopped)return;
+    const t=Math.max(0,(now-t0)/1000*RATE);
+    const pos=place(t);
+    while(ei<evs.length&&evs[ei].t<=t){const e=evs[ei++];if(e.i>=0)bubble(e.i,e.txt);call(e.i>=0?`${nameOf(e.i)}、${e.txt}！`:`${e.txt}！`);lastCall=t}
+    if(t-lastCall>3.2&&t>1){
+      let lead=0;for(let i=1;i<n;i++)if(pos[i]>pos[lead])lead=i;
+      const sorted=pos.map((p,i)=>({p,i})).sort((a,b)=>b.p-a.p);
+      const x=sorted[0].p/E.L;
+      let txt;
+      if(x>0.82)txt=`食堂が見えてきた！ 先頭は${nameOf(sorted[0].i)}、${nameOf(sorted[1].i)}が追う！`;
+      else if(lead!==lastLeader)txt=`先頭は${nameOf(lead)}、2番手に${nameOf(sorted[1].i)}。`;
+      else txt=`${nameOf(lead)}がリード、${nameOf(sorted[1].i)}と${nameOf(sorted[2].i)}が続く。`;
+      lastLeader=lead;call(txt);lastCall=t;
+    }
+    if(t>=lastT){finish();return}
+    player=requestAnimationFrame(tick);
+  }
+  place(0);
+  $('ff').addEventListener('click',()=>{cancelAnimationFrame(player);finish()});
+  setTimeout(()=>{call('スタート！ 一斉に廊下へ飛び出した！');player=requestAnimationFrame(tick)},900);
+  $('view').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- 結果と払戻 ---------- */
+function renderDone(race,done,fresh){
+  const od=getOdds(race);
+  const o=done.order,R=race.runners;
+  const g=i=>R[i].gate;
+  const pays=[
+    ['単勝',[[o[0]]],'tan'],['2連単',[[o[0],o[1]]],'umatan'],['2連複',[[o[0],o[1]]],'umaren'],
+    ['ワイド',[[o[0],o[1]],[o[0],o[2]],[o[1],o[2]]],'wide'],['3連複',[[o[0],o[1],o[2]]],'trio'],['3連単',[[o[0],o[1],o[2]]],'trif']];
+  const win=new Set(E.winningKeys(o));
+  const net=done.pay-done.stake;
+  $('view').innerHTML=head(race)+`<section class="res">
+    <div class="box"><p class="menu-get">「${esc(race.menu)}」は ${esc(R[o[0]].name)} の手に。</p>
+      <ol class="podium">${o.map((i,j)=>`<li><span class="pl">${j+1}着</span>${gateEl(R[i])}<span><b>${esc(R[i].name)}</b>${R[i].sub?` <small>${esc(R[i].sub)}</small>`:''}</span></li>`).join('')}</ol>
+      <button class="skip" id="replay" type="button">レースをもう一度見る</button>
+    </div>
+    <div class="box"><h3>払戻金（10カシスあたり）</h3>
+      <table class="pay"><tbody>${pays.map(([nm,combos,type])=>`<tr><th>${nm}</th><td>${combos.map(c=>`<div style="display:flex;justify-content:space-between;gap:10px"><span class="num">${esc(comboText(race,type,c))}</span><span class="y num">${Math.floor(E.oddsOf(od,E.key(type,c))*10).toLocaleString('ja-JP')}</span></div>`).join('')}</td></tr>`).join('')}</tbody></table>
+    </div>
+  </section>
+  <section class="box" style="margin-top:18px"><h3>あなたの買い目</h3>
+    ${done.tickets.length?`<ul class="cart mine">${done.tickets.map(c=>{const h=win.has(c.key);return `<li class="${h?'hit':''}"><div><b>${esc(typeOf(c.type).name)}</b> <span class="combo num">${esc(comboText(race,c.type,c.sel))}</span><small class="num">オッズ ${c.odds.toFixed(1)} 倍 ・ ${c.amt}カシス</small></div><div class="amt num">${h?`<span class="hitmark">的中</span> +${Math.floor(c.amt*c.odds)}`:'はずれ'}</div><span></span></li>`}).join('')}</ul>`:'<p class="empty">このレースは賭けずに見ました。</p>'}
+    <div class="net"><span>賭けた ${done.stake} ／ 払戻 ${done.pay}</span><b class="num ${net>0?'plus':net<0?'minus':''}">${net>0?'+':''}${net} カシス</b></div>
+    ${nextHint()}
+  </section>`;
+}
+function nextHint(){
+  const i=races.findIndex(r=>!st.races[r.no]);
+  return i>=0?`<button class="go" type="button" id="next" data-next="${i}" style="margin-top:14px">次は 第${races[i].no}レース「${esc(races[i].title)}」へ</button>`:'';
+}
+$('view').addEventListener('click',e=>{const b=e.target.closest('#next');if(!b||racing)return;cur=+b.dataset.next;sel=[];cart=[];render();window.scrollTo({top:0,behavior:'smooth'})});
+
+const got=K.claimDaily();
+showBal();
+render();
+if(got)setTimeout(()=>toast(`今日のカシス +${got}`),400);
+}
+</script>
+</body>
+</html>
