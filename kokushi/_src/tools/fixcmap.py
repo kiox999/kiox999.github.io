@@ -9,6 +9,38 @@ from fontTools.pens.recordingPen import RecordingPen
 GM=json.load(open(sys.argv[1],encoding='utf8')); OUT=sys.argv[-1]; os.makedirs(OUT,exist_ok=True)
 SUS=lambda u: u==0x20 or 0x0a00<=u<=0x0aff or 0x80<=u<=0xff or u in (0x3b,0x3d,0x26,0x2a)
 unknown={}
+
+def fix_simple_cff(d,x,tx):
+    """第112回：埋め込みが素のCFF（Type1C）で、Encodingの字形名とToUnicodeが合わない。字形名と輪郭ハッシュから作り直す。"""
+    from fontTools.cffLib import CFFFontSet
+    try:
+        c=CFFFontSet(); c.decompile(io.BytesIO(d.extract_font(x)[3]),None); cf=c[c.fontNames[0]]
+    except Exception:
+        return False
+    e=d.xref_get_key(x,'Encoding')
+    if e[0]!='xref': return False
+    diff=d.xref_object(int(e[1].split()[0])).split('Differences')
+    if len(diff)<2: return False
+    code=None; enc={}
+    for t in re.findall(r'(\d+|/[^\s/\]]+)',diff[1]):
+        if t[0]=='/': enc[code]=t[1:]; code+=1
+        else: code=int(t)
+    pi='PI' in d.xref_get_key(x,'BaseFont')[1]
+    m={}
+    for cd,n in enc.items():
+        if n not in cf.CharStrings: continue
+        rp=RecordingPen(); cf.CharStrings[n].draw(rp)
+        h=hashlib.md5(repr([(op,[tuple(round(v) for v in p) for p in pts]) for op,pts in rp.value]).encode()).hexdigest()[:12]
+        mm=re.fullmatch(r'uni([0-9A-F]{4})(\..*)?',n)
+        if h in GM: m[cd]=GM[h]
+        elif mm and not pi: m[cd]=chr(int(mm.group(1),16))
+        else: unknown[h]=n
+    body='\n'.join('<%02X> <%s>'%(c2,''.join('%04X'%ord(t) for t in u)) for c2,u in sorted(m.items()))
+    cm=('/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n'
+        '/CMapName /Fixed def\n/CMapType 2 def\n1 begincodespacerange\n<00> <FF>\nendcodespacerange\n'
+        f'{len(m)} beginbfchar\n{body}\nendbfchar\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n')
+    d.update_stream(tx,cm.encode('latin1'))
+    return True
 for fn in sys.argv[2:-1]:
     d=fitz.open(fn); done=set(); nfix=0
     for pno in range(len(d)):
@@ -18,6 +50,7 @@ for fn in sys.argv[2:-1]:
             done.add(x)
             k=d.xref_get_key(x,'ToUnicode')
             if k[0]!='xref': continue
+            if fix_simple_cff(d,x,int(k[1].split()[0])): nfix+=1; continue
             tx=int(k[1].split()[0]); s=d.xref_stream(tx).decode('latin1')
             m={}
             for blk in re.findall(r'beginbfchar(.*?)endbfchar',s,re.S):

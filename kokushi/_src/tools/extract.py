@@ -286,6 +286,8 @@ def parse_block(blk):
     nq = max(int(k[1:]) for k in NUMS if k[0] == blk)
     qs = []; cur = None; stem = None; expect = 1
     for pi, page in enumerate(d):
+        if expect == 1 and '答案用紙' in page.get_text():
+            continue  # 表紙裏の注意事項（第112回は例題の数字を問題番号と取り違える）
         uls = underlines(page)
         rows_p = page_rows(page, uls)
         # 柱（DKIX-…）とページ番号より下は本文ではない。冊子によって位置が違うので柱の行から決める
@@ -406,6 +408,50 @@ def crop_q(doc, q, name):
     im.save(os.path.join(OUT, 'tbl', name + '.png'), optimize=True)
     return 'tbl/' + name + '.png'
 
+def _ocr(img):
+    import subprocess, tempfile, csv
+    with tempfile.TemporaryDirectory() as td:
+        fn = os.path.join(td, 'p.png'); img.save(fn)
+        out = subprocess.run(['tesseract', fn, '-', '--psm', '4', '-l', 'jpn+eng', 'tsv'], capture_output=True, text=True).stdout
+    rows = {}
+    for r in csv.DictReader(out.splitlines(), delimiter='\t', quoting=csv.QUOTE_NONE):
+        if r.get('level') != '5' or not r['text'].strip():
+            continue
+        key = (r['block_num'], r['par_num'], r['line_num'])
+        x, y, w, h = (int(r[c]) for c in ('left', 'top', 'width', 'height'))
+        e = rows.setdefault(key, {'w': [], 'bb': [x, y, x + w, y + h]})
+        e['w'].append(r['text']); bb = e['bb']
+        bb[0] = min(bb[0], x); bb[1] = min(bb[1], y); bb[2] = max(bb[2], x + w); bb[3] = max(bb[3], y + h)
+    lines = sorted(rows.values(), key=lambda e: e['bb'][1])
+    foot = None
+    for e in lines:
+        mm = re.search(r'[ー一—\-−]\s*(\d+)\s*[ー一—\-−]', ''.join(e['w']).translate(str.maketrans('０１２３４５６７８９', '0123456789')))
+        if mm: foot = mm.group(1)
+    res = []
+    for e in lines:
+        tx = ' '.join(e['w']).translate(str.maketrans('（）〜ＡＢＣＤＥＦＧＨ０１２３４５６７８９', '()~ABCDEFGH0123456789'))
+        m = re.search(r'N[oO○0][.,。・]?\s*(\d+)\s*([A-H])?(?![a-z])', tx)
+        q = re.search(r'[(\[{]\s*[A-F][^\d)]*?(\d+)\s*(?:[~〜～\-–ー一]\s*(\d+))?', tx[m.end():] if m else tx)
+        if not m and not (q and '問' in tx):
+            continue
+        lab = ('No. ' + m.group(1) + (m.group(2) or '')) if m else ('No. ' + foot if foot else 'No.')
+        tx = lab + ('（A問題' + q.group(1) + ('～' + q.group(2) if q.group(2) else '') + '）' if q else '')
+        res.append({'bb': e['bb'], 'tx': tx})
+    return res
+
+def ocr_lines(page):
+    from PIL import Image as _I
+    dpi = 200; k = 72 / dpi
+    pix = page.get_pixmap(dpi=dpi, colorspace=fitz.csGRAY)
+    img = _I.open(io.BytesIO(pix.tobytes('png')))
+    res = _ocr(img)
+    if res:
+        return [{'bbox': [v * k for v in r['bb']], 'dir': (1, 0), 'spans': [{'text': r['tx']}]} for r in res]
+    res = _ocr(img.rotate(-90, expand=True))  # 横向きのページ
+    if res:
+        return [{'bbox': [0, 0, 1, 1], 'dir': (1, 0), 'spans': [{'text': r['tx']}], 'rotpage': True} for r in res]
+    return []
+
 def figures(blk):
     d = fitz.open(os.path.join(SRC, blk.lower() + '_02.pdf'))
     figs = {}  # 問題番号 -> [画像]
@@ -414,6 +460,42 @@ def figures(blk):
         for b in page.get_text('dict')['blocks']:
             for l in b.get('lines', []):
                 lines.append(l)
+        ocrp = False
+        if not any(''.join(s['text'] for s in l['spans']).strip() for l in lines):
+            ocrp = True
+            lines = ocr_lines(page)  # 第112回の別冊は画像だけなのでOCRでラベルを読む
+            if not lines:
+                gp = page.get_pixmap(dpi=30, colorspace=fitz.csGRAY, clip=fitz.Rect(30, 30, page.rect.width - 30, page.rect.height - 60))
+                ink = sum(1 for v in gp.samples if v < 200) / len(gp.samples)
+                if ink > 0.02:  # ラベルが読めなかった図のページ。refig.py で参照の順に割り当てる
+                    pix = page.get_pixmap(dpi=200, clip=fitz.Rect(30, 30, page.rect.width - 30, page.rect.height - 60))
+                    im = Image.open(io.BytesIO(pix.tobytes('png'))).convert('RGB')
+                    if im.width < im.height and ink > 0 and False: pass
+                    g = im.convert('L').point(lambda v: 255 if v < 245 else 0); bb = g.getbbox()
+                    if bb: im = im.crop((max(0, bb[0] - 12), max(0, bb[1] - 12), min(im.width, bb[2] + 12), min(im.height, bb[3] + 12)))
+                    if im.width > 1100: im = im.resize((1100, round(im.height * 1100 / im.width)), Image.LANCZOS)
+                    fn = '%s_%02d_u.jpg' % (blk, pi + 1); im.save(os.path.join(OUT, 'fig', fn), quality=78, optimize=True, progressive=True)
+                    UNLAB.append({'block': blk, 'page': pi, 'src': 'fig/' + fn})
+            if lines and lines[0].get('rotpage'):
+                nos = []; qq = []
+                for l in lines:
+                    mm = re.match(r'(No\.[^（]*)(?:（A問題([\d～]+)）)?', l['spans'][0]['text'])
+                    nos.append(mm.group(1).replace('No. ', '').replace('No.', '').strip()); mm.group(2) and qq.append(mm.group(2))
+                if not qq:
+                    continue
+                pix = page.get_pixmap(dpi=200, clip=fitz.Rect(30, 30, page.rect.width - 30, page.rect.height - 60))
+                im = Image.open(io.BytesIO(pix.tobytes('png'))).convert('RGB').rotate(-90, expand=True)
+                g = im.convert('L').point(lambda v: 255 if v < 245 else 0); bb = g.getbbox()
+                if bb: im = im.crop((max(0, bb[0] - 12), max(0, bb[1] - 12), min(im.width, bb[2] + 12), min(im.height, bb[3] + 12)))
+                if im.width > 1100: im = im.resize((1100, round(im.height * 1100 / im.width)), Image.LANCZOS)
+                fn = '%s_%02d_r.jpg' % (blk, pi + 1); im.save(os.path.join(OUT, 'fig', fn), quality=78, optimize=True, progressive=True)
+                nums = []
+                for part in qq:
+                    if '～' in part: a_, b_ = part.split('～'); nums += list(range(int(a_), int(b_) + 1))
+                    else: nums.append(int(part))
+                for n in dict.fromkeys(nums):
+                    figs.setdefault(n, []).append({'src': 'fig/' + fn, 'label': 'No. ' + '・'.join(x for x in nos if x)})
+                continue
         # 横向きに印刷されたページ（文字が下から上へ）は、x座標を縦の並びとして扱い、最後に時計回りに回す
         rot = any(re.match(r'\s*No\.', ''.join(s['text'] for s in l['spans'])) and round(l['dir'][1]) == -1 for l in lines)
         K = 0 if rot else 1
@@ -451,7 +533,7 @@ def figures(blk):
                 rows.append(dict(lab))
         labels = rows
         for k, lab in enumerate(labels):
-            if 'q' not in lab:
+            if 'q' not in lab and not ocrp:
                 continue
             y0 = lab['y'] - 4
             if rot:
@@ -472,6 +554,8 @@ def figures(blk):
                 im = im.resize((1100, round(im.height * 1100 / im.width)), Image.LANCZOS)
             fn = '%s_%02d_%d.jpg' % (blk, pi + 1, k)
             im.save(os.path.join(OUT, 'fig', fn), quality=78, optimize=True, progressive=True)
+            if 'q' not in lab:
+                UNLAB.append({'block': blk, 'page': pi, 'src': 'fig/' + fn, 'label': lab['no']}); continue
             nums = []
             for part in lab['q'].split('、'):
                 part = part.replace('〜', '～')
@@ -483,6 +567,7 @@ def figures(blk):
                 figs.setdefault(n, []).append({'src': 'fig/' + fn, 'label': lab['no']})
     return figs
 
+UNLAB = []
 result = {'kai': int(KAI), 'questions': []}
 for blk in 'ABCDEF':
     doc, qs = parse_block(blk)
@@ -520,5 +605,6 @@ for blk in 'ABCDEF':
         result['questions'].append(item)
     print(blk, len(qs), 'figs for', len(figs), 'tbl', sum(1 for q in qs if q.get('tbl')))
 
+result['unlabeled'] = UNLAB
 json.dump(result, open(os.path.join(OUT, 'raw.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print('total', len(result['questions']))
