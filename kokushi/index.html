@@ -943,11 +943,14 @@ details.shop summary .skprev{width:26px;height:20px;border-radius:6px;display:fl
 .enhead:active{background:var(--deep)}
 .enname{flex:1;font:600 13.5px/1.45 var(--sans);color:var(--ink)}
 .enyomi{display:block;margin-top:2px;color:var(--soft);font:500 10.5px/1.4 var(--sans);letter-spacing:.02em}
-.enlv{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;margin-left:6px;border-radius:6px;font:700 11.5px/1 var(--mono);flex:none;border:1.5px solid currentColor}
-.enlv.lva{color:#c0392b}.enlv.lvb{color:#b7791f}.enlv.lvc{color:var(--soft)}
+.enlv{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:6px;border-radius:50%;font:700 11px/1 var(--sans);flex:none;color:#fff;background:var(--soft)}
+.enlv.lva{background:#c0392b}.enlv.lvb{background:#b7791f}.enlv.lvc{background:#8a8f98}
+.chip .enlv{margin:0 5px 0 0;width:16px;height:16px;font-size:9.5px;vertical-align:-3px}
+.encatn{font:600 10.5px var(--sans);color:var(--soft);background:none;border:1px solid var(--line);white-space:nowrap}
 .lvlegend{display:flex;flex-direction:column;gap:3px;margin:0 2px 8px;font:400 12px/1.5 var(--sans);color:var(--soft)}
-.lvlegend span{display:flex;align-items:center;gap:6px}.lvlegend .enlv{margin-left:0;height:18px;min-width:18px;font-size:10.5px}
-.lvrow{margin-bottom:6px}
+.lvlegend span{display:flex;align-items:center;gap:6px}.lvlegend .enlv{margin-left:0;width:18px;height:18px;font-size:10px}
+.lvrow{margin-bottom:10px}
+.enidxlab{font:700 11.5px var(--sans);color:var(--soft);margin:2px 2px 6px;letter-spacing:.04em}
 .enab{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:var(--bg2,rgba(127,127,127,.15));color:var(--soft);font:600 10.5px/1.6 var(--mono);vertical-align:1px;white-space:nowrap}
 .encat{font:700 10px var(--mono);color:var(--accent);background:var(--accentSoft);
        padding:3px 7px;border-radius:6px;flex:0 0 auto}
@@ -1405,7 +1408,7 @@ footer.tabs button{font-size:11px}
   <div class="hubsub">問題・正答・画像は厚生労働省の公開資料そのまま、解説と一問一答はカシオレ侍の作成です。回はひとつにまとめてあり、解く回は演習の画面で選べます。</div>
   <div id="hubTotal"></div>
   <div id="hubCards"></div>
-  <button class="hubxenc" type="button" id="hubXenc"><span class="xi">📖</span><span>薬剤・略語・検査値を調べる<small>解説に出てくる薬や略語、検査値の読み方をまとめて調べられます</small></span></button>
+  <button class="hubxenc" type="button" id="hubXenc"><span class="xi">📖</span><span>薬剤を調べる<small>解説に出てくる薬をまとめて調べられます</small></span></button>
   <div id="hubFolds">
     <div id="hubGoals"></div>
     <div id="hubPush"></div>
@@ -3668,7 +3671,7 @@ var DRUGS = (REF.drugs||[]).map(function(d){
            keys:keys, link:keys.filter(function(k){ return nl.indexOf(k) < 0; }),
            q:refQs(keys.filter(function(k){ return nl.indexOf(k) < 0; })) };
 });
-var TERMS = (REF.terms||[]).map(function(t){
+var TERMS = [].map(function(t){
   return { n:t.n, c:t.c, k:t.k, b:t.b, kind:'term', y:t.y||'', ab:'', keys:[t.n], q:refQs([t.n]) };
 });
 function studyItems(){ return studyTab==='drug' ? DRUGS : (studyTab==='term' ? TERMS : ENCYC); }
@@ -3801,15 +3804,15 @@ function renderStudy(){
   var items = studyItems();
   h += '<h1 style="margin:8px 0 4px">事典</h1>';
   h += '<div class="sttabs" role="tablist">'
-     + [['dis','疾患',ENCYC.length],['drug','薬剤',DRUGS.length],['term','略語・検査値',TERMS.length]].filter(function(t){ return t[0] !== 'dis' || ENCYC.length; }).map(function(t){
+     + [['dis','疾患',ENCYC.length],['drug','薬剤',DRUGS.length],['term','略語・検査値',TERMS.length]].filter(function(t){ return (t[0] !== 'dis' || ENCYC.length) && t[0] !== 'term'; }).map(function(t){
          return '<button type="button" role="tab" class="sttab'+(studyTab===t[0]?' on':'')+'" data-stab="'+t[0]+'">'+t[1]+'<span>'+t[2]+'</span></button>';
        }).join('') + '</div>';
   if(studyTab==='dis'){
     h += '<div class="sub" style="margin-bottom:8px">医師国家試験出題基準（医学各論）に載っている疾患をまとめています（全'+ENCYC.length+'項目）。</div>'
-       + '<div class="lvlegend"><span><b class="enlv lva">A</b>頻度が高く、緊急の対応が必要なもの</span><span><b class="enlv lvb">B</b>臨床研修で経験すべきもの</span><span><b class="enlv lvc">C</b>研修の範囲を超え、病名を思い浮かべられればよいもの</span></div>'
-       + '<div class="chiprow lvrow" id="stlv">' + [['','すべて'],['a','A'],['b','B'],['c','C']].map(function(x){
+       + '<div class="lvlegend"><span><b class="enlv lva">A</b>ランクA：頻度が高く、緊急の対応が必要なもの</span><span><b class="enlv lvb">B</b>ランクB：臨床研修で経験すべきもの</span><span><b class="enlv lvc">C</b>ランクC：研修の範囲を超え、病名を思い浮かべられればよいもの</span></div>'
+       + '<div class="enidxlab">ランクで絞る</div><div class="chiprow lvrow" id="stlv">' + [['','すべて'],['a',''],['b',''],['c','']].map(function(x){
            var n = x[0] ? ENCYC.filter(function(e){ return !e.p && e.lv === x[0]; }).length : 0;
-           return '<button class="chip'+(studyLv===x[0]?' on':'')+'" data-slv="'+x[0]+'">'+x[1]+(n?' '+n:'')+'</button>';
+           return '<button class="chip'+(studyLv===x[0]?' on':'')+'" data-slv="'+x[0]+'">'+(x[0]?'<b class="enlv lv'+x[0]+'">'+x[0].toUpperCase()+'</b>':'')+x[1]+(n?' '+n:'')+'</button>';
          }).join('') + '</div>';
   } else if(studyTab==='drug'){
     h += '<div class="sub" style="margin-bottom:12px">一般名・商品名・略称のどれでも探せます（'+DRUGS.length+'項目）。用量は見本です。実際の投与は最新の添付文書で確認してください。</div>';
@@ -3818,6 +3821,7 @@ function renderStudy(){
   }
   var ph = studyTab==='drug' ? '一般名・商品名で探す（例：ボスミン、ST合剤）' : (studyTab==='term' ? '略語・検査値で探す（例：FENa、アニオンギャップ）' : '疾患名・キーワードで探す（例：'+SUBJ.phStudy+'）');
   h += '<input class="search" id="stq" type="search" inputmode="text" lang="ja" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="'+esc(ph)+'" value="'+esc(studyQ)+'">';
+  if(studyTab==='dis') h += '<div class="enidxlab" style="margin-top:4px">分野で絞る</div>';
   h += '<div class="scrollwrap"><div class="chiprow chipscroll" id="stcat">' + studyChipsHtml() + '</div></div>';
 
   h += '<div id="studyResults">' + studyResultsHtml() + '</div>';
@@ -3838,7 +3842,7 @@ function studyChipsHtml(){
      + studyCats().map(function(cc){
          var n = items.filter(function(e){ return catOf(e)===cc; }).length;
          if(!n) return '';
-         return '<button class="chip'+(studyCat===cc?' on':'')+'" data-scat="'+esc(cc)+'">'+(studyTab==='dis'?esc(letterOf(cc))+'｜':'')+esc(cc)+' '+n+'</button>';
+         return '<button class="chip'+(studyCat===cc?' on':'')+'" data-scat="'+esc(cc)+'">'+esc(cc)+' '+n+'</button>';
        }).join('');
 }
 /* 保存やマーカーで件数が変わったら、チップだけ描き直す（スクロール位置は保つ） */
@@ -3919,7 +3923,7 @@ function studyResultsHtml(){
     var gyos = [], byG = {};
     shown.forEach(function(e){ var g = encGyo(e); if(!byG[g]){ byG[g] = []; gyos.push(g); } byG[g].push(e); });
     if(!byG[studyGyo]) studyGyo = gyos[0];
-    h += '<div class="engyobar">' + gyos.map(function(g){
+    h += '<div class="enidxlab">名前の頭文字で探す</div><div class="engyobar">' + gyos.map(function(g){
            return '<button type="button" class="engb'+(studyGyo===g?' on':'')+'" data-gy="'+esc(g)+'">'+esc(g)+'<small>'+byG[g].length+'</small></button>';
          }).join('') + '</div>';
     var list = byG[studyGyo];
@@ -3958,8 +3962,8 @@ function studyCardHtml(e){
        + '<button class="enhead" data-en="'+esc(e.n)+'">'
        +   '<span class="enname">'+esc(e.n)+(e.ab?'<span class="enab">'+esc(e.ab)+'</span>':'')+(e.y?'<span class="enyomi">'+esc(e.y)+'</span>':'')+'</span>'
        +   (kids.length ? '<span class="enkids">'+kids.length+'</span>' : '')
-       +   (studyTab==='dis' && e.lv ? '<span class="enlv lv'+e.lv+'" title="出題基準の分類">'+e.lv.toUpperCase()+'</span>' : '')
-       +   (studyTab==='dis' ? '<span class="encat">'+esc(letterOf(e.c))+'</span>' : '')
+       +   (studyTab==='dis' && e.lv ? '<span class="enlv lv'+e.lv+'" title="出題基準のランク">'+e.lv.toUpperCase()+'</span>' : '')
+       +   (studyTab==='dis' ? '<span class="encat encatn">'+esc(e.c)+'</span>' : '')
        +   '<span class="enchev">'+(op?'▴':'▾')+'</span>'
        + '</button>';
     if(op){
@@ -4446,8 +4450,8 @@ var TUTORIAL = [
   { tab:'hub', sel:'#hubCards', t:'トップの画面',
     b:'アプリを開くと最初に出る画面です。カードを押すと演習に入ります。'
      +'回はひとつにまとめてあり、回・ブロック・必修／総論／各論・一般／臨床・画像で絞り込めます。' },
-  { tab:'hub', sel:'#hubXenc', t:'薬剤・略語・検査値を調べる',
-    b:'解説に出てくる薬剤・略語・検査値をまとめて調べられます。' },
+  { tab:'hub', sel:'#hubXenc', t:'薬剤を調べる',
+    b:'解説に出てくる薬剤をまとめて調べられます。' },
   { tab:'hub', sel:'#hubFolds', t:'1日の目標',
     b:'見出しを押すと開きます。1日の目標と、1日の切り替え時刻を決められます。' },
   { tab:'hub', sel:'#syncMount', t:'お問い合わせ',
@@ -6224,7 +6228,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "fdaef2a1d7d7";
+<script>window.BOARD_BUILD = "8dea5e58d666";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
@@ -6519,7 +6523,7 @@ function xLoad(done){
                    br:br, abl:ab, cls:/薬の種類/.test(d.c||''),
                    key:(d.n+' '+br.join(' ')+' '+ab.join(' ')).toLowerCase(), plain:xPlain(d.b||'') });
     });
-    (R.terms||[]).forEach(function(t){
+    [].forEach(function(t){
       items.push({ s:XREF.term, n:t.n, k:t.k, ab:'', y:t.y||'', c:t.c, p:'', b:t.b||'', nq:0,
                    key:(t.n+' '+(t.y||'')).toLowerCase(), plain:xPlain(t.b||'') });
     });
@@ -6665,7 +6669,7 @@ function xChips(){
   var el = document.getElementById('xchips'); if(!el) return;
   var cnt = {}; XE.items.forEach(function(it){ cnt[it.s.id] = (cnt[it.s.id]||0) + 1; });
   el.innerHTML = '<button class="chip'+(XE.subj?'':' on')+'" data-xs="">すべて '+XE.items.length+'</button>'
-    + SUBJECTS.concat([XREF.drug, XREF.term]).map(function(s){ return '<button class="chip'+(XREF[s.id]?'':' sj-'+s.id)+(XE.subj===s.id?' on':'')+'" data-xs="'+s.id+'">'+esc(s.short)+' '+(cnt[s.id]||0)+'</button>'; }).join('');
+    + SUBJECTS.concat([XREF.drug]).map(function(s){ return '<button class="chip'+(XREF[s.id]?'':' sj-'+s.id)+(XE.subj===s.id?' on':'')+'" data-xs="'+s.id+'">'+esc(s.short)+' '+(cnt[s.id]||0)+'</button>'; }).join('');
 }
 function openXenc(q){
   XE.q = q || XE.q; XE.open = null; XE.limit = 150;
