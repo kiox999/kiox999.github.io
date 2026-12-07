@@ -225,9 +225,10 @@ def page_rows(page, uls=None):
         x0 = ss[0]['bbox'][0]
         top = min(s['bbox'][1] for s in ss); bot = max(s['bbox'][3] for s in ss)
         bold_num = None
-        if ss[0]['text'].strip() == '' and len(ss) > 1 and (ss[1]['flags'] & 16) and re.fullmatch(r'\d+', ss[1]['text'].strip()):
+        isb = lambda sp: (sp['flags'] & 16) or sp['font'] in BOLD_FONTS
+        if ss[0]['text'].strip() == '' and len(ss) > 1 and isb(ss[1]) and re.fullmatch(r'\d+', ss[1]['text'].strip()):
             bold_num = int(ss[1]['text'])
-        elif (ss[0]['flags'] & 16) and re.fullmatch(r'\d+', ss[0]['text'].strip()):
+        elif isb(ss[0]) and re.fullmatch(r'\d+', ss[0]['text'].strip()):
             bold_num = int(ss[0]['text'])
         txt = txt.replace('</u><u>', '')
         out.append({'y': y, 'top': top, 'bot': bot, 'x': x0, 't': txt, 'num': bold_num})
@@ -262,8 +263,26 @@ def load_answers():
 NUMS = set()  # 正答表にある問題番号（採点除外の問題は正答が空）
 ANS, ALT = load_answers()
 
+BOLD_FONTS = set()
+
+def detect_num_font(d):
+    """太字フラグが立たない冊子（第113回など）：行頭の「1」「2」…の問題番号に使われたフォントを太字扱いにする"""
+    BOLD_FONTS.clear()
+    from collections import Counter
+    c = Counter()
+    for page in d:
+        for b in page.get_text('dict')['blocks']:
+            for l in b.get('lines', []):
+                sp = l['spans']
+                if len(sp) >= 1 and re.fullmatch(r'\d{1,2}', sp[0]['text'].strip()) and sp[0]['bbox'][0] < 110 and not (sp[0]['flags'] & 16):
+                    c[sp[0]['font']] += 1
+    for f, n in c.items():
+        if n >= 10:
+            BOLD_FONTS.add(f)
+
 def parse_block(blk):
     d = open_fixed(os.path.join(SRC, blk.lower() + '_01.pdf'))
+    detect_num_font(d)
     nq = max(int(k[1:]) for k in NUMS if k[0] == blk)
     qs = []; cur = None; stem = None; expect = 1
     for pi, page in enumerate(d):
@@ -279,7 +298,7 @@ def parse_block(blk):
                 continue  # 柱・ページ番号
             t = r['t']
             plain = re.sub(r'<[^>]+>', '', t)
-            if r['num'] == expect and r['x'] < 80:
+            if r['num'] == expect and r['x'] < 100:
                 cur = {'no': expect, 'rows': [], 'page': pi, 'top': r['top'], 'pages': [pi], 'stem': stem}
                 cur['rows'].append(re.sub(r'^\s*(<[^>]+>)?\s*%d\s*' % expect, '', t, count=1).lstrip())
                 cur['bot'] = r['bot']
@@ -408,7 +427,7 @@ def figures(blk):
             else:
                 merged.append({'bbox': l['bbox'], 'tx': tx})
         for l in merged:
-            tx = l['tx'].replace('\u3000', ' ')
+            tx = l['tx'].replace('\u3000', ' ').translate(str.maketrans('ＡＢＣＤＥＦ０１２３４５６７８９', 'ABCDEF0123456789'))  # 第113回は全角
             if re.match(r'\s*No\.', tx):
                 labels.append({'y': l['bbox'][K], 'no': re.sub(r'\s+', ' ', re.sub(r'[（(\x10-\x1f]\s*[A-F]\s*問題.*$', '', tx)).strip()})
             m = re.search(r'[（(\x10-\x1f]\s*[A-F]\s*問題\s*([\d、～〜]+)\s*[）)\x10-\x1f]', tx.replace(' ', ''))  # 第115回などは括弧が制御文字になっている
