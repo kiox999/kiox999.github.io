@@ -1,5 +1,5 @@
 /* オフライン用キャッシュ。ビルドごとに CACHE 名が変わり、古いキャッシュは削除される */
-var CACHE = 'kokushi-6bf0804e115d';
+var CACHE = 'kokushi-fdaef2a1d7d7';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192-v2.png', 'icons/icon-512-v2.png',
              'icons/icon-maskable-512-v2.png', 'icons/apple-touch-icon-v2.png', 'privacy.html', 'terms.html'];
 /* 問題データと別冊の画像は、初回にまとめて取らず、開いたときにキャッシュする。
@@ -38,11 +38,16 @@ self.addEventListener('fetch', function(e){
   /* 正答率の書き出し（毎日更新）はキャッシュしない */
   if(/\/data\/stats\.json$/.test(url.pathname)) return;
   var lazy = LAZY.some(function(n){ return url.pathname.slice(-n.length - 1) === '/' + n; }) || /\/data\/k\d+\/(fig|tbl)\//.test(url.pathname);
-  e.respondWith(caches.match(e.request, {ignoreSearch:true}).then(function(hit){
+  /* 問題データ（?v=版番号つき）は版番号まで一致したときだけキャッシュを使う。
+     古い版しか無ければ通信して取り直し、通信できないときだけ古い版で動かす */
+  var isData = LAZY.some(function(n){ return url.pathname.slice(-n.length - 1) === '/' + n; });
+  e.respondWith(caches.match(e.request, {ignoreSearch: !isData}).then(function(hit){
     if(hit) return hit;
     return fetch(e.request).then(function(r){
       if(lazy && r.ok){ var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put(e.request, copy); }); }
       return r;
+    }).catch(function(err){
+      return caches.match(e.request, {ignoreSearch:true}).then(function(h){ if(h) return h; throw err; });
     });
   }));
 });
