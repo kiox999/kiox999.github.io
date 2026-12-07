@@ -20,13 +20,24 @@ def body(b,seen=()):
     r=b[1:]
     if r in sm: return sm[r]['b'],sm[r]
     p=allown[r]; return body(p[4])
+ABX={}
+for l in open('abx.txt',encoding='utf8'):
+    l=l.rstrip('\n')
+    if not l or l.startswith('#'): continue
+    p_=l.split('|'); assert len(p_)==3,l
+    ABX.setdefault(p_[0],p_[1:])
+def addabx(n,b):
+    if n not in ABX: return b
+    a,c=ABX[n]; USED.add(n)
+    return b.rstrip()+'治療薬の選択：[TABLE]区分|薬\n第一選択|'+a+'\n第二選択|'+c+'[/TABLE]'
+USED=set()
 out=[];names={}
 for r in rows:
     n,ab=disp(r['n']); names[r['n']]=n
 for r in rows:
     n,ab=disp(r['n'])
     b,src=body(r['b'])
-    e={'n':n,'c':r['c'],'k':r['k'],'b':b,'lv':r['lv']}
+    e={'n':n,'c':r['c'],'k':r['k'],'b':addabx(n,b),'lv':r['lv']}
     a2=ab or (src.get('ab','') if src else '')
     if a2: e['ab']=a2
     if src and src.get('rel'): e['rel']=src['rel']
@@ -52,4 +63,4 @@ for e in out:
     seen[e['n']]=e; o2.append(e)
 out=o2
 json.dump(out,open('/home/claude/kokushi/content/encyc.json','w'),ensure_ascii=False,indent=0)
-print(len(out))
+print(len(out)); miss=sorted(set(ABX)-USED); print('abx',len(USED),'miss',miss)

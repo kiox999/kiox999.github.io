@@ -372,10 +372,10 @@ for a, b in [("esc(q.stem.slice(", "esc(plainStem(q).slice("), ("(q.stem.length>
 # ---- 事典：出題基準の分類（A/B/C）の印と絞り込み ----
 rep("""    h += '<div class="sub" style="margin-bottom:12px">問題の関連知識を疾患ごとにまとめています（全'+ENCYC.length+'項目）。</div><button class="xencgo" type="button" id="xencGo">全科目の事典を検索 ›</button>';""",
     """    h += '<div class="sub" style="margin-bottom:8px">医師国家試験出題基準（医学各論）に載っている疾患をまとめています（全'+ENCYC.length+'項目）。</div>'
-       + '<div class="lvlegend"><span><b class="enlv lva">A</b>頻度が高く、緊急の対応が必要なもの</span><span><b class="enlv lvb">B</b>臨床研修で経験すべきもの</span><span><b class="enlv lvc">C</b>研修の範囲を超え、病名を思い浮かべられればよいもの</span></div>'
-       + '<div class="chiprow lvrow" id="stlv">' + [['','すべて'],['a','A'],['b','B'],['c','C']].map(function(x){
+       + '<div class="lvlegend"><span><b class="enlv lva">A</b>ランクA：頻度が高く、緊急の対応が必要なもの</span><span><b class="enlv lvb">B</b>ランクB：臨床研修で経験すべきもの</span><span><b class="enlv lvc">C</b>ランクC：研修の範囲を超え、病名を思い浮かべられればよいもの</span></div>'
+       + '<div class="enidxlab">ランクで絞る</div><div class="chiprow lvrow" id="stlv">' + [['','すべて'],['a',''],['b',''],['c','']].map(function(x){
            var n = x[0] ? ENCYC.filter(function(e){ return !e.p && e.lv === x[0]; }).length : 0;
-           return '<button class="chip'+(studyLv===x[0]?' on':'')+'" data-slv="'+x[0]+'">'+x[1]+(n?' '+n:'')+'</button>';
+           return '<button class="chip'+(studyLv===x[0]?' on':'')+'" data-slv="'+x[0]+'">'+(x[0]?'<b class="enlv lv'+x[0]+'">'+x[0].toUpperCase()+'</b>':'')+x[1]+(n?' '+n:'')+'</button>';
          }).join('') + '</div>';""")
 rep("var studyQ = '', studyCat = '', studyOpen = null, studyChildOpen = null, studyChipLeft = 0;",
     "var studyQ = '', studyCat = '', studyOpen = null, studyChildOpen = null, studyChipLeft = 0, studyLv = '';")
@@ -391,14 +391,71 @@ rep("""    var sc = ev.target.closest('[data-scat]');
     var sc = ev.target.closest('[data-scat]');
     if(sc){""")
 rep("""       +   (studyTab==='dis' ? '<span class="encat">'+esc(letterOf(e.c))+'</span>' : '')""",
-    """       +   (studyTab==='dis' && e.lv ? '<span class="enlv lv'+e.lv+'" title="出題基準の分類">'+e.lv.toUpperCase()+'</span>' : '')
-       +   (studyTab==='dis' ? '<span class="encat">'+esc(letterOf(e.c))+'</span>' : '')""")
-rep(".enab{", """.enlv{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;margin-left:6px;border-radius:6px;font:700 11.5px/1 var(--mono);flex:none;border:1.5px solid currentColor}
-.enlv.lva{color:#c0392b}.enlv.lvb{color:#b7791f}.enlv.lvc{color:var(--soft)}
+    """       +   (studyTab==='dis' && e.lv ? '<span class="enlv lv'+e.lv+'" title="出題基準のランク">'+e.lv.toUpperCase()+'</span>' : '')
+       +   (studyTab==='dis' ? '<span class="encat encatn">'+esc(e.c)+'</span>' : '')""")
+rep(".enab{", """.enlv{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:6px;border-radius:50%;font:700 11px/1 var(--sans);flex:none;color:#fff;background:var(--soft)}
+.enlv.lva{background:#c0392b}.enlv.lvb{background:#b7791f}.enlv.lvc{background:#8a8f98}
+.chip .enlv{margin:0 5px 0 0;width:16px;height:16px;font-size:9.5px;vertical-align:-3px}
+.encatn{font:600 10.5px var(--sans);color:var(--soft);background:none;border:1px solid var(--line);white-space:nowrap}
 .lvlegend{display:flex;flex-direction:column;gap:3px;margin:0 2px 8px;font:400 12px/1.5 var(--sans);color:var(--soft)}
-.lvlegend span{display:flex;align-items:center;gap:6px}.lvlegend .enlv{margin-left:0;height:18px;min-width:18px;font-size:10.5px}
-.lvrow{margin-bottom:6px}
+.lvlegend span{display:flex;align-items:center;gap:6px}.lvlegend .enlv{margin-left:0;width:18px;height:18px;font-size:10px}
+.lvrow{margin-bottom:10px}
+.enidxlab{font:700 11.5px var(--sans);color:var(--soft);margin:2px 2px 6px;letter-spacing:.04em}
 .enab{""")
+
+# 事典の分野の絞り込み：分野の記号（A｜）はランクのA/B/Cとまぎらわしいので、名前だけにする
+rep("""(studyTab==='dis'?esc(letterOf(cc))+'｜':'')+esc(cc)+' '+n""", """esc(cc)+' '+n""")
+
+# 新しい版の Service Worker に切り替わったら、1回だけ読み込み直して新しい問題データを使う
+rep('''navigator.serviceWorker.register("sw.js").catch(function(){}); }); }''', '''navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }''')
+
+# 事典の索引に見出しをつけ、ランク・分野・頭文字のどれを選ぶ欄かを分かるようにする
+rep("""  h += '<div class="scrollwrap"><div class="chiprow chipscroll" id="stcat">'""", """  if(studyTab==='dis') h += '<div class="enidxlab" style="margin-top:4px">分野で絞る</div>';
+  h += '<div class="scrollwrap"><div class="chiprow chipscroll" id="stcat">'""")
+rep("""    h += '<div class="engyobar">' + gyos.map(""", """    h += '<div class="enidxlab">名前の頭文字で探す</div><div class="engyobar">' + gyos.map(""")
+
+# 国試では略語・検査値の一覧は使わないので外す（疾患と薬剤だけにする）
+rep("var TERMS = (REF.terms||[]).map(", "var TERMS = [].map(")
+rep(".filter(function(t){ return t[0] !== 'dis' || ENCYC.length; })", ".filter(function(t){ return (t[0] !== 'dis' || ENCYC.length) && t[0] !== 'term'; })")
+rep("    (R.terms||[]).forEach(function(t){", "    [].forEach(function(t){")
+rep("SUBJECTS.concat([XREF.drug, XREF.term])", "SUBJECTS.concat([XREF.drug])")
+rep("薬剤・略語・検査値を調べる<small>解説に出てくる薬や略語、検査値の読み方をまとめて調べられます</small>", "薬剤を調べる<small>解説に出てくる薬をまとめて調べられます</small>")
+rep("""t:'薬剤・略語・検査値を調べる',
+    b:'解説に出てくる薬剤・略語・検査値をまとめて調べられます。' },""", """t:'薬剤を調べる',
+    b:'解説に出てくる薬剤をまとめて調べられます。' },""")
+
+# 薬剤は国試向けに「薬の種類」ごとの項目にする（data/ref.js は drug/build_ref.py が作る）。
+# 一般名は国試の問題に出たものだけを ab に入れ、検索用の別名は al に入れる（画面には出さない）
+rep("""  var keys = [d.n].concat(br, d.ab||[]);
+  var nl = d.nl || [];
+  return { n:d.n, c:d.c, g:d.g, k:d.k, b:d.b, kind:'drug', chk:d.chk, rel:d.rel||[], br:br, abl:d.ab||[],
+           ab:(d.ab||[]).join('・'), y:(br.length ? '商品名：'+br.join('、') : ''),""", """  var keys = [d.n].concat(br, d.ab||[], d.al||[]);
+  var nl = d.nl || [];
+  return { n:d.n, c:d.c, g:d.g, k:d.k, b:d.b, kind:'drug', chk:d.chk, rel:d.rel||[], br:br, abl:d.ab||[],
+           ab:'', y:(d.ab||[]).join('、')||d.c||'', sk:keys.join(' '),""")
+rep("    var ab = (e.ab||'').toLowerCase();", "    var ab = ((e.ab||'')+(e.sk?' '+e.sk:'')).toLowerCase();")
+rep("    var head = re ? (re.test(e.n) || re.test(e.ab||'')) :", "    var head = re ? (re.test(e.n) || re.test((e.ab||'')+' '+(e.sk||''))) :")
+rep("""(/薬の種類/.test(e.c||'') ? '主な薬（一般名）' : '別名・略称')""", """'国試に出た一般名'""")
+rep("""    if(!noQuiz) h += '<div class="dclass">'+esc(e.c)+'</div>';""", """    if(!noQuiz && e.y !== e.c) h += '<div class="dclass">'+esc(e.c)+'</div>';""")
+rep("""一般名・商品名・略称のどれでも探せます（'+DRUGS.length+'項目）。用量は見本です。実際の投与は最新の添付文書で確認してください。""",
+    """国試の書き方にあわせて、薬の種類（第3世代セフェム、ループ利尿薬など）ごとにまとめています（'+DRUGS.length+'項目）。国試の問題に一般名で出た薬は、その名前も載せています。""")
+rep("""'一般名・商品名で探す（例：ボスミン、ST合剤）'""", """'薬の種類・一般名で探す（例：セフェム、フロセミド）'""")
+rep("""      items.push({ s:XREF.drug, n:d.n, k:d.k, ab:ab.join('・'), y:(br.length ? '商品名：'+br.join('、') : ''), c:d.c, g:d.g, p:'', b:d.b||'', nq:0,""",
+    """      items.push({ s:XREF.drug, n:d.n, k:d.k, ab:'', y:ab.join('、')||d.c||'', c:d.c, g:d.g, p:'', b:d.b||'', nq:0,""")
+rep("""                   key:(d.n+' '+br.join(' ')+' '+ab.join(' ')).toLowerCase(), plain:xPlain(d.b||'') });""",
+    """                   key:(d.n+' '+br.join(' ')+' '+ab.join(' ')+' '+(d.al||[]).join(' ')).toLowerCase(), plain:xPlain(d.b||'') });""")
+
+# PC の2分割表示では右の本文にランクと分野を出す（左の一覧の印は、開いた項目の本文の横からは見えないため）
+rep("""  h += '<div data-hl="'+esc(e.n)+'">';
+  encycSecs(e.b)""", """  if(e.kind !== 'drug' && ENCYC.indexOf(e) >= 0 && (e.lv || e.c))
+    h += '<div class="enmeta">'+(e.lv ? '<span class="enlv lv'+e.lv+'">'+e.lv.toUpperCase()+'</span><span>ランク'+e.lv.toUpperCase()+'</span>' : '')+(e.c ? '<span class="encat encatn">'+esc(e.c)+'</span>' : '')+'</div>';
+  h += '<div data-hl="'+esc(e.n)+'">';
+  encycSecs(e.b)""")
+rep(".lvrow{margin-bottom:10px}", """.lvrow{margin-bottom:10px}
+.enmeta{display:none;align-items:center;gap:6px;margin:-4px 0 14px;font:600 12.5px var(--sans);color:var(--soft)}
+.enmeta .enlv{margin-left:0}.enmeta .encat{margin-left:8px}""")
+rep("""  #studyResults .encard.open>.enbody>*{max-width:1040px}""", """  #studyResults .encard.open>.enbody>*{max-width:1040px}
+  #studyResults .encard.open>.enbody>.enmeta,#xenc .encard.open>.enbody>.enmeta{display:flex}""")
 
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))
