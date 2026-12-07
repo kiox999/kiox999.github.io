@@ -121,52 +121,144 @@ body.t2::after{animation:lid2 5s infinite}
 <main class="main">
   <section id="phsWrap">
     <div class="phs-body" id="phsBody"><div class="phs">
-      <div class="brand"><span>院内PHS 当直医</span><span class="led"></span></div>
+      <span class="speaker" aria-hidden="true"></span><div class="brand"><span>院内PHS 当直医</span><span class="led"></span></div>
       <div class="lcd" id="lcd"></div>
-      <div class="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>＊</span><span>0</span><span>＃</span></div>
+      <div class="phs-nav" aria-hidden="true"><span>通話</span><span></span><span>終話</span></div><div class="keys" aria-label="PHSキー"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">＊</button><button type="button">0</button><button type="button">＃</button></div>
     </div></div>
     <div class="room" id="room" hidden>
-      <svg id="roomSvg" viewBox="0 0 280 230" role="img" aria-label="当直室で仮眠中">
-        <rect width="280" height="230" rx="18" fill="#040706"/>
-        <path d="M0 186h280v26a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z" fill="#080d0c"/>
-        
-        <circle cx="42" cy="58" r="15" fill="#0b1210" stroke="#22322d" stroke-width="2"/><path d="M42 58V48M42 58l7 4" stroke="#8fa39b" stroke-width="2" stroke-linecap="round"/>
-        <rect x="98" y="38" width="84" height="150" fill="#0a110f" stroke="#1c2a26" stroke-width="3"/>
-        <clipPath id="wc"><rect x="120" y="56" width="40" height="52"/></clipPath>
-        <rect x="120" y="56" width="40" height="52" fill="#1a3a31" class="win"/>
-        <g clip-path="url(#wc)"><g class="sh"><circle cx="140" cy="76" r="9" fill="#020403"/><path d="M124 110q0-24 16-24t16 24z" fill="#020403"/></g></g>
-        <rect x="120" y="56" width="40" height="52" fill="none" stroke="#1c2a26" stroke-width="2"/>
-        <circle cx="108" cy="118" r="3.500" fill="#2f4a43"/><rect class="knob" x="108" y="116.500" width="13" height="3" rx="1.500" fill="#3f5f56"/>
-        <rect x="179" y="40" width="3" height="146" fill="#b9e4a4" opacity=".4" class="ajar"/>
-        <rect x="100" y="187" width="80" height="4" fill="#b9e4a4" opacity=".55" class="slit"/>
-        <rect x="100" y="186" width="22" height="6" fill="#040706" class="ws"/>
-        <path d="M0 176h84q10 0 10 10v44H0z" fill="#101a17"/><rect x="6" y="166" width="46" height="16" rx="8" fill="#1b2925"/>
-        <rect x="212" y="168" width="54" height="62" fill="#0e1614"/><rect x="226" y="150" width="14" height="22" rx="3" fill="#aab1ab"/><rect x="229" y="154" width="8" height="7" fill="#5f7a55"/><circle cx="237" cy="166" r="1.5" fill="#3a433e"/>
-      </svg>
-      <div class="wst"><b>仮眠中</b><span id="rFat"></span></div>
+      <svg id="roomSvg" viewBox="0 0 960 540" role="img" aria-label="深夜、医師当直室。仮眠用ベッド、机、端末、閉じたドア。">
+  <defs>
+    <linearGradient id="rw" x2="0" y2="1"><stop stop-color="#686e65"/><stop offset="1" stop-color="#343c38"/></linearGradient>
+    <linearGradient id="rf" x2="0" y2="1"><stop stop-color="#535750"/><stop offset="1" stop-color="#242b29"/></linearGradient>
+    <linearGradient id="rd" x2="1" y2=".2"><stop stop-color="#514e43"/><stop offset=".5" stop-color="#786e5b"/><stop offset="1" stop-color="#48473e"/></linearGradient>
+    <linearGradient id="rs" x2="0" y2="1"><stop stop-color="#d2cfc0"/><stop offset="1" stop-color="#7f887e"/></linearGradient>
+    <linearGradient id="rt" x2=".2" y2="1"><stop stop-color="#8e7d64"/><stop offset="1" stop-color="#53483b"/></linearGradient>
+    <linearGradient id="rglass" x2="1" y2="1"><stop stop-color="#3c514d"/><stop offset=".5" stop-color="#8e9d83"/><stop offset="1" stop-color="#20332e"/></linearGradient>
+    <radialGradient id="rlight"><stop stop-color="#e5deb1" stop-opacity=".27"/><stop offset="1" stop-color="#e5deb1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rvig"><stop offset=".37" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#040807" stop-opacity=".64"/></radialGradient>
+    <pattern id="rgrain" width="61" height="43" patternUnits="userSpaceOnUse"><path d="M3 5h1m18 7h2m23 18h1m-37 9h2m42-24h1m-5-14h1m-26 32h2" stroke="#d9dfd1" opacity=".16" stroke-width=".7"/></pattern>
+    <clipPath id="wc"><rect x="752" y="151" width="62" height="88" rx="1"/></clipPath>
+  </defs>
+  <path d="M0 0H960V540H0Z" fill="#2c3430"/>
+  <path d="M116 76H850V403H116Z" fill="url(#rw)"/>
+  <path d="M0 0L116 76V403L0 540Z" fill="#404943"/>
+  <path d="M960 0L850 76V403L960 540Z" fill="#29352f"/>
+  <path d="M0 0H960L850 76H116Z" fill="#515b53"/>
+  <path d="M0 540L116 403H850L960 540Z" fill="url(#rf)"/>
+  <path d="M116 392H850M0 523L116 392M960 520L850 392" stroke="#222c27" stroke-width="10"/>
+  <g stroke="#9ca499" opacity=".17" fill="none"><path d="M0 516L370 403M330 540L460 403M660 540L550 403M960 517L640 403M59 470H902M19 512H941"/></g>
+  <path d="M335 26H620L596 41H359Z" fill="#252d29"/>
+  <path d="M344 27H610L591 36H363Z" fill="#d2d4bd" class="ceiling-light"/>
+  <ellipse cx="480" cy="154" rx="416" ry="159" fill="url(#rlight)" class="ceiling-light"/>
+  <!-- Window and partly drawn curtain -->
+  <rect x="158" y="115" width="266" height="178" fill="#252d2c" stroke="#747e75" stroke-width="5"/>
+  <rect x="166" y="123" width="250" height="162" fill="#15262f"/>
+  <path d="M166 242h29v-23h25v12h20v54H166Zm106 43v-59h40v-14h30v73Zm90 0v-36h55v36Z" fill="#1d3139"/>
+  <g fill="#baac78" opacity=".47"><path d="M181 248h5v4h-5zm28-17h5v4h-5zm76 13h6v5h-6zm38-17h5v4h-5zm54 35h5v4h-5z"/></g>
+  <path d="M291 122V286M166 204H416" stroke="#6d7770" stroke-width="5"/>
+  <path d="M151 108H434" stroke="#a3a79c" stroke-width="4"/>
+  <path d="M151 109Q169 118 182 109L203 293Q178 302 145 294Z" fill="#7c8574"/>
+  <path d="M407 109Q423 118 436 109L443 294Q421 300 395 294Z" fill="#737d70"/>
+  <g stroke="#414d44" opacity=".5"><path d="M158 117L157 293M170 115L177 295M419 118L412 293M429 117L434 293"/></g>
+  <!-- air conditioner, clock, wall note -->
+  <rect x="487" y="91" width="165" height="45" rx="5" fill="#a3a79a" stroke="#424c44" stroke-width="2"/>
+  <path d="M494 123H646M496 127H645" stroke="#515c53" stroke-width="3"/><circle cx="632" cy="113" r="2" fill="#91c78b"/>
+  <circle cx="572" cy="180" r="32" fill="#aeb3a5" stroke="#333d37" stroke-width="5"/>
+  <g stroke="#4a544c" stroke-width="2"><path d="M572 153v6m27 21h-6m-21 27v-6m-27-21h6"/></g>
+  <path id="roomHour" d="M572 180v-15" stroke="#313b34" stroke-width="3" stroke-linecap="round"/>
+  <path id="roomMinute" d="M572 180v-23" stroke="#313b34" stroke-width="2" stroke-linecap="round"/><circle cx="572" cy="180" r="3" fill="#313b34"/>
+  <rect x="634" y="153" width="46" height="55" fill="#b3b5a4" transform="rotate(-3 634 153)"/><path d="M642 165h30m-30 7h24m-24 7h28m-28 8h18" stroke="#69766c" stroke-width="1.5"/>
+  <!-- door and existing event animation targets -->
+  <rect x="715" y="103" width="139" height="301" fill="#242c28" stroke="#536058" stroke-width="4"/>
+  <rect x="723" y="111" width="123" height="287" fill="url(#rd)"/>
+  <rect x="752" y="151" width="62" height="88" fill="url(#rglass)" class="win"/>
+  <g clip-path="url(#wc)"><g class="sh" opacity="0"><ellipse cx="782" cy="180" rx="13" ry="16" fill="#19241f"/><path d="M756 245v-25q0-25 26-25t26 25v25Z" fill="#19241f"/></g></g>
+  <rect x="752" y="151" width="62" height="88" fill="none" stroke="#363e36" stroke-width="4"/>
+  <rect x="749" y="126" width="69" height="17" fill="#b4b8a8"/><text x="783" y="138" text-anchor="middle" font-size="10" fill="#303a31">医師当直室</text>
+  <circle cx="736" cy="275" r="6" fill="#696d60"/><rect class="knob" x="735" y="272" width="20" height="6" rx="3" fill="#b2b4a1"/>
+  <rect class="ajar" x="843" y="113" width="3" height="283" fill="#aebd96" opacity=".36"/>
+  <path class="slit" d="M724 399H846L863 406H709Z" fill="#b2bd8d" opacity=".45"/>
+  <rect class="ws" opacity="0" x="728" y="398" width="27" height="9" fill="#222a25"/>
+  <!-- bed -->
+  <ellipse cx="233" cy="467" rx="218" ry="36" fill="#101815" opacity=".55"/>
+  <path d="M43 356L231 321L399 423L146 479Z" fill="#4b554d" stroke="#222c26" stroke-width="3"/>
+  <path d="M48 342L231 310L399 410L146 465Z" fill="url(#rs)"/>
+  <path d="M48 342L146 465V483L48 362ZM146 465L399 410V428L146 483Z" fill="#777f73"/>
+  <path d="M58 362v63m88 58v30m243-83v37" stroke="#454f47" stroke-width="7"/>
+  <path d="M53 343Q86 319 129 326L182 355Q169 373 114 380Z" fill="#c4c5b6" stroke="#929b8d" stroke-width="2"/>
+  <path d="M137 373Q182 351 230 325L390 409Q347 433 153 470L125 439Z" fill="#a2aba0"/>
+  <path d="M137 373Q191 386 230 325M154 465Q190 434 225 430T390 409M264 354Q255 407 173 442" stroke="#778579" stroke-width="3" fill="none" opacity=".6"/>
+  <!-- desk with PC, papers and wired telephone -->
+  <ellipse cx="534" cy="485" rx="222" ry="30" fill="#121b16" opacity=".54"/>
+  <path d="M402 321H653L713 374H445Z" fill="url(#rt)" stroke="#52483a" stroke-width="2"/>
+  <path d="M445 374H713V388H445L402 336V321Z" fill="#493e33"/>
+  <path d="M449 388V481M700 388V481M408 341V420" stroke="#626b5f" stroke-width="9"/>
+  <path d="M625 389H696V458H625Z" fill="#51594f" stroke="#333c35" stroke-width="2"/><path d="M625 411h71m-71 23h71" stroke="#303b33" stroke-width="2"/><path d="M648 399h24m-24 23h24m-24 23h24" stroke="#9a9f91" stroke-width="3"/>
+  <path d="M463 223H599V316H463Z" fill="#252c29" stroke="#676f65" stroke-width="5"/>
+  <rect x="472" y="232" width="118" height="75" fill="#869d91" class="monitor-screen"/>
+  <rect x="477" y="236" width="108" height="11" fill="#496b60"/>
+  <text x="481" y="244" font-size="6.5" fill="#d1e0cf">院内業務端末</text>
+  <path d="M480 254H582M480 265H582M480 277H582M480 289H582M526 248V302" stroke="#526b61" stroke-width="1.5"/>
+  <path d="M530 318V333H511V338H553V333H537V318" fill="#343e36"/>
+  <path d="M470 344H589L605 357H481Z" fill="#303b34"/>
+  <path d="M480 348h111m-104 4h109" stroke="#85897d" stroke-width="1" stroke-dasharray="5 2"/>
+  <path d="M609 333l32-3 24 19-41 4Z" fill="#b4b5a5"/><path d="M620 339l23-2m-18 6l24-2" stroke="#777e70" stroke-width="1"/>
+  <g transform="translate(651 312)"><path d="M0 4h32l11 20H1Z" fill="#2a342e" stroke="#667065"/><rect x="2" y="0" width="32" height="9" rx="4" fill="#19251f"/><path d="M12 14h20m-18 5h20" stroke="#889386" stroke-dasharray="2 3"/></g>
+  <g transform="translate(431 318) rotate(-9)"><rect width="22" height="43" rx="5" fill="#3b4841" stroke="#778478"/><rect class="desk-lcd" x="4" y="6" width="14" height="12" rx="1" fill="#a8c0a0"/><path d="M5 25h12m-12 5h12m-12 5h12" stroke="#8d9b90" stroke-dasharray="3 2"/></g>
+  <!-- chair and wastebasket -->
+  <path d="M480 404Q482 387 505 385L560 388Q576 391 575 407L570 440H486Z" fill="#3c4b44" stroke="#222e28" stroke-width="3"/>
+  <path d="M490 442H567L585 458H474Z" fill="#29372f"/><path d="M529 456V488m0 0-35 13m35-13 34 13" stroke="#737c71" stroke-width="5" stroke-linecap="round"/>
+  <path d="M734 441H760L757 478H738Z" fill="#3e4942" stroke="#667268" stroke-width="2"/>
+  <rect width="960" height="540" fill="url(#rgrain)" opacity=".45" pointer-events="none"/>
+  <rect width="960" height="540" fill="url(#rvig)" pointer-events="none"/>
+</svg>
+      <div class="scene-tag" aria-hidden="true">医師当直室 <small>ON-CALL ROOM</small></div><div class="wst"><b id="roomState">仮眠中</b><span id="rFat"></span></div>
       <div class="whold" id="roomCap"></div>
     </div>
     <div class="ward" id="ward" hidden>
-      <svg viewBox="0 0 280 212" role="img" aria-label="病棟で診察中">
-        <rect width="280" height="212" rx="18" fill="#12231f"/>
-        <path d="M0 178h280v16a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z" fill="#1b302b"/>
-        <rect x="176" y="26" width="78" height="62" rx="4" fill="#0a1512" stroke="#2f4a43" stroke-width="3"/>
-        <circle cx="232" cy="48" r="10" fill="#f3e7c9"/><circle cx="237" cy="45" r="9" fill="#0a1512"/>
-        <rect x="18" y="22" width="92" height="30" rx="6" fill="#f3e7c9"/><text id="wName" x="64" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#1d1a12"></text>
-        <line x1="150" y1="60" x2="150" y2="178" stroke="#9db2aa" stroke-width="3"/><rect x="139" y="62" width="22" height="30" rx="5" fill="#bfe6f5"/><path d="M150 92v40q0 14-22 16" fill="none" stroke="#bfe6f5" stroke-width="2"/>
-        <rect x="30" y="150" width="180" height="16" rx="6" fill="#e9ece8"/><rect x="24" y="126" width="12" height="62" rx="4" fill="#9db2aa"/><rect x="206" y="140" width="10" height="48" rx="4" fill="#9db2aa"/>
-        <rect x="40" y="136" width="42" height="16" rx="8" fill="#fff"/><circle cx="66" cy="132" r="12" fill="#e9b9b0"/>
-        <path d="M82 150q4-22 40-20h80q10 0 10 20z" fill="#7fb7a8"/>
-        <rect x="222" y="104" width="46" height="34" rx="4" fill="#0a1512" stroke="#2f4a43" stroke-width="2"/>
-        <polyline class="ecg" points="226,124 234,124 237,112 241,132 244,124 252,124 255,112 259,132 262,124 266,124" fill="none" stroke="#b9e4a4" stroke-width="2"/>
-        <rect x="242" y="138" width="6" height="40" fill="#2f4a43"/>
-        <g class="doc"><circle cx="118" cy="84" r="13" fill="#e9b9b0"/><path d="M105 82q0-17 13-17t13 17q-13-9-26 0z" fill="#2b2b2b"/>
-          <path d="M98 178v-62q0-16 20-16t20 16v62z" fill="#fff"/><rect x="113" y="100" width="10" height="26" fill="#8fc7b9"/>
-          <path class="arm" d="M134 112q18 8 20 28" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle class="arm" cx="154" cy="142" r="5" fill="#e9b9b0"/>
-          <path d="M112 102q-4 16 6 20t6-20" fill="none" stroke="#3a433e" stroke-width="2"/></g>
-        <rect x="100" y="178" width="14" height="10" rx="3" fill="#3a433e"/><rect x="122" y="178" width="14" height="10" rx="3" fill="#3a433e"/>
-      </svg>
-      <div class="wst"><b>診察中</b><span id="wLeft"></span></div>
+      <svg viewBox="0 0 960 540" role="img" aria-label="消灯後の病棟。薄暗い廊下と病室のベッド。">
+  <defs>
+    <linearGradient id="ww" x2="0" y2="1"><stop stop-color="#7f8980"/><stop offset="1" stop-color="#4a5952"/></linearGradient>
+    <linearGradient id="wf" x2="0" y2="1"><stop stop-color="#65736c"/><stop offset="1" stop-color="#293630"/></linearGradient>
+    <linearGradient id="wb" x2="0" y2="1"><stop stop-color="#c6c9b9"/><stop offset="1" stop-color="#7c8e83"/></linearGradient>
+    <radialGradient id="wv"><stop offset=".32" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#030b08" stop-opacity=".65"/></radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="#34433c"/>
+  <path d="M0 0L334 180H442L775 0Z" fill="#535f58"/>
+  <path d="M0 0L334 180V325L0 540Z" fill="url(#ww)"/>
+  <path d="M775 0L442 180V325L775 540Z" fill="#68776d"/>
+  <path d="M0 540L334 325H442L775 540Z" fill="url(#wf)"/>
+  <rect x="334" y="180" width="108" height="145" fill="#25382f"/><rect x="367" y="205" width="43" height="114" fill="#182a24"/>
+  <path d="M0 65L115 126V466L0 540ZM173 118L239 155V392L173 434Z" fill="#53594c" stroke="#2e4036" stroke-width="5"/>
+  <path d="M27 133l58 30v70l-58-31Z" fill="#253d34" stroke="#89998c" stroke-width="3"/>
+  <path d="M0 322L334 269M775 322L442 269" stroke="#9da99b" stroke-width="9"/>
+  <path d="M0 478L334 316M775 478L442 316" stroke="#39483f" stroke-width="7"/>
+  <path d="M262 38H514L485 57H294ZM329 114H451L439 125H341ZM366 163H414L409 168H371Z" fill="#d2dfcd"/>
+  <path d="M355 186h64v10h-64Z" fill="#76a88c"/><text x="387" y="194" text-anchor="middle" font-size="7" fill="#173329">非常口</text>
+  <g stroke="#b2bdb0" opacity=".17"><path d="M112 468H663M201 411H574M290 352H485M212 540L365 325M563 540L410 325"/></g>
+  <!-- Open room on the right, bedside seen from the doorway -->
+  <path d="M554 114L960 0V540L554 385Z" fill="#222f29" stroke="#36443b" stroke-width="8"/>
+  <path d="M571 126L960 27V419L571 365Z" fill="#52635a"/>
+  <path d="M571 365L960 419V540L557 386Z" fill="#37463d"/>
+  <path d="M571 126L960 27V66L571 148Z" fill="#6d7f72"/>
+  <path d="M702 119L915 75V103L702 141Z" fill="#c2d0b6" opacity=".7"/>
+  <rect x="830" y="162" width="96" height="76" fill="#24382f" stroke="#a1ad9e" stroke-width="5"/>
+  <path d="M845 173v54m17-56v57m20-60v60m20-66v65" stroke="#6d8172" stroke-width="2"/>
+  <path d="M614 310L808 267L947 352L734 408Z" fill="url(#wb)" stroke="#55675d" stroke-width="3"/>
+  <path d="M614 310V336L734 433V408ZM734 408L947 352V379L734 433Z" fill="#819189"/>
+  <path d="M620 326V394M739 432V484M939 379V443" stroke="#9ca99b" stroke-width="8"/>
+  <path d="M625 308Q649 288 693 294L737 324Q699 340 663 336Z" fill="#d1d4c3"/>
+  <path d="M691 319Q723 296 747 309L785 321Q824 318 851 337L933 351L734 402L671 351Z" fill="#92a79b"/>
+  <path d="M707 341Q765 340 785 321M755 390L850 346" stroke="#718a7d" stroke-width="3" fill="none"/>
+  <path d="M618 301v-21l74-16v24m-70 46 104 63v-22m213-32v-22l-76 20v23" fill="none" stroke="#a5b4a7" stroke-width="6" stroke-linecap="round"/>
+  <path d="M796 146V403m-21 0h42" stroke="#bcc4b4" stroke-width="4"/>
+  <path d="M781 155h30v48q-15 13-30 0Z" fill="#b5c9bf" opacity=".8"/><path d="M796 212v44q0 15-40 31" stroke="#bbcabd" fill="none" stroke-width="2"/>
+  <rect x="852" y="255" width="61" height="44" rx="4" fill="#202d26" stroke="#7b8e80" stroke-width="3"/><rect x="858" y="261" width="49" height="32" fill="#14241e"/><path d="M864 270h29m-29 8h18m-18 8h27" stroke="#8fa58c" stroke-width="1" opacity=".55"/><path d="M882 300v69m-15 0h30" stroke="#73897b" stroke-width="5"/>
+  <path d="M552 114L552 386L575 394V121Z" fill="#8d9385"/>
+  <rect x="458" y="185" width="88" height="28" rx="2" fill="#b6c0af"/><text id="wName" x="502" y="204" font-size="13" text-anchor="middle" fill="#24382e"></text>
+  <rect width="960" height="540" fill="url(#wv)" pointer-events="none"/>
+</svg>
+      <div class="scene-tag" aria-hidden="true">夜間病棟 <small>WARD</small></div><div class="wst"><b>診察中</b><span id="wLeft"></span></div>
       <div class="whold" id="wHold"></div>
     </div>
     <div class="ctl">
@@ -266,6 +358,7 @@ button,input,select{font-family:inherit}
 .rank span{display:block;font-size:22px;margin-top:6px}
 .rank.fail{color:var(--red)}
 </style>
+<link rel="stylesheet" href="./atmosphere.css">
 <div id="intro" hidden></div>
 <div class="ov" id="ovStart"><div class="card" id="startCard"></div></div>
 <div class="ov" id="ovCall" hidden><div class="card" id="callCard"></div></div>
@@ -1057,13 +1150,13 @@ const tl=()=>S.trust>=75?2:S.trust<=40?0:1;
 const goMin=o=>o[1]==='go'&&tl()===2?o[2]-5:o[2];
 const addFat=n=>{S.fat=Math.max(0,Math.min(100,S.fat+n))};
 function tone(f,d,g,type,when){if(!sound||!actx)return;try{const o=actx.createOscillator(),a=actx.createGain();o.type=type||'sine';o.frequency.value=f;a.gain.value=g;o.connect(a);a.connect(actx.destination);const s=actx.currentTime+(when||0);o.start(s);a.gain.setValueAtTime(g,s);a.gain.exponentialRampToValueAtTime(.0001,s+d);o.stop(s+d+.02)}catch(e){}}
-let drone=null,beatAt=0,evAt=0,nbuf=null;
-function noise(d,g,freq,type,when,q){if(!sound||!actx)return;try{if(!nbuf){nbuf=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate);const ch=nbuf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}
+let drone=null,beatAt=0,evAt=0,nbuf=null,clockAt=0;
+function noise(d,g,freq,type,when,q){if(!sound||!actx)return;try{if(!nbuf){nbuf=actx.createBuffer(1,actx.sampleRate*5,actx.sampleRate);const ch=nbuf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}
   const s=actx.createBufferSource();s.buffer=nbuf;const f=actx.createBiquadFilter();f.type=type||'lowpass';f.frequency.value=freq;f.Q.value=q||1;const a=actx.createGain();const st=actx.currentTime+(when||0);a.gain.setValueAtTime(.0001,st);a.gain.linearRampToValueAtTime(g,st+Math.min(.05,d/3));a.gain.exponentialRampToValueAtTime(.0001,st+d);s.connect(f);f.connect(a);a.connect(actx.destination);s.start(st,Math.random());s.stop(st+d+.05)}catch(e){}}
 function creak(when){if(!sound||!actx)return;try{const o=actx.createOscillator(),a=actx.createGain(),f=actx.createBiquadFilter();o.type='sawtooth';f.type='bandpass';f.frequency.value=700;f.Q.value=6;const st=actx.currentTime+(when||0);o.frequency.setValueAtTime(210,st);o.frequency.linearRampToValueAtTime(120,st+.5);o.frequency.linearRampToValueAtTime(170,st+.9);a.gain.setValueAtTime(.0001,st);a.gain.linearRampToValueAtTime(.05,st+.15);a.gain.exponentialRampToValueAtTime(.0001,st+1);o.connect(f);f.connect(a);a.connect(actx.destination);o.start(st);o.stop(st+1.05)}catch(e){}}
 const EVS=[
- ['wagon',2800,'ワゴンの音が、廊下を通りすぎていく',()=>{noise(2.6,.05,260);for(let i=0;i<9;i++)noise(.05,.035,1800,'bandpass',.2+i*.27+Math.random()*.08,4)}],
- ['steps',4200,'足音が近づいて、ドアの前で止まった',()=>{for(let i=0;i<5;i++)noise(.09,.03+i*.012,140,'lowpass',i*.55);for(let i=0;i<4;i++)noise(.09,.07-i*.014,140,'lowpass',3+i*.5)}],
+ ['wagon',2800,'ワゴンの音が、廊下を通りすぎていく',()=>{noise(2.6,.038,320);for(let i=0;i<9;i++){const d=.2+i*.27+Math.random()*.08;noise(.065,.012+.022*Math.sin(i*Math.PI/8),1800,'bandpass',d,3);if(i%3===0)tone(640,.08,.009,'triangle',d)}}],
+ ['steps',4200,'足音が近づいて、ドアの前で止まった',()=>{for(let i=0;i<5;i++){const d=i*.65;noise(.16,.025+i*.013,180,'lowpass',d);noise(.055,.012+i*.004,1450,'bandpass',d+.035,1.4)}}],
  ['stairs',2600,'階段を、誰かが下りていく',()=>{for(let i=0;i<9;i++)noise(.07,.06-i*.005,200-i*8,'lowpass',i*.26)}],
  ['door',1900,'ドアノブが、ゆっくり回って、戻った',()=>{creak(0);noise(.08,.05,900,'bandpass',1.2,3)}],
  ['slam',1200,'どこかで扉が閉まった',()=>{noise(.3,.11,120);noise(.6,.03,500,'bandpass',.05,2)}],
@@ -1077,7 +1170,34 @@ function roomEvent(){
   const sv=$('roomSvg');sv.setAttribute('class','ev-'+ev[0]);$('roomCap').textContent=ev[2];ev[3]();
   setTimeout(()=>{sv.setAttribute('class','');},ev[1]);
 }
-function setDrone(on){try{if(on&&!drone&&actx){const g=actx.createGain();g.gain.value=.018;g.connect(actx.destination);drone={g,o:[41,43.5,82.3].map(f=>{const o=actx.createOscillator();o.type='sawtooth';o.frequency.value=f;const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=160;o.connect(lp);lp.connect(g);o.start();return o})}}else if(!on&&drone){drone.o.forEach(o=>o.stop());drone=null}}catch(e){drone=null}}
+// Low, non-musical ventilation and electrical hum; ring tones use the original beep().
+function setDrone(on){
+  try{
+    if(on&&!drone&&actx){
+      const g=actx.createGain();g.gain.value=0;g.connect(actx.destination);
+      const buf=actx.createBuffer(1,actx.sampleRate*8,actx.sampleRate),data=buf.getChannelData(0);
+      let last=0;for(let i=0;i<data.length;i++){last=(last+.055*(Math.random()*2-1))/1.055;data[i]=last*3}
+      const fan=actx.createBufferSource(),lp=actx.createBiquadFilter(),fg=actx.createGain();
+      fan.buffer=buf;fan.loop=true;lp.type='lowpass';lp.frequency.value=480;fg.gain.value=.18;
+      fan.connect(lp);lp.connect(fg);fg.connect(g);fan.start();
+      const hums=[60,120].map((f,i)=>{const o=actx.createOscillator(),a=actx.createGain();o.type='sine';o.frequency.value=f;a.gain.value=i?.012:.035;o.connect(a);a.connect(g);o.start();return o});
+      drone={g,o:[fan,...hums]};g.gain.setTargetAtTime(.62,actx.currentTime,.35);
+    }else if(!on&&drone){
+      const old=drone;drone=null;old.g.gain.setTargetAtTime(0,actx.currentTime,.06);
+      old.o.forEach(o=>o.stop(actx.currentTime+.3));setTimeout(()=>old.g.disconnect(),400);
+    }
+  }catch(e){drone=null}
+}
+function roomAmbience(now){
+  if(!sound||!drone||S.done)return;
+  const inRoom=!S.busy&&!S.queue.length;
+  const target=inRoom?.62:.27;
+  // Occasional brief loss of the ventilation sound accompanies the existing light event.
+  const silent=inRoom&&$('roomSvg').classList.contains('ev-flick');
+  const level=silent?.025:target;
+  if(drone.level!==level){drone.level=level;drone.g.gain.setTargetAtTime(level,actx.currentTime,.18)}
+  if(inRoom&&now-clockAt>1000){clockAt=now;noise(.045,.019,2200,'bandpass',0,2)}
+}
 function tick(){
   if(!S||S.paused||S.modal||S.done)return;
   const dt=.15*S.speed;S.t+=dt;
@@ -1088,7 +1208,7 @@ function tick(){
     x.fresh=true;if(x.c.code)S.queue.unshift(x);else S.queue.push(x);beep(x.c.code)}
   for(let i=S.missed.length-1;i>=0;i--)if(S.missed[i].show<=S.t){const m=S.missed.splice(i,1)[0],x=m.x;x.fresh=true;x[m.k||'miss']=true;S.queue.push(x);beep(false)}
   addFat(S.busy>0?dt*.2:S.queue.length?dt*.15:-dt*.12);
-  const now=Date.now();if(!S.busy&&!S.queue.length&&now>evAt){evAt=now+7000+Math.random()*9000;roomEvent()}
+  const now=Date.now();roomAmbience(now);if(!S.busy&&!S.queue.length&&now>evAt){evAt=now+7000+Math.random()*9000;roomEvent()}
   if((lvl()===2||S.queue.some(x=>S.t-x.at>=20))&&now-beatAt>900){beatAt=now;tone(52,.18,.09);tone(46,.2,.07,'sine',.16)}
   const ci=S.queue.findIndex(x=>x.c.code);
   if(ci>=0){render();openCall(ci);return}
@@ -1105,7 +1225,13 @@ function render(){
   $('mTrust').textContent=tr+'　'+['薄い','ふつう','厚い'][tl()];$('bTrust').style.width=tr+'%';
   const lv=lvl();$('mFat').textContent=['平気','眠い','限界'][lv];$('bFat').style.width=Math.round(S.fat)+'%';document.body.classList.toggle('t1',lv===1);document.body.classList.toggle('t2',lv===2);
   $('phsWrap').classList.toggle('ring',S.queue.length>0);
-  const inW=S.busy>0,nap=!inW&&!S.queue.length;$('ward').hidden=!inW;$('room').hidden=!nap;$('phsBody').hidden=inW||nap;
+  const busy=S.busy>0,inW=busy&&S.busyScene!=='phone',nap=!busy&&!S.queue.length;$('ward').hidden=!inW;$('room').hidden=inW;$('phsBody').hidden=busy||nap;
+  const wrap=$('phsWrap'),phase=S.t<1440?'early':S.t<1560?'midnight':S.t<1740?'late':'dawn';
+  wrap.dataset.phase=phase;wrap.dataset.away=String(busy);
+  $('roomState').textContent=busy?'電話対応・記録中':nap?'仮眠中':'着信中';
+  if(busy&&!inW)$('rFat').textContent='あと'+Math.ceil(S.busy)+'分';
+  $('roomHour').setAttribute('transform','rotate('+((S.t%720)/2)+' 572 180)');
+  $('roomMinute').setAttribute('transform','rotate('+((S.t%60)*6)+' 572 180)');
   if(nap)$('rFat').textContent=S.fat<1?'眠気なし':'眠気 '+Math.round(S.fat)+'%　回復中';
   if(inW){$('wName').textContent=S.busyAt;$('wLeft').textContent='あと'+Math.ceil(S.busy)+'分';const h=$('wHold');h.classList.toggle('on',S.queue.length>0);h.textContent=S.queue.length?`PHSが鳴っています　保留${S.queue.length}件`:'PHSは静かです'}
   const nn=NIGHTS[S.ni];let l;
@@ -1180,11 +1306,12 @@ function followUp(j){
 function hang(){
   const {c,o,dur}=cur;
   $('ovCall').hidden=true;S.modal=false;
+  S.busyScene=o[1]==='go'||(c.code&&S.busy>0&&S.busyScene==='ward')?'ward':'phone';
   S.busy=(c.code?S.busy:0)+dur;S.busyAt=c.w;cur=null;render();
 }
 
 function finish(){
-  S.done=true;document.body.classList.remove('t1','t2');[523,659,784,1047].forEach((f,i)=>tone(f,.5,.07,'triangle',i*.28));
+  S.done=true;setDrone(false);document.body.classList.remove('t1','t2');[523,659,784,1047].forEach((f,i)=>tone(f,.5,.07,'triangle',i*.28));
   S.queue.forEach(x=>{const p=x.c.lv<=2?-4:x.c.lv===3?-2:0;S.safety+=p;S.log.push({at:x.at,c:x.c,o:null,s:p,late:false,vl:'未対応',vc:'vx',fu:[]})});
   S.queue=[];
   const max=S.log.reduce((a,r)=>a+3+2*(r.c.f?r.c.f.length:0),0);
@@ -1207,7 +1334,7 @@ function finish(){
   $('bSel').onclick=()=>{$('ovEnd').hidden=true;showStart()};
 }
 
-function begin(ni){newNight(ni);S.paused=true;evAt=Date.now()+6000;$('roomCap').textContent='当直室。廊下の明かりだけが漏れてくる';render();setDrone(sound);const e=$('intro');e.innerHTML=`<b>22:00</b><span>${NIGHTS[ni].t}　${NIGHTS[ni].s}</span>`;e.hidden=false;setTimeout(()=>{e.hidden=true;S.paused=false;render()},1800)}
+function begin(ni){newNight(ni);S.paused=true;evAt=Date.now()+6000;$('roomSvg').setAttribute('class','');$('roomCap').textContent='当直室。廊下の明かりだけが漏れてくる';render();setDrone(sound);const e=$('intro');e.innerHTML=`<b>22:00</b><span>${NIGHTS[ni].t}　${NIGHTS[ni].s}</span>`;e.hidden=false;setTimeout(()=>{e.hidden=true;S.paused=false;render()},1800)}
 function showStart(){
   $('startCard').innerHTML=`<h2 id="stTitle">Five Nights at Hospital</h2><p class="who">22時から朝6時まで、ひとりで当直です。病棟からPHSが鳴り続けます。</p><ul class="rules"><li>かかってきたコールは「折り返し待ち」に並びます。<b>どれから折り返すか</b>を選んでください。</li><li>電話で指示すれば数分で終わります。<b>診に行くと15〜25分かかり</b>、その間はほかのコールに出られません。</li><li>急ぐ患者さんを待たせると悪化します。急がないコールは後回しでかまいません。</li><li>適切に動けたコールでは、抗菌薬の選択や血液ガスの評価などの<b>つづきの問題</b>が出ます。</li><li>起きている時間が長いと<b>眠気</b>がたまり、報告の文字がかすんだり、着信に気づくのが遅れたりします。コールがない間は仮眠で回復します。</li><li><b>看護師の信頼</b>は、診に行くと上がり、危ない指示や対応の遅れ、朝に回すことで下がります。厚いと看護師が先回りして準備してくれて診察が5分早く終わり、急ぐコールに「急ぎです」と添えてくれます。薄いと遠慮されて、連絡が5分遅れます。次の夜にも半分引き継がれます。</li><li>朝6時に、患者の安全の得点率が<b>成功ライン</b>を越えていれば成功です。ラインは夜ごとに違い、後の夜ほど低くなります。</li><li>迷ったら上級医に相談できます（一晩に3回まで。看護師の信頼が少し下がります）。</li></ul><div class="nights">${NIGHTS.map((n,i)=>n.extra&&i>=prog.un?'':`<button class="nb" data-n="${i}" ${i<prog.un?'':'disabled'}><b>${n.t}</b><span>${n.s}</span>${i<prog.un?`${prog.best[i]?`<em>${prog.best[i]==='C'?'失敗':'成功　ランク '+prog.best[i]}</em>`:''}`:'<span>前の夜に成功すると選べます</span>'}</button>`).join('')}</div><p class="who">5夜を通して同じコールは出ません。症例はすべて架空です。</p><div class="row"><button class="btn" id="bReset">最初からやり直す（コールを配り直す）</button></div>`;
   $('startCard').insertAdjacentHTML('beforeend','<p style="margin:14px 0 0;font-size:12px;opacity:.7;text-align:center">学習用のゲームです。実際の診療は、施設の方針と最新のガイドラインに従ってください。'+(/github\.io$/.test(location.hostname)?'<br><a href="/" style="color:inherit">カシオレ工房へ戻る</a>':'')+'</p>');
@@ -1221,12 +1348,12 @@ function showStart(){
 }
 
 let keybuf='',eggAt=0;
-$('phsBody').querySelector('.keys').addEventListener('click',e=>{const k=e.target.closest('span');if(!k)return;const d=k.textContent;tone({'＊':941,'＃':1477}[d]||(697+(+d%4)*70),.12,.03,'sine');keybuf=(keybuf+d).slice(-5);if(keybuf==='1231＃'&&prog.un<NIGHTS.length){prog.un=NIGHTS.length;save();eggAt=Date.now()+6000;[0,.2,.4,.7].forEach((w,i)=>tone([392,330,262,196][i],.5,.05,'triangle',w));render()}});
+$('phsBody').querySelector('.keys').addEventListener('click',e=>{const k=e.target.closest('button');if(!k)return;const d=k.textContent;tone({'＊':941,'＃':1477}[d]||(697+(+d%4)*70),.12,.03,'sine');keybuf=(keybuf+d).slice(-5);if(keybuf==='1231＃'&&prog.un<NIGHTS.length){prog.un=NIGHTS.length;save();eggAt=Date.now()+6000;[0,.2,.4,.7].forEach((w,i)=>tone([392,330,262,196][i],.5,.05,'triangle',w));render()}});
 $('queue').addEventListener('click',e=>{const b=e.target.closest('.call');if(b)openCall(+b.dataset.i)});
-$('bPause').onclick=()=>{S.paused=!S.paused;render()};
+$('bPause').onclick=()=>{S.paused=!S.paused;setDrone(sound&&!S.paused&&!S.done);render()};
 $('bSpeed').onclick=()=>{S.speed=S.speed===1?2:S.speed===2?4:1;render()};
 let quitAt=0;$('bQuit').onclick=()=>{if(!S||S.done)return;if(Date.now()>quitAt){quitAt=Date.now()+3000;$('bQuit').textContent='もう一度押すとやめる';setTimeout(()=>{$('bQuit').textContent='やめる'},3000);return}quitAt=0;$('bQuit').textContent='やめる';S.done=true;setDrone(false);document.body.classList.remove('t1','t2');$('ovCall').hidden=true;showStart()};
-$('bSound').onclick=()=>{sound=!sound;setDrone(sound&&!!S&&!S.done);$('bSound').textContent='音 '+(sound?'オン':'オフ');$('bSound').classList.toggle('on',!sound)};
+$('bSound').onclick=()=>{sound=!sound;setDrone(sound&&!!S&&!S.done&&!S.paused);$('bSound').textContent='音 '+(sound?'オン':'オフ');$('bSound').classList.toggle('on',!sound)};
 newNight(0);S.paused=true;render();showStart();
 }
 </script>
