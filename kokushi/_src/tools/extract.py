@@ -411,7 +411,7 @@ def figures(blk):
             tx = l['tx'].replace('\u3000', ' ')
             if re.match(r'\s*No\.', tx):
                 labels.append({'y': l['bbox'][K], 'no': re.sub(r'\s+', ' ', re.sub(r'[（(\x10-\x1f]\s*[A-F]\s*問題.*$', '', tx)).strip()})
-            m = re.search(r'[（(\x10-\x1f]\s*[A-F]\s*問題\s*([\d、～]+)\s*[）)\x10-\x1f]', tx.replace(' ', ''))  # 第115回などは括弧が制御文字になっている
+            m = re.search(r'[（(\x10-\x1f]\s*[A-F]\s*問題\s*([\d、～〜]+)\s*[）)\x10-\x1f]', tx.replace(' ', ''))  # 第115回などは括弧が制御文字になっている
             if m:
                 for lab in labels[::-1]:
                     if abs(lab['y'] - l['bbox'][K]) < 6 and 'q' not in lab:
@@ -455,6 +455,7 @@ def figures(blk):
             im.save(os.path.join(OUT, 'fig', fn), quality=78, optimize=True, progressive=True)
             nums = []
             for part in lab['q'].split('、'):
+                part = part.replace('〜', '～')
                 if '～' in part:
                     a, b = part.split('～'); nums += list(range(int(a), int(b) + 1))
                 else:
