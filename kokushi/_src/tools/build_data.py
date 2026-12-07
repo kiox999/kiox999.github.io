@@ -48,6 +48,16 @@ for KAI in KAIS:
             content[o['id']] = o
     # Trick mode 用の差し替え選択肢：trick*.tsv に「問題番号 TAB 記号 TAB +か- TAB 文 TAB 理由」
     trick = {}
+    # 簡易書式 trick*.txt：「A12 c- 差し替える文 | 理由」（+は正答肢を別の正しい文に、-は誤答肢を別の誤りに）
+    for fn in sorted(glob.glob(os.path.join(CONTENT, 'trick*.txt'))):
+        for ln, line in enumerate(open(fn, encoding='utf8'), 1):
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            m = re.match(r'^([A-F]\d+)\s+([a-j])([+-])\s+(.+?)\s*(?:\|\s*(.*))?$', line)
+            if not m:
+                raise SystemExit('%s:%d 書式の誤り: %s' % (fn, ln, line))
+            trick.setdefault(m.group(1), []).append({'l': m.group(2), 's': m.group(3), 't': m.group(4), 'w': (m.group(5) or '').strip()})
     for fn in sorted(glob.glob(os.path.join(CONTENT, 'trick*.tsv'))):
         for ln, line in enumerate(open(fn, encoding='utf8'), 1):
             line = line.rstrip('\n')

@@ -2604,7 +2604,7 @@ function choiceText(q, oi, s){ var tk = trickOf(q, s); return (tk && tk.oi === o
 function trickCard(q, s, toDisp){
   var tk = trickOf(q, s); if(!tk) return '';
   return '<div class="trickcard"><div class="trickhd">Trick：'+toDisp([tk.l])+' を差し替えていました</div>'
-       + '<div class="trickrow"><span class="tricklab">出題した文</span>'+esc(tk.t)+'<span class="trickok">'+(tk.ok?'正しい':'誤り')+'</span></div>'
+       + '<div class="trickrow"><span class="tricklab">出題した文</span>'+esc(tk.t)+'<span class="trickok">'+(tk.ok?'正答の選択肢':'正答ではない選択肢')+'</span></div>'
        + '<div class="trickrow"><span class="tricklab">元の選択肢</span>'+esc(q.choices[tk.oi])+'</div>'
        + (tk.w ? '<div class="trickwhy">'+esc(tk.w)+'</div>' : '') + '</div>';
 }
@@ -6207,7 +6207,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "9fce99de6c90";
+<script>window.BOARD_BUILD = "5cb8f34838ba";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 </script>
 <script>

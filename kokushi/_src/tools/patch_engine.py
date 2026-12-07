@@ -324,7 +324,7 @@ function choiceText(q, oi, s){ var tk = trickOf(q, s); return (tk && tk.oi === o
 function trickCard(q, s, toDisp){
   var tk = trickOf(q, s); if(!tk) return '';
   return '<div class="trickcard"><div class="trickhd">Trick：'+toDisp([tk.l])+' を差し替えていました</div>'
-       + '<div class="trickrow"><span class="tricklab">出題した文</span>'+esc(tk.t)+'<span class="trickok">'+(tk.ok?'正しい':'誤り')+'</span></div>'
+       + '<div class="trickrow"><span class="tricklab">出題した文</span>'+esc(tk.t)+'<span class="trickok">'+(tk.ok?'正答の選択肢':'正答ではない選択肢')+'</span></div>'
        + '<div class="trickrow"><span class="tricklab">元の選択肢</span>'+esc(q.choices[tk.oi])+'</div>'
        + (tk.w ? '<div class="trickwhy">'+esc(tk.w)+'</div>' : '') + '</div>';
 }
