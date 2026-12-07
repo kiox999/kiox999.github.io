@@ -14,7 +14,7 @@
    `{"id":"A1","c":"分野","d":"easy|medium|hard","p":"暗記ポイント","x":"解説","n":{"a":"…",…,"e":"…"},"qa":[…]}`
    一問一答は○×（`{"t":"ox","q":"…","e":"…","a":true}`）と2択（`{"t":"ab","q":"…","A":"…","B":"…","a":"A","e":"…"}`）。
    計算問題は `n` を空にして `qa` なし。
-4. データを作る：`python3 -I _src/tools/build_data.py <作業用フォルダ> _src/content . 120 119`
+4. データを作る：`python3 -I _src/tools/build_data.py <作業用フォルダ> _src/content . 120 119 118`
    （問題IDは第120回が101〜675、ほかの回は回×1000＋番号。一問一答のIDは問題ID×10＋番号）
 5. `_src/tools/patch_engine.py` の `SUBJECTS` の説明文（kicker・desc・total）を直す
 6. エンジンを作り直す：`python3 -I _src/tools/patch_engine.py <senmoniのindex.html> index.html`
