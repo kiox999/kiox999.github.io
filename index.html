@@ -90,7 +90,13 @@ a{color:inherit}
 .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .foot h2{font:700 18px "Zen Kaku Gothic New",sans-serif;color:var(--ink);margin-bottom:8px}
 .foot ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.foot time{font-variant-numeric:tabular-nums;margin-inline-end:10px;white-space:nowrap}
+.foot li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;line-height:1.6}
+.foot time{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;padding-top:2px}
+.foot details{margin-top:10px}
+.foot summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink)}
+.foot summary::before{content:'▸';margin-right:8px}.foot details[open] summary::before{content:'▾'}
+.foot details ol{max-height:320px;overflow-y:auto;padding-right:6px}
+@media(max-width:480px){.foot li{grid-template-columns:1fr}}
 @media(max-width:700px){.foot .wrap{grid-template-columns:1fr}}
 </style>
 <footer class="foot">
@@ -102,6 +108,7 @@ a{color:inherit}
     <section>
       <h2>更新履歴</h2>
       <ol id="log"></ol>
+      <details id="logmore" hidden><summary></summary><ol></ol></details>
     </section>
   </div>
 </footer>
@@ -230,7 +237,11 @@ function card(w){
     </div></a>`;
 }
 shelves.innerHTML=WORKS.length?`<div class="board">${WORKS.map(card).join('')}</div>`:`<div class="empty">まだ作品がありません。</div>`;
-document.getElementById('log').innerHTML=LOG.map(l=>`<li><time datetime="${esc(l.date)}">${esc(jp(l.date))}</time>${esc(l.text)}</li>`).join('');
+{const li=l=>`<li><time datetime="${esc(l.date)}">${esc(jp(l.date))}</time><span>${esc(l.text)}</span></li>`;
+const SHOW=3,log=document.getElementById('log');
+log.innerHTML=LOG.slice(0,SHOW).map(li).join('');
+const more=document.getElementById('logmore');
+if(LOG.length>SHOW){more.hidden=false;more.querySelector('summary').textContent=`過去の更新をすべて見る（ほか${LOG.length-SHOW}件）`;more.querySelector('ol').innerHTML=LOG.slice(SHOW).map(li).join('')}}
 }
 </script>
 </body>
