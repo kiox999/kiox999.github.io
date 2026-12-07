@@ -14,6 +14,15 @@ HISSHU = {'B', 'E'}  # 第116回以降、必修はBとEブロック
 
 SUB = str.maketrans('0123456789+-－＋=()', '₀₁₂₃₄₅₆₇₈₉₊₋₋₊₌₍₎')
 SUP = str.maketrans('0123456789+-－＋=()', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁺⁼⁽⁾')
+_MEC = {}
+def mec_diff(cdir, kai, qid):
+    """本番の正答率（content/<回>/rates.json）があれば難易度をそれで決める。80%以上=easy、50%未満=hard"""
+    if kai not in _MEC:
+        f = os.path.join(cdir, str(kai), 'rates.json')
+        _MEC[kai] = json.load(open(f, encoding='utf8')) if os.path.exists(f) else {}
+    r = _MEC[kai].get(qid)
+    if r is None: return None
+    return 'easy' if r >= 80 else ('hard' if r < 50 else 'medium')
 def uni(t):
     if t is None:
         return t
@@ -96,7 +105,7 @@ for KAI in KAIS:
         corr = r['answer'] if isinstance(r['answer'], list) else [r['answer']]
         q = {'id': num, 'kai': kai, 'lab': '%s%s%d' % (KAI, blk, no), 'blk': blk, 'no': no,
              'category': c.get('c', '医学総論'), 'qtype': 'clinical' if clinical else 'general',
-             'difficulty': c.get('d', 'medium'), 'stem': stem,
+             'difficulty': mec_diff(CROOT, kai, qid) or c.get('d', 'medium'), 'stem': stem,
              'choices': [CTAIL.sub('', uni(x)) for x in r.get('choices') or []],
              'correct': corr,
              'image': None,
