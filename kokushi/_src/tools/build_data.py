@@ -28,6 +28,16 @@ def uni(t):
     return t
 
 qs, qa_all = [], []
+PSEP = ' ―― '
+# 2列の組合せ問題で、文字の列の区切りが自動では分からない回のための手書きの対応表（content/<回>/pairs.txt）
+PAIRS = {}
+for KAI in KAIS:
+    fn = os.path.join(CROOT, KAI, 'pairs.txt')
+    if os.path.exists(fn):
+        for line in open(fn, encoding='utf8'):
+            if ':' not in line: continue
+            i, _, v = line.partition(':')
+            PAIRS.setdefault(KAI, {})[i.strip()] = [[y.strip() for y in x.split('|')] for x in v.split('//')]
 BI = 'ABCDEF'
 CTAIL = re.compile(r'\s*No\.\s*\d+[Ａ-ＺA-Z①-⑨～、，,\s]*$')  # 最後の選択肢の後ろに付く別冊番号の見出し
 TAIL = re.compile(r'\s*別\s*冊\s*No\.\s*\d+[\sＡ-ＥA-E、，,]*$')
@@ -103,7 +113,16 @@ for KAI in KAIS:
             q['calc'] = uni(r['calc']); q['choices'] = []
         if r.get('alt'):
             q['alt'] = r['alt']
-        if r.get('tbl'):
+        # 「A と B の組合せ」で2列の表だけの問題は、画像にせず「A ―― B」の文字の選択肢にする
+        pairs = PAIRS.get(KAI, {}).get(qid)
+        if r.get('tbl') and not pairs and re.search('組合せ|組み合わせ|combination', stem):
+            sp = [re.split(r'\s{2,}', re.sub(r'<[^>]+>', '', x).strip()) for x in (r.get('choices') or [])]
+            if sp and all(len(x) == 2 for x in sp):
+                pairs = sp
+        if r.get('tbl') and pairs:
+            assert len(pairs) == len(q['choices']), (KAI, qid, 'pairs')
+            q['choices'] = [uni(a) + PSEP + uni(b) for a, b in pairs]
+        elif r.get('tbl'):
             q['tbl'] = sid + '/' + r['tbl']
         if r.get('figs'):
             q['figs'] = [dict(f, src=sid + '/' + f['src']) for f in r['figs']]
@@ -114,6 +133,10 @@ for KAI in KAIS:
                 L = 'abcdefghij'.index(t['l'])
                 assert L < len(q['choices']), (KAI, qid, t)
                 assert (t['l'] in corr) == (t['s'] == '+'), (KAI, qid, '正答肢は+、誤答肢は-', t)
+            if pairs:
+                for t in trick[qid]:
+                    sp = re.split(r'\s{2,}', t['t'].strip())
+                    if len(sp) == 2: t['t'] = sp[0] + PSEP + sp[1]
             q['trick'] = trick[qid]
         assert q['category'] in CATS, (KAI, qid, q['category'])
         if c.get('n'):
