@@ -399,11 +399,19 @@ def figures(blk):
         rot = any(re.match(r'\s*No\.', ''.join(s['text'] for s in l['spans'])) and round(l['dir'][1]) == -1 for l in lines)
         K = 0 if rot else 1
         labels = []
-        for l in lines:
-            tx = ''.join(s['text'] for s in l['spans']).replace('\u3000', ' ')
+        # 同じ行にある文字のかたまり（「No.」「1」「（B 問題8）」が別々になっている回がある）をつなげる
+        merged = []
+        for l in sorted(lines, key=lambda l: (round(l['bbox'][K]), -l['bbox'][1] if rot else l['bbox'][0])):
+            tx = ''.join(s['text'] for s in l['spans'])
+            if merged and abs(merged[-1]['bbox'][K] - l['bbox'][K]) < 4:
+                merged[-1]['tx'] += ' ' + tx
+            else:
+                merged.append({'bbox': l['bbox'], 'tx': tx})
+        for l in merged:
+            tx = l['tx'].replace('\u3000', ' ')
             if re.match(r'\s*No\.', tx):
-                labels.append({'y': l['bbox'][K], 'no': re.sub(r'\s+', ' ', tx).strip()})
-            m = re.search(r'（\s*[A-F]\s*問題\s*([\d、～]+)\s*）', tx.replace(' ', ''))
+                labels.append({'y': l['bbox'][K], 'no': re.sub(r'\s+', ' ', re.sub(r'[（(\x10-\x1f]\s*[A-F]\s*問題.*$', '', tx)).strip()})
+            m = re.search(r'[（(\x10-\x1f]\s*[A-F]\s*問題\s*([\d、～]+)\s*[）)\x10-\x1f]', tx.replace(' ', ''))  # 第115回などは括弧が制御文字になっている
             if m:
                 for lab in labels[::-1]:
                     if abs(lab['y'] - l['bbox'][K]) < 6 and 'q' not in lab:

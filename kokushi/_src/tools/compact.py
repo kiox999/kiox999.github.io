@@ -5,6 +5,7 @@
   @A1|分野|easy|medium|hard
   p: 暗記ポイント
   x: 解説
+  old: 出題当時と今とで制度・統計・ガイドラインが変わり、正答が今の医療と食い違うときの注意書き
   a: 選択肢aの理由   （b: c: … も同様。計算問題は省く）
   o+: 正しい文 || 補足          （○の一問一答）
   o-: 誤った文 || 補足          （×の一問一答）
@@ -25,7 +26,7 @@ for ln, line in enumerate(open(src, encoding='utf8'), 1):
     k, _, v = line.partition(':')
     k = k.strip(); v = v.strip()
     assert cur is not None and v, (ln, line)
-    if k in ('p', 'x'):
+    if k in ('p', 'x', 'old'):
         cur[k] = v
     elif len(k) == 1 and k in 'abcdefghi':
         cur['n'][k] = v

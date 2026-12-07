@@ -93,6 +93,8 @@ for KAI in KAIS:
              'explanation': c.get('p', '解説を準備中です。'),
              'notes': c.get('n', {}),
              'exl': c.get('x', '')}
+        if c.get('old'):
+            q['old'] = c['old']
         if blk in HISSHU:
             q['hisshu'] = 1
         if case:

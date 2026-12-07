@@ -950,6 +950,8 @@ details.shop summary .skprev{width:26px;height:20px;border-radius:6px;display:fl
 .lvlegend{display:flex;flex-direction:column;gap:3px;margin:0 2px 8px;font:400 12px/1.5 var(--sans);color:var(--soft)}
 .lvlegend span{display:flex;align-items:center;gap:6px}.lvlegend .enlv{margin-left:0;width:18px;height:18px;font-size:10px}
 .lvrow{margin-bottom:10px}
+.oldcard{background:#fff7e6;border-color:#f0c36d}.oldcard .tag{color:#9a6700}
+[data-theme=dark] .oldcard{background:#3a2e14;border-color:#7a5a1a}[data-theme=dark] .oldcard .tag{color:#f0c36d}
 .enmeta{display:none;align-items:center;gap:6px;margin:-4px 0 14px;font:600 12.5px var(--sans);color:var(--soft)}
 .enmeta .enlv{margin-left:0}.enmeta .encat{margin-left:8px}
 .enidxlab{font:700 11.5px var(--sans);color:var(--soft);margin:2px 2px 6px;letter-spacing:.04em}
@@ -1434,7 +1436,7 @@ footer.tabs button{font-size:11px}
       <div class="kicker" id="hKicker"></div>
       <div id="hTitle" style="font:700 15px var(--sans);margin-top:3px"></div>
     </div>
-    <button class="iconbtn subjbtn" id="subjBtn" type="button" title="トップの画面に戻る">トップ</button>
+    <button class="iconbtn subjbtn" id="subjBtn" type="button" title="カシオレ工房のトップへ">工房</button>
   </header>
   <main id="main"></main>
   <footer class="tabs" id="tabs">
@@ -2080,6 +2082,9 @@ function splitPoint(t){
   if(i<0||i>=t.length-1) return [t,''];
   if(i<30){ var j=t.indexOf('。',i+1); if(j>0&&j<120&&j<t.length-1) i=j; else if(j<0||j>=t.length-1) return [t,'']; }
   return [t.slice(0,i+1), t.slice(i+1)];
+}
+function oldCard(q){
+  return q && q.old ? '<div class="pointcard oldcard"><div class="tag">現在の医療との違い</div><p>'+esc(q.old)+'</p></div>' : '';
 }
 function pointCard(t, more){
   var sp=more ? [t, more] : splitPoint(t);
@@ -3204,7 +3209,7 @@ function renderExamReview(){
       h += '<div class="'+cls+'"><span class="head"><span class="mk">'+LS[j]+'</span><span class="tx">'+esc(q.choices[oi])+(isKinki(q,Lt)?'<span class="kinki">禁忌</span>':'')+'</span></span>'
          + (q.notes && q.notes[Lt] ? '<span class="cnote">'+esc(q.notes[Lt])+'</span>' : '') + '</div>';
     });
-    h += pointCard(q.explanation, q.exl);
+    h += oldCard(q) + pointCard(q.explanation, q.exl);
     if(q.deepdive) h += '<details class="deep"><summary>関連知識を読む ＋</summary>'+deepOwnHtml(q)+formatDeepdive(q.deepdive)+'</details>';
     h += chkLine(q);
     h += saveBtn('q', q.id, 'data-rvmark="'+q.id+'"');
@@ -4449,19 +4454,9 @@ var TUTORIAL = [
     b:'貯めたXPで認定試験を受けられます。5級から十段まであり、'
      +'段位が上がるほど問題数が増え、合格ラインと複数解答の割合が高くなります。'
      +'初段からは、複数解答の問題で「いくつ選ぶか」が表示されなくなります。' },
-  { tab:'home', sel:'#subjBtn', t:'トップに戻る',
-    b:'「トップ」を押すと、最初の画面に戻ります。解く回は、演習の画面の絞り込みで選べます。'
-     +'スマホでは、画面の左端からのスワイプ（戻る操作）でも1つ前の画面に戻れます。' },
-  { tab:'hub', sel:'#hubCards', t:'トップの画面',
-    b:'アプリを開くと最初に出る画面です。カードを押すと演習に入ります。'
-     +'回はひとつにまとめてあり、回・ブロック・必修／総論／各論・一般／臨床・画像で絞り込めます。' },
-  { tab:'hub', sel:'#hubXenc', t:'薬剤を調べる',
-    b:'解説に出てくる薬剤をまとめて調べられます。' },
-  { tab:'hub', sel:'#hubFolds', t:'1日の目標',
-    b:'見出しを押すと開きます。1日の目標と、1日の切り替え時刻を決められます。' },
-  { tab:'hub', sel:'#syncMount', t:'お問い合わせ',
-    b:'学習の記録はこの端末の中に保存されます。'
-     +'下の「お問い合わせ」からは、不具合や解説の誤りを報告できます。' },
+  { tab:'home', sel:'#subjBtn', t:'カシオレ工房へ',
+    b:'右上の「工房」を押すと、カシオレ工房のトップに移ります。解く回は、演習の画面の絞り込みで選べます。'
+     +'スマホでは、画面の左端からのスワイプ（戻る操作）でも1つ前の画面に戻れます。不具合や解説の誤りは、設定タブの「お問い合わせ」から報告できます。' },
   { tab:'home', sel:null, t:'準備ができました',
     b:'この案内は、設定タブの「使い方を見る」からいつでも見直せます。'
      +'それでは、始めましょう。' }
@@ -5449,7 +5444,7 @@ function renderQuiz(){
 
   if(s.revealed){
     h += trickCard(q, s, toDisp);
-    h += pointCard(q.explanation, q.exl);
+    h += oldCard(q) + pointCard(q.explanation, q.exl);
     if(q.deepdive && !s.tut) h += '<details class="deep"><summary>関連知識を読む ＋</summary>'+deepOwnHtml(q)+formatDeepdive(q.deepdive)+'</details>';
     /* 正解した問題でも「自信がなかった」ものを後で見返せるようにする */
     h += chkLine(q);
@@ -6043,6 +6038,7 @@ function renderSettings(){
      + '<p><b>内容の正確性について。</b>作成にあたっては正確を期していますが、内容の完全性・最新性を保証するものではありません。ガイドラインや診療報酬・法制度は改訂されることがあります。誤りに気づいたときは、解説の下にある「誤りを報告する」からお知らせください。</p>'
      + '<p><b>データの取り扱い。</b>学習履歴・成績・メモは、お使いの端末に保存されます。クラウド同期を使う場合は、学習データがログインしたGoogleアカウントにひもづけてクラウド（Google Firebase）にも保存され、各問題に初めて答えたときの正誤が、誰の回答かわからない形で問題ごとの正答率の集計に使われます（メモの写真は同期されません）。クラウドのデータは「クラウド同期」の画面から削除できます。お問い合わせフォームに入力した内容は作成者に送信されます。アプリの削除や「学習データを消去」を行うと、端末内のデータは失われます。</p>'
      + '<p><b>免責。</b>本アプリの利用または利用できなかったことにより生じたいかなる損害についても、作成者は責任を負いません。ご利用をもって本内容に同意いただいたものとみなします。</p>'
+     + '<p><b>出典。</b>問題・正答・画像は、厚生労働省ホームページ「医師国家試験問題および正答について」によります（別冊の画像は、厚生労働省の掲載にあたり一部非公表・加工されています）。解説と一問一答はカシオレ侍の作成です。</p>'
      + '<p>詳しくは <a href="terms.html">利用規約</a> と <a href="privacy.html">プライバシーポリシー</a> をご覧ください。</p>'
      + '</div></div></details>';
 
@@ -6233,7 +6229,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "58ae1dc56d11";
+<script>window.BOARD_BUILD = "0ae58f0e2261";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
@@ -6484,11 +6480,7 @@ document.getElementById('hubCards').addEventListener('click', function(e){
   /* エンジンは1ページ1科目で動かすため、選び直しは再読み込みで切り替える */
   location.reload();
 });
-document.getElementById('subjBtn').addEventListener('click', function(){
-  try{ localStorage.removeItem(SKEY); }catch(err){}
-  if(location.search){ location.replace(location.pathname); return; }
-  location.reload();
-});
+document.getElementById('subjBtn').addEventListener('click', function(){ location.href = 'https://kiox999.github.io/'; });
 /* ---------- 全科目の事典検索 ---------- */
 var XE = { items:null, loading:false, q:'', subj:'', open:null, limit:150, gy:'', ini:'', ini2:'' };
 /* 科目の代わりに使う「薬剤」「略語・検査値」の区分 */
@@ -6744,6 +6736,7 @@ if(XQ){
 var q = /[?&]s=([a-z]+)/.exec(location.search);
 var want = q ? q[1] : null;
 if(!want){ try{ want = localStorage.getItem(SKEY); }catch(e){} }
+if(!want || !byId(want)) want = SUBJECTS[0].id;   /* 科目が1つなので選択画面を出さない */
 function boot(){
   if(want && byId(want)){ try{ localStorage.setItem(SKEY, want); }catch(e){} loadSubject(want); }
   else renderHub();
@@ -6782,7 +6775,7 @@ if(syncedBefore && window.BoardSyncGate) window.BoardSyncGate(2500).then(boot, b
     if(shown('xenc')){ b = document.getElementById('xback'); if(b) b.click(); return; }
     if(shown('app')){
       if(typeof window.BOARD_BACK === 'function' && window.BOARD_BACK()) return;
-      b = document.getElementById('subjBtn'); if(b) b.click();   /* 科目のホーム → 科目選択 */
+      /* ホームより前の画面はない（科目選択の画面は使わない） */
     }
     /* 科目選択の画面では、戻る先がないので何もしない */
   }
@@ -6922,7 +6915,7 @@ if(syncedBefore && window.BoardSyncGate) window.BoardSyncGate(2500).then(boot, b
   }
   /* 左メニューに「ほかの科目」を足す */
   (function(){
-    var tabs = document.getElementById('tabs'); if(!tabs || !window.BOARD_SUBJECTS) return;
+    var tabs = document.getElementById('tabs'); if(!tabs || !window.BOARD_SUBJECTS || window.BOARD_SUBJECTS.length < 2) return;
     var SUBJECTS = window.BOARD_SUBJECTS, SKEY = window.BOARD_SKEY;
     var cur = null; try{ cur = localStorage.getItem(SKEY); }catch(e){}
     var h = '<div class="pcsubjhd">ほかの科目</div>';

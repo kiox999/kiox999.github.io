@@ -457,5 +457,41 @@ rep(".lvrow{margin-bottom:10px}", """.lvrow{margin-bottom:10px}
 rep("""  #studyResults .encard.open>.enbody>*{max-width:1040px}""", """  #studyResults .encard.open>.enbody>*{max-width:1040px}
   #studyResults .encard.open>.enbody>.enmeta,#xenc .encard.open>.enbody>.enmeta{display:flex}""")
 
+# 古い回の問題で、出題当時と今とで正答が食い違うものに注意書きを出す（q.old）
+rep("function pointCard(t, more){", """function oldCard(q){
+  return q && q.old ? '<div class="pointcard oldcard"><div class="tag">現在の医療との違い</div><p>'+esc(q.old)+'</p></div>' : '';
+}
+function pointCard(t, more){""")
+rep("    h += pointCard(q.explanation, q.exl);", "    h += oldCard(q) + pointCard(q.explanation, q.exl);", 2)
+rep(".lvrow{margin-bottom:10px}", """.lvrow{margin-bottom:10px}
+.oldcard{background:#fff7e6;border-color:#f0c36d}.oldcard .tag{color:#9a6700}
+[data-theme=dark] .oldcard{background:#3a2e14;border-color:#7a5a1a}[data-theme=dark] .oldcard .tag{color:#f0c36d}""")
+
+# 科目が1つなので、科目選択の画面（ハブ）は出さず、開いたらすぐ国試の演習に入る。
+# 右上の「トップ」はカシオレ工房のトップへのリンクにする
+rep("if(!want){ try{ want = localStorage.getItem(SKEY); }catch(e){} }",
+    "if(!want){ try{ want = localStorage.getItem(SKEY); }catch(e){} }\nif(!want || !byId(want)) want = SUBJECTS[0].id;   /* 科目が1つなので選択画面を出さない */")
+rep("""document.getElementById('subjBtn').addEventListener('click', function(){
+  try{ localStorage.removeItem(SKEY); }catch(err){}
+  if(location.search){ location.replace(location.pathname); return; }
+  location.reload();
+});""", """document.getElementById('subjBtn').addEventListener('click', function(){ location.href = 'https://kiox999.github.io/'; });""")
+rep('title="トップの画面に戻る">トップ</button>', 'title="カシオレ工房のトップへ">工房</button>')
+rep("""      b = document.getElementById('subjBtn'); if(b) b.click();   /* 科目のホーム → 科目選択 */""",
+    """      /* ホームより前の画面はない（科目選択の画面は使わない） */""")
+rep("""  { tab:'home', sel:'#subjBtn', t:'トップに戻る',
+    b:'「トップ」を押すと、最初の画面に戻ります。解く回は、演習の画面の絞り込みで選べます。'
+     +'スマホでは、画面の左端からのスワイプ（戻る操作）でも1つ前の画面に戻れます。' },""",
+    """  { tab:'home', sel:'#subjBtn', t:'カシオレ工房へ',
+    b:'右上の「工房」を押すと、カシオレ工房のトップに移ります。解く回は、演習の画面の絞り込みで選べます。'
+     +'スマホでは、画面の左端からのスワイプ（戻る操作）でも1つ前の画面に戻れます。不具合や解説の誤りは、設定タブの「お問い合わせ」から報告できます。' },""")
+import re as _re
+_m = _re.search(r"  \{ tab:'hub', sel:'#hubCards'.*?(?=  \{ tab:'home', sel:null, t:'準備ができました')", s, _re.S)
+assert _m; s = s[:_m.start()] + s[_m.end():]
+rep("""     + '<p>詳しくは <a href="terms.html">利用規約</a> と""", """     + '<p><b>出典。</b>問題・正答・画像は、厚生労働省ホームページ「医師国家試験問題および正答について」によります（別冊の画像は、厚生労働省の掲載にあたり一部非公表・加工されています）。解説と一問一答はカシオレ侍の作成です。</p>'
+     + '<p>詳しくは <a href="terms.html">利用規約</a> と""")
+rep("""    var tabs = document.getElementById('tabs'); if(!tabs || !window.BOARD_SUBJECTS) return;""",
+    """    var tabs = document.getElementById('tabs'); if(!tabs || !window.BOARD_SUBJECTS || window.BOARD_SUBJECTS.length < 2) return;""")
+
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))
