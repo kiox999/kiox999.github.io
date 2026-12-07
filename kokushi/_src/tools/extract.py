@@ -17,6 +17,115 @@ BODY_MIN = 8.5  # これより小さい字は上付き・下付き
 def esc(s):
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
+# ---- 文字化け対策（第116回など）：ToUnicode のない字形は、フォントの Encoding の字形名（Adobe-Japan1 の CID）から文字を決める ----
+_AJ1 = None
+def font_fix(doc):
+    global _AJ1
+    if _AJ1 is None:
+        _AJ1 = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'aj1_cid2uni.json'))).items()}
+    fix = {}
+    for xref in range(1, doc.xref_length()):
+        try:
+            if doc.xref_get_key(xref, 'Type')[1] != '/Font':
+                continue
+        except Exception:
+            continue
+        base = doc.xref_get_key(xref, 'BaseFont')[1].lstrip('/')
+        base = base.split('+', 1)[-1]
+        enc = doc.xref_get_key(xref, 'Encoding')
+        if enc[0] != 'xref':
+            continue
+        diff = doc.xref_get_key(int(enc[1].split()[0]), 'Differences')[1]
+        toks = re.findall(r'(\d+)|/([^\s/\]]+)', diff)
+        code = None; m = {}
+        for num, name in toks:
+            if num:
+                code = int(num); continue
+            ch = None
+            mm = re.fullmatch(r'c([0-9A-Fa-f]{4,5})', name)
+            if mm:
+                cid = int(mm.group(1), 16)
+                if 0x2690 <= cid <= 0x2699:
+                    ch = str(cid - 0x2690)
+                elif 231 <= cid <= 325:  # プロポーショナルの英数字・記号（CID 231 = 空白）
+                    ch = chr(cid - 199)
+                elif cid in _AJ1:
+                    ch = chr(_AJ1[cid])
+            # uni… の字形名は ToUnicode で読めるので、c… の字形名だけ使う（同名の別フォントと混ざらないように）
+            if ch is not None:
+                m[code] = ch
+            code += 1
+        for k, v in m.items():
+            fix.setdefault(base, {}).setdefault(k, v)
+    return fix
+
+EXTRA_CID = {506: '〈', 507: '〉', 510: '『', 511: '』', 7705: '梢'}
+def glyph_char(name):
+    """Encoding の字形名から文字を決める（uniXXXX、uniXXXX.cNNNN、cNNNN）"""
+    mm = re.fullmatch(r'uni([0-9A-Fa-f]{4,6})(\..*)?', name)
+    if mm:
+        return chr(int(mm.group(1), 16))
+    if name in ('alpha', 'beta', 'gamma'):
+        return {'alpha': 'α', 'beta': 'β', 'gamma': 'γ'}[name]
+    mm = re.fullmatch(r'c([0-9A-Fa-f]{4,5})', name)
+    if mm:
+        cid = int(mm.group(1), 16)
+        if 0x2690 <= cid <= 0x2699:
+            return str(cid - 0x2690)
+        if 231 <= cid <= 325:
+            return chr(cid - 199)
+        if cid in EXTRA_CID:
+            return EXTRA_CID[cid]
+        if cid in _AJ1:
+            return chr(_AJ1[cid])
+    return None
+
+def open_fixed(path):
+    """ToUnicode が欠けたり不完全だったりするフォントに、字形名から作った ToUnicode を付け直して開く"""
+    global _AJ1
+    if _AJ1 is None:
+        _AJ1 = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'aj1_cid2uni.json'))).items()}
+    doc = fitz.open(path)
+    changed = 0
+    for xref in range(1, doc.xref_length()):
+        try:
+            if doc.xref_get_key(xref, 'Type')[1] != '/Font' or doc.xref_get_key(xref, 'Subtype')[1] != '/Type1':
+                continue
+            enc = doc.xref_get_key(xref, 'Encoding')
+        except Exception:
+            continue
+        if enc[0] != 'xref':
+            continue
+        diff = doc.xref_get_key(int(enc[1].split()[0]), 'Differences')[1]
+        code = None; m = {}
+        for num, name in re.findall(r'(\d+)|/([^\s/\]]+)', diff):
+            if num:
+                code = int(num); continue
+            ch = glyph_char(name)
+            if ch is not None:
+                m[code] = ch
+            code += 1
+        if not m:
+            continue
+        body = '\n'.join('<%02X> <%s>' % (k, ''.join('%04X' % ord(c) for c in v)) for k, v in sorted(m.items()))
+        cmap = ('/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def '
+                '/CMapName /Fix def /CMapType 2 def 1 begincodespacerange <00> <FF> endcodespacerange\n%d beginbfchar\n%s\nendbfchar\nendcmap CMapName currentdict /CMap defineresource pop end end' % (len(m), body))
+        nx = doc.get_new_xref()
+        doc.update_object(nx, '<<>>')
+        doc.update_stream(nx, cmap.encode())
+        doc.xref_set_key(xref, 'ToUnicode', '%d 0 R' % nx)
+        changed += 1
+    if changed:
+        doc = fitz.open('pdf', doc.tobytes())
+    return doc
+
+FIX = {}
+def fixtext(font, t):
+    m = FIX.get(font)
+    if not m:
+        return t
+    return ''.join(m.get(ord(c), c) if ord(c) < 0x20 else c for c in t)
+
 def underlines(page):
     """文字の下に引かれた細い横線（下線部を問う問題の下線）"""
     out = []
@@ -151,7 +260,7 @@ NUMS = set()  # 正答表にある問題番号（採点除外の問題は正答�
 ANS, ALT = load_answers()
 
 def parse_block(blk):
-    d = fitz.open(os.path.join(SRC, blk.lower() + '_01.pdf'))
+    d = open_fixed(os.path.join(SRC, blk.lower() + '_01.pdf'))
     nq = max(int(k[1:]) for k in NUMS if k[0] == blk)
     qs = []; cur = None; stem = None; expect = 1
     for pi, page in enumerate(d):
@@ -235,13 +344,30 @@ def split_q(q):
         return join_rows(body), None, tmpl
     for r in rows:
         p = re.sub('<[^>]+>', '', r).strip()
-        if p and p[0] in FW and (len(p) == 1 or p[1] in '　 '):
+        if p and p[0] in FW and (len(p) == 1 or p[1] in '　 ' or re.match(r'^\s*[ａ-ｊ]<sup>', r.strip())):
             choices.append(r.strip()[1:].strip().lstrip('　'))
         elif choices:
             choices[-1] += '\n' + r.strip().lstrip('　')
         else:
             body.append(r)
+    if len(choices) < 5:
+        # 表の形の選択肢（行頭が半角の a b c …）。本文に表の見出しが残るので、問題文は画像でも示す
+        hb, hc = [], []
+        for r in rows:
+            p = re.sub('<[^>]+>', '', r).strip()
+            m = re.match(r'^([a-j])(\s+|$)(.*)', p)
+            if m and m.group(1) == 'abcdefghij'[len(hc)]:
+                hc.append(re.sub(r'\s+', ' ', m.group(3)).strip())
+            elif hc:
+                hc[-1] += ' ' + p
+            else:
+                hb.append(r)
+        if len(hc) >= 5:
+            body, choices = hb, [c if c else '（表を参照）' for c in hc]
+            q['tbl'] = True
     choices = [re.sub(r'(?<=\S)　(?=\S)', '', c).replace('　', ' ').strip() for c in choices]
+    # 第117回E15：矢印（→）が「或」に化ける
+    choices = [re.sub(r'或(?!いは)', '→', c) for c in choices]
     # 「胆　石」のような字送りの空白を詰める
     choices = [re.sub(r'^(\S)\s(\S)$', r'\1\2', c) for c in choices]
     return join_rows(body), choices, None

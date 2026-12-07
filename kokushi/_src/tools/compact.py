@@ -9,10 +9,11 @@
   o+: 正しい文 || 補足          （○の一問一答）
   o-: 誤った文 || 補足          （×の一問一答）
   ab: 問い || 正しい方 || 誤った方 || 補足   （2択。左右は問題番号から決める）
+  t: c- 差し替える文 | 理由   （Trick mode。+は正答肢、-は誤答肢。出力先と同じ場所の trick_<名前>.txt に書く）
 """
 import sys, json, hashlib
 src, dst = sys.argv[1], sys.argv[2]
-out, cur = [], None
+out, cur, tricks = [], None, []
 for ln, line in enumerate(open(src, encoding='utf8'), 1):
     line = line.rstrip('\n')
     if not line.strip():
@@ -31,6 +32,8 @@ for ln, line in enumerate(open(src, encoding='utf8'), 1):
     elif k in ('o+', 'o-'):
         q, _, e = v.partition('||')
         cur['qa'].append({'t': 'ox', 'q': q.strip(), 'e': e.strip(), 'a': k == 'o+'})
+    elif k == 't':
+        tricks.append('%s %s' % (cur['id'], v))
     elif k == 'ab':
         p = [x.strip() for x in v.split('||')]
         assert len(p) == 4, (ln, line)
@@ -44,4 +47,8 @@ for o in out:
 with open(dst, 'w', encoding='utf8') as f:
     for o in out:
         f.write(json.dumps(o, ensure_ascii=False) + '\n')
-print(dst, len(out))
+import os
+tf = os.path.join(os.path.dirname(dst), 'trick_' + os.path.splitext(os.path.basename(dst))[0] + '.txt')
+if tricks:
+    open(tf, 'w', encoding='utf8').write('\n'.join(tricks) + '\n')
+print(dst, len(out), 'trick', len(tricks))
