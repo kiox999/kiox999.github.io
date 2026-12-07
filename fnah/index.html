@@ -1040,6 +1040,7 @@ function newNight(ni){
   const sched=[];let k=0;
   anchors.forEach((a,i)=>{for(let c=0;c<counts[i]&&k<pick.length;c++)sched.push({c:pick[k++],at:Math.round(a+c*(1+Math.random()*5))})});
   codeIds.forEach(id=>sched.push({c:byId(id),at:Math.round(1420+Math.random()*300)}));
+  sched.forEach(x=>{const go=(x.c.o.find(o=>o[3]===3)||[])[1]==='go';if(go&&x.at>1755)x.at=Math.round(1690+Math.random()*65);else if(!go&&x.at>1785)x.at=Math.round(1765+Math.random()*20)});
   sched.sort((a,b)=>a.at-b.at);
   S={ni,mul:N.mul,t:1320,end:1800,speed:1,paused:false,busy:0,busyAt:'',queue:[],log:[],sched,safety:0,trust:ni===0?60:Math.round((60+(typeof prog.trust==='number'?prog.trust:60))/2),sleep:0,fat:ni*6,missed:[],modal:false,done:false,consult:N.extra?0:3};
 }
