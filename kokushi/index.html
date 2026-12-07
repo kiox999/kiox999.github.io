@@ -1687,6 +1687,7 @@ function calcHtml(q, s){
 }
 function isRight(q, picked){ var m = (picked||[]).slice().sort().join(','); if(m === '') return false; if(m === q.correct.slice().sort().join(',')) return true;
   return (q.alt||[]).some(function(a){ return a.slice().sort().join(',') === m; }); }
+function okL(q, L){ return q.correct.indexOf(L)>=0 || (q.alt||[]).some(function(a){ return a.indexOf(L)>=0; }); }
 function catLabel(c){ return letterOf(c) + '｜' + c; }
 var DAY = 86400000;
 
@@ -3205,7 +3206,7 @@ function renderExamReview(){
     if(q.calc) h += calcHtml(q, { picked: mine, revealed: true });
     order.forEach(function(oi,j){
       var Lt = LS[oi], cls = 'choice';
-      if(q.correct.indexOf(Lt)>=0) cls += ' ok';
+      if(okL(q, Lt)) cls += ' ok';
       else if(mine.indexOf(Lt)>=0) cls += ' ng';
       else cls += ' dim';
       h += '<div class="'+cls+'"><span class="head"><span class="mk">'+LS[j]+'</span><span class="tx">'+esc(q.choices[oi])+(isKinki(q,Lt)?'<span class="kinki">禁忌</span>':'')+'</span></span>'
@@ -5413,7 +5414,7 @@ function renderQuiz(){
     /* 見送りは「開示済みかつ選ばなかった」肢。選んだ肢はそのまま残る。 */
     if(chick && j < s.open && s.picked.indexOf(L) < 0) cls += ' passed';
     if(s.revealed){
-      if(q.correct.indexOf(L)>=0) cls += ' ok';
+      if(okL(q, L)) cls += ' ok';
       else if(s.picked.indexOf(L)>=0) cls += ' ng';
       else cls += ' dim';
     } else if(s.picked.indexOf(L)>=0) cls += ' sel';
@@ -6231,7 +6232,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "a1f3e0c40648";
+<script>window.BOARD_BUILD = "ebcc5ea40c91";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>

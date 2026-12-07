@@ -496,5 +496,9 @@ rep("""    var tabs = document.getElementById('tabs'); if(!tabs || !window.BOARD
 # 国試の難易度：正答率92%以上=易、75%未満=難（合否を分けるのが中）
 rep("var QSTAT_MIN = 30, QSTAT_EASY = 0.80, QSTAT_HARD = 0.50;", "var QSTAT_MIN = 30, QSTAT_EASY = 0.92, QSTAT_HARD = 0.75;")
 rep("正答率 80%以上→easy、50%未満→hard", "正答率 92%以上→easy、75%未満→hard")
+# 複数の正解が認められた問題（alt）：別解の肢も正解の色で示す
+rep("function catLabel(c){", "function okL(q, L){ return q.correct.indexOf(L)>=0 || (q.alt||[]).some(function(a){ return a.indexOf(L)>=0; }); }\nfunction catLabel(c){")
+rep("      if(q.correct.indexOf(Lt)>=0) cls += ' ok';", "      if(okL(q, Lt)) cls += ' ok';")
+rep("      if(q.correct.indexOf(L)>=0) cls += ' ok';\n      else if(s.picked.indexOf(L)>=0) cls += ' ng';", "      if(okL(q, L)) cls += ' ok';\n      else if(s.picked.indexOf(L)>=0) cls += ' ng';")
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))
