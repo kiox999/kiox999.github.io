@@ -3,7 +3,7 @@
 使い方: python3 -I patch_engine.py <senmoniのindex.html> <出力index.html>
 エンジンを更新したら、これを流し直せば国試版にも反映できる。
 """
-import sys, re
+import sys, re, os
 src, dst = sys.argv[1], sys.argv[2]
 s = open(src, encoding='utf8').read()
 
@@ -27,17 +27,20 @@ rsub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" c
 rsub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="医師国家試験の過去問を解説・一問一答つきで演習。登録不要・無料。">', 1)
 rep('https://kiox999.github.io/senmoni/', 'https://kiox999.github.io/kokushi/', s.count('https://kiox999.github.io/senmoni/'))
 rep('<meta name="apple-mobile-web-app-title" content="専門医演習">', '<meta name="apple-mobile-web-app-title" content="国試演習">')
-rep('<title>専門医試験 演習</title>', '<title>国試過去問 演習</title>\n<script src="/common/koubou.js"></script>\n<script>try{window.Koubou&&Koubou.track("kokushi")}catch(e){}</script>')
+rep('<title>専門医試験 演習</title>', '<title>国試過去問 演習</title>')
+rep('Koubou.track("senmoni")', 'Koubou.track("kokushi")')
 
 # ---- 端末内の保存キー・キャッシュ名を専門医試験と分ける（同じ kiox999.github.io の上で動くため） ----
 s, n = re.subn(r"(['\"])board-", r"\1kokushi-", s)
 assert n > 10, n
 
-# ---- クラウド同期は使わない（お問い合わせのメール送信だけ残す） ----
-rep('<script src="firebase-config.js"></script>',
-    '<script>window.BOARD_FIREBASE = {}; window.BOARD_WEB3FORMS_KEY = "0b9db279-0a29-4510-97c4-a4caccfccf5a";</script>')
-rsub(r"<script>\n/\* クラウド同期\(任意\)。.*?\n</script>",
-     "<script>\nwindow.BoardSyncLoaded = Promise.resolve(null);\nwindow.BoardSyncGate = function(){ return Promise.resolve(null); };\n</script>", 1, re.S)
+# ---- クラウド同期：専門医と同じ Firebase（Googleログイン）を使い、保存場所だけ分ける ----
+# 同期本体は tools/ksync.py で書き換えたソースから作った sync.bundle.js（クラウドは users/<uid>/state/kokushi_global・kokushi）。
+# リマインド通知は使わないので vapidKey は入れない
+cfg = open(src.replace('index.html', 'firebase-config.js'), encoding='utf8').read()
+cfg = re.sub(r",\s*/\*[^*]*?リマインド通知用.*?\*/\s*vapidKey:\s*\"[^\"]*\"", "", cfg, flags=re.S)
+assert 'vapidKey' not in cfg and 'senmoni-board' in cfg
+rep('<script src="firebase-config.js"></script>', '<script>\n' + cfg.strip() + '\n</script>')
 
 # ---- ハブ（回を選ぶ画面） ----
 rep('<div class="hubk">BOARD PREP</div>\n  <h1>専門医試験 演習</h1>\n  <div class="hubsub">科目を選んでください。学習の記録と段位は科目ごと、XPは全科目共通です。</div>',
@@ -62,7 +65,7 @@ rsub(r"var SUBJECTS = \[\n.*?\n\];",
      """var CAT_KOKUSHI = {"消化管":"A","肝・胆・膵":"B","循環器":"C","代謝・内分泌":"D","腎":"E","免疫・膠原病":"F","血液":"G","感染症":"H","呼吸器":"I","神経":"J","中毒":"K","救急":"L","麻酔科":"M","医学総論":"N","小児科":"O","婦人科・乳腺外科":"P","産科":"Q","眼科":"R","耳鼻咽喉科":"S","整形外科":"T","精神科":"U","皮膚科":"V","泌尿器科":"W","放射線科":"X","公衆衛生":"公"};
 var SUBJECTS = [
   {id:'kokushi', legacy:'kokushi-k120-v1', short:'国試', name:'医師国家試験 過去問', kicker:'112TH – 120TH', title:'国試過去問',
-   exam:'医師国家試験', multi:'2つ選べ・3つ選べ', phStudy:'アスピリン、BNP', phSearch:'心房細動', sound:'a',
+   exam:'医師国家試験', multi:'2つ選べ・3つ選べ', phStudy:'アスピリン、BNP', phSearch:'心房細動', sound:'k',
    desc:'第112〜120回（2018〜2026年）。回・ブロック・必修／総論／各論・一般／臨床・画像で絞り込めます。', total:3584, catLetter:CAT_KOKUSHI}
 ];""", 1, re.S)
 rep("try{ var r = JSON.parse(localStorage.getItem(K)); if(r) for(var k in r) d[k]=r[k]; }catch(e){}",
@@ -500,5 +503,8 @@ rep("正答率 80%以上→easy、50%未満→hard", "正答率 92%以上→easy
 rep("function catLabel(c){", "function okL(q, L){ return q.correct.indexOf(L)>=0 || (q.alt||[]).some(function(a){ return a.indexOf(L)>=0; }); }\nfunction catLabel(c){")
 rep("      if(q.correct.indexOf(Lt)>=0) cls += ' ok';", "      if(okL(q, Lt)) cls += ' ok';")
 rep("      if(q.correct.indexOf(L)>=0) cls += ' ok';\n      else if(s.picked.indexOf(L)>=0) cls += ' ng';", "      if(okL(q, L)) cls += ' ok';\n      else if(s.picked.indexOf(L)>=0) cls += ' ng';")
+# 効果音：専門医とは別の作り（tools/snd_k.js）を使う
+rep("lp.frequency.value = (SUBJ.sound === 'c' ? 3000", "lp.frequency.value = (SUBJ.sound === 'k' ? 3400 : SUBJ.sound === 'c' ? 3000")
+rep("var SND = (SUBJ.sound === 'c')", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'snd_k.js'), encoding='utf8').read() + "var SND = (SUBJ.sound === 'k') ? SND_K : (SUBJ.sound === 'c')")
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))
