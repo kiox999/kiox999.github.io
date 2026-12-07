@@ -123,7 +123,7 @@ body.t2::after{animation:lid2 5s infinite}
     <div class="phs-body" id="phsBody"><div class="phs">
       <span class="speaker" aria-hidden="true"></span><div class="brand"><span>院内PHS 当直医</span><span class="led"></span></div>
       <div class="lcd" id="lcd"></div>
-      <div class="phs-nav" aria-hidden="true"><span>通話</span><span></span><span>終話</span></div><div class="keys" aria-label="PHSキー"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">＊</button><button type="button">0</button><button type="button">＃</button></div>
+      <div class="phs-nav"><button type="button" id="bPhsCall" aria-label="液晶に表示されている着信に折り返す" disabled>通話</button><span aria-hidden="true"></span><span aria-hidden="true">終話</span></div><div class="keys" aria-label="PHSキー"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">＊</button><button type="button">0</button><button type="button">＃</button></div>
     </div></div>
     <div class="room" id="room" hidden>
       <svg id="roomSvg" viewBox="0 0 960 540" role="img" aria-label="深夜、医師当直室。仮眠用ベッド、机、端末、閉じたドア。">
@@ -1165,8 +1165,7 @@ const EVS=[
  ['elev',1800,'だれも呼んでいないエレベーターが、この階に止まった',()=>{tone(1047,.6,.03,'sine',0);noise(1.2,.03,300,'lowpass',.5)}]];
 function roomEvent(){
   let ev=EVS[Math.floor(Math.random()*EVS.length)];
-  if(prog.un<NIGHTS.length&&Math.random()<.04)ev=['phantom',1400,'机のPHSに、非通知の着信の跡がある。「1231＃」',()=>{tone(1319,.1,.012,'square',0)}];
-  else if(lvl()>=1&&Math.random()<.2)ev=['phantom',1400,'……PHSが鳴った気がした。気のせいだ',()=>{[0,.18,.36].forEach((d,i)=>tone(i%2?988:1319,.1,.012,'square',d))}];
+  if(lvl()>=1&&Math.random()<.2)ev=['phantom',1400,'……PHSが鳴った気がした。気のせいだ',()=>{[0,.18,.36].forEach((d,i)=>tone(i%2?988:1319,.1,.012,'square',d))}];
   const sv=$('roomSvg');sv.setAttribute('class','ev-'+ev[0]);$('roomCap').textContent=ev[2];ev[3]();
   setTimeout(()=>{sv.setAttribute('class','');},ev[1]);
 }
@@ -1181,7 +1180,7 @@ function setDrone(on){
       fan.buffer=buf;fan.loop=true;lp.type='lowpass';lp.frequency.value=480;fg.gain.value=.18;
       fan.connect(lp);lp.connect(fg);fg.connect(g);fan.start();
       const hums=[60,120].map((f,i)=>{const o=actx.createOscillator(),a=actx.createGain();o.type='sine';o.frequency.value=f;a.gain.value=i?.012:.035;o.connect(a);a.connect(g);o.start();return o});
-      drone={g,o:[fan,...hums]};g.gain.setTargetAtTime(.62,actx.currentTime,.35);
+      drone={g,o:[fan,...hums]};g.gain.setTargetAtTime(.21,actx.currentTime,.35);
     }else if(!on&&drone){
       const old=drone;drone=null;old.g.gain.setTargetAtTime(0,actx.currentTime,.06);
       old.o.forEach(o=>o.stop(actx.currentTime+.3));setTimeout(()=>old.g.disconnect(),400);
@@ -1191,10 +1190,10 @@ function setDrone(on){
 function roomAmbience(now){
   if(!sound||!drone||S.done)return;
   const inRoom=!S.busy&&!S.queue.length;
-  const target=inRoom?.62:.27;
+  const target=inRoom?.21:.09;
   // Occasional brief loss of the ventilation sound accompanies the existing light event.
   const silent=inRoom&&$('roomSvg').classList.contains('ev-flick');
-  const level=silent?.025:target;
+  const level=silent?.008:target;
   if(drone.level!==level){drone.level=level;drone.g.gain.setTargetAtTime(level,actx.currentTime,.18)}
   if(inRoom&&now-clockAt>1000){clockAt=now;noise(.045,.019,2200,'bandpass',0,2)}
 }
@@ -1221,6 +1220,7 @@ function tick(){
 // Keep each pending call's actual button alive between ticks. Replacing the
 // queue every 100 ms can remove a pressed button before pointerup/click.
 const callRows=new Map();
+let phsCall=null;
 let emptyQueue=null;
 function renderQueue(){
   const list=$('queue'),active=new Set(S.queue);
@@ -1273,10 +1273,12 @@ function render(){
   if(nap)$('rFat').textContent=S.fat<1?'眠気なし':'眠気 '+Math.round(S.fat)+'%　回復中';
   if(inW){$('wName').textContent=S.busyAt;$('wLeft').textContent='あと'+Math.ceil(S.busy)+'分';const h=$('wHold');h.classList.toggle('on',S.queue.length>0);h.textContent=S.queue.length?`PHSが鳴っています　保留${S.queue.length}件`:'PHSは静かです'}
   const nn=NIGHTS[S.ni];let l;
+  phsCall=!S.busy&&!S.done&&S.queue.length?S.queue[S.queue.length-1]:null;
   if(S.busy)l=`<div class="st"><span>${fmt(S.t)}</span><span>保留 ${S.queue.length}件</span></div><div class="big">診察中</div><div class="sub">${esc(S.busyAt)}にいます<br>あと${Math.ceil(S.busy)}分</div>`;
-  else if(S.queue.length){const x=S.queue[S.queue.length-1];l=`<div class="st"><span>${fmt(S.t)}</span><span>着信 ${S.queue.length}件</span></div><div class="big">${esc(x.c.w)}</div><div class="sub">${esc(x.c.n)}看護師<br>折り返してください</div>`}
+  else if(phsCall){const x=phsCall;l=`<div class="st"><span>${fmt(S.t)}</span><span>着信 ${S.queue.length}件</span></div><div class="big">${esc(x.c.w)}</div><div class="sub">${esc(x.c.n)}看護師<br>折り返してください</div>`}
   else l=`<div class="st"><span>${fmt(S.t)}</span><span>${nn.t}</span></div><div class="big">仮眠中…</div><div class="sub">${IDLE[Math.floor(S.t/40)%IDLE.length]}</div>`;
-  if(eggAt>Date.now())l='<div class="st"><span>非通知</span><span>1231</span></div><div class="big">EXTRA NIGHT</div><div class="sub">……つながった。<br>夜の一覧を見ること</div>';
+  if(eggAt>Date.now()){phsCall=null;l='<div class="st"><span>非通知</span><span></span></div><div class="big">EXTRA NIGHT</div><div class="sub">……つながった。<br>夜の一覧を見ること</div>'}
+  $('bPhsCall').disabled=!phsCall||S.modal;
   $('lcd').innerHTML=l;
   $('qCount').textContent=S.queue.length+'件'+(S.busy?'（診察中は折り返せません）':'');
   renderQueue();
@@ -1387,6 +1389,10 @@ function showStart(){
 
 let keybuf='',eggAt=0;
 $('phsBody').querySelector('.keys').addEventListener('click',e=>{const k=e.target.closest('button');if(!k)return;const d=k.textContent;tone({'＊':941,'＃':1477}[d]||(697+(+d%4)*70),.12,.03,'sine');keybuf=(keybuf+d).slice(-5);if(keybuf==='1231＃'&&prog.un<NIGHTS.length){prog.un=NIGHTS.length;save();eggAt=Date.now()+6000;[0,.2,.4,.7].forEach((w,i)=>tone([392,330,262,196][i],.5,.05,'triangle',w));render()}});
+$('bPhsCall').onclick=()=>{
+  const i=S.queue.indexOf(phsCall);
+  if(i>=0&&!S.busy&&!S.modal&&!S.done)openCall(i);
+};
 $('bPause').onclick=()=>{S.paused=!S.paused;setDrone(sound&&!S.paused&&!S.done);render()};
 $('bSpeed').onclick=()=>{S.speed=S.speed===1?2:S.speed===2?4:1;render()};
 let quitAt=0;$('bQuit').onclick=()=>{if(!S||S.done)return;if(Date.now()>quitAt){quitAt=Date.now()+3000;$('bQuit').textContent='もう一度押すとやめる';setTimeout(()=>{$('bQuit').textContent='やめる'},3000);return}quitAt=0;$('bQuit').textContent='やめる';S.done=true;setDrone(false);document.body.classList.remove('t1','t2');$('ovCall').hidden=true;showStart()};
