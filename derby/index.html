@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>昼休みダービー｜カシオレ工房</title>
+<title>昼休みダービー ～食堂優駿～｜カシオレ工房</title>
 <meta name="description" content="病院の職員たちが食堂の「残り1食」をめぐって廊下を走る。誰が先に着くかをカシスで予想するミニゲーム。単勝・2連単・2連複・ワイド・3連複・3連単、1日3レース、たまに重賞。無料・登録不要。">
 <link rel="canonical" href="https://kiox999.github.io/derby/">
 <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="カシオレ工房">
-<meta property="og:title" content="昼休みダービー ─ 食堂の残り1食は誰の手に">
+<meta property="og:title" content="昼休みダービー ～食堂優駿～">
 <meta property="og:description" content="病院の職員が食堂へ走るレースをカシスで予想。1日3レース、たまに重賞。無料・登録不要。">
 <meta property="og:url" content="https://kiox999.github.io/derby/">
 <meta property="og:image" content="https://kiox999.github.io/derby/og.png">
@@ -45,6 +45,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bar .wrap{display:flex;align-items:center;gap:10px;min-height:58px;flex-wrap:wrap;padding-block:6px}
 .back{display:inline-flex;align-items:center;min-height:40px;padding:2px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
 .bar h1{font:400 22px/1 "Dela Gothic One",sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar h1 small{font:700 14px "Zen Kaku Gothic New",sans-serif;margin-inline-start:8px;color:var(--mut)}
+@media(max-width:600px){.bar h1 small{display:none}}
 @media(max-width:460px){.bar h1{font-size:16px}.back{padding:2px 10px;font-size:13px}.wallet{padding:3px 10px 3px 4px}.wallet b{font-size:16px}.wallet svg{width:24px;height:24px}}
 .wallet{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 6px;border-radius:999px;background:#2a1430;color:#fff;font-weight:700;white-space:nowrap}
 .wallet svg{width:28px;height:28px}
@@ -55,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <header class="bar">
   <div class="wrap">
     <a class="back" href="/">← カシオレ工房</a>
-    <h1>昼休みダービー</h1>
+    <h1>昼休みダービー<small>～食堂優駿～</small></h1>
     <span class="wallet" title="カシス（工房の共通通貨）">
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#4a1d57"/><g fill="#7b2d8e"><circle cx="12" cy="18" r="5.2"/><circle cx="20" cy="18" r="5.2"/><circle cx="16" cy="12" r="5.2"/></g><g fill="#fff" opacity=".55"><circle cx="10.5" cy="16.5" r="1.3"/><circle cx="18.5" cy="16.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></g><path d="M16 7c1-3 4-4 6-4" stroke="#5fae4e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
       <span><b id="bal" class="num">0</b> カシス</span>
@@ -105,6 +107,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cond{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin-inline-end:6px}
 .cond.hot{background:#ffe2d9;color:#9b2a10;border-color:#f5b9a6}
 .cond.cold{background:#e4e7f5;color:#33407a;border-color:#c2c8e8}
+.cond.sty{background:transparent}
+.cond.fav{background:#fff0c2;color:#7a5200;border-color:#f0d27a}
+.legend{margin:8px 0 0;font-size:13px;color:var(--mut)}
 .odds{text-align:right;font:700 20px "Zen Kaku Gothic New",sans-serif}
 .odds small{display:block;font-size:12px;color:var(--mut);font-weight:500}
 .pop{text-align:center;font-size:13px;color:var(--mut);white-space:nowrap}
@@ -160,9 +165,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lane .nm{position:absolute;left:52px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:color-mix(in srgb,var(--ink) 45%,transparent);white-space:nowrap}
 .zone{position:absolute;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
 .goal{position:absolute;top:0;bottom:0;right:0;width:8px;background:repeating-linear-gradient(0deg,var(--ink) 0 8px,var(--bg) 8px 16px)}
+.tok b{display:block;font-weight:400;animation:bob .28s ease-in-out infinite alternate}
+.tok.still b{animation:none}
+.tok.fast::before{content:'';position:absolute;right:100%;top:30%;width:22px;height:40%;margin-right:3px;background:repeating-linear-gradient(0deg,currentColor 0 2px,transparent 2px 6px);color:color-mix(in srgb,var(--ink) 55%,transparent);border-radius:2px}
+@keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(2px)}}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tok{position:absolute;top:50%;left:0;width:36px;height:36px;margin-top:-18px;border-radius:50%;display:grid;place-items:center;font:400 17px "Dela Gothic One",sans-serif;border:2px solid var(--ink);box-shadow:0 4px 8px -4px rgba(0,0,0,.5);will-change:transform;z-index:2}
-.bub{position:absolute;bottom:100%;left:50%;transform:translateX(-30%);margin-bottom:6px;background:var(--ink);color:var(--bg);font:700 12px "Zen Kaku Gothic New",sans-serif;padding:3px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:5}
-.lane.first .bub{bottom:auto;top:50%;left:100%;transform:translateY(-50%);margin:0 0 0 6px}
+.bub{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:6px;background:var(--ink);color:var(--bg);font:700 12px "Zen Kaku Gothic New",sans-serif;padding:3px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:5}
 .call{margin:0;padding:12px 16px;border-top:2px solid var(--ink);font-weight:700;font-size:17px;min-height:56px;display:flex;align-items:center;gap:10px}
 .call::before{content:'実況';flex:none;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--seal);color:#fff}
 .ctl{display:flex;justify-content:flex-end;gap:8px;padding:0 12px 12px}
@@ -206,7 +215,9 @@ button{font:inherit;color:inherit;cursor:pointer}
       <ul>
         <li>レースは1日3つ。毎日0時に新しい出走表が出ます。ときどき第3レースが重賞になります。</li>
         <li>賭け方は単勝・2連単・2連複・ワイド・3連複・3連単の6種類。必要な人数より多く選ぶと、その中の組み合わせを全部買う「ボックス」になります。</li>
+        <li>走る人には強い・ふつう・穴の差があり、さらに毎日の調子、今日のメニューが好物かどうか、脚質（逃げ・先行・差し・追込）で有利不利が変わります。</li>
         <li>オッズは、そのレースを何千回も走らせた結果から決まります。買ったときのオッズで払い戻します。</li>
+        <li>実況はブラウザの読み上げ機能でしゃべります。レース画面の「読み上げ」で切り替えられます。</li>
         <li>1レースに賭けられるのは100カシスまで（重賞は200カシスまで）です。</li>
       </ul>
     </section>
@@ -244,6 +255,23 @@ function loadSt(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if
 function saveSt(){try{localStorage.setItem(STORE,JSON.stringify(st))}catch(e){}}
 function showBal(){$('bal').textContent=K.balance().toLocaleString('ja-JP')}
 K.onChange(()=>{if(!racing)showBal()});
+/* ---------- 実況の読み上げ ---------- */
+const tts={on:(()=>{try{return localStorage.getItem('derby-tts')!=='0'}catch(e){return true}})(),
+  set(v){this.on=v;try{localStorage.setItem('derby-tts',v?'1':'0')}catch(e){}}};
+const synth=window.speechSynthesis||null;let jaVoice=null;
+function pickVoice(){if(!synth)return;const vs=synth.getVoices().filter(v=>/^ja/i.test(v.lang));jaVoice=vs.find(v=>/Kyoko|Otoya|Google|Nanami|Keita/i.test(v.name))||vs[0]||null}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+/* prio 0：流れの実況（しゃべり中なら飛ばす） 1：事件・先頭交代（割り込む） 2：スタート・ゴール（必ず読む） */
+function say(text,prio){
+  if(!synth||!tts.on)return;
+  try{
+    if(synth.speaking){if(!prio)return;synth.cancel()}
+    const u=new SpeechSynthesisUtterance(String(text).replace(/～/g,''));
+    u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=1.35;u.pitch=1.1;u.volume=1;
+    synth.speak(u);
+  }catch(e){}
+}
+function ttsStop(){try{synth&&synth.cancel()}catch(e){}}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 const gateEl=(r,cls='')=>`<span class="gate ${cls}" style="background:${r.color};color:${r.ink}">${r.gate}</span>`;
@@ -285,8 +313,9 @@ function paperHTML(race,od){
   const rank=tan.map((o,i)=>({o,i})).sort((a,b)=>a.o-b.o).reduce((acc,x,j)=>(acc[x.i]=j+1,acc),{});
   const condCls=c=>/絶好調|好調/.test(c)?'hot':/夜勤明け|当直明け|お疲れ/.test(c)?'cold':'';
   return `<section class="paper"><h3>出走表<span>${od?'印は工房新聞の記者予想':'オッズを計算しています…'}</span></h3>
+    <p class="legend">調子・好物（今日のメニューが好物だと少し速い）・脚質（逃げは序盤、追込は終盤が速い）が着順に効きます。</p>
     ${race.runners.map((x,i)=>`<div class="row">${gateEl(x)}<div class="mark">${m[i]||''}</div>
-      <div class="who"><b>${esc(x.name)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}<p><span class="cond ${condCls(x.cond)}">${esc(x.cond)}</span>${esc(x.note)}</p></div>
+      <div class="who"><b>${esc(x.name)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}<p><span class="cond ${condCls(x.cond)}">${esc(x.cond)}</span><span class="cond sty">${esc(x.style)}</span>${x.fav?'<span class="cond fav">好物</span>':''}${esc(x.note)}</p></div>
       <div class="odds num">${od?tan[i].toFixed(1):'…'}<small>単勝</small></div><div class="pop">${od?rank[i]+'番人気':''}</div></div>`).join('')}
   </section>`;
 }
@@ -372,24 +401,30 @@ function play(race,res,onEnd){
     <div class="signs"><span style="left:6px"><b class="l">病棟3階</b><b class="s">病棟</b></span><span style="left:25%"><b class="l">ナースステーション</b><b class="s">NS</b></span><span style="left:50%"><b class="l">エレベーター</b><b class="s">EV</b></span><span style="left:75%"><b class="l">渡り廊下</b><b class="s">渡り廊下</b></span><span style="left:100%">食堂</span></div>
     <div class="lanes" id="lanes">
       <div class="zone" style="left:25%"></div><div class="zone" style="left:50%"></div><div class="zone" style="left:75%"></div><div class="goal"></div>
-      ${race.runners.map((x,i)=>`<div class="lane${i===0?' first':''}"><span class="nm">${x.gate} ${esc(x.name)}</span><div class="tok" id="tok${i}" style="background:${x.color};color:${x.ink}">${x.gate}</div></div>`).join('')}
+      ${race.runners.map((x,i)=>`<div class="lane${i===0?' first':''}"><span class="nm">${x.gate} ${esc(x.name)}</span><div class="tok" id="tok${i}" style="background:${x.color};color:${x.ink}"><b>${x.gate}</b></div></div>`).join('')}
     </div>
-    <p class="call" id="call" aria-live="polite">${race.graded?'重賞のファンファーレが鳴り響く……！':'お昼のチャイムが鳴った！'}</p>
-    <div class="ctl"><button type="button" id="ff">結果まで飛ばす</button></div>
+    <p class="call" id="call" aria-live="polite"></p>
+    <div class="ctl"><button type="button" id="tts" aria-pressed="${tts.on}">${tts.on?'読み上げ：オン':'読み上げ：オフ'}</button><button type="button" id="ff">結果まで飛ばす</button></div>
   </section>`;
   const toks=race.runners.map((x,i)=>$('tok'+i));
   const lanes=$('lanes');
   const frames=res.frames,dt=res.dt;
   const lastT=Math.min(res.times[res.order[Math.min(2,n-1)]]+1.2,frames.length*dt);
-  const evs=res.events.slice().sort((a,b)=>a.t-b.t);let ei=0,lastCall=0,lastLeader=-1;
+  const evs=res.events.slice().sort((a,b)=>a.t-b.t);let ei=0,lastCall=0,lastLeader=-1,lastLeadCall=-9,leadNow=-1;
   const bubbles={};
   const t0=performance.now()+900;let stopped=false;
   function nameOf(i){const x=race.runners[i];return `${x.gate}番 ${x.name}`}
-  function call(t){$('call').textContent=t}
+  function call(t,prio){$('call').textContent=t;say(t,prio)}
   function place(t){
     const W=lanes.clientWidth-44;
     const f=Math.min(frames.length-1,Math.max(0,t/dt));const a=Math.floor(f),b=Math.min(frames.length-1,a+1),u=f-a;
-    for(let i=0;i<n;i++){const p=frames[a][i]*(1-u)+frames[b][i]*u;toks[i].style.transform=`translateX(${(p/E.L)*W}px)`}
+    const pa=frames[Math.max(0,a-1)];
+    for(let i=0;i<n;i++){
+      const p=frames[a][i]*(1-u)+frames[b][i]*u;toks[i].style.transform=`translateX(${(p/E.L)*W}px)`;
+      const v=(frames[a][i]-pa[i])/dt;
+      toks[i].classList.toggle('still',v<=0.01||p>=E.L);
+      toks[i].classList.toggle('fast',v>5.9&&p<E.L);
+    }
     return frames[a];
   }
   function bubble(i,txt){
@@ -399,31 +434,39 @@ function play(race,res,onEnd){
   }
   function finish(){
     if(stopped)return;stopped=true;place(frames.length*dt);
-    const w=race.runners[res.order[0]];
-    call(`ゴール！ 1着は${w.gate}番 ${w.name}！ 「${race.menu}」は${w.name}のものに！`);
-    setTimeout(onEnd,1400);
+    const w=race.runners[res.order[0]],s2=race.runners[res.order[1]];
+    call(`ゴール！ 1着は${w.gate}番 ${w.name}！ 2着に${s2.name}。「${race.menu}」は${w.name}のものに！`,2);
+    setTimeout(onEnd,tts.on?3600:1400);
   }
   function tick(now){
     if(stopped)return;
     const t=Math.max(0,(now-t0)/1000*RATE);
     const pos=place(t);
-    while(ei<evs.length&&evs[ei].t<=t){const e=evs[ei++];if(e.i>=0)bubble(e.i,e.txt);call(e.i>=0?`${nameOf(e.i)}、${e.txt}！`:`${e.txt}！`);lastCall=t}
+    let lead=0;for(let i=1;i<n;i++)if(pos[i]>pos[lead])lead=i;
+    while(ei<evs.length&&evs[ei].t<=t){const e=evs[ei++];
+      if(e.q){if(t-lastCall>1.2){call(`${nameOf(e.i)}が${e.txt}！`,0);lastCall=t}continue}
+      if(e.i>=0)bubble(e.i,e.txt);call(e.i>=0?`${nameOf(e.i)}、${e.txt}！`:`${e.txt}！`,1);lastCall=t}
+    if(lead!==leadNow){const prev=leadNow;leadNow=lead;
+      if(prev>=0&&t>2&&t-lastLeadCall>1.4){call(`${nameOf(lead)}がかわして先頭に立った！`,1);lastLeadCall=t;lastCall=t;lastLeader=lead}}
     if(t-lastCall>3.2&&t>1){
-      let lead=0;for(let i=1;i<n;i++)if(pos[i]>pos[lead])lead=i;
       const sorted=pos.map((p,i)=>({p,i})).sort((a,b)=>b.p-a.p);
       const x=sorted[0].p/E.L;
       let txt;
       if(x>0.82)txt=`食堂が見えてきた！ 先頭は${nameOf(sorted[0].i)}、${nameOf(sorted[1].i)}が追う！`;
+      else if(x>0.45&&x<0.6)txt=`中間地点、エレベーター前。先頭${nameOf(sorted[0].i)}、最後方は${nameOf(sorted[n-1].i)}。`;
       else if(lead!==lastLeader)txt=`先頭は${nameOf(lead)}、2番手に${nameOf(sorted[1].i)}。`;
       else txt=`${nameOf(lead)}がリード、${nameOf(sorted[1].i)}と${nameOf(sorted[2].i)}が続く。`;
-      lastLeader=lead;call(txt);lastCall=t;
+      lastLeader=lead;call(txt,0);lastCall=t;
     }
     if(t>=lastT){finish();return}
     player=requestAnimationFrame(tick);
   }
   place(0);
-  $('ff').addEventListener('click',()=>{cancelAnimationFrame(player);finish()});
-  setTimeout(()=>{call('スタート！ 一斉に廊下へ飛び出した！');player=requestAnimationFrame(tick)},900);
+  toks.forEach(t=>t.classList.add('still'));
+  $('ff').addEventListener('click',()=>{cancelAnimationFrame(player);ttsStop();finish()});
+  $('tts').addEventListener('click',e=>{tts.set(!tts.on);e.currentTarget.setAttribute('aria-pressed',tts.on);e.currentTarget.textContent=tts.on?'読み上げ：オン':'読み上げ：オフ';if(!tts.on)ttsStop()});
+  call(race.graded?'重賞のファンファーレが鳴り響く！':'お昼のチャイムが鳴った！',2);
+  setTimeout(()=>{call('スタート！ 一斉に廊下へ飛び出した！',1);player=requestAnimationFrame(tick)},900);
   $('view').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
