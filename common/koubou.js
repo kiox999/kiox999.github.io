@@ -8,6 +8,11 @@
   var WELCOME = 100;      // はじめて来た人に配る量
   var DAILY = 30;         // 1日1回のログインボーナス
   var LOG_MAX = 200;
+  var PLAY_SEC = 300;     // 遊んでいる時間 5分ごとに
+  var PLAY_AMT = 5;       // 5カシス
+  var PLAY_CAP = 60;      // 1日60カシスまで（= 1時間ぶん）
+  var IDLE = 90000;       // 90秒さわっていなければ、遊んでいない扱い
+  var tracking = null, lastInput = 0;
   var listeners = [];
 
   function today() {
@@ -38,6 +43,32 @@
     if (w.log.length > LOG_MAX) w.log.length = LOG_MAX;
   }
 
+  function toast(text) {
+    try {
+      var d = document.createElement('div');
+      d.textContent = text;
+      d.setAttribute('role', 'status');
+      d.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483000;background:#2a1430;color:#fff;'
+        + 'font:700 15px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;padding:10px 20px;border-radius:999px;box-shadow:0 12px 30px -12px rgba(0,0,0,.55);'
+        + 'pointer-events:none;transition:opacity .4s;white-space:nowrap';
+      document.body.appendChild(d);
+      setTimeout(function () { d.style.opacity = '0'; }, 2600);
+      setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3200);
+    } catch (e) {}
+  }
+  function playTick() {
+    if (document.hidden || Date.now() - lastInput > IDLE) return;
+    var w = load(), d = today();
+    if (!w.play || w.play.d !== d) w.play = { d: d, s: 0, g: 0 };
+    w.play.s += 10;
+    var due = Math.min(PLAY_CAP, Math.floor(w.play.s / PLAY_SEC) * PLAY_AMT);
+    if (due > w.play.g) {
+      var add = due - w.play.g;
+      w.play.g = due; w.bal += add; record(w, add, 'プレイ時間', tracking); save(w); emit(w, add);
+      if (!Koubou.quiet) toast('+' + add + ' カシス（遊んだ時間のごほうび）');
+    } else save(w);
+  }
+
   var Koubou = {
     unit: 'カシス',
     balance: function () { return load().bal; },
@@ -64,6 +95,22 @@
     },
     history: function (n) { return load().log.slice(0, n || 20); },
     onChange: function (fn) { listeners.push(fn); },
+    /* 遊んでいる時間を数える。アプリの最初に1回だけ Koubou.track('アプリ名') を呼ぶ */
+    track: function (app) {
+      if (tracking) return;
+      tracking = String(app || '');
+      lastInput = Date.now();
+      ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(function (ev) {
+        window.addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true, capture: true });
+      });
+      setInterval(playTick, 10000);
+    },
+    /* 今日の遊んだ時間：{ min: 分, got: もらった量, cap: 上限 } */
+    playToday: function () {
+      var w = load(), p = w.play && w.play.d === today() ? w.play : { s: 0, g: 0 };
+      return { min: Math.floor(p.s / 60), got: p.g, cap: PLAY_CAP };
+    },
+    toast: toast,
     today: today
   };
 
