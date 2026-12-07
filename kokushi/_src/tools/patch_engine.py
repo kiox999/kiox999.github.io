@@ -27,7 +27,7 @@ rsub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" c
 rsub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="医師国家試験の過去問を解説・一問一答つきで演習。登録不要・無料。">', 1)
 rep('https://kiox999.github.io/senmoni/', 'https://kiox999.github.io/kokushi/', s.count('https://kiox999.github.io/senmoni/'))
 rep('<meta name="apple-mobile-web-app-title" content="専門医演習">', '<meta name="apple-mobile-web-app-title" content="国試演習">')
-rep('<title>専門医試験 演習</title>', '<title>国試過去問 演習</title>')
+rep('<title>専門医試験 演習</title>', '<title>国試過去問 演習</title>\n<script src="/common/koubou.js"></script>\n<script>try{window.Koubou&&Koubou.track("kokushi")}catch(e){}</script>')
 
 # ---- 端末内の保存キー・キャッシュ名を専門医試験と分ける（同じ kiox999.github.io の上で動くため） ----
 s, n = re.subn(r"(['\"])board-", r"\1kokushi-", s)
@@ -493,5 +493,8 @@ rep("""     + '<p>詳しくは <a href="terms.html">利用規約</a> と""", """
 rep("""    var tabs = document.getElementById('tabs'); if(!tabs || !window.BOARD_SUBJECTS) return;""",
     """    var tabs = document.getElementById('tabs'); if(!tabs || !window.BOARD_SUBJECTS || window.BOARD_SUBJECTS.length < 2) return;""")
 
+# 国試の難易度：正答率92%以上=易、75%未満=難（合否を分けるのが中）
+rep("var QSTAT_MIN = 30, QSTAT_EASY = 0.80, QSTAT_HARD = 0.50;", "var QSTAT_MIN = 30, QSTAT_EASY = 0.92, QSTAT_HARD = 0.75;")
+rep("正答率 80%以上→easy、50%未満→hard", "正答率 92%以上→easy、75%未満→hard")
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))

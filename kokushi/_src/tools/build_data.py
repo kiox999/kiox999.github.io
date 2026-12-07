@@ -16,13 +16,13 @@ SUB = str.maketrans('0123456789+-－＋=()', '₀₁₂₃₄₅₆₇₈₉₊�
 SUP = str.maketrans('0123456789+-－＋=()', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁺⁼⁽⁾')
 _MEC = {}
 def mec_diff(cdir, kai, qid):
-    """本番の正答率（content/<回>/rates.json）があれば難易度をそれで決める。80%以上=easy、50%未満=hard"""
+    """本番の正答率（content/<回>/rates.json）があれば難易度をそれで決める。92%以上=easy、70%未満=hard"""
     if kai not in _MEC:
         f = os.path.join(cdir, str(kai), 'rates.json')
         _MEC[kai] = json.load(open(f, encoding='utf8')) if os.path.exists(f) else {}
     r = _MEC[kai].get(qid)
     if r is None: return None
-    return 'easy' if r >= 80 else ('hard' if r < 50 else 'medium')
+    return 'easy' if r >= 92 else ('hard' if r < 70 else 'medium')
 def uni(t):
     if t is None:
         return t

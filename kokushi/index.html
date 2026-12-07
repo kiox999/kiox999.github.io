@@ -2519,8 +2519,8 @@ var DIFF_LABEL = { easy:'易', medium:'中', hard:'難' };
 var SHOW_DIFF = false;
 /* ---- 正答率による難易度の補正 ----
    クラウドの匿名集計（初回回答だけ・1人1回）で回答数が QSTAT_MIN 以上の問題は、
-   ラベルより実際の正答率を優先する。正答率 80%以上→easy、50%未満→hard、その間→medium */
-var QSTAT_MIN = 30, QSTAT_EASY = 0.80, QSTAT_HARD = 0.50;
+   ラベルより実際の正答率を優先する。正答率 92%以上→easy、75%未満→hard、その間→medium */
+var QSTAT_MIN = 30, QSTAT_EASY = 0.92, QSTAT_HARD = 0.75;
 function reportFirstAnswer(qid, ok){
   try{ if(window.BoardSync && window.BoardSync.reportFirst) window.BoardSync.reportFirst(SUBJ.id, qid, !!ok); }catch(e){}
 }
@@ -6231,7 +6231,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "5408afa5b923";
+<script>window.BOARD_BUILD = "a1f3e0c40648";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
