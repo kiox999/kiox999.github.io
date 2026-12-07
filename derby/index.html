@@ -170,6 +170,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tok.fast::before{content:'';position:absolute;right:100%;top:30%;width:22px;height:40%;margin-right:3px;background:repeating-linear-gradient(0deg,currentColor 0 2px,transparent 2px 6px);color:color-mix(in srgb,var(--ink) 55%,transparent);border-radius:2px}
 @keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(2px)}}
 .ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl{flex-wrap:wrap}.ctl select{min-height:40px;max-width:220px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:14px;padding:0 12px}
 .tok{position:absolute;top:50%;left:0;width:36px;height:36px;margin-top:-18px;border-radius:50%;display:grid;place-items:center;font:400 17px "Dela Gothic One",sans-serif;border:2px solid var(--ink);box-shadow:0 4px 8px -4px rgba(0,0,0,.5);will-change:transform;z-index:2}
 .bub{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:6px;background:var(--ink);color:var(--bg);font:700 12px "Zen Kaku Gothic New",sans-serif;padding:3px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:5}
 .call{margin:0;padding:12px 16px;border-top:2px solid var(--ink);font-weight:700;font-size:17px;min-height:56px;display:flex;align-items:center;gap:10px}
@@ -217,7 +218,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <li>賭け方は単勝・2連単・2連複・ワイド・3連複・3連単の6種類。必要な人数より多く選ぶと、その中の組み合わせを全部買う「ボックス」になります。</li>
         <li>走る人には強い・ふつう・穴の差があり、さらに毎日の調子、今日のメニューが好物かどうか、脚質（逃げ・先行・差し・追込）で有利不利が変わります。</li>
         <li>オッズは、そのレースを何千回も走らせた結果から決まります。買ったときのオッズで払い戻します。</li>
-        <li>実況はブラウザの読み上げ機能でしゃべります。レース画面の「読み上げ」で切り替えられます。</li>
+        <li>レース画面で、効果音と実況の読み上げを切り替えられます。読み上げの声はブラウザに入っているものを使うので、端末によって聞こえ方が違います。EdgeやChromeだと比較的自然な声が選べます。</li>
         <li>1レースに賭けられるのは100カシスまで（重賞は200カシスまで）です。</li>
       </ul>
     </section>
@@ -256,21 +257,51 @@ function saveSt(){try{localStorage.setItem(STORE,JSON.stringify(st))}catch(e){}}
 function showBal(){$('bal').textContent=K.balance().toLocaleString('ja-JP')}
 K.onChange(()=>{if(!racing)showBal()});
 /* ---------- 実況の読み上げ ---------- */
-const tts={on:(()=>{try{return localStorage.getItem('derby-tts')!=='0'}catch(e){return true}})(),
-  set(v){this.on=v;try{localStorage.setItem('derby-tts',v?'1':'0')}catch(e){}}};
-const synth=window.speechSynthesis||null;let jaVoice=null;
-function pickVoice(){if(!synth)return;const vs=synth.getVoices().filter(v=>/^ja/i.test(v.lang));jaVoice=vs.find(v=>/Kyoko|Otoya|Google|Nanami|Keita/i.test(v.name))||vs[0]||null}
-if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
-/* prio 0：流れの実況（しゃべり中なら飛ばす） 1：事件・先頭交代（割り込む） 2：スタート・ゴール（必ず読む） */
+const pref=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+const setPref=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const tts={on:pref('derby-tts2','0')==='1',voice:pref('derby-voice',''),
+  set(v){this.on=v;setPref('derby-tts2',v?'1':'0')}};
+const synth=window.speechSynthesis||null;let jaVoices=[];
+/* 声の良さの順：ニューラル系（Edge の Natural、Google）→ mac/iOS の拡張音声 → 古い標準音声 */
+function rankVoice(v){const n=v.name;
+  if(/Natural|Online|Neural/i.test(n))return 0;
+  if(/Google/i.test(n))return 1;
+  if(/Premium|Enhanced|拡張|Kyoko|Otoya|O-ren|Hattori/i.test(n))return 2;
+  if(/Haruka|Ayumi|Ichiro|Sayaka/i.test(n))return 4;
+  return 3}
+function loadVoices(){if(!synth)return;jaVoices=synth.getVoices().filter(v=>/^ja/i.test(v.lang)).sort((a,b)=>rankVoice(a)-rankVoice(b))}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+function curVoice(){return jaVoices.find(v=>v.name===tts.voice)||jaVoices[0]||null}
+/* 読むのは事件・先頭交代・最後の直線・ゴールだけ（流れの実況は字幕のみ） */
 function say(text,prio){
-  if(!synth||!tts.on)return;
+  if(!synth||!tts.on||!prio)return;
   try{
-    if(synth.speaking){if(!prio)return;synth.cancel()}
-    const u=new SpeechSynthesisUtterance(String(text).replace(/～/g,''));
-    u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=1.35;u.pitch=1.1;u.volume=1;
+    if(synth.speaking){if(prio<2&&Date.now()-sayAt<900)return;synth.cancel()}
+    sayAt=Date.now();
+    const u=new SpeechSynthesisUtterance(String(text).replace(/～/g,'').replace(/\d+番 /g,''));
+    u.lang='ja-JP';const v=curVoice();if(v)u.voice=v;u.rate=1.15;u.pitch=1;u.volume=1;
     synth.speak(u);
   }catch(e){}
 }
+let sayAt=0;
+/* ---------- 効果音（チャイム・ファンファーレ・歓声） ---------- */
+const sfx={on:pref('derby-sfx','1')==='1',ctx:null,
+  set(v){this.on=v;setPref('derby-sfx',v?'1':'0')},
+  ac(){if(!this.on)return null;try{if(!this.ctx)this.ctx=new (window.AudioContext||window.webkitAudioContext)();if(this.ctx.state==='suspended')this.ctx.resume();return this.ctx}catch(e){return null}},
+  tone(f,t0,d,type,vol){const a=this.ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();
+    o.type=type||'sine';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=type==='sawtooth'?2600:8000;
+    const t=a.currentTime+t0;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol||0.18,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(lp);lp.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+0.05)},
+  chime(){[[659,0],[523,.32],[587,.64],[392,.96]].forEach(([f,t])=>{this.tone(f,t,1.1,'sine',.2);this.tone(f*2,t,.6,'sine',.05)})},
+  fanfare(){const N=[[392,0,.18],[523,.18,.18],[659,.36,.18],[784,.54,.5],[659,1.08,.16],[784,1.24,.9]];
+    N.forEach(([f,t,d])=>{this.tone(f,t,d+.1,'sawtooth',.11);this.tone(f/2,t,d+.1,'square',.04)})},
+  crowd(sec,peak){const a=this.ac();if(!a)return;const len=Math.floor(a.sampleRate*sec),b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1);
+    const src=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();src.buffer=b;bp.type='bandpass';bp.frequency.value=900;bp.Q.value=0.7;
+    const t=a.currentTime;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak||0.12,t+sec*0.6);g.gain.exponentialRampToValueAtTime(0.0001,t+sec);
+    src.connect(bp);bp.connect(g);g.connect(a.destination);src.start(t);src.stop(t+sec)},
+  goal(){this.crowd(3.2,0.2);[[784,0],[988,.12],[1175,.24],[1568,.36]].forEach(([f,t])=>this.tone(f,t,.5,'triangle',.12))}
+};
 function ttsStop(){try{synth&&synth.cancel()}catch(e){}}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
@@ -404,13 +435,13 @@ function play(race,res,onEnd){
       ${race.runners.map((x,i)=>`<div class="lane${i===0?' first':''}"><span class="nm">${x.gate} ${esc(x.name)}</span><div class="tok" id="tok${i}" style="background:${x.color};color:${x.ink}"><b>${x.gate}</b></div></div>`).join('')}
     </div>
     <p class="call" id="call" aria-live="polite"></p>
-    <div class="ctl"><button type="button" id="tts" aria-pressed="${tts.on}">${tts.on?'読み上げ：オン':'読み上げ：オフ'}</button><button type="button" id="ff">結果まで飛ばす</button></div>
+    <div class="ctl"><button type="button" id="sfx" aria-pressed="${sfx.on}">${sfx.on?'効果音：オン':'効果音：オフ'}</button><button type="button" id="tts" aria-pressed="${tts.on}">${tts.on?'読み上げ：オン':'読み上げ：オフ'}</button>${jaVoices.length>1?`<select id="voice" aria-label="読み上げの声">${jaVoices.map(v=>`<option value="${esc(v.name)}"${curVoice()===v?' selected':''}>${esc(v.name.replace(/Microsoft |Google /,'').slice(0,24))}</option>`).join('')}</select>`:''}<button type="button" id="ff">結果まで飛ばす</button></div>
   </section>`;
   const toks=race.runners.map((x,i)=>$('tok'+i));
   const lanes=$('lanes');
   const frames=res.frames,dt=res.dt;
   const lastT=Math.min(res.times[res.order[Math.min(2,n-1)]]+1.2,frames.length*dt);
-  const evs=res.events.slice().sort((a,b)=>a.t-b.t);let ei=0,lastCall=0,lastLeader=-1,lastLeadCall=-9,leadNow=-1;
+  const evs=res.events.slice().sort((a,b)=>a.t-b.t);let ei=0,lastCall=0,lastLeader=-1,lastLeadCall=-9,leadNow=-1,straight=false;
   const bubbles={};
   const t0=performance.now()+900;let stopped=false;
   function nameOf(i){const x=race.runners[i];return `${x.gate}番 ${x.name}`}
@@ -435,6 +466,7 @@ function play(race,res,onEnd){
   function finish(){
     if(stopped)return;stopped=true;place(frames.length*dt);
     const w=race.runners[res.order[0]],s2=race.runners[res.order[1]];
+    sfx.goal();
     call(`ゴール！ 1着は${w.gate}番 ${w.name}！ 2着に${s2.name}。「${race.menu}」は${w.name}のものに！`,2);
     setTimeout(onEnd,tts.on?3600:1400);
   }
@@ -452,6 +484,7 @@ function play(race,res,onEnd){
       const sorted=pos.map((p,i)=>({p,i})).sort((a,b)=>b.p-a.p);
       const x=sorted[0].p/E.L;
       let txt;
+      if(x>0.82&&!straight){straight=true;sfx.crowd(6,0.14);call(`最後の直線！ 先頭は${nameOf(sorted[0].i)}、${nameOf(sorted[1].i)}が追う！`,1);lastCall=t;lastLeader=lead;player=requestAnimationFrame(tick);return}
       if(x>0.82)txt=`食堂が見えてきた！ 先頭は${nameOf(sorted[0].i)}、${nameOf(sorted[1].i)}が追う！`;
       else if(x>0.45&&x<0.6)txt=`中間地点、エレベーター前。先頭${nameOf(sorted[0].i)}、最後方は${nameOf(sorted[n-1].i)}。`;
       else if(lead!==lastLeader)txt=`先頭は${nameOf(lead)}、2番手に${nameOf(sorted[1].i)}。`;
@@ -464,7 +497,10 @@ function play(race,res,onEnd){
   place(0);
   toks.forEach(t=>t.classList.add('still'));
   $('ff').addEventListener('click',()=>{cancelAnimationFrame(player);ttsStop();finish()});
-  $('tts').addEventListener('click',e=>{tts.set(!tts.on);e.currentTarget.setAttribute('aria-pressed',tts.on);e.currentTarget.textContent=tts.on?'読み上げ：オン':'読み上げ：オフ';if(!tts.on)ttsStop()});
+  $('tts').addEventListener('click',e=>{tts.set(!tts.on);e.currentTarget.setAttribute('aria-pressed',tts.on);e.currentTarget.textContent=tts.on?'読み上げ：オン':'読み上げ：オフ';if(!tts.on)ttsStop();else say('読み上げをオンにしました',2)});
+  $('sfx').addEventListener('click',e=>{sfx.set(!sfx.on);e.currentTarget.setAttribute('aria-pressed',sfx.on);e.currentTarget.textContent=sfx.on?'効果音：オン':'効果音：オフ'});
+  if($('voice'))$('voice').addEventListener('change',e=>{tts.voice=e.target.value;setPref('derby-voice',tts.voice);say('この声で実況します',2)});
+  if(race.graded)sfx.fanfare();else sfx.chime();
   call(race.graded?'重賞のファンファーレが鳴り響く！':'お昼のチャイムが鳴った！',2);
   setTimeout(()=>{call('スタート！ 一斉に廊下へ飛び出した！',1);player=requestAnimationFrame(tick)},900);
   $('view').scrollIntoView({behavior:'smooth',block:'start'});
