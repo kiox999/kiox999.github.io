@@ -74,8 +74,6 @@ a{color:inherit}
 .work .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
 .work h3{font:800 clamp(25px,2.8vw,30px)/1.25 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.02em}
 .work p{margin:0;color:var(--mut);font-size:16.5px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.tags li{font-size:14px;color:var(--ink);padding:2px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
 .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px;font-weight:700}
 .go span:last-child{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:50%;background:var(--seal);color:var(--sealt);font-size:20px}
 .when{font-weight:500;font-size:15px;color:var(--mut)}
@@ -119,16 +117,16 @@ a{color:inherit}
 const WORKS=[
   {title:'医療機器道場',href:'/iryou-kiki-dojo-/',pic:'monitor',
    text:'病棟や救急外来で使う医療機器の操作を、実機に近い画面で練習できます。講義とシナリオ演習付き。',
-   tags:['輸液・シリンジポンプ','酸素','胸腔ドレーン','人工呼吸器','除細動器・蘇生モニター','動脈ライン'],date:'2026-12-04'},
+   date:'2026-12-04'},
   {title:'専門医試験 演習',href:'/senmoni/',pic:'sheet',
    text:'内科・小児科・救急科の専門医試験に向けた問題演習です。科目を切り替えて解けます。',
-   tags:['内科','小児科','救急科','科目切替'],date:'2026-12-04'},
+   date:'2026-12-04'},
   {title:'Five Nights at Hospital',href:'/fnah/',pic:'phs',
    text:'当直の夜、鳴り続けるPHSをさばくゲームです。全5夜。',
-   tags:['当直','病棟コール','トリアージ','ゲーム'],date:'2026-12-07'},
+   date:'2026-12-07'},
   {title:'国試過去問 演習',href:'/kokushi/',pic:'booklet',
    text:'医師国家試験の過去問を、厚労省の問題・別冊画像そのままで解けます。全問に解説と、過去問から作った一問一答つき。',
-   tags:['医師国家試験','第116〜120回','一問一答','別冊画像','疾患事典'],date:'2026-12-07'}
+   date:'2026-12-07'}
 ];
 const LOG=[
   {date:'2026-12-07',text:'「国試過去問 演習」の Trick mode の差し替え選択肢を全件見直し、ほかの選択肢と同じ文になっていたもの、括弧書きや「必ず」「のみ」などで正誤が分かってしまうもの、正誤が怪しいものを直しました。'},
@@ -236,7 +234,6 @@ function card(w){
     <div class="body">
       <h3>${esc(w.title)}</h3>
       <p>${esc(w.text)}</p>
-      <ul class="tags">${w.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
       <div class="go"><span class="when">${esc(jp(w.date))}掲載</span><span aria-hidden="true">→</span></div>
     </div></a>`;
 }
