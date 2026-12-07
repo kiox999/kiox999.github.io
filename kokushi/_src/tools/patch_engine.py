@@ -57,13 +57,13 @@ rep("var where = d.qid ? ((SUBJ_NAME[d.subj]||d.subj)+' #'+d.qid)", "var where =
 rep("(qid ? (h(SUBJ_NAME[subj]||'')+' 問題 #'+qid+' について') : 'お問い合わせ')",
     "(qid ? ('問題 '+h(window.BOARD_QLAB ? window.BOARD_QLAB(qid) : '#'+qid)+' について') : 'お問い合わせ')")
 
-# ---- 問題集はひとつ（第115〜120回をまとめ、演習の絞り込みで回を選ぶ）。分野の記号はQB準拠 ----
+# ---- 問題集はひとつ（第114〜120回をまとめ、演習の絞り込みで回を選ぶ）。分野の記号はQB準拠 ----
 rsub(r"var SUBJECTS = \[\n.*?\n\];",
      """var CAT_KOKUSHI = {"消化管":"A","肝・胆・膵":"B","循環器":"C","代謝・内分泌":"D","腎":"E","免疫・膠原病":"F","血液":"G","感染症":"H","呼吸器":"I","神経":"J","中毒":"K","救急":"L","麻酔科":"M","医学総論":"N","小児科":"O","婦人科・乳腺外科":"P","産科":"Q","眼科":"R","耳鼻咽喉科":"S","整形外科":"T","精神科":"U","皮膚科":"V","泌尿器科":"W","放射線科":"X","公衆衛生":"公"};
 var SUBJECTS = [
-  {id:'kokushi', legacy:'kokushi-k120-v1', short:'国試', name:'医師国家試験 過去問', kicker:'115TH – 120TH', title:'国試過去問',
+  {id:'kokushi', legacy:'kokushi-k120-v1', short:'国試', name:'医師国家試験 過去問', kicker:'114TH – 120TH', title:'国試過去問',
    exam:'医師国家試験', multi:'2つ選べ・3つ選べ', phStudy:'アスピリン、BNP', phSearch:'心房細動', sound:'a',
-   desc:'第115〜120回（2021〜2026年）。回・ブロック・必修／総論／各論・一般／臨床・画像で絞り込めます。', total:2391, catLetter:CAT_KOKUSHI}
+   desc:'第114〜120回（2020〜2026年）。回・ブロック・必修／総論／各論・一般／臨床・画像で絞り込めます。', total:2789, catLetter:CAT_KOKUSHI}
 ];""", 1, re.S)
 rep("try{ var r = JSON.parse(localStorage.getItem(K)); if(r) for(var k in r) d[k]=r[k]; }catch(e){}",
     "try{ var r = JSON.parse(localStorage.getItem(K) || (SUBJ.legacy ? localStorage.getItem(SUBJ.legacy) : null)); if(r) for(var k in r) d[k]=r[k]; }catch(e){}   /* 回ごとに分けていた頃の第120回の記録を引き継ぐ */")
