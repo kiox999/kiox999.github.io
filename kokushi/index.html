@@ -1388,7 +1388,7 @@ footer.tabs button{font-size:11px}
   <a class="koubou-back" href="https://kiox999.github.io/">← カシオレ工房のトップへ</a>
   <div class="hubk">NATIONAL MEDICAL LICENSING EXAM</div>
   <h1>国試過去問 演習</h1>
-  <div class="hubsub">解く回を選んでください。問題・正答・画像は厚生労働省の公開資料そのまま、解説と一問一答はカシオレ侍の作成です。学習の記録と段位は回ごと、XPは全回共通です。</div>
+  <div class="hubsub">問題・正答・画像は厚生労働省の公開資料そのまま、解説と一問一答はカシオレ侍の作成です。回はひとつにまとめてあり、解く回は演習の画面で選べます（第119回・第118回を順次追加）。</div>
   <div id="hubTotal"></div>
   <div id="hubCards"></div>
   <button class="hubxenc" type="button" id="hubXenc"><span class="xi">📖</span><span>薬剤・略語・検査値を調べる<small>解説に出てくる薬や略語、検査値の読み方をまとめて調べられます</small></span></button>
@@ -1401,7 +1401,7 @@ footer.tabs button{font-size:11px}
     <button class="hubtool" type="button" data-hubact="tut">使い方を見る</button>
   </div>
   <div id="syncMount"></div>
-  <div class="hubnote">回は、画面右上の「回の切替」からいつでも変えられます。<br>出典：厚生労働省ホームページ「医師国家試験問題および正答について」（別冊の画像は、厚生労働省の掲載にあたり一部非公表・加工されています）。</div>
+  <div class="hubnote">画面右上の「トップ」で、いつでもこの画面に戻れます。<br>出典：厚生労働省ホームページ「医師国家試験問題および正答について」（別冊の画像は、厚生労働省の掲載にあたり一部非公表・加工されています）。</div>
   <button class="hubcontact" type="button" id="hubContact">✉ お問い合わせ・不具合の報告</button>
   <div class="hublegal"><a href="terms.html">利用規約</a><span>・</span><a href="privacy.html">プライバシーポリシー</a></div>
 </div>
@@ -1414,7 +1414,7 @@ footer.tabs button{font-size:11px}
       <div class="kicker" id="hKicker"></div>
       <div id="hTitle" style="font:700 15px var(--sans);margin-top:3px"></div>
     </div>
-    <button class="iconbtn subjbtn" id="subjBtn" type="button" title="回を切り替える">回の切替</button>
+    <button class="iconbtn subjbtn" id="subjBtn" type="button" title="トップの画面に戻る">トップ</button>
   </header>
   <main id="main"></main>
   <footer class="tabs" id="tabs">
@@ -1431,7 +1431,7 @@ footer.tabs button{font-size:11px}
 /* ---------- お問い合わせ（Firestore の inquiries へ送信。ハブ・科目画面のどちらからも開ける） ---------- */
 (function(){
   var KINDS = [['question','問題・解説の誤り'],['bug','不具合'],['request','要望'],['other','その他']];
-  var SUBJ_NAME = {k120:'第120回', k119:'第119回', k118:'第118回'};
+  var SUBJ_NAME = {kokushi:'国試', k120:'第120回'};
   var LAST_KEY = 'kokushi-contact-last';
   function h(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function ver(){ try{ return (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) ? 'homescreen' : 'browser'; }catch(e){ return 'browser'; } }
@@ -1629,7 +1629,7 @@ var QUESTIONS = RAW.questions || [];
 var IMAGES = RAW.images || {};
 var ENCYC = RAW.encyc || [];
 var CAT_LETTER = SUBJ.catLetter;
-var DATA_DIR = 'data/' + SUBJ.id + '/';
+var DATA_DIR = 'data/';
 var QUICKQA = DATA.quickqa || [];
 var CATS = [];
 QUESTIONS.forEach(function(q){ if(CATS.indexOf(q.category)<0) CATS.push(q.category); });
@@ -1660,6 +1660,8 @@ function calcHtml(q, s){
   if(s.revealed){ var j = 0; h += '<div class="kcalcans">正解：'+richText(q.calc).replace(/[①-⑨]/g, function(){ return '<b>'+esc(q.correct[0].charAt(j++))+'</b>'; })+'</div>'; }
   return h + '</div>';
 }
+function isRight(q, picked){ var m = (picked||[]).slice().sort().join(','); if(m === '') return false; if(m === q.correct.slice().sort().join(',')) return true;
+  return (q.alt||[]).some(function(a){ return a.slice().sort().join(',') === m; }); }
 function catLabel(c){ return letterOf(c) + '｜' + c; }
 var DAY = 86400000;
 
@@ -1667,12 +1669,14 @@ var K = 'kokushi-' + SUBJ.id + '-v1';
 var S = load();
 function load(){
   var d = { theme:'auto', cats:CATS.slice(), count:10, mode:'random', qtype:'all', shadow:false, sound:false, soundVol:0.7, rank:0, examLog:[], xp:0, xpTotal:0, palette:'default', owned:['default'], skin:'default', ownedSkins:['default'], pack:'bell', ownedPacks:['bell'], fx:'none', ownedFx:[], bg:'none', ownedBgs:[], prog:{}, hist:{}, log:[], marks:{}, tutSeen:0, chicken:0, curtain:0, timeatk:0, taMin:10, bmNames:{1:'セット1',2:'セット2',3:'セット3'}, tagDefs:null, qtags:{}, qatags:{}, spacing:{lowMin:10, mid:2, high:9}, fontsize:'md', fontfamily:'default', feedback:[], dailyGoal:20, session:null };
-  try{ var r = JSON.parse(localStorage.getItem(K)); if(r) for(var k in r) d[k]=r[k]; }catch(e){}
+  try{ var r = JSON.parse(localStorage.getItem(K) || (SUBJ.legacy ? localStorage.getItem(SUBJ.legacy) : null)); if(r) for(var k in r) d[k]=r[k]; }catch(e){}   /* 回ごとに分けていた頃の第120回の記録を引き継ぐ */
   /* 見た目・音・チュートリアル既読・XPと買ったもの（色・音色・演出）は全科目で共通。学習データ・段位は科目ごと */
   var SHARED_KEYS = ['theme','fontsize','fontfamily','sound','soundVol','tutSeen','xp','xpTotal','owned','ownedSkins','ownedPacks','palette','skin','pack','ownedFx','fx','ownedBgs','bg','dayStart'];
   try{ var g = JSON.parse(localStorage.getItem('kokushi-global-v1')); if(g) for(var sk in g) if(SHARED_KEYS.indexOf(sk)>=0) d[sk]=g[sk]; }catch(e){}
   if(!d.cats || !d.cats.length) d.cats = CATS.slice();
+  var nc0 = d.cats.length;
   d.cats = d.cats.filter(function(c){ return CATS.indexOf(c) >= 0; });   /* 旧バージョンの分野名など無効値を除去 */
+  if(d.cats.length < nc0) d.cats = CATS.slice();   /* 分野の分け方が変わったときは全選択に戻す */
   if(!d.cats.length) d.cats = CATS.slice();   /* サニタイズの結果すべて無効だった場合は全選択に戻す */
   if(!d.log) d.log = [];
   if(!d.marks) d.marks = {};   /* あとで見返す問題（問題ID→true） */
@@ -2363,7 +2367,7 @@ function hlOnClick(e){
   window.__hlBind = { sel:selH, click:hlOnClick, mo:mo };
   hlHide(); hlHideSync();
 })();
-function letters(n){ return 'abcdefgh'.slice(0,n).split(''); }
+function letters(n){ return 'abcdefghij'.slice(0,n).split(''); }
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function fmtIval(days){
   if(days < 1){ var m = Math.round(days*1440); return m+'分'; }
@@ -2425,12 +2429,18 @@ function render(){
 }
 
 /* ---------- session ---------- */
+/* 絞り込み：回・ブロック・必修・問題の形・画像。同じ行の中は「どれか」、行どうしは「かつ」 */
+function qForm(q){ return q.calc ? 'calc' : q.case ? 'long' : (q.qtype === 'clinical' ? 'short' : 'general'); }
 function matchesQtype(q){
+  if(S.kais && S.kais.length && S.kais.indexOf(q.kai) < 0) return false;
   if(S.blocks && S.blocks.length && S.blocks.indexOf(q.blk) < 0) return false;
-  if(!S.qtype || S.qtype==='all') return true;
-  if(S.qtype === 'hisshu') return !!q.hisshu;
-  var qt = q.qtype || 'general';
-  return qt === S.qtype && !q.hisshu;
+  if(S.hs === 'only' && !q.hisshu) return false;
+  if(S.hs === 'not' && q.hisshu) return false;
+  if(S.forms && S.forms.length && S.forms.indexOf(qForm(q)) < 0) return false;
+  var im = !!(q.figs && q.figs.length);
+  if(S.img === 'yes' && !im) return false;
+  if(S.img === 'no' && im) return false;
+  return true;
 }
 /* ---- Curtain mode ----
    臨床問題の問題文を3幕に分けて少しずつ開く。問いの文と選択肢は最初から見せる。
@@ -2932,7 +2942,7 @@ function submitAnswer(bet){
   if(s.tut){
     /* 使い方の体験。XPも成績も残さず、正誤の表示だけ行う */
     s.bet = bet; s.revealed = true;
-    var okT = q.correct.slice().sort().join(',') === s.picked.slice().sort().join(',');
+    var okT = isRight(q, s.picked);
     s.res.push({ id:q.id, ok:okT, bet:bet, gain:0 });
     playSnd(okT ? 'correct' : 'wrong');
     save(); renderQuiz(); return;
@@ -2944,9 +2954,7 @@ function submitAnswer(bet){
   s.hist = s.hist || {};
   s.hist[s.i] = s.picked.slice();   /* 前の問題を見直すときに選択を再現する */
   s.pendPick = null; s.pendOpen = null; s.mapPage = null;
-  var cor = q.correct.slice().sort().join(',');
-  var mine = s.picked.slice().sort().join(',');
-  var ok = cor===mine;
+  var ok = isRight(q, s.picked);
   var p = P(q.id);
   if(!p.seen) reportFirstAnswer(q.id, ok);   /* 初回の正誤だけを正答率の集計に送る */
   p.seen++; p.lastOk = ok; p.last = Date.now();
@@ -3267,7 +3275,7 @@ function finishExam(timeUp){
     var q=null; for(var i=0;i<QUESTIONS.length;i++) if(QUESTIONS[i].id===qid){ q=QUESTIONS[i]; break; }
     if(!q) return;
     var mine = (s.ans && s.ans[idx]) ? s.ans[idx].slice().sort().join(',') : '';
-    var okq = mine !== '' && mine === q.correct.slice().sort().join(',');
+    var okq = isRight(q, (s.ans && s.ans[idx]) || []);
     var p = P(qid);
     if(!p.seen && mine !== '') reportFirstAnswer(qid, okq);
     p.seen++; p.lastOk = okq; p.last = Date.now();
@@ -4384,16 +4392,16 @@ var TUTORIAL = [
     b:'貯めたXPで認定試験を受けられます。5級から十段まであり、'
      +'段位が上がるほど問題数が増え、合格ラインと複数解答の割合が高くなります。'
      +'初段からは、複数解答の問題で「いくつ選ぶか」が表示されなくなります。' },
-  { tab:'home', sel:'#subjBtn', t:'回を切り替える',
-    b:'「回の切替」を押すと、回を選ぶ最初の画面に戻ります。'
+  { tab:'home', sel:'#subjBtn', t:'トップに戻る',
+    b:'「トップ」を押すと、最初の画面に戻ります。解く回は、演習の画面の絞り込みで選べます。'
      +'スマホでは、画面の左端からのスワイプ（戻る操作）でも1つ前の画面に戻れます。' },
-  { tab:'hub', sel:'#hubCards', t:'回を選ぶ画面',
-    b:'アプリを開くと最初に出る画面です。回のカードを押すと、その回の演習に入ります。'
-     +'学習の記録と段位は回ごと、XPは全回共通です。' },
+  { tab:'hub', sel:'#hubCards', t:'トップの画面',
+    b:'アプリを開くと最初に出る画面です。カードを押すと演習に入ります。'
+     +'回はひとつにまとめてあり、回・ブロック・必修・問題の形・画像で絞り込めます。' },
   { tab:'hub', sel:'#hubXenc', t:'薬剤・略語・検査値を調べる',
     b:'解説に出てくる薬剤・略語・検査値をまとめて調べられます。' },
   { tab:'hub', sel:'#hubFolds', t:'1日の目標',
-    b:'見出しを押すと開きます。回ごとの1日の目標と、1日の切り替え時刻を決められます。' },
+    b:'見出しを押すと開きます。1日の目標と、1日の切り替え時刻を決められます。' },
   { tab:'hub', sel:'#syncMount', t:'お問い合わせ',
     b:'学習の記録はこの端末の中に保存されます。'
      +'下の「お問い合わせ」からは、不具合や解説の誤りを報告できます。' },
@@ -4981,14 +4989,28 @@ function renderHome(){
   h += '<button class="chip'+(S.prio!=='fresh'?' on':'')+'" data-prio="due">復習待ちから</button><button class="chip'+(S.prio==='fresh'?' on':'')+'" data-prio="fresh">新しい問題から</button>';
   h += '</div>';
   if(S.prio==='fresh') h += '<div class="sub" style="margin:0 0 14px">まだ解いていない問題を先に出します。復習待ちの問題は「今日の復習」から解けます。</div>';
-  h += '<div class="setlab">問題の種類</div><div class="chiprow" style="margin-bottom:14px">';
-  [['all','すべて'],['hisshu','必修'],['general','一般'],['clinical','臨床']].forEach(function(t){
-    h += '<button class="chip'+(S.qtype===t[0]&&!S.curtain?' on':'')+'" data-qtype="'+t[0]+'"'+(S.curtain?' disabled style="opacity:.4"':'')+'>'+t[1]+'</button>';
-  });
-  h += '</div><div class="setlab">ブロック</div><div class="chiprow" style="margin-bottom:14px">';
+  var KAIS = []; QUESTIONS.forEach(function(q){ if(KAIS.indexOf(q.kai) < 0) KAIS.push(q.kai); }); KAIS.sort(function(a,b){ return b-a; });
   var BLKS = []; QUESTIONS.forEach(function(q){ if(BLKS.indexOf(q.blk) < 0) BLKS.push(q.blk); }); BLKS.sort();
-  h += '<button class="chip'+(!(S.blocks&&S.blocks.length)?' on':'')+'" data-blk="">すべて</button>';
-  BLKS.forEach(function(b){ h += '<button class="chip'+((S.blocks||[]).indexOf(b)>=0?' on':'')+'" data-blk="'+b+'">'+b+'</button>'; });
+  function multiRow(lab, key, opts){
+    var cur = S[key] || [];
+    var r = '<div class="setlab">'+lab+'</div><div class="chiprow" style="margin-bottom:14px">'
+          + '<button class="chip'+(!cur.length?' on':'')+'" data-fk="'+key+'" data-fv="">すべて</button>';
+    opts.forEach(function(o){ r += '<button class="chip'+(cur.indexOf(o[0])>=0?' on':'')+'" data-fk="'+key+'" data-fv="'+o[0]+'">'+o[1]+'</button>'; });
+    return r + '</div>';
+  }
+  function oneRow(lab, key, opts){
+    var cur = S[key] || '';
+    var r = '<div class="setlab">'+lab+'</div><div class="chiprow" style="margin-bottom:14px">';
+    opts.forEach(function(o){ r += '<button class="chip'+(cur===o[0]?' on':'')+'" data-fs="'+key+'" data-fv="'+o[0]+'">'+o[1]+'</button>'; });
+    return r + '</div>';
+  }
+  h += multiRow('回', 'kais', KAIS.map(function(k){ return [k, '第'+k+'回']; }));
+  h += multiRow('ブロック', 'blocks', BLKS.map(function(b){ return [b, b]; }));
+  h += oneRow('必修', 'hs', [['','すべて'],['only','必修だけ'],['not','必修以外']]);
+  h += multiRow('問題の形', 'forms', [['general','一般'],['short','臨床（短文）'],['long','長文（連問）'],['calc','計算']]);
+  h += oneRow('画像', 'img', [['','すべて'],['yes','画像あり'],['no','画像なし']]);
+  var nHit = QUESTIONS.filter(function(q){ return S.cats.indexOf(q.category)>=0 && matchesQtype(q); }).length;
+  h += '<div class="sub" style="margin:-6px 0 14px">この条件で出題できるのは <b>'+nHit+'</b> 問（分野の選択も含む）</div><div class="chiprow" style="display:none">';
   if(S.curtain) h += '</div><div class="sub" style="margin:-8px 0 14px">Curtain mode では、区切りを設定した臨床問題だけを出題します</div><div>';
   /* 2つの高難度モードは同時に使えない（正解数も選択肢も不明では解答できないため）。
      普段は折りたたんでおき、必要なときだけ開く。 */
@@ -5144,7 +5166,10 @@ function homeClick(e){
     var md = t.closest('[data-mode]'); if(md){ S.mode = md.dataset.mode; save(); renderHome(); return; }
     var pq = t.closest('[data-prio]'); if(pq){ S.prio = pq.dataset.prio==='fresh' ? 'fresh' : 'due'; save(); renderHome(); return; }
     var qt = t.closest('[data-qtype]'); if(qt){ S.qtype = qt.dataset.qtype; save(); renderHome(); return; }
-    var bk = t.closest('[data-blk]'); if(bk){ var bv = bk.dataset.blk; if(!bv) S.blocks = []; else { S.blocks = (S.blocks||[]).slice(); var bi = S.blocks.indexOf(bv); if(bi>=0) S.blocks.splice(bi,1); else S.blocks.push(bv); S.blocks.sort(); } save(); renderHome(); return; }
+    var fk = t.closest('[data-fk]'); if(fk){ var key = fk.dataset.fk, fv = fk.dataset.fv; if(key === 'kais' && fv) fv = parseInt(fv, 10);
+      if(fv === '') S[key] = []; else { S[key] = (S[key]||[]).slice(); var fi = S[key].indexOf(fv); if(fi>=0) S[key].splice(fi,1); else S[key].push(fv); }
+      save(); renderHome(); return; }
+    var fs = t.closest('[data-fs]'); if(fs){ S[fs.dataset.fs] = fs.dataset.fv; save(); renderHome(); return; }
     var ca = t.closest('[data-catall]');
     if(ca){
       S.cats = ca.dataset.catall==='1' ? CATS.slice() : [];
@@ -5592,7 +5617,7 @@ function searchResultsHtml(){
   var idMatch = qraw.match(/^#?(\d+)$/);
   var hits, labM = qraw.toUpperCase().replace(/[Ａ-Ｆ０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }).match(/^(\d{3})?\s*([A-F])\s*(\d{1,2})$/);
   if(labM){
-    hits = QUESTIONS.filter(function(q){ return q.blk === labM[2] && q.no === parseInt(labM[3],10); });
+    hits = QUESTIONS.filter(function(q){ return q.blk === labM[2] && q.no === parseInt(labM[3],10) && (!labM[1] || q.kai === parseInt(labM[1],10)); });
   } else if(idMatch){
     var wantId = parseInt(idMatch[1],10);
     hits = QUESTIONS.filter(function(q){ return q.id===wantId; });
@@ -6144,7 +6169,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "8bfe678a154a";
+<script>window.BOARD_BUILD = "d6669d20a495";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 </script>
 <script>
@@ -6192,11 +6217,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
 </script>
 <script>
 (function(){
-var CAT_KOKUSHI = {"総論":"A","循環器":"B","呼吸器":"C","消化管":"D","肝・胆・膵":"E","腎・泌尿器":"F","内分泌・代謝":"G","血液":"H","免疫・アレルギー・膠原病":"I","感染症":"J","神経":"K","精神":"L","小児":"M","産科":"N","婦人科・乳腺":"O","救急・中毒":"P","外科・麻酔":"Q","整形外科":"R","皮膚科":"S","眼科":"T","耳鼻咽喉科":"U","放射線":"V","公衆衛生":"W"};
+var CAT_KOKUSHI = {"消化管":"A","肝・胆・膵":"B","循環器":"C","代謝・内分泌":"D","腎":"E","免疫・膠原病":"F","血液":"G","感染症":"H","呼吸器":"I","神経":"J","中毒":"K","救急":"L","麻酔科":"M","医学総論":"N","小児科":"O","婦人科・乳腺外科":"P","産科":"Q","眼科":"R","耳鼻咽喉科":"S","整形外科":"T","精神科":"U","皮膚科":"V","泌尿器科":"W","放射線科":"X","公衆衛生":"公"};
 var SUBJECTS = [
-  {id:'k120', short:'第120回', name:'第120回 医師国家試験', kicker:'2026 · 120TH', title:'第120回 国試',
-   exam:'医師国家試験', multi:'2つ選べ・3つ選べ', phStudy:'アスピリン、BNP', phSearch:'心房細動', sound:'a', kai:120,
-   desc:'2026年2月実施。A〜Fの6ブロック。', total:400, catLetter:CAT_KOKUSHI}
+  {id:'kokushi', legacy:'kokushi-k120-v1', short:'国試', name:'医師国家試験 過去問', kicker:'120TH', title:'国試過去問',
+   exam:'医師国家試験', multi:'2つ選べ・3つ選べ', phStudy:'アスピリン、BNP', phSearch:'心房細動', sound:'a',
+   desc:'第120回（2026年）。第119回・第118回を順次追加。回・ブロック・必修・問題の形・画像で絞り込めます。', total:400, catLetter:CAT_KOKUSHI}
 ];
 var SKEY = 'kokushi-subject';
 window.BOARD_SUBJECTS = SUBJECTS; window.BOARD_SKEY = SKEY;   /* パソコン版の左メニュー（ほかの科目）が使う */
@@ -6310,7 +6335,7 @@ function renderHub(){
       + [0,1,2,3,4,5,6].map(function(n){ return '<option value="'+n+'"'+(n===hds?' selected':'')+'>'+(n===0?'0時':'午前'+n+'時')+'</option>'; }).join('')
       + '</select></div><div class="hpnote">この時刻より前の深夜に解いた分は、前の日の分として数えます（目標・連続日数・リマインド通知）。</div>';
   document.getElementById('hubGoals').innerHTML = foldHead('goals', '1日の目標', gst.join('　'))
-    + '<div class="hgsub">科目ごとに、1日に解く問題数の目標を決められます（「なし」も選べます）。今日の分は見出しに「解いた数/目標」で出ます。</div>' + gh + '</div></details>';
+    + '<div class="hgsub">1日に解く問題数の目標を決められます（「なし」も選べます）。今日の分は見出しに「解いた数/目標」で出ます。</div>' + gh + '</div></details>';
   hubDoneToday = SUBJECTS.some(function(s){ var d=null; try{ d = JSON.parse(localStorage.getItem('kokushi-'+s.id+'-v1')); }catch(e){} return !!(d && d.hist && d.hist[tk] && d.hist[tk].a); }) ? tk : '';
   renderHubPush();
   document.getElementById('hub').classList.remove('hide');
@@ -6368,7 +6393,7 @@ window.BOARD_HUB_PEEK = function(on){
 document.querySelector('.hubtools').addEventListener('click', function(e){
   var b = e.target.closest('[data-hubact]'); if(!b) return;
   var last = null; try{ last = localStorage.getItem(SKEY); }catch(err){}
-  var id = (last && byId(last)) ? last : 'naika';
+  var id = (last && byId(last)) ? last : SUBJECTS[0].id;
   loadSubject(id, b.dataset.hubact === 'tut' ? {tut:true} : {view:'settings'});
 });
 document.getElementById('hubContact').addEventListener('click', function(){ window.openContact({ page: 'hub' }); });

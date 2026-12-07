@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
-"""raw.json（extract.py の出力）と解説（content/<回>/*.jsonl）から、アプリのデータ data/k<回>.js を作る。
-使い方: python3 -I build_data.py <回> <buildの場所> <contentの場所> <appの場所>
+"""raw.json（extract.py の出力）と解説（content/<回>/*.jsonl）から、アプリのデータ data/kokushi.js を作る。
+回はすべて1つのファイルにまとめ、アプリの絞り込みで回を選ぶ。
+使い方: python3 -I build_data.py <buildの場所> <contentの場所> <appの場所> 120 119 118
+  （build/<回>/raw.json と content/<回>/*.jsonl を読む）
+問題ID：第120回は 101〜675（回ごとに分けていた頃の記録を引き継ぐため）、ほかの回は 回×1000＋番号。
 """
 import sys, json, re, os, glob, shutil
-KAI, BUILD, CONTENT, APP = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-sid = 'k' + KAI
-raw = json.load(open(os.path.join(BUILD, 'raw.json'), encoding='utf8'))
-CATS = ["総論","循環器","呼吸器","消化管","肝・胆・膵","腎・泌尿器","内分泌・代謝","血液","免疫・アレルギー・膠原病","感染症","神経","精神","小児","産科","婦人科・乳腺","救急・中毒","外科・麻酔","整形外科","皮膚科","眼科","耳鼻咽喉科","放射線","公衆衛生"]
+BROOT, CROOT, APP = sys.argv[1], sys.argv[2], sys.argv[3]
+KAIS = sys.argv[4:]
+# 分野はQB（クエスチョン・バンク）の記号に合わせる。公衆衛生は記号なし（アプリでは「公」）
+CATS = ["消化管","肝・胆・膵","循環器","代謝・内分泌","腎","免疫・膠原病","血液","感染症","呼吸器","神経","中毒","救急","麻酔科","医学総論","小児科","婦人科・乳腺外科","産科","眼科","耳鼻咽喉科","整形外科","精神科","皮膚科","泌尿器科","放射線科","公衆衛生"]
 HISSHU = {'B', 'E'}  # 第118回以降、必修はBとEブロック
 
 SUB = str.maketrans('0123456789+-－＋=()', '₀₁₂₃₄₅₆₇₈₉₊₋₋₊₌₍₎')
@@ -23,75 +26,88 @@ def uni(t):
     t = t.replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&')
     return t
 
-content = {}
-qa_all = []
-for fn in sorted(glob.glob(os.path.join(CONTENT, '*.jsonl'))):
-    for ln, line in enumerate(open(fn, encoding='utf8'), 1):
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            o = json.loads(line)
-        except Exception as e:
-            raise SystemExit('%s:%d %s' % (fn, ln, e))
-        content[o['id']] = o
-
+qs, qa_all = [], []
 BI = 'ABCDEF'
-qs = []
-missing = []
-for r in raw['questions']:
-    qid = r['id']; blk = r['block']; no = r['no']
-    num = (BI.index(blk) + 1) * 100 + no
-    c = content.get(qid)
-    if not c:
-        missing.append(qid)
-        c = {}
-    tail = re.compile(r'\s*別\s*冊\s*No\.\s*\d+[\sＡ-ＥA-E、，,]*$')
-    stem = tail.sub('', uni(r['stem']))
-    case = r.get('case') and tail.sub('', uni(r.get('case')))
-    clinical = bool(case) or bool(re.match(r'^\s*(\d+\s*(歳|か月)|生後|日齢|在胎)', stem))
-    q = {'id': num, 'lab': '%s%s%d' % (KAI, blk, no), 'blk': blk, 'no': no,
-         'category': c.get('c', '総論'), 'qtype': 'clinical' if clinical else 'general',
-         'difficulty': c.get('d', 'medium'), 'stem': stem,
-         'choices': [uni(x) for x in r.get('choices') or []],
-         'correct': r['answer'] if isinstance(r['answer'], list) else [r['answer']],
-         'image': None,
-         'explanation': c.get('p', '解説を準備中です。'),
-         'notes': c.get('n', {}),
-         'exl': c.get('x', '')}
-    if blk in HISSHU:
-        q['hisshu'] = 1
-    if case:
-        q['case'] = case; q['caseRange'] = r['caseRange']
-    if r.get('calc'):
-        q['calc'] = uni(r['calc']); q['choices'] = []
-    if r.get('tbl'):
-        q['tbl'] = r['tbl']
-    if r.get('figs'):
-        q['figs'] = r['figs']
-    if c.get('k'):
-        q['kinki'] = c['k']
-    assert q['category'] in CATS, (qid, q['category'])
-    if c.get('n'):
-        assert sorted(c['n'].keys()) == list('abcde')[:len(q['choices'])], (qid, c['n'].keys())
-    qs.append(q)
-    for j, x in enumerate(c.get('qa', [])):
-        item = {'id': len(qa_all) + 1, 't': x.get('t', 'ox'), 'c': q['category'], 'q': x['q'], 'e': x['e'], 'src': q['lab']}
-        if item['t'] == 'ox':
-            assert isinstance(x['a'], bool), (qid, x)
-            item['a'] = x['a']
-        else:
-            item['A'] = x['A']; item['B'] = x['B']; item['a'] = x['a']
-            assert x['a'] in ('A', 'B'), (qid, x)
-        qa_all.append(item)
+TAIL = re.compile(r'\s*別\s*冊\s*No\.\s*\d+[\sＡ-ＥA-E、，,]*$')
+for KAI in KAIS:
+    BUILD, CONTENT = os.path.join(BROOT, KAI), os.path.join(CROOT, KAI)
+    kai = int(KAI)
+    raw = json.load(open(os.path.join(BUILD, 'raw.json'), encoding='utf8'))
+    content = {}
+    for fn in sorted(glob.glob(os.path.join(CONTENT, '*.jsonl'))):
+        for ln, line in enumerate(open(fn, encoding='utf8'), 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                o = json.loads(line)
+            except Exception as e:
+                raise SystemExit('%s:%d %s' % (fn, ln, e))
+            content[o['id']] = o
+    missing = []
+    sid = 'k%d' % kai
+    for r in raw['questions']:
+        qid = r['id']; blk = r['block']; no = r['no']
+        num = (BI.index(blk) + 1) * 100 + no
+        if kai != 120:
+            num += kai * 1000
+        c = content.get(qid)
+        if not c:
+            missing.append(qid)
+            c = {}
+        stem = TAIL.sub('', uni(r['stem']))
+        case = r.get('case') and TAIL.sub('', uni(r.get('case')))
+        clinical = bool(case) or bool(re.match(r'^\s*(\d+\s*(歳|か月)|生後|日齢|在胎)', stem))
+        corr = r['answer'] if isinstance(r['answer'], list) else [r['answer']]
+        q = {'id': num, 'kai': kai, 'lab': '%s%s%d' % (KAI, blk, no), 'blk': blk, 'no': no,
+             'category': c.get('c', '医学総論'), 'qtype': 'clinical' if clinical else 'general',
+             'difficulty': c.get('d', 'medium'), 'stem': stem,
+             'choices': [uni(x) for x in r.get('choices') or []],
+             'correct': corr,
+             'image': None,
+             'explanation': c.get('p', '解説を準備中です。'),
+             'notes': c.get('n', {}),
+             'exl': c.get('x', '')}
+        if blk in HISSHU:
+            q['hisshu'] = 1
+        if case:
+            q['case'] = case; q['caseRange'] = r['caseRange']
+        if r.get('calc'):
+            q['calc'] = uni(r['calc']); q['choices'] = []
+        if r.get('alt'):
+            q['alt'] = r['alt']
+        if r.get('tbl'):
+            q['tbl'] = sid + '/' + r['tbl']
+        if r.get('figs'):
+            q['figs'] = [dict(f, src=sid + '/' + f['src']) for f in r['figs']]
+        if c.get('k'):
+            q['kinki'] = c['k']
+        assert q['category'] in CATS, (KAI, qid, q['category'])
+        if c.get('n'):
+            assert sorted(c['n'].keys()) == list('abcdefghij')[:len(q['choices'])], (KAI, qid, c['n'].keys())
+        qs.append(q)
+        assert len(c.get('qa', [])) < 10, qid
+        for j, x in enumerate(c.get('qa', [])):
+            # 一問一答のIDは問題IDから決める（あとから項目を足してもずれないように）
+            item = {'id': num * 10 + j, 't': x.get('t', 'ox'), 'c': q['category'], 'q': x['q'], 'e': x['e'], 'src': q['lab']}
+            if item['t'] == 'ox':
+                assert isinstance(x['a'], bool), (qid, x)
+                item['a'] = x['a']
+            else:
+                item['A'] = x['A']; item['B'] = x['B']; item['a'] = x['a']
+                assert x['a'] in ('A', 'B'), (qid, x)
+            qa_all.append(item)
+    d = os.path.join(APP, 'data', sid)
+    os.makedirs(d, exist_ok=True)
+    for sub in ('fig', 'tbl'):
+        dd = os.path.join(d, sub)
+        if os.path.isdir(dd):
+            shutil.rmtree(dd)
+        shutil.copytree(os.path.join(BUILD, sub), dd)
+    print(KAI, 'questions', len(raw['questions']), 'missing content', len(missing), (missing[:8] if missing else ''))
 
+assert len({q['id'] for q in qs}) == len(qs)
 data = {'raw': {'questions': qs, 'images': {}, 'encyc': []}, 'quickqa': qa_all}
-os.makedirs(os.path.join(APP, 'data', sid), exist_ok=True)
-with open(os.path.join(APP, 'data', sid + '.js'), 'w', encoding='utf8') as f:
+with open(os.path.join(APP, 'data', 'kokushi.js'), 'w', encoding='utf8') as f:
     f.write('window.BOARD_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
-for sub in ('fig', 'tbl'):
-    d = os.path.join(APP, 'data', sid, sub)
-    if os.path.isdir(d):
-        shutil.rmtree(d)
-    shutil.copytree(os.path.join(BUILD, sub), d)
-print('questions', len(qs), 'quickqa', len(qa_all), 'missing content', len(missing), (missing[:10] if missing else ''))
+print('total', len(qs), 'quickqa', len(qa_all), 'ox', sum(1 for x in qa_all if x['t'] == 'ox'), 'ab', sum(1 for x in qa_all if x['t'] == 'ab'))

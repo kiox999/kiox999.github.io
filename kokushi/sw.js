@@ -1,10 +1,10 @@
 /* オフライン用キャッシュ。ビルドごとに CACHE 名が変わり、古いキャッシュは削除される */
-var CACHE = 'kokushi-8bfe678a154a';
+var CACHE = 'kokushi-d6669d20a495';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192-v2.png', 'icons/icon-512-v2.png',
              'icons/icon-maskable-512-v2.png', 'icons/apple-touch-icon-v2.png', 'privacy.html', 'terms.html'];
 /* 問題データと別冊の画像は、初回にまとめて取らず、開いたときにキャッシュする。
    版番号（CACHE）にはこれらの中身も含まれる（tools/stamp.py）ので、データを直せば入れ替わる */
-var LAZY = ['data/k120.js', 'data/ref.js'];
+var LAZY = ['data/kokushi.js', 'data/ref.js'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES); }).then(function(){ return self.skipWaiting(); }));
 });

@@ -81,14 +81,21 @@ def content_drawings(page):
     return res
 
 def load_answers():
+    """正答値表。正答２・３の欄がある問題（複数の正答を認めた問題）は ALT に入れる"""
     d = fitz.open(os.path.join(SRC, 'seitou.pdf'))
-    ans = {}
-    for p in d:
-        for m in re.finditer(r'([A-F])(\d{3})\s+([A-J]+|\d+)', p.get_text()):
-            ans['%s%d' % (m.group(1), int(m.group(2)))] = m.group(3)
-    return ans
+    toks = [x.strip() for p in d for x in p.get_text().split('\n') if x.strip()]
+    ans, alt, cur = {}, {}, None
+    for x in toks:
+        if re.fullmatch(r'[A-F]\d{3}', x):
+            cur = '%s%d' % (x[0], int(x[1:]))
+        elif cur and re.fullmatch(r'[A-J]+|[\d.]+', x):
+            if cur in ans:
+                alt.setdefault(cur, []).append(x)
+            else:
+                ans[cur] = x
+    return ans, alt
 
-ANS = load_answers()
+ANS, ALT = load_answers()
 
 def parse_block(blk):
     d = fitz.open(os.path.join(SRC, blk.lower() + '_01.pdf'))
@@ -150,10 +157,13 @@ def split_q(q):
     rows = q['rows']
     # 別冊の参照行を除く
     rows = [r for r in rows if not re.fullmatch(r'\s*別\s*冊\s*', re.sub('<[^>]+>', '', r).replace('　', ' ')) and not re.fullmatch(r'\s*No\.\s*\d+[\sＡ-ＥA-E、，,]*', re.sub('<[^>]+>', '', r).replace('\u3000', ' '))]
-    calc = any('解答：' in r for r in rows)
+    def is_tmpl(r):
+        t = re.sub('<[^>]+>', '', r).replace('　', '').replace(' ', '')
+        return '解答：' in t or re.search(r'：①[②-⑨]*$', t)
+    calc = any(is_tmpl(r) for r in rows)
     body, choices = [], []
     if calc:
-        i = next(k for k, r in enumerate(rows) if '解答：' in r)
+        i = next(k for k, r in enumerate(rows) if is_tmpl(r))
         body = rows[:i]
         tmpl = ''
         for r in rows[i:]:
@@ -165,7 +175,7 @@ def split_q(q):
         return join_rows(body), None, tmpl
     for r in rows:
         p = re.sub('<[^>]+>', '', r).strip()
-        if p[:1] in FW and (len(p) == 1 or p[1] in '　 '):
+        if p and p[0] in FW and (len(p) == 1 or p[1] in '　 '):
             choices.append(r.strip()[1:].strip().lstrip('　'))
         elif choices:
             choices[-1] += '\n' + r.strip().lstrip('　')
@@ -212,6 +222,16 @@ def figures(blk):
                         near = min(labels, key=lambda lb: abs(lb['y'] - l['bbox'][K]))
                         near.setdefault('q', m.group(1))
         labels.sort(key=lambda a: a['y'])
+        # 横に並んだ画像（同じ高さのラベル）は1枚にまとめる
+        rows = []
+        for lab in labels:
+            if rows and abs(rows[-1]['y'] - lab['y']) < 10:
+                r = rows[-1]; r['no'] += '・' + lab['no'].replace('No. ', '').replace('No.', '')
+                if 'q' in lab:
+                    r['q'] = (r['q'] + '、' + lab['q']) if 'q' in r else lab['q']
+            else:
+                rows.append(dict(lab))
+        labels = rows
         for k, lab in enumerate(labels):
             if 'q' not in lab:
                 continue
@@ -240,7 +260,7 @@ def figures(blk):
                     a, b = part.split('～'); nums += list(range(int(a), int(b) + 1))
                 else:
                     nums.append(int(part))
-            for n in nums:
+            for n in dict.fromkeys(nums):
                 figs.setdefault(n, []).append({'src': 'fig/' + fn, 'label': lab['no']})
     return figs
 
@@ -260,15 +280,17 @@ for blk in 'ABCDEF':
             item['caseRange'] = [st['from'], st['to']]
         if tmpl is not None:
             item['calc'] = tmpl
-            item['answer'] = a
+            item['answer'] = a.replace('.', '')
         else:
             item['choices'] = choices
             item['answer'] = [c.lower() for c in a]
+            if qid in ALT:
+                item['alt'] = [[c.lower() for c in x] for x in ALT[qid]]
             n_need = len(a)
             m = re.search(r'(\d)\s*つ選べ', re.sub('<[^>]+>', '', body))
             item['pick'] = int(m.group(1)) if m else 1
             assert item['pick'] == n_need, (qid, item['pick'], a)
-            assert len(choices) == 5, (qid, choices)
+            assert len(choices) >= 5, (qid, choices)
         if q.get('tbl') and tmpl is None:
             item['tbl'] = crop_q(doc, q, qid)
         if q['no'] in figs:
