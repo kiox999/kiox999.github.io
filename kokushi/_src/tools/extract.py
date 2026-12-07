@@ -120,6 +120,7 @@ def open_fixed(path):
     return doc
 
 FIX = {}
+PI_FIX = str.maketrans({'袷': '＋', '安': '－', '或': '→', '庵': '×', '粟': '↓'})
 def fixtext(font, t):
     m = FIX.get(font)
     if not m:
@@ -176,6 +177,8 @@ def page_rows(page, uls=None):
                         grp.append([u, [c]])
                 for u, cs in grp:
                     t = ''.join(c['c'] for c in cs)
+                    if 'PIStd' in s['font']:  # 第116回：記号フォントの字が漢字に化ける
+                        t = t.translate(PI_FIX)
                     if t == '':
                         continue
                     ss = dict(s); ss.pop('chars', None)
@@ -284,7 +287,7 @@ def parse_block(blk):
                 if stem and expect - 1 >= stem['to']:
                     stem = None
                 continue
-            m = re.search(r'次の文を読み、(\d+)[～、](\d+)', plain)
+            m = re.search(r'次の文を読み、(\d+)[～〜、](\d+)', plain)
             if m and expect >= 1:
                 stem = {'from': int(m.group(1)), 'to': int(m.group(2)), 'rows': [], 'page': pi, 'top': r['top']}
                 cur = None
@@ -366,6 +369,8 @@ def split_q(q):
             body, choices = hb, [c if c else '（表を参照）' for c in hc]
             q['tbl'] = True
     choices = [re.sub(r'(?<=\S)　(?=\S)', '', c).replace('　', ' ').strip() for c in choices]
+    # 選択肢が2行にまたがったときの改行と、末尾に紛れた別冊番号を取り除く（第116回）
+    choices = [re.sub(r'\nNo\.\s*\d+.*$', '', c, flags=re.S).replace('\n', '') for c in choices]
     # 第117回E15：矢印（→）が「或」に化ける
     choices = [re.sub(r'或(?!いは)', '→', c) for c in choices]
     # 「胆　石」のような字送りの空白を詰める
