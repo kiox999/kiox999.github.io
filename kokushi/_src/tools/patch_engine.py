@@ -479,7 +479,7 @@ rep("""document.getElementById('subjBtn').addEventListener('click', function(){
   if(location.search){ location.replace(location.pathname); return; }
   location.reload();
 });""", """document.getElementById('subjBtn').addEventListener('click', function(){ location.href = 'https://kiox999.github.io/'; });""")
-rep('title="トップの画面に戻る">トップ</button>', 'title="カシオレ工房のトップへ">工房</button>')
+rep('title="トップの画面に戻る">トップ</button>', 'title="カシオレ工房のトップへ">工房へ</button>')
 rep("""      b = document.getElementById('subjBtn'); if(b) b.click();   /* 科目のホーム → 科目選択 */""",
     """      /* ホームより前の画面はない（科目選択の画面は使わない） */""")
 rep("""  { tab:'home', sel:'#subjBtn', t:'トップに戻る',
