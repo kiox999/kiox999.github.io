@@ -201,6 +201,10 @@ details.deep p{font:400 13.5px/1.85 var(--sans);color:var(--ink);margin:10px 0 0
 .ddlist{margin:8px 0 0;font:400 13.5px/1.75 var(--sans);color:var(--ink)}
 .ddlist ul{margin:2px 0 6px;padding-left:1.3em}
 .ddlist li{margin:2px 0}
+.kkw{color:var(--bad);font-weight:700}
+.ddlist.kk li, .kkblk .ddlist li, .kkblk p{color:var(--bad)}
+.ddlist.kk li::marker, .kkblk li::marker{color:var(--bad)}
+.enlabel.kk{background:var(--bad);color:#fff}
 .ddlist li::marker{color:var(--accent)}
 .ddlh{font-weight:700;color:var(--accent);margin:8px 0 0}
 .ddlist .ddlh:first-child{margin-top:0}
@@ -1662,13 +1666,16 @@ function renderBlocks(content, fmt){
   BLOCK_RE.lastIndex = 0;
   while((m = BLOCK_RE.exec(content)) !== null){
     var before = content.slice(last, m.index).trim();
+    var kk = m[1] === 'LIST' && /禁忌[^：:。]{0,8}[：:]$/.test(before);
     if(before) html += '<p>'+fmt(before)+'</p>';
-    html += m[1] === 'TABLE' ? blockTableHtml(m[2], fmt) : blockListHtml(m[2], fmt);
+    var bh = m[1] === 'TABLE' ? blockTableHtml(m[2], fmt) : blockListHtml(m[2], fmt);
+    html += kk ? bh.replace('<div class="ddlist">', '<div class="ddlist kk">') : bh;
     last = BLOCK_RE.lastIndex;
   }
   var rest = content.slice(last).trim();
   if(rest) html += '<p>'+fmt(rest)+'</p>';
-  return html;
+  /* タグの外にある「禁忌」の語を赤くする */
+  return html.replace(/(^|>)([^<]*)/g, function(_, a, t){ return a + t.replace(/禁忌/g, '<b class="kkw">禁忌</b>'); });
 }
 </script>
 <script>
@@ -3966,8 +3973,8 @@ function encBodyHtml(e, noQuiz){
     h += '<div class="enmeta">'+(e.lv ? '<span class="enlv lv'+e.lv+'">'+e.lv.toUpperCase()+'</span><span>ランク'+e.lv.toUpperCase()+'</span>' : '')+(e.c ? '<span class="encat encatn">'+esc(e.c)+'</span>' : '')+'</div>';
   h += '<div data-hl="'+esc(e.n)+'">';
   encycSecs(e.b).forEach(function(sec){
-    if(sec.label) h += '<div class="enlabel">'+esc(sec.label)+'</div>';
-    h += renderContentWithTable(sec.text);   /* [TABLE]記法を表として描画 */
+    var kk = /禁忌/.test(sec.label || ''); if(sec.label) h += '<div class="enlabel'+(kk ? ' kk' : '')+'">'+esc(sec.label)+'</div>'; if(kk) h += '<div class="kkblk">';
+    h += renderContentWithTable(sec.text); if(kk) h += '</div>';   /* [TABLE]記法を表として描画 */
   });
   h += '</div>' + hlBar(e.n);
   if(!noQuiz && e.kind !== 'drug' && ENCYC.indexOf(e) >= 0) h += encSaveBtn(e.n);
@@ -4860,8 +4867,8 @@ function qaHtml(){
         h += '<div class="qaencbody" data-n="'+esc(ent.n)+'">';
         h += '<div data-hl="'+esc(ent.n)+'">';
         encycSecs(ent.b).forEach(function(sec){
-          if(sec.label) h += '<div class="enlabel">'+esc(sec.label)+'</div>';
-          h += renderContentWithTable(sec.text);
+          var kk = /禁忌/.test(sec.label || ''); if(sec.label) h += '<div class="enlabel'+(kk ? ' kk' : '')+'">'+esc(sec.label)+'</div>'; if(kk) h += '<div class="kkblk">';
+          h += renderContentWithTable(sec.text); if(kk) h += '</div>';
         });
         h += '</div>';
         if(ent.q.length) h += '<button class="qalink" data-qaquiz="'+esc(ent.n)+'">この疾患の問題を解く（'+ent.q.length+'問）</button>';
@@ -6316,7 +6323,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "ec11856ae6a3";
+<script>window.BOARD_BUILD = "7d709a9d1d86";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
@@ -6686,8 +6693,8 @@ function xCardHtml(r){
     if(it.br && it.br.length) h += '<div class="enlabel">商品名</div><p class="dnames">'+it.br.map(esc).join('、')+'</p>';
     if(it.abl && it.abl.length) h += '<div class="enlabel">'+(it.cls ? '主な薬（一般名）' : '別名・略称')+'</div><p class="dnames">'+it.abl.map(esc).join('、')+'</p>';
     xSecs(it.b).forEach(function(sec){
-      if(sec.label) h += '<div class="enlabel">'+esc(sec.label)+'</div>';
-      h += xContent(sec.text);
+      var kk = /禁忌/.test(sec.label || ''); if(sec.label) h += '<div class="enlabel'+(kk ? ' kk' : '')+'">'+esc(sec.label)+'</div>'; if(kk) h += '<div class="kkblk">';
+      h += xContent(sec.text); if(kk) h += '</div>';
     });
     if(it.s === XREF.drug) h += '<div class="chkline">実際の投与は最新の添付文書で確認してください。</div>';
     if(!XREF[it.s.id]) h += '<div class="xbtns">'

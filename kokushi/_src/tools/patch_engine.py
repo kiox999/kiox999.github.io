@@ -506,5 +506,19 @@ rep("      if(q.correct.indexOf(L)>=0) cls += ' ok';\n      else if(s.picked.ind
 # 効果音：専門医とは別の作り（tools/snd_k.js）を使う
 rep("lp.frequency.value = (SUBJ.sound === 'c' ? 3000", "lp.frequency.value = (SUBJ.sound === 'k' ? 3400 : SUBJ.sound === 'c' ? 3000")
 rep("var SND = (SUBJ.sound === 'c')", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'snd_k.js'), encoding='utf8').read() + "var SND = (SUBJ.sound === 'k') ? SND_K : (SUBJ.sound === 'c')")
+# 事典：禁忌を赤で強調（「禁忌・注意：」の見出しと直後の箇条書き、本文中の「禁忌」の語）
+rep("    var before = content.slice(last, m.index).trim();\n    if(before) html += '<p>'+fmt(before)+'</p>';\n    html += m[1] === 'TABLE' ? blockTableHtml(m[2], fmt) : blockListHtml(m[2], fmt);",
+    "    var before = content.slice(last, m.index).trim();\n    var kk = m[1] === 'LIST' && /禁忌[^：:。]{0,8}[：:]$/.test(before);\n    if(before) html += '<p>'+fmt(before)+'</p>';\n    var bh = m[1] === 'TABLE' ? blockTableHtml(m[2], fmt) : blockListHtml(m[2], fmt);\n    html += kk ? bh.replace('<div class=\"ddlist\">', '<div class=\"ddlist kk\">') : bh;")
+rep("  if(rest) html += '<p>'+fmt(rest)+'</p>';\n  return html;\n}",
+    "  if(rest) html += '<p>'+fmt(rest)+'</p>';\n  /* タグの外にある「禁忌」の語を赤くする */\n  return html.replace(/(^|>)([^<]*)/g, function(_, a, t){ return a + t.replace(/禁忌/g, '<b class=\"kkw\">禁忌</b>'); });\n}")
+rep(".ddlist li{margin:2px 0}", ".ddlist li{margin:2px 0}\n.kkw{color:var(--bad);font-weight:700}\n.ddlist.kk li, .kkblk .ddlist li, .kkblk p{color:var(--bad)}\n.ddlist.kk li::marker, .kkblk li::marker{color:var(--bad)}\n.enlabel.kk{background:var(--bad);color:#fff}")
+L0 = "if(sec.label) h += '<div class=\"enlabel\">'+esc(sec.label)+'</div>';"
+L1 = "var kk = /禁忌/.test(sec.label || ''); if(sec.label) h += '<div class=\"enlabel'+(kk ? ' kk' : '')+'\">'+esc(sec.label)+'</div>'; if(kk) h += '<div class=\"kkblk\">';"
+for body in ["h += renderContentWithTable(sec.text);   /* [TABLE]記法を表として描画 */", "h += renderContentWithTable(sec.text);\n        });", "h += xContent(sec.text);"]:
+    ind = None
+    for m in re.finditer(re.escape(L0) + r"\n(\s*)" + re.escape(body), s):
+        ind = m.group(1)
+    assert ind is not None, body
+    s = s.replace(L0 + "\n" + ind + body, L1 + "\n" + ind + body.replace("sec.text);", "sec.text); if(kk) h += '</div>';", 1), 1)
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))
