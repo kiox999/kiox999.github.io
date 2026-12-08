@@ -520,5 +520,9 @@ for body in ["h += renderContentWithTable(sec.text);   /* [TABLE]記法を表と
         ind = m.group(1)
     assert ind is not None, body
     s = s.replace(L0 + "\n" + ind + body, L1 + "\n" + ind + body.replace("sec.text);", "sec.text); if(kk) h += '</div>';", 1), 1)
+# 暗記ポイントを箇条書きで表示（tools/point_list.js）
+rep("function pointCard(t, more){\n  var sp=more ? [t, more] : splitPoint(t);\n  var h='<div class=\"pointcard\"><div class=\"tag\">ここだけ暗記ポイント</div><p>'+esc(sp[0])+'</p></div>';",
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'point_list.js'), encoding='utf8').read() + "function pointCard(t, more){\n  var sp=more ? [t, more] : splitPoint(t);\n  var h='<div class=\"pointcard\"><div class=\"tag\">ここだけ暗記ポイント</div>'+pointBody(sp[0])+'</div>';")
+rep(".ddlist li{margin:2px 0}", ".ddlist li{margin:2px 0}\n.pointcard .ptitle{font-weight:700;margin:2px 0 4px}\n.pointcard .plist{margin:0;padding-left:1.25em}\n.pointcard .plist li{margin:3px 0}\n.pointcard .plist ul{margin:2px 0 0;padding-left:1.1em}\n.pointcard .plead{font-weight:600}")
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))

@@ -1,5 +1,5 @@
 /* オフライン用キャッシュ。ビルドごとに CACHE 名が変わり、古いキャッシュは削除される */
-var CACHE = 'kokushi-7d709a9d1d86';
+var CACHE = 'kokushi-c57fe882c6a9';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192-v2.png', 'icons/icon-512-v2.png',
              'icons/icon-maskable-512-v2.png', 'icons/apple-touch-icon-v2.png', 'privacy.html', 'terms.html'];
 /* 問題データと別冊の画像は、初回にまとめて取らず、開いたときにキャッシュする。

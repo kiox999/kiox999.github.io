@@ -201,6 +201,11 @@ details.deep p{font:400 13.5px/1.85 var(--sans);color:var(--ink);margin:10px 0 0
 .ddlist{margin:8px 0 0;font:400 13.5px/1.75 var(--sans);color:var(--ink)}
 .ddlist ul{margin:2px 0 6px;padding-left:1.3em}
 .ddlist li{margin:2px 0}
+.pointcard .ptitle{font-weight:700;margin:2px 0 4px}
+.pointcard .plist{margin:0;padding-left:1.25em}
+.pointcard .plist li{margin:3px 0}
+.pointcard .plist ul{margin:2px 0 0;padding-left:1.1em}
+.pointcard .plead{font-weight:600}
 .kkw{color:var(--bad);font-weight:700}
 .ddlist.kk li, .kkblk .ddlist li, .kkblk p{color:var(--bad)}
 .ddlist.kk li::marker, .kkblk li::marker{color:var(--bad)}
@@ -2123,9 +2128,46 @@ function splitPoint(t){
 function oldCard(q){
   return q && q.old ? '<div class="pointcard oldcard"><div class="tag">現在の医療との違い</div><p>'+esc(q.old)+'</p></div>' : '';
 }
+/* 暗記ポイントを箇条書きにする。
+   「見出し：本文」の見出しは太字で上に出し、本文は文（。）ごとに1項目。
+   1つの文が「、」で3つ以上の短い項目を並べているだけなら、その項目ごとに分ける
+   （「治療は」「原因は」のような書き出しがあれば、それを親にして子の箇条書きにする）。
+   かっこ（）〈〉｢｣の中の「。」「、」では切らない。 */
+function topSplit(s, sep){
+  var out = [], d = 0, cur = '';
+  for(var i=0;i<s.length;i++){
+    var ch = s[i];
+    if('（(〈「｢『【'.indexOf(ch)>=0) d++;
+    else if('）)〉」｣』】'.indexOf(ch)>=0) d = Math.max(0, d-1);
+    if(d===0 && ch===sep){ out.push(cur); cur=''; continue; }
+    cur += ch;
+  }
+  if(cur) out.push(cur);
+  return out.map(function(x){ return x.trim(); }).filter(Boolean);
+}
+function pointItems(sent){
+  var segs = topSplit(sent, '、');
+  if(segs.length < 3) return [esc(sent)];
+  var lead = '', first = segs[0];
+  var m = /^(.{1,16}?(?:は|：|:))(?=.)/.exec(first);
+  var pairs = segs.slice(1).some(function(x){ return /^[^（(]{1,14}は/.test(x); });
+  if(m && !pairs && topSplit(m[1],'、').length===1){ lead = m[1]; segs[0] = first.slice(m[1].length).trim(); }
+  if(!segs.every(function(x){ return x.length <= 60; })) return [esc(sent)];
+  var sub = '<ul>'+segs.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+  return lead ? ['<span class="plead">'+esc(lead.replace(/[：:]$/,''))+'</span>'+sub] : segs.map(esc);
+}
+function pointBody(t){
+  t = String(t||'').trim();
+  var title = '', m = /^([^：。、]{2,30})：/.exec(t);
+  if(m){ title = m[1]; t = t.slice(m[0].length); }
+  var sents = topSplit(t, '。'), items = [];
+  sents.forEach(function(s){ items = items.concat(pointItems(s)); });
+  if(!title && items.length < 2) return '<p>'+esc(String(arguments[0]||''))+'</p>';
+  return (title ? '<p class="ptitle">'+esc(title)+'</p>' : '') + '<ul class="plist">'+items.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>';
+}
 function pointCard(t, more){
   var sp=more ? [t, more] : splitPoint(t);
-  var h='<div class="pointcard"><div class="tag">ここだけ暗記ポイント</div><p>'+esc(sp[0])+'</p></div>';
+  var h='<div class="pointcard"><div class="tag">ここだけ暗記ポイント</div>'+pointBody(sp[0])+'</div>';
   /* 解説は暗記ポイントの中に畳まず、別の枠でそのまま見せる */
   if(sp[1]) h+='<div class="pointcard expcard"><div class="tag">解説</div><p>'+esc(sp[1])+'</p></div>';
   return h;
@@ -6323,7 +6365,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "7d709a9d1d86";
+<script>window.BOARD_BUILD = "c57fe882c6a9";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
