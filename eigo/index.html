@@ -259,6 +259,48 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ctl button svg{width:28px;height:28px}
 .ctl .big{width:84px;height:84px;background:var(--seal);color:#fff}
 .ctl .big svg{width:38px;height:38px}
+/* ミニ統計（広い画面だけ） */
+.minis{display:none}
+.lvgrid{display:grid;gap:0 16px}
+/* タブレット */
+@media (min-width:700px){
+  .wrap,.top .in,.tabs .in{max-width:900px}
+  .lvgrid{grid-template-columns:1fr 1fr;align-items:start}
+  .tix{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}
+  .cards2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .bs{left:50%;right:auto;bottom:auto;top:50%;width:min(520px,92vw);transform:translate(-50%,-50%);border:3px solid var(--ink);border-radius:20px;animation:popc2 .18s ease-out}
+  @keyframes popc2{from{opacity:0;transform:translate(-50%,-46%)}}
+  .lbody .in,.lhead,.combo,.foot .in{max-width:760px}
+  .qt{font-size:24px}
+  .opt{font-size:17.5px}
+}
+/* PC：左にメニュー、上に掲示板と今日のようす、診察室は2列 */
+@media (min-width:1000px){
+  body{padding-left:232px}
+  .top{margin-left:-232px}
+  .top .in{max-width:none;padding:6px 28px}
+  .tabs{top:58px;bottom:0;right:auto;width:232px;border-top:0;border-right:2px solid var(--ink);padding:18px 14px 20px;z-index:19}
+  .tabs .in{display:flex;flex-direction:column;gap:6px;max-width:none}
+  .tab{flex-direction:row;justify-content:flex-start;gap:12px;min-height:52px;padding:0 14px;border-radius:12px;font-size:15px}
+  .tab:hover{background:var(--bg)}
+  .tab[aria-current=page]{background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink)}
+  .wrap{max-width:1120px;padding:0 32px 60px}
+  .dash{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-top:16px}
+  .dash .board{margin:0;height:100%}
+  .side{display:flex;flex-direction:column;gap:12px}
+  .side .goalrow{margin:0}
+  .minis{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+  .minis div{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center}
+  .minis small{font-size:12px;color:var(--mut)}
+  .minis b{font:800 24px Inter,"Zen Kaku Gothic New",sans-serif}
+  .minis b span{font-size:14px;color:var(--mut)}
+  .lvgrid{gap:0 20px}
+  .tix{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+  .h2{font-size:28px;margin-top:28px}
+  #view > .card{max-width:none}
+  .les .lhead{padding-top:18px}
+}
+@media (min-width:1400px){ .lvgrid{grid-template-columns:repeat(3,1fr)} }
 canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:60}
 dialog{width:min(420px,calc(100vw - 28px));padding:0;border:3px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink);text-align:center}
 dialog::backdrop{background:rgba(0,0,0,.55)}
@@ -543,7 +585,7 @@ function go(t){
 /* ---------- 外来（受付番号の地図） ---------- */
 function learn(){
   var cur = current(), g = S.day.d === dstr() ? S.day.xp : 0, pct = Math.min(1, g/S.goal);
-  var h = '';
+  var h = '<div class="dash"><div>';
   if(cur){
     var cu = cur.unit;
     h += '<div class="board"><div class="r1"><span>カシオレ記念病院 国際外来</span><span class="blink">● 呼出中</span></div>'
@@ -553,11 +595,14 @@ function learn(){
   } else {
     h += '<div class="board"><div class="r1"><span>カシオレ記念病院 国際外来</span><span>受付終了</span></div><div class="call"><span class="rm">本日の外来はすべて終了しました</span></div><div class="what">おつかれさまでした。自主練で復習できます。</div></div>';
   }
-  h += '<div class="goalrow"><span>今日の目標</span><div class="gb"><i style="width:'+Math.round(pct*100)+'%"></i></div><b>'+g+' / '+S.goal+' XP</b></div>';
+  var gx = readG(), doneN = NODES.filter(function(n){ return S.done[n.id] != null; }).length;
+  h += '</div><div class="side"><div class="goalrow"><span>今日の目標</span><div class="gb"><i style="width:'+Math.round(pct*100)+'%"></i></div><b>'+g+' / '+S.goal+' XP</b></div>'
+    + '<div class="minis"><div><small>連勤</small><b>'+streakNow()+'日</b></div><div><small>診た番号</small><b>'+doneN+'<span>/'+NODES.length+'</span></b></div><div><small>習ったことば</small><b>'+Object.keys(S.seen).length+'</b></div><div><small>累計XP</small><b>'+(Math.floor(gx.xpTotal||0)).toLocaleString('ja-JP')+'</b></div></div>'
+    + '</div></div>';
   var lastLv = 0;
   UNITS.forEach(function(u){
     var c = LVC[u.lv];
-    if(u.lv !== lastLv){ h += '<div class="lvh">'+c[1]+'　<small style="font:700 12px \'Zen Kaku Gothic New\',sans-serif">'+c[2]+'</small></div>'; lastLv = u.lv; }
+    if(u.lv !== lastLv){ if(lastLv) h += '</div>'; h += '<div class="lvh">'+c[1]+'　<small style="font:700 12px \'Zen Kaku Gothic New\',sans-serif">'+c[2]+'</small></div><div class="lvgrid">'; lastLv = u.lv; }
     var dn = u.nodes.filter(function(n){ return S.done[n.id] != null; }).length;
     h += '<section class="room" style="--lc:'+c[0]+'"><div class="plate"><div class="no"><span><small>診察室</small><b>'+u.room+'</b></span></div><div><h2>'+esc(u.title)+'</h2><p>'+u.items.length+'語・文 ／ '+(u.nodes.some(function(n){return n.kind==='case';})?'最後に急患':'最後にまとめ')+'</p></div><span class="pct">'+dn+'/'+u.nodes.length+'</span></div><div class="tix">';
     u.nodes.forEach(function(n){
@@ -571,6 +616,7 @@ function learn(){
     });
     h += '</div></section>';
   });
+  h += '</div>';
   h += '<p style="text-align:center;color:var(--mut);font-size:13px;margin-top:28px;font-weight:500">カシオレ記念病院は架空の病院です。実際の診療では施設の手順に従ってください。<br>「リズムで聞き流し」のBGMは Suno（suno.com）で作成しました。</p>';
   $('view').innerHTML = h;
 }
@@ -1092,12 +1138,12 @@ $('dlg').addEventListener('click', function(e){
 function practice(){
   var weak = Object.keys(S.weak).filter(function(id){ return BY[id]; }), seenN = Object.keys(S.seen).length;
   function card(k, ic, bg, t, s, dis){ return '<button class="card" type="button" data-prac="'+k+'"'+(dis?' disabled':'')+'><span class="ic" style="background:'+bg+'">'+ic+'</span><span><b>'+t+'</b><small>'+s+'</small></span></button>'; }
-  $('view').innerHTML = '<div class="h2">自主練</div><p class="lead">自主練ではカシオレが減りません。クリアすると1杯おかわりできます。</p>'
+  $('view').innerHTML = '<div class="h2">自主練</div><p class="lead">自主練ではカシオレが減りません。クリアすると1杯おかわりできます。</p><div class="cards2">'
     + card('rhythm', '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="#fff"/><circle cx="17.5" cy="16" r="3" fill="#fff"/></svg>', 'var(--cas)', 'リズムで聞き流し', '通勤・通学に。BGMのリズムに乗せて、英語→日本語を読み上げます', !TTS)
     + card('weak', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#e0401c" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="#e0401c"/></svg>', '#fff0ec', '苦手をつぶす', weak.length ? 'まちがえたことば '+weak.length+'個から出題' : 'まちがえたことばは、まだありません', !weak.length)
     + card('listen', '<span style="color:#fff;display:grid">'+I.spk+'</span>', 'var(--mon)', 'リスニング特訓', TTS ? (seenN >= 4 ? '習ったことばを、耳だけで聞きとる' : '外来で1つ診ると使えます') : 'この端末では読み上げが使えません', !TTS || seenN < 4)
     + card('mix', I.star, '#fff4cc', 'ランダム復習', seenN >= 4 ? '習ったことば '+seenN+'個からランダム' : '外来で1つ診ると使えます', seenN < 4)
-    + card('patient', face(2,'hi'), '#dbe7f3', '患者さんのことば', '患者さんが使う言い方を集中練習', false);
+    + card('patient', face(2,'hi'), '#dbe7f3', '患者さんのことば', '患者さんが使う言い方を集中練習', false) + '</div>';
 }
 function startPractice(k){
   if(k === 'rhythm') return rhythmSetup();
