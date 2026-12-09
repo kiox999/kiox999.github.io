@@ -397,17 +397,20 @@ function mascot(mood){
     : '<circle cx="49" cy="59" r="5" fill="#2a1430"/><circle cx="71" cy="59" r="5" fill="#2a1430"/><circle cx="51" cy="57" r="1.7" fill="#fff"/><circle cx="73" cy="57" r="1.7" fill="#fff"/>';
   var mouth = mood === 'oh' ? '<ellipse cx="60" cy="74" rx="5" ry="4" fill="#2a1430"/>'
     : '<path d="M50 70q10 '+(mood==='yay'?14:9)+' 20 0" fill="'+(mood==='yay'?'#c2185b':'none')+'" stroke="#2a1430" stroke-width="3.4" stroke-linecap="round"/>';
-  var arms = mood === 'yay' ? '<path d="M26 82q-14-10-14-26M94 82q14-10 14-26" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M26 82q-14-10-14-26M94 82q14-10 14-26" stroke="#1b1b1f" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="0"/>'
-    : '<path d="M28 86q-10 6-12 14M92 86q10 6 12 14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>';
+  /* 腕は白衣の肩口（袖）から出す。袖＝白・墨のふち、手＝実の色の丸 */
+  function arm(d, hx, hy){ return '<path d="'+d+'" stroke="#1b1b1f" stroke-width="12" fill="none" stroke-linecap="round"/><path d="'+d+'" stroke="#fff" stroke-width="7.5" fill="none" stroke-linecap="round"/><circle cx="'+hx+'" cy="'+hy+'" r="5.5" fill="#8b3aa3" stroke="#1b1b1f" stroke-width="2"/>'; }
+  var arms = mood === 'yay'
+    ? arm('M31 99Q18 92 15 76', 15, 72) + arm('M89 99Q102 92 105 76', 105, 72)
+    : arm('M31 99Q22 104 21 114', 21, 117) + arm('M89 99Q98 104 99 114', 99, 117);
   return '<svg viewBox="0 0 120 124" aria-hidden="true">'
-   +'<path d="M26 92q34-14 68 0l4 32H22z" fill="#fff" stroke="#1b1b1f" stroke-width="2.4"/><path d="M60 92v32" stroke="#1b1b1f" stroke-width="2"/><rect x="70" y="100" width="12" height="9" rx="1.5" fill="#e0401c"/>'
-   +arms
+   + arms
+   +'<path d="M28 94q32-14 64 0l5 30H23z" fill="#fff" stroke="#1b1b1f" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 89v35" stroke="#1b1b1f" stroke-width="2"/><path d="M48 90l12 12 12-12" fill="none" stroke="#1b1b1f" stroke-width="2"/><rect x="70" y="104" width="12" height="9" rx="1.5" fill="#e0401c"/>'
    +'<path d="M60 22c2-8 10-12 18-11-2 8-9 12-18 11z" fill="#58a700"/><path d="M60 26V16" stroke="#3d7a00" stroke-width="3" stroke-linecap="round"/>'
-   +'<circle cx="42" cy="46" r="20" fill="#6e2580"/><circle cx="78" cy="46" r="20" fill="#6e2580"/><circle cx="60" cy="70" r="34" fill="#8b3aa3"/>'
+   +'<circle cx="42" cy="46" r="20" fill="#6e2580"/><circle cx="78" cy="46" r="20" fill="#6e2580"/><circle cx="60" cy="68" r="33" fill="#8b3aa3"/>'
    +'<circle cx="36" cy="40" r="5" fill="#fff" opacity=".3"/><circle cx="72" cy="40" r="5" fill="#fff" opacity=".3"/>'
    +'<circle cx="40" cy="72" r="6" fill="#ff7eb6" opacity=".5"/><circle cx="80" cy="72" r="6" fill="#ff7eb6" opacity=".5"/>'
    +eyes+mouth
-   +'<path d="M40 96q-4 12 6 16M80 96q4 12-6 16" fill="none" stroke="#2f3a44" stroke-width="3"/><circle cx="46" cy="113" r="4.5" fill="#cfd8dc" stroke="#2f3a44" stroke-width="2"/>'
+   +'<path d="M44 97q-3 10 4 14" fill="none" stroke="#2f3a44" stroke-width="2.6"/><circle cx="49" cy="113" r="4" fill="#cfd8dc" stroke="#2f3a44" stroke-width="2"/>'
    +'</svg>';
 }
 /* 患者さんの顔 */
