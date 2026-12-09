@@ -94,6 +94,7 @@ a{color:inherit}
 .foot ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .foot li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;line-height:1.6}
 .foot time{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;padding-top:2px}
+.foot .tg{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);border-radius:99px;padding:0 9px;margin-right:8px;line-height:1.6;vertical-align:1px}
 .foot details{margin-top:10px}
 .foot summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink)}
 .foot summary::before{content:'▸';margin-right:8px}.foot details[open] summary::before{content:'▾'}
@@ -135,23 +136,13 @@ const WORKS=[
    text:'架空の「カシオレ記念病院 国際外来」で、受付番号を呼んで英語で診察。医療用語1,190語・フレーズ400文、初級から科ごとの専門用語まで53の診察室。',
    date:'2026-12-09'}
 ];
+/* 更新履歴：作品ごと・日ごとに1行でまとめる。新しいものを上に */
 const LOG=[
-  {date:'2026-12-09',text:'「医療英語道場」に「リズムで聞き流し」を追加しました。BGMのリズムに合わせて英語と日本語を交互に読み上げるので、通勤・通学中の聞き流しに使えます。'},
-  {date:'2026-12-09',text:'「医療英語道場」の医療用語を1,190語・フレーズを400文に増やし、診察室を53室にしました。腹痛・頭痛・発熱・胸痛・けが・子どもなど、主訴別の問診フレーズを加えました。'},
-  {date:'2026-12-09',text:'「医療英語道場」を大きく増やしました。医療用語660語・フレーズ200文、科ごとの専門用語を学ぶ「専門」レベルを加えた34の診察室になりました。英語力チェックを難しくし、英文を日本語の札で組み立てる問題も加えました。'},
-  {date:'2026-12-09',text:'「医療英語道場」を掲載しました。初級・中級・上級の12ユニットを、1回2〜3分のレッスンで進めます。各ユニットの最後には、英語で診察する患者さんが来ます。最初の英語力チェックで飛び級でき、XPはカシスと両替できます。'},
-  {date:'2026-12-08',text:'カシスが、工房のアプリで遊んだ時間でも増えるようになりました（5分ごとに5、1日60まで）。トップページのカシスを押すと、専門医試験 演習と国試過去問 演習のXPと両替できます。'},
-  {date:'2026-12-08',text:'工房共通の通貨「カシス」を始めました。トップページのカシスを押すと、残高・履歴の確認とXPとの両替ができます。カシスは毎日1回もらえます。'},
-  {date:'2026-12-07',text:'「国試過去問 演習」の Trick mode の差し替え選択肢を全件見直し、ほかの選択肢と同じ文になっていたもの、括弧書きや「必ず」「のみ」などで正誤が分かってしまうもの、正誤が怪しいものを直しました。'},
-  {date:'2026-12-07',text:'「国試過去問 演習」に疾患事典を追加しました。医師国家試験出題基準（医学各論）に載っている疾患1,583項目（関連項目166件）を、出題基準のA・B・C分類つきで収録し、分類でも絞り込めます。'},
-  {date:'2026-12-07',text:'「国試過去問 演習」に第116回の396問（採点除外の4問を除く）を追加し、第116〜120回の計1,991問になりました。'},
-  {date:'2026-12-07',text:'「国試過去問 演習」に第117回の395問（採点除外の5問を除く）を追加し、第117〜120回の計1,595問になりました。'},
-  {date:'2026-12-07',text:'「国試過去問 演習」に Trick mode（選択肢が1つ別の文に差し替わる）を追加し、Curtain mode を廃止しました。区分（必修・総論・各論）と一般・臨床でも絞り込めます。'},
-  {date:'2026-12-07',text:'「国試過去問 演習」に第118回の全400問を追加し、第118〜120回の計1,200問になりました。'},
-  {date:'2026-12-07',text:'「国試過去問 演習」に第119回の全400問を追加しました。回・ブロック・必修・問題の形・画像で絞り込めます。'},
-  {date:'2026-12-07',text:'「国試過去問 演習」を掲載しました。第120回医師国家試験の全400問に解説と一問一答をつけています。'},
-  {date:'2026-12-07',text:'当直ゲーム「Five Nights at Hospital」を掲載しました。'},
-  {date:'2026-12-04',text:'カシオレ工房を開設しました。「医療機器道場」と「専門医試験 演習」を掲載しています。'}
+  {date:'2026-12-09',tag:'医療英語道場',text:'掲載。初級〜専門のレッスン、英語で診察する急患、BGMに合わせた聞き流し（単語1,190語・フレーズ400文）'},
+  {date:'2026-12-08',tag:'カシス',text:'工房共通の通貨を開始。毎日もらえて、遊んだ時間でも増え、XPと両替できる'},
+  {date:'2026-12-07',tag:'国試過去問 演習',text:'掲載。第116〜120回の1,991問、疾患事典、Trick mode'},
+  {date:'2026-12-07',tag:'Five Nights at Hospital',text:'掲載'},
+  {date:'2026-12-04',tag:'工房',text:'開設。医療機器道場と専門医試験 演習を掲載'}
 ];
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -261,7 +252,7 @@ function card(w){
     </div></a>`;
 }
 shelves.innerHTML=WORKS.length?`<div class="board">${WORKS.map(card).join('')}</div>`:`<div class="empty">まだ作品がありません。</div>`;
-{const li=l=>`<li><time datetime="${esc(l.date)}">${esc(jp(l.date))}</time><span>${esc(l.text)}</span></li>`;
+{const li=l=>`<li><time datetime="${esc(l.date)}">${esc(jp(l.date))}</time><span><b class="tg">${esc(l.tag)}</b>${esc(l.text)}</span></li>`;
 const SHOW=3,log=document.getElementById('log');
 log.innerHTML=LOG.slice(0,SHOW).map(li).join('');
 const more=document.getElementById('logmore');

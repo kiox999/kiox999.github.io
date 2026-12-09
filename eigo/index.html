@@ -1285,6 +1285,12 @@ function rhythmStop(){
   if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = null; }catch(e){} }
   RH = null;
 }
+/* ほかのアプリに切りかえたり画面を消したりすると、読み上げは止まる端末が多い。
+   BGMだけ鳴り続けないよう、両方とも一時停止する（戻ったら再生ボタンで再開） */
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden && RH && RH.playing){ rhPause(); RH.autoPaused = true; rhDraw(''); var g = document.querySelector('#now .gap'); if(g) g.textContent = 'ほかの画面に移ったので一時停止しました'; }
+});
+window.addEventListener('pagehide', function(){ if(RH) rhythmStop(); });
 function mediaSession(){
   if(!('mediaSession' in navigator)) return;
   try{
