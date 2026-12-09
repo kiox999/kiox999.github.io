@@ -21,7 +21,7 @@ def rsub(pat, b, n=None, flags=0):
 
 # ---- 見出し・メタ情報 ----
 rsub(r'<meta name="description" content="[^"]*">',
-     '<meta name="description" content="医師国家試験の過去問を、厚生労働省が公開した問題・正答・別冊画像そのままで演習。全問に解説と選択肢ごとの理由、過去問から作った一問一答つき。第116回〜第120回を収録。">', 1)
+     '<meta name="description" content="医師国家試験の過去問を、厚生労働省が公開した問題・正答・別冊画像で演習。全問に解説と選択肢ごとの理由、過去問から作った一問一答つき。第112回〜第120回を収録。">', 1)
 rsub(r'<meta property="og:site_name" content="[^"]*">', '<meta property="og:site_name" content="国試過去問 演習">', 1)
 rsub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="国試過去問 演習 ─ 医師国家試験">', 1)
 rsub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="医師国家試験の過去問を解説・一問一答つきで演習。登録不要・無料。">', 1)
@@ -44,11 +44,11 @@ rep('<script src="firebase-config.js"></script>', '<script>\n' + cfg.strip() + '
 
 # ---- ハブ（回を選ぶ画面） ----
 rep('<div class="hubk">BOARD PREP</div>\n  <h1>専門医試験 演習</h1>\n  <div class="hubsub">科目を選んでください。学習の記録と段位は科目ごと、XPは全科目共通です。</div>',
-    '<div class="hubk">NATIONAL MEDICAL LICENSING EXAM</div>\n  <h1>国試過去問 演習</h1>\n  <div class="hubsub">問題・正答・画像は厚生労働省の公開資料そのまま、解説と一問一答はカシオレ侍の作成です。回はひとつにまとめてあり、解く回は演習の画面で選べます。</div>')
+    '<div class="hubk">NATIONAL MEDICAL LICENSING EXAM</div>\n  <h1>国試過去問 演習</h1>\n  <div class="hubsub">問題・正答・画像は厚生労働省の公開資料を加工して作成、解説と一問一答はカシオレ侍の作成です。回はひとつにまとめてあり、解く回は演習の画面で選べます。</div>')
 rep('<span>全科目の事典を検索<small>内科・小児科・救急科の疾患と、薬剤・略語・検査値をまとめて調べられます</small></span>',
     '<span>薬剤・略語・検査値を調べる<small>解説に出てくる薬や略語、検査値の読み方をまとめて調べられます</small></span>')
 rep('<div class="hubnote">科目は、画面右上の「科目切替」からいつでも変えられます。</div>',
-    '<div class="hubnote">画面右上の「トップ」で、いつでもこの画面に戻れます。<br>出典：厚生労働省ホームページ「医師国家試験問題および正答について」（別冊の画像は、厚生労働省の掲載にあたり一部非公表・加工されています）。</div>')
+    '<div class="hubnote">画面右上の「トップ」で、いつでもこの画面に戻れます。<br>出典：厚生労働省ホームページ「医師国家試験問題および正答について」（https://www.mhlw.go.jp/）を加工して作成。別冊の画像は、厚生労働省の掲載にあたり一部非公表・加工されています。解説・一問一答は厚生労働省が作成したものではありません。くわしくは <a href="terms.html">利用規約</a>・<a href="privacy.html">プライバシーポリシー</a>。</div>')
 rep('title="科目を切り替える">科目切替</button>', 'title="トップの画面に戻る">トップ</button>')
 
 # ---- お問い合わせ ----
@@ -491,7 +491,7 @@ rep("""  { tab:'home', sel:'#subjBtn', t:'トップに戻る',
 import re as _re
 _m = _re.search(r"  \{ tab:'hub', sel:'#hubCards'.*?(?=  \{ tab:'home', sel:null, t:'準備ができました')", s, _re.S)
 assert _m; s = s[:_m.start()] + s[_m.end():]
-rep("""     + '<p>詳しくは <a href="terms.html">利用規約</a> と""", """     + '<p><b>出典。</b>問題・正答・画像は、厚生労働省ホームページ「医師国家試験問題および正答について」によります（別冊の画像は、厚生労働省の掲載にあたり一部非公表・加工されています）。解説と一問一答はカシオレ侍の作成です。</p>'
+rep("""     + '<p>詳しくは <a href="terms.html">利用規約</a> と""", """     + '<p><b>出典。</b>問題・正答・画像は、厚生労働省ホームページ「医師国家試験問題および正答について」の公開資料を加工して作成しています（公共データ利用規約 第1.0版に基づく利用。別冊の画像は、厚生労働省の掲載にあたり一部非公表・加工されています）。解説と一問一答はカシオレ侍の作成です。</p>'
      + '<p>詳しくは <a href="terms.html">利用規約</a> と""")
 rep("""    var tabs = document.getElementById('tabs'); if(!tabs || !window.BOARD_SUBJECTS) return;""",
     """    var tabs = document.getElementById('tabs'); if(!tabs || !window.BOARD_SUBJECTS || window.BOARD_SUBJECTS.length < 2) return;""")
@@ -524,5 +524,7 @@ for body in ["h += renderContentWithTable(sec.text);   /* [TABLE]記法を表と
 rep("function pointCard(t, more){\n  var sp=more ? [t, more] : splitPoint(t);\n  var h='<div class=\"pointcard\"><div class=\"tag\">ここだけ暗記ポイント</div><p>'+esc(sp[0])+'</p></div>';",
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'point_list.js'), encoding='utf8').read() + "function pointCard(t, more){\n  var sp=more ? [t, more] : splitPoint(t);\n  var h='<div class=\"pointcard\"><div class=\"tag\">ここだけ暗記ポイント</div>'+pointBody(sp[0])+'</div>';")
 rep(".ddlist li{margin:2px 0}", ".ddlist li{margin:2px 0}\n.pointcard .ptitle{font-weight:700;margin:2px 0 4px}\n.pointcard .plist{margin:0;padding-left:1.25em}\n.pointcard .plist li{margin:3px 0}\n.pointcard .plist ul{margin:2px 0 0;padding-left:1.1em}\n.pointcard .plead{font-weight:600}")
+# 国試では正答率の集計（qstats）を使わないので、データの取り扱いの説明からも外す
+rep('、各問題に初めて答えたときの正誤が、誰の回答かわからない形で問題ごとの正答率の集計に使われます（メモの写真は同期されません）。', 'ます（メモの写真は同期されません）。')
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))
