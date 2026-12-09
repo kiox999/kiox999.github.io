@@ -50,6 +50,10 @@ body.t2::after{animation:lid2 5s infinite}
 <style>
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:18px max(4vw,16px);border-bottom:1px solid var(--ln);background:linear-gradient(#020403,var(--bg))}
 .top h1{margin:0;font-family:"DotGothic16",monospace;font-size:clamp(22px,3vw,30px);font-weight:400;line-height:1.05;color:#f4f1e6;text-shadow:0 0 12px rgba(255,90,78,.55);animation:flick 7s infinite}
+.home{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid #4a5d53;background:var(--pn2);color:#f4f1e6;font:700 15px/1.2 "Zen Kaku Gothic New",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.home:hover{background:#25372f}
+.home[hidden]{display:none}
+.card .home{margin:0 0 14px}
 .top h1 small{display:block;font-size:13px;font-weight:400;color:var(--mu);letter-spacing:0;margin-top:4px}
 .clock{font-size:clamp(34px,5vw,48px);color:var(--lcd);line-height:1;white-space:nowrap;text-shadow:0 0 14px rgba(185,228,164,.5)}
 .bar.fat i{background:var(--red)}
@@ -61,6 +65,7 @@ body.t2::after{animation:lid2 5s infinite}
 .bar i{display:block;height:100%;background:var(--lcd);transition:width .4s}
 </style>
 <header class="top">
+  <a class="home" id="homeTop" href="/" hidden>← 工房</a>
   <h1>Night Calls</h1>
   <div class="clock dot" id="clock">22:00</div>
   <div class="meters">
@@ -1366,7 +1371,7 @@ function finish(){
   prog.trust=Math.max(0,Math.min(100,Math.round(S.trust)));
   save();
   const tr=Math.max(0,Math.min(100,Math.round(S.trust)));
-  $('endCard').innerHTML=`<p class="who">06:00　${N.t}「${N.s}」終了</p><div class="rank${cleared?'':' fail'}">${cleared?'成功':'失敗'}${cleared?`<span>ランク ${rk[1]}</span>`:''}</div><h2>${rk[2]}</h2><p class="who">得点率 ${p100}%（この夜の成功ライン ${N.line[0]}%、A ${N.line[1]}%、S ${N.line[2]}%）</p><p class="who">患者の安全 ${S.safety>0?'+':''}${S.safety}／${max}　看護師の信頼 ${tr}　仮眠 ${Math.floor(S.sleep/60)}時間${Math.floor(S.sleep%60)}分</p>${opened?(NIGHTS[S.ni+1].extra?'<p class="late">……PHSが、まだ鳴っている。<br>Extra Night が現れた。</p>':`<p class="night-name">${NIGHTS[S.ni+1].t}「${NIGHTS[S.ni+1].s}」に進めるようになりました</p>`):''}${N.extra&&cleared?'<p class="night-name">年が明けた。すべての夜を越えました。おつかれさまでした。</p>':''}<ul class="res">${S.log.slice().sort((a,b)=>a.at-b.at).map(r=>`<li><b>${fmt(r.at)} ${esc(r.c.w)}「${esc(r.c.pre)}」</b> <span class="${r.vc}">${r.vl}</span><br>${r.o?'あなたの対応：'+esc(r.o[0])+'<br>':'折り返さないまま朝を迎えた。<br>'}${r.late?`<span class="late">対応の遅れ：${esc(r.c.late)}</span><br>`:''}<span class="who">最善の対応：${esc(r.c.o.find(o=>o[3]===3)[0])}</span>${r.fu.map(f=>`<div class="fu">${esc(f.q)} → ${esc(f.a)} <span class="${fverdict(f.s)[1]}">${fverdict(f.s)[0]}</span></div>`).join('')}</li>`).join('')}</ul><div class="row">${cleared&&S.ni+1<NIGHTS.length?'<button class="btn pri" id="bNextNight">次の夜へ</button>':''}<button class="btn" id="bAgain">この夜をもう一度</button><button class="btn" id="bSel">夜を選ぶ</button></div>`;
+  $('endCard').innerHTML=`<p class="who">06:00　${N.t}「${N.s}」終了</p><div class="rank${cleared?'':' fail'}">${cleared?'成功':'失敗'}${cleared?`<span>ランク ${rk[1]}</span>`:''}</div><h2>${rk[2]}</h2><p class="who">得点率 ${p100}%（この夜の成功ライン ${N.line[0]}%、A ${N.line[1]}%、S ${N.line[2]}%）</p><p class="who">患者の安全 ${S.safety>0?'+':''}${S.safety}／${max}　看護師の信頼 ${tr}　仮眠 ${Math.floor(S.sleep/60)}時間${Math.floor(S.sleep%60)}分</p>${opened?(NIGHTS[S.ni+1].extra?'<p class="late">……PHSが、まだ鳴っている。<br>Extra Night が現れた。</p>':`<p class="night-name">${NIGHTS[S.ni+1].t}「${NIGHTS[S.ni+1].s}」に進めるようになりました</p>`):''}${N.extra&&cleared?'<p class="night-name">年が明けた。すべての夜を越えました。おつかれさまでした。</p>':''}<ul class="res">${S.log.slice().sort((a,b)=>a.at-b.at).map(r=>`<li><b>${fmt(r.at)} ${esc(r.c.w)}「${esc(r.c.pre)}」</b> <span class="${r.vc}">${r.vl}</span><br>${r.o?'あなたの対応：'+esc(r.o[0])+'<br>':'折り返さないまま朝を迎えた。<br>'}${r.late?`<span class="late">対応の遅れ：${esc(r.c.late)}</span><br>`:''}<span class="who">最善の対応：${esc(r.c.o.find(o=>o[3]===3)[0])}</span>${r.fu.map(f=>`<div class="fu">${esc(f.q)} → ${esc(f.a)} <span class="${fverdict(f.s)[1]}">${fverdict(f.s)[0]}</span></div>`).join('')}</li>`).join('')}</ul><div class="row">${cleared&&S.ni+1<NIGHTS.length?'<button class="btn pri" id="bNextNight">次の夜へ</button>':''}<button class="btn" id="bAgain">この夜をもう一度</button><button class="btn" id="bSel">夜を選ぶ</button>${HOME.replace('class="home"','class="home" style="margin:0"')}</div>`;
   $('ovEnd').hidden=false;
   const go=ni=>{$('ovEnd').hidden=true;begin(ni)};
   if($('bNextNight'))$('bNextNight').onclick=()=>go(S.ni+1);
@@ -1375,9 +1380,16 @@ function finish(){
 }
 
 function begin(ni){newNight(ni);S.paused=true;evAt=Date.now()+6000;$('roomSvg').setAttribute('class','');$('roomCap').textContent='当直室。廊下の明かりだけが漏れてくる';render();setDrone(sound);const e=$('intro');e.innerHTML=`<b>22:00</b><span>${NIGHTS[ni].t}　${NIGHTS[ni].s}</span>`;e.hidden=false;setTimeout(()=>{e.hidden=true;S.paused=false;render()},1800)}
+const IN_KOUBOU=/github\.io$/.test(location.hostname);
+const HOME=IN_KOUBOU?'<a class="home" href="/">← カシオレ工房へ戻る</a>':'';
+if(IN_KOUBOU){const h=$('homeTop');h.hidden=false;let at=0;h.onclick=e=>{
+  /* 夜の途中だけ、うっかり押しても消えないよう2回押しにする（やめるボタンと同じ） */
+  if(!S||S.done||!$('ovStart').hidden)return;
+  if(Date.now()>at){e.preventDefault();at=Date.now()+3000;h.textContent='もう一度押すと工房へ';setTimeout(()=>{h.textContent='← 工房'},3000)}
+};}
 function showStart(){
-  $('startCard').innerHTML=`<h2 id="stTitle">Night Calls</h2><p class="who">22時から朝6時まで、ひとりで当直です。病棟からPHSが鳴り続けます。</p><ul class="rules"><li>かかってきたコールは「折り返し待ち」に並びます。<b>どれから折り返すか</b>を選んでください。</li><li>電話で指示すれば数分で終わります。<b>診に行くと15〜25分かかり</b>、その間はほかのコールに出られません。</li><li>急ぐ患者さんを待たせると悪化します。急がないコールは後回しでかまいません。</li><li>適切に動けたコールでは、抗菌薬の選択や血液ガスの評価などの<b>つづきの問題</b>が出ます。</li><li>起きている時間が長いと<b>眠気</b>がたまり、報告の文字がかすんだり、着信に気づくのが遅れたりします。コールがない間は仮眠で回復します。</li><li><b>看護師の信頼</b>は、診に行くと上がり、危ない指示や対応の遅れ、朝に回すことで下がります。厚いと看護師が先回りして準備してくれて診察が5分早く終わり、急ぐコールに「急ぎです」と添えてくれます。薄いと遠慮されて、連絡が5分遅れます。次の夜にも半分引き継がれます。</li><li>朝6時に、患者の安全の得点率が<b>成功ライン</b>を越えていれば成功です。ラインは夜ごとに違い、後の夜ほど低くなります。</li><li>迷ったら上級医に相談できます（一晩に3回まで。看護師の信頼が少し下がります）。</li></ul><div class="nights">${NIGHTS.map((n,i)=>n.extra&&i>=prog.un?'':`<button class="nb" data-n="${i}" ${i<prog.un?'':'disabled'}><b>${n.t}</b><span>${n.s}</span>${i<prog.un?`${prog.best[i]?`<em>${prog.best[i]==='C'?'失敗':'成功　ランク '+prog.best[i]}</em>`:''}`:'<span>前の夜に成功すると選べます</span>'}</button>`).join('')}</div><p class="who">5夜を通して同じコールは出ません。症例はすべて架空です。</p><div class="row"><button class="btn" id="bReset">最初からやり直す（コールを配り直す）</button></div>`;
-  $('startCard').insertAdjacentHTML('beforeend','<p style="margin:14px 0 0;font-size:12px;opacity:.7;text-align:center">学習用のゲームです。実際の診療は、施設の方針と最新のガイドラインに従ってください。'+(/github\.io$/.test(location.hostname)?'<br><a href="/" style="color:inherit">カシオレ工房へ戻る</a>':'')+'</p>');
+  $('startCard').innerHTML=`${HOME}<h2 id="stTitle">Night Calls</h2><p class="who">22時から朝6時まで、ひとりで当直です。病棟からPHSが鳴り続けます。</p><ul class="rules"><li>かかってきたコールは「折り返し待ち」に並びます。<b>どれから折り返すか</b>を選んでください。</li><li>電話で指示すれば数分で終わります。<b>診に行くと15〜25分かかり</b>、その間はほかのコールに出られません。</li><li>急ぐ患者さんを待たせると悪化します。急がないコールは後回しでかまいません。</li><li>適切に動けたコールでは、抗菌薬の選択や血液ガスの評価などの<b>つづきの問題</b>が出ます。</li><li>起きている時間が長いと<b>眠気</b>がたまり、報告の文字がかすんだり、着信に気づくのが遅れたりします。コールがない間は仮眠で回復します。</li><li><b>看護師の信頼</b>は、診に行くと上がり、危ない指示や対応の遅れ、朝に回すことで下がります。厚いと看護師が先回りして準備してくれて診察が5分早く終わり、急ぐコールに「急ぎです」と添えてくれます。薄いと遠慮されて、連絡が5分遅れます。次の夜にも半分引き継がれます。</li><li>朝6時に、患者の安全の得点率が<b>成功ライン</b>を越えていれば成功です。ラインは夜ごとに違い、後の夜ほど低くなります。</li><li>迷ったら上級医に相談できます（一晩に3回まで。看護師の信頼が少し下がります）。</li></ul><div class="nights">${NIGHTS.map((n,i)=>n.extra&&i>=prog.un?'':`<button class="nb" data-n="${i}" ${i<prog.un?'':'disabled'}><b>${n.t}</b><span>${n.s}</span>${i<prog.un?`${prog.best[i]?`<em>${prog.best[i]==='C'?'失敗':'成功　ランク '+prog.best[i]}</em>`:''}`:'<span>前の夜に成功すると選べます</span>'}</button>`).join('')}</div><p class="who">5夜を通して同じコールは出ません。症例はすべて架空です。</p><div class="row"><button class="btn" id="bReset">最初からやり直す（コールを配り直す）</button></div>`;
+  $('startCard').insertAdjacentHTML('beforeend','<p style="margin:14px 0 0;font-size:12px;opacity:.7;text-align:center">学習用のゲームです。実際の診療は、施設の方針と最新のガイドラインに従ってください。'+'</p>');
   $('bReset').onclick=()=>{prog={un:1,best:{}};deal();showStart()};
   $('ovStart').hidden=false;
   $('startCard').querySelectorAll('.nb').forEach(b=>b.onclick=()=>{
