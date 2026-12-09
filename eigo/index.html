@@ -658,8 +658,19 @@ function startNode(id){
   } else ex = buildLesson(n.items);
   begin({node:n, ex:ex, xp:xpOf(n)});
 }
+/* 書く問題は、そのことばがこの回ですでに一度出てから（同義語で迷わないように） */
+function fixType(ex){
+  var shown = {};
+  return ex.map(function(e){
+    var out = e;
+    if(e.ty === 'type' && !shown[e.it.id]) out = {ty:'pick', it:e.it, dir:'ja2en', isNew:e.isNew};
+    (e.its || [e.it]).forEach(function(it){ if(it) shown[it.id] = 1; });
+    return out;
+  });
+}
 function begin(o){
   closeSheet();
+  o.ex = fixType(o.ex);
   L = {node:o.node, ex:o.ex, base:o.ex.length, i:0, done:0, miss:0, combo:0, best:0, xp:o.xp, practice:!!o.practice, test:o.test||null, kase:o.kase||null, mood:'oh', t0:Date.now(), wrongItems:[], requeued:{}};
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
   renderEx();
