@@ -18,7 +18,7 @@
     messagingSenderId: '940899832203'
   };
   var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
-  var UIDKEY = 'ksync-uid', LASTKEY = 'ksync-last';
+  var UIDKEY = 'ksync-uid', LASTKEY = 'ksync-last', REDIR = 'ksync-redirect';
   var opt = { docs: [], onApplied: function () {}, onStatus: function () {} };
   var fb = null, user = null, busy = false, timer = null, loading = null, lastErr = '';
 
@@ -37,6 +37,8 @@
       .then(function () {
         var app = window.firebase.apps.length ? window.firebase.app() : window.firebase.initializeApp(CFG);
         fb = { app: app, auth: app.auth(), db: app.firestore() };
+        /* 画面を移る方式でログインして戻ってきたとき、その結果を受け取る */
+        if (ls(REDIR)) { ls(REDIR, null); fb.auth.getRedirectResult().catch(function (e) { lastErr = (e && (e.code || e.message)) || 'error'; tell(); }); }
         fb.auth.onAuthStateChanged(function (u) {
           user = u || null;
           if (user) { ls(UIDKEY, user.uid); syncNow(); }
@@ -88,15 +90,20 @@
     clearTimeout(timer);
     timer = setTimeout(syncNow, 15000);
   }
+  /* ポップアップはボタンを押したその場で開かないとブラウザに止められるので、ログインの部品は先に読み込んでおく */
+  function prepare() { return loadSdk().then(function () { tell(); }).catch(function () {}); }
   function login() {
-    return loadSdk().then(function () {
+    function go() {
       var p = new window.firebase.auth.GoogleAuthProvider();
       p.setCustomParameters({ prompt: 'select_account' });
       return fb.auth.signInWithPopup(p).catch(function (e) {
-        if (e && /popup-blocked|operation-not-supported/.test(e.code || '')) return fb.auth.signInWithRedirect(p);
+        if (e && /popup-blocked|operation-not-supported/.test(e.code || '')) { ls(REDIR, '1'); return fb.auth.signInWithRedirect(p); }
+        if (e && /popup-closed|cancelled-popup/.test(e.code || '')) return;
         throw e;
-      });
-    }).catch(function (e) { lastErr = (e && (e.code || e.message)) || 'error'; tell(); });
+      }).catch(function (e) { lastErr = (e && (e.code || e.message)) || 'error'; tell(); });
+    }
+    if (fb) return go();
+    return loadSdk().then(go).catch(function (e) { lastErr = (e && (e.code || e.message)) || 'error'; tell(); });
   }
   function logout() {
     if (!fb) return Promise.resolve();
@@ -105,7 +112,7 @@
   function setup(o) {
     for (var k in o) opt[k] = o[k];
     /* 前にログインしていた端末だけ、開いたときにSDKを読み込んで同期する */
-    if (ls(UIDKEY)) loadSdk().catch(function () {});
+    if (ls(UIDKEY) || ls(REDIR)) loadSdk().catch(function () {});
     document.addEventListener('visibilitychange', function () { if (document.hidden && user) { clearTimeout(timer); syncNow(); } });
     window.addEventListener('online', function () { if (user) syncNow(); });
     tell();
@@ -154,6 +161,6 @@
     };
   }
 
-  window.KSync = { setup: setup, dirty: dirty, login: login, logout: logout, syncNow: syncNow, status: status,
+  window.KSync = { setup: setup, prepare: prepare, dirty: dirty, login: login, logout: logout, syncNow: syncNow, status: status,
     util: { add3: add3, pick3: pick3, num: num }, walletDoc: walletDoc, mergeWallet: mergeWallet };
 })();

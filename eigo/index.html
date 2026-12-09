@@ -1463,6 +1463,7 @@ if(window.KSync){
 function drawSync(st){
   var el = $('syncbox'); if(!el || !window.KSync) return;
   st = st || KSync.status();
+  if(!st.ready && !st.user) KSync.prepare();
   if(st.user){
     var t = st.last ? new Date(st.last) : null;
     el.innerHTML = '<p>'+esc(st.user.email)+' でログイン中。'+(st.busy ? '同期しています…' : t ? '最後の同期：'+(t.getMonth()+1)+'/'+t.getDate()+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0') : '')+'</p>'
