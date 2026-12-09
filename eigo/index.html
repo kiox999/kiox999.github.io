@@ -1052,8 +1052,8 @@ function testEnd(){
   save(); SND.win(); confetti();
   var start = ['初級','中級','上級','専門'][lv] + 'から';
   var msg = lv === 0 ? 'まずは初級の診察室1から。基本のことばを固めていきましょう。'
-    : lv === 1 ? '初級は飛び級！ 中級の「痛みを聞きだす」から始めましょう。'
-    : lv === 2 ? '中級まで飛び級！ 上級の「診断を伝える」から始めましょう。'
+    : lv === 1 ? '初級は飛び級！ 中級の「痛みの問診」から始めましょう。'
+    : lv === 2 ? '中級まで飛び級！ 上級の「診断と入院の説明」から始めましょう。'
     : '上級まで飛び級！ 科ごとの専門用語（循環器・呼吸器・小児など）から始めましょう。';
   $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot(lv ? 'yay' : 'hi')+'</div><h2>判定：'+esc(start)+'</h2><p>'+esc(msg)+'</p>'
     + '<div class="lvres">'+[1,2,3].map(function(v,i){ var sc = L.test.log[i]; return '<div class="'+(v <= lv ? 'on' : '')+'"><b>'+LVC[v][1]+'</b>'+(sc == null ? '──' : sc+' / '+TEST_N+(v <= lv ? ' 合格' : ''))+'</div>'; }).join('')+'</div>'
