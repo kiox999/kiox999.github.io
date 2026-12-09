@@ -1323,7 +1323,7 @@ var TRACKS = [
   {id:'steady', name:'BGM1', file:'bgm.m4a', bars:94, off:0},
   {id:'pop', name:'BGM2', file:'bgm-pop.m4a', bars:96, off:0.5},     /* 小節の頭が2拍目の位置にある */
   {id:'action', name:'BGM3', file:'bgm-action.m4a', bars:80, off:0},
-  {id:'cyber', name:'BGM4', file:'bgm-cyber.m4a', bars:64, off:0.03}     /* 頭の無音と弱拍を除き、最初の強拍から切り出し */
+  {id:'cyber', name:'BGM4', file:'bgm-cyber.m4a?v=2', bars:64, off:0.08}     /* 原曲は実測120.88bpm。120に伸ばし、最初の強拍の少し前から切り出し */
 ];
 function curTrack(){ for(var i=0;i<TRACKS.length;i++) if(TRACKS[i].id === S.rh.bgm) return TRACKS[i]; return TRACKS[0]; }
 var RH = null;
