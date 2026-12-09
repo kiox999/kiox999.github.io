@@ -1318,12 +1318,13 @@ function startPractice(k){
 
 /* ---------- リズムで聞き流し（BGM 120bpm：1拍0.5秒・1小節2秒） ---------- */
 var BPM = 120, BEAT = 60 / BPM, BAR = BEAT * 4;
-/* BGM はどれも 120bpm。最初の拍から小節の区切りで切り出してあるので、bars 小節でループする */
+/* 原曲のテンポは120ちょうどではない（BGM1は120.4→122、BGM3は120.1→121.9と少しずつ速くなる）ので、
+   拍の位置を測って120bpm一定になるよう伸び縮みさせてある。bars 小節でループ。off は最初の拍までの秒数 */
 var TRACKS = [
-  {id:'steady', name:'BGM1', file:'bgm.m4a', bars:94, off:0},
-  {id:'pop', name:'BGM2', file:'bgm-pop.m4a', bars:96, off:0.5},     /* 小節の頭が2拍目の位置にある */
-  {id:'action', name:'BGM3', file:'bgm-action.m4a', bars:80, off:0},
-  {id:'cyber', name:'BGM4', file:'bgm-cyber.m4a?v=2', bars:64, off:0.08}     /* 原曲は実測120.88bpm。120に伸ばし、最初の強拍の少し前から切り出し */
+  {id:'steady', name:'BGM1', file:'bgm.m4a?v=3', bars:88, off:0},
+  {id:'pop', name:'BGM2', file:'bgm-pop.m4a?v=3', bars:96, off:0.5},     /* 小節の頭が2拍目の位置にある */
+  {id:'action', name:'BGM3', file:'bgm-action.m4a?v=3', bars:80, off:0.18},
+  {id:'cyber', name:'BGM4', file:'bgm4.m4a', bars:60, off:0.28}
 ];
 function curTrack(){ for(var i=0;i<TRACKS.length;i++) if(TRACKS[i].id === S.rh.bgm) return TRACKS[i]; return TRACKS[0]; }
 var RH = null;
