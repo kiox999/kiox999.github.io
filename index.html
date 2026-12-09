@@ -130,9 +130,13 @@ const WORKS=[
    date:'2026-12-07'},
   {title:'国試過去問 演習',href:'/kokushi/',pic:'booklet',
    text:'医師国家試験の過去問を、厚労省の問題・別冊画像そのままで解けます。全問に解説と、過去問から作った一問一答つき。',
-   date:'2026-12-07'}
+   date:'2026-12-07'},
+  {title:'医療英語道場',href:'/eigo/',pic:'eigo',
+   text:'外国人患者の対応に使う英語を、初級・中級・上級のレベル別に。患者対応フレーズ、医学英単語、患者の訴えのリスニング。',
+   date:'2026-12-09'}
 ];
 const LOG=[
+  {date:'2026-12-09',text:'「医療英語道場」を掲載しました。患者対応フレーズ・医学英単語・リスニングを、初級・中級・上級のレベル別に練習できます。XPはカシスと両替できます。'},
   {date:'2026-12-08',text:'カシスが、工房のアプリで遊んだ時間でも増えるようになりました（5分ごとに5、1日60まで）。トップページのカシスを押すと、専門医試験 演習と国試過去問 演習のXPと両替できます。'},
   {date:'2026-12-08',text:'工房共通の通貨「カシス」を始めました。トップページのカシスを押すと、残高・履歴の確認とXPとの両替ができます。カシスは毎日1回もらえます。'},
   {date:'2026-12-07',text:'「国試過去問 演習」の Trick mode の差し替え選択肢を全件見直し、ほかの選択肢と同じ文になっていたもの、括弧書きや「必ず」「のみ」などで正誤が分かってしまうもの、正誤が怪しいものを直しました。'},
@@ -151,6 +155,16 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const jp=d=>{const [y,m,dd]=d.split('-').map(Number);return `${y}年${m}月${dd}日`};
 
 const PICS={
+eigo:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <ellipse cx="240" cy="224" rx="160" ry="8" fill="currentColor" opacity=".08"/>
+ <path d="M64 20h238a14 14 0 0 1 14 14v52a14 14 0 0 1-14 14H140l-30 24 5-24H64a14 14 0 0 1-14-14V34a14 14 0 0 1 14-14z" fill="#fbfbf7" stroke="currentColor" stroke-width="3"/>
+ <text x="183" y="68" fill="#1d3b6e" font-family="Inter,system-ui,sans-serif" font-size="22" textLength="236" lengthAdjust="spacingAndGlyphs" font-weight="700" text-anchor="middle">Where does it hurt?</text>
+ <path d="M396 118H206a14 14 0 0 0-14 14v52a14 14 0 0 0 14 14h126l30 22-5-22h39a14 14 0 0 0 14-14v-52a14 14 0 0 0-14-14z" fill="var(--seal)" stroke="currentColor" stroke-width="3"/>
+ <text x="301" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">どこが痛みますか？</text>
+ <text x="301" y="183" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" opacity=".9">初級・中級・上級</text>
+ <path d="M334 46h7l9-9v38l-9-9h-7z" fill="currentColor"/>
+ <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M358 46q8 10 0 20"/><path d="M370 38q16 18 0 36"/></g>
+</svg>`,
 monitor:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <ellipse cx="240" cy="214" rx="170" ry="10" fill="currentColor" opacity=".08"/>
  <rect x="90" y="34" width="300" height="172" rx="18" fill="#cfd2cb" stroke="currentColor" stroke-width="3"/>
@@ -295,8 +309,8 @@ if(LOG.length>SHOW){more.hidden=false;more.querySelector('summary').textContent=
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('ja-JP');
-/* XPを持っているアプリ（どちらも同じ形で使えるXPを保存している） */
-const XPAPPS=[{id:'senmoni',name:'専門医試験 演習',key:'board-global-v1',href:'/senmoni/'},{id:'kokushi',name:'国試過去問 演習',key:'kokushi-global-v1',href:'/kokushi/'}];
+/* XPを持っているアプリ（どれも同じ形で使えるXPを保存している） */
+const XPAPPS=[{id:'senmoni',name:'専門医試験 演習',key:'board-global-v1',href:'/senmoni/'},{id:'kokushi',name:'国試過去問 演習',key:'kokushi-global-v1',href:'/kokushi/'},{id:'eigo',name:'医療英語道場',key:'iryoeigo-global-v1',href:'/eigo/'}];
 const RATE=10;
 const readG=k=>{try{const o=JSON.parse(localStorage.getItem(k)||'null');return o&&typeof o==='object'?o:null}catch(e){return null}};
 const writeG=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}};
@@ -321,7 +335,7 @@ function renderWallet(){
     <p class="wl-note">10 XP ＝ 1 カシス。両替しても各アプリの累計XPや段位は変わりません。両替の前に、そのアプリを開いているタブは閉じてください（開いたままだと、アプリ側の保存で両替が上書きされることがあります）。</p>
     ${apps}
     <h3>カシスの増やし方</h3>
-    <p class="wl-note">毎日1回30カシス。工房のアプリで遊んだ時間5分ごとに5カシス（1日60まで）。専門医試験 演習・国試過去問 演習のXPから両替しても増やせます。</p>
+    <p class="wl-note">毎日1回30カシス。工房のアプリで遊んだ時間5分ごとに5カシス（1日60まで）。専門医試験 演習・国試過去問 演習・医療英語道場のXPから両替しても増やせます。</p>
     <h3>最近の出入り</h3>
     ${hist?`<ul class="hist">${hist}</ul>`:'<p class="wl-note">まだありません。</p>'}`;
 }
