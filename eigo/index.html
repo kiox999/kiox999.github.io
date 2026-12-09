@@ -87,7 +87,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .plate .bar i{display:block;height:100%;background:var(--lc)}
 .plate .chev,.lvh .chev{flex:none;width:22px;height:22px;transition:transform .15s;color:var(--mut)}
 .open > .plate .chev,.lvh[aria-expanded=true] .chev{transform:rotate(180deg)}
-.room.fin .plate .no{background:var(--paper);color:var(--lc);box-shadow:inset 0 0 0 2px var(--lc)}
+.room.fin .plate .no{position:relative}
+.room.fin .plate .no::after{content:"✓";position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--mon);color:#fff;font:900 11px/18px Inter,sans-serif;text-align:center;border:2px solid var(--paper)}
 .tix{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;padding:12px}
 .tk{position:relative;height:58px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;box-shadow:0 2px 0 var(--ink);transition:transform .06s;font:inherit}
 .tk:active{transform:translateY(2px);box-shadow:none}
@@ -338,7 +339,6 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   .room{--lc2:color-mix(in srgb,var(--lc) 55%,#fff);border-color:#4a4a53;background:#202026}
   .room.open{border-color:#6b6b76}
   .room.open .plate{border-bottom-color:#3a3a41}
-  .room.fin .plate .no{color:var(--lc2);box-shadow:inset 0 0 0 2px var(--lc2)}
   .plate .bar{background:#3a3a42}.plate .bar i{background:var(--lc2)}
   .lvh .dot{background:color-mix(in srgb,var(--lc) 55%,#fff)}
   .lvh small,.lvh .cnt{color:#c9c6be}
