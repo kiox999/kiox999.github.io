@@ -346,6 +346,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <canvas id="conf" class="hide"></canvas>
 
 <script src="/common/koubou.js"></script>
+<script src="/common/ksync.js"></script>
 <script src="data2.js"></script>
 <script src="data3.js"></script>
 <script src="data4.js"></script>
@@ -385,7 +386,7 @@ var S = (function(){
   if(d.ver !== 3){ d.done = {}; d.placed = null; d.ver = 3; }
   return d;
 })();
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} if(window.KSync) KSync.dirty(); }
 function readG(){ var g=null; try{ g = JSON.parse(localStorage.getItem(GKEY)); }catch(e){} return (g && typeof g === 'object') ? g : {}; }
 /* XP は工房トップの両替所からも書き換わるので、足すたびに読み直してから書く */
 function addXP(n){
@@ -1412,6 +1413,7 @@ function me(){
     + '<dt>ノーミス</dt><dd>'+S.perfect+'回</dd>'
     + '<dt>英語力判定</dt><dd>'+(S.placed && S.placed.lv ? LVC[Math.min(3,S.placed.lv)][1]+' 合格' : '─')+'</dd>'
     + '</dl></div>'
+    + '<div class="set"><b>Googleで引き継ぎ</b><div id="syncbox"></div></div>'
     + '<div class="set"><b>英語力チェック</b><p>受けなおして、飛び級できる診察室を開けます。</p><div class="chips"><button class="chip" type="button" data-retest="1">チェックを受ける</button></div></div>'
     + '<div class="set"><b>1日の目標</b><div class="chips">'+[[10,'ゆるく'],[30,'ふつう'],[50,'しっかり'],[80,'激務']].map(function(o){ return '<button class="chip" type="button" data-goal="'+o[0]+'" aria-pressed="'+(S.goal===o[0])+'">'+o[1]+' '+o[0]+'XP</button>'; }).join('')+'</div></div>'
     + '<div class="set"><b>読み上げの速さ</b><div class="chips">'+[[0.7,'ゆっくり'],[0.9,'ふつう'],[1.05,'はやめ']].map(function(o){ return '<button class="chip" type="button" data-rate="'+o[0]+'" aria-pressed="'+(Math.abs(S.rate-o[0])<.01)+'">'+o[1]+'</button>'; }).join('')+'</div>'
@@ -1419,10 +1421,67 @@ function me(){
     + '<div class="set"><b>効果音</b><div class="chips"><button class="chip" type="button" data-snd="1" aria-pressed="'+S.snd+'">オン</button><button class="chip" type="button" data-snd="0" aria-pressed="'+(!S.snd)+'">オフ</button></div></div>'
     + '<div class="set"><b>カシスとXP</b><p>XPは工房トップの「あなたのカシス」から、10 XP ＝ 1 カシスで両替できます。カシスでカシオレをおかわりすることもできます。</p></div>'
     + '<div class="set"><b>記録を消す</b><p>外来の進み具合・苦手リスト・連勤を消します。XPは消えません。</p><div class="chips"><button class="chip" type="button" data-reset="1" style="color:var(--seal)">消す</button></div></div>'
-    + '<p style="color:var(--mut);font-size:13px;margin-top:18px;font-weight:500">記録はこの端末のブラウザに保存されます。</p>';
+    + '<p style="color:var(--mut);font-size:13px;margin-top:18px;font-weight:500">記録はこの端末のブラウザに保存されます（ログイン中はクラウドにも保存）。</p>';
+  drawSync();
 }
 
 setInterval(function(){ if(!L && tab === 'learn') hdr(); }, 60000);
+/* ---------- Googleで引き継ぎ ---------- */
+function dnum(d){ var p = String(d||'').split('-'); return p.length === 3 ? new Date(+p[0], +p[1]-1, +p[2]).getTime() : 0; }
+function mergeEigo(b, l, c){
+  var U = KSync.util; b = b || {s:{}, g:{}}; var bs = b.s || {}, ls = l.s || {}, cs = c.s || {}, o = JSON.parse(JSON.stringify(ls));
+  o.done = {}; [ls.done||{}, cs.done||{}].forEach(function(m){ for(var k in m) o.done[k] = Math.max(o.done[k] == null ? -1 : o.done[k], m[k]); });
+  o.seen = {}; [ls.seen||{}, cs.seen||{}].forEach(function(m){ for(var k in m) o.seen[k] = Math.max(o.seen[k]||0, m[k]); });
+  o.weak = {}; var wk = {}; [bs.weak||{}, ls.weak||{}, cs.weak||{}].forEach(function(m){ for(var k in m) wk[k] = 1; });
+  for(var k in wk){ var v = U.pick3((bs.weak||{})[k], (ls.weak||{})[k], (cs.weak||{})[k]); if(v) o.weak[k] = v; }
+  var la = ls.streak || {n:0,last:''}, ca = cs.streak || {n:0,last:''};
+  o.streak = dnum(ca.last) > dnum(la.last) ? ca : la;
+  var ld = ls.day || {d:'',xp:0}, cd = cs.day || {d:'',xp:0}, bd = bs.day || {d:'',xp:0};
+  if(ld.d === cd.d) o.day = {d:ld.d, xp: bd.d === ld.d ? U.add3(bd.xp, ld.xp, cd.xp) : Math.max(ld.xp, cd.xp)};
+  else o.day = dnum(cd.d) > dnum(ld.d) ? cd : ld;
+  o.lessons = U.add3(bs.lessons, ls.lessons, cs.lessons); o.perfect = U.add3(bs.perfect, ls.perfect, cs.perfect);
+  var pl = ls.placed && ls.placed.lv || 0, pc = cs.placed && cs.placed.lv || 0;
+  o.placed = (ls.placed || cs.placed) ? (pc > pl ? cs.placed : (ls.placed || cs.placed)) : null;
+  if(ls.rh && cs.rh && cs.rh.auto && !ls.rh.auto) o.rh.auto = cs.rh.auto;
+  var bg = b.g || {}, lg = l.g || {}, cg = c.g || {}, og = JSON.parse(JSON.stringify(lg));
+  og.xp = U.add3(bg.xp, lg.xp, cg.xp); og.xpTotal = U.add3(bg.xpTotal, lg.xpTotal, cg.xpTotal);
+  return {s:o, g:og};
+}
+var syncBox = null;
+if(window.KSync){
+  KSync.setup({
+    docs: [{
+      id: 'eigo',
+      read: function(){ return {s: JSON.parse(JSON.stringify(S)), g: readG()}; },
+      write: function(m){ for(var k in S) if(!(k in m.s)) delete S[k]; for(k in m.s) S[k] = m.s[k]; try{ localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(GKEY, JSON.stringify(m.g)); }catch(e){} },
+      merge: mergeEigo
+    }, KSync.walletDoc()],
+    onApplied: function(){ if(!L && $('les').classList.contains('hide')) go(tab); else hdr(); },
+    onStatus: function(st){ if(tab === 'me' && !L) drawSync(st); }
+  });
+}
+function drawSync(st){
+  var el = $('syncbox'); if(!el || !window.KSync) return;
+  st = st || KSync.status();
+  if(st.user){
+    var t = st.last ? new Date(st.last) : null;
+    el.innerHTML = '<p>'+esc(st.user.email)+' でログイン中。'+(st.busy ? '同期しています…' : t ? '最後の同期：'+(t.getMonth()+1)+'/'+t.getDate()+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0') : '')+'</p>'
+      + (st.error ? '<p style="color:var(--seal)">同期できませんでした（'+esc(st.error)+'）。通信を確かめて、もう一度お試しください。</p>' : '')
+      + '<div class="chips"><button class="chip" type="button" data-sync="now">今すぐ同期</button><button class="chip" type="button" data-sync="out">ログアウト</button></div>';
+  } else {
+    el.innerHTML = '<p>Googleアカウントでログインすると、外来の進み具合・XP・カシスをほかの端末に引き継げます。ログインしなくても、これまでどおりこの端末だけで使えます。</p>'
+      + (st.error ? '<p style="color:var(--seal)">ログインできませんでした（'+esc(st.error)+'）。</p>' : '')
+      + '<div class="chips"><button class="chip" type="button" data-sync="in" aria-pressed="true">Googleでログイン</button></div>'
+      + '<p style="font-size:12.5px">保存するのは学習の記録・XP・カシスだけです。メールアドレスと名前はログインと本人の確認にだけ使い、ほかの人からは見えません。</p>';
+  }
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-sync]'); if(!b || !window.KSync) return;
+  var a = b.dataset.sync;
+  if(a === 'in'){ b.textContent = 'ログイン画面を開いています…'; KSync.login(); }
+  else if(a === 'out'){ if(confirm('ログアウトしますか？ この端末のデータはそのまま残ります。')) KSync.logout(); }
+  else KSync.syncNow();
+});
 window.__eigo = {get L(){ return L; }, BY:BY, jtok:jtok, jAccept:jAccept, jaRead:jaRead};
 go('learn');
 if(!S.placed && !Object.keys(S.done).length) welcome(false);
