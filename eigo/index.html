@@ -23,7 +23,7 @@
   --bg:light-dark(#f3efe6,#141416);--paper:light-dark(#fffdf7,#1e1e22);--ink:light-dark(#1b1b1f,#ecebe6);--mut:light-dark(#5d5a55,#b3b0a8);--line:light-dark(#d9d3c5,#36363c);
   --seal:#e0401c;--seald:#a82c0f;--mon:#0f9b62;--mond:#0a6e45;--monbg:light-dark(#dff5e9,#14301f);--ngbg:light-dark(#fde4dc,#3a1a14);
   --hl:light-dark(#fff1a6,#4a4317);--cas:#7b2d8e;--board:#101512;--led:#57f2a0;--amber:#ffb627;
-  --l1:#127e8a;--l2:#7b2d8e;--l3:#c7461b}
+  --l1:#127e8a;--l2:#7b2d8e;--l3:#c7461b;--l4:#2c5e9e}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:700 16.5px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;word-break:auto-phrase;overflow-x:clip;-webkit-user-select:none;user-select:none}
@@ -280,6 +280,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <canvas id="conf" class="hide"></canvas>
 
 <script src="/common/koubou.js"></script>
+<script src="data2.js"></script>
 <script src="data.js"></script>
 <script src="course.js"></script>
 <script>
@@ -290,7 +291,7 @@ var ALL = D.words.concat(D.phrases), BY = {};
 ALL.forEach(function(it){ BY[it.id] = it; });
 var KEY = 'iryoeigo-v2', GKEY = 'iryoeigo-global-v1';
 var MAXHP = 5, HP_MIN = 20, HP_COST = 30, LESSON_N = 6;
-var LVC = {1:['var(--l1)','初級','はじめての英語診療'],2:['var(--l2)','中級','研修医むけ'],3:['var(--l3)','上級','説明と同意']};
+var LVC = {1:['var(--l1)','初級','はじめての英語診療'],2:['var(--l2)','中級','研修医むけ'],3:['var(--l3)','上級','説明と同意'],4:['var(--l4)','専門','科ごとの医療用語']};
 function $(id){ return document.getElementById(id); }
 function esc(v){ return String(v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function shuf(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
@@ -312,6 +313,8 @@ var S = (function(){
   if(typeof d.rate !== 'number') d.rate = 0.9;
   if(typeof d.snd !== 'boolean') d.snd = true;
   d.lessons = d.lessons || 0; d.perfect = d.perfect || 0;
+  /* コースを作り直したので、進み具合と飛び級だけ消す（習ったことばは残す） */
+  if(d.ver !== 3){ d.done = {}; d.placed = null; d.ver = 3; }
   return d;
 })();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
@@ -464,9 +467,9 @@ var UNITS = C.units.map(function(u, ui){
   }
   var chunks = []; for(var i=0;i<mixed.length;i+=LESSON_N) chunks.push(mixed.slice(i, i+LESSON_N));
   if(chunks.length > 1 && chunks[chunks.length-1].length < 3){ var last = chunks.pop(); chunks[chunks.length-1] = chunks[chunks.length-1].concat(last); }
-  var nodes = chunks.map(function(ch, ci){ return {id:'u'+ui+'l'+ci, kind:'lesson', items:ch}; });
-  if(u.kase) nodes.push({id:'u'+ui+'c', kind:'case', kase:u.kase});
-  else nodes.push({id:'u'+ui+'r', kind:'review', items:items});
+  var nodes = chunks.map(function(ch, ci){ return {id:u.id+'-l'+ci, kind:'lesson', items:ch}; });
+  if(u.kase) nodes.push({id:u.id+'-c', kind:'case', kase:u.kase});
+  else nodes.push({id:u.id+'-r', kind:'review', items:items});
   return {i:ui, lv:u.lv, title:u.title, icon:u.icon, items:items, nodes:nodes};
 });
 var NODES = [], ticket = 0;
@@ -577,6 +580,25 @@ $('bsw').addEventListener('click', function(e){
 /* ---------- 問題をつくる ---------- */
 function spellable(it){ return it.t === 'w' && /^[a-z][a-z ]{2,22}$/i.test(it.en) && !/^[A-Z]+$/.test(it.en); }
 function tok(en){ return en.split(' '); }
+/* 日本語を、並べ替え用の札に分ける（助詞などは前の札にくっつける） */
+var SEG = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter('ja', {granularity:'word'}) : null;
+function jn(s){ return String(s).replace(/[。、．，,!！?？\s]/g,''); }
+function jtok(ja){
+  if(!SEG) return null;
+  var out = [];
+  Array.from(SEG.segment(ja)).forEach(function(g){
+    var w = g.segment; if(!jn(w)) return;
+    var glue = /^[ぁ-ゖー]{1,3}$/.test(w) || /^(ます|です|ました|ません|ください|ている|てい|いる|した|して)/.test(w);
+    if(out.length && glue) out[out.length-1] += w; else out.push(w);
+  });
+  while(out.length > 7){
+    var bi = 0, bl = 1e9;
+    for(var i=0;i<out.length-1;i++){ var l = out[i].length + out[i+1].length; if(l < bl){ bl = l; bi = i; } }
+    out.splice(bi, 2, out[bi] + out[bi+1]);
+  }
+  return out.length >= 3 ? out : null;
+}
+var FUNC = ['a','the','is','are','was','do','does','did','to','for','of','in','on','at','my','your','his','her','it','you','I','me','have','has','be','will','can'];
 function similar(it, n){
   var pool = ALL.filter(function(x){ return x.t === it.t && x.id !== it.id && x.ja !== it.ja && x.en !== it.en; });
   var same = shuf(pool.filter(function(x){ return x.cat === it.cat; })), oth = shuf(pool.filter(function(x){ return x.cat !== it.cat && x.lv === it.lv; })), any = shuf(pool);
@@ -600,11 +622,13 @@ function mkHard(it){
   }
   var n = tok(it.en).length, c2 = [];
   if(n >= 3 && n <= 14){ c2.push('order','order'); if(TTS) c2.push('hearorder'); }
+  if(canJ(it)) c2.push('jorder','jorder');
   if(TTS) c2.push('hear');
   if(!c2.length) c2.push('pick');
   var t2 = pick(c2);
   return t2 === 'pick' ? {ty:'pick', it:it, dir:'ja2en'} : {ty:t2, it:it};
 }
+function canJ(it){ return it.t === 'p' && !/[（）()「」]/.test(it.ja) && !!jtok(it.ja); }
 function matchable(x){ return x.t === 'w' && x.en.length <= 24 && x.ja.length <= 14; }
 function buildLesson(items){
   var first = items.map(mkFirst);
@@ -686,8 +710,9 @@ function renderEx(){
       + '<div class="opts">'+os2.map(function(o,i){ return '<button class="opt" type="button" data-o="'+i+'">'+esc(o.ja)+'</button>'; }).join('')+'</div>';
     setTimeout(function(){ speak(it.en); }, 300);
   } else if(e.ty === 'order' || e.ty === 'hearorder'){
-    var tk = tok(it.en), extra = [];
-    similar(it, 6).forEach(function(o){ tok(o.en).forEach(function(w){ if(extra.length < 3 && tk.indexOf(w) < 0 && extra.indexOf(w) < 0 && Math.random() < .4) extra.push(w); }); });
+    var tk = tok(it.en), extra = [], nx = e.ty === 'order' ? 5 : 2;
+    if(e.ty === 'order'){ shuf(FUNC).forEach(function(w){ if(extra.length < 2 && tk.indexOf(w) < 0) extra.push(w); }); }
+    shuf(similar(it, 8)).forEach(function(o){ tok(o.en).forEach(function(w){ if(extra.length < nx && tk.indexOf(w) < 0 && extra.indexOf(w) < 0 && Math.random() < .5) extra.push(w); }); });
     var bank = shuf(tk.concat(extra)); e.bank = bank; L.pickd = [];
     body = '<div class="qt">'+(e.ty === 'order' ? '英語にしよう' : '聞こえた英語を並べよう')+'</div>'
       + (e.ty === 'order'
@@ -695,6 +720,13 @@ function renderEx(){
         : '<div class="bigsay">'+spkBtn(it.en,'big')+spkBtn(it.en,'s',true)+'</div>')
       + '<div class="ans en" id="ans"></div><div class="bank en" id="bank">'+bank.map(function(w,i){ return '<button class="tile" type="button" data-b="'+i+'">'+esc(w)+'</button>'; }).join('')+'</div>';
     if(e.ty === 'hearorder') setTimeout(function(){ speak(it.en); }, 300);
+  } else if(e.ty === 'jorder'){
+    var jt = jtok(it.ja), jx = [];
+    shuf(similar(it, 8)).forEach(function(o){ (jtok(o.ja) || []).forEach(function(w){ if(jx.length < 3 && jt.indexOf(w) < 0 && jx.indexOf(w) < 0 && Math.random() < .5) jx.push(w); }); });
+    e.jt = jt; e.bank = shuf(jt.concat(jx)); L.pickd = [];
+    body = '<div class="qt">日本語にしよう</div><div class="talk"><div class="face">'+(it.sp==='pt'?face(0,'hi'):mascot('hi'))+'</div><div class="say"><span style="display:flex;align-items:center">'+spkBtn(it.en)+'<span class="en">'+esc(it.en)+'</span></span></div></div>'
+      + '<div class="ans" id="ans"></div><div class="bank" id="bank">'+e.bank.map(function(w,i){ return '<button class="tile" type="button" data-b="'+i+'">'+esc(w)+'</button>'; }).join('')+'</div>';
+    setTimeout(function(){ speak(it.en); }, 300);
   } else if(e.ty === 'type'){
     body = '<div class="qt">英語で書こう</div><div class="talk"><div class="face">'+mascot('hi')+'</div><div class="say">'+esc(it.ja)+'</div></div>'
       + '<textarea class="typ" id="typ" rows="2" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="英語で入力" aria-label="英語で入力"></textarea>';
@@ -779,6 +811,8 @@ function check(){
     [].forEach.call(document.querySelectorAll('[data-o]'), function(b){ var o = e.os[+b.dataset.o]; b.disabled = true; b.classList.remove('sel'); if(o.id === it.id) b.classList.add('right'); else if(+b.dataset.o === L.sel) b.classList.add('wrong'); });
   } else if(e.ty === 'order' || e.ty === 'hearorder'){
     ok = norm(L.pickd.map(function(b){ return e.bank[b]; }).join(' ')) === norm(it.en);
+  } else if(e.ty === 'jorder'){
+    ok = jn(L.pickd.map(function(b){ return e.bank[b]; }).join('')) === jn(it.ja);
   } else if(e.ty === 'type'){
     var v = $('typ').value; ok = norm(v) === norm(it.en); $('typ').disabled = true;
     if(!ok){ var a = norm(v), b = norm(it.en); if(b.length >= 5 && lev(a,b) === 1){ ok = true; extra.typo = true; } }
@@ -871,27 +905,35 @@ function welcome(again){
   $('les').innerHTML = '<div class="welcome"><div class="in"><div class="sign">カシオレ記念病院 国際外来</div><div class="mas">'+mascot('yay')+'</div>'
     + '<h1>'+(again ? '英語力チェック' : 'ようこそ、国際外来へ！')+'</h1>'
     + '<p>'+(again ? 'もう一度チェックして、飛び級できる診察室を開けます。すでにクリアした記録は消えません。' : '研修医のカシスくんです。この外来には、英語を話す患者さんが次々やって来ます。まずはあなたの英語力をチェックさせてください。')+'</p>'
-    + '<p style="font-size:14px">最大15問・約3分。成績に合わせて中級・上級まで飛び級できます。カシオレは減りません。</p>'
+    + '<p style="font-size:14px">1レベル6問、最大18問・約5分。つづりや並べ替えもあります。6問中5問以上で次のレベルへ。カシオレは減りません。</p>'
     + '<div style="display:grid;gap:10px;width:100%;margin-top:8px"><button class="pb" type="button" data-wl="test">英語力チェックを受ける</button><button class="pb ghost" type="button" data-wl="skip">'+(again ? 'やめる' : 'スキップして最初から')+'</button></div>'
     + '</div></div>';
 }
+/* 1レベル6問。単語の英訳・つづり・並べ替え（英訳と和訳）・リスニング。5問以上で合格 */
+var TEST_N = 6, TEST_PASS = 5;
 function testStage(lv){
-  var w = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'w'; })).slice(0, 2);
-  var p = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'p'; })).slice(0, 3);
-  var ex = w.map(function(it){ return {ty:'pick', it:it, dir: Math.random() < .5 ? 'en2ja' : 'ja2en'}; })
-    .concat(p.map(function(it, i){ return i === 0 && TTS ? {ty:'hear', it:it} : it.sp === 'pt' ? {ty:'chat', it:it} : {ty:'pick', it:it, dir:'ja2en'}; }));
-  return shuf(ex);
+  var ws = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'w'; }));
+  var ps = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'p' && tok(x.en).length >= 5 && tok(x.en).length <= 14; }));
+  var sp = ws.filter(spellable), ex = [];
+  ex.push({ty:'pick', it:ws[0], dir:'ja2en'});
+  ex.push(sp.length ? {ty:'type', it:sp[0]} : {ty:'pick', it:ws[1], dir:'ja2en'});
+  ex.push({ty:'order', it:ps[0]});
+  var jp = ps.slice(1).filter(canJ)[0];
+  ex.push(jp ? {ty:'jorder', it:jp} : {ty:'order', it:ps[1]});
+  ex.push(TTS ? {ty:'hear', it:ps[2]} : {ty:'pick', it:ps[2], dir:'ja2en'});
+  ex.push(TTS && sp[1] ? {ty:'type', it:sp[1]} : {ty:'pick', it:ws[2], dir:'en2ja'});
+  return ex;
 }
 function startTest(){
-  var t = {lv:1, ok:0, n:0, passed:0};
+  var t = {lv:1, ok:0, n:0, passed:0, log:[]};
   t.check = function(i){
-    if((i + 1) % 5 !== 0) return false;      /* 5問ごとに判定 */
-    var stageOk = t.ok; t.ok = 0;
-    if(stageOk >= 4){ t.passed = t.lv; if(t.lv < 3){ t.lv++; L.ex = L.ex.concat(testStage(t.lv)); } }
+    if((i + 1) % TEST_N !== 0) return false;
+    var stageOk = t.ok; t.ok = 0; t.log.push(stageOk);
+    if(stageOk >= TEST_PASS){ t.passed = t.lv; if(t.lv < 3){ t.lv++; L.ex = L.ex.concat(testStage(t.lv)); } }
     L.i++; renderEx(); return true;
   };
   begin({node:null, ex:testStage(1), xp:0, test:t});
-  L.base = 15;
+  L.base = TEST_N * 3;
 }
 function testEnd(){
   var lv = L.test.passed, before = S.placed ? S.placed.lv : 0;
@@ -899,13 +941,13 @@ function testEnd(){
   var skipped = 0;
   NODES.forEach(function(n){ if(n.unit.lv <= lv && S.done[n.id] == null){ S.done[n.id] = 0; skipped++; } });
   save(); SND.win(); confetti();
-  var start = lv >= 3 ? '上級の最後まで飛び級！' : ['初級','中級','上級'][lv] + 'から';
+  var start = ['初級','中級','上級','専門'][lv] + 'から';
   var msg = lv === 0 ? 'まずは初級の診察室1から。基本のことばを固めていきましょう。'
-    : lv === 1 ? '初級は飛び級！ 中級の診察室5（痛みを聞きだす）から始めましょう。'
-    : lv === 2 ? '中級まで飛び級！ 上級の診察室9（診断を伝える）から始めましょう。'
-    : 'すべての診察室を飛び級しました。飛ばした番号もいつでも診られます。';
+    : lv === 1 ? '初級は飛び級！ 中級の「痛みを聞きだす」から始めましょう。'
+    : lv === 2 ? '中級まで飛び級！ 上級の「診断を伝える」から始めましょう。'
+    : '上級まで飛び級！ 科ごとの専門用語（循環器・呼吸器・小児など）から始めましょう。';
   $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot(lv ? 'yay' : 'hi')+'</div><h2>判定：'+esc(start)+'</h2><p>'+esc(msg)+'</p>'
-    + '<div class="lvres">'+[1,2,3].map(function(v){ return '<div class="'+(v <= lv ? 'on' : '')+'"><b>'+LVC[v][1]+'</b>'+(v <= lv ? '合格 ・ 飛び級' : '──')+'</div>'; }).join('')+'</div>'
+    + '<div class="lvres">'+[1,2,3].map(function(v,i){ var sc = L.test.log[i]; return '<div class="'+(v <= lv ? 'on' : '')+'"><b>'+LVC[v][1]+'</b>'+(sc == null ? '──' : sc+' / '+TEST_N+(v <= lv ? ' 合格' : ''))+'</div>'; }).join('')+'</div>'
     + (skipped ? '<p style="font-size:13.5px">飛び級した番号には「飛」のハンコがつきます。いつでも診なおせます。</p>' : '')
     + '</div></div><div class="foot"><div class="in"><button class="pb" type="button" id="fin">外来へ</button></div></div>';
   $('fin').onclick = function(){ SND.tap(); quit(); };

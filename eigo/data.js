@@ -380,18 +380,22 @@ When can I go back to work?|いつ仕事に戻れますか。
 Could you speak more slowly, please?|もう少しゆっくり話してもらえますか。` }
   ];
 
+  if (window.EIGO_MORE) { W = W.concat(window.EIGO_MORE.W); P = P.concat(window.EIGO_MORE.P); }
+  var seen = {};
   var words = [], phrases = [];
   W.forEach(function (g) {
     g.s.trim().split('\n').forEach(function (line) {
       var a = line.split('|');
-      if (a.length < 2) return;
+      if (a.length < 2 || seen['w:' + a[0]]) return;
+      seen['w:' + a[0]] = 1;
       words.push({ id: 'w:' + a[0], t: 'w', lv: g.lv, cat: g.cat, en: a[0], ja: a[1], note: a[2] || '' });
     });
   });
   P.forEach(function (g) {
     g.s.trim().split('\n').forEach(function (line) {
       var a = line.split('|');
-      if (a.length < 2) return;
+      if (a.length < 2 || seen['p:' + a[0]]) return;
+      seen['p:' + a[0]] = 1;
       phrases.push({ id: 'p:' + a[0], t: 'p', lv: g.lv, cat: g.sc, sp: g.sp, en: a[0], ja: a[1], note: '' });
     });
   });

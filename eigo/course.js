@@ -6,21 +6,97 @@
 window.EIGO_COURSE = (function () {
   'use strict';
   var units = [
-    { lv: 1, title: '体のどこ？', icon: 'body', from: [['w', 1, '体の部位']] },
-    { lv: 1, title: '具合が悪い', icon: 'sick', from: [['w', 1, '基本の症状'], ['p', 1, '患者の訴え']], kase: 'ankle' },
-    { lv: 1, title: 'ようこそ外来へ', icon: 'hello', from: [['p', 1, '受付・あいさつ'], ['p', 1, 'はじめの問診']] },
-    { lv: 1, title: '診察をはじめよう', icon: 'steth', from: [['p', 1, '診察の声かけ'], ['w', 1, '病院のことば']], kase: 'fever' },
-    { lv: 2, title: '痛みを聞きだす', icon: 'pain', from: [['p', 2, '痛みを聞く'], ['w', 2, '詳しい症状']] },
-    { lv: 2, title: '病歴と病名', icon: 'chart', from: [['p', 2, '病歴を聞く'], ['w', 2, 'よくある病気']], kase: 'chest' },
-    { lv: 2, title: '検査をしよう', icon: 'test', from: [['p', 2, '診察と検査'], ['w', 2, '検査と処置']] },
-    { lv: 2, title: '患者さんの本音', icon: 'talk', from: [['p', 2, '患者の訴え'], ['w', 2, '患者のことば']], kase: 'belly' },
-    { lv: 3, title: '診断を伝える', icon: 'doc', from: [['p', 3, '診断と入院の説明'], ['w', 3, '診療のことば']] },
-    { lv: 3, title: 'むずかしい話', icon: 'heart', from: [['p', 3, '同意と難しい話']], kase: 'family' },
-    { lv: 3, title: '薬と帰り道', icon: 'pill', from: [['p', 3, '薬と帰宅の説明'], ['w', 3, '略語']] },
-    { lv: 3, title: '質問にこたえる', icon: 'ask', from: [['p', 3, '患者の質問']], kase: 'wound' }
+    { id: 'body', lv: 1, title: '体のどこ？', from: [['w', 1, '体の部位']] },
+    { id: 'face', lv: 1, title: '顔と手足', from: [['w', 1, '顔と頭'], ['w', 1, '胴体と手足'], ['p', 1, '受付・あいさつ']] },
+    { id: 'inside', lv: 1, title: '体の中', from: [['w', 1, '体の中'], ['p', 1, 'はじめの問診']] },
+    { id: 'sick', lv: 1, title: '具合が悪い', from: [['w', 1, '基本の症状'], ['p', 1, '患者の訴え']], kase: 'ankle' },
+    { id: 'common', lv: 1, title: 'よくある訴え', from: [['w', 1, 'よくある訴え'], ['p', 1, '患者の訴え2']] },
+    { id: 'hello', lv: 1, title: 'ようこそ外来へ', from: [['w', 1, '院内の場所と人'], ['p', 1, '案内と受付']] },
+    { id: 'exam1', lv: 1, title: '診察をはじめよう', from: [['p', 1, '診察の声かけ'], ['w', 1, '病院のことば']], kase: 'fever' },
+    { id: 'pain', lv: 2, title: '痛みを聞きだす', from: [['p', 2, '痛みを聞く'], ['w', 2, '詳しい症状']] },
+    { id: 'ros', lv: 2, title: '症状をくわしく', from: [['w', 2, '詳しい症状2'], ['p', 2, '症状を確認する']] },
+    { id: 'hx', lv: 2, title: '病歴と病名', from: [['p', 2, '病歴を聞く'], ['w', 2, 'よくある病気']], kase: 'chest' },
+    { id: 'dx', lv: 2, title: '病名いろいろ', from: [['w', 2, 'よくある病気2']] },
+    { id: 'test', lv: 2, title: '検査をしよう', from: [['p', 2, '診察と検査'], ['w', 2, '検査と処置']] },
+    { id: 'pe', lv: 2, title: '体を診る', from: [['p', 2, '診察の指示'], ['w', 2, '検査と処置2']] },
+    { id: 'voice', lv: 2, title: '患者さんの本音', from: [['p', 2, '患者の訴え'], ['w', 2, '患者のことば']], kase: 'belly' },
+    { id: 'walkin', lv: 2, title: 'こんなことで来院', from: [['p', 2, '患者の訴え2']] },
+    { id: 'tell', lv: 3, title: '診断を伝える', from: [['p', 3, '診断と入院の説明'], ['w', 3, '診療のことば']] },
+    { id: 'plan', lv: 3, title: '結果と方針', from: [['p', 3, '結果と方針'], ['w', 3, '診療のことば2']] },
+    { id: 'hard', lv: 3, title: 'むずかしい話', from: [['p', 3, '同意と難しい話']], kase: 'family' },
+    { id: 'meds', lv: 3, title: '薬と帰り道', from: [['p', 3, '薬と帰宅の説明'], ['w', 3, '略語']] },
+    { id: 'chart', lv: 3, title: 'カルテを読む', from: [['w', 3, '略語2'], ['p', 3, '薬の飲み方']] },
+    { id: 'qa', lv: 3, title: '質問にこたえる', from: [['p', 3, '患者の質問']], kase: 'wound' },
+    { id: 'cardio', lv: 4, title: '循環器', from: [['w', 4, '循環器']] },
+    { id: 'resp', lv: 4, title: '呼吸器', from: [['w', 4, '呼吸器']] },
+    { id: 'gi', lv: 4, title: '消化器', from: [['w', 4, '消化器']] },
+    { id: 'renal', lv: 4, title: '腎・泌尿器', from: [['w', 4, '腎・泌尿器']] },
+    { id: 'neuro', lv: 4, title: '脳神経', from: [['w', 4, '脳神経']], kase: 'stroke' },
+    { id: 'psych', lv: 4, title: 'こころ', from: [['w', 4, 'こころ']] },
+    { id: 'peds', lv: 4, title: '小児', from: [['w', 4, '小児']], kase: 'child' },
+    { id: 'obgyn', lv: 4, title: '産婦人科', from: [['w', 4, '産婦人科']] },
+    { id: 'ortho', lv: 4, title: '整形・外傷', from: [['w', 4, '整形・外傷']] },
+    { id: 'derm', lv: 4, title: '皮膚', from: [['w', 4, '皮膚']] },
+    { id: 'id', lv: 4, title: '感染症', from: [['w', 4, '感染症']] },
+    { id: 'lab', lv: 4, title: '検査値', from: [['w', 4, '検査値']] },
+    { id: 'rx', lv: 4, title: 'くすり', from: [['w', 4, 'くすり'], ['p', 4, '専門の説明']] }
   ];
 
   var cases = {
+    stroke: { who: 'リンダさん', age: '急に倒れた夫ロバートさん（68歳）の妻', face: 3, intro: '観光中の夫の様子がおかしいと、奥さんが駆け込んできました。',
+      end: '頭部CTで出血はなく、脳梗塞と考えて脳卒中チームがすぐに治療を始めました。発症時刻がわかっていたのが決め手でした。', steps: [
+      { t: 'hear', en: 'My husband suddenly couldn\'t move his right arm, and his speech is slurred.', q: 'リンダさんは何と言った？', o: [
+        ['夫が急に右腕を動かせなくなり、呂律が回らない', true], ['夫が右腕を骨折した', false], ['夫の話し方はいつもどおりだ', false]] },
+      { t: 'say', q: '脳卒中でいちばん大事な質問', o: [
+        ['When was he last seen normal?', true, '最終健常確認時刻。治療できるかどうかを決める、最重要の情報です。'],
+        ['What did he have for lunch?', false, '昼ごはんの中身は、いまはあとまわしです。'],
+        ['Is he always this quiet?', false, '性格の話ではありません。']] },
+      { t: 'hear', en: 'About forty minutes ago. He was fine at lunch.', q: 'どういう意味？', o: [
+        ['40分ほど前。昼食のときは普通だった', true], ['40時間前から様子がおかしい', false], ['昼食を食べていない', false]] },
+      { t: 'say', q: '治療の前に、薬を確認しよう', o: [
+        ['Does he take any blood thinners?', true, '抗凝固薬の有無は、治療法の選択に直結します。'],
+        ['Does he like to drink tea?', false, 'お茶の好みは関係ありません。'],
+        ['Is he a good husband?', false, 'それはお二人の問題です。']] },
+      { t: 'hear', en: 'No, he only takes something for his blood pressure.', q: 'どういう意味？', o: [
+        ['抗凝固薬は飲んでおらず、血圧の薬だけ', true], ['血液をサラサラにする薬を飲んでいる', false], ['薬は何も飲んでいない', false]] },
+      { t: 'say', q: '次の一手', o: [
+        ['We need a CT scan of his head right away.', true, 'まず出血を除外。時間との勝負です。'],
+        ['Let\'s wait and see if he gets better.', false, '様子を見ている間に、治療のチャンスが失われます。'],
+        ['Please take him back to the hotel to rest.', false, 'ホテルに帰すのは危険です。']] },
+      { t: 'hear', en: 'Is he going to be okay?', q: 'リンダさんは何を聞いている？', o: [
+        ['夫は大丈夫なのか', true], ['いつ帰れるのか', false], ['どこで待てばいいのか', false]] },
+      { t: 'say', q: '不安な家族に', o: [
+        ['We\'re moving as fast as we can. With strokes, every minute counts.', true, '急いで動いていることと、その理由を伝えました。'],
+        ['He\'ll definitely be fine.', false, '約束できないことは言わないようにしましょう。'],
+        ['I don\'t know. Please sit down.', false, '突き放された印象を与えてしまいます。']] }
+    ] },
+    child: { who: 'アヴァちゃんのお母さん', age: '1歳の娘がけいれんした', face: 5, intro: 'ぐったりした1歳の女の子を抱いて、お母さんが来ました。',
+      end: 'お熱以外に異常はなく、単純型の熱性けいれんと考えました。お母さんは落ち着いて帰宅しました。', steps: [
+      { t: 'hear', en: 'My daughter had a seizure at home. She was shaking all over.', q: 'お母さんは何と言った？', o: [
+        ['娘が家でけいれんして、全身がふるえていた', true], ['娘が家で転んで頭を打った', false], ['ふるえていたのはお母さん自身', false]] },
+      { t: 'say', q: '最初に確認したいこと', o: [
+        ['How long did the shaking last?', true, 'けいれんの持続時間は、まず聞くべき情報です。'],
+        ['Why did you let her shake?', false, 'お母さんを責める言い方になっています。'],
+        ['Is she your first child?', false, 'いま必要な情報ではありません。']] },
+      { t: 'hear', en: 'About two minutes. Now she\'s sleepy, but she\'s crying.', q: 'どういう意味？', o: [
+        ['2分ほど。今は眠そうだが泣いている', true], ['20分以上続いた', false], ['今もふるえている', false]] },
+      { t: 'say', q: '原因を探る質問', o: [
+        ['Has she had a fever today?', true, '熱の有無で、熱性けいれんかどうかを考えます。'],
+        ['Has she been to school today?', false, '1歳なので、学校にはまだ行っていません。'],
+        ['Did she eat too much candy?', false, 'お菓子の食べすぎではけいれんしません。']] },
+      { t: 'hear', en: 'Yes. It was thirty-nine point five this morning.', q: 'どういう意味？', o: [
+        ['今朝39.5度あった', true], ['今朝は熱がなかった', false], ['体重が39.5キロ', false]] },
+      { t: 'say', q: '見立てを伝えよう', o: [
+        ['This looks like a febrile seizure. They\'re common in young children and usually not dangerous.', true, 'よくあることで、多くは心配いらないと伝えて安心してもらえました。'],
+        ['This is definitely epilepsy.', false, '1回の熱性けいれんで、てんかんとは決めつけられません。'],
+        ['Febrile seizures are always very dangerous.', false, '必要以上にこわがらせてしまいました。']] },
+      { t: 'hear', en: 'What should I do if it happens again?', q: 'お母さんの質問は？', o: [
+        ['また起きたらどうすればいいか', true], ['また来てもいいか', false], ['薬はいつ飲ませるか', false]] },
+      { t: 'say', q: '家でできることを伝えよう', o: [
+        ['Lay her on her side and time it. If it lasts more than five minutes, call an ambulance.', true, '横向きに寝かせて時間を測り、5分以上なら救急車。お手本どおりです。'],
+        ['Put something in her mouth so she doesn\'t bite her tongue.', false, '口に物を入れるのは危険です。してはいけません。'],
+        ['Hold her down as tightly as you can.', false, '押さえつけるとけがにつながります。']] }
+    ] },
     ankle: { who: 'エマさん', age: '26歳・旅行者', face: 1, intro: '神社の観光中にけがをした旅行者が来ました。',
       end: 'レントゲンで骨折はなく、捻挫でした。シーネで固定して帰宅です。', steps: [
       { t: 'say', q: '最初のひとこと', o: [
