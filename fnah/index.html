@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Five Nights at Hospital｜当直コールをさばく医療ゲーム｜カシオレ工房</title>
+<title>Night Calls｜当直コールをさばく医療ゲーム｜カシオレ工房</title>
 <script src="/common/koubou.js"></script>
 <script>try{window.Koubou&&Koubou.track("fnah")}catch(e){}</script>
 <meta name="description" content="22時から朝6時まで、ひとりで当直。鳴り続けるPHSに、どれから折り返し、電話で済ませるか診に行くかを選ぶ無料の医療ゲーム。全5夜、症例80以上、解説つき。研修医・看護師の学習用。">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0b0d12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="カシオレ工房">
-<meta property="og:title" content="Five Nights at Hospital ─ 当直コールをさばく医療ゲーム">
+<meta property="og:title" content="Night Calls ─ 当直コールをさばく医療ゲーム">
 <meta property="og:description" content="鳴り続けるPHS。どれから折り返すか、診に行くか。全5夜の当直ゲーム。無料・登録不要。">
 <meta property="og:url" content="https://kiox999.github.io/fnah/">
 <meta property="og:image" content="https://kiox999.github.io/icons/og.png">
@@ -61,7 +61,7 @@ body.t2::after{animation:lid2 5s infinite}
 .bar i{display:block;height:100%;background:var(--lcd);transition:width .4s}
 </style>
 <header class="top">
-  <h1>Five Nights at Hospital</h1>
+  <h1>Night Calls</h1>
   <div class="clock dot" id="clock">22:00</div>
   <div class="meters">
     <div class="m"><b>患者の安全</b><span id="mSafe">0</span></div>
@@ -1376,7 +1376,7 @@ function finish(){
 
 function begin(ni){newNight(ni);S.paused=true;evAt=Date.now()+6000;$('roomSvg').setAttribute('class','');$('roomCap').textContent='当直室。廊下の明かりだけが漏れてくる';render();setDrone(sound);const e=$('intro');e.innerHTML=`<b>22:00</b><span>${NIGHTS[ni].t}　${NIGHTS[ni].s}</span>`;e.hidden=false;setTimeout(()=>{e.hidden=true;S.paused=false;render()},1800)}
 function showStart(){
-  $('startCard').innerHTML=`<h2 id="stTitle">Five Nights at Hospital</h2><p class="who">22時から朝6時まで、ひとりで当直です。病棟からPHSが鳴り続けます。</p><ul class="rules"><li>かかってきたコールは「折り返し待ち」に並びます。<b>どれから折り返すか</b>を選んでください。</li><li>電話で指示すれば数分で終わります。<b>診に行くと15〜25分かかり</b>、その間はほかのコールに出られません。</li><li>急ぐ患者さんを待たせると悪化します。急がないコールは後回しでかまいません。</li><li>適切に動けたコールでは、抗菌薬の選択や血液ガスの評価などの<b>つづきの問題</b>が出ます。</li><li>起きている時間が長いと<b>眠気</b>がたまり、報告の文字がかすんだり、着信に気づくのが遅れたりします。コールがない間は仮眠で回復します。</li><li><b>看護師の信頼</b>は、診に行くと上がり、危ない指示や対応の遅れ、朝に回すことで下がります。厚いと看護師が先回りして準備してくれて診察が5分早く終わり、急ぐコールに「急ぎです」と添えてくれます。薄いと遠慮されて、連絡が5分遅れます。次の夜にも半分引き継がれます。</li><li>朝6時に、患者の安全の得点率が<b>成功ライン</b>を越えていれば成功です。ラインは夜ごとに違い、後の夜ほど低くなります。</li><li>迷ったら上級医に相談できます（一晩に3回まで。看護師の信頼が少し下がります）。</li></ul><div class="nights">${NIGHTS.map((n,i)=>n.extra&&i>=prog.un?'':`<button class="nb" data-n="${i}" ${i<prog.un?'':'disabled'}><b>${n.t}</b><span>${n.s}</span>${i<prog.un?`${prog.best[i]?`<em>${prog.best[i]==='C'?'失敗':'成功　ランク '+prog.best[i]}</em>`:''}`:'<span>前の夜に成功すると選べます</span>'}</button>`).join('')}</div><p class="who">5夜を通して同じコールは出ません。症例はすべて架空です。</p><div class="row"><button class="btn" id="bReset">最初からやり直す（コールを配り直す）</button></div>`;
+  $('startCard').innerHTML=`<h2 id="stTitle">Night Calls</h2><p class="who">22時から朝6時まで、ひとりで当直です。病棟からPHSが鳴り続けます。</p><ul class="rules"><li>かかってきたコールは「折り返し待ち」に並びます。<b>どれから折り返すか</b>を選んでください。</li><li>電話で指示すれば数分で終わります。<b>診に行くと15〜25分かかり</b>、その間はほかのコールに出られません。</li><li>急ぐ患者さんを待たせると悪化します。急がないコールは後回しでかまいません。</li><li>適切に動けたコールでは、抗菌薬の選択や血液ガスの評価などの<b>つづきの問題</b>が出ます。</li><li>起きている時間が長いと<b>眠気</b>がたまり、報告の文字がかすんだり、着信に気づくのが遅れたりします。コールがない間は仮眠で回復します。</li><li><b>看護師の信頼</b>は、診に行くと上がり、危ない指示や対応の遅れ、朝に回すことで下がります。厚いと看護師が先回りして準備してくれて診察が5分早く終わり、急ぐコールに「急ぎです」と添えてくれます。薄いと遠慮されて、連絡が5分遅れます。次の夜にも半分引き継がれます。</li><li>朝6時に、患者の安全の得点率が<b>成功ライン</b>を越えていれば成功です。ラインは夜ごとに違い、後の夜ほど低くなります。</li><li>迷ったら上級医に相談できます（一晩に3回まで。看護師の信頼が少し下がります）。</li></ul><div class="nights">${NIGHTS.map((n,i)=>n.extra&&i>=prog.un?'':`<button class="nb" data-n="${i}" ${i<prog.un?'':'disabled'}><b>${n.t}</b><span>${n.s}</span>${i<prog.un?`${prog.best[i]?`<em>${prog.best[i]==='C'?'失敗':'成功　ランク '+prog.best[i]}</em>`:''}`:'<span>前の夜に成功すると選べます</span>'}</button>`).join('')}</div><p class="who">5夜を通して同じコールは出ません。症例はすべて架空です。</p><div class="row"><button class="btn" id="bReset">最初からやり直す（コールを配り直す）</button></div>`;
   $('startCard').insertAdjacentHTML('beforeend','<p style="margin:14px 0 0;font-size:12px;opacity:.7;text-align:center">学習用のゲームです。実際の診療は、施設の方針と最新のガイドラインに従ってください。'+(/github\.io$/.test(location.hostname)?'<br><a href="/" style="color:inherit">カシオレ工房へ戻る</a>':'')+'</p>');
   $('bReset').onclick=()=>{prog={un:1,best:{}};deal();showStart()};
   $('ovStart').hidden=false;
