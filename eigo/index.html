@@ -274,6 +274,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ctl button{width:62px;height:62px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center}
 .ctl button:active{transform:translateY(3px);box-shadow:none}
 .ctl button svg{width:28px;height:28px}
+#rhss{position:fixed;inset:0;z-index:80;background:#000;color:#4a4a4a;cursor:pointer}
+#rhss[hidden]{display:none}
+#rhssT{position:absolute;max-width:60%;transition:none}
+#rhssT .e{font:700 20px/1.35 Inter,sans-serif}#rhssT .j{font-size:15px;margin-top:4px;color:#3a3a3a}
+#rhss small{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;font-size:11px;color:#2c2c2c}
 .ctl .big{width:84px;height:84px;background:var(--seal);color:#fff}
 .ctl .big svg{width:38px;height:38px}
 /* ミニ統計（広い画面だけ） */
@@ -945,8 +950,11 @@ function renderEx(){
   $('les').innerHTML = lhead() + '<div class="lbody"><div class="in">'+body+'</div></div><div class="foot" id="foot"><div class="in">'+foot+'</div></div>';
   if(e.ty === 'type'){ var ta = $('typ'); ta.addEventListener('input', function(){ $('chk').disabled = !ta.value.trim(); }); ta.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); if(ta.value.trim()) check(); } }); setTimeout(function(){ ta.focus(); }, 60); }
 }
+document.addEventListener('visibilitychange', function(){ if(!document.hidden && RH) wakeOn(); });
 $('les').addEventListener('click', function(ev){
   var t;
+  if(RH){ if(SS.on){ ssOff(); return; } ssArm(); }
+  if(ev.target.closest('[data-rhss]')){ ssOn(); return; }
   if(ev.target.closest('[data-quit]')){
     if(L && L.test){ dlg(mascot('oh'), 'チェックをやめる？', 'やめると初級から始まります。あとでカルテから受けなおせます。', [['つづける','close','pb ink'],['やめて最初から','skiptest','pb ghost']]); }
     else if(L && L.done > 0){ dlg(mascot('oh'), '診察をやめる？', 'ここでやめると、この番号の記録は残りません。', [['つづける','close','pb ink'],['やめる','quit','pb ghost']]); }
@@ -1374,6 +1382,7 @@ function rhythmStart(){
   AC = AC || new (window.AudioContext || window.webkitAudioContext)();
   if(AC.state === 'suspended') AC.resume();
   warmTTS();
+  wakeOn();
   RH = {items:items, i:0, playing:true, timer:null, tok:0, count:0, part:'', src:null, gain:null, t0:AC.currentTime + 0.1, raf:0, loading:true};
   rhythmView();
   var tr = curTrack();
@@ -1447,12 +1456,30 @@ function rhythmView(){
     + '<div class="ctl"><button type="button" data-rhc="prev" aria-label="前へ"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>'
     + '<button class="big" type="button" data-rhc="pp" id="rhpp" aria-label="一時停止"></button>'
     + '<button type="button" data-rhc="next" aria-label="次へ"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>'
-    + '<p class="note" style="text-align:center">画面をつけたままにしておいてください。</p></div></div>';
-  rhPP(); rhDraw('');
+    + '<button class="chip" type="button" data-rhss="1" style="display:block;margin:14px auto 0">画面を暗くする</button>'
+    + '<p class="note" style="text-align:center">30秒さわらないと自動で暗くなります。</p></div></div>'
+    + '<div id="rhss" hidden><div id="rhssT"><div class="e"></div><div class="j"></div></div><small>タップで戻る</small></div>';
+  rhPP(); rhDraw(''); ssArm();
 }
 function rhPP(){ var b = $('rhpp'); if(b) b.innerHTML = RH && RH.playing ? '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>'; }
+/* スクリーンセーバー：真っ黒な画面に、うすい文字だけ。焼きつき防止に1語ごとに位置をずらす */
+var SS = {on:false, t:0, lock:null, i:-1};
+function ssArm(){ clearTimeout(SS.t); if(RH && !SS.on) SS.t = setTimeout(function(){ if(RH && RH.playing) ssOn(); else ssArm(); }, 30000); }
+function ssOn(){ var el = $('rhss'); if(!el || !RH) return; SS.on = true; SS.i = -1; el.hidden = false; cancelAnimationFrame(RH.raf); ssText(); }
+function ssOff(){ var el = $('rhss'); SS.on = false; if(el) el.hidden = true; if(RH){ cancelAnimationFrame(RH.raf); beatLoop(); rhDraw(RH.part || ''); } ssArm(); }
+function ssText(part){
+  var box = $('rhssT'); if(!box || !RH) return;
+  var it = RH.items[Math.min(RH.i, RH.items.length-1)];
+  box.querySelector('.e').textContent = RH.playing ? it.en : '一時停止中';
+  box.querySelector('.j').textContent = RH.playing ? it.ja : '';
+  if(SS.i !== RH.i){ SS.i = RH.i; box.style.left = (8 + Math.random()*30)+'%'; box.style.top = (12 + Math.random()*55)+'%'; }
+}
+function wakeOn(){ try{ if('wakeLock' in navigator && !SS.lock) navigator.wakeLock.request('screen').then(function(l){ SS.lock = l; l.addEventListener('release', function(){ SS.lock = null; }); }).catch(function(){}); }catch(e){} }
+function wakeOff(){ try{ if(SS.lock) SS.lock.release(); }catch(e){} SS.lock = null; }
 function rhDraw(part){
   var el = $('now'); if(!el || !RH) return;
+  RH.part = part;
+  if(SS.on){ ssText(); return; }
   var it = RH.items[Math.min(RH.i, RH.items.length-1)];
   if(RH.loading){ el.innerHTML = '<div class="gap">BGMを読みこんでいます…</div>'; return; }
   var en = '<div class="l'+(part==='en'?' speak':'')+'"><small>ENGLISH</small><div class="le">'+esc(it.en)+'</div></div>';
@@ -1489,6 +1516,7 @@ function rhythmStop(){
   try{ if(RH.gain) RH.gain.disconnect(); }catch(e){}
   if(AC && AC.state === 'suspended') AC.resume();
   if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = null; }catch(e){} }
+  clearTimeout(SS.t); SS.on = false; wakeOff();
   RH = null;
 }
 /* ほかのアプリに切りかえたり画面を消したりすると、読み上げは止まる端末が多い。
