@@ -1324,7 +1324,7 @@ var TRACKS = [
   {id:'steady', name:'BGM1', file:'bgm.m4a?v=3', bars:88, off:0},
   {id:'pop', name:'BGM2', file:'bgm-pop.m4a?v=3', bars:96, off:0.5},     /* 小節の頭が2拍目の位置にある */
   {id:'action', name:'BGM3', file:'bgm-action.m4a?v=3', bars:80, off:0.18},
-  {id:'cyber', name:'BGM4', file:'bgm4.m4a', bars:60, off:0.28}
+  {id:'cyber', name:'BGM4', file:'bgm4.m4a?v=2', bars:56, off:0.03}     /* 頭の1小節半（前奏）は除いた */
 ];
 function curTrack(){ for(var i=0;i<TRACKS.length;i++) if(TRACKS[i].id === S.rh.bgm) return TRACKS[i]; return TRACKS[0]; }
 var RH = null;
