@@ -1113,8 +1113,9 @@ function startPractice(k){
 var BPM = 120, BEAT = 60 / BPM, BAR = BEAT * 4, LOOP_END = 188;
 var RH = null, BGM = null;
 S.rh = S.rh || {kind:'w', src:'lv', lvs:{1:true}, order:'en', shadow:false, vol:0.6};
-/* 読み上げは出だしが遅れるので、拍より少し早めに始める（秒） */
-if(typeof S.rh.lat !== 'number' || S.rh.lat === 0.12) S.rh.lat = 0.22;
+/* 読み上げは出だしが遅れる。実際に声が出た時刻をはかって、英語・日本語それぞれの遅れを学習し、そのぶん早めに始める */
+if([0.1, 0, -0.1].indexOf(S.rh.lat) < 0) S.rh.lat = 0;   /* 手動の微調整（秒）。+で早く */
+S.rh.auto = S.rh.auto || {en:0.35, ja:0.35};
 function jaVoice(){
   if(!TTS) return null;
   var vs = speechSynthesis.getVoices().filter(function(v){ return /^ja[-_]/i.test(v.lang); });
@@ -1139,7 +1140,7 @@ function rhythmSetup(){
     + (r.src === 'lv' ? '<div class="chips">'+[1,2,3,4].map(function(v){ return rhChip('lv', v, LVC[v][1], r.lvs[v]); }).join('')+'</div>' : '')+'</div>'
     + '<div class="opt2"><b>順番</b><div class="chips">'+rhChip('order','en','英語 → 日本語',r.order==='en')+rhChip('order','ja','日本語 → 英語',r.order==='ja')+'</div></div>'
     + '<div class="opt2"><b>リピートの間</b><div class="chips">'+rhChip('shadow','0','なし',!r.shadow)+rhChip('shadow','1','1小節あける（声に出してまねる）',r.shadow)+'</div></div>'
-    + '<div class="opt2"><b>読み上げのタイミング</b><div class="chips">'+[[0.32,'もっと早く'],[0.22,'ふつう'],[0.12,'遅め']].map(function(o){ return rhChip('lat', o[0], o[1], Math.abs(r.lat-o[0])<.01); }).join('')+'</div></div>'
+    + '<div class="opt2"><b>読み上げのタイミング</b><div class="chips">'+[[0.1,'早め'],[0,'自動'],[-0.1,'遅め']].map(function(o){ return rhChip('lat', o[0], o[1], Math.abs(r.lat-o[0])<.01); }).join('')+'</div><p class="note" style="margin-top:4px">読み上げの遅れを毎回はかって、自動で合わせます。それでもずれるときに微調整してください。</p></div>'
     + '<div class="opt2"><b>BGMの音量</b><div class="chips">'+[[0.9,'大'],[0.6,'中'],[0.3,'小'],[0,'なし']].map(function(o){ return rhChip('vol', o[0], o[1], Math.abs(r.vol-o[0])<.01); }).join('')+'</div></div>'
     + '<p class="note">'+n+'件をシャッフルして流します。画面を消すと読み上げが止まる端末があるので、画面をつけたままお使いください。5件ごとに1 XP。</p>'
     + '<button class="pb" type="button" data-rhgo="1"'+(n ? '' : ' disabled')+'>'+(n ? '再生する' : 'この条件のことばはありません')+'</button>'
@@ -1156,6 +1157,7 @@ function rhythmStart(){
   var items = rhItems(); if(!items.length) return;
   AC = AC || new (window.AudioContext || window.webkitAudioContext)();
   if(AC.state === 'suspended') AC.resume();
+  warmTTS();
   RH = {items:items, i:0, playing:true, timer:null, tok:0, count:0, part:'', src:null, gain:null, t0:AC.currentTime + 0.1, raf:0, loading:true};
   rhythmView();
   loadBgm(function(b){
@@ -1167,46 +1169,57 @@ function rhythmStart(){
       src.connect(RH.gain); RH.t0 = AC.currentTime + 0.1; src.start(RH.t0); RH.src = src;
     } else RH.t0 = AC.currentTime + 0.1;
     beatLoop(); mediaSession();
-    rhWait(BAR, rhItem, true);
+    rhWait(BAR, rhItem, true, S.rh.order === 'en' ? 'en' : 'ja');
   });
 }
 /* 次の拍の区切りまで待つ（読み上げの出だしの遅れ LAT だけ早めに） */
-function rhWait(grid, fn, first){
+function lead(lang){ return Math.max(0, Math.min(1.2, (S.rh.auto[lang] || 0.35) + S.rh.lat)); }
+function rhWait(grid, fn, first, lang){
   clearTimeout(RH.timer);
-  var tok = RH.tok;
-  var LAT = S.rh.lat, t = AC.currentTime - RH.t0, w = grid - (((t % grid) + grid) % grid) - LAT;
-  if(w < 0.06) w += grid;
-  if(first && t < 0) w = -t + BAR - LAT;
-  RH.timer = setTimeout(function(){ if(RH && RH.playing && tok === RH.tok) fn(); }, w * 1000);
+  var tok = RH.tok, LAT = lang ? lead(lang) : 0;
+  var t = AC.currentTime - RH.t0, w = grid - (((t % grid) + grid) % grid);
+  if(first && t < 0) w = -t + BAR;
+  while(w - LAT < 0.04) w += grid;
+  var target = AC.currentTime + w;
+  RH.timer = setTimeout(function(){ if(RH && RH.playing && tok === RH.tok) fn(target); }, (w - LAT) * 1000);
 }
-function rhSay(text, lang, done){
+function rhSay(text, lang, target, done){
   var tok = RH.tok, fired = false;
   function end(){ if(fired) return; fired = true; duck(false); if(RH && tok === RH.tok && RH.playing) done(); }
   try{
-    speechSynthesis.cancel();
+    if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(lang === 'en' ? String(text).replace(/\bDr\./g,'Doctor') : text);
     if(lang === 'en'){ u.lang = voice ? voice.lang : 'en-US'; if(voice) u.voice = voice; u.rate = S.rate; }
     else { var jv = jaVoice(); u.lang = jv ? jv.lang : 'ja-JP'; if(jv) u.voice = jv; u.rate = 1.05; }
+    u.onstart = function(){
+      /* 実際に声が出た時刻と拍とのずれを、次回の出だしに反映（なめらかに） */
+      if(!RH || target == null) return;
+      var err = AC.currentTime - target;
+      if(Math.abs(err) < 1.5){ S.rh.auto[lang] = Math.max(0, Math.min(1.2, (S.rh.auto[lang] || 0.35) + err * 0.6)); save(); }
+      duck(true);
+    };
     u.onend = end; u.onerror = end;
-    duck(true); speechSynthesis.speak(u);
+    speechSynthesis.speak(u);
   }catch(e){ end(); return; }
-  var est = (lang === 'en' ? text.length * 0.075 / S.rate : text.length * 0.17) + 2.5;
+  var est = (lang === 'en' ? text.length * 0.075 / S.rate : text.length * 0.17) + 3;
   setTimeout(end, est * 1000);
 }
+/* 最初の1回は特に遅れるので、無音で一度しゃべらせて読み上げを起こしておく */
+function warmTTS(){ try{ ['en-US','ja-JP'].forEach(function(l){ var u = new SpeechSynthesisUtterance(l === 'en-US' ? 'ok' : 'はい'); u.lang = l; u.volume = 0; if(l === 'en-US' && voice) u.voice = voice; if(l === 'ja-JP'){ var jv = jaVoice(); if(jv) u.voice = jv; } speechSynthesis.speak(u); }); }catch(e){} }
 function duck(on){ if(RH && RH.gain){ var g = RH.gain.gain, t = AC.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(on ? S.rh.vol * 0.35 : S.rh.vol, t, 0.08); } }
-function rhItem(){
+function rhItem(target){
   if(!RH) return;
   if(RH.i >= RH.items.length){ RH.items = shuf(RH.items); RH.i = 0; }
   var it = RH.items[RH.i], first = S.rh.order === 'en' ? 'en' : 'ja', second = first === 'en' ? 'ja' : 'en';
   rhDraw(first);
   if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title: it.en, artist: it.ja, album: '医療英語道場'}); }catch(e){} }
-  rhSay(first === 'en' ? it.en : it.ja, first, function(){
-    function two(){ rhDraw(second); rhSay(second === 'en' ? it.en : it.ja, second, function(){
+  rhSay(first === 'en' ? it.en : it.ja, first, target, function(){
+    function two(t2){ rhDraw(second); rhSay(second === 'en' ? it.en : it.ja, second, t2, function(){
       RH.count++; if(RH.count % 5 === 0) addXP(1);
-      RH.i++; rhDraw(''); rhWait(BAR, rhItem);
+      RH.i++; rhDraw(''); rhWait(BAR, rhItem, false, first);
     }); }
-    if(S.rh.shadow){ rhDraw('gap'); rhWait(BAR, function(){ RH.timer = setTimeout(function(){ if(RH && RH.playing) rhWait(BAR, two); }, 300); }); }
-    else rhWait(BAR / 2, two);
+    if(S.rh.shadow){ rhDraw('gap'); rhWait(BAR, function(){ rhWait(BAR, two, false, second); }); }
+    else rhWait(BAR / 2, two, false, second);
   });
 }
 function rhythmView(){
@@ -1240,7 +1253,7 @@ function rhPause(){
   if(!RH) return;
   RH.playing = !RH.playing; RH.tok++;
   clearTimeout(RH.timer); speechSynthesis.cancel();
-  if(RH.playing){ AC.resume(); rhWait(BAR, rhItem); } else { AC.suspend(); rhDraw(''); }
+  if(RH.playing){ AC.resume(); rhWait(BAR, rhItem, false, S.rh.order === 'en' ? 'en' : 'ja'); } else { AC.suspend(); rhDraw(''); }
   rhPP();
 }
 function rhSkip(d){
@@ -1248,7 +1261,7 @@ function rhSkip(d){
   RH.tok++; clearTimeout(RH.timer); speechSynthesis.cancel(); duck(false);
   RH.i = Math.max(0, RH.i + d); if(RH.i >= RH.items.length) RH.i = 0;
   rhDraw('');
-  if(RH.playing) rhWait(BAR, rhItem);
+  if(RH.playing) rhWait(BAR, rhItem, false, S.rh.order === 'en' ? 'en' : 'ja');
 }
 function rhythmStop(){
   if(!RH) return;
