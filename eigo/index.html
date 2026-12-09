@@ -235,6 +235,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bigstars svg{width:40px;height:40px;animation:popc .5s backwards}
 .bigstars svg:nth-child(2){animation-delay:.15s}.bigstars svg:nth-child(3){animation-delay:.3s}
 .casend{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--paper);border:2px dashed var(--line);font-size:14.5px;text-align:left;font-weight:500;width:100%}
+/* リズムで聞き流し */
+.rh{flex:1;overflow-y:auto}
+.rh .in{max-width:560px;margin:0 auto;padding:10px 16px 24px;display:grid;gap:14px}
+.rh h2{margin:0;font:400 22px "Dela Gothic One",sans-serif}
+.rh .opt2 b{display:block;font-size:14px;margin-bottom:4px}
+.rh .note{font-size:13px;color:var(--mut);font-weight:500;margin:0}
+.beat{display:flex;justify-content:center;gap:14px;padding:8px 0}
+.beat i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);background:var(--paper);transition:transform .08s,background .08s}
+.beat i.on{background:var(--seal);transform:scale(1.35)}
+.beat i.on:first-child{background:var(--cas)}
+.now{background:var(--paper);border:2px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:18px 16px;min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.now .cnt{font:800 13px Inter,sans-serif;color:var(--mut);display:flex;justify-content:space-between}
+.now .l{padding:10px 12px;border-radius:12px;border:2px solid transparent;transition:background .15s,border-color .15s}
+.now .l.speak{background:var(--hl);border-color:var(--ink)}
+.now .l small{display:block;font-size:11px;color:var(--mut);font-weight:900;letter-spacing:.1em}
+.now .le{font:700 24px/1.35 Inter,"Zen Kaku Gothic New",sans-serif}
+.now .lj{font-size:20px;line-height:1.45}
+.now .gap{font-size:13px;color:var(--seal);font-weight:900;text-align:center;min-height:20px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:18px}
+.ctl button{width:62px;height:62px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center}
+.ctl button:active{transform:translateY(3px);box-shadow:none}
+.ctl button svg{width:28px;height:28px}
+.ctl .big{width:84px;height:84px;background:var(--seal);color:#fff}
+.ctl .big svg{width:38px;height:38px}
 canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:60}
 dialog{width:min(420px,calc(100vw - 28px));padding:0;border:3px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink);text-align:center}
 dialog::backdrop{background:rgba(0,0,0,.55)}
@@ -1066,12 +1090,14 @@ function practice(){
   var weak = Object.keys(S.weak).filter(function(id){ return BY[id]; }), seenN = Object.keys(S.seen).length;
   function card(k, ic, bg, t, s, dis){ return '<button class="card" type="button" data-prac="'+k+'"'+(dis?' disabled':'')+'><span class="ic" style="background:'+bg+'">'+ic+'</span><span><b>'+t+'</b><small>'+s+'</small></span></button>'; }
   $('view').innerHTML = '<div class="h2">自主練</div><p class="lead">自主練ではカシオレが減りません。クリアすると1杯おかわりできます。</p>'
+    + card('rhythm', '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="#fff"/><circle cx="17.5" cy="16" r="3" fill="#fff"/></svg>', 'var(--cas)', 'リズムで聞き流し', '通勤・通学に。BGMのリズムに乗せて、英語→日本語を読み上げます', !TTS)
     + card('weak', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#e0401c" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="#e0401c"/></svg>', '#fff0ec', '苦手をつぶす', weak.length ? 'まちがえたことば '+weak.length+'個から出題' : 'まちがえたことばは、まだありません', !weak.length)
     + card('listen', '<span style="color:#fff;display:grid">'+I.spk+'</span>', 'var(--mon)', 'リスニング特訓', TTS ? (seenN >= 4 ? '習ったことばを、耳だけで聞きとる' : '外来で1つ診ると使えます') : 'この端末では読み上げが使えません', !TTS || seenN < 4)
     + card('mix', I.star, '#fff4cc', 'ランダム復習', seenN >= 4 ? '習ったことば '+seenN+'個からランダム' : '外来で1つ診ると使えます', seenN < 4)
     + card('patient', face(2,'hi'), '#dbe7f3', '患者さんのことば', '患者さんが使う言い方を集中練習', false);
 }
 function startPractice(k){
+  if(k === 'rhythm') return rhythmSetup();
   var seenIt = Object.keys(S.seen).map(function(id){ return BY[id]; }).filter(Boolean), items, ex;
   if(k === 'weak') items = shuf(Object.keys(S.weak).map(function(id){ return BY[id]; }).filter(Boolean)).slice(0, 8);
   else if(k === 'patient') items = shuf(ALL.filter(function(it){ return it.sp === 'pt' && (it.lv === 1 || seenIt.indexOf(it) >= 0); })).slice(0, 8);
@@ -1082,6 +1108,178 @@ function startPractice(k){
   else ex = items.map(mkHard);
   begin({node:null, ex:ex, xp:10, practice:true});
 }
+
+/* ---------- リズムで聞き流し（BGM 120bpm：1拍0.5秒・1小節2秒） ---------- */
+var BPM = 120, BEAT = 60 / BPM, BAR = BEAT * 4, LOOP_END = 188, LAT = 0.12;
+var RH = null, BGM = null;
+S.rh = S.rh || {kind:'w', src:'lv', lvs:{1:true}, order:'en', shadow:false, vol:0.6};
+function jaVoice(){
+  if(!TTS) return null;
+  var vs = speechSynthesis.getVoices().filter(function(v){ return /^ja[-_]/i.test(v.lang); });
+  return vs.filter(function(v){ return /Kyoko|Google|Natural|Nanami|O-ren/i.test(v.name); })[0] || vs[0] || null;
+}
+function rhItems(){
+  var r = S.rh, base = ALL.filter(function(it){ return r.kind === 'all' || it.t === r.kind; });
+  if(r.src === 'seen') base = base.filter(function(it){ return S.seen[it.id]; });
+  else if(r.src === 'weak') base = base.filter(function(it){ return S.weak[it.id]; });
+  else base = base.filter(function(it){ return r.lvs[it.lv]; });
+  return shuf(base);
+}
+function rhChip(key, val, label, on){ return '<button class="chip" type="button" data-rh="'+key+'" data-v="'+val+'" aria-pressed="'+(!!on)+'">'+label+'</button>'; }
+function rhythmSetup(){
+  closeSheet(); L = null;
+  var r = S.rh, n = rhItems().length;
+  $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-rhx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
+    + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>リズムで聞き流し</h2><p class="note">BGM（120bpm）に乗せて、小節の頭で英語、続けて日本語を読み上げます。</p></div></div>'
+    + '<div class="opt2"><b>内容</b><div class="chips">'+rhChip('kind','w','単語',r.kind==='w')+rhChip('kind','p','フレーズ',r.kind==='p')+rhChip('kind','all','ぜんぶ',r.kind==='all')+'</div></div>'
+    + '<div class="opt2"><b>範囲</b><div class="chips">'+rhChip('src','lv','レベルで選ぶ',r.src==='lv')+rhChip('src','seen','習ったことば',r.src==='seen')+rhChip('src','weak','苦手だけ',r.src==='weak')+'</div>'
+    + (r.src === 'lv' ? '<div class="chips">'+[1,2,3,4].map(function(v){ return rhChip('lv', v, LVC[v][1], r.lvs[v]); }).join('')+'</div>' : '')+'</div>'
+    + '<div class="opt2"><b>順番</b><div class="chips">'+rhChip('order','en','英語 → 日本語',r.order==='en')+rhChip('order','ja','日本語 → 英語',r.order==='ja')+'</div></div>'
+    + '<div class="opt2"><b>リピートの間</b><div class="chips">'+rhChip('shadow','0','なし',!r.shadow)+rhChip('shadow','1','1小節あける（声に出してまねる）',r.shadow)+'</div></div>'
+    + '<div class="opt2"><b>BGMの音量</b><div class="chips">'+[[0.9,'大'],[0.6,'中'],[0.3,'小'],[0,'なし']].map(function(o){ return rhChip('vol', o[0], o[1], Math.abs(r.vol-o[0])<.01); }).join('')+'</div></div>'
+    + '<p class="note">'+n+'件をシャッフルして流します。画面を消すと読み上げが止まる端末があるので、画面をつけたままお使いください。5件ごとに1 XP。</p>'
+    + '<button class="pb" type="button" data-rhgo="1"'+(n ? '' : ' disabled')+'>'+(n ? '再生する' : 'この条件のことばはありません')+'</button>'
+    + '</div></div>';
+}
+function loadBgm(cb){
+  if(BGM) return cb(BGM);
+  AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+  fetch('bgm.m4a').then(function(r){ return r.arrayBuffer(); }).then(function(buf){
+    AC.decodeAudioData(buf, function(b){ BGM = b; cb(b); }, function(){ cb(null); });
+  }).catch(function(){ cb(null); });
+}
+function rhythmStart(){
+  var items = rhItems(); if(!items.length) return;
+  AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+  if(AC.state === 'suspended') AC.resume();
+  RH = {items:items, i:0, playing:true, timer:null, tok:0, count:0, part:'', src:null, gain:null, t0:AC.currentTime + 0.1, raf:0, loading:true};
+  rhythmView();
+  loadBgm(function(b){
+    if(!RH) return;
+    RH.loading = false;
+    RH.gain = AC.createGain(); RH.gain.gain.value = S.rh.vol; RH.gain.connect(AC.destination);
+    if(b){
+      var src = AC.createBufferSource(); src.buffer = b; src.loop = true; src.loopStart = 0; src.loopEnd = Math.min(b.duration, LOOP_END);
+      src.connect(RH.gain); RH.t0 = AC.currentTime + 0.1; src.start(RH.t0); RH.src = src;
+    } else RH.t0 = AC.currentTime + 0.1;
+    beatLoop(); mediaSession();
+    rhWait(BAR, rhItem, true);
+  });
+}
+/* 次の拍の区切りまで待つ（読み上げの出だしの遅れ LAT だけ早めに） */
+function rhWait(grid, fn, first){
+  clearTimeout(RH.timer);
+  var tok = RH.tok;
+  var t = AC.currentTime - RH.t0, w = grid - (((t % grid) + grid) % grid) - LAT;
+  if(w < 0.06) w += grid;
+  if(first && t < 0) w = -t + BAR - LAT;
+  RH.timer = setTimeout(function(){ if(RH && RH.playing && tok === RH.tok) fn(); }, w * 1000);
+}
+function rhSay(text, lang, done){
+  var tok = RH.tok, fired = false;
+  function end(){ if(fired) return; fired = true; duck(false); if(RH && tok === RH.tok && RH.playing) done(); }
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(lang === 'en' ? String(text).replace(/\bDr\./g,'Doctor') : text);
+    if(lang === 'en'){ u.lang = voice ? voice.lang : 'en-US'; if(voice) u.voice = voice; u.rate = S.rate; }
+    else { var jv = jaVoice(); u.lang = jv ? jv.lang : 'ja-JP'; if(jv) u.voice = jv; u.rate = 1.05; }
+    u.onend = end; u.onerror = end;
+    duck(true); speechSynthesis.speak(u);
+  }catch(e){ end(); return; }
+  var est = (lang === 'en' ? text.length * 0.075 / S.rate : text.length * 0.17) + 2.5;
+  setTimeout(end, est * 1000);
+}
+function duck(on){ if(RH && RH.gain){ var g = RH.gain.gain, t = AC.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(on ? S.rh.vol * 0.35 : S.rh.vol, t, 0.08); } }
+function rhItem(){
+  if(!RH) return;
+  if(RH.i >= RH.items.length){ RH.items = shuf(RH.items); RH.i = 0; }
+  var it = RH.items[RH.i], first = S.rh.order === 'en' ? 'en' : 'ja', second = first === 'en' ? 'ja' : 'en';
+  rhDraw(first);
+  if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title: it.en, artist: it.ja, album: '医療英語道場'}); }catch(e){} }
+  rhSay(first === 'en' ? it.en : it.ja, first, function(){
+    function two(){ rhDraw(second); rhSay(second === 'en' ? it.en : it.ja, second, function(){
+      RH.count++; if(RH.count % 5 === 0) addXP(1);
+      RH.i++; rhDraw(''); rhWait(BAR, rhItem);
+    }); }
+    if(S.rh.shadow){ rhDraw('gap'); rhWait(BAR, function(){ RH.timer = setTimeout(function(){ if(RH && RH.playing) rhWait(BAR, two); }, 300); }); }
+    else rhWait(BAR / 2, two);
+  });
+}
+function rhythmView(){
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-rhx="1" aria-label="やめる">×</button><span style="flex:1;font:400 16px \'Dela Gothic One\',sans-serif">リズムで聞き流し</span><span class="hr"><span>BPM</span><b>'+BPM+'</b></span></div>'
+    + '<div class="rh"><div class="in"><div class="beat" id="beat"><i></i><i></i><i></i><i></i></div>'
+    + '<div class="now" id="now"></div>'
+    + '<div class="ctl"><button type="button" data-rhc="prev" aria-label="前へ"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>'
+    + '<button class="big" type="button" data-rhc="pp" id="rhpp" aria-label="一時停止"></button>'
+    + '<button type="button" data-rhc="next" aria-label="次へ"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>'
+    + '<p class="note" style="text-align:center">画面をつけたままにしておいてください。</p></div></div>';
+  rhPP(); rhDraw('');
+}
+function rhPP(){ var b = $('rhpp'); if(b) b.innerHTML = RH && RH.playing ? '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>'; }
+function rhDraw(part){
+  var el = $('now'); if(!el || !RH) return;
+  var it = RH.items[Math.min(RH.i, RH.items.length-1)];
+  if(RH.loading){ el.innerHTML = '<div class="gap">BGMを読みこんでいます…</div>'; return; }
+  var en = '<div class="l'+(part==='en'?' speak':'')+'"><small>ENGLISH</small><div class="le">'+esc(it.en)+'</div></div>';
+  var ja = '<div class="l'+(part==='ja'?' speak':'')+'"><small>日本語</small><div class="lj">'+esc(it.ja)+'</div></div>';
+  el.innerHTML = '<div class="cnt"><span>'+esc(LVC[it.lv][1]+'・'+it.cat)+'</span><span>'+(RH.i+1)+' / '+RH.items.length+'</span></div>'
+    + (S.rh.order === 'en' ? en + ja : ja + en) + '<div class="gap">'+(part === 'gap' ? 'まねして言ってみよう' : '')+'</div>';
+}
+function beatLoop(){
+  if(!RH) return;
+  var dots = document.querySelectorAll('#beat i');
+  if(dots.length && RH.playing){ var t = AC.currentTime - RH.t0, b = t < 0 ? -1 : Math.floor(t / BEAT) % 4, ph = t < 0 ? 1 : (t % BEAT) / BEAT;
+    for(var i=0;i<4;i++) dots[i].classList.toggle('on', i === b && ph < 0.35); }
+  RH.raf = requestAnimationFrame(beatLoop);
+}
+function rhPause(){
+  if(!RH) return;
+  RH.playing = !RH.playing; RH.tok++;
+  clearTimeout(RH.timer); speechSynthesis.cancel();
+  if(RH.playing){ AC.resume(); rhWait(BAR, rhItem); } else { AC.suspend(); rhDraw(''); }
+  rhPP();
+}
+function rhSkip(d){
+  if(!RH) return;
+  RH.tok++; clearTimeout(RH.timer); speechSynthesis.cancel(); duck(false);
+  RH.i = Math.max(0, RH.i + d); if(RH.i >= RH.items.length) RH.i = 0;
+  rhDraw('');
+  if(RH.playing) rhWait(BAR, rhItem);
+}
+function rhythmStop(){
+  if(!RH) return;
+  RH.tok++; clearTimeout(RH.timer); cancelAnimationFrame(RH.raf);
+  try{ speechSynthesis.cancel(); }catch(e){}
+  try{ if(RH.src) RH.src.stop(); }catch(e){}
+  try{ if(RH.gain) RH.gain.disconnect(); }catch(e){}
+  if(AC && AC.state === 'suspended') AC.resume();
+  if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = null; }catch(e){} }
+  RH = null;
+}
+function mediaSession(){
+  if(!('mediaSession' in navigator)) return;
+  try{
+    navigator.mediaSession.setActionHandler('play', function(){ if(RH && !RH.playing) rhPause(); });
+    navigator.mediaSession.setActionHandler('pause', function(){ if(RH && RH.playing) rhPause(); });
+    navigator.mediaSession.setActionHandler('nexttrack', function(){ rhSkip(1); });
+    navigator.mediaSession.setActionHandler('previoustrack', function(){ rhSkip(-1); });
+  }catch(e){}
+}
+$('les').addEventListener('click', function(ev){
+  var t;
+  if((t = ev.target.closest('[data-rh]'))){
+    var k = t.dataset.rh, v = t.dataset.v, r = S.rh;
+    if(k === 'lv'){ r.lvs[v] = !r.lvs[v]; if(!r.lvs[1] && !r.lvs[2] && !r.lvs[3] && !r.lvs[4]) r.lvs[v] = true; }
+    else if(k === 'shadow') r.shadow = v === '1';
+    else if(k === 'vol') r.vol = +v;
+    else r[k] = v;
+    save(); SND.tap(); rhythmSetup(); return;
+  }
+  if(ev.target.closest('[data-rhgo]')){ rhythmStart(); return; }
+  if((t = ev.target.closest('[data-rhc]'))){ var c = t.dataset.rhc; if(c === 'pp') rhPause(); else rhSkip(c === 'next' ? 1 : -1); return; }
+  if(ev.target.closest('[data-rhx]')){ ev.stopPropagation(); rhythmStop(); quit(); return; }
+}, true);
 
 /* ---------- じしょ ---------- */
 function dict(){
