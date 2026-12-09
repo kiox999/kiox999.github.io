@@ -20,10 +20,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#f3efe6,#141416);--paper:light-dark(#fffdf7,#1e1e22);--ink:light-dark(#1b1b1f,#ecebe6);--mut:light-dark(#5d5a55,#b3b0a8);--line:light-dark(#d9d3c5,#36363c);
-  --seal:#e0401c;--seald:#a82c0f;--mon:#0f9b62;--mond:#0a6e45;--monbg:light-dark(#dff5e9,#14301f);--ngbg:light-dark(#fde4dc,#3a1a14);
-  --hl:light-dark(#fff1a6,#4a4317);--cas:#7b2d8e;--board:#101512;--led:#57f2a0;--amber:#ffb627;
+  --bg:#f3efe6;--paper:#fffdf7;--ink:#1b1b1f;--mut:#5d5a55;--line:#d9d3c5;
+  --seal:#e0401c;--seald:#a82c0f;--mon:#0f9b62;--mond:#0a6e45;--monbg:#dff5e9;--ngbg:#fde4dc;
+  --hl:#fff1a6;--cas:#7b2d8e;--board:#101512;--led:#57f2a0;--amber:#ffb627;
   --l1:#127e8a;--l2:#7b2d8e;--l3:#c7461b;--l4:#2c5e9e}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--paper:#1e1e22;--ink:#f4f3ef;--mut:#c4c1b9;--line:#3a3a41;--monbg:#14301f;--ngbg:#3a1a14;--hl:#4a4317}
+  .plate,.plate h2,.lvh,.tk{color:#fff}
+  .plate p{color:#d6d3cb}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:700 16.5px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;word-break:auto-phrase;overflow-x:clip;-webkit-user-select:none;user-select:none}
