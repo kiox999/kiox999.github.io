@@ -151,6 +151,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mini svg{width:20px;height:20px}
 .got{font-size:11.5px;color:var(--mon);margin-left:6px}
 .set{padding:14px 0;border-bottom:1.5px solid var(--line)}
+.vrow{display:flex;align-items:center;gap:8px;margin-top:8px}.vrow span{flex:none;width:52px;font-size:14px}.vrow select{flex:1;min-width:0;height:40px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font:700 13.5px "Zen Kaku Gothic New",sans-serif;padding:0 8px}.vrow .chip{flex:none}
 .set b{display:block;margin-bottom:6px}
 .set p{margin:4px 0;font-size:14px;color:var(--mut);font-weight:500}
 .chart{margin-top:14px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
@@ -512,12 +513,41 @@ var SND = {
 
 /* ---------- 読み上げ ---------- */
 var TTS = 'speechSynthesis' in window, voice = null;
+/* おもしろ音声（macOSのBubbles・Zarvoxなど）は自動では選ばない */
+var JOKE_V = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|Hysterical|Deranged|Pipe Organ/i;
+function voiceList(lang){
+  if(!TTS) return [];
+  var re = lang === 'ja' ? /^ja[-_]/i : /^en[-_]/i;
+  return speechSynthesis.getVoices().filter(function(v){ return re.test(v.lang); });
+}
+function voiceScore(v, lang){
+  var n = v.name, sc = 0;
+  if(JOKE_V.test(n)) return -100;
+  if(lang === 'en'){
+    if(/en[-_]US/i.test(v.lang)) sc += 20; else if(/en[-_](GB|AU|CA|IE)/i.test(v.lang)) sc += 8;
+    if(/Natural|Neural|Online/i.test(n)) sc += 30;
+    if(/Google US English/i.test(n)) sc += 28;
+    if(/Samantha|Ava|Allison|Aria|Jenny|Guy|Zoe|Evan|Nathan|Susan|Joelle|Tom|Noelle/i.test(n)) sc += 22;
+    if(/Premium|Enhanced|拡張|プレミアム/i.test(n)) sc += 10;
+    if(/Google/i.test(n)) sc += 6;
+  } else {
+    if(/Natural|Neural|Online/i.test(n)) sc += 30;
+    if(/Kyoko|O-ren|Nanami|Google/i.test(n)) sc += 20;
+    if(/Premium|Enhanced|拡張|プレミアム/i.test(n)) sc += 10;
+  }
+  if(v['default']) sc += 2;
+  return sc;
+}
+function chooseVoice(lang){
+  var vs = voiceList(lang); if(!vs.length) return null;
+  var want = S.voice && S.voice[lang];
+  if(want){ var hit = vs.filter(function(v){ return v.name === want; })[0]; if(hit) return hit; }
+  return vs.slice().sort(function(a, b){ return voiceScore(b, lang) - voiceScore(a, lang); })[0];
+}
 function pickVoice(){
   if(!TTS) return;
-  var vs = speechSynthesis.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
-  var us = vs.filter(function(v){ return /en[-_]US/i.test(v.lang); });
-  var pref = us.length ? us : vs;
-  voice = pref.filter(function(v){ return /Samantha|Google US|Natural|Aria|Jenny|Ava|Allison/i.test(v.name); })[0] || pref[0] || null;
+  voice = chooseVoice('en');
+  var sel = document.getElementById('vsel-en'); if(sel && sel.options.length <= 1 && voiceList('en').length) me();
 }
 if(TTS){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function speak(text, slow){
@@ -647,6 +677,21 @@ function learn(){
   h += '<p style="text-align:center;color:var(--mut);font-size:13px;margin-top:28px;font-weight:500">カシオレ記念病院は架空の病院です。実際の診療では施設の手順に従ってください。<br>「リズムで聞き流し」のBGMは Suno（suno.com）で作成しました。</p>';
   $('view').innerHTML = h;
 }
+function vTry(lg){
+  if(!TTS) return;
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(lg === 'en' ? 'Where does it hurt? Please take a deep breath.' : 'どこが痛みますか？ 深呼吸してください。');
+    var v = lg === 'en' ? voice : jaVoice();
+    u.lang = v ? v.lang : (lg === 'en' ? 'en-US' : 'ja-JP'); if(v) u.voice = v; u.rate = lg === 'en' ? S.rate : 1.05;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+$('view').addEventListener('change', function(e){
+  var t = e.target; if(!t.dataset || !t.dataset.vsel) return;
+  S.voice = S.voice || {}; S.voice[t.dataset.vsel] = t.value; save();
+  pickVoice(); vTry(t.dataset.vsel);
+});
 $('view').addEventListener('click', function(e){
   var t;
   if((t = e.target.closest('[data-tlv]'))){ var lv = t.dataset.tlv; if(OPEN.lv[lv]) delete OPEN.lv[lv]; else OPEN.lv[lv] = 1; SND.tap(); learnKeep(); return; }
@@ -658,6 +703,7 @@ $('view').addEventListener('click', function(e){
   if((t = e.target.closest('[data-goal]'))){ S.goal = +t.dataset.goal; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-rate]'))){ S.rate = +t.dataset.rate; save(); me(); speak('Where does it hurt?'); return; }
   if((t = e.target.closest('[data-snd]'))){ S.snd = t.dataset.snd === '1'; save(); SND.tap(); me(); return; }
+  if((t = e.target.closest('[data-vtry]'))){ vTry(t.dataset.vtry); return; }
   if((t = e.target.closest('[data-retest]'))){ welcome(true); return; }
   if((t = e.target.closest('[data-reset]'))){ if(confirm('外来の進み具合・苦手リスト・連勤を消します。元に戻せません。よろしいですか？')){ S.done = {}; S.seen = {}; S.weak = {}; S.streak = {n:0,last:''}; S.lessons = 0; S.perfect = 0; S.placed = null; save(); hdr(); me(); } return; }
 });
@@ -1214,11 +1260,7 @@ function jaRead(t){
   JA_SUB_KEYS.forEach(function(k){ if(t.indexOf(k) >= 0) t = t.split(k).join(JA_SUB[k]); });
   return t;
 }
-function jaVoice(){
-  if(!TTS) return null;
-  var vs = speechSynthesis.getVoices().filter(function(v){ return /^ja[-_]/i.test(v.lang); });
-  return vs.filter(function(v){ return /Kyoko|Google|Natural|Nanami|O-ren/i.test(v.name); })[0] || vs[0] || null;
-}
+function jaVoice(){ return chooseVoice('ja'); }
 function rhItems(){
   var r = S.rh, base = ALL.filter(function(it){ return r.kind === 'all' || it.t === r.kind; });
   if(r.src === 'seen') base = base.filter(function(it){ return S.seen[it.id]; });
@@ -1446,7 +1488,17 @@ function me(){
     + '<div class="set"><b>英語力チェック</b><p>受けなおして、飛び級できる診察室を開けます。</p><div class="chips"><button class="chip" type="button" data-retest="1">チェックを受ける</button></div></div>'
     + '<div class="set"><b>1日の目標</b><div class="chips">'+[[10,'ゆるく'],[30,'ふつう'],[50,'しっかり'],[80,'激務']].map(function(o){ return '<button class="chip" type="button" data-goal="'+o[0]+'" aria-pressed="'+(S.goal===o[0])+'">'+o[1]+' '+o[0]+'XP</button>'; }).join('')+'</div></div>'
     + '<div class="set"><b>読み上げの速さ</b><div class="chips">'+[[0.7,'ゆっくり'],[0.9,'ふつう'],[1.05,'はやめ']].map(function(o){ return '<button class="chip" type="button" data-rate="'+o[0]+'" aria-pressed="'+(Math.abs(S.rate-o[0])<.01)+'">'+o[1]+'</button>'; }).join('')+'</div>'
-    + (TTS ? '<p>声：'+esc(voice ? voice.name : '端末の標準')+'</p>' : '<p>この端末では英語の読み上げが使えません。</p>')+'</div>'
+    + (TTS ? '' : '<p>この端末では英語の読み上げが使えません。</p>')+'</div>'
+    + (TTS ? '<div class="set"><b>読み上げの声</b><p>選んだ声はこの端末とブラウザで固定されます。ブラウザによって選べる声がちがいます。</p>'
+      + ['en','ja'].map(function(lg){
+          var vs = voiceList(lg), cur = lg === 'en' ? voice : jaVoice(), want = S.voice && S.voice[lg];
+          return '<div class="vrow"><span>'+(lg === 'en' ? '英語' : '日本語')+'</span><select id="vsel-'+lg+'" data-vsel="'+lg+'">'
+            + '<option value="">おまかせ'+(cur && !want ? '（'+esc(cur.name)+'）' : '')+'</option>'
+            + vs.slice().sort(function(a, b){ return voiceScore(b, lg) - voiceScore(a, lg); }).map(function(v){ return '<option value="'+esc(v.name)+'"'+(want === v.name ? ' selected' : '')+'>'+esc(v.name)+'（'+v.lang+'）</option>'; }).join('')
+            + '</select><button class="chip" type="button" data-vtry="'+lg+'">試聴</button></div>';
+        }).join('')
+      + (voiceList('en').length ? '' : '<p style="color:var(--seal)">英語の声が見つかりません。Braveなら「シールド」の指紋防止をゆるめるか、端末の設定で英語の音声を追加してください。</p>')
+      + '</div>' : '')
     + '<div class="set"><b>効果音</b><div class="chips"><button class="chip" type="button" data-snd="1" aria-pressed="'+S.snd+'">オン</button><button class="chip" type="button" data-snd="0" aria-pressed="'+(!S.snd)+'">オフ</button></div></div>'
     + '<div class="set"><b>カシスとXP</b><p>XPは工房トップの「あなたのカシス」から、10 XP ＝ 1 カシスで両替できます。カシスでカシオレをおかわりすることもできます。</p></div>'
     + '<div class="set"><b>記録を消す</b><p>外来の進み具合・苦手リスト・連勤を消します。XPは消えません。</p><div class="chips"><button class="chip" type="button" data-reset="1" style="color:var(--seal)">消す</button></div></div>'
