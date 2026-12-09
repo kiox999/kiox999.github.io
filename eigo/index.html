@@ -905,23 +905,23 @@ function welcome(again){
   $('les').innerHTML = '<div class="welcome"><div class="in"><div class="sign">カシオレ記念病院 国際外来</div><div class="mas">'+mascot('yay')+'</div>'
     + '<h1>'+(again ? '英語力チェック' : 'ようこそ、国際外来へ！')+'</h1>'
     + '<p>'+(again ? 'もう一度チェックして、飛び級できる診察室を開けます。すでにクリアした記録は消えません。' : '研修医のカシスくんです。この外来には、英語を話す患者さんが次々やって来ます。まずはあなたの英語力をチェックさせてください。')+'</p>'
-    + '<p style="font-size:14px">1レベル6問、最大18問・約5分。つづりや並べ替えもあります。6問中5問以上で次のレベルへ。カシオレは減りません。</p>'
+    + '<p style="font-size:14px">1レベル6問、最大18問・約5分。並べ替えやリスニングもあります。6問中5問以上で次のレベルへ。カシオレは減りません。</p>'
     + '<div style="display:grid;gap:10px;width:100%;margin-top:8px"><button class="pb" type="button" data-wl="test">英語力チェックを受ける</button><button class="pb ghost" type="button" data-wl="skip">'+(again ? 'やめる' : 'スキップして最初から')+'</button></div>'
     + '</div></div>';
 }
-/* 1レベル6問。単語の英訳・つづり・並べ替え（英訳と和訳）・リスニング。5問以上で合格 */
+/* 1レベル6問。単語の4択・並べ替え（英訳と和訳）・リスニング。5問以上で合格。つづりは同義語が多いので出さない */
 var TEST_N = 6, TEST_PASS = 5;
 function testStage(lv){
   var ws = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'w'; }));
   var ps = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'p' && tok(x.en).length >= 5 && tok(x.en).length <= 14; }));
-  var sp = ws.filter(spellable), ex = [];
+  var ex = [];
   ex.push({ty:'pick', it:ws[0], dir:'ja2en'});
-  ex.push(sp.length ? {ty:'type', it:sp[0]} : {ty:'pick', it:ws[1], dir:'ja2en'});
+  ex.push({ty:'pick', it:ws[1], dir:'en2ja'});
   ex.push({ty:'order', it:ps[0]});
   var jp = ps.slice(1).filter(canJ)[0];
   ex.push(jp ? {ty:'jorder', it:jp} : {ty:'order', it:ps[1]});
   ex.push(TTS ? {ty:'hear', it:ps[2]} : {ty:'pick', it:ps[2], dir:'ja2en'});
-  ex.push(TTS && sp[1] ? {ty:'type', it:sp[1]} : {ty:'pick', it:ws[2], dir:'en2ja'});
+  ex.push(TTS ? {ty:'hear', it:ws[2]} : {ty:'pick', it:ws[2], dir:'ja2en'});
   return ex;
 }
 function startTest(){
