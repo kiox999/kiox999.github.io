@@ -1110,9 +1110,11 @@ function startPractice(k){
 }
 
 /* ---------- リズムで聞き流し（BGM 120bpm：1拍0.5秒・1小節2秒） ---------- */
-var BPM = 120, BEAT = 60 / BPM, BAR = BEAT * 4, LOOP_END = 188, LAT = 0.12;
+var BPM = 120, BEAT = 60 / BPM, BAR = BEAT * 4, LOOP_END = 188;
 var RH = null, BGM = null;
 S.rh = S.rh || {kind:'w', src:'lv', lvs:{1:true}, order:'en', shadow:false, vol:0.6};
+/* 読み上げは出だしが遅れるので、拍より少し早めに始める（秒） */
+if(typeof S.rh.lat !== 'number' || S.rh.lat === 0.12) S.rh.lat = 0.22;
 function jaVoice(){
   if(!TTS) return null;
   var vs = speechSynthesis.getVoices().filter(function(v){ return /^ja[-_]/i.test(v.lang); });
@@ -1137,6 +1139,7 @@ function rhythmSetup(){
     + (r.src === 'lv' ? '<div class="chips">'+[1,2,3,4].map(function(v){ return rhChip('lv', v, LVC[v][1], r.lvs[v]); }).join('')+'</div>' : '')+'</div>'
     + '<div class="opt2"><b>順番</b><div class="chips">'+rhChip('order','en','英語 → 日本語',r.order==='en')+rhChip('order','ja','日本語 → 英語',r.order==='ja')+'</div></div>'
     + '<div class="opt2"><b>リピートの間</b><div class="chips">'+rhChip('shadow','0','なし',!r.shadow)+rhChip('shadow','1','1小節あける（声に出してまねる）',r.shadow)+'</div></div>'
+    + '<div class="opt2"><b>読み上げのタイミング</b><div class="chips">'+[[0.32,'もっと早く'],[0.22,'ふつう'],[0.12,'遅め']].map(function(o){ return rhChip('lat', o[0], o[1], Math.abs(r.lat-o[0])<.01); }).join('')+'</div></div>'
     + '<div class="opt2"><b>BGMの音量</b><div class="chips">'+[[0.9,'大'],[0.6,'中'],[0.3,'小'],[0,'なし']].map(function(o){ return rhChip('vol', o[0], o[1], Math.abs(r.vol-o[0])<.01); }).join('')+'</div></div>'
     + '<p class="note">'+n+'件をシャッフルして流します。画面を消すと読み上げが止まる端末があるので、画面をつけたままお使いください。5件ごとに1 XP。</p>'
     + '<button class="pb" type="button" data-rhgo="1"'+(n ? '' : ' disabled')+'>'+(n ? '再生する' : 'この条件のことばはありません')+'</button>'
@@ -1171,7 +1174,7 @@ function rhythmStart(){
 function rhWait(grid, fn, first){
   clearTimeout(RH.timer);
   var tok = RH.tok;
-  var t = AC.currentTime - RH.t0, w = grid - (((t % grid) + grid) % grid) - LAT;
+  var LAT = S.rh.lat, t = AC.currentTime - RH.t0, w = grid - (((t % grid) + grid) % grid) - LAT;
   if(w < 0.06) w += grid;
   if(first && t < 0) w = -t + BAR - LAT;
   RH.timer = setTimeout(function(){ if(RH && RH.playing && tok === RH.tok) fn(); }, w * 1000);
@@ -1273,6 +1276,7 @@ $('les').addEventListener('click', function(ev){
     if(k === 'lv'){ r.lvs[v] = !r.lvs[v]; if(!r.lvs[1] && !r.lvs[2] && !r.lvs[3] && !r.lvs[4]) r.lvs[v] = true; }
     else if(k === 'shadow') r.shadow = v === '1';
     else if(k === 'vol') r.vol = +v;
+    else if(k === 'lat') r.lat = +v;
     else r[k] = v;
     save(); SND.tap(); rhythmSetup(); return;
   }
