@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bubble{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:var(--bg);color:var(--c);border:2px solid var(--line);font-weight:800;font-size:14px;padding:4px 12px;border-radius:12px;white-space:nowrap;animation:bob 1.2s ease-in-out infinite;pointer-events:none;z-index:2}
 .bubble::after{content:'';position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--line)}
 @keyframes bob{50%{transform:translate(-50%,-5px)}}
-.mascotside{position:absolute;width:92px;pointer-events:none}
+.mascotside{position:absolute;width:92px;pointer-events:none;z-index:0}
 .pop{position:absolute;top:calc(100% + 34px);left:50%;transform:translateX(-50%);z-index:5;width:min(300px,86vw);padding:16px;border-radius:18px;background:var(--c);color:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:popin .16s ease-out}
 .pop.lock{background:var(--soft);color:var(--mut);border:2px solid var(--line)}
 .pop::before{content:'';position:absolute;bottom:100%;left:50%;margin-left:-10px;border:10px solid transparent;border-bottom-color:var(--c)}
@@ -472,6 +472,7 @@ function go(t){
 
 /* ---------- まなぶ（コースの地図） ---------- */
 var openPop = null;
+function closePop(){ if(!openPop) return; if(openPop.parentNode) openPop.parentNode.style.zIndex = ''; openPop.remove(); openPop = null; }
 function learn(){
   var cur = current(), g = S.day.d === dstr() ? S.day.xp : 0, pct = Math.min(1, g/S.goal);
   var h = '<div class="goal"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(pct*94.2)+' 94.2" transform="rotate(-90 18 18)"/><text x="18" y="21.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--ink)" font-family="Nunito">'+Math.round(pct*100)+'%</text></svg>'
@@ -518,17 +519,17 @@ $('view').addEventListener('click', function(e){
   if((t = e.target.closest('[data-rate]'))){ S.rate = +t.dataset.rate; save(); me(); speak('Where does it hurt?'); return; }
   if((t = e.target.closest('[data-snd]'))){ S.snd = t.dataset.snd === '1'; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-reset]'))){ if(confirm('コースの進み具合・苦手リスト・連続日数を消します。元に戻せません。よろしいですか？')){ S.done = {}; S.seen = {}; S.weak = {}; S.streak = {n:0,last:''}; S.lessons = 0; S.perfect = 0; save(); hdr(); me(); } return; }
-  if(openPop && !e.target.closest('.pop')){ openPop.remove(); openPop = null; }
+  if(openPop && !e.target.closest('.pop')){ closePop(); }
 });
 function showPop(btn){
   var id = btn.dataset.node, n = nodeById(id);
-  if(openPop){ var same = openPop.dataset.for === id; openPop.remove(); openPop = null; if(same) return; }
+  if(openPop){ var same = openPop.dataset.for === id; closePop(); if(same) return; }
   var un = unlocked(n), dn = S.done[n.id];
   var d = document.createElement('div'); d.className = 'pop' + (un ? '' : ' lock'); d.dataset.for = id;
   var sub = n.kind === 'case' ? C.cases[n.kase].intro : n.kind === 'review' ? 'ユニット全体から出題する、仕上げのレッスン。' : (n.items.filter(function(it){ return it.t==='w'; }).map(function(it){ return it.en; }).slice(0,3).join(' ・ ') || 'フレーズ ' + n.items.length + '文');
   d.innerHTML = '<b>'+esc(nodeName(n))+'</b><p>'+esc(un ? sub : 'ひとつ前のマスをクリアすると開きます')+'</p>'
     + (un ? '<button class="pb" type="button" data-start="'+id+'">'+(dn!=null?'もう一度':'はじめる')+'　+'+xpOf(n)+' XP</button>' : '');
-  btn.parentNode.appendChild(d); openPop = d;
+  btn.parentNode.style.zIndex = 50; btn.parentNode.appendChild(d); openPop = d;
   var r = d.getBoundingClientRect(); if(r.bottom > innerHeight - 80) window.scrollBy({top: r.bottom - innerHeight + 100, behavior:'smooth'});
 }
 function xpOf(n){ return n.kind === 'case' ? 20 : n.kind === 'review' ? 15 : 10; }
@@ -593,7 +594,7 @@ function startNode(id){
   begin({node:n, ex:ex, xp:xpOf(n)});
 }
 function begin(o){
-  if(openPop){ openPop.remove(); openPop = null; }
+  if(openPop){ closePop(); }
   L = {node:o.node, ex:o.ex, base:o.ex.length, i:0, done:0, miss:0, combo:0, best:0, xp:o.xp, practice:!!o.practice, kase:o.kase||null, mood:'oh', t0:Date.now(), wrongItems:[], requeued:{}};
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
   renderEx();
@@ -781,7 +782,7 @@ function next(){
 function startCase(n){
   var k = C.cases[n.kase];
   var ex = k.steps.map(function(s){ return s.t === 'say' ? {ty:'csay', q:s.q, o:shuf(s.o)} : {ty:'chear', q:s.q, en:s.en, o:shuf(s.o)}; });
-  if(openPop){ openPop.remove(); openPop = null; }
+  if(openPop){ closePop(); }
   L = null;
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-quit="1" aria-label="やめる">×</button><span style="flex:1"></span></div><div class="lbody"><div class="in"><div class="intro"><div class="face">'+face(k.face,'oh')+'</div><h2>'+esc(k.who)+'</h2><small>'+esc(k.age)+'</small><p>'+esc(k.intro)+'</p><p style="font-size:14px;color:var(--mut)">英語でやりとりして、診察を進めよう。<br>まちがえるとハートが減ります。</p></div></div></div><div class="foot"><div class="in"><button class="pb" type="button" id="cgo">診察をはじめる</button></div></div>';
