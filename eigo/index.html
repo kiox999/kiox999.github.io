@@ -1113,9 +1113,9 @@ function startPractice(k){
 var BPM = 120, BEAT = 60 / BPM, BAR = BEAT * 4;
 /* BGM はどれも 120bpm。最初の拍から小節の区切りで切り出してあるので、bars 小節でループする */
 var TRACKS = [
-  {id:'steady', name:'スタンダード', file:'bgm.m4a', bars:94},
-  {id:'pop', name:'4ビートのポップ', file:'bgm-pop.m4a', bars:96},
-  {id:'action', name:'4ビート・アクション', file:'bgm-action.m4a', bars:80}
+  {id:'steady', name:'BGM1', file:'bgm.m4a', bars:94, off:0},
+  {id:'pop', name:'BGM2', file:'bgm-pop.m4a', bars:96, off:0.5},     /* 小節の頭が2拍目の位置にある */
+  {id:'action', name:'BGM3', file:'bgm-action.m4a', bars:80, off:0}
 ];
 function curTrack(){ for(var i=0;i<TRACKS.length;i++) if(TRACKS[i].id === S.rh.bgm) return TRACKS[i]; return TRACKS[0]; }
 var RH = null;
@@ -1179,6 +1179,7 @@ function rhythmStart(){
       var src = AC.createBufferSource(); src.buffer = b; src.loop = true; src.loopStart = 0; src.loopEnd = Math.min(b.duration, tr.bars * BAR);
       src.connect(RH.gain); RH.t0 = AC.currentTime + 0.1; src.start(RH.t0); RH.src = src;
     } else RH.t0 = AC.currentTime + 0.1;
+    RH.g0 = RH.t0 + (tr.off || 0);
     beatLoop(); mediaSession();
     rhWait(BAR, rhItem, true, S.rh.order === 'en' ? 'en' : 'ja');
   });
@@ -1188,7 +1189,7 @@ function lead(lang){ return Math.max(0, Math.min(1.2, (S.rh.auto[lang] || 0.35) 
 function rhWait(grid, fn, first, lang){
   clearTimeout(RH.timer);
   var tok = RH.tok, LAT = lang ? lead(lang) : 0;
-  var t = AC.currentTime - RH.t0, w = grid - (((t % grid) + grid) % grid);
+  var t = AC.currentTime - (RH.g0 || RH.t0), w = grid - (((t % grid) + grid) % grid);
   if(first && t < 0) w = -t + BAR;
   while(w - LAT < 0.04) w += grid;
   var target = AC.currentTime + w;
@@ -1256,7 +1257,7 @@ function rhDraw(part){
 function beatLoop(){
   if(!RH) return;
   var dots = document.querySelectorAll('#beat i');
-  if(dots.length && RH.playing){ var t = AC.currentTime - RH.t0, b = t < 0 ? -1 : Math.floor(t / BEAT) % 4, ph = t < 0 ? 1 : (t % BEAT) / BEAT;
+  if(dots.length && RH.playing){ var t = AC.currentTime - (RH.g0 || RH.t0), b = t < 0 ? -1 : Math.floor(t / BEAT) % 4, ph = t < 0 ? 1 : (t % BEAT) / BEAT;
     for(var i=0;i<4;i++) dots[i].classList.toggle('on', i === b && ph < 0.35); }
   RH.raf = requestAnimationFrame(beatLoop);
 }
