@@ -1977,7 +1977,7 @@ function mrIntro(){
 function mrPick(){
   if(!MR_POOL){ MR_POOL = {1:[],2:[],3:[],4:[]}; D.words.forEach(function(w){ if(/^[a-z][a-z -]*[a-z]$/.test(w.en) && w.en.length >= 3 && w.en.length <= 14) MR_POOL[w.lv].push(w); }); }
   var d = MR.dist, top = d < 250 ? 1 : d < 700 ? 2 : d < 1300 ? 3 : 4, lv = top;
-  if(top > 1 && Math.random() < 0.3) lv = 1 + Math.floor(Math.random() * (top - 1));
+  if(top > 1 && Math.random() < (top === 4 ? 0.5 : 0.3)) lv = 1 + Math.floor(Math.random() * (top - 1));   /* 終盤も、やさしい単語を半分まぜる */
   var w, n = 0; do { w = MR_POOL[lv][Math.floor(Math.random() * MR_POOL[lv].length)]; } while(MR.used[w.id] && ++n < 20);
   MR.used[w.id] = 1; return w;
 }
@@ -2049,7 +2049,7 @@ function mrFrame(now){
   if(MR.mode === 'fly'){
     MR.el += dt;
     /* 燃料は少しずつ減る。聞いている間（出題直後）は止める。時間がたつほど減りが速い */
-    if(now > MR.hold) MR.fuel -= (1.8 + MR.el * 0.03) * (MR.fuel < 25 ? 0.6 : 1) * dt;   /* 赤ゾーンは減りをゆるめる */
+    if(now > MR.hold) MR.fuel -= (1.8 + Math.min(MR.el, 80) * 0.03) * (MR.fuel < 25 ? 0.6 : 1) * dt;   /* 赤ゾーンは減りをゆるめる */
     /* 同じ場所で4秒止まったら、その1文字をうっすら見せる */
     if(MR.run && MR.w && !MR.hint && now > MR.lock && MR.pos < MR.w.en.length && now - MR.pt > 4000){ MR.hint = true; mrBox(); }
     if(MR.dist >= MR_CLS[0][0]) mrFinish(true, now);
