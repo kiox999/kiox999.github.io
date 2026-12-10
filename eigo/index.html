@@ -561,7 +561,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="drama.js"></script>
 <script src="drama2.js"></script>
 <script src="course.js"></script>
-<script src="ward.js"></script>
+<script src="ward.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -2289,6 +2289,7 @@ function mrEnd(moon){
 var WD = null, WARD = window.EIGO_WARD;
 var WD_ROW = {p:'患者', s:'症状', t:'必要', a:'アレルギー'};
 if(!S.ward) S.ward = {st:{}, save:null};
+if(S.ward.ver !== WARD.v){ S.ward.save = null; S.ward.ver = WARD.v; }   /* 問題を入れかえたら、解きかけは捨てる */
 function wdOpenOk(i){ return i === 0 || S.ward.st[i-1]; }
 function wdStars(n){ return '<span class="wdst">'+[1,2,3].map(function(k){ return '<i class="'+(k <= n ? 'on' : '')+'">★</i>'; }).join('')+'</span>'; }
 function wdIntro(){

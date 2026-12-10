@@ -124,6 +124,8 @@ function make(cfg, seed){
   const plain = (() => { const T = fresh(N, C); return propagate(T, clues, N, C) && solved(T); })();
   const sv = shave(fresh(N, C), clues, N, C);
   const sol = []; for(let c = 0; c < C; c++){ sol[c] = []; for(let k = 0; k < N; k++) sol[c][pos[c][k]] = k; }   // sol[c][部屋] = だれ
-  return { N, C, clues: sh(clues).map(q => { const [en, ja] = text(q); return { en, ja }; }), sol, plain, shaves: sv, types: clues.map(q => q.t) };
+  // とっかかりの数：その手がかりだけで、何かがしぼれるもの
+  const entries = clues.filter(q => { const T = fresh(N, C); propagate(T, [q], N, C); return size(T) < N * N * C; }).length;
+  return { N, C, clues: sh(clues).map(q => { const [en, ja] = text(q); return { en, ja }; }), sol, plain, shaves: sv, entries, types: clues.map(q => q.t) };
 }
 module.exports = { make, CATS };
