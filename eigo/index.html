@@ -442,15 +442,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .mrbar{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}.mrbar i{display:block;height:100%;width:100%;background:var(--mon);border-radius:99px}
 .mrfl{font-size:12px;font-weight:900;color:var(--mut)}.mrbar i.low{background:var(--seal);animation:mrlow .4s linear infinite alternate}
 @keyframes mrlow{to{opacity:.45}}
-.mrsky{position:relative;height:clamp(104px,23vh,170px);margin:8px 12px 0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#96d7f0}
-.mrstars{position:absolute;inset:0;opacity:0;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#fff 1.4px,transparent 2px);background-size:70px 90px,110px 130px;background-position:10px 0,50px 40px}
-.mrrun{position:absolute;left:50%;bottom:14px;width:40px;margin-left:-20px}.mrrun svg{display:block;overflow:visible}
-.mrrun .fl{transform-origin:30px 66px;transform:scaleY(.25);opacity:.5}.mrrun.go .fl{opacity:1;animation:mrfl .09s linear infinite alternate}.mrrun.go{animation:mrbob .12s linear infinite alternate}
-@keyframes mrfl{from{transform:scaleY(calc(var(--f,1)*.8))}to{transform:scaleY(var(--f,1))}}
-@keyframes mrbob{from{transform:translateX(-.6px)}to{transform:translateX(.6px)}}
-#mrPosts span{position:absolute;left:0;right:0;transform:translateY(-50%);padding:0 10px;font:800 11px "Zen Kaku Gothic New",sans-serif;color:#fff;text-shadow:0 1px 2px #0009;border-top:1.5px dashed #fff9;line-height:1.9;text-align:right}
-#mrPosts span.moon{border-color:#ffe27a;color:#ffe27a}
-#mrPosts em{position:absolute;left:0;right:0;height:200px;background:#6fae5e;border-top:3px solid #3d7a3a}
+.mrsky{position:relative;height:clamp(120px,28vh,250px);margin:8px 12px 0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#96d7f0}
+.mrsky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mrd{position:absolute;left:10px;top:8px;display:flex;align-items:baseline;gap:4px;color:#fff;text-shadow:0 1px 3px #0008}.mrd b{font:800 32px/1 Inter,sans-serif}.mrd small{font:800 13px Inter,sans-serif}
 .mrd span{margin-left:8px;font-size:13px;font-weight:900;background:#1b1b1f;color:#fff;border-radius:7px;padding:1px 9px;text-shadow:none}.mrd span.pop{animation:mrpop .5s}
 @keyframes mrpop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
@@ -469,9 +462,13 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .mrkb div{display:flex;justify-content:center;gap:4px}
 .mrkb button{flex:1;max-width:46px;height:clamp(44px,7vh,54px);touch-action:manipulation;padding:0;border:2px solid var(--ink);border-radius:8px;background:var(--paper);font:800 18px Inter,sans-serif;box-shadow:0 2px 0 var(--ink)}
 .mrkb button:active{transform:translateY(2px);box-shadow:none;background:var(--hl)}.mrkb button.ng{background:var(--ngbg);border-color:var(--seal)}
-.mrcd{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 70%,transparent)}.mrcd b{font:800 96px Inter,sans-serif}
-.mrres{display:flex;align-items:center;gap:16px;margin:4px 0 12px}.mrres b{font:800 44px/1 Inter,sans-serif}.mrres b small{font-size:18px}
-.mrres span{font:900 22px/1 "Zen Kaku Gothic New",sans-serif;background:var(--seal);color:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 14px}.mrres span small{font:900 12px "Zen Kaku Gothic New",sans-serif;margin-left:3px}
+.mrres{margin:2px 0 8px}.mrres b{font:800 48px/1 Inter,sans-serif}.mrres b i{font-style:normal}.mrres b small{font-size:18px}
+.mrtrk{display:flex;width:100%;margin:2px 0 14px}.mrtrk div{flex:1;display:grid;justify-items:center;gap:4px;position:relative;font-size:11px;color:var(--mut)}
+.mrtrk div::before{content:"";position:absolute;top:7px;left:-50%;width:100%;height:3px;background:var(--line)}.mrtrk div:first-child::before{display:none}
+.mrtrk i{position:relative;width:17px;height:17px;border-radius:50%;background:var(--paper);border:3px solid var(--line);transition:transform .2s}
+.mrtrk div.on::before{background:var(--l4)}.mrtrk div.on i{background:var(--l4);border-color:var(--ink)}.mrtrk div.on{color:var(--ink)}
+.mrtrk div.peak i{background:var(--seal);transform:scale(1.45)}.mrtrk div.peak span{font-weight:900;color:var(--seal)}
+.mrlate{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}.mrlate.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -1960,7 +1957,6 @@ var MR = null;
 var MR_CLS = [[2800,'S','月'],[2000,'A','宇宙'],[1300,'B','成層圏'],[750,'C','雲の上'],[350,'D','山の上'],[0,'E','地上']];
 var MR_POOL = null;
 function mrMul(){ return 1 + Math.min(4, MR ? MR.st : 0) * 0.25; }
-var MR_SVG = '<svg viewBox="0 0 60 96"><path class="fl" d="M22 66q8 30 8 30t8-30z" fill="#ffb627"/><path class="fl" d="M26 66q4 17 4 17t4-17z" fill="#fff3c4"/><path d="M14 52L4 70l12-4zM46 52l10 18-12-4z" fill="#e0401c" stroke="#1b1b1f" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 3C17 16 14 34 16 66h28c2-32-1-50-14-63z" fill="#fffdf7" stroke="#1b1b1f" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 3c-5 5-8 10-10 16h20C38 13 35 8 30 3z" fill="#7b2d8e" stroke="#1b1b1f" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="36" r="8" fill="#bfe6f5" stroke="#1b1b1f" stroke-width="2.5"/><circle cx="30" cy="37" r="4.5" fill="#8e3aa3"/></svg>';
 function mrFuel(n){ if(MR) MR.fuel = Math.max(0, Math.min(100, MR.fuel + n)); }
 function mrCls(d){ for(var i = 0; i < MR_CLS.length; i++) if(d >= MR_CLS[i][0]) return MR_CLS[i]; return MR_CLS[MR_CLS.length-1]; }
 function mrNextCls(d){ for(var i = MR_CLS.length - 1; i >= 0; i--) if(MR_CLS[i][0] > d) return MR_CLS[i]; return null; }
@@ -1984,17 +1980,25 @@ function mrPick(){
 }
 function mrStart(){
   mrStop();
-  MR = {dist:0, show:0, words:0, miss:0, clean:0, st:0, maxst:0, used:{}, w:null, pos:0, wm:0, lock:0, t0:0, last:0, el:0, fuel:100, hold:0, run:false, raf:0, cd:3, tm:0};
+  MR = {dist:0, show:0, words:0, miss:0, clean:0, st:0, maxst:0, used:{}, w:null, pos:0, wm:0, lock:0, last:performance.now(), el:0, fuel:100, hold:0, run:false, raf:0, tm:0, mode:'pad', tEnd:0, moon:false,
+    fx:{parts:[], rings:[], clouds:[], stars:[], amb:0, vel:0, prev:0, kick:0, shake:0, flash:0, red:0, banner:null, cd:'3', ign:0, beep:0, stage:'E', ry:null}};
+  var i, fx = MR.fx;
+  for(i = 0; i < 36; i++) fx.clouds.push({alt:110 + Math.random() * 1200, x:Math.random(), s:0.5 + Math.random() * 1.1, d:0.6 + Math.random() * 0.9});
+  for(i = 0; i < 80; i++) fx.stars.push({x:Math.random(), y:Math.random(), r:0.5 + Math.random() * 1.2, d:0.25 + Math.random() * 0.75, tw:Math.random() * 6});
   var rows = ['qwertyuiop','asdfghjkl','zxcvbnm'];
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-mrx="1" aria-label="やめる">×</button><span class="mrfl">燃料</span><div class="mrbar"><i id="mrT"></i></div></div>'
-    + '<div class="mr"><div class="mrsky" id="mrSky"><div class="mrstars" id="mrStars"></div><div id="mrPosts"></div><div class="mrrun" id="mrRun">'+MR_SVG+'</div><div class="mrd"><b id="mrD">0</b><small>km</small><span id="mrC">地上</span></div><div class="mrx" id="mrX"></div></div>'
+    + '<div class="mr"><div class="mrsky" id="mrSky"><canvas id="mrCv"></canvas><div class="mrd"><b id="mrD">0</b><small>km</small><span id="mrC">地上</span></div><div class="mrx" id="mrX"></div></div>'
     + '<div class="mrq"><div class="mrja" id="mrJa">　</div><div class="mrbox en" id="mrBox"></div><div class="mrnext" id="mrNext">　</div>'
     + '<div class="mrtools">'+(TTS ? '<button class="chip" type="button" data-mrsay="1">'+I.spk+'もう一度</button>' : '')+'<button class="chip" type="button" data-mrpass="1">パス</button></div></div>'
-    + '<div class="mrkb" id="mrKb">'+rows.map(function(r){ return '<div>'+r.split('').map(function(c){ return '<button type="button" data-mrk="'+c+'">'+c+'</button>'; }).join('')+'</div>'; }).join('')+'</div>'
-    + '<div class="mrcd" id="mrCd"><b>3</b></div></div>';
-  wakeOn(); rbStart();
-  (function tick(){ if(!MR) return; var el = $('mrCd'); if(MR.cd > 0){ el.innerHTML = '<b>'+MR.cd+'</b>'; tone([[660,0,.09,'sine',.1]]); MR.cd--; MR.tm = setTimeout(tick, 700); }
-    else { el.remove(); tone([[1320,0,.25,'sine',.12]]); MR.run = true; MR.t0 = MR.last = performance.now(); mrWord(); MR.raf = requestAnimationFrame(mrFrame); } })();
+    + '<div class="mrkb" id="mrKb">'+rows.map(function(r){ return '<div>'+r.split('').map(function(c){ return '<button type="button" data-mrk="'+c+'">'+c+'</button>'; }).join('')+'</div>'; }).join('')+'</div></div>';
+  wakeOn(); rbStart(); mrImg();
+  var n = 3;
+  (function tick(){ if(!MR) return;
+    if(n > 0){ fx.cd = String(n); fx.ign = (4 - n) / 3; tone([[660,0,.09,'sine',.1]]); n--; MR.tm = setTimeout(tick, 750); }
+    else { fx.cd = null; fx.banner = {txt:'発射！', t0:performance.now(), col:'#ffe27a'}; fx.shake = 9; fx.flash = 0.7; fx.kick = 1;
+      tone([[1320,0,.25,'sine',.12],[70,0,1.1,'sawtooth',.13],[50,.2,1.2,'sawtooth',.1]]);
+      MR.mode = 'fly'; MR.run = true; MR.dist = 20; mrWord(); } })();
+  MR.raf = requestAnimationFrame(mrFrame);
 }
 function mrWord(){
   MR.w = mrPick(); MR.pos = 0; MR.wm = 0; MR.hold = performance.now() + 1100; mrBox();
@@ -2007,15 +2011,15 @@ function mrBox(reveal){
 }
 function mrKey(c){
   if(!MR || !MR.run || !MR.w || performance.now() < MR.lock) return;
-  var en = MR.w.en; while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
+  var en = MR.w.en, fx = MR.fx; while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
   var kb = document.querySelector('[data-mrk="'+c+'"]');
   if(en[MR.pos] === c){
-    MR.pos++; MR.dist += 5 * mrMul(); mrFuel(1.3); while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
+    MR.pos++; MR.dist += 5 * mrMul(); mrFuel(1.3); fx.kick = Math.min(1, fx.kick + 0.35); while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
     tone([[900 + Math.min(MR.pos, 12) * 40, 0, .04, 'sine', .07]]);
-    if(MR.pos >= en.length){ MR.words++; if(!MR.wm){ MR.clean++; MR.st++; MR.maxst = Math.max(MR.maxst, MR.st); } MR.dist += 10 * mrMul(); mrFuel(3); SND.pair(); mrBox(); var b = $('mrBox'); b.classList.add('ok'); MR.lock = performance.now() + 260; var w0 = MR.w; setTimeout(function(){ if(MR && MR.run && MR.w === w0){ b.classList.remove('ok'); mrWord(); } }, 260); }
+    if(MR.pos >= en.length){ MR.words++; if(!MR.wm){ MR.clean++; MR.st++; MR.maxst = Math.max(MR.maxst, MR.st); } MR.dist += 10 * mrMul(); mrFuel(3); SND.pair(); fx.kick = 1; fx.rings.push({r:14, a:1}); mrBox(); var b = $('mrBox'); b.classList.add('ok'); MR.lock = performance.now() + 260; var w0 = MR.w; setTimeout(function(){ if(MR && MR.run && MR.w === w0){ b.classList.remove('ok'); mrWord(); } }, 260); }
     else mrBox();
   } else {
-    MR.miss++; MR.wm++; MR.st = 0; mrFuel(-6); MR.lock = performance.now() + 250;
+    MR.miss++; MR.wm++; MR.st = 0; mrFuel(-6); MR.lock = performance.now() + 250; fx.shake = 6; fx.red = 1; fx.spark = 12;
     tone([[220,0,.1,'triangle',.1]]); try{ navigator.vibrate && navigator.vibrate(40); }catch(e){}
     if(kb){ kb.classList.add('ng'); setTimeout(function(){ kb.classList.remove('ng'); }, 250); }
     var bx = $('mrBox'); bx.classList.remove('shake'); void bx.offsetWidth; bx.classList.add('shake');
@@ -2026,29 +2030,155 @@ function mrPass(){
   MR.wm++; MR.st = 0; mrFuel(-4); MR.lock = performance.now() + 1500; MR.hold = MR.lock; mrBox(true); var w0 = MR.w;
   setTimeout(function(){ if(MR && MR.run && MR.w === w0) mrWord(); }, 1500);
 }
+function mrFinish(moon, now){
+  MR.run = false; MR.mode = moon ? 'land' : 'fall'; MR.moon = moon; MR.tEnd = now; if(TTS) speechSynthesis.cancel();
+  var fx = MR.fx; fx.parts = []; fx.rings = [];
+  if(moon){ fx.flash = 1; fx.banner = null; tone([[523,0,.18,'sine',.1],[659,.16,.18,'sine',.1],[784,.32,.3,'sine',.1]]); }
+  else { fx.banner = {txt:'燃料切れ', t0:now, col:'#ff8a70'}; tone([[300,0,.45,'sawtooth',.08],[190,.3,.5,'sawtooth',.07],[95,.65,.8,'sawtooth',.06]]); }
+  $('mrNext').textContent = '　'; $('mrX').textContent = '';
+}
 function mrFrame(now){
-  if(!MR || !MR.run) return;
-  var dt = Math.min(0.1, (now - MR.last) / 1000); MR.last = now; MR.el += dt;
-  /* 燃料は少しずつ減る。聞いている間（出題直後）は止める。時間がたつほど減りが速い */
-  if(now > MR.hold) MR.fuel -= (1.8 + MR.el * 0.03) * dt;
-  if(MR.dist >= MR_CLS[0][0]){ mrEnd(true); return; }
-  if(MR.fuel <= 0){ MR.fuel = 0; mrEnd(false); return; }
-  var v = (MR.dist - MR.show); MR.show += v * 0.12; if(Math.abs(v) < 0.3) MR.show = MR.dist;
-  var bar = $('mrT'); bar.style.width = MR.fuel+'%'; var low = MR.fuel < 25; if(low !== bar.classList.contains('low')){ bar.classList.toggle('low', low); if(low) tone([[440,0,.09,'square',.05],[440,.16,.09,'square',.05]]); }
-  $('mrD').textContent = Math.round(MR.show); var c = mrCls(MR.dist); if($('mrC').textContent !== c[2]){ $('mrC').textContent = c[2]; if(MR.dist > 0){ SND.combo(); $('mrC').classList.remove('pop'); void $('mrC').offsetWidth; $('mrC').classList.add('pop'); } }
-  var PX = 0.9, sky = $('mrSky'), H = sky.offsetHeight, y0 = H - 46, t = Math.min(1, MR.show / MR_CLS[0][0]);
-  function mix(a, b, k){ return 'rgb('+a.map(function(x, i){ return Math.round(x + (b[i] - x) * k); }).join(',')+')'; }
-  var stops = [[150,215,240],[70,130,210],[24,34,90],[8,8,24]], seg = Math.min(2, Math.floor(t * 3)), k = t * 3 - seg;
-  sky.style.background = 'linear-gradient('+mix(stops[seg+1], stops[Math.min(3, seg+2)], k * 0.6)+','+mix(stops[seg], stops[seg+1], k)+')';
-  $('mrStars').style.opacity = Math.max(0, (t - 0.35) / 0.4); $('mrStars').style.backgroundPositionY = (MR.show * 0.25)+'px';
-  $('mrRun').classList.toggle('go', v > 1.5); $('mrRun').style.setProperty('--f', (0.6 + Math.min(1.2, v / 14)).toFixed(2));
-  var h = '';
-  MR_CLS.forEach(function(q){ if(!q[0]) return; var y = y0 - (q[0] - MR.show) * PX; if(y > -20 && y < H + 10) h += '<span class="'+(q[1] === 'S' ? 'moon' : '')+'" style="top:'+y+'px">'+q[2]+'　'+q[0]+' km</span>'; });
-  var gy = y0 + 34 + MR.show * PX; if(gy < H + 60) h += '<em style="top:'+gy+'px"></em>';
-  $('mrPosts').innerHTML = h;
-  var mu = mrMul(); $('mrX').textContent = mu > 1 ? '推力 ×'+mu.toFixed(2).replace(/0$/,'') : ''; $('mrX').classList.toggle('max', mu >= 2);
-  var nx = mrNextCls(MR.dist); $('mrNext').textContent = nx ? nx[2]+'まで あと '+Math.ceil(nx[0] - MR.dist)+' km' : '月に着いた！';
+  if(!MR) return;
+  var dt = Math.min(0.1, (now - MR.last) / 1000), fx = MR.fx; MR.last = now;
+  if(MR.mode === 'fly'){
+    MR.el += dt;
+    /* 燃料は少しずつ減る。聞いている間（出題直後）は止める。時間がたつほど減りが速い */
+    if(now > MR.hold) MR.fuel -= (1.8 + MR.el * 0.03) * dt;
+    if(MR.dist >= MR_CLS[0][0]) mrFinish(true, now);
+    else if(MR.fuel <= 0){ MR.fuel = 0; mrFinish(false, now); }
+  }
+  MR.show += (MR.dist - MR.show) * (1 - Math.exp(-dt * 2.4)); if(Math.abs(MR.dist - MR.show) < 0.3) MR.show = MR.dist;
+  var bar = $('mrT'); if(!bar) return;
+  bar.style.width = MR.fuel+'%'; var low = MR.fuel < 25 && MR.mode === 'fly'; bar.classList.toggle('low', MR.fuel < 25);
+  if(low){ fx.beep -= dt; if(fx.beep <= 0){ fx.beep = 0.9; tone([[440,0,.08,'square',.045],[440,.14,.08,'square',.045]]); } }
+  $('mrD').textContent = Math.round(MR.show);
+  var c = mrCls(MR.dist);
+  if(fx.stage !== c[1]){ fx.stage = c[1]; $('mrC').textContent = c[2]; if(c[0] > 0 && c[1] !== 'S'){ SND.combo(); fx.banner = {txt:c[2]+' 突破！', t0:now, col:'#fff'}; fx.flash = 0.45; fx.shake = 4; $('mrC').classList.remove('pop'); void $('mrC').offsetWidth; $('mrC').classList.add('pop'); } }
+  if(MR.mode === 'fly'){
+    var mu = mrMul(); $('mrX').textContent = mu > 1 ? '推力 ×'+mu.toFixed(2).replace(/0$/,'') : ''; $('mrX').classList.toggle('max', mu >= 2);
+    var nx = mrNextCls(MR.dist); $('mrNext').textContent = nx ? nx[2]+'まで あと '+Math.ceil(nx[0] - MR.dist)+' km' : '　';
+  }
+  mrScene(now, dt);
+  var te = (now - MR.tEnd) / 1000;
+  if((MR.mode === 'fall' && te > 3.4) || (MR.mode === 'land' && te > 4.6)){ mrEnd(MR.moon); return; }
   MR.raf = requestAnimationFrame(mrFrame);
+}
+/* ---- ロケットの画面（キャンバス）。発射台 → 雲 → 星 → 月。終わりは、落下してパラシュート／月面着陸 ---- */
+var MR_IMG = null;
+function mrImg(){
+  if(!MR_IMG){ MR_IMG = new Image(); MR_IMG.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="144" viewBox="0 0 60 72"><path d="M14 52L4 70l12-4zM46 52l10 18-12-4z" fill="#e0401c" stroke="#1b1b1f" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 3C17 16 14 34 16 66h28c2-32-1-50-14-63z" fill="#fffdf7" stroke="#1b1b1f" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 3c-5 5-8 10-10 16h20C38 13 35 8 30 3z" fill="#7b2d8e" stroke="#1b1b1f" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="36" r="8" fill="#bfe6f5" stroke="#1b1b1f" stroke-width="2.5"/><circle cx="30" cy="37" r="4.5" fill="#8e3aa3"/><path d="M22 66h16" stroke="#1b1b1f" stroke-width="2.5"/></svg>'); }
+  return MR_IMG;
+}
+function mrScene(now, dt){
+  var cv = $('mrCv'); if(!cv) return;
+  var dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if(!W || !H) return;
+  if(cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  var x = cv.getContext('2d'), fx = MR.fx, GOAL = MR_CLS[0][0], t = Math.min(1, MR.show / GOAL), PX = 1.15, mode = MR.mode, te = (now - MR.tEnd) / 1000, i, p;
+  function mix(a, b, k){ return 'rgb('+a.map(function(v, j){ return Math.round(v + (b[j] - v) * k); }).join(',')+')'; }
+  function cl(v){ return Math.max(0, Math.min(1, v)); }
+  var vel = (MR.show - fx.prev) / Math.max(dt, 0.001); fx.prev = MR.show; fx.vel += (vel - fx.vel) * Math.min(1, dt * 5);
+  fx.kick = Math.max(0, fx.kick - dt * 1.3);
+  var sp = mode === 'fly' ? cl(fx.vel / 70 + fx.kick * 0.35) : 0, mu = mrMul();
+  fx.amb += dt * (mode === 'fly' ? 16 + sp * 110 : mode === 'fall' ? -30 : 0);
+  fx.shake = Math.max(0, fx.shake - dt * 14); fx.flash = Math.max(0, fx.flash - dt * 1.6); fx.red = Math.max(0, fx.red - dt * 2.5);
+  var rw = Math.max(30, Math.min(48, H * 0.21)), rh = rw * 1.2, baseY = H * 0.62;
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+  x.save();
+  var shk = fx.shake + (sp > 0.75 ? 0.8 : 0); if(shk > 0) x.translate((Math.random() - 0.5) * shk, (Math.random() - 0.5) * shk);
+
+  if(mode === 'land'){
+    /* 月面 */
+    x.fillStyle = '#06060f'; x.fillRect(-10, -10, W + 20, H + 20);
+    for(i = 0; i < fx.stars.length; i++){ p = fx.stars[i]; x.globalAlpha = 0.5 + 0.5 * Math.sin(now / 300 + p.tw); x.fillStyle = '#fff'; x.fillRect(p.x * W, p.y * H * 0.8, p.r, p.r); }
+    x.globalAlpha = 1;
+    var ex = W * 0.2, ey = H * 0.24, er = Math.max(11, H * 0.085), eg = x.createRadialGradient(ex - er * 0.3, ey - er * 0.3, 1, ex, ey, er); eg.addColorStop(0, '#9fd6ff'); eg.addColorStop(1, '#2c6fd0');
+    x.fillStyle = eg; x.beginPath(); x.arc(ex, ey, er, 0, 7); x.fill(); x.fillStyle = '#6fbf7a'; x.beginPath(); x.ellipse(ex - er * 0.2, ey - er * 0.1, er * 0.35, er * 0.25, 0.4, 0, 7); x.fill(); x.beginPath(); x.ellipse(ex + er * 0.35, ey + er * 0.35, er * 0.25, er * 0.16, -0.3, 0, 7); x.fill();
+    var sy = H * 0.78;
+    x.fillStyle = '#b9bcc6'; x.beginPath(); x.ellipse(W / 2, sy + H * 0.9, W * 1.1, H * 0.9, 0, 0, 7); x.fill();
+    x.fillStyle = '#9a9daa'; [[0.16,0.1,0.07],[0.42,0.16,0.05],[0.8,0.08,0.08],[0.66,0.17,0.035]].forEach(function(c){ x.beginPath(); x.ellipse(W * c[0], sy + H * c[1], W * c[2], W * c[2] * 0.32, 0, 0, 7); x.fill(); });
+    var k = cl(te / 2.1), ease = 1 - Math.pow(1 - k, 3), gy = sy + 6 - rh / 2, ry = -rh + (gy + rh) * ease, rx = W / 2 + Math.sin(te * 3) * (1 - ease) * 6;
+    if(k >= 1 && !fx.touched){ fx.touched = true; fx.shake = 5; tone([[80,0,.28,'sine',.2]]); for(i = 0; i < 26; i++){ var dir = i % 2 ? 1 : -1; fx.parts.push({x:rx + dir * 8, y:gy + rh / 2, vx:dir * (30 + Math.random() * 120), vy:-Math.random() * 30, life:0.6 + Math.random() * 0.7, age:0, r:4 + Math.random() * 6, col:'#d9dbe2', smoke:true}); } }
+    mrParts(x, dt);
+    if(k < 1) mrFlame(x, rx, ry + rh / 2 - 2, 0.75 - ease * 0.5, false, rw);
+    x.drawImage(mrImg(), rx - rw / 2, ry - rh / 2, rw, rh);
+    if(te > 2.5){ var fk = cl((te - 2.5) / 0.35), fxx = rx + rw * 0.95, fy = gy + rh / 2;
+      if(!fx.flag){ fx.flag = true; SND.pair(); fx.banner = {txt:'月面着陸！', t0:now, col:'#ffe27a', hold:true}; }
+      x.strokeStyle = '#eee'; x.lineWidth = 2; x.beginPath(); x.moveTo(fxx, fy); x.lineTo(fxx, fy - rh * 0.8 * fk); x.stroke();
+      if(fk >= 1){ x.fillStyle = '#7b2d8e'; x.beginPath(); x.moveTo(fxx, fy - rh * 0.8); x.lineTo(fxx + rw * 0.55 + Math.sin(now / 200) * 1.5, fy - rh * 0.68); x.lineTo(fxx, fy - rh * 0.55); x.fill(); } }
+  } else {
+    /* 空の色 */
+    var stops = [[150,215,240],[70,130,210],[24,34,90],[8,8,24]], seg = Math.min(2, Math.floor(t * 3)), kk = t * 3 - seg;
+    var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, mix(stops[seg + 1], stops[Math.min(3, seg + 2)], kk * 0.6)); g.addColorStop(1, mix(stops[seg], stops[seg + 1], kk));
+    x.fillStyle = g; x.fillRect(-10, -10, W + 20, H + 20);
+    /* 星（速いほど流れる） */
+    var sa = cl((t - 0.3) / 0.35);
+    if(sa > 0){ x.fillStyle = '#fff'; for(i = 0; i < fx.stars.length; i++){ p = fx.stars[i]; var yy = ((p.y * H + fx.amb * p.d * 0.5) % H + H) % H; x.globalAlpha = sa * (0.55 + 0.45 * Math.sin(now / 300 + p.tw)); x.fillRect(p.x * W, yy, p.r, p.r + sp * 22 * p.d); } x.globalAlpha = 1; }
+    /* 月（近づくほど大きく） */
+    var mk = (MR.show - (GOAL - 1000)) / 1000;
+    if(mk > 0){ var mr = 9 + mk * mk * H * 0.62, mx = W * 0.74, my = H * 0.2 + mk * mk * H * 0.1, mg = x.createRadialGradient(mx - mr * 0.3, my - mr * 0.3, 1, mx, my, mr); mg.addColorStop(0, '#fbf6dc'); mg.addColorStop(1, '#c9c6b4');
+      x.fillStyle = mg; x.beginPath(); x.arc(mx, my, mr, 0, 7); x.fill(); x.fillStyle = 'rgba(120,118,105,.35)'; [[-0.3,-0.2,0.2],[0.25,0.15,0.26],[-0.1,0.45,0.14],[0.4,-0.4,0.12]].forEach(function(c){ x.beginPath(); x.arc(mx + c[0] * mr, my + c[1] * mr, c[2] * mr, 0, 7); x.fill(); }); }
+    /* 地球のふち */
+    if(t > 0.42){ var ek = cl((t - 0.42) / 0.58), R = W * 1.5, ecy = H + R - H * 0.3 * (1 - ek) + H * 0.12 * ek - 4; x.fillStyle = 'rgba(120,190,255,.25)'; x.beginPath(); x.arc(W / 2, ecy, R + 7, 0, 7); x.fill(); var eg2 = x.createLinearGradient(0, ecy - R, 0, ecy - R + 60); eg2.addColorStop(0, '#5aa8e8'); eg2.addColorStop(1, '#1f5fb0'); x.fillStyle = eg2; x.beginPath(); x.arc(W / 2, ecy, R, 0, 7); x.fill(); }
+    /* 山と地面、発射台 */
+    var my2 = baseY + rh / 2 + MR.show * PX * 0.45;
+    if(my2 < H + 90){ x.fillStyle = '#5d8fa8'; x.beginPath(); x.moveTo(-10, my2 + 6); x.lineTo(W * 0.12, my2 - 46); x.lineTo(W * 0.3, my2 - 8); x.lineTo(W * 0.46, my2 - 70); x.lineTo(W * 0.63, my2 - 14); x.lineTo(W * 0.84, my2 - 54); x.lineTo(W + 10, my2 + 6); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(W * 0.46, my2 - 70); x.lineTo(W * 0.415, my2 - 52); x.lineTo(W * 0.46, my2 - 57); x.lineTo(W * 0.505, my2 - 52); x.fill(); }
+    var gy2 = baseY + rh / 2 + MR.show * PX * 1.5;
+    if(gy2 < H + 10){ x.fillStyle = '#6fae5e'; x.fillRect(-10, gy2, W + 20, H); x.fillStyle = '#3d7a3a'; x.fillRect(-10, gy2, W + 20, 3); x.fillStyle = '#7a7f88'; x.fillRect(W / 2 - rw * 1.1, gy2 - 3, rw * 2.2, 6); x.fillRect(W / 2 + rw * 0.8, gy2 - rh * 1.05, 5, rh * 1.05); x.fillStyle = '#e0401c'; x.fillRect(W / 2 + rw * 0.8 - 8, gy2 - rh * 0.75, 10, 4); }
+    /* 雲 */
+    for(i = 0; i < fx.clouds.length; i++){ p = fx.clouds[i]; var cy = baseY - (p.alt - MR.show - fx.amb * 0.12) * PX * p.d; if(cy < -40 || cy > H + 40) continue; var cx = p.x * (W + 80) - 40, cw = 34 * p.s;
+      x.fillStyle = 'rgba(255,255,255,'+(0.55 + 0.3 * p.d / 1.5)+')'; x.beginPath(); x.ellipse(cx, cy, cw, cw * 0.36, 0, 0, 7); x.ellipse(cx - cw * 0.45, cy + 3, cw * 0.55, cw * 0.26, 0, 0, 7); x.ellipse(cx + cw * 0.4, cy - 5, cw * 0.5, cw * 0.3, 0, 0, 7); x.fill(); }
+    /* 高度の目印 */
+    x.font = '900 11px "Zen Kaku Gothic New",sans-serif'; x.textAlign = 'right'; x.textBaseline = 'bottom';
+    MR_CLS.forEach(function(q){ if(!q[0]) return; var ly = baseY - (q[0] - MR.show) * PX; if(ly < -6 || ly > H + 16) return; x.strokeStyle = q[1] === 'S' ? 'rgba(255,226,122,.8)' : 'rgba(255,255,255,.65)'; x.setLineDash([6, 5]); x.lineWidth = 1.5; x.beginPath(); x.moveTo(0, ly); x.lineTo(W, ly); x.stroke(); x.setLineDash([]); x.fillStyle = q[1] === 'S' ? '#ffe27a' : '#fff'; x.fillText(q[2]+'  '+q[0]+' km', W - 8, ly - 2); });
+    /* スピード線 */
+    if(sp > 0.3){ x.strokeStyle = 'rgba(255,255,255,'+(sp * 0.4)+')'; x.lineWidth = 1.5; x.beginPath(); for(i = 0; i < 12; i++){ var lx = (i * 97.3 + 31) % W, ly2 = ((fx.amb * 7 + i * 61) % (H + 80)) - 40; if(Math.abs(lx - W / 2) < rw) continue; x.moveTo(lx, ly2); x.lineTo(lx, ly2 + 16 + sp * 46); } x.stroke(); }
+    /* ロケット */
+    var tgt = baseY - sp * H * 0.17, rx2 = W / 2, rot = 0, inten = 0, chute = 0;
+    if(fx.ry == null) fx.ry = baseY; 
+    if(mode === 'pad'){ fx.ry = baseY; inten = 0; if(fx.ign > 0){ var n0 = fx.ign * 40 * dt; while(n0 > Math.random()){ n0--; var dr = Math.random() < 0.5 ? -1 : 1; fx.parts.push({x:rx2 + dr * 6, y:baseY + rh / 2 - 2, vx:dr * (20 + Math.random() * 90) * fx.ign, vy:-Math.random() * 18, life:0.7 + Math.random() * 0.6, age:0, r:4 + Math.random() * 6, col:'#f1f1f1', smoke:true}); } } }
+    else if(mode === 'fly'){ fx.ry += (tgt - fx.ry) * Math.min(1, dt * 4); rx2 += Math.sin(now / 900) * 3; rot = Math.sin(now / 900) * 0.035 + (fx.red > 0 ? Math.sin(now / 30) * 0.12 * fx.red : 0); inten = 0.3 + sp * 0.85 + (mu - 1) * 0.25; if(MR.fuel < 12 && Math.random() < 0.35) inten *= 0.3; }
+    else { /* 落下 → パラシュート */
+      var open = 1.35, off = te < open ? -34 * te + 95 * te * te : (-34 * open + 95 * open * open) + (te - open) * 20; fx.ry = baseY - sp * 0 + off - 20; if(fx.fall0 == null) fx.fall0 = 1;
+      rot = te < open ? te * te * 1.25 : 2.28 * Math.exp(-(te - open) * 6) + Math.sin((te - open) * 5) * 0.16 * Math.exp(-(te - open) * 0.8); chute = cl((te - open) / 0.25);
+      inten = te < 0.45 && Math.random() < 0.5 ? 0.3 : 0;
+      if(te > open && !fx.chuted){ fx.chuted = true; tone([[520,0,.08,'sine',.1],[780,.07,.14,'sine',.1]]); fx.banner = {txt:'到達 '+Math.round(MR.dist)+' km', t0:now, col:'#fff', hold:true}; }
+      fx.ry = Math.min(fx.ry, H * 0.7);
+    }
+    var ry2 = fx.ry + (mode === 'fly' ? Math.sin(now / 400) * 2 : 0);
+    /* 排気 */
+    if(inten > 0){ var n1 = inten * 70 * dt; while(n1 > Math.random()){ n1--; fx.parts.push({x:rx2 + (Math.random() - 0.5) * 8, y:ry2 + rh / 2, vx:(Math.random() - 0.5) * 36, vy:120 + Math.random() * 160 + sp * 220, life:0.35 + Math.random() * 0.45, age:0, r:2.5 + Math.random() * 4, col:t < 0.4 ? '#ffffff' : (mu >= 2 ? '#9fd8ff' : '#ffc46b'), smoke:t < 0.4}); } }
+    if(fx.spark){ for(i = 0; i < fx.spark; i++){ var an = Math.random() * 6.3, sv = 60 + Math.random() * 140; fx.parts.push({x:rx2, y:ry2, vx:Math.cos(an) * sv, vy:Math.sin(an) * sv, life:0.3 + Math.random() * 0.3, age:0, r:2 + Math.random() * 2, col:Math.random() < 0.5 ? '#ff6a4d' : '#ffe27a', smoke:false}); } fx.spark = 0; }
+    mrParts(x, dt);
+    for(i = fx.rings.length - 1; i >= 0; i--){ p = fx.rings[i]; p.r += dt * 130; p.a -= dt * 2.2; if(p.a <= 0){ fx.rings.splice(i, 1); continue; } x.strokeStyle = 'rgba(255,255,255,'+p.a+')'; x.lineWidth = 3; x.beginPath(); x.arc(rx2, ry2, p.r, 0, 7); x.stroke(); }
+    x.save(); x.translate(rx2, ry2); x.rotate(rot);
+    if(chute > 0){ var cr = rw * 0.95 * chute, cy2 = -rh / 2 - rw * 1.25; x.strokeStyle = '#eee'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(-cr, cy2); x.lineTo(0, -rh / 2 + 4); x.lineTo(cr, cy2); x.moveTo(0, cy2 - cr * 0.6); x.lineTo(0, -rh / 2 + 4); x.stroke();
+      x.fillStyle = '#e0401c'; x.beginPath(); x.arc(0, cy2, cr, Math.PI, 0); x.fill(); x.fillStyle = '#fffdf7'; x.beginPath(); x.moveTo(-cr / 3, cy2); x.arc(0, cy2, cr, Math.PI * 1.33, Math.PI * 1.67); x.lineTo(cr / 3, cy2); x.fill(); x.strokeStyle = '#1b1b1f'; x.lineWidth = 2; x.beginPath(); x.arc(0, cy2, cr, Math.PI, 0); x.closePath(); x.stroke(); }
+    if(inten > 0) mrFlame(x, 0, rh / 2 - 2, inten, mu >= 2, rw);
+    x.drawImage(mrImg(), -rw / 2, -rh / 2, rw, rh);
+    x.restore();
+  }
+  x.restore();
+  /* 赤い警告、白フラッシュ */
+  var warn = (mode === 'fly' && MR.fuel < 25 ? 0.16 + 0.12 * Math.sin(now / 140) : 0) + fx.red * 0.3;
+  if(warn > 0){ var vg = x.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, Math.max(W, H) * 0.7); vg.addColorStop(0, 'rgba(224,64,28,0)'); vg.addColorStop(1, 'rgba(224,64,28,'+warn+')'); x.fillStyle = vg; x.fillRect(0, 0, W, H); }
+  if(fx.flash > 0){ x.fillStyle = 'rgba(255,255,255,'+Math.min(1, fx.flash)+')'; x.fillRect(0, 0, W, H); }
+  /* 秒読みと見出し */
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  if(fx.cd){ x.font = '800 '+Math.round(H * 0.34)+'px Inter,sans-serif'; x.lineWidth = 6; x.strokeStyle = 'rgba(27,27,31,.55)'; x.strokeText(fx.cd, W / 2, H * 0.3); x.fillStyle = '#fff'; x.fillText(fx.cd, W / 2, H * 0.3); }
+  if(fx.banner){ var bt = (now - fx.banner.t0) / 1000, dur = 1.5; if(bt > dur && !fx.banner.hold) fx.banner = null; else { var sc = bt < 0.18 ? 0.6 + bt / 0.18 * 0.5 : bt < 0.3 ? 1.1 - (bt - 0.18) / 0.12 * 0.1 : 1, al = fx.banner.hold ? 1 : cl((dur - bt) / 0.35);
+      x.save(); x.globalAlpha = al; x.translate(W / 2, H * 0.3); x.scale(sc, sc); x.fillStyle = 'rgba(10,10,20,.5)'; x.fillRect(-W, -19, W * 2, 38); x.font = '400 22px "Dela Gothic One","Zen Kaku Gothic New",sans-serif'; x.fillStyle = fx.banner.col; x.fillText(fx.banner.txt, 0, 1); x.restore(); } }
+}
+function mrFlame(x, fx0, fy0, inten, blue, rw){
+  var L = (12 + inten * 44) * (0.82 + Math.random() * 0.36), w = rw * (0.2 + inten * 0.08);
+  x.fillStyle = blue ? '#5fb4ff' : '#ffb627'; x.beginPath(); x.moveTo(fx0 - w, fy0); x.quadraticCurveTo(fx0 - w * 0.6, fy0 + L * 0.6, fx0, fy0 + L); x.quadraticCurveTo(fx0 + w * 0.6, fy0 + L * 0.6, fx0 + w, fy0); x.fill();
+  x.fillStyle = blue ? '#e8f7ff' : '#fff3c4'; x.beginPath(); x.moveTo(fx0 - w * 0.5, fy0); x.quadraticCurveTo(fx0 - w * 0.3, fy0 + L * 0.35, fx0, fy0 + L * 0.58); x.quadraticCurveTo(fx0 + w * 0.3, fy0 + L * 0.35, fx0 + w * 0.5, fy0); x.fill();
+}
+function mrParts(x, dt){
+  var ps = MR.fx.parts, i, p;
+  if(ps.length > 260) ps.splice(0, ps.length - 260);
+  for(i = ps.length - 1; i >= 0; i--){ p = ps[i]; p.age += dt; if(p.age >= p.life){ ps.splice(i, 1); continue; } p.x += p.vx * dt; p.y += p.vy * dt; if(p.smoke){ p.vy *= 1 - dt * 2.2; p.vx *= 1 - dt * 1.2; }
+    var k = p.age / p.life; x.globalAlpha = (1 - k) * (p.smoke ? 0.55 : 0.9); x.fillStyle = p.col; x.beginPath(); x.arc(p.x, p.y, p.r * (p.smoke ? 1 + k * 1.8 : 1 - k * 0.5), 0, 7); x.fill(); }
+  x.globalAlpha = 1;
 }
 function mrStop(){ if(MR){ cancelAnimationFrame(MR.raf); clearTimeout(MR.tm); MR.run = false; } MR = null; if(TTS) speechSynthesis.cancel(); wakeOff(); rbStop(); }
 function mrEnd(moon){
@@ -2060,13 +2190,21 @@ function mrEnd(moon){
   var fast = moon && (!S.roc.time || sec < S.roc.time); if(fast) S.roc.time = sec;
   var xp = 4 + (5 - MR_CLS.indexOf(c)); addXP(xp); bumpStreak();
   var healed = false; if(S.hp < MAXHP){ S.hp++; healed = true; }
-  save(); SND.win(); if(rec || moon) confetti();
-  $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot('yay')+'</div><h2>'+(moon ? '月に着いた！' : rec ? '自己ベスト！' : '燃料切れ…')+'</h2>'
-    + '<div class="mrres"><b>'+d+'<small> km</small></b><span>'+c[2]+'</span></div>'
-    + '<div class="chart"><dl>'+(moon ? '<dt>かかった時間</dt><dd>'+sec+'秒'+(fast ? '（最速）' : '')+'</dd>' : '')+'<dt>つづれた単語</dt><dd>'+words+'</dd><dt>ノーミス最長</dt><dd>'+maxst+'連続</dd><dt>ミス</dt><dd>'+miss+'</dd><dt>自己ベスト</dt><dd>'+S.roc.best+' km</dd><dt>もらったXP</dt><dd>+'+xp+'</dd></dl></div>'
+  save();
+  var path = MR_CLS.slice().reverse(), reach = path.indexOf(c);
+  $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot('yay')+'</div><h2>'+(moon ? '月に着いた！' : rec && d >= 350 ? '自己ベスト！' : '燃料切れ…')+'</h2>'
+    + '<div class="mrres"><b><i id="mrN">0</i><small> km</small></b></div>'
+    + '<div class="mrtrk" id="mrTrk">'+path.map(function(q, i){ return '<div data-i="'+i+'"><i></i><span>'+q[2]+'</span></div>'; }).join('')+'</div>'
+    + '<div class="chart mrlate" id="mrLate"><dl>'+(moon ? '<dt>かかった時間</dt><dd>'+sec+'秒'+(fast ? '（最速）' : '')+'</dd>' : '')+'<dt>つづれた単語</dt><dd>'+words+'</dd><dt>ノーミス最長</dt><dd>'+maxst+'連続</dd><dt>ミス</dt><dd>'+miss+'</dd><dt>自己ベスト</dt><dd>'+S.roc.best+' km</dd><dt>もらったXP</dt><dd>+'+xp+'</dd></dl></div>'
     + (healed ? '<p class="note" style="margin:0">カシオレを1杯おかわり。</p>' : '')
     + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-mrgo="1">もう一度</button><button class="pb ghost" type="button" data-mrx="1">おわる</button></div></div></div>';
   hdr();
+  /* 高度を数え上げながら、到達点まで順に灯す */
+  var t0 = performance.now(), dur = 700 + reach * 220, lit = -1;
+  (function up(now){ var n = $('mrN'), tr = $('mrTrk'); if(!n || !tr) return; var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 2), v = Math.round(d * e); n.textContent = v;
+    for(var i = lit + 1; i <= reach; i++){ if(v >= path[i][0] && (i === 0 || k > 0)){ lit = i; var el = tr.children[i]; el.classList.add('on'); if(i > 0) tone([[520 + i * 110, 0, .09, 'sine', .09]]); } }
+    if(k < 1){ requestAnimationFrame(up); return; }
+    tr.children[reach].classList.add('peak'); $('mrLate').classList.add('in'); SND.win(); if(rec || moon) confetti(); })(t0);
 }
 $('les').addEventListener('pointerdown', function(e){ var t = e.target.closest('[data-mrk]'); if(t){ e.preventDefault(); mrKey(t.dataset.mrk); } });
 document.addEventListener('keydown', function(e){
