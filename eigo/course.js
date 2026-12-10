@@ -31,6 +31,12 @@ window.EIGO_COURSE = (function () {
     { id: 'kids', lv: 2, title: '小児の問診', from: [['p', 2, '子どもの診察'], ['w', 2, '患者のことば2']] },
     { id: 'walkin', lv: 2, title: '来院理由いろいろ', from: [['p', 2, '患者の訴え2']] },
     { id: 'more', lv: 2, title: '来院理由と検査', from: [['p', 2, '患者の訴え3'], ['w', 2, '検査いろいろ']] },
+    { id: 'g-sym', lv: 2, title: '症状の医学用語', from: [['w', 2, '用語：日常語と医学用語'], ['w', 2, '用語：症状の言い方']] },
+    { id: 'g-verb', lv: 2, title: '医療でよく使う動詞', from: [['w', 2, '用語：医療でよく使う動詞'], ['w', 2, '用語：医療でよく使う動詞2']] },
+    { id: 't-dept', lv: 2, title: '診療科と医療者', from: [['w', 2, '用語：診療科と医療者']] },
+    { id: 'g-care', lv: 2, title: '看護とケア', from: [['w', 2, '用語：看護とケア']] },
+    { id: 'n-tool', lv: 2, title: '器具と手技', from: [['w', 2, '用語：器具と手技']] },
+    { id: 'n-life', lv: 2, title: '栄養と生活習慣', from: [['w', 2, '用語：栄養と生活習慣']] },
     { id: 'tell', lv: 3, title: '診断と入院の説明', from: [['p', 3, '診断と入院の説明'], ['w', 3, '診療のことば']] },
     { id: 'testx', lv: 3, title: '検査の説明', from: [['p', 3, '検査の説明'], ['w', 3, '説明のことば']] },
     { id: 'plan', lv: 3, title: '結果と方針', from: [['p', 3, '結果と方針'], ['w', 3, '診療のことば2']] },
@@ -42,271 +48,292 @@ window.EIGO_COURSE = (function () {
     { id: 'chart', lv: 3, title: 'カルテの略語', from: [['w', 3, '略語2'], ['p', 3, '薬の飲み方']] },
     { id: 'system', lv: 3, title: '医療制度と略語', from: [['w', 3, '医療のしくみ'], ['w', 3, '略語3'], ['p', 3, '患者の質問2']] },
     { id: 'qa', lv: 3, title: '患者の質問への答え', from: [['p', 3, '患者の質問']], kase: 'wound' },
+    { id: 't-dir', lv: 3, title: '方向と位置の用語', from: [['w', 3, '用語：方向と位置']] },
+    { id: 'g-part', lv: 3, title: '体の部位（医学用語）', from: [['w', 3, '用語：体の部位（医学用語）']] },
+    { id: 't-bone', lv: 3, title: '骨の名前', from: [['w', 3, '用語：骨の名前']] },
+    { id: 't-muscle', lv: 3, title: '筋肉と動き', from: [['w', 3, '用語：筋肉と動き']] },
+    { id: 't-cell', lv: 3, title: '細胞と組織', from: [['w', 3, '用語：細胞と組織']] },
+    { id: 'g-phys', lv: 3, title: '生理と生化学', from: [['w', 3, '用語：生理と生化学']] },
+    { id: 't-pre', lv: 3, title: '語源：接頭辞', from: [['w', 3, '語源：接頭辞']] },
+    { id: 't-suf', lv: 3, title: '語源：接尾辞', from: [['w', 3, '語源：接尾辞']] },
+    { id: 't-root', lv: 3, title: '語源：臓器を表す語根', from: [['w', 3, '語源：臓器を表す語根']] },
+    { id: 'g-adj', lv: 3, title: '医療でよく使う形容詞と略語', from: [['w', 3, '用語：医療でよく使う形容詞'], ['w', 3, '用語：略語']] },
+    { id: 't-path', lv: 3, title: '病気の一般語', from: [['w', 3, '用語：病気の一般語']] },
+    { id: 'n-path', lv: 3, title: '病理と組織', from: [['w', 3, '用語：病理と組織']] },
+    { id: 't-test', lv: 3, title: '検査と画像の用語', from: [['w', 3, '用語：検査と画像']] },
+    { id: 'n-lab', lv: 3, title: '検査値と検体', from: [['w', 3, '用語：検査値と検体']] },
+    { id: 'n-find', lv: 3, title: '身体所見', from: [['w', 3, '用語：身体所見']] },
+    { id: 't-drug', lv: 3, title: '薬と手術の用語', from: [['w', 3, '用語：薬'], ['w', 3, '用語：手術と処置']] },
+    { id: 'n-rx', lv: 3, title: '薬の種類と使い方', from: [['w', 3, '用語：薬の種類'], ['w', 3, '用語：薬の使い方']] },
+    { id: 'g-soc', lv: 3, title: '社会医学と倫理', from: [['w', 3, '用語：社会医学と倫理']] },
+    { id: 'n-stat', lv: 3, title: '研究と統計のことば', from: [['w', 3, '用語：研究と統計のことば']] },
+    { id: 'n-gen', lv: 3, title: '発生と遺伝', from: [['w', 3, '用語：発生と遺伝']] },
+    { id: 'n-old', lv: 3, title: '高齢者とリハビリ', from: [['w', 3, '用語：高齢者とリハビリ']] },
     { id: 'er', lv: 4, title: '救急・蘇生', from: [['w', 4, '救急・蘇生'], ['p', 4, '救急の声かけ']] },
+    { id: 'd-er', lv: 4, title: '救急・外傷・中毒', from: [['w', 4, '用語：救急・外傷・中毒']] },
     { id: 'cardio', lv: 4, title: '循環器', from: [['w', 4, '循環器'], ['w', 4, '循環器2']] },
+    { id: 't-heart', lv: 4, title: '心臓と血管の用語', from: [['w', 4, '用語：心臓と血管']] },
+    { id: 'd-cv', lv: 4, title: '病名：循環器', from: [['w', 4, '病名：循環器']] },
+    { id: 'n-vessel', lv: 4, title: '動脈・静脈・神経の名前', from: [['w', 4, '用語：動脈・静脈・神経の名前']] },
     { id: 'resp', lv: 4, title: '呼吸器', from: [['w', 4, '呼吸器'], ['w', 4, '呼吸器2']] },
+    { id: 't-resp', lv: 4, title: '呼吸器の用語', from: [['w', 4, '用語：呼吸器']] },
+    { id: 'd-resp', lv: 4, title: '病名：呼吸器', from: [['w', 4, '病名：呼吸器']] },
     { id: 'gi', lv: 4, title: '消化器', from: [['w', 4, '消化器'], ['w', 4, '消化器2']] },
+    { id: 't-gi', lv: 4, title: '消化器の用語', from: [['w', 4, '用語：消化器']] },
+    { id: 'd-gi', lv: 4, title: '病名：消化器', from: [['w', 4, '病名：消化管'], ['w', 4, '病名：肝胆膵']] },
     { id: 'renal', lv: 4, title: '腎・泌尿器', from: [['w', 4, '腎・泌尿器']] },
+    { id: 't-gu', lv: 4, title: '腎・泌尿・生殖の用語', from: [['w', 4, '用語：腎・泌尿・生殖']] },
+    { id: 'd-renal', lv: 4, title: '病名：腎・泌尿器', from: [['w', 4, '病名：腎・泌尿器']] },
     { id: 'endo', lv: 4, title: '内分泌・代謝', from: [['w', 4, '内分泌・代謝'], ['p', 4, '専門の説明2']] },
+    { id: 't-endo', lv: 4, title: '内分泌と代謝の用語', from: [['w', 4, '用語：内分泌と代謝']] },
+    { id: 'd-endo', lv: 4, title: '病名：内分泌・代謝', from: [['w', 4, '病名：内分泌・代謝']] },
+    { id: 't-blood', lv: 4, title: '血液と免疫の用語', from: [['w', 4, '用語：血液と免疫']] },
+    { id: 'd-blood', lv: 4, title: '病名：血液', from: [['w', 4, '病名：血液']] },
+    { id: 'onc', lv: 4, title: '血液・がん', from: [['w', 4, '血液・腫瘍'], ['p', 4, '患者の訴え4']] },
+    { id: 'd-onc', lv: 4, title: '腫瘍の用語', from: [['w', 4, '用語：腫瘍']] },
+    { id: 'd-imm', lv: 4, title: '病名：膠原病・アレルギー', from: [['w', 4, '病名：膠原病・アレルギー']] },
+    { id: 'id', lv: 4, title: '感染症', from: [['w', 4, '感染症'], ['w', 4, '感染症2']] },
+    { id: 't-inf', lv: 4, title: '感染と微生物の用語', from: [['w', 4, '用語：感染と微生物']] },
+    { id: 'n-bug', lv: 4, title: '微生物の名前', from: [['w', 4, '用語：微生物の名前']] },
+    { id: 'd-inf', lv: 4, title: '病名：感染症', from: [['w', 4, '病名：感染症']] },
     { id: 'neuro', lv: 4, title: '脳神経', from: [['w', 4, '脳神経']], kase: 'stroke' },
+    { id: 't-neuro', lv: 4, title: '神経の用語', from: [['w', 4, '用語：神経'], ['w', 4, '用語：神経の病気']] },
+    { id: 'd-neuro', lv: 4, title: '病名：神経', from: [['w', 4, '病名：神経']] },
     { id: 'psych', lv: 4, title: 'こころ', from: [['w', 4, 'こころ'], ['w', 4, 'こころ2']] },
+    { id: 'd-psy', lv: 4, title: '病名：精神', from: [['w', 4, '病名：精神']] },
     { id: 'peds', lv: 4, title: '小児', from: [['w', 4, '小児'], ['w', 4, '小児2']], kase: 'child' },
+    { id: 'd-ped', lv: 4, title: '病名：小児', from: [['w', 4, '病名：小児']] },
     { id: 'obgyn', lv: 4, title: '産婦人科', from: [['w', 4, '産婦人科'], ['w', 4, '産婦人科2']] },
+    { id: 't-birth', lv: 4, title: '妊娠・出産・小児の用語', from: [['w', 4, '用語：妊娠・出産・小児']] },
+    { id: 'd-ob', lv: 4, title: '病名：産婦人科', from: [['w', 4, '病名：産婦人科']] },
     { id: 'ortho', lv: 4, title: '整形・外傷', from: [['w', 4, '整形・外傷'], ['w', 4, '整形・外傷2']] },
+    { id: 'd-orth', lv: 4, title: '病名：整形外科', from: [['w', 4, '病名：整形外科']] },
     { id: 'derm', lv: 4, title: '皮膚', from: [['w', 4, '皮膚']] },
     { id: 'ent', lv: 4, title: '眼・耳鼻咽喉', from: [['w', 4, '眼・耳鼻咽喉'], ['p', 4, '専門の説明3']] },
-    { id: 'onc', lv: 4, title: '血液・がん', from: [['w', 4, '血液・腫瘍'], ['p', 4, '患者の訴え4']] },
-    { id: 'id', lv: 4, title: '感染症', from: [['w', 4, '感染症'], ['w', 4, '感染症2']] },
-    { id: 'lab', lv: 4, title: '検査値', from: [['w', 4, '検査値'], ['w', 4, '検査値2']] },
-    { id: 'rx', lv: 4, title: 'くすり', from: [['w', 4, 'くすり'], ['w', 4, 'くすり2'], ['p', 4, '専門の説明']] },
-    { id: 't-dir', lv: 4, title: '方向と位置の用語', from: [['w', 4, '用語：方向と位置']] },
-    { id: 't-bone', lv: 4, title: '骨の名前', from: [['w', 4, '用語：骨の名前']] },
-    { id: 't-muscle', lv: 4, title: '筋肉と動き', from: [['w', 4, '用語：筋肉と動き']] },
-    { id: 't-cell', lv: 4, title: '細胞と組織', from: [['w', 4, '用語：細胞と組織']] },
-    { id: 't-heart', lv: 4, title: '心臓と血管の用語', from: [['w', 4, '用語：心臓と血管']] },
-    { id: 't-resp', lv: 4, title: '呼吸器の用語', from: [['w', 4, '用語：呼吸器']] },
-    { id: 't-gi', lv: 4, title: '消化器の用語', from: [['w', 4, '用語：消化器']] },
-    { id: 't-gu', lv: 4, title: '腎・泌尿・生殖の用語', from: [['w', 4, '用語：腎・泌尿・生殖']] },
-    { id: 't-neuro', lv: 4, title: '神経の用語', from: [['w', 4, '用語：神経'], ['w', 4, '用語：神経の病気']] },
-    { id: 't-endo', lv: 4, title: '内分泌と代謝の用語', from: [['w', 4, '用語：内分泌と代謝']] },
-    { id: 't-blood', lv: 4, title: '血液と免疫の用語', from: [['w', 4, '用語：血液と免疫']] },
-    { id: 't-inf', lv: 4, title: '感染と微生物の用語', from: [['w', 4, '用語：感染と微生物']] },
     { id: 't-skin', lv: 4, title: '皮膚・目・耳の用語', from: [['w', 4, '用語：皮膚'], ['w', 4, '用語：目と耳']] },
-    { id: 't-path', lv: 4, title: '病気の一般語', from: [['w', 4, '用語：病気の一般語']] },
-    { id: 't-drug', lv: 4, title: '薬と手術の用語', from: [['w', 4, '用語：薬'], ['w', 4, '用語：手術と処置']] },
-    { id: 't-test', lv: 4, title: '検査と画像の用語', from: [['w', 4, '用語：検査と画像']] },
-    { id: 't-birth', lv: 4, title: '妊娠・出産・小児の用語', from: [['w', 4, '用語：妊娠・出産・小児']] },
-    { id: 't-dept', lv: 4, title: '診療科と医療者', from: [['w', 4, '用語：診療科と医療者']] },
-    { id: 't-pre', lv: 4, title: '語源：接頭辞', from: [['w', 4, '語源：接頭辞']] },
-    { id: 't-suf', lv: 4, title: '語源：接尾辞', from: [['w', 4, '語源：接尾辞']] },
-    { id: 't-root', lv: 4, title: '語源：臓器を表す語根', from: [['w', 4, '語源：臓器を表す語根']] },
-    { id: 'd-cv', lv: 4, title: '病名：循環器', from: [['w', 4, '病名：循環器']] },
-    { id: 'd-resp', lv: 4, title: '病名：呼吸器', from: [['w', 4, '病名：呼吸器']] },
-    { id: 'd-gi', lv: 4, title: '病名：消化器', from: [['w', 4, '病名：消化管'], ['w', 4, '病名：肝胆膵']] },
-    { id: 'd-renal', lv: 4, title: '病名：腎・泌尿器', from: [['w', 4, '病名：腎・泌尿器']] },
-    { id: 'd-endo', lv: 4, title: '病名：内分泌・代謝', from: [['w', 4, '病名：内分泌・代謝']] },
-    { id: 'd-blood', lv: 4, title: '病名：血液', from: [['w', 4, '病名：血液']] },
-    { id: 'd-imm', lv: 4, title: '病名：膠原病・アレルギー', from: [['w', 4, '病名：膠原病・アレルギー']] },
-    { id: 'd-inf', lv: 4, title: '病名：感染症', from: [['w', 4, '病名：感染症']] },
-    { id: 'd-neuro', lv: 4, title: '病名：神経', from: [['w', 4, '病名：神経']] },
-    { id: 'd-psy', lv: 4, title: '病名：精神', from: [['w', 4, '病名：精神']] },
-    { id: 'd-ped', lv: 4, title: '病名：小児', from: [['w', 4, '病名：小児']] },
-    { id: 'd-ob', lv: 4, title: '病名：産婦人科', from: [['w', 4, '病名：産婦人科']] },
-    { id: 'd-orth', lv: 4, title: '病名：整形外科', from: [['w', 4, '病名：整形外科']] },
     { id: 'd-skin', lv: 4, title: '病名：皮膚・眼・耳鼻', from: [['w', 4, '病名：皮膚・眼・耳鼻']] },
-    { id: 'd-onc', lv: 4, title: '腫瘍の用語', from: [['w', 4, '用語：腫瘍']] },
-    { id: 'd-er', lv: 4, title: '救急・外傷・中毒', from: [['w', 4, '用語：救急・外傷・中毒']] },
-    { id: 'g-sym', lv: 4, title: '症状の医学用語', from: [['w', 4, '用語：日常語と医学用語'], ['w', 4, '用語：症状の言い方']] },
-    { id: 'g-verb', lv: 4, title: '医療でよく使う動詞', from: [['w', 4, '用語：医療でよく使う動詞'], ['w', 4, '用語：医療でよく使う動詞2']] },
-    { id: 'g-adj', lv: 4, title: '医療でよく使う形容詞と略語', from: [['w', 4, '用語：医療でよく使う形容詞'], ['w', 4, '用語：略語']] },
-    { id: 'g-soc', lv: 4, title: '社会医学と倫理', from: [['w', 4, '用語：社会医学と倫理']] },
-    { id: 'g-phys', lv: 4, title: '生理と生化学', from: [['w', 4, '用語：生理と生化学']] },
-    { id: 'g-part', lv: 4, title: '体の部位（医学用語）', from: [['w', 4, '用語：体の部位（医学用語）']] },
-    { id: 'g-care', lv: 4, title: '看護とケア', from: [['w', 4, '用語：看護とケア']] }
+    { id: 'lab', lv: 4, title: '検査値', from: [['w', 4, '検査値'], ['w', 4, '検査値2']] },
+    { id: 'rx', lv: 4, title: 'くすり', from: [['w', 4, 'くすり'], ['w', 4, 'くすり2'], ['p', 4, '専門の説明']] }
   ];
 
+  /* 急患：ask は「聞ける数に限りのある問診」。pool は [質問, 患者の答え, [カルテの正解, 誤り, 誤り], 大事な質問か]。
+     聞いた答えは問診メモに残り、そのあとカルテ記入（音声だけ）と診断（dx）に使う */
   var cases = {
-    stroke: { who: 'リンダさん', age: '急に倒れた夫ロバートさん（68歳）の妻', face: 3, intro: '観光中の夫の様子がおかしいと、奥さんが駆け込んできました。',
-      end: '頭部CTで出血はなく、脳梗塞と考えて脳卒中チームがすぐに治療を始めました。発症時刻がわかっていたのが決め手でした。', steps: [
-      { t: 'hear', en: 'My husband suddenly couldn\'t move his right arm, and his speech is slurred.', q: 'リンダさんは何と言った？', o: [
-        ['夫が急に右腕を動かせなくなり、呂律が回らない', true], ['夫が右腕を骨折した', false], ['夫の話し方はいつもどおりだ', false]] },
-      { t: 'say', q: '脳卒中でいちばん大事な質問', o: [
-        ['When was he last seen normal?', true, '最終健常確認時刻。治療できるかどうかを決める、最重要の情報です。'],
-        ['What did he have for lunch?', false, '昼ごはんの中身は、いまはあとまわしです。'],
-        ['Is he always this quiet?', false, '性格の話ではありません。']] },
-      { t: 'hear', en: 'About forty minutes ago. He was fine at lunch.', q: 'どういう意味？', o: [
-        ['40分ほど前。昼食のときは普通だった', true], ['40時間前から様子がおかしい', false], ['昼食を食べていない', false]] },
-      { t: 'say', q: '治療の前に、薬を確認しよう', o: [
-        ['Does he take any blood thinners?', true, '抗凝固薬の有無は、治療法の選択に直結します。'],
-        ['Does he like to drink tea?', false, 'お茶の好みは関係ありません。'],
-        ['Is he a good husband?', false, 'それはお二人の問題です。']] },
-      { t: 'hear', en: 'No, he only takes something for his blood pressure.', q: 'どういう意味？', o: [
-        ['抗凝固薬は飲んでおらず、血圧の薬だけ', true], ['血液をサラサラにする薬を飲んでいる', false], ['薬は何も飲んでいない', false]] },
-      { t: 'say', q: '次の一手', o: [
-        ['We need a CT scan of his head right away.', true, 'まず出血を除外。時間との勝負です。'],
-        ['Let\'s wait and see if he gets better.', false, '様子を見ている間に、治療のチャンスが失われます。'],
-        ['Please take him back to the hotel to rest.', false, 'ホテルに帰すのは危険です。']] },
-      { t: 'hear', en: 'Is he going to be okay?', q: 'リンダさんは何を聞いている？', o: [
-        ['夫は大丈夫なのか', true], ['いつ帰れるのか', false], ['どこで待てばいいのか', false]] },
-      { t: 'say', q: '不安な家族に', o: [
-        ['We\'re moving as fast as we can. With strokes, every minute counts.', true, '急いで動いていることと、その理由を伝えました。'],
-        ['He\'ll definitely be fine.', false, '約束できないことは言わないようにしましょう。'],
-        ['I don\'t know. Please sit down.', false, '突き放された印象を与えてしまいます。']] }
-    ] },
-    child: { who: 'アヴァちゃんのお母さん', age: '1歳の娘がけいれんした', face: 5, intro: 'ぐったりした1歳の女の子を抱いて、お母さんが来ました。',
-      end: 'お熱以外に異常はなく、単純型の熱性けいれんと考えました。お母さんは落ち着いて帰宅しました。', steps: [
-      { t: 'hear', en: 'My daughter had a seizure at home. She was shaking all over.', q: 'お母さんは何と言った？', o: [
-        ['娘が家でけいれんして、全身がふるえていた', true], ['娘が家で転んで頭を打った', false], ['ふるえていたのはお母さん自身', false]] },
-      { t: 'say', q: '最初に確認したいこと', o: [
-        ['How long did the shaking last?', true, 'けいれんの持続時間は、まず聞くべき情報です。'],
-        ['Why did you let her shake?', false, 'お母さんを責める言い方になっています。'],
-        ['Is she your first child?', false, 'いま必要な情報ではありません。']] },
-      { t: 'hear', en: 'About two minutes. Now she\'s sleepy, but she\'s crying.', q: 'どういう意味？', o: [
-        ['2分ほど。今は眠そうだが泣いている', true], ['20分以上続いた', false], ['今もふるえている', false]] },
-      { t: 'say', q: '原因を探る質問', o: [
-        ['Has she had a fever today?', true, '熱の有無で、熱性けいれんかどうかを考えます。'],
-        ['Has she been to school today?', false, '1歳なので、学校にはまだ行っていません。'],
-        ['Did she eat too much candy?', false, 'お菓子の食べすぎではけいれんしません。']] },
-      { t: 'hear', en: 'Yes. It was thirty-nine point five this morning.', q: 'どういう意味？', o: [
-        ['今朝39.5度あった', true], ['今朝は熱がなかった', false], ['体重が39.5キロ', false]] },
-      { t: 'say', q: '見立てを伝えよう', o: [
-        ['This looks like a febrile seizure. They\'re common in young children and usually not dangerous.', true, 'よくあることで、多くは心配いらないと伝えて安心してもらえました。'],
-        ['This is definitely epilepsy.', false, '1回の熱性けいれんで、てんかんとは決めつけられません。'],
-        ['Febrile seizures are always very dangerous.', false, '必要以上にこわがらせてしまいました。']] },
-      { t: 'hear', en: 'What should I do if it happens again?', q: 'お母さんの質問は？', o: [
-        ['また起きたらどうすればいいか', true], ['また来てもいいか', false], ['薬はいつ飲ませるか', false]] },
-      { t: 'say', q: '家でできることを伝えよう', o: [
-        ['Lay her on her side and time it. If it lasts more than five minutes, call an ambulance.', true, '横向きに寝かせて時間を測り、5分以上なら救急車。お手本どおりです。'],
-        ['Put something in her mouth so she doesn\'t bite her tongue.', false, '口に物を入れるのは危険です。してはいけません。'],
-        ['Hold her down as tightly as you can.', false, '押さえつけるとけがにつながります。']] }
-    ] },
     ankle: { who: 'エマさん', age: '26歳・旅行者', face: 1, intro: '神社の観光中にけがをした旅行者が来ました。',
-      end: 'レントゲンで骨折はなく、捻挫でした。シーネで固定して帰宅です。', steps: [
-      { t: 'say', q: '最初のひとこと', o: [
-        ['Hello, I\'m Dr. Sato. What brings you in today?', true, 'あいさつと名乗り、来院理由をたずねる。完璧です。'],
-        ['What\'s wrong with you?', false, '「あなた、どこがおかしいの？」と聞こえて失礼です。'],
-        ['Please wait here for a moment.', false, '来たばかりの患者さんを待たせてしまいました。']] },
+      end: 'レントゲンで骨折はなく、捻挫でした。固定して松葉杖で帰宅です。', steps: [
       { t: 'hear', en: 'I twisted my ankle on the stairs at the shrine.', q: 'エマさんは何と言った？', o: [
-        ['神社の階段で足首をひねった', true], ['神社の階段から落ちて頭を打った', false], ['足首を切ってしまった', false]] },
-      { t: 'say', q: 'いつのことか聞こう', o: [
-        ['When did it happen?', true, 'いつ起きたかを聞く基本の一文です。'],
-        ['Do you smoke?', false, 'いまは足首の話をしています。'],
-        ['Take a deep breath.', false, '深呼吸をお願いする場面ではありません。']] },
-      { t: 'hear', en: 'About an hour ago. I can\'t put weight on my foot.', q: 'どういう意味？', o: [
-        ['1時間ほど前。足に体重をかけられない', true], ['1時間ほど前。体重を量ってほしい', false], ['1時間前までは歩けていた', false]] },
-      { t: 'say', q: '足首をさわって診察したい', o: [
-        ['I\'m going to touch your ankle. Tell me if it hurts.', true, '何をするか先に伝え、痛かったら教えてもらう。やさしい診察です。'],
-        ['Open your mouth and say "ah."', false, '足首のけがで喉を見られて、エマさんは困っています。'],
-        ['Squeeze my fingers as hard as you can.', false, '握力の確認は、いま知りたいことではありません。']] },
-      { t: 'hear', en: 'Ouch! Right there, on the outside.', q: 'どこが痛い？', o: [
-        ['外側のそこが痛い', true], ['内側が痛い', false], ['痛くない', false]] },
-      { t: 'say', q: '骨折がないか確かめよう', o: [
-        ['We\'ll take an X-ray to check for a fracture.', true, '検査の目的までひとことで伝えられました。'],
-        ['You have pneumonia.', false, '足首のけがで肺炎と言われて、エマさんは目を丸くしています。'],
-        ['Please don\'t eat or drink anything.', false, 'いまは絶食にする理由がありません。']] }
+        ['神社の階段で足首をひねった', true], ['神社の階段でひざを打った', false], ['神社の階段で足首を切った', false]] },
+      { t: 'ask', q: '問診しよう', n: 3, pool: [
+        ['When did it happen?', 'About an hour ago.', ['1時間ほど前', '昨日の夜', '1週間前'], true],
+        ['Can you put weight on it?', 'No, I can\'t walk on it at all.', ['体重をかけられず歩けない', '痛いが歩ける', '走ると痛い'], true],
+        ['Where exactly does it hurt?', 'Right here, on the outside of my ankle.', ['足首の外側', '足首の内側', 'かかとの裏'], true],
+        ['Did you hear a pop or a crack?', 'I\'m not sure. It happened so fast.', ['よくわからない', '大きな音がした', '音はしなかった'], false],
+        ['Have you injured this ankle before?', 'No, this is the first time.', ['初めて', '去年も捻挫した', '手術をしたことがある'], false],
+        ['Do you have any allergies?', 'No, none that I know of.', null, false]] },
+      { t: 'dx', q: 'まず何を考える？', o: [
+        ['Ankle sprain, but a fracture must be ruled out', true, '歩けないほどの痛みなので、捻挫と決めつけず骨折の除外が必要です。'],
+        ['Gout attack', false, 'ひねった直後の痛みです。痛風発作の経過ではありません。'],
+        ['Deep vein thrombosis', false, '外傷の直後で、深部静脈血栓症を疑う経過ではありません。'],
+        ['Achilles tendon rupture', false, '痛むのは外側。アキレス腱断裂ならかかとの上が痛みます。']] },
+      { t: 'say', q: '次の一手を伝えよう', o: [
+        ['We\'ll take an X-ray to check for a fracture.', true, '目的までひとことで伝えられました。'],
+        ['We\'ll do a blood test to check for infection.', false, '感染を疑う場面ではありません。'],
+        ['You can walk it off. It will get better.', false, '体重をかけられないのに、歩いて治すようには言えません。']] },
+      { t: 'hear', en: 'Is it broken? I\'m flying home in three days.', q: 'エマさんの心配は？', o: [
+        ['折れているのか。3日後に帰国の飛行機に乗る', true], ['3日前から折れていたのか', false], ['飛行機の中でけがをした', false]] },
+      { t: 'say', q: 'レントゲンは骨折なし。結果と帰宅後のことを伝えよう', o: [
+        ['Good news. It\'s not broken. Rest it, ice it, and keep it elevated.', true, '結果を先に、そのあと安静・冷却・挙上を具体的に。'],
+        ['It\'s not broken, so you can run tomorrow.', false, '捻挫でも数日は安静が必要です。'],
+        ['It\'s broken. You need surgery right away.', false, '結果と逆のことを伝えてしまいました。']] }
     ] },
     fever: { who: 'リアムさん', age: '20歳・留学生', face: 2, intro: '熱と咳がつらそうな留学生が来ました。',
-      end: '胸の音はきれいで、酸素も十分。かぜと考えて、アレルギーのない薬で帰宅です。', steps: [
-      { t: 'say', q: '最初のひとこと', o: [
-        ['Hi, I\'m Dr. Mori. How can I help you today?', true, '名乗って、どうしたかをたずねる。ばっちりです。'],
-        ['Show me your passport.', false, '入国審査ではありません。'],
-        ['Lie down on the bed and take off your clothes.', false, 'いきなりすぎて、リアムさんが固まっています。']] },
-      { t: 'hear', en: 'I\'ve had a fever and a bad cough since Monday.', q: 'リアムさんは何と言った？', o: [
-        ['月曜から熱とひどい咳がある', true], ['月曜に熱が下がった', false], ['月曜から咳だけが出ている', false]] },
-      { t: 'say', q: '薬を出す前に、必ず確認すること', o: [
-        ['Do you have any allergies to medications?', true, '薬のアレルギーの確認。大事です。'],
-        ['Do you have any brothers or sisters?', false, '兄弟の有無は、いま必要ありません。'],
-        ['Do you have any money?', false, 'お金の話から入るのはやめましょう。']] },
-      { t: 'hear', en: 'Yes, I\'m allergic to penicillin. I get a rash.', q: 'どういう意味？', o: [
-        ['ペニシリンのアレルギーで、発疹が出る', true], ['ペニシリンがよく効く', false], ['発疹が出たので来た', false]] },
-      { t: 'say', q: '胸の音を聴きたい', o: [
-        ['I\'m going to listen to your chest. Take a deep breath.', true, '何をするか伝えて、深呼吸してもらう。いい流れです。'],
-        ['Please say "ah" five times.', false, '5回も「あー」と言わされて、リアムさんは不思議そうです。'],
-        ['Squeeze my fingers.', false, '胸の音を聴く場面です。']] },
-      { t: 'hear', en: 'Is it serious, doctor?', q: 'リアムさんは何を聞いている？', o: [
-        ['重い病気かどうか', true], ['痛い検査かどうか', false], ['費用がいくらか', false]] },
-      { t: 'say', q: '安心させつつ、念のため確認しよう', o: [
-        ['It looks like a cold, but let\'s check your oxygen level to be sure.', true, '見立てを伝えたうえで、確認の検査を説明。安心してもらえました。'],
-        ['Don\'t worry, it\'s probably cancer.', false, '「心配しないで、たぶんがんです」は、心配しかありません。'],
-        ['I have no idea.', false, '正直すぎて、リアムさんが不安になっています。']] }
+      end: '迅速検査でインフルエンザA型でした。薬を出して、寮で休んでもらいます。', steps: [
+      { t: 'hear', en: 'I\'ve had a fever and a bad cough since last night.', q: 'リアムさんは何と言った？', o: [
+        ['昨日の夜から熱とひどい咳がある', true], ['先週から熱と鼻水がある', false], ['昨日の夜から吐き気と下痢がある', false]] },
+      { t: 'ask', q: '問診しよう', n: 3, pool: [
+        ['How high was your fever?', 'It was 39.2 this morning.', ['今朝39.2度', '今朝37.2度', '昨夜38.2度'], true],
+        ['Is anyone around you sick?', 'Yes, my roommate has the flu.', ['ルームメイトがインフルエンザ', '家族が胃腸炎', '周りに病人はいない'], true],
+        ['Do you have any body aches?', 'Yes, my whole body aches, especially my legs.', ['全身、とくに脚が痛い', '頭だけが痛い', '痛みはない'], true],
+        ['Are you coughing up any phlegm?', 'No, it\'s a dry cough.', ['痰のない乾いた咳', '黄色い痰が出る', '血が混じる'], false],
+        ['Do you smoke?', 'No, I don\'t.', null, false],
+        ['Have you traveled abroad recently?', 'No, I\'ve been here since April.', ['4月からずっと日本にいる', '先週帰国した', '4月に旅行した'], false]] },
+      { t: 'dx', q: 'いちばん考えられるのは？', o: [
+        ['Influenza', true, '急な高熱、全身の痛み、身近な患者。インフルエンザの典型です。'],
+        ['Bacterial pneumonia', false, '痰のない咳で発症1日。まず肺炎とは考えにくいです。'],
+        ['Common cold', false, '39度台の熱と全身の痛みは、ふつうのかぜには強すぎます。'],
+        ['Tuberculosis', false, '結核は週単位の経過。昨夜からの症状には合いません。']] },
+      { t: 'say', q: '検査の説明をしよう', o: [
+        ['I\'m going to swab your nose. It might feel a little uncomfortable.', true, '何をするか、どう感じるかを先に伝えられました。'],
+        ['I\'m going to take some blood from your arm.', false, 'まず迅速検査です。採血はいま必要ありません。'],
+        ['Please hold your breath for the X-ray.', false, '胸のレントゲンは、いまは撮りません。']] },
+      { t: 'hear', en: 'When can I go back to class?', q: 'リアムさんは何を聞いた？', o: [
+        ['いつ授業に戻れるか', true], ['いつ授業が始まるか', false], ['授業を休む診断書がほしい', false]] },
+      { t: 'say', q: '登校の目安を答えよう', o: [
+        ['Stay home for at least five days, and until two days after the fever is gone.', true, '日数と条件の両方を具体的に伝えられました。'],
+        ['You can go back as soon as you feel better.', false, '熱が下がってもうつります。日数の目安が必要です。'],
+        ['You should never go back to class.', false, 'リアムさんの留学が終わってしまいます。']] }
     ] },
     chest: { who: 'ジョージさん', age: '62歳', face: 3, intro: '胸をおさえた男性が、奥さんに連れられて来ました。',
-      end: '心電図でST上昇。すぐに循環器の先生を呼び、カテーテル治療へ。早い対応でした。', steps: [
-      { t: 'hear', en: 'I have a crushing pain in my chest.', q: 'ジョージさんの訴えは？', o: [
-        ['押しつぶされるような胸の痛み', true], ['胸がかゆい', false], ['胸をぶつけた', false]] },
-      { t: 'say', q: 'いつからか聞こう', o: [
-        ['When did the pain start?', true, '発症時刻は胸痛でいちばん大事な情報のひとつです。'],
-        ['Is it a nice pain?', false, '「いい痛みですか？」という痛みはありません。'],
-        ['Do you like sports?', false, '趣味の話はあとにしましょう。']] },
-      { t: 'hear', en: 'About thirty minutes ago, while I was shoveling snow.', q: 'いつ、何をしていた？', o: [
-        ['30分前、雪かきをしているとき', true], ['30日前、雪で滑ったとき', false], ['30分前、寝ているとき', false]] },
-      { t: 'say', q: '痛みが広がるか聞こう', o: [
-        ['Does the pain go anywhere else?', true, '放散痛の確認。お手本どおりです。'],
-        ['Does the pain have a name?', false, '痛みに名前はありません。'],
-        ['Did you eat any snow?', false, '雪は食べていないと思います。']] },
-      { t: 'hear', en: 'Yes, to my left arm and jaw. And I\'m sweating a lot.', q: 'どういう意味？', o: [
-        ['左腕と顎に広がって、汗がたくさん出ている', true], ['左腕と顎を骨折した', false], ['汗はかいていない', false]] },
-      { t: 'say', q: 'すぐにやるべき検査は？', o: [
-        ['We\'re going to do an ECG right now.', true, '10分以内の心電図。完璧な判断です。'],
-        ['Come back next week if it continues.', false, '来週では間に合わないかもしれません。'],
-        ['Take this sleeping pill and rest.', false, '眠っている場合ではありません。']] },
-      { t: 'hear', en: 'Am I having a heart attack?', q: 'ジョージさんは何を心配している？', o: [
-        ['心筋梗塞（心臓発作）ではないか', true], ['心臓が止まったのではないか', false], ['熱中症ではないか', false]] },
-      { t: 'say', q: 'こわがらせず、正直に答えよう', o: [
-        ['It\'s possible. We\'re checking your heart right now so we can treat you quickly.', true, '可能性を正直に伝えつつ、すぐに動いていると安心させました。'],
-        ['Yes. You\'re going to die.', false, 'ジョージさんの顔が真っ青です。'],
-        ['No, it\'s just stress.', false, '検査の前に決めつけるのは危険です。']] }
+      end: '心電図でST上昇があり、急性心筋梗塞でした。すぐにカテーテル治療へ。', steps: [
+      { t: 'hear', en: 'I have a heavy pressure in the middle of my chest.', q: 'ジョージさんは何と言った？', o: [
+        ['胸の真ん中に重い圧迫感がある', true], ['胸の左側に刺すような痛みがある', false], ['胸やけがして酸っぱいものが上がる', false]] },
+      { t: 'ask', q: '問診しよう。急ぐので聞けるのは3問', n: 3, pool: [
+        ['When did it start?', 'About forty minutes ago, while I was shoveling snow.', ['40分前、雪かきの最中', '4時間前、寝ているとき', '14分前、食事のあと'], true],
+        ['Does the pain go anywhere else?', 'Yes, it goes to my left arm and my jaw.', ['左腕とあごに広がる', '背中に広がる', 'どこにも広がらない'], true],
+        ['Do you have any medical problems?', 'High blood pressure and diabetes. And I smoke.', ['高血圧と糖尿病、喫煙あり', '喘息と花粉症', '持病はない'], true],
+        ['Does it hurt more when you breathe in?', 'No, breathing doesn\'t change it.', ['呼吸では変わらない', '息を吸うと強くなる', '咳をすると痛い'], false],
+        ['Have you eaten anything unusual?', 'No, just my usual breakfast.', null, false],
+        ['Are you sweating or feeling sick?', 'Yes, I\'m in a cold sweat and I feel nauseous.', ['冷や汗と吐き気がある', '汗はかいていない', '熱っぽい'], false]] },
+      { t: 'dx', q: 'いちばん見逃せないのは？', o: [
+        ['Acute myocardial infarction', true, '労作中の発症、圧迫感、左腕とあごへの放散。心筋梗塞をまず考えます。'],
+        ['Gastroesophageal reflux disease', false, '放散と冷や汗は逆流では説明しにくく、見逃すと命に関わります。'],
+        ['Pneumothorax', false, '気胸なら呼吸で痛みが変わり、息苦しさが前に出ます。'],
+        ['Muscle strain', false, '筋肉の痛みなら、動かしたり押したりで変わります。']] },
+      { t: 'say', q: '次の一手を伝えよう', o: [
+        ['We need to do an ECG right now.', true, '胸痛ではまず心電図。「いますぐ」まで伝えられました。'],
+        ['Please make an appointment for next week.', false, '来週では間に合いません。'],
+        ['Let\'s start with a stomach camera.', false, '胃カメラの前に、心臓を確かめます。']] },
+      { t: 'hear', en: 'Is it my heart? Am I going to die?', q: 'ジョージさんは何と言った？', o: [
+        ['心臓なのか。自分は死ぬのか', true], ['心臓の薬を飲み忘れた', false], ['父が心臓で亡くなった', false]] },
+      { t: 'say', q: '結果と、これからを伝えよう', o: [
+        ['It is a heart attack. We are going to open the blocked artery right away.', true, '隠さず、すぐに何をするかまで伝える。いちばん安心につながります。'],
+        ['Don\'t worry. It\'s nothing serious.', false, '事実と違う安心は、あとで信頼を失います。'],
+        ['I can\'t tell you anything.', false, '何も伝えないと、不安が大きくなるだけです。']] }
     ] },
-    belly: { who: 'ソフィアさん', age: '24歳', face: 4, intro: '右下腹部の痛みで、ソフィアさんが歩いて来ました。',
-      end: 'エコーで虫垂の腫れ。外科の先生に相談して、虫垂炎の手術になりました。', steps: [
-      { t: 'hear', en: 'The pain started around my belly button, and now it\'s in the lower right.', q: '痛みはどう変わった？', o: [
-        ['へその周りから右下に移った', true], ['右下からへその周りに移った', false], ['ずっと左下が痛い', false]] },
-      { t: 'say', q: '若い女性の腹痛で、必ず確認すること', o: [
-        ['Is there any chance you could be pregnant?', true, '妊娠の可能性の確認。検査や薬を選ぶ前に必須です。'],
-        ['Are you married?', false, '結婚しているかどうかと、妊娠の可能性は別の話です。'],
-        ['How old is your boyfriend?', false, 'それは診察に関係ありません。']] },
-      { t: 'hear', en: 'I don\'t think so. My last period was two weeks ago.', q: 'どういう意味？', o: [
-        ['可能性は低いと思う。最後の生理は2週間前', true], ['妊娠2週目だと思う', false], ['生理が2週間続いている', false]] },
-      { t: 'say', q: 'お腹を診察しよう', o: [
-        ['I\'m going to press on your stomach. Tell me if it hurts.', true, '先に伝えてから押す。安心して診察を受けてもらえます。'],
-        ['Follow my finger with your eyes.', false, 'お腹の痛みで目の動きを見ても、わかりません。'],
-        ['Can you wiggle your ears?', false, '耳を動かせる人は少ないです。']] },
-      { t: 'hear', en: 'Ouch! It hurts more when you let go!', q: 'どういう意味？', o: [
-        ['押した手を離すと、もっと痛い', true], ['押されるとくすぐったい', false], ['押すのをやめてほしいだけ', false]] },
-      { t: 'say', q: '次の方針を伝えよう', o: [
-        ['We\'ll do a blood test and an ultrasound. Please don\'t eat or drink anything for now.', true, '検査と絶飲食。手術になるかもしれない場面での、正しい指示です。'],
-        ['Eat something and wait in the lobby.', false, '手術になったら、食べたものが問題になります。'],
-        ['Take a painkiller and go home.', false, '帰すにはまだ早すぎます。']] }
+    belly: { who: 'ソフィアさん', age: '24歳', face: 4, intro: 'お腹をおさえて、ソフィアさんが歩いて来ました。',
+      end: 'CTで虫垂が腫れていました。外科に連絡し、今夜手術の予定です。', steps: [
+      { t: 'hear', en: 'My stomach has been hurting since this morning, and it\'s getting worse.', q: 'ソフィアさんは何と言った？', o: [
+        ['今朝からお腹が痛く、ひどくなっている', true], ['今朝からお腹が痛いが、よくなってきた', false], ['昨夜から胃がむかむかする', false]] },
+      { t: 'ask', q: '問診しよう', n: 4, pool: [
+        ['Where did the pain start?', 'Around my belly button. Now it\'s down here on the right.', ['へその周りから右下へ移った', '右下からへその周りへ移った', 'ずっとみぞおちが痛い'], true],
+        ['Does it hurt more when you walk or cough?', 'Yes. Every step hurts.', ['歩くたびに響く', '歩くと楽になる', '動いても変わらない'], true],
+        ['Is there any chance you could be pregnant?', 'No. My last period was two weeks ago.', ['最終月経は2週間前', '最終月経は2か月前', '月経は来ていない'], true],
+        ['Have you vomited or had diarrhea?', 'I threw up once. No diarrhea.', ['1回吐いた、下痢はない', '下痢が5回', '吐き気もない'], false],
+        ['Does it burn when you urinate?', 'No, that\'s fine.', ['排尿時の痛みはない', '排尿時に痛む', '尿に血が混じる'], false],
+        ['Did you eat anything raw yesterday?', 'No, nothing raw.', null, false]] },
+      { t: 'dx', q: 'いちばん考えられるのは？', o: [
+        ['Appendicitis', true, 'へその周りから右下への痛みの移動と、歩くと響く痛み。虫垂炎の典型です。'],
+        ['Gastroenteritis', false, '下痢がなく、痛みが1か所に寄ってきています。'],
+        ['Ectopic pregnancy', false, '若い女性では必ず考えますが、最終月経は2週間前でした。'],
+        ['Urinary tract infection', false, '排尿時の痛みはありませんでした。']] },
+      { t: 'say', q: 'お腹を診察する前に', o: [
+        ['I\'m going to press on your stomach. Tell me if it hurts.', true, '何をするかを先に伝え、痛みを教えてもらいます。'],
+        ['Please stand up and jump three times.', false, '跳ねてもらう検査もありますが、まずは声をかけて触診です。'],
+        ['I\'m going to look in your ears.', false, 'いまは耳ではありません。']] },
+      { t: 'hear', en: 'Do I need surgery? I\'ve never had an operation before.', q: 'ソフィアさんは何と言った？', o: [
+        ['手術が必要か。手術は受けたことがない', true], ['手術は前にも受けたことがある', false], ['手術はしたくない', false]] },
+      { t: 'say', q: 'CTで虫垂炎でした。方針を伝えよう', o: [
+        ['Your appendix is inflamed. The surgeon will come and explain the operation.', true, '診断をやさしい言葉で伝え、次に誰が何をするかまで。'],
+        ['You have appendicitis. Go home and come back tomorrow.', false, '帰宅させると破れるおそれがあります。'],
+        ['It\'s just gas. Here is some medicine.', false, '結果と違うことを伝えてしまいました。']] }
     ] },
-    family: { who: 'メアリーさん', age: '肺炎で入院するお父さんの娘', face: 5, intro: '入院が決まった高齢男性の娘さんに、病状を説明します。',
-      end: 'メアリーさんは「父と話してみます」と言いました。気持ちに寄りそった説明でした。', steps: [
-      { t: 'say', q: '説明のはじめに', o: [
-        ['What do you already know about your father\'s condition?', true, 'まず相手がどこまで知っているかを聞く。悪い知らせを伝えるときの基本です。'],
-        ['Sign here, please.', false, '何も説明せずにサインを求めるのは、同意とは言えません。'],
-        ['Your father is very old, so this is normal.', false, '年のせいで片づけられて、メアリーさんは傷ついています。']] },
-      { t: 'hear', en: 'They told me he has pneumonia, but I don\'t understand why he needs to stay.', q: 'メアリーさんの気持ちは？', o: [
-        ['肺炎とは聞いたが、なぜ入院が必要かわからない', true], ['肺炎ではないと思っている', false], ['すぐに入院させてほしい', false]] },
-      { t: 'say', q: '入院の理由を伝えよう', o: [
-        ['The infection is in both of his lungs, and his oxygen level is low, so we\'d like to admit him.', true, '理由を具体的に、わかる言葉で伝えられました。'],
-        ['Because we have empty beds.', false, 'ベッドが空いているから、は理由になりません。'],
-        ['Because I said so.', false, '「わたしがそう言ったから」は通用しません。']] },
-      { t: 'hear', en: 'How long will he be in the hospital?', q: '何を聞かれた？', o: [
-        ['入院の期間', true], ['入院の費用', false], ['面会の時間', false]] },
+    family: { who: 'メアリーさん', age: '肺炎で入院するお父さんの娘', face: 5, intro: '高齢のお父さんが肺炎で入院します。まず娘さんから、ふだんの様子を聞きます。',
+      end: '必要なことを聞き取り、病状と方針を伝えられました。メアリーさんは落ち着いて病室へ向かいました。', steps: [
+      { t: 'hear', en: 'How is my father? He looked so weak this morning.', q: 'メアリーさんは何と言った？', o: [
+        ['父の具合はどうか。今朝はとても弱って見えた', true], ['父は今朝は元気だった', false], ['父はいつ退院できるか', false]] },
+      { t: 'ask', q: '入院の前に聞いておこう', n: 3, pool: [
+        ['Does he take any medications?', 'Yes, a blood thinner for his heart.', ['心臓のために血をサラサラにする薬', '糖尿病の飲み薬', '薬は飲んでいない'], true],
+        ['Is he allergic to any medicines?', 'Yes, he gets a rash with penicillin.', ['ペニシリンで発疹が出る', '痛み止めで胃が荒れる', 'アレルギーはない'], true],
+        ['Has he ever talked about his wishes if he gets very sick?', 'He always said he doesn\'t want to be on a breathing machine.', ['人工呼吸器はつけたくないと言っていた', 'できる治療はすべてしてほしい', '話したことはない'], true],
+        ['Can he walk by himself at home?', 'Yes, with a cane.', ['杖を使えば歩ける', '寝たきり', '車椅子'], false],
+        ['Does he live alone?', 'No, he lives with me.', ['娘と同居', '一人暮らし', '施設に入っている'], false],
+        ['What is his favorite food?', 'He loves noodles.', null, false]] },
+      { t: 'dx', q: '問診メモから、抗菌薬で気をつけることは？', o: [
+        ['Avoid penicillin-type antibiotics', true, 'ペニシリンで発疹が出る方です。別の系統を選びます。'],
+        ['Stop all his heart medicine', false, '抗凝固薬を自己判断で止めるのは危険です。'],
+        ['Give a double dose', false, '量を倍にする理由はありません。'],
+        ['No precautions are needed', false, 'アレルギーと抗凝固薬の2つに注意が必要です。']] },
+      { t: 'say', q: '病状を伝えよう', o: [
+        ['Your father has pneumonia. He needs antibiotics and oxygen in the hospital.', true, '病名と必要な治療を、短い文で具体的に。'],
+        ['Your father has a little cold. He can go home.', false, '実際より軽く伝えると、あとで信頼を失います。'],
+        ['I\'m afraid there is nothing we can do.', false, '治療はこれから始まります。あきらめる場面ではありません。']] },
+      { t: 'hear', en: 'Is he going to get better?', q: 'メアリーさんは何を聞いた？', o: [
+        ['父はよくなるのか', true], ['父はもっと悪くなったのか', false], ['父はいつ家に帰れるか', false]] },
+      { t: 'say', q: '見通しを正直に伝えよう', o: [
+        ['Most people improve in a few days, but at his age we need to watch him closely.', true, '希望と注意点の両方を伝える。誠実な答え方です。'],
+        ['I promise he will be fine by tomorrow.', false, '約束できないことは約束しません。'],
+        ['I have no idea.', false, 'わかる範囲の見通しは伝えましょう。']] }
+    ] },
+    wound: { who: 'ノアさん', age: '35歳・出張中', face: 6, intro: '割れたグラスで手のひらを切ったノアさんが来ました。',
+      end: '傷を洗って5針縫い、破傷風の追加接種をしました。1週間後に抜糸です。', steps: [
+      { t: 'hear', en: 'I cut my palm on a broken glass, and it won\'t stop bleeding.', q: 'ノアさんは何と言った？', o: [
+        ['割れたグラスで手のひらを切り、血が止まらない', true], ['包丁で指を切ったが、血は止まった', false], ['グラスを踏んで足の裏を切った', false]] },
+      { t: 'ask', q: '縫う前に聞いておこう', n: 3, pool: [
+        ['When was your last tetanus shot?', 'I think it was more than ten years ago.', ['10年以上前', '去年', '受けたことがない'], true],
+        ['Can you move and feel all your fingers?', 'My little finger feels a bit numb.', ['小指が少ししびれる', '全部の指が動かない', '問題なく動くし感じる'], true],
+        ['Are you taking any blood thinners?', 'No, I don\'t take any medicine.', ['薬は飲んでいない', '血をサラサラにする薬を飲んでいる', '痛み止めを毎日飲んでいる'], true],
+        ['Are you allergic to any anesthetics?', 'No, not that I know of.', ['麻酔のアレルギーはない', '麻酔で気分が悪くなった', 'わからない'], false],
+        ['Are you right-handed?', 'Yes, and it\'s my right hand.', ['右利きで、けがも右手', '左利きで、けがは右手', '右利きで、けがは左手'], false],
+        ['How much did the glass cost?', 'I have no idea. It was the hotel\'s.', null, false]] },
+      { t: 'dx', q: '問診メモから、気をつけることは？', o: [
+        ['Possible nerve injury, and he needs a tetanus booster', true, '小指のしびれは神経損傷のサイン。破傷風の追加接種も必要です。'],
+        ['Just a simple cut. Nothing else to do', false, 'しびれと、10年以上前の破傷風ワクチンを見落としています。'],
+        ['He needs a blood transfusion', false, '輸血が必要な出血量ではありません。'],
+        ['He has an infection already', false, '切ったばかりで、感染の所見はまだありません。']] },
+      { t: 'say', q: '縫う前に声をかけよう', o: [
+        ['I\'ll numb the area first. You\'ll feel a small pinch.', true, '麻酔をすること、少しチクッとすることを先に伝えます。'],
+        ['This won\'t hurt at all.', false, '麻酔の注射は痛みます。うそは言いません。'],
+        ['Don\'t look. Just be quiet.', false, '説明なしでは、ノアさんは不安になります。']] },
+      { t: 'hear', en: 'When do the stitches come out? I fly home on Friday.', q: 'ノアさんは何を聞いた？', o: [
+        ['抜糸はいつか。金曜に帰国する', true], ['金曜にもう一度縫うのか', false], ['金曜まで入院するのか', false]] },
+      { t: 'say', q: '帰宅後のことを伝えよう', o: [
+        ['Keep it dry. Have the stitches removed in about a week by your own doctor.', true, '傷の扱いと、抜糸の時期と場所を具体的に。'],
+        ['You can take them out yourself tonight.', false, '今夜抜いたら、傷が開いてしまいます。'],
+        ['You must stay in Japan for a month.', false, '帰国先で抜糸できます。']] }
+    ] },
+    stroke: { who: 'リンダさん', age: '様子がおかしい夫ロバートさん（68歳）の妻', face: 3, intro: '観光中の夫の様子がおかしいと、奥さんが駆け込んできました。',
+      end: '頭部CTで出血はなく、脳梗塞として血栓溶解療法を始めました。発症時刻がわかっていたのが決め手でした。', steps: [
+      { t: 'hear', en: 'My husband suddenly couldn\'t move his right arm, and his speech is slurred.', q: 'リンダさんは何と言った？', o: [
+        ['夫が急に右腕を動かせなくなり、ろれつが回らない', true], ['夫が急に右脚を痛がり、歩けない', false], ['夫が急に胸を痛がり、話せない', false]] },
+      { t: 'ask', q: '時間との勝負。聞けるのは3問', n: 3, pool: [
+        ['When was he last seen normal?', 'At breakfast, about fifty minutes ago.', ['50分ほど前の朝食のとき', '15分ほど前', '昨日の夜'], true],
+        ['Is he taking any blood thinners?', 'No, only a pill for blood pressure.', ['血圧の薬だけ', '血をサラサラにする薬を飲んでいる', '薬は飲んでいない'], true],
+        ['Has he had any recent surgery or bleeding?', 'No, nothing like that.', ['最近の手術や出血はない', '先月手術を受けた', '昨日鼻血が止まらなかった'], true],
+        ['Did he hit his head?', 'No, he was just sitting on a bench.', ['頭は打っていない', '転んで頭を打った', 'わからない'], false],
+        ['Does he have a headache?', 'He hasn\'t said anything about a headache.', null, false],
+        ['Where are you staying?', 'At a hotel near the station.', null, false]] },
+      { t: 'dx', q: 'まず考えるのは？', o: [
+        ['Stroke', true, '急に起きた片側の麻痺と構音障害。脳卒中として、時間を意識して動きます。'],
+        ['Migraine', false, '片頭痛の前兆でも起こりえますが、まず脳卒中として扱います。'],
+        ['Hypoglycemia', false, '血糖は必ず測りますが、いちばんに考えるのは脳卒中です。'],
+        ['Bell\'s palsy', false, 'ベル麻痺は顔だけ。腕の麻痺は起こりません。']] },
+      { t: 'say', q: '次の一手を伝えよう', o: [
+        ['We need a CT scan of his head right away.', true, '出血か梗塞かを分ける検査です。「すぐに」が大事。'],
+        ['Let him rest and see how he is tomorrow.', false, '明日まで待つと、治療の時間を逃します。'],
+        ['We\'ll check his eyesight first.', false, '視力より先に、頭のCTです。']] },
+      { t: 'hear', en: 'Will he be able to talk again?', q: 'リンダさんは何を聞いた？', o: [
+        ['夫はまた話せるようになるか', true], ['夫と今話せるか', false], ['夫は何と言ったのか', false]] },
+      { t: 'say', q: '治療と見通しを伝えよう', o: [
+        ['We can give him a medicine to dissolve the clot. The sooner, the better the chance.', true, '治療の中身と、早いほどよいことを伝える。約束はしません。'],
+        ['He will be completely fine. I guarantee it.', false, '保証はできません。'],
+        ['It\'s too late. There is nothing to do.', false, '発症から50分。治療に間に合います。']] }
+    ] },
+    child: { who: 'アヴァちゃんのお母さん', age: '1歳の娘がけいれんした', face: 5, intro: 'ぐったりした1歳の女の子を抱いて、お母さんが来ました。',
+      end: '熱性けいれんでした。しばらく様子をみて、目が覚めて水分がとれたので帰宅です。', steps: [
+      { t: 'hear', en: 'She suddenly went stiff and started shaking all over.', q: 'お母さんは何と言った？', o: [
+        ['急に体がかたくなり、全身がふるえだした', true], ['急に泣きだして、止まらなくなった', false], ['急に吐いて、ぐったりした', false]] },
+      { t: 'ask', q: '問診しよう', n: 4, pool: [
+        ['How long did the shaking last?', 'About two minutes. It felt like forever.', ['2分ほど', '20分ほど', '数秒'], true],
+        ['Did she have a fever?', 'Yes, she felt very hot. It was 39.5.', ['39.5度の熱', '熱はなかった', '37.5度'], true],
+        ['Was the shaking on both sides of her body?', 'Yes, both arms and both legs.', ['両腕と両脚', '右腕だけ', '顔だけ'], true],
+        ['Has this ever happened before?', 'No, this is the first time.', ['初めて', '先月も1回あった', '何度もある'], false],
+        ['Are her vaccinations up to date?', 'Yes, she\'s had all of them.', ['予防接種はすべて済んでいる', '1つも受けていない', 'わからない'], false],
+        ['Is she walking yet?', 'Yes, she started last month.', null, false]] },
+      { t: 'dx', q: 'いちばん考えられるのは？', o: [
+        ['Febrile seizure', true, '高熱、2分で止まった全身のけいれん、1歳。熱性けいれんの典型です。'],
+        ['Epilepsy', false, '熱のないけいれんをくり返すときに考えます。'],
+        ['Bacterial meningitis', false, '見逃せませんが、短い全身けいれん1回で意識が戻れば、まずは熱性けいれんです。'],
+        ['Breath-holding spell', false, '泣き入りひきつけは、激しく泣いたあとに起こります。']] },
+      { t: 'say', q: '診察の前に、お母さんに声をかけよう', o: [
+        ['You did the right thing by bringing her in. Let me take a look at her.', true, 'まず来院をねぎらう。お母さんの不安がやわらぎます。'],
+        ['Why didn\'t you call an ambulance?', false, '責める言い方は、お母さんを追いつめます。'],
+        ['Please wait outside.', false, '1歳の子の診察に、保護者は欠かせません。']] },
+      { t: 'hear', en: 'Will it happen again? Will it damage her brain?', q: 'お母さんは何を聞いた？', o: [
+        ['また起こるのか。脳に障害が残るのか', true], ['前にも起きたのか', false], ['脳の検査はいつするのか', false]] },
       { t: 'say', q: '見通しを伝えよう', o: [
-        ['Probably about a week, but it depends on how he responds to treatment.', true, '目安を伝えつつ、変わりうることも説明。誠実です。'],
-        ['Forever.', false, 'メアリーさんが泣きそうです。'],
-        ['Exactly seven days. I promise.', false, '経過は約束できません。']] },
-      { t: 'hear', en: 'If he gets worse, what will you do?', q: 'メアリーさんの質問は？', o: [
-        ['悪くなったら、どうするのか', true], ['いつよくなるのか', false], ['ほかの病院に移れるか', false]] },
-      { t: 'say', q: '大事な話を、本人の意思を大切にしながら', o: [
-        ['We may need to talk about a breathing machine. What do you think he would want?', true, '本人ならどう望むかを一緒に考える。とてもよい問いかけです。'],
-        ['Nothing. He is too old.', false, '一方的に治療をあきらめる言い方は、してはいけません。'],
-        ['We\'ll decide everything without you.', false, '家族を置き去りにしてしまいました。']] }
-    ] },
-    wound: { who: 'ノアさん', age: '35歳・出張中', face: 6, intro: '手のひらの傷を縫い終わったノアさんが、帰る前に質問しています。',
-      end: 'ノアさんは安心してホテルに帰りました。わかりやすい帰宅説明でした。', steps: [
-      { t: 'say', q: '傷の手当ての説明', o: [
-        ['Keep the wound clean and dry for two days.', true, 'してほしいことを、期間つきで伝えられました。'],
-        ['Lick the wound every hour.', false, 'なめると感染のもとになります。'],
-        ['Show the wound to everyone.', false, 'みんなに見せる必要はありません。']] },
-      { t: 'hear', en: 'Can I take a shower?', q: 'ノアさんの質問は？', o: [
-        ['シャワーを浴びてもいいか', true], ['お風呂の場所はどこか', false], ['泳いでもいいか', false]] },
-      { t: 'say', q: 'シャワーについて答えよう', o: [
-        ['You can shower after two days, but don\'t soak it in a bath.', true, 'できることと、避けてほしいことの両方を伝えました。'],
-        ['Never shower again.', false, 'それは困ります。'],
-        ['Sure, go swimming today!', false, '今日のプールはやめておきましょう。']] },
-      { t: 'hear', en: 'When do the stitches come out?', q: '何を聞かれた？', o: [
-        ['いつ抜糸するか', true], ['いつ縫うか', false], ['いつ仕事に戻れるか', false]] },
-      { t: 'say', q: '抜糸について', o: [
-        ['In about a week. You can have them removed at a clinic near your hotel.', true, '時期と、どこで抜けるかまで伝えられました。'],
-        ['Take them out yourself tonight.', false, '自分で抜くのは危ないです。'],
-        ['They never come out.', false, '一生このままではありません。']] },
-      { t: 'hear', en: 'What should I watch out for?', q: 'ノアさんの質問は？', o: [
-        ['何に気をつければいいか', true], ['何を見に行けばいいか', false], ['何時に来ればいいか', false]] },
-      { t: 'say', q: 'すぐに戻ってきてほしいサインを伝えよう', o: [
-        ['Come back right away if it gets red or swollen, or if you have a fever.', true, '再受診の目安を具体的に伝える。帰宅説明でいちばん大事なところです。'],
-        ['Nothing at all. Bye!', false, '何かあったとき、ノアさんが困ってしまいます。'],
-        ['Watch out for ghosts.', false, 'おばけは傷と関係ありません。']] }
+        ['It can happen again with a fever, but it does not damage the brain.', true, '再発の可能性と、後遺症は残らないことの両方を伝えます。'],
+        ['It will never happen again.', false, '3人に1人ほどはくり返します。言い切れません。'],
+        ['She will probably have epilepsy.', false, 'ほとんどの子は、てんかんにはなりません。']] }
     ] }
   };
   return { units: units, cases: cases };

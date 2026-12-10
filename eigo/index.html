@@ -188,6 +188,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .lbody .in{max-width:660px;margin:0 auto;padding:4px 16px 24px}
 .qt{font-size:21px;font-weight:900;margin:6px 0 14px;line-height:1.35}
+.qt .left{float:right;font:800 13px Inter,'Zen Kaku Gothic New',sans-serif;color:#fff;background:var(--seal);border-radius:99px;padding:4px 10px;margin-top:2px}
+.opt.asked{opacity:.45;text-decoration:line-through}
+.memo{margin:0 0 14px;padding:10px 12px;border:2px dashed var(--line);border-radius:12px;background:var(--paper);font-size:14px}
+.memo b{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+.memo div{padding:5px 0;border-top:1px solid var(--line)}.memo div:first-of-type{border-top:0}
+.memo .mq{display:block;color:var(--mut);font-size:13px}
+.memo .ma{display:flex;align-items:center;gap:4px;font-weight:700}
 .newtag{display:inline-block;font:800 11.5px Inter,sans-serif;color:#fff;background:var(--seal);border-radius:4px;padding:1px 8px;margin-bottom:4px;letter-spacing:.08em}
 .talk{display:flex;gap:10px;align-items:flex-end;margin:6px 0 18px}
 .talk .face{flex:none;width:82px}
@@ -389,6 +396,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="data4.js"></script>
 <script src="data5.js"></script>
 <script src="data6.js"></script>
+<script src="data7.js"></script>
 <script src="data.js"></script>
 <script src="course.js"></script>
 <script>
@@ -399,7 +407,7 @@ var ALL = D.words.concat(D.phrases), BY = {};
 ALL.forEach(function(it){ BY[it.id] = it; });
 var KEY = 'iryoeigo-v2', GKEY = 'iryoeigo-global-v1';
 var MAXHP = 5, HP_MIN = 20, HP_COST = 30, LESSON_N = 6;
-var LVC = {1:['var(--l1)','初級','はじめての英語診療'],2:['var(--l2)','中級','研修医むけ'],3:['var(--l3)','上級','説明と同意'],4:['var(--l4)','専門','科ごとの医療用語']};
+var LVC = {1:['var(--l1)','初級','はじめての英語診療'],2:['var(--l2)','中級','問診と現場のことば'],3:['var(--l3)','上級','説明と医学用語の基礎'],4:['var(--l4)','専門','科ごとの病名と用語']};
 function $(id){ return document.getElementById(id); }
 function esc(v){ return String(v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function shuf(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
@@ -623,6 +631,7 @@ function unlocked(n){
   if(S.done[n.id] != null) return true;
   var prev = NODES[i-1];
   if(prev.unit.lv !== n.unit.lv) return true; /* 各レベルの最初の番号は、はじめから呼べる */
+  if(n.unit.lv >= 3 && n === n.unit.nodes[0]) return true; /* 上級・専門は、どの診察室からでも始められる */
   return S.done[prev.id] != null;
 }
 function current(){ for(var i=0;i<NODES.length;i++){ if(S.done[NODES[i].id] == null && unlocked(NODES[i])) return NODES[i]; } return null; }
@@ -949,6 +958,8 @@ function renderEx(){
     foot = '<button class="pb ink" type="button" id="chk" disabled>ペアを全部つなごう</button>';
   } else if(e.ty === 'csay' || e.ty === 'chear'){
     body = caseBody(e);
+  } else if(e.ty === 'cask'){
+    body = caskBody(e); foot = '<button class="pb ink" type="button" id="caskgo"'+(e.left === e.n ? ' disabled' : '')+'>'+(e.left > 0 ? '問診を切り上げる' : 'カルテを書く')+'</button>';
   }
   $('les').innerHTML = lhead() + '<div class="lbody"><div class="in">'+body+'</div></div><div class="foot" id="foot"><div class="in">'+foot+'</div></div>';
   if(e.ty === 'type'){ var ta = $('typ'); ta.addEventListener('input', function(){ $('chk').disabled = !ta.value.trim(); }); ta.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); if(ta.value.trim()) check(); } }); setTimeout(function(){ ta.focus(); }, 60); }
@@ -970,11 +981,13 @@ $('les').addEventListener('click', function(ev){
   if((t = ev.target.closest('[data-next]'))){ next(); return; }
   if(L.answered) return;
   var e = L.ex[L.i];
+  if((t = ev.target.closest('[data-cask]'))){ caskAsk(+t.dataset.cask); return; }
+  if(ev.target.closest('#caskgo')){ caskDone(); return; }
   if((t = ev.target.closest('[data-o]'))){
     SND.tap(); [].forEach.call(document.querySelectorAll('[data-o]'), function(b){ b.classList.toggle('sel', b === t); });
     L.sel = +t.dataset.o; $('chk').disabled = false;
     if(e.ty === 'pick' && e.dir === 'ja2en') speak(e.os[L.sel].en);
-    if(e.ty === 'csay') speak(e.o[L.sel][0]);
+    if(e.ty === 'csay' && !e.quiet) speak(e.o[L.sel][0]);
     return;
   }
   if((t = ev.target.closest('[data-b]'))){ SND.tap(); L.pickd.push(+t.dataset.b); t.classList.add('ghost'); drawAns(); return; }
@@ -1072,7 +1085,7 @@ function result(ok, extra){
   } else if(isCase){
     h = '<div class="verd">'+(ok ? pick(PRAISE) : 'うーん…')+'</div>'
       + (extra.why ? '<div class="fixj">'+esc(extra.why)+'</div>' : '')
-      + (!ok && extra.right ? '<div class="fixl">'+(e.ty === 'csay' ? 'こう言うとよかった' : '正しい意味')+'</div><div class="fixa">'+(e.ty==='csay'?spkBtn(extra.right[0],'s'):'')+'<span class="en">'+esc(extra.right[0])+'</span></div>' : '')
+      + (!ok && extra.right ? '<div class="fixl">'+(e.ty === 'csay' ? (e.memo ? '正解' : 'こう言うとよかった') : '正しい意味')+'</div><div class="fixa">'+(e.ty==='csay'?spkBtn(extra.right[0],'s'):'')+'<span class="en">'+esc(extra.right[0])+'</span></div>' : '')
       + (e.ty === 'chear' ? '<div class="fixa">'+spkBtn(e.en,'s')+'<span class="en">'+esc(e.en)+'</span></div>' : '');
     if(ok && e.ty === 'csay') speak(e.o[L.sel][0]);
   } else {
@@ -1098,14 +1111,55 @@ function next(){
 /* ---------- 急患（患者さんとのやりとり） ---------- */
 function startCase(n){
   var k = C.cases[n.kase];
-  var ex = k.steps.map(function(s){ return s.t === 'say' ? {ty:'csay', q:s.q, o:shuf(s.o)} : {ty:'chear', q:s.q, en:s.en, o:shuf(s.o)}; });
+  var ex = k.steps.map(function(s){
+    if(s.t === 'ask') return {ty:'cask', q:s.q, n:s.n, pool:shuf(s.pool.map(function(p){ return {q:p[0], a:p[1], o:p[2], key:!!p[3], asked:false}; }))};
+    if(s.t === 'dx') return {ty:'csay', q:s.q, o:shuf(s.o), memo:true, quiet:true};
+    return s.t === 'say' ? {ty:'csay', q:s.q, o:shuf(s.o)} : {ty:'chear', q:s.q, en:s.en, o:shuf(s.o)};
+  });
   closeSheet(); L = null;
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
-  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-quit="1" aria-label="やめる">×</button><span style="flex:1"></span></div><div class="lbody"><div class="in"><div class="intro"><span class="newtag" style="background:var(--seal)">急患 '+n.no+'番</span><div class="face">'+face(k.face,'oh')+'</div><h2>'+esc(k.who)+'</h2><small>'+esc(k.age)+'</small><p>'+esc(k.intro)+'</p><p style="font-size:14px;color:var(--mut)">英語でやりとりして、診察を進めよう。<br>まちがえるとカシオレが減ります。</p></div></div></div><div class="foot"><div class="in"><button class="pb" type="button" id="cgo">診察をはじめる</button></div></div>';
-  $('cgo').onclick = function(){ SND.tap(); begin({node:n, ex:ex, xp:xpOf(n), kase:k}); };
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-quit="1" aria-label="やめる">×</button><span style="flex:1"></span></div><div class="lbody"><div class="in"><div class="intro"><span class="newtag" style="background:var(--seal)">急患 '+n.no+'番</span><div class="face">'+face(k.face,'oh')+'</div><h2>'+esc(k.who)+'</h2><small>'+esc(k.age)+'</small><p>'+esc(k.intro)+'</p><p style="font-size:14px;color:var(--mut)">問診して、カルテを書いて、診断する。<br>聞ける質問の数には限りがあります。</p></div></div></div><div class="foot"><div class="in"><button class="pb" type="button" id="cgo">診察をはじめる</button></div></div>';
+  $('cgo').onclick = function(){ SND.tap(); begin({node:n, ex:ex, xp:xpOf(n), kase:k}); L.memo = []; };
+}
+function memoHtml(){
+  if(!L.memo || !L.memo.length) return '';
+  return '<div class="memo"><b>問診メモ</b>'+L.memo.map(function(m){ return '<div><span class="mq">'+esc(m.q)+'</span><span class="ma">'+spkBtn(m.a,'s')+esc(m.a)+'</span></div>'; }).join('')+'</div>';
+}
+function caskBody(e){
+  var k = L.kase; if(e.left == null) e.left = e.n;
+  var last = e.last != null ? e.pool[e.last] : null;
+  return '<div class="qt">'+esc(e.q)+'<span class="left">あと'+e.left+'問</span></div>'
+    + '<div class="talk"><div class="face">'+face(k.face, last ? 'hi' : 'oh')+'</div><div class="say">'+(last ? '<span style="display:flex;align-items:center">'+spkBtn(last.a)+'<span class="en">'+esc(last.a)+'</span></span>' : '<span style="color:var(--mut);font-size:16px;font-weight:500">何を聞く？ 聞けるのは'+e.n+'問まで。</span>')+'</div></div>'
+    + '<div class="opts">'+e.pool.map(function(p,i){ return '<button class="opt en'+(p.asked ? ' asked' : '')+'" type="button" data-cask="'+i+'"'+(p.asked || e.left <= 0 ? ' disabled' : '')+'>'+esc(p.q)+'</button>'; }).join('')+'</div>';
+}
+function caskAsk(i){
+  var e = L.ex[L.i], p = e.pool[i]; if(!p || p.asked || e.left <= 0) return;
+  p.asked = true; e.left--; e.last = i; L.memo.push({q:p.q, a:p.a, key:p.key});
+  SND.tap(); renderEx(); L.sel = null;
+  speak(p.q); setTimeout(function(){ if(L && L.ex[L.i] === e) speak(p.a); }, 1500 + p.q.length * 45);
+}
+function caskDone(){
+  var e = L.ex[L.i], asked = e.pool.filter(function(p){ return p.asked; });
+  if(!asked.length) return;
+  /* 聞いた答えを、カルテに正しく書けるか（英文は見せず、音声だけ） */
+  var ks = asked.filter(function(p){ return p.o; }).sort(function(a,b){ return (b.key?1:0) - (a.key?1:0); }).slice(0, 2).map(function(p){
+    return {ty:'chear', q:'カルテに書くのは？', en:p.a, hide:true, o:shuf(p.o.map(function(x, j){ return [x, j === 0]; }))};
+  });
+  L.keyAsked = asked.filter(function(p){ return p.key; }).length; L.keyAll = e.pool.filter(function(p){ return p.key; }).length;
+  [].splice.apply(L.ex, [L.i + 1, 0].concat(ks)); L.base += ks.length;
+  L.done++; L.i++; SND.tap(); renderEx();
 }
 function caseBody(e){
   var k = L.kase;
+  if(e.ty === 'chear' && e.hide){
+    setTimeout(function(){ speak(e.en); }, 300);
+    return '<div class="qt">'+esc(e.q)+'</div><div class="talk"><div class="face">'+face(k.face, 'hi')+'</div><div class="say"><span style="display:flex;align-items:center;gap:8px">'+spkBtn(e.en)+'<span style="color:var(--mut);font-size:16px;font-weight:500">もう一度聞く</span></span></div></div>'
+      + '<div class="opts">'+e.o.map(function(o,i){ return '<button class="opt" type="button" data-o="'+i+'">'+esc(o[0])+'</button>'; }).join('')+'</div>';
+  }
+  if(e.memo){
+    return '<div class="qt">'+esc(e.q)+'</div>'+(L.keyAll ? '<p class="note" style="margin:-8px 0 10px">大事な質問 '+L.keyAsked+'/'+L.keyAll+' を聞けました。</p>' : '')+memoHtml()
+      + '<div class="opts">'+e.o.map(function(o,i){ return '<button class="opt en" type="button" data-o="'+i+'">'+esc(o[0])+'</button>'; }).join('')+'</div>';
+  }
   if(e.ty === 'chear'){
     setTimeout(function(){ speak(e.en); }, 300);
     return '<div class="qt">'+esc(e.q)+'</div><div class="talk"><div class="face">'+face(k.face, L.mood)+'</div><div class="say"><span style="display:flex;align-items:center">'+spkBtn(e.en)+'<span class="en">'+esc(e.en)+'</span></span></div></div>'

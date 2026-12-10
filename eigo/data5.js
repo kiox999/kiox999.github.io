@@ -2,7 +2,7 @@
 (function () {
   var M = window.EIGO_MORE = window.EIGO_MORE || { W: [], P: [] };
   M.W = M.W.concat([
-    { lv: 4, cat: '用語：方向と位置', s: `
+    { lv: 3, cat: '用語：方向と位置', s: `
 anterior|前方の|
 posterior|後方の|
 superior|上方の|
@@ -33,7 +33,7 @@ palmar|手のひら側の|
 plantar|足の裏側の|
 longitudinal|縦方向の|
 horizontal|水平の|` },
-    { lv: 4, cat: '用語：骨の名前', s: `
+    { lv: 3, cat: '用語：骨の名前', s: `
 cranium|頭蓋|
 mandible|下顎骨|
 maxilla|上顎骨|
@@ -64,7 +64,7 @@ spinal column|脊柱|
 skeleton|骨格|
 joint capsule|関節包|
 synovial fluid|関節液（滑液）|` },
-    { lv: 4, cat: '用語：筋肉と動き', s: `
+    { lv: 3, cat: '用語：筋肉と動き', s: `
 skeletal muscle|骨格筋|
 smooth muscle|平滑筋|
 cardiac muscle|心筋|
@@ -95,7 +95,7 @@ range of motion|可動域|
 weight bearing|荷重|
 strain|筋・腱の損傷（肉離れ）|
 tendinitis|腱炎|` },
-    { lv: 4, cat: '用語：細胞と組織', s: `
+    { lv: 3, cat: '用語：細胞と組織', s: `
 cell|細胞|
 nucleus|核|
 cell membrane|細胞膜|
@@ -467,7 +467,7 @@ earwax|耳あか（耳垢）|
 nosebleed|鼻血|医学用語は epistaxis
 sinusitis|副鼻腔炎|
 hoarseness|声がれ（嗄声）|` },
-    { lv: 4, cat: '用語：病気の一般語', s: `
+    { lv: 3, cat: '用語：病気の一般語', s: `
 etiology|病因|
 pathology|病理（学）|
 pathogenesis|発症のしくみ（病態形成）|
@@ -498,7 +498,7 @@ asymptomatic|無症状の|
 terminal|末期の|
 disorder|障害・疾患|
 injury|けが（損傷）|` },
-    { lv: 4, cat: '用語：薬', s: `
+    { lv: 3, cat: '用語：薬', s: `
 drug|薬|
 medication|薬（投薬）|
 dose|1回量|
@@ -529,7 +529,7 @@ anticoagulant|抗凝固薬|
 steroid|ステロイド|
 laxative|下剤|
 antiemetic|制吐薬|` },
-    { lv: 4, cat: '用語：手術と処置', s: `
+    { lv: 3, cat: '用語：手術と処置', s: `
 surgery|手術・外科|
 operation|手術|
 incision|切開|
@@ -560,7 +560,7 @@ graft|移植片|
 anesthesia|麻酔|
 sterile|無菌の|
 scalpel|メス|` },
-    { lv: 4, cat: '用語：検査と画像', s: `
+    { lv: 3, cat: '用語：検査と画像', s: `
 X-ray|X線・レントゲン|
 radiograph|X線写真|
 computed tomography|コンピュータ断層撮影|CT と略す
@@ -591,7 +591,7 @@ auscultation|聴診|
 palpation|触診|
 percussion|打診|
 inspection|視診|` },
-    { lv: 4, cat: '語源：接頭辞', s: `
+    { lv: 3, cat: '語源：接頭辞', s: `
 hyper-|過剰・高い|hypertension（高血圧）
 hypo-|不足・低い|hypoglycemia（低血糖）
 tachy-|速い|tachycardia（頻脈）
@@ -622,7 +622,7 @@ mal-|悪い|malnutrition（栄養失調）
 pseudo-|偽の|pseudogout（偽痛風）
 hetero-|異なる|heterogeneous（不均一な）
 homo-|同じ|homogeneous（均一な）` },
-    { lv: 4, cat: '語源：接尾辞', s: `
+    { lv: 3, cat: '語源：接尾辞', s: `
 -itis|炎症|appendicitis（虫垂炎）
 -osis|状態・病的な状態|thrombosis（血栓症）
 -oma|腫瘍|lymphoma（リンパ腫）
@@ -653,7 +653,7 @@ homo-|同じ|homogeneous（均一な）` },
 -lysis|分解・溶解|hemolysis（溶血）
 -stasis|停止・うっ滞|hemostasis（止血）
 -sclerosis|硬化|arteriosclerosis（動脈硬化）` },
-    { lv: 4, cat: '語源：臓器を表す語根', s: `
+    { lv: 3, cat: '語源：臓器を表す語根', s: `
 cardio-|心臓|cardiology（循環器学）
 hepato-|肝臓|hepatitis（肝炎）
 nephro-|腎臓|nephritis（腎炎）
@@ -715,7 +715,7 @@ postpartum|産後の|
 pediatrician|小児科医|
 obstetrician|産科医|
 midwife|助産師|` },
-    { lv: 4, cat: '用語：診療科と医療者', s: `
+    { lv: 2, cat: '用語：診療科と医療者', s: `
 internal medicine|内科|
 pediatrics|小児科|
 obstetrics|産科|

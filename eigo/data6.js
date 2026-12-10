@@ -531,7 +531,7 @@ drug overdose|薬物過量摂取|
 antidote|解毒薬|
 gastric lavage|胃洗浄|
 activated charcoal|活性炭|` },
-    { lv: 4, cat: '用語：日常語と医学用語', s: `
+    { lv: 2, cat: '用語：日常語と医学用語', s: `
 eructation|げっぷ（おくび）|日常語は belch・burp
 halitosis|口臭|日常語は bad breath
 epistaxis|鼻出血|日常語は nosebleed
@@ -562,7 +562,7 @@ dizziness|めまい|
 lightheadedness|立ちくらみ|
 fainting|失神|医学用語は syncope
 numbness|しびれ|` },
-    { lv: 4, cat: '用語：症状の言い方', s: `
+    { lv: 2, cat: '用語：症状の言い方', s: `
 productive cough|湿性咳嗽（痰のからむ咳）|
 dry cough|乾性咳嗽（空咳）|
 shortness of breath|息切れ|
@@ -593,7 +593,7 @@ fatigue|疲労|
 irritability|易刺激性（いらいら）|
 itchy|かゆい|
 sore|痛い・ひりひりする|` },
-    { lv: 4, cat: '用語：医療でよく使う動詞', s: `
+    { lv: 2, cat: '用語：医療でよく使う動詞', s: `
 administer|投与する|
 prescribe|処方する|
 diagnose|診断する|
@@ -624,7 +624,7 @@ rule out|除外する|
 suspect|疑う|
 indicate|示す・適応となる|
 prevent|予防する|` },
-    { lv: 4, cat: '用語：医療でよく使う動詞2', s: `
+    { lv: 2, cat: '用語：医療でよく使う動詞2', s: `
 inject|注射する|
 infuse|輸液する（点滴する）|
 transfuse|輸血する|
@@ -655,7 +655,7 @@ swallow|飲み込む|
 vomit|嘔吐する|
 faint|気を失う|
 recur|再発する|` },
-    { lv: 4, cat: '用語：医療でよく使う形容詞', s: `
+    { lv: 3, cat: '用語：医療でよく使う形容詞', s: `
 mild|軽度の|
 moderate|中等度の|
 severe|重度の|
@@ -686,7 +686,7 @@ elevated|上昇した|
 decreased|低下した|
 impaired|障害された|
 susceptible|感受性のある（かかりやすい）|` },
-    { lv: 4, cat: '用語：略語', s: `
+    { lv: 3, cat: '用語：略語', s: `
 ADL|日常生活動作|activities of daily living
 BP|血圧|blood pressure
 HR|心拍数|heart rate
@@ -717,7 +717,7 @@ MI|心筋梗塞|myocardial infarction
 CHF|うっ血性心不全|congestive heart failure
 DM|糖尿病|diabetes mellitus
 QOL|生活の質|quality of life` },
-    { lv: 4, cat: '用語：社会医学と倫理', s: `
+    { lv: 3, cat: '用語：社会医学と倫理', s: `
 informed consent|説明と同意|
 autonomy|自己決定（自律）|
 beneficence|善行|
@@ -748,7 +748,7 @@ health checkup|健康診断|
 occupational health|産業保健|
 infection control|感染対策|
 vital statistics|人口動態統計|` },
-    { lv: 4, cat: '用語：生理と生化学', s: `
+    { lv: 3, cat: '用語：生理と生化学', s: `
 action potential|活動電位|
 neurotransmitter|神経伝達物質|
 acetylcholine|アセチルコリン|
@@ -779,7 +779,7 @@ thermoregulation|体温調節|
 circadian rhythm|概日リズム|
 negative feedback|負のフィードバック|
 apoptosis|アポトーシス|` },
-    { lv: 4, cat: '用語：体の部位（医学用語）', s: `
+    { lv: 3, cat: '用語：体の部位（医学用語）', s: `
 thorax|胸郭・胸部|
 abdomen|腹部|
 pelvic cavity|骨盤腔|
@@ -810,7 +810,7 @@ carotid artery|頸動脈|
 lymphatic vessel|リンパ管|
 soft tissue|軟部組織|
 trunk|体幹|` },
-    { lv: 4, cat: '用語：看護とケア', s: `
+    { lv: 2, cat: '用語：看護とケア', s: `
 bed rest|床上安静|
 ambulation|歩行（離床）|
 positioning|体位変換|
