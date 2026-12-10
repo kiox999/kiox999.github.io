@@ -1970,7 +1970,7 @@ function mrIntro(){
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-mrx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>つづりロケット</h2><p class="note">聞こえた単語をつづって、月をめざそう。</p></div></div>'
     + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+' km（'+mrCls(m.best)[2]+'）' : 'まだなし')+'</dd>'+(m.time ? '<dt>月まで最速</dt><dd>'+m.time+'秒</dd>' : '')+'</dl></div>'
-    + '<p class="note">単語を決めると燃料補給、ミスで燃料もれ。ノーミスが続くほど加速します。</p>'
+    + '<p class="note">単語を決めると燃料補給。ノーミスが続くほど加速します。</p>'
     + '<div class="opt2"><b>BGM</b><div class="chips"><button class="chip" type="button" data-mrbgm="1" aria-pressed="'+S.rbgm+'">オン</button><button class="chip" type="button" data-mrbgm="0" aria-pressed="'+(!S.rbgm)+'">オフ</button></div></div>'
     + '<button class="pb" type="button" data-mrgo="1">スタート</button></div></div>';
 }
@@ -2022,7 +2022,7 @@ function mrKey(c){
     if(MR.pos >= en.length){ MR.words++; if(!MR.wm){ MR.clean++; MR.st++; MR.maxst = Math.max(MR.maxst, MR.st); } MR.dist += 10 * mrMul(); mrFuel(6); mrGain(); SND.pair(); fx.kick = 1; fx.rings.push({r:14, a:1}); mrBox(); var b = $('mrBox'); b.classList.add('ok'); MR.lock = performance.now() + 260; var w0 = MR.w; setTimeout(function(){ if(MR && MR.run && MR.w === w0){ b.classList.remove('ok'); mrWord(); } }, 260); }
     else mrBox();
   } else {
-    MR.miss++; MR.wm++; MR.st = 0; mrFuel(-6); MR.lock = performance.now() + 250; fx.shake = 6; fx.red = 1; fx.spark = 12;
+    MR.miss++; MR.wm++; MR.st = 0; MR.lock = performance.now() + 250; fx.shake = 6; fx.red = 1; fx.spark = 12;
     tone([[220,0,.1,'triangle',.1]]); try{ navigator.vibrate && navigator.vibrate(40); }catch(e){}
     if(kb){ kb.classList.add('ng'); setTimeout(function(){ kb.classList.remove('ng'); }, 250); }
     var bx = $('mrBox'); bx.classList.remove('shake'); void bx.offsetWidth; bx.classList.add('shake');
@@ -2035,9 +2035,11 @@ function mrPass(){
 }
 function mrFinish(moon, now){
   MR.run = false; MR.mode = moon ? 'land' : 'fall'; MR.moon = moon; MR.tEnd = now; if(TTS) speechSynthesis.cancel();
+  var bq = $('mrBox'); if(bq) bq.classList.remove('ok');
   var fx = MR.fx; fx.parts = []; fx.rings = [];
   if(moon){ fx.flash = 1; fx.banner = null; tone([[523,0,.18,'sine',.1],[659,.16,.18,'sine',.1],[784,.32,.3,'sine',.1]]); }
-  else { fx.banner = {txt:'燃料切れ', t0:now, col:'#ff8a70'}; tone([[300,0,.45,'sawtooth',.08],[190,.3,.5,'sawtooth',.07],[95,.65,.8,'sawtooth',.06]]); }
+  else { if(MR.w && MR.pos < MR.w.en.length){ MR.lastW = MR.w; mrBox(true); speak(MR.w.en); }   /* 落ちる前に、答えを見せる */
+    fx.banner = {txt:'燃料切れ', t0:now, col:'#ff8a70'}; tone([[300,0,.45,'sawtooth',.08],[190,.3,.5,'sawtooth',.07],[95,.65,.8,'sawtooth',.06]]); }
   $('mrNext').textContent = '　'; $('mrX').textContent = '';
 }
 function mrFrame(now){
@@ -2063,7 +2065,7 @@ function mrFrame(now){
   }
   mrScene(now, dt);
   var te = (now - MR.tEnd) / 1000;
-  if((MR.mode === 'fall' && te > 3.4) || (MR.mode === 'land' && te > 4.6)){ mrEnd(MR.moon); return; }
+  if((MR.mode === 'fall' && te > 4) || (MR.mode === 'land' && te > 4.6)){ mrEnd(MR.moon); return; }
   MR.raf = requestAnimationFrame(mrFrame);
 }
 /* ---- ロケットの画面（キャンバス）。発射台 → 雲 → 星 → 月。終わりは、落下してパラシュート／月面着陸 ---- */
@@ -2185,7 +2187,7 @@ function mrParts(x, dt){
 }
 function mrStop(){ if(MR){ cancelAnimationFrame(MR.raf); clearTimeout(MR.tm); MR.run = false; } MR = null; if(TTS) speechSynthesis.cancel(); wakeOff(); rbStop(); }
 function mrEnd(moon){
-  var sec = Math.round(MR.el), d = Math.round(MR.dist), c = mrCls(d), words = MR.words, miss = MR.miss, maxst = MR.maxst;
+  var sec = Math.round(MR.el), d = Math.round(MR.dist), c = mrCls(d), words = MR.words, miss = MR.miss, maxst = MR.maxst, lw = MR.lastW;
   mrStop();
   S.roc = S.roc || {best:0, runs:0};
   var rec = d > (S.roc.best || 0); if(rec) S.roc.best = d;
@@ -2198,7 +2200,7 @@ function mrEnd(moon){
   $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot('yay')+'</div><h2>'+(moon ? '月に着いた！' : rec && d >= 350 ? '自己ベスト！' : '燃料切れ…')+'</h2>'
     + '<div class="mrres"><b><i id="mrN">0</i><small> km</small></b></div>'
     + '<div class="mrtrk" id="mrTrk">'+path.map(function(q, i){ return '<div data-i="'+i+'"><i></i><span>'+q[2]+'</span></div>'; }).join('')+'</div>'
-    + '<div class="chart mrlate" id="mrLate"><dl>'+(moon ? '<dt>かかった時間</dt><dd>'+sec+'秒'+(fast ? '（最速）' : '')+'</dd>' : '')+'<dt>つづれた単語</dt><dd>'+words+'</dd><dt>ノーミス最長</dt><dd>'+maxst+'連続</dd><dt>ミス</dt><dd>'+miss+'</dd><dt>自己ベスト</dt><dd>'+S.roc.best+' km</dd><dt>もらったXP</dt><dd>+'+xp+'</dd></dl></div>'
+    + '<div class="chart mrlate" id="mrLate"><dl>'+(moon ? '<dt>かかった時間</dt><dd>'+sec+'秒'+(fast ? '（最速）' : '')+'</dd>' : '')+(lw ? '<dt>最後の単語</dt><dd><span class="en">'+esc(lw.en)+'</span>（'+esc(lw.ja)+'）</dd>' : '')+'<dt>つづれた単語</dt><dd>'+words+'</dd><dt>ノーミス最長</dt><dd>'+maxst+'連続</dd><dt>ミス</dt><dd>'+miss+'</dd><dt>自己ベスト</dt><dd>'+S.roc.best+' km</dd><dt>もらったXP</dt><dd>+'+xp+'</dd></dl></div>'
     + (healed ? '<p class="note" style="margin:0">カシオレを1杯おかわり。</p>' : '')
     + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-mrgo="1">もう一度</button><button class="pb ghost" type="button" data-mrx="1">おわる</button></div></div></div>';
   hdr();
