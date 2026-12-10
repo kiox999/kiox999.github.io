@@ -2004,7 +2004,7 @@ function mrStart(){
   MR.raf = requestAnimationFrame(mrFrame);
 }
 function mrWord(){
-  MR.w = mrPick(); MR.pos = 0; MR.wm = 0; MR.pm = 0; MR.hint = false; MR.pt = performance.now() + 1100; MR.hold = performance.now() + 1100; mrBox();
+  MR.w = mrPick(); MR.pos = 0; MR.wm = 0; MR.pm = 0; MR.hint = false; MR.hn = 0; MR.pt = performance.now() + 1100; MR.hold = performance.now() + 1100; mrBox();
   $('mrJa').textContent = MR.w.ja; speak(MR.w.en);
 }
 function mrBox(reveal){
@@ -2025,7 +2025,7 @@ function mrKey(c){
     MR.miss++; MR.wm++; MR.st = 0; MR.lock = performance.now() + 250; fx.shake = 6; fx.red = 1; fx.spark = 12;
     tone([[220,0,.1,'triangle',.1]]); try{ navigator.vibrate && navigator.vibrate(40); }catch(e){}
     if(kb){ kb.classList.add('ng'); setTimeout(function(){ kb.classList.remove('ng'); }, 250); }
-    if(++MR.pm >= 3 && !MR.hint){ MR.hint = true; mrBox(); }   /* 同じ場所で3回ミスしたら、その1文字をうっすら見せる */
+    if(++MR.pm >= (MR.hn ? 1 : 3) && !MR.hint){ MR.hint = true; MR.hn++; mrBox(); }   /* 同じ場所で3回ミスしたら、その1文字をうっすら見せる */
     var bx = $('mrBox'); bx.classList.remove('shake'); void bx.offsetWidth; bx.classList.add('shake');
   }
 }
@@ -2051,7 +2051,7 @@ function mrFrame(now){
     /* 燃料は少しずつ減る。聞いている間（出題直後）は止める。時間がたつほど減りが速い */
     if(now > MR.hold) MR.fuel -= (1.8 + Math.min(MR.el, 80) * 0.03) * (MR.fuel < 25 ? 0.6 : 1) * dt;   /* 赤ゾーンは減りをゆるめる */
     /* 同じ場所で4秒止まったら、その1文字をうっすら見せる */
-    if(MR.run && MR.w && !MR.hint && now > MR.lock && MR.pos < MR.w.en.length && now - MR.pt > 4000){ MR.hint = true; mrBox(); }
+    if(MR.run && MR.w && !MR.hint && now > MR.lock && MR.pos < MR.w.en.length && now - MR.pt > (MR.hn ? 1200 : 4000)){ MR.hint = true; MR.hn++; mrBox(); }   /* 一度ヒントが出た単語は、次の文字から早めに出す */
     if(MR.dist >= MR_CLS[0][0]) mrFinish(true, now);
     else if(MR.fuel <= 0){ MR.fuel = 0; mrFinish(false, now); }
   }
