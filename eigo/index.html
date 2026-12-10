@@ -148,6 +148,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .chip{min-height:42px;padding:4px 14px;border-radius:99px;border:2px solid var(--line);background:var(--paper);font-weight:900;font-size:13.5px;color:var(--mut)}
 .chip[aria-pressed=true]{border-color:var(--ink);color:var(--bg);background:var(--ink)}
+.dqsep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
+.dqrow{display:flex;gap:8px;margin:8px 0 0}.dqrow select{flex:1;min-width:0;height:42px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font:700 13.5px "Zen Kaku Gothic New",sans-serif;padding:0 8px}
+.dqn{margin:10px 0 0;font:800 13px Inter,'Zen Kaku Gothic New',sans-serif;color:var(--mut)}
 .grp{font-size:13px;color:var(--mut);margin:18px 0 2px;font-weight:900}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line)}
 .row .e{font-weight:800;font-size:16px}.row .j{font-size:14px;color:var(--mut);font-weight:500}.row .m{font-size:12.5px;color:var(--mut);font-weight:500}
@@ -1715,25 +1718,62 @@ $('les').addEventListener('click', function(ev){
 }, true);
 
 /* ---------- じしょ ---------- */
+var DQ = {lv:{1:true,2:true,3:true,4:true}, kind:'all', st:'all', cat:'', sort:'course', n:120};
 function dict(){
-  var lv = {1:true, 2:true, 3:true, 4:true};
-  $('view').innerHTML = '<div class="h2">辞書</div><input class="search" id="sq" type="search" placeholder="英語・日本語でさがす（例：pain、しびれ）" aria-label="さがす"><div class="chips">'
-    + [1,2,3,4].map(function(v){ return '<button class="chip" type="button" data-lvf="'+v+'" aria-pressed="true">'+LVC[v][1]+'</button>'; }).join('') + '</div><div id="lst"></div>';
-  function draw(){
-    var q = $('sq').value.trim(), ql = q.toLowerCase();
-    var items = ALL.filter(function(it){ return lv[it.lv] && (!q || it.en.toLowerCase().indexOf(ql) >= 0 || it.ja.indexOf(q) >= 0 || it.note.indexOf(q) >= 0); });
-    if(!items.length){ $('lst').innerHTML = '<p style="color:var(--mut);text-align:center;padding:24px">見つかりませんでした</p>'; return; }
-    var h = '', last = '';
-    items.forEach(function(it){
-      var g = LVC[it.lv][1] + '・' + (it.t==='w'?'単語':'フレーズ') + '・' + it.cat;
-      if(g !== last){ h += '<div class="grp">'+esc(g)+'</div>'; last = g; }
-      h += '<div class="row"><div class="e en">'+esc(it.en)+(S.seen[it.id]?'<span class="got">✓ 習った</span>':'')+'</div><div class="j">'+(it.t==='p'?(it.sp==='pt'?'［患者］':'［医療者］'):'')+esc(it.ja)+'</div>'+(it.note?'<div class="m">'+esc(it.note)+'</div>':'')+(TTS?'<button class="mini sp2" type="button" data-say="'+esc(it.en)+'" aria-label="読み上げ">'+I.spk+'</button>':'')+'</div>';
-    });
-    $('lst').innerHTML = h;
+  var q0 = '';
+  function chip(key, val, label, on){ return '<button class="chip" type="button" data-dq="'+key+'" data-v="'+val+'" aria-pressed="'+(!!on)+'">'+label+'</button>'; }
+  function frame(){
+    var cats = [], seenC = {};
+    ALL.forEach(function(it){ if(DQ.lv[it.lv] && (DQ.kind === 'all' || it.t === DQ.kind) && !seenC[it.cat]){ seenC[it.cat] = 1; cats.push(it.cat); } });
+    if(DQ.cat && !seenC[DQ.cat]) DQ.cat = '';
+    $('view').innerHTML = '<div class="h2">辞書</div><input class="search" id="sq" type="search" placeholder="英語・日本語でさがす（例：pain、しびれ）" aria-label="さがす">'
+      + '<div class="chips">'+[1,2,3,4].map(function(v){ return chip('lv', v, LVC[v][1], DQ.lv[v]); }).join('')+'</div>'
+      + '<div class="chips">'+chip('kind','all','ぜんぶ',DQ.kind==='all')+chip('kind','w','単語',DQ.kind==='w')+chip('kind','p','フレーズ',DQ.kind==='p')
++'</div>'
+      + '<div class="chips">'+chip('st','all','すべて',DQ.st==='all')+chip('st','seen','習った',DQ.st==='seen')+chip('st','new','まだ',DQ.st==='new')+chip('st','weak','苦手',DQ.st==='weak')+'</div>'
+      + '<div class="dqrow"><select id="dqcat" aria-label="分野"><option value="">分野：すべて</option>'+cats.map(function(c){ return '<option value="'+esc(c)+'"'+(DQ.cat === c ? ' selected' : '')+'>'+esc(c)+'</option>'; }).join('')+'</select>'
+      + '<select id="dqsort" aria-label="並び順">'+[['course','コース順'],['abc','ABC順'],['short','短い順'],['long','長い順'],['weak','苦手が先'],['rand','シャッフル']].map(function(o){ return '<option value="'+o[0]+'"'+(DQ.sort === o[0] ? ' selected' : '')+'>'+o[1]+'</option>'; }).join('')+'</select></div>'
+      + '<div id="dqn" class="dqn"></div><div id="lst"></div>';
+    $('sq').value = q0;
+    $('sq').addEventListener('input', function(){ q0 = $('sq').value; DQ.n = 120; draw(); });
+    $('dqcat').addEventListener('change', function(){ DQ.cat = $('dqcat').value; DQ.n = 120; draw(); });
+    $('dqsort').addEventListener('change', function(){ DQ.sort = $('dqsort').value; DQ.rk = null; DQ.n = 120; draw(); });
+    [].forEach.call(document.querySelectorAll('[data-dq]'), function(b){ b.addEventListener('click', function(){
+      var k = b.dataset.dq, v = b.dataset.v;
+      if(k === 'lv'){ DQ.lv[v] = !DQ.lv[v]; if(!DQ.lv[1] && !DQ.lv[2] && !DQ.lv[3] && !DQ.lv[4]) DQ.lv[v] = true; } else DQ[k] = v;
+      DQ.n = 120; SND.tap(); frame();
+    }); });
+    draw();
   }
-  $('sq').addEventListener('input', draw);
-  [].forEach.call(document.querySelectorAll('[data-lvf]'), function(b){ b.addEventListener('click', function(){ var v = +b.dataset.lvf; lv[v] = !lv[v]; if(!lv[1] && !lv[2] && !lv[3] && !lv[4]) lv[v] = true; b.setAttribute('aria-pressed', lv[v]); draw(); }); });
-  draw();
+  function draw(){
+    var q = q0.trim(), ql = q.toLowerCase();
+    var items = ALL.filter(function(it){
+      if(!DQ.lv[it.lv] || (DQ.kind !== 'all' && it.t !== DQ.kind) || (DQ.cat && it.cat !== DQ.cat)) return false;
+      if(DQ.st === 'seen' && !S.seen[it.id]) return false;
+      if(DQ.st === 'new' && S.seen[it.id]) return false;
+      if(DQ.st === 'weak' && !S.weak[it.id]) return false;
+      return !q || it.en.toLowerCase().indexOf(ql) >= 0 || it.ja.indexOf(q) >= 0 || it.note.indexOf(q) >= 0;
+    });
+    $('dqn').textContent = items.length.toLocaleString('ja-JP') + '件';
+    if(!items.length){ $('lst').innerHTML = '<p style="color:var(--mut);text-align:center;padding:24px">見つかりませんでした</p>'; return; }
+    var grouped = DQ.sort === 'course';
+    function key(it){ return it.en.toLowerCase().replace(/^[^a-z0-9]+/, '').replace(/^(a|an|the) /, ''); }
+    if(DQ.sort === 'abc') items.sort(function(a, b){ var x = key(a), y = key(b); return x < y ? -1 : x > y ? 1 : 0; });
+    else if(DQ.sort === 'long') items.sort(function(a, b){ return b.en.length - a.en.length; });
+    else if(DQ.sort === 'rand'){ DQ.rk = DQ.rk || {}; items.forEach(function(it){ if(DQ.rk[it.id] == null) DQ.rk[it.id] = Math.random(); }); items.sort(function(a, b){ return DQ.rk[a.id] - DQ.rk[b.id]; }); }
+    else if(DQ.sort === 'short') items.sort(function(a, b){ return a.en.length - b.en.length; });
+    else if(DQ.sort === 'weak') items.sort(function(a, b){ return (S.weak[b.id] ? 1 : 0) - (S.weak[a.id] ? 1 : 0); });
+    var h = '', last = '';
+    items.slice(0, DQ.n).forEach(function(it){
+      var g = LVC[it.lv][1] + '・' + (it.t==='w'?'単語':'フレーズ') + '・' + it.cat;
+      if(grouped && g !== last){ h += '<div class="grp">'+esc(g)+'</div>'; last = g; }
+      h += '<div class="row"><div class="e en">'+esc(it.en)+(S.weak[it.id]?'<span class="got" style="color:var(--seal)">苦手</span>':S.seen[it.id]?'<span class="got">✓ 習った</span>':'')+'</div><div class="j">'+(it.t==='p'?(it.sp==='pt'?'［患者］':'［医療者］'):'')+esc(it.ja)+'</div>'+(it.note?'<div class="m">'+esc(it.note)+'</div>':'')+(grouped?'':'<div class="m">'+esc(LVC[it.lv][1]+'・'+it.cat)+'</div>')+(TTS?'<button class="mini sp2" type="button" data-say="'+esc(it.en)+'" aria-label="読み上げ">'+I.spk+'</button>':'')+'</div>';
+    });
+    if(items.length > DQ.n) h += '<button class="pb ghost" type="button" id="dqmore" style="margin-top:14px">もっと見る（残り'+(items.length - DQ.n).toLocaleString('ja-JP')+'件）</button>';
+    $('lst').innerHTML = h;
+    var m = $('dqmore'); if(m) m.onclick = function(){ DQ.n += 200; draw(); };
+  }
+  frame();
 }
 
 /* ---------- カルテ（記録と設定） ---------- */
