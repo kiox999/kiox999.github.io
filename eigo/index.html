@@ -236,12 +236,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opbtn{display:grid;gap:8px;width:100%;margin-top:10px;justify-items:center}
 .opskip{border:0;background:none;color:#9db3a7;font:700 13px "Zen Kaku Gothic New",sans-serif;text-decoration:underline;padding:8px;cursor:pointer}
 .oped.ed{place-items:start center}
-.edroll{width:min(360px,88vw);display:grid;justify-items:center;gap:6px;text-align:center;padding:100vh 0 60vh;animation:edroll 40s linear forwards;animation-play-state:paused}
+.edtitle{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;opacity:0;transition:opacity 1s}
+.oped.title .edtitle{opacity:1}.oped.run .edtitle{opacity:0}
+.edach{display:grid;gap:2px;margin-top:8px;padding:10px 22px;border:2px solid var(--amber);border-radius:14px}.edach small{font-size:11px;letter-spacing:.25em;color:var(--amber)}.edach b{font:400 22px "Dela Gothic One",sans-serif;color:#fff}
+.edroll{width:min(360px,88vw);display:grid;justify-items:center;gap:6px;text-align:center;padding:100vh 0 45vh;animation:edroll 43.4s linear forwards;animation-play-state:paused}
+.edfaces{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 8px;margin-top:10px;width:100%}.edfaces i{display:block;width:64px;margin:0 auto 2px}.edfaces span{font-size:14px}
+.edrec{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:6px}.edrec div{border:1.5px solid #244a36;border-radius:12px;padding:10px 4px}.edrec b{display:block;font:900 26px Inter,sans-serif}.edrec span{font-size:12px;opacity:.75}
+.achrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}.achrow i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff}.achrow.got i{background:var(--mon);border-color:var(--mon)}.achrow b{display:block;font-size:15px}.achrow small{color:var(--mut);font-size:12.5px}
 .oped.ed.run .edroll{animation-play-state:running}
 @keyframes edroll{to{transform:translateY(calc(-100% + 100vh))}}
 .edsec{display:grid;gap:2px;margin:26px 0 0}.edsec small{font-size:12px;letter-spacing:.2em;color:var(--led)}.edsec b{font:900 30px Inter,"Zen Kaku Gothic New",sans-serif}.edsec span{font-size:15px}
 .edbye{font:400 20px/1.7 "Dela Gothic One",sans-serif}
-.edclose{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top))}
+.edclose{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top));background:rgba(13,18,16,.8);border-radius:99px;padding:6px 12px;text-decoration:none;border:1px solid #2a3a33}
 @media (prefers-reduced-motion:reduce){.edroll{animation:none;padding:40px 0}.oped.ed{overflow-y:auto}}
 .rkcard{display:flex;align-items:center;gap:16px;padding:14px 16px;background:var(--paper);border:2px solid var(--ink);border-radius:14px}
 .rkcard .rkstamp{width:96px;height:96px;font-size:34px;border-width:5px;margin:0;flex:none}.rkcard .rkstamp.none{color:var(--mut);border-color:var(--line)}
@@ -509,7 +515,6 @@ function addXP(n){
   var g = readG(); g.xp = Math.max(0, Math.floor(g.xp||0)) + n; g.xpTotal = Math.max(0, Math.floor(g.xpTotal||0)) + n;
   try{ localStorage.setItem(GKEY, JSON.stringify(g)); }catch(e){}
   if(S.day.d !== dstr()) S.day = {d:dstr(), xp:0};
-  if(S.day.xp < S.goal && S.day.xp + n >= S.goal) ED_PENDING = true;   /* 今日の目標に届いた */
   S.day.xp += n; save();
 }
 function regen(){
@@ -812,7 +817,7 @@ $('view').addEventListener('click', function(e){
   if((t = e.target.closest('[data-prac]'))){ startPractice(t.dataset.prac); return; }
   if((t = e.target.closest('[data-goal]'))){ S.goal = +t.dataset.goal; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-rate]'))){ S.rate = +t.dataset.rate; save(); me(); speak('Where does it hurt?'); return; }
-  if((t = e.target.closest('[data-opdemo]'))){ var was = S.bgm; S.bgm = true; if(t.dataset.opdemo === 'op'){ opening(true); } else ending(true); S.bgm = was; return; }
+  if(e.target.closest('[data-opdemo]')){ staffRoll(null, true); return; }
   if((t = e.target.closest('[data-bgm]'))){ S.bgm = t.dataset.bgm === '1'; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-snd]'))){ S.snd = t.dataset.snd === '1'; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-vtry]'))){ vTry(t.dataset.vtry); return; }
@@ -967,7 +972,8 @@ function quit(){
   if(TTS) speechSynthesis.cancel();
   themeStop();
   $('les').classList.add('hide'); $('les').innerHTML = ''; document.body.style.overflow = ''; L = null; go(tab);
-  if(ED_PENDING){ ED_PENDING = false; if(S.bgm) setTimeout(function(){ if(!L && !OP && !RK && !DR && !RH && $('les').classList.contains('hide')) ending(); }, 350); }
+  /* 大きな実績を達成していたら、スタッフロール */
+  setTimeout(function(){ if(!L && !OP && !RK && !DR && !RH && $('les').classList.contains('hide')){ var a = achCheck(); if(a) staffRoll(a); } }, 350);
 }
 /* 心電図の進み具合バー */
 var ECGP = (function(){ var d = 'M0 19', x = 0; while(x < 400){ d += ' h10 l2 -3 l2 3 h4 l2 3 l3 -16 l3 18 l2 -5 h6 q4 -6 8 0 h8'; x += 50; } return d; })();
@@ -1076,7 +1082,7 @@ $('les').addEventListener('click', function(ev){
   if((t = ev.target.closest('[data-drc]'))){ dramaCtl(t.dataset.drc); return; }
   if((t = ev.target.closest('[data-drl]')) && DR){ dramaCtl(+t.dataset.drl); return; }
   if(ev.target.closest('[data-drx]')){ ev.stopPropagation(); var was = DR; dramaStop(); if(was) dramaSetup(); else quit(); return; }
-  if((t = ev.target.closest('[data-op]'))){ ev.stopPropagation(); var oa = t.dataset.op; if(oa === 'go') opGo(); else if(oa === 'edx') edEnd(); else { if(OP && !OP.demo && !OP.run){ S.opDay = dstr(); save(); } themeStop(1.2); opEnd(0); } return; }
+  if((t = ev.target.closest('[data-op]'))){ ev.stopPropagation(); edEnd(); return; }
   if((t = ev.target.closest('[data-dk]'))){ if(t.dataset.dk === 'mode') S.dk.mode = t.dataset.v; else { var dv = t.dataset.v; S.dk.lv[dv] = !S.dk.lv[dv]; if(!S.dk.lv[1] && !S.dk.lv[2] && !S.dk.lv[3] && !S.dk.lv[4]) S.dk.lv[dv] = true; } save(); SND.tap(); dkIntro(); return; }
   if(ev.target.closest('[data-dkgo]')){ SND.tap(); dkStart(); return; }
   if(ev.target.closest('#dkchk')){ dkCheck(); return; }
@@ -1883,59 +1889,48 @@ function themeStop(fade){
 function themeDuck(on){ if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(on ? TH.vol * 0.45 : TH.vol, AC.currentTime, 0.12); }catch(e){} } }
 document.addEventListener('visibilitychange', function(){ if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : TH.vol, AC.currentTime, 0.05); }catch(e){} } });
 window.addEventListener('pagehide', function(){ themeStop(0.05); });
-/* ---------- オープニング（その日はじめて開いたとき）とエンディング（1日の目標を達成したとき） ---------- */
-var OP = null, ED_PENDING = false;
-function opening(demo){
+/* ---------- 実績とスタッフロール。大きな実績を達成したときだけ、テーマ曲つきで流す ---------- */
+var ACH = [
+  {id:'all', name:'外来コンプリート', how:'すべての番号を診る', ok:function(){ return NODES.every(function(n){ return S.done[n.id] != null; }); }},
+  {id:'rankS', name:'国際外来のエース', how:'英語力ランクで S を取る', ok:function(){ return !!(S.rank && S.rank.best && S.rank.best.r === 'S'); }}
+  /* ミニゲームの最高クラスなどは、ここに足していく */
+];
+var OP = null;
+function achCheck(){
+  S.roll = S.roll || {};
+  for(var i = 0; i < ACH.length; i++){ var a = ACH[i]; if(!S.roll[a.id] && a.ok()){ S.roll[a.id] = Date.now(); save(); return a; } }
+  return null;
+}
+function staffRoll(ach, demo){
   closeSheet(); L = null;
+  var rk = S.rank && S.rank.best ? S.rank.best.r : '—', g = readG();
+  var cleared = NODES.filter(function(n){ return S.done[n.id] != null; }).length, learned = Object.keys(S.seen).length;
+  var pts = Object.keys(C.cases).map(function(k){ return C.cases[k]; });
+  function sec(title, rows){ return '<div class="edsec"><small>'+title+'</small>'+rows.map(function(r){ return '<span>'+r+'</span>'; }).join('')+'</div>'; }
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
-  $('les').innerHTML = '<div class="oped" id="oped"><div class="opin"><div class="opsign">カシオレ記念病院 国際外来</div><div class="opmas">'+mascot('hi')+'</div>'
-    + '<h1 class="oplogo">医療英語道場</h1><div class="opled" id="opled"></div><div class="opstat" id="opstat"></div>'
-    + '<div class="opbtn" id="opbtn"><button class="pb" type="button" data-op="go">外来をはじめる</button><button class="opskip" type="button" data-op="skip">曲なしで入る</button></div></div></div>';
-  OP = {demo:!!demo, t:[]};
-}
-function opGo(){
-  if(!OP || OP.run) return; OP.run = true;
-  if(!OP.demo){ S.opDay = dstr(); save(); }
-  $('opbtn').innerHTML = '<button class="opskip" type="button" data-op="skip">スキップ</button>';
-  var tok = OP, T = function(ms, fn){ tok.t.push(setTimeout(function(){ if(OP === tok && $('oped')) fn(); }, ms)); };
-  themeStart(function(){
-    if(OP !== tok) return;
-    $('oped').classList.add('run');
-    var msg = 'How are you feeling today?', led = $('opled');
-    for(var i = 1; i <= msg.length; i++){ (function(k){ T(300 + k * 85, function(){ led.textContent = msg.slice(0, k); }); })(i); }
-    T(3300, function(){ led.classList.add('dim'); $('opstat').innerHTML = '<div><small>連勤</small><b>'+streakNow()+'日</b></div><div><small>今日の目標</small><b>'+S.goal+' XP</b></div><div><small>ランク</small><b>'+(S.rank && S.rank.best ? S.rank.hist[S.rank.hist.length-1].r : '—')+'</b></div>'; $('opstat').classList.add('on'); });
-    T(5600, function(){ led.classList.remove('dim'); led.textContent = '本日の受付を開始します'; });
-    /* 曲がループに入る頭（7.885秒）で、外来の画面へ */
-    T(7885, function(){ $('oped').classList.add('out'); });
-    T(8400, function(){ opEnd(6); });
-  });
-}
-function opEnd(fade){
-  if(!OP) return; OP.t.forEach(clearTimeout); OP = null;
-  $('les').classList.add('hide'); $('les').innerHTML = ''; document.body.style.overflow = '';
-  /* 画面を開いたあと、少しだけ流してから静かに消す */
-  if(TH.src){ var src = TH.src; setTimeout(function(){ if(TH.src === src) themeStop(4); }, fade ? fade * 1000 : 0); } else TH.want = false;
-}
-function ending(demo){
-  closeSheet(); L = null;
-  var g = S.day.d === dstr() ? S.day.xp : 0, rk = S.rank && S.rank.hist && S.rank.hist.length ? S.rank.hist[S.rank.hist.length-1].r : '—';
-  var cleared = NODES.filter(function(n){ return S.done[n.id]; }).length, learned = Object.keys(S.seen).length;
-  $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
-  $('les').innerHTML = '<div class="oped ed" id="oped"><div class="edroll" id="edroll">'
-    + '<div class="opsign">カシオレ記念病院 国際外来</div><h1 class="oplogo" style="font-size:26px">本日の外来は終了しました</h1>'
-    + '<div class="edsec"><small>今日の成果</small><b>'+g+' XP</b><span>目標 '+S.goal+' XP 達成</span></div>'
-    + '<div class="edsec"><small>連勤</small><b>'+streakNow()+'日</b></div>'
-    + '<div class="edsec"><small>これまでに診た番号</small><b>'+cleared+' / '+NODES.length+'</b></div>'
-    + '<div class="edsec"><small>習ったことば</small><b>'+learned.toLocaleString('ja-JP')+'</b></div>'
-    + '<div class="edsec"><small>英語力ランク</small><b>'+rk+'</b></div>'
-    + '<div class="edsec"><small>出演</small><span>研修医 カシスくん</span><span>国際外来の患者さんたち</span><span>そして、あなた</span></div>'
-    + '<div class="edsec"><small>音楽</small><span>How Are You Feeling Today?</span></div>'
-    + '<div class="opmas" style="margin:40px auto 10px">'+mascot('yay')+'</div><div class="edbye">おつかれさまでした。<br>明日もお待ちしています。</div></div>'
+  $('les').innerHTML = '<div class="oped ed" id="oped"><div class="edtitle" id="edtitle"><div class="opsign">カシオレ記念病院 国際外来</div><div class="opmas">'+mascot('yay')+'</div><h1 class="oplogo">医療英語道場</h1>'
+    + (ach ? '<div class="edach"><small>実績達成</small><b>'+esc(ach.name)+'</b></div>' : '')+'</div>'
+    + '<div class="edroll" id="edroll">'
+    + sec('CAST', ['研修医　カシスくん'])
+    + '<div class="edsec"><small>急患のみなさん</small><div class="edfaces">'+pts.map(function(k){ return '<div><i>'+face(k.face,'yay')+'</i><span>'+esc(k.who)+'</span></div>'; }).join('')+'</div></div>'
+    + sec('外来ドラマ', ['医師　サトウ・タナカ・モリ', '看護師　キムラ・ヤマダ', '受付　ナカムラ　　薬剤師　オガワ', '患者さんとご家族のみなさん'])
+    + sec('STAFF', ['企画・監修　カシオレ侍', 'プログラム・イラスト・台本　Claude'])
+    + sec('MUSIC', ['「How Are You Feeling Today?」', 'BGM1〜4（リズムで聞き流し）', 'Suno で作成'])
+    + sec('VOICE', ['お使いの端末の読み上げ音声'])
+    + sec('教材', ['単語 '+ALL.filter(function(x){ return x.t === 'w'; }).length.toLocaleString('ja-JP')+'語', 'フレーズ '+ALL.filter(function(x){ return x.t === 'p'; }).length+'文', 'ドラマ '+DRAMA.length+'話'])
+    + '<div class="edsec"><small>あなたの記録</small><div class="edrec"><div><b>'+cleared+'</b><span>診た番号</span></div><div><b>'+learned.toLocaleString('ja-JP')+'</b><span>習ったことば</span></div><div><b>'+rk+'</b><span>最高ランク</span></div><div><b>'+Math.floor(g.xpTotal||0).toLocaleString('ja-JP')+'</b><span>累計XP</span></div></div></div>'
+    + sec('SPECIAL THANKS', ['ここまで続けてくれた、あなた'])
+    + '<div class="opmas" style="margin:60px auto 10px">'+mascot('yay')+'</div><div class="edbye">Thank you for playing!</div><div class="edsec"><span>この物語はフィクションです。<br>病院・人物はすべて架空のものです。</span></div></div>'
     + '<button class="opskip edclose" type="button" data-op="edx">とじる</button></div>';
   OP = {ed:true, demo:!!demo, t:[]};
-  var tok = OP;
-  themeStart(function(){ if(OP === tok && $('oped')) $('oped').classList.add('run'); }, TH.A);   /* エンディングはループの頭から */
-  tok.t.push(setTimeout(function(){ if(OP === tok) themeStop(5); }, 44000));
+  var tok = OP, T = function(ms, fn){ tok.t.push(setTimeout(function(){ if(OP === tok && $('oped')) fn(); }, ms)); };
+  /* 冒頭（約8秒）はタイトルを見せ、曲がループに入るところでロールを流しはじめる。ロールはループ1周（約43秒）で流れきる */
+  themeStart(function(){
+    if(OP !== tok) return;
+    $('oped').classList.add('title');
+    T(7885, function(){ $('oped').classList.add('run'); });
+    T(7885 + 43400, function(){ themeStop(6); });
+  });
 }
 function edEnd(){ if(!OP) return; OP.t.forEach(clearTimeout); OP = null; themeStop(1.5); $('les').classList.add('hide'); $('les').innerHTML = ''; document.body.style.overflow = ''; }
 var BGMS = {};
@@ -2208,7 +2203,9 @@ function me(){
         }).join('')
       + (voiceList('en').length ? '' : '<p style="color:var(--seal)">英語の声が見つかりません。Braveなら「シールド」の指紋防止をゆるめるか、端末の設定で英語の音声を追加してください。</p>')
       + '</div>' : '')
-    + '<div class="set"><b>BGM</b><p>その日はじめて開いたときのオープニングと、1日の目標を達成したときのエンディングで流れます。</p><div class="chips"><button class="chip" type="button" data-bgm="1" aria-pressed="'+S.bgm+'">オン</button><button class="chip" type="button" data-bgm="0" aria-pressed="'+(!S.bgm)+'">オフ</button></div><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-opdemo="op">オープニングを見る</button><button class="chip" type="button" data-opdemo="ed">エンディングを見る</button></div></div>'
+    + '<div class="set"><b>実績</b><p>達成すると、スタッフロールが流れます。</p>'+ACH.map(function(a){ var got = S.roll && S.roll[a.id]; return '<div class="achrow'+(got ? ' got' : '')+'"><i>'+(got ? '✓' : '')+'</i><div><b>'+esc(got ? a.name : '？？？')+'</b><small>'+esc(a.how)+'</small></div></div>'; }).join('')
+      + (S.roll && Object.keys(S.roll).length ? '<div class="chips" style="margin-top:8px"><button class="chip" type="button" data-opdemo="roll">スタッフロールを見る</button></div>' : '')+'</div>'
+    + '<div class="set"><b>スタッフロールの曲</b><div class="chips"><button class="chip" type="button" data-bgm="1" aria-pressed="'+S.bgm+'">オン</button><button class="chip" type="button" data-bgm="0" aria-pressed="'+(!S.bgm)+'">オフ</button></div></div>'
     + '<div class="set"><b>効果音</b><div class="chips"><button class="chip" type="button" data-snd="1" aria-pressed="'+S.snd+'">オン</button><button class="chip" type="button" data-snd="0" aria-pressed="'+(!S.snd)+'">オフ</button></div></div>'
     + '<div class="set"><b>カシスとXP</b><p>工房トップで 10 XP ＝ 1 カシスに両替できます。カシスはカシオレのおかわりに使えます。</p></div>'
     + '<div class="set"><b>記録を消す</b><p>外来の進み具合・苦手リスト・連勤を消します。XPは消えません。</p><div class="chips"><button class="chip" type="button" data-reset="1" style="color:var(--seal)">消す</button></div></div>'
@@ -2281,7 +2278,7 @@ document.addEventListener('click', function(e){
 window.__eigo = {get L(){ return L; }, BY:BY, jtok:jtok, jAccept:jAccept, jaRead:jaRead};
 go('learn');
 if(!S.placed && !Object.keys(S.done).length) welcome(false);
-else if(S.bgm && S.opDay !== dstr()) opening();
+else if(/[?&]roll=1/.test(location.search)) staffRoll(null, true);   /* 確認用：?roll=1 でスタッフロールを開く */
 try{ if(window.Koubou) window.Koubou.track('eigo'); }catch(e){}
 })();
 </script>
