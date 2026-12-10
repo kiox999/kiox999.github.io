@@ -151,14 +151,43 @@ const jp=d=>{const [y,m,dd]=d.split('-').map(Number);return `${y}年${m}月${dd}
 
 const PICS={
 eigo:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
- <ellipse cx="240" cy="224" rx="160" ry="8" fill="currentColor" opacity=".08"/>
- <path d="M64 20h238a14 14 0 0 1 14 14v52a14 14 0 0 1-14 14H140l-30 24 5-24H64a14 14 0 0 1-14-14V34a14 14 0 0 1 14-14z" fill="#fbfbf7" stroke="currentColor" stroke-width="3"/>
- <text x="183" y="68" fill="#1d3b6e" font-family="Inter,system-ui,sans-serif" font-size="22" textLength="236" lengthAdjust="spacingAndGlyphs" font-weight="700" text-anchor="middle">Where does it hurt?</text>
- <path d="M396 118H206a14 14 0 0 0-14 14v52a14 14 0 0 0 14 14h126l30 22-5-22h39a14 14 0 0 0 14-14v-52a14 14 0 0 0-14-14z" fill="var(--seal)" stroke="currentColor" stroke-width="3"/>
- <text x="301" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">どこが痛みますか？</text>
- <text x="301" y="183" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" opacity=".9">初級・中級・上級</text>
- <path d="M334 46h7l9-9v38l-9-9h-7z" fill="currentColor"/>
- <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M358 46q8 10 0 20"/><path d="M370 38q16 18 0 36"/></g>
+ <ellipse cx="240" cy="230" rx="180" ry="7" fill="currentColor" opacity=".1"/>
+ <!-- 問診票（英語） -->
+ <g transform="rotate(-5 190 130)">
+  <rect x="106" y="34" width="168" height="186" rx="10" fill="#fbfaf6" stroke="currentColor" stroke-width="3"/>
+  <rect x="152" y="24" width="76" height="22" rx="6" fill="#b9bec7" stroke="currentColor" stroke-width="3"/>
+  <text x="122" y="74" font-size="15" font-weight="900" fill="#1d3b6e" font-family="Georgia,serif">Medical History</text>
+  <path d="M122 82h136" stroke="#1d3b6e" stroke-width="2"/>
+  <text x="122" y="102" font-size="10" fill="#5b6270" font-family="system-ui,sans-serif">Name</text>
+  <path d="M156 102h100" stroke="#c9ccd3" stroke-width="2"/>
+  <text x="122" y="124" font-size="10" fill="#5b6270" font-family="system-ui,sans-serif">Chief complaint</text>
+  <text x="122" y="140" font-size="13" fill="#2b3a8a" font-family="'Segoe Script','Comic Sans MS',cursive">chest pain</text>
+  <path d="M122 144h134" stroke="#c9ccd3" stroke-width="2"/>
+  <text x="122" y="164" font-size="10" fill="#5b6270" font-family="system-ui,sans-serif">Allergies</text>
+  <g stroke="#5b6270" stroke-width="1.6" fill="none"><rect x="122" y="172" width="9" height="9" rx="1.5"/><rect x="176" y="172" width="9" height="9" rx="1.5"/></g>
+  <path d="M123 176l3 3l6 -7" stroke="#e0401c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <text x="136" y="180" font-size="10" fill="#18181b" font-family="system-ui,sans-serif">No</text>
+  <text x="190" y="180" font-size="10" fill="#18181b" font-family="system-ui,sans-serif">Yes</text>
+ </g>
+ <!-- 聴診器 -->
+ <g fill="none" stroke="#5a6478" stroke-linecap="round">
+  <path d="M286 52q-6 40 18 64q22 22 46 12" stroke-width="6"/>
+  <path d="M322 52q4 34 -12 54" stroke-width="6"/>
+  <path d="M348 128q34 -10 40 30q4 30 -20 40" stroke-width="6"/>
+ </g>
+ <circle cx="286" cy="50" r="5" fill="#9aa0a6" stroke="currentColor" stroke-width="2"/><circle cx="322" cy="50" r="5" fill="#9aa0a6" stroke="currentColor" stroke-width="2"/>
+ <circle cx="360" cy="204" r="20" fill="#c9ced6" stroke="currentColor" stroke-width="3"/><circle cx="360" cy="204" r="11" fill="#e8ebef" stroke="currentColor" stroke-width="2"/>
+ <!-- 受付番号札 -->
+ <g transform="rotate(8 410 70)">
+  <rect x="378" y="36" width="64" height="70" rx="8" fill="#e0401c" stroke="currentColor" stroke-width="3"/>
+  <circle cx="410" cy="48" r="4" fill="#fbfaf6" stroke="currentColor" stroke-width="2"/>
+  <text x="410" y="70" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">No.</text>
+  <text x="410" y="96" font-size="26" font-weight="900" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">23</text>
+ </g>
+ <!-- ふきだし -->
+ <path d="M24 118h70a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H58l-14 14l2-14H24a10 10 0 0 1-10-10v-30a10 10 0 0 1 10-10z" fill="#1d3b6e" stroke="currentColor" stroke-width="3"/>
+ <text x="59" y="140" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">Where does</text>
+ <text x="59" y="155" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">it hurt?</text>
 </svg>`,
 monitor:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <ellipse cx="240" cy="214" rx="170" ry="10" fill="currentColor" opacity=".08"/>
@@ -177,20 +206,61 @@ monitor:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hid
  <rect x="110" y="182" width="196" height="10" rx="5" fill="#b9bcb5"/>
 </svg>`,
 phs:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
- <rect x="60" y="14" width="360" height="212" rx="14" fill="#14161d"/>
- <circle cx="352" cy="62" r="20" fill="#e9e3c8" opacity=".85"/><circle cx="361" cy="56" r="18" fill="#14161d"/>
- <g fill="#2b3040"><rect x="84" y="150" width="46" height="60" rx="2"/><rect x="340" y="120" width="58" height="90" rx="2"/></g>
- <g fill="#f2c94c" opacity=".8"><rect x="92" y="160" width="9" height="9"/><rect x="350" y="132" width="10" height="10"/><rect x="376" y="164" width="10" height="10"/></g>
- <g transform="rotate(-8 240 124)">
-  <rect x="196" y="20" width="10" height="34" rx="4" fill="#3a3f4c"/>
-  <rect x="186" y="44" width="108" height="176" rx="16" fill="#d9dbd4" stroke="currentColor" stroke-width="3"/>
-  <rect x="200" y="62" width="80" height="58" rx="6" fill="var(--scr)"/>
-  <text x="240" y="86" fill="var(--scrt)" font-family="monospace" font-size="15" text-anchor="middle">着信</text>
-  <text x="240" y="108" fill="var(--scrt)" font-family="monospace" font-size="15" text-anchor="middle">03:12</text>
-  <g fill="#f4f4f0" stroke="currentColor" stroke-width="1.5"><rect x="202" y="132" width="20" height="14" rx="4"/><rect x="230" y="132" width="20" height="14" rx="4"/><rect x="258" y="132" width="20" height="14" rx="4"/><rect x="202" y="154" width="20" height="14" rx="4"/><rect x="230" y="154" width="20" height="14" rx="4"/><rect x="258" y="154" width="20" height="14" rx="4"/><rect x="202" y="176" width="20" height="14" rx="4"/><rect x="230" y="176" width="20" height="14" rx="4"/><rect x="258" y="176" width="20" height="14" rx="4"/></g>
-  <rect x="202" y="198" width="34" height="12" rx="5" fill="#2a9a58"/><rect x="244" y="198" width="34" height="12" rx="5" fill="var(--seal)"/>
+ <defs>
+  <radialGradient id="ncLamp" cx="0.62" cy="0.55" r="0.55"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ncRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2140"/><stop offset="1" stop-color="#0f1328"/></linearGradient>
+ </defs>
+ <ellipse cx="240" cy="230" rx="190" ry="7" fill="currentColor" opacity=".1"/>
+ <rect x="40" y="10" width="400" height="214" rx="16" fill="url(#ncRoom)" stroke="currentColor" stroke-width="3"/>
+ <!-- 窓と月 -->
+ <rect x="300" y="28" width="112" height="78" rx="6" fill="#0a0d1f" stroke="#3a4266" stroke-width="3"/>
+ <path d="M356 28v78M300 67h112" stroke="#3a4266" stroke-width="3"/>
+ <circle cx="384" cy="48" r="11" fill="#f4ecc8"/><circle cx="390" cy="44" r="10" fill="#0a0d1f"/>
+ <g fill="#f4ecc8"><circle cx="318" cy="44" r="1.4"/><circle cx="336" cy="88" r="1.2"/><circle cx="398" cy="92" r="1.3"/><circle cx="372" cy="80" r="1"/></g>
+ <!-- 壁の時計 3:12 -->
+ <circle cx="110" cy="62" r="30" fill="#f6f2e6" stroke="#0a0d1f" stroke-width="4"/>
+ <g stroke="#0a0d1f" stroke-width="2.2" stroke-linecap="round"><path d="M110 36v5M110 83v5M84 62h5M131 62h5"/></g>
+ <path d="M110 62l15-2" stroke="#0a0d1f" stroke-width="4" stroke-linecap="round"/>
+ <path d="M110 62l4 -20" stroke="#0a0d1f" stroke-width="2.6" stroke-linecap="round"/>
+ <circle cx="110" cy="62" r="3" fill="#e0401c"/>
+ <!-- スタンドの光 -->
+ <rect x="40" y="10" width="400" height="214" rx="16" fill="url(#ncLamp)"/>
+ <!-- 机 -->
+ <path d="M40 168h400v40a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16z" fill="#6b4a2e"/>
+ <path d="M40 168h400v10H40z" fill="#86603d"/>
+ <!-- スタンド -->
+ <path d="M206 168L214 106L242 90" stroke="#2b2f3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="214" cy="106" r="4" fill="#2b2f3a"/>
+ <path d="M234 82L272 94L264 114L226 100Z" fill="#2b2f3a" stroke="#0a0d1f" stroke-width="2" stroke-linejoin="round"/>
+ <ellipse cx="246" cy="107" rx="16" ry="4" transform="rotate(20 246 107)" fill="#ffe7a8"/>
+ <ellipse cx="206" cy="168" rx="16" ry="4" fill="#2b2f3a"/>
+ <!-- カルテの束 -->
+ <g transform="rotate(-4 120 160)">
+  <rect x="74" y="140" width="96" height="28" rx="3" fill="#e9e4d4" stroke="currentColor" stroke-width="2.5"/>
+  <rect x="78" y="132" width="92" height="12" rx="2" fill="#7fb3d9" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M86 152h60M86 159h44" stroke="#9a947f" stroke-width="2.5" stroke-linecap="round"/>
  </g>
- <g fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"><path d="M158 60q-14 16 -6 38"/><path d="M140 48q-22 26 -10 60"/><path d="M318 44q16 14 12 36"/><path d="M336 30q26 24 18 60"/></g>
+ <!-- コーヒー -->
+ <path d="M372 138h34v26a8 8 0 0 1-8 8h-18a8 8 0 0 1-8-8z" fill="#f6f2e6" stroke="currentColor" stroke-width="2.5"/>
+ <path d="M406 146h6a7 7 0 0 1 0 14h-6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+ <path d="M382 128q-5 -8 0 -14M394 128q-5 -8 0 -14" stroke="#c9cbd6" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+ <!-- 鳴っているPHS -->
+ <g transform="rotate(-12 300 150)">
+  <rect x="272" y="96" width="58" height="96" rx="12" fill="#e8eaee" stroke="currentColor" stroke-width="3"/>
+  <rect x="280" y="106" width="42" height="28" rx="4" fill="#9fe8b5"/>
+  <text x="301" y="118" font-size="9" font-weight="900" text-anchor="middle" fill="#0f3d23" font-family="system-ui,sans-serif">着信</text>
+  <text x="301" y="130" font-size="9" font-weight="700" text-anchor="middle" fill="#0f3d23" font-family="ui-monospace,monospace">5F病棟</text>
+  <g fill="#c7cbd3" stroke="currentColor" stroke-width="1.5">
+   <rect x="280" y="142" width="11" height="8" rx="2"/><rect x="296" y="142" width="11" height="8" rx="2"/><rect x="312" y="142" width="11" height="8" rx="2"/>
+   <rect x="280" y="155" width="11" height="8" rx="2"/><rect x="296" y="155" width="11" height="8" rx="2"/><rect x="312" y="155" width="11" height="8" rx="2"/>
+  </g>
+  <rect x="280" y="170" width="18" height="10" rx="3" fill="#2a9a58"/><rect x="304" y="170" width="18" height="10" rx="3" fill="#e0401c"/>
+  <rect x="294" y="84" width="8" height="14" rx="3" fill="#c7cbd3" stroke="currentColor" stroke-width="2.5"/>
+ </g>
+ <g fill="none" stroke="#ffcf5a" stroke-width="4" stroke-linecap="round">
+  <path d="M258 108q-12 18 -2 40"/><path d="M244 98q-18 28 -3 60"/>
+  <path d="M346 92q14 16 8 40"/><path d="M360 82q20 26 10 60"/>
+ </g>
 </svg>`,
 booklet:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <ellipse cx="240" cy="222" rx="170" ry="9" fill="currentColor" opacity=".08"/>
