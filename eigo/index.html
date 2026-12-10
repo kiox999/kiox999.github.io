@@ -1208,7 +1208,7 @@ function startCase(n){
   closeSheet(); L = null;
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-quit="1" aria-label="やめる">×</button><span style="flex:1"></span></div><div class="lbody"><div class="in"><div class="intro"><span class="newtag" style="background:var(--seal)">急患 '+n.no+'番</span><div class="face">'+face(k.face,'oh')+'</div><h2>'+esc(k.who)+'</h2><small>'+esc(k.age)+'</small><p>'+esc(k.intro)+'</p><p style="font-size:14px;color:var(--mut)">問診して、カルテを書いて、診断する。<br>聞ける質問の数には限りがあります。</p></div></div></div><div class="foot"><div class="in"><button class="pb" type="button" id="cgo">診察をはじめる</button></div></div>';
-  $('cgo').onclick = function(){ SND.tap(); begin({node:n, ex:ex, xp:xpOf(n), kase:k}); L.memo = []; themeStart(); };
+  $('cgo').onclick = function(){ SND.tap(); begin({node:n, ex:ex, xp:xpOf(n), kase:k}); L.memo = []; };
 }
 function memoHtml(){
   if(!L.memo || !L.memo.length) return '';
@@ -1315,7 +1315,7 @@ function testEnd(){
 
 /* ---------- 終わったとき ---------- */
 function finishLesson(){
-  themeStop(1.2);
+  if(L.kase) setTimeout(function(){ if(L && L.kase) themeStart(); }, 900);   /* 急患を診終えたら、結果の画面でテーマ曲 */
   var perfect = L.miss === 0, stars = perfect ? 3 : L.miss <= 2 ? 2 : 1;
   var xp = L.xp; if(perfect) xp += 5; if(L.best >= 5) xp += 3;
   var sec = Math.round((Date.now() - L.t0)/1000), mm = Math.floor(sec/60), ss = ('0'+sec%60).slice(-2);
@@ -1646,7 +1646,7 @@ function rankStart(){
     }
   });
   RK = {qs:qs, i:0, ok:0, by:{1:[0,0],2:[0,0],3:[0,0],4:[0,0]}, fast:0, lock:false, t0:0, tm:0};
-  themeStart(); rankDraw();
+  rankDraw();
 }
 function rankDraw(){
   var q = RK.qs[RK.i], it = q.it;
@@ -1684,7 +1684,7 @@ function rankEnd(){
   var up = !prev || total > prev.score; if(up) S.rank.best = {score:total, r:r[1], t:Date.now()};
   S.rank.day = dstr(); S.rank.last = by;
   addXP(10); bumpStreak();
-  save(); clearInterval(RK.tm); var okN = RK.ok; RK = null; hdr(); themeStop(0.8);
+  save(); clearInterval(RK.tm); var okN = RK.ok; RK = null; hdr();
   rankReveal(total, r, by, function(){
   if(up) confetti();
   var hist = S.rank.hist.slice(-10), mx = 60;
@@ -1734,7 +1734,7 @@ function rankReveal(total, r, by, done, demo){
     $('rkrev').classList.add('flash'); tone([[70, 0, .28, 'sine', .35],[140, 0, .2, 'square', .12]]);
     if(navigator.vibrate){ try{ navigator.vibrate([40, 30, 80]); }catch(e){} }
   });
-  T(t2 + 500, function(){ $('rvlab').textContent = ''; $('rvtitle').textContent = r[2]; $('rvtitle').classList.add('on'); SND.win(); if(order.indexOf(r[1]) >= 5) confetti(); });
+  T(t2 + 500, function(){ $('rvlab').textContent = ''; $('rvtitle').textContent = r[2]; $('rvtitle').classList.add('on'); SND.win(); if(!demo) setTimeout(themeStart, 700); if(order.indexOf(r[1]) >= 5) confetti(); });
   T(t2 + 1300, function(){ var g = $('rvgo'); g.style.visibility = 'visible'; g.onclick = function(){ RV = null; done(); }; });
 }
 
@@ -1829,7 +1829,7 @@ function dkEnd(){
     + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-dkgo="1">もう一度</button><button class="pb ghost" type="button" data-dkx="1">おわる</button></div></div></div>';
   DK = null; hdr();
 }
-/* ---------- テーマ曲（急患とランク判定のあいだだけ流す）。冒頭を1回、そのあと 7.885〜51.286秒をくり返す ---------- */
+/* ---------- テーマ曲（解いている最中は流さない。ランク発表のあとと、急患の結果画面で流す）。冒頭を1回、そのあと 7.885〜51.286秒をくり返す ---------- */
 var TH = {buf:null, src:null, gain:null, want:false, A:7.885, B:51.286, vol:0.32};
 if(typeof S.bgm !== 'boolean') S.bgm = true;
 function themeStart(){
@@ -2128,7 +2128,7 @@ function me(){
         }).join('')
       + (voiceList('en').length ? '' : '<p style="color:var(--seal)">英語の声が見つかりません。Braveなら「シールド」の指紋防止をゆるめるか、端末の設定で英語の音声を追加してください。</p>')
       + '</div>' : '')
-    + '<div class="set"><b>BGM</b><p>急患とランク判定のあいだだけ流れます。</p><div class="chips"><button class="chip" type="button" data-bgm="1" aria-pressed="'+S.bgm+'">オン</button><button class="chip" type="button" data-bgm="0" aria-pressed="'+(!S.bgm)+'">オフ</button></div></div>'
+    + '<div class="set"><b>BGM</b><p>ランクの発表のあとと、急患を診終えたあとに流れます。</p><div class="chips"><button class="chip" type="button" data-bgm="1" aria-pressed="'+S.bgm+'">オン</button><button class="chip" type="button" data-bgm="0" aria-pressed="'+(!S.bgm)+'">オフ</button></div></div>'
     + '<div class="set"><b>効果音</b><div class="chips"><button class="chip" type="button" data-snd="1" aria-pressed="'+S.snd+'">オン</button><button class="chip" type="button" data-snd="0" aria-pressed="'+(!S.snd)+'">オフ</button></div></div>'
     + '<div class="set"><b>カシスとXP</b><p>工房トップで 10 XP ＝ 1 カシスに両替できます。カシスはカシオレのおかわりに使えます。</p></div>'
     + '<div class="set"><b>記録を消す</b><p>外来の進み具合・苦手リスト・連勤を消します。XPは消えません。</p><div class="chips"><button class="chip" type="button" data-reset="1" style="color:var(--seal)">消す</button></div></div>'
