@@ -1331,7 +1331,7 @@ function curTrack(){ for(var i=0;i<TRACKS.length;i++) if(TRACKS[i].id === S.rh.b
 var RH = null;
 S.rh = S.rh || {kind:'w', src:'lv', lvs:{1:true}, order:'en', shadow:false, vol:0.6};
 /* 読み上げは出だしが遅れる。実際に声が出た時刻をはかって、英語・日本語それぞれの遅れを学習し、そのぶん早めに始める */
-if([0.1, 0, -0.1].indexOf(S.rh.lat) < 0) S.rh.lat = 0;   /* 手動の微調整（秒）。+で早く */
+if(typeof S.rh.lat !== 'number' || Math.abs(S.rh.lat) > 0.4) S.rh.lat = 0;   /* 手動の微調整（秒）。+で早く */
 S.rh.auto = S.rh.auto || {en:0.35, ja:0.35};
 S.rh.bgm = S.rh.bgm || 'steady';
 /* 日本語の読み上げで音読みされやすい語の読み方（表示は漢字のまま、読み上げだけ置きかえる） */
@@ -1366,7 +1366,7 @@ function rhythmSetup(){
     + (r.src === 'lv' ? '<div class="chips">'+[1,2,3,4].map(function(v){ return rhChip('lv', v, LVC[v][1], r.lvs[v]); }).join('')+'</div>' : '')+'</div>'
     + '<div class="opt2"><b>順番</b><div class="chips">'+rhChip('order','en','英語 → 日本語',r.order==='en')+rhChip('order','ja','日本語 → 英語',r.order==='ja')+'</div></div>'
     + '<div class="opt2"><b>リピートの間</b><div class="chips">'+rhChip('shadow','0','なし',!r.shadow)+rhChip('shadow','1','1小節あける',r.shadow)+'</div></div>'
-    + '<div class="opt2"><b>読み上げのタイミング</b><div class="chips">'+[[0.1,'早め'],[0,'自動'],[-0.1,'遅め']].map(function(o){ return rhChip('lat', o[0], o[1], Math.abs(r.lat-o[0])<.01); }).join('')+'</div><p class="note" style="margin-top:4px">ふだんは自動でOK。ずれるときだけ変えてください。</p></div>'
+    + '<div class="opt2"><b>読み上げのタイミング</b><div class="chips" style="align-items:center">'+rhChip('lat','down','− 遅く',false)+'<span style="min-width:96px;text-align:center;font-weight:800">'+(Math.abs(r.lat) < .01 ? '自動' : Math.abs(r.lat).toFixed(2)+'秒 '+(r.lat > 0 ? '早く' : '遅く'))+'</span>'+rhChip('lat','up','早く ＋',false)+(Math.abs(r.lat) < .01 ? '' : rhChip('lat','zero','自動にもどす',false))+'</div><p class="note" style="margin-top:4px">ふだんは自動でOK。0.05秒きざみで、0.4秒まで動かせます。</p></div>'
     + '<div class="opt2"><b>BGM</b><div class="chips">'+TRACKS.map(function(t){ return rhChip('bgm', t.id, t.name, r.bgm === t.id); }).join('')+'</div></div>'
     + '<div class="opt2"><b>BGMの音量</b><div class="chips">'+[[0.9,'大'],[0.6,'中'],[0.3,'小'],[0,'なし']].map(function(o){ return rhChip('vol', o[0], o[1], Math.abs(r.vol-o[0])<.01); }).join('')+'</div></div>'
     + '<p class="note">'+n+'件をシャッフル再生。画面はつけたままで。5件ごとに1 XP。</p>'
@@ -1404,7 +1404,7 @@ function rhythmStart(){
   });
 }
 /* 次の拍の区切りまで待つ（読み上げの出だしの遅れ LAT だけ早めに） */
-function lead(lang){ return Math.max(0, Math.min(1.2, (S.rh.auto[lang] || 0.35) + S.rh.lat)); }
+function lead(lang){ return Math.max(-0.5, Math.min(1.2, (S.rh.auto[lang] || 0.35) + S.rh.lat)); }
 function rhWait(grid, fn, first, lang){
   clearTimeout(RH.timer);
   var tok = RH.tok, LAT = lang ? lead(lang) : 0;
@@ -1425,7 +1425,7 @@ function rhSay(text, lang, target, done){
     u.onstart = function(){
       /* 実際に声が出た時刻と拍とのずれを、次回の出だしに反映（なめらかに） */
       if(!RH || target == null) return;
-      var err = AC.currentTime - target;
+      var err = AC.currentTime - target + S.rh.lat;   /* 手動でずらした分は、自動の合わせ込みで打ち消さない */
       if(Math.abs(err) < 1.5){ S.rh.auto[lang] = Math.max(0, Math.min(1.2, (S.rh.auto[lang] || 0.35) + err * 0.6)); save(); }
       duck(true);
     };
@@ -1545,7 +1545,7 @@ $('les').addEventListener('click', function(ev){
     if(k === 'lv'){ r.lvs[v] = !r.lvs[v]; if(!r.lvs[1] && !r.lvs[2] && !r.lvs[3] && !r.lvs[4]) r.lvs[v] = true; }
     else if(k === 'shadow') r.shadow = v === '1';
     else if(k === 'vol') r.vol = +v;
-    else if(k === 'lat') r.lat = +v;
+    else if(k === 'lat') r.lat = v === 'zero' ? 0 : Math.max(-0.4, Math.min(0.4, Math.round((r.lat + (v === 'up' ? 0.05 : -0.05)) * 100) / 100));
     else if(k === 'bgm') r.bgm = v;
     else r[k] = v;
     save(); SND.tap(); rhythmSetup(); return;
