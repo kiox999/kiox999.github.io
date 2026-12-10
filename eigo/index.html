@@ -373,7 +373,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <nav class="tabs" id="tabs"><div class="in">
   <button class="tab" type="button" data-tab="learn"><span id="tiLearn"></span>外来</button>
   <button class="tab" type="button" data-tab="practice"><span id="tiPrac"></span>自主練</button>
-  <button class="tab" type="button" data-tab="dict"><span id="tiDict"></span>じしょ</button>
+  <button class="tab" type="button" data-tab="dict"><span id="tiDict"></span>辞書</button>
   <button class="tab" type="button" data-tab="me"><span id="tiMe"></span>カルテ</button>
 </div></nav>
 <div id="bsw"></div>
@@ -387,6 +387,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="data2.js"></script>
 <script src="data3.js"></script>
 <script src="data4.js"></script>
+<script src="data5.js"></script>
 <script src="data.js"></script>
 <script src="course.js"></script>
 <script>
@@ -1558,7 +1559,7 @@ $('les').addEventListener('click', function(ev){
 /* ---------- じしょ ---------- */
 function dict(){
   var lv = {1:true, 2:true, 3:true, 4:true};
-  $('view').innerHTML = '<div class="h2">じしょ</div><input class="search" id="sq" type="search" placeholder="英語・日本語でさがす（例：pain、しびれ）" aria-label="さがす"><div class="chips">'
+  $('view').innerHTML = '<div class="h2">辞書</div><input class="search" id="sq" type="search" placeholder="英語・日本語でさがす（例：pain、しびれ）" aria-label="さがす"><div class="chips">'
     + [1,2,3,4].map(function(v){ return '<button class="chip" type="button" data-lvf="'+v+'" aria-pressed="true">'+LVC[v][1]+'</button>'; }).join('') + '</div><div id="lst"></div>';
   function draw(){
     var q = $('sq').value.trim(), ql = q.toLowerCase();
