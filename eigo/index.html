@@ -1637,12 +1637,13 @@ function practice(){
     + card('rhythm', '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="#fff"/><circle cx="17.5" cy="16" r="3" fill="#fff"/></svg>', 'var(--cas)', 'リズムで聞き流し', 'BGMに乗せて聞き流す', !TTS)
     + card('drama', '<svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 012 2v5a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V7a2 2 0 012-2z" fill="#fff"/><path d="M19 9h1a2 2 0 012 2v4a2 2 0 01-2 2v2l-3-2h-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>', 'var(--l2)', '外来ドラマ', '診察のやりとりを聞き流す', !TTS)
     + card('dict', '<svg viewBox="0 0 24 24"><path d="M4 17l1-4 9-9 3 3-9 9z" fill="#fff"/><path d="M13 20h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>', 'var(--l1)', 'ディクテーション', '聞こえた英語を書きとる', !TTS)
-    + card('rocket', '<svg viewBox="0 0 24 24"><path d="M12 2c-4 4-5 9-4 15h8c1-6 0-11-4-15z" fill="#fff"/><path d="M8 13l-3 5 3-1M16 13l3 5-3-1M10.5 19l1.5 3 1.5-3" fill="#fff"/><circle cx="12" cy="9" r="2" fill="#2c5e9e"/></svg>', 'var(--l4)', 'つづりロケット', '聞こえた単語をつづって、月まで飛ぶ', false)
-    + card('ward', '<svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M2 21h20M16 9h3a1 1 0 011 1v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.5" cy="12.5" r="1.3" fill="#fff"/></svg>', 'var(--l1)', '病室パズル', '英語の手がかりで、だれがどの部屋かを推理', false)
     + card('weak', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#e0401c" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="#e0401c"/></svg>', '#fff0ec', '苦手をつぶす', weak.length ? 'まちがえたことば '+weak.length+'個から出題' : 'まちがえたことばは、まだありません', !weak.length)
     + card('listen', '<span style="color:#fff;display:grid">'+I.spk+'</span>', 'var(--mon)', 'リスニング特訓', TTS ? (seenN >= 4 ? '習ったことばを、耳だけで聞きとる' : '外来で1つ診ると使えます') : 'この端末では読み上げが使えません', !TTS || seenN < 4)
     + card('mix', I.star, '#fff4cc', 'ランダム復習', seenN >= 4 ? '習ったことば '+seenN+'個からランダム' : '外来で1つ診ると使えます', seenN < 4)
-    + card('patient', face(2,'hi'), '#dbe7f3', '患者さんのことば', '患者さんがよく使う言い方', false) + '</div>';
+    + card('patient', face(2,'hi'), '#dbe7f3', '患者さんのことば', '患者さんがよく使う言い方', false) + '</div>'
+    + '<div class="h2" style="margin-top:24px">ちょっと休憩</div><div class="cards2">'
+    + card('rocket', '<svg viewBox="0 0 24 24"><path d="M12 2c-4 4-5 9-4 15h8c1-6 0-11-4-15z" fill="#fff"/><path d="M8 13l-3 5 3-1M16 13l3 5-3-1M10.5 19l1.5 3 1.5-3" fill="#fff"/><circle cx="12" cy="9" r="2" fill="#2c5e9e"/></svg>', 'var(--l4)', 'つづりロケット', '聞こえた単語をつづって、月まで飛ぶ', false)
+    + card('ward', '<svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M2 21h20M16 9h3a1 1 0 011 1v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.5" cy="12.5" r="1.3" fill="#fff"/></svg>', 'var(--l1)', '病室パズル', '英語の手がかりで部屋割りを推理', false) + '</div>';
 }
 function startPractice(k){
   if(k === 'rhythm') return rhythmSetup();
