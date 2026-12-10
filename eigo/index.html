@@ -577,22 +577,77 @@ function mascot(mood){
    +'<path d="M44 97q-3 10 4 14" fill="none" stroke="#2f3a44" stroke-width="2.6"/><circle cx="49" cy="113" r="4" fill="#cfd8dc" stroke="#2f3a44" stroke-width="2"/>'
    +'</svg>';
 }
-/* 患者さんの顔 */
-var FACES = {1:['#f2c9a0','#d9a441'],2:['#8d5a3b','#2b1d14'],3:['#f3d1b6','#c9c9c9'],4:['#e6b48c','#5a3420'],5:['#f6d5bd','#b5562c'],6:['#c98e63','#1f1f1f'],0:['#f3d1b6','#6d4c41']};
+/* 患者さんとご家族の似顔絵。n：1 エマ / 2 リアム / 3 ジョージ / 4 ソフィア / 5 メアリー / 6 ノア / 7 リンダ / 8 アヴァの母 / 0 そのほか */
+var FACES = {
+  0:{skin:'#f3d1b6', hair:'#6d4c41', top:'#8fb3d9'},
+  1:{skin:'#f8dcc4', hair:'#e2b04a', top:'#2a9d8f'},
+  2:{skin:'#8a5a3c', hair:'#231815', top:'#5a8f3c'},
+  3:{skin:'#f1cfb2', hair:'#b9bcc0', top:'#8a6a4f'},
+  4:{skin:'#dfa97c', hair:'#3b2418', top:'#d1495b'},
+  5:{skin:'#f6d7c0', hair:'#a8502a', top:'#7b5ea7'},
+  6:{skin:'#c58c62', hair:'#1c1c1e', top:'#f4f4f0'},
+  7:{skin:'#f4d6c0', hair:'#d9dbe0', top:'#b79ad8'},
+  8:{skin:'#eec39a', hair:'#22201f', top:'#e9b949'}
+};
 function face(n, mood){
-  var f = FACES[n] || FACES[0];
-  var m = mood === 'oh' ? '<path d="M50 84q10-8 20 0" stroke="#4a2c1d" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
-        : mood === 'yay' ? '<path d="M47 76q13 14 26 0z" fill="#b3261e" stroke="#4a2c1d" stroke-width="3" stroke-linejoin="round"/>'
-        : '<path d="M51 79q9 5 18 0" stroke="#4a2c1d" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
-  var hair = n === 3 ? '<path d="M28 52q4-28 32-28t32 28q-6-8-10-10q-10 4-22 4t-22-4q-4 2-10 10z" fill="'+f[1]+'"/>'
-           : (n === 5 || n === 4 || n === 1) ? '<path d="M24 66q-2-44 36-44t36 44q-2-22-10-26q-12 8-26 8t-26-8q-8 4-10 26z" fill="'+f[1]+'"/><path d="M26 62q-4 30 8 40M94 62q4 30-8 40" stroke="'+f[1]+'" stroke-width="10" fill="none" stroke-linecap="round"/>'
-           : '<path d="M26 58q0-36 34-36t34 36q-8-14-18-16q-8 6-16 6t-16-6q-10 2-18 16z" fill="'+f[1]+'"/>';
-  return '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M18 120q4-26 42-26t42 26z" fill="#8fb3d9" stroke="#1b1b1f" stroke-width="2.4"/><path d="M42 98l18 10 18-10" fill="none" stroke="#1b1b1f" stroke-width="2"/><path d="M50 92h20v6H50z" fill="'+f[0]+'"/>'
-    + '<ellipse cx="60" cy="62" rx="32" ry="36" fill="'+f[0]+'" stroke="#1b1b1f" stroke-width="2.4"/>' + hair
-    + '<circle cx="48" cy="63" r="4" fill="#2a1d14"/><circle cx="72" cy="63" r="4" fill="#2a1d14"/>'
-    + (mood === 'oh' ? '<path d="M40 53l10 3M80 53l-10 3" stroke="#2a1d14" stroke-width="2.6" stroke-linecap="round"/><path d="M86 48q4 8 0 12q-4-4 0-12z" fill="#7cc7ff"/>' : '')
-    + (mood === 'yay' ? '<circle cx="40" cy="74" r="5" fill="#ff8a80" opacity=".5"/><circle cx="80" cy="74" r="5" fill="#ff8a80" opacity=".5"/>' : '')
-    + m + '</svg>';
+  var f = FACES[n] || FACES[0], K = '#1b1b1f', sk = f.skin, hr = f.hair;
+  function circ(list, r){ return list.map(function(p){ return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(p[2] || r)+'" fill="'+hr+'"/>'; }).join(''); }
+  var back = '', front = '', extra = '', cloth = '';
+  if(n === 1){
+    back = '<path d="M27 56q-8 34 2 52q12 8 20-2h22q8 10 20 2q10-18 2-52q-3-32-33-32T27 56z" fill="'+hr+'" stroke="'+K+'" stroke-width="2.4" stroke-linejoin="round"/>';
+    front = '<path d="M30 55q1-28 30-28t30 28q-9-13-21-16q-15 12-39 16z" fill="'+hr+'"/>';
+    extra = '<g fill="#c98a5e" opacity=".7"><circle cx="43" cy="68" r="1"/><circle cx="47" cy="70" r="1"/><circle cx="73" cy="70" r="1"/><circle cx="77" cy="68" r="1"/></g>';
+    cloth = '<path d="M48 97q12 12 24 0" fill="none" stroke="'+K+'" stroke-width="2"/><path d="M54 103v10M66 103v10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>';
+  } else if(n === 2){
+    front = circ([[36,40],[45,31],[57,27],[69,28],[80,33],[87,43],[31,51,8],[90,53,8]], 10.5);
+    cloth = '<path d="M46 97q14 9 28 0" fill="none" stroke="'+K+'" stroke-width="2"/>';
+  } else if(n === 3){
+    front = '<path d="M29 58q-4-14 5-24q1 12 4 18zM91 58q4-14-5-24q-1 12-4 18z" fill="'+hr+'" stroke="'+K+'" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<path d="M48 76q6-6 12-2q6-4 12 2q-6 5-12 2q-6 3-12-2z" fill="'+hr+'" stroke="'+K+'" stroke-width="1.4" stroke-linejoin="round"/>';
+    extra = '<path d="M41 44q6-3 11 0M68 44q5-3 11 0" stroke="#9a9da2" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M42 41q18-6 36 0" stroke="#d9b596" stroke-width="1.4" fill="none" opacity=".8"/>';
+    cloth = '<path d="M50 96l10 14 10-14" fill="#fff" stroke="'+K+'" stroke-width="2" stroke-linejoin="round"/><path d="M60 110v10" stroke="'+K+'" stroke-width="2"/>';
+  } else if(n === 4){
+    back = '<circle cx="60" cy="20" r="11" fill="'+hr+'" stroke="'+K+'" stroke-width="2.4"/>';
+    front = '<path d="M30 55q0-28 30-28t30 28q-8-15-30-17q-22 2-30 17z" fill="'+hr+'"/>';
+    extra = '<circle cx="29" cy="70" r="2.6" fill="#f2c14e" stroke="'+K+'" stroke-width="1"/><circle cx="91" cy="70" r="2.6" fill="#f2c14e" stroke="'+K+'" stroke-width="1"/>';
+    cloth = '<path d="M46 97q14 14 28 0" fill="'+sk+'" stroke="'+K+'" stroke-width="2"/>';
+  } else if(n === 5){
+    back = '<path d="M27 52q-4 26 4 38h58q8-12 4-38q-3-26-33-26T27 52z" fill="'+hr+'" stroke="'+K+'" stroke-width="2.4" stroke-linejoin="round"/>';
+    front = '<path d="M30 54q3-26 30-26t30 26q-6-9-14-12q-18 12-46 12z" fill="'+hr+'"/>';
+    cloth = '<path d="M50 96l10 12 10-12" fill="#fff" stroke="'+K+'" stroke-width="2" stroke-linejoin="round"/>';
+  } else if(n === 6){
+    front = '<path d="M29 54q0-28 31-28t31 28q-4-11-12-15q-20 8-38 3q-7 3-12 12z" fill="'+hr+'"/>';
+    extra = '<path d="M35 70q5 22 25 23t25-23q-6 12-25 12T35 70z" fill="'+hr+'" opacity=".18"/>';
+    cloth = '<path d="M44 96l16 8 16-8l4 8l-20 6l-20-6z" fill="#fff" stroke="'+K+'" stroke-width="2" stroke-linejoin="round"/><path d="M57 104h6l2 16h-10z" fill="#27447a" stroke="'+K+'" stroke-width="1.6" stroke-linejoin="round"/>';
+  } else if(n === 7){
+    front = circ([[35,42],[44,33],[55,28],[66,28],[77,33],[86,42],[30,53],[91,54],[29,64,7],[92,65,7]], 9);
+    extra = '<g fill="none" stroke="'+K+'" stroke-width="2"><circle cx="48" cy="60" r="8.5" fill="#fff" fill-opacity=".25"/><circle cx="72" cy="60" r="8.5" fill="#fff" fill-opacity=".25"/><path d="M56.5 60h7M39.5 59l-8-3M80.5 59l8-3"/></g>';
+    cloth = '<path d="M46 99q14 10 28 0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/>';
+  } else if(n === 8){
+    back = '<path d="M84 34q24 6 20 44q-3 14-12 18q6-24-8-42z" fill="'+hr+'" stroke="'+K+'" stroke-width="2.4" stroke-linejoin="round"/>';
+    front = '<path d="M30 55q0-28 30-28t30 28q-6-12-16-15q-16 9-44 15z" fill="'+hr+'"/><circle cx="86" cy="36" r="3.4" fill="#e0401c" stroke="'+K+'" stroke-width="1.2"/>';
+    cloth = '<path d="M46 97q14 12 28 0" fill="none" stroke="'+K+'" stroke-width="2"/>';
+  } else {
+    front = '<path d="M29 55q0-29 31-29t31 29q-8-12-18-14q-10 5-26 5q-12 2-18 9z" fill="'+hr+'"/>';
+    cloth = '<path d="M46 97l14 10 14-10" fill="none" stroke="'+K+'" stroke-width="2"/>';
+  }
+  var happy = mood === 'yay', worry = mood === 'oh';
+  var eyes = '<ellipse cx="48" cy="60" rx="3.7" ry="4.8" fill="#2a1d14"/><ellipse cx="72" cy="60" rx="3.7" ry="4.8" fill="#2a1d14"/><circle cx="49.4" cy="58" r="1.4" fill="#fff"/><circle cx="73.4" cy="58" r="1.4" fill="#fff"/>';
+  var brow = n === 3 ? '' : worry ? '<path d="M41 50l10-3M79 50l-10-3" stroke="#2a1d14" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>' : '<path d="M42 49q5-3 10-1M68 48q5-2 10 1" stroke="#2a1d14" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".55"/>';
+  var mouth = worry ? '<path d="M52 79q8-6 16 0" stroke="#5a2c1d" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : happy ? '<path d="M50 73q10 13 20 0z" fill="#b3261e" stroke="#5a2c1d" stroke-width="2.6" stroke-linejoin="round"/>'
+    : '<path d="M52 75q8 6 16 0" stroke="#5a2c1d" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  if(n === 3) mouth = worry ? '<path d="M54 82q6-3 12 0" stroke="#5a2c1d" stroke-width="2.6" fill="none" stroke-linecap="round"/>' : happy ? '<path d="M52 80q8 9 16 0z" fill="#b3261e" stroke="#5a2c1d" stroke-width="2.4" stroke-linejoin="round"/>' : '<path d="M54 81q6 4 12 0" stroke="#5a2c1d" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 120 120" aria-hidden="true">' + back
+    + '<path d="M14 122q3-27 46-27t46 27z" fill="'+f.top+'" stroke="'+K+'" stroke-width="2.4" stroke-linejoin="round"/>'
+    + '<path d="M51 84h18v13q-9 6-18 0z" fill="'+sk+'" stroke="'+K+'" stroke-width="2.4" stroke-linejoin="round"/>' + cloth
+    + '<circle cx="30" cy="61" r="5.5" fill="'+sk+'" stroke="'+K+'" stroke-width="2.4"/><circle cx="90" cy="61" r="5.5" fill="'+sk+'" stroke="'+K+'" stroke-width="2.4"/>'
+    + '<path d="M30 56q0-29 30-29t30 29q0 34-30 34T30 56z" fill="'+sk+'" stroke="'+K+'" stroke-width="2.4"/>'
+    + front
+    + '<circle cx="40" cy="70" r="5.5" fill="#ff8a80" opacity="'+(happy ? '.5' : '.28')+'"/><circle cx="80" cy="70" r="5.5" fill="#ff8a80" opacity="'+(happy ? '.5' : '.28')+'"/>'
+    + brow + eyes + '<path d="M58 67q2 2.4 4 0" stroke="#5a2c1d" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".6"/>' + mouth + extra
+    + (worry ? '<path d="M92 40q5 9 0 13q-5-4 0-13z" fill="#7cc7ff" stroke="'+K+'" stroke-width="1.2"/>' : '')
+    + '</svg>';
 }
 
 /* ---------- 効果音（モニターの音） ---------- */
@@ -1914,7 +1969,7 @@ function staffRoll(ach, demo){
     + sec('CAST', ['研修医　カシスくん'])
     + '<div class="edsec"><small>急患のみなさん</small><div class="edfaces">'+pts.map(function(k){ return '<div><i>'+face(k.face,'yay')+'</i><span>'+esc(k.who)+'</span></div>'; }).join('')+'</div></div>'
     + sec('外来ドラマ', ['医師　サトウ・タナカ・モリ', '看護師　キムラ・ヤマダ', '受付　ナカムラ　　薬剤師　オガワ', '患者さんとご家族のみなさん'])
-    + sec('STAFF', ['企画・監修　カシオレ侍', 'プログラム・イラスト・台本　Claude'])
+    + sec('STAFF', ['企画・制作　カシオレ侍'])
     + sec('MUSIC', ['「How Are You Feeling Today?」', 'BGM1〜4（リズムで聞き流し）', 'Suno で作成'])
     + sec('VOICE', ['お使いの端末の読み上げ音声'])
     + sec('教材', ['単語 '+ALL.filter(function(x){ return x.t === 'w'; }).length.toLocaleString('ja-JP')+'語', 'フレーズ '+ALL.filter(function(x){ return x.t === 'p'; }).length+'文', 'ドラマ '+DRAMA.length+'話'])

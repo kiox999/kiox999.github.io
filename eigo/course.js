@@ -281,7 +281,7 @@ window.EIGO_COURSE = (function () {
         ['You can take them out yourself tonight.', false, '今夜抜いたら、傷が開いてしまいます。'],
         ['You must stay in Japan for a month.', false, '帰国先で抜糸できます。']] }
     ] },
-    stroke: { who: 'リンダさん', age: '様子がおかしい夫ロバートさん（68歳）の妻', face: 3, intro: '観光中の夫の様子がおかしいと、奥さんが駆け込んできました。',
+    stroke: { who: 'リンダさん', age: '様子がおかしい夫ロバートさん（68歳）の妻', face: 7, intro: '観光中の夫の様子がおかしいと、奥さんが駆け込んできました。',
       end: '頭部CTで出血はなく、脳梗塞として血栓溶解療法を始めました。発症時刻がわかっていたのが決め手でした。', steps: [
       { t: 'hear', en: 'My husband suddenly couldn\'t move his right arm, and his speech is slurred.', q: 'リンダさんは何と言った？', o: [
         ['夫が急に右腕を動かせなくなり、ろれつが回らない', true], ['夫が急に右脚を痛がり、歩けない', false], ['夫が急に胸を痛がり、話せない', false]] },
@@ -308,7 +308,7 @@ window.EIGO_COURSE = (function () {
         ['He will be completely fine. I guarantee it.', false, '保証はできません。'],
         ['It\'s too late. There is nothing to do.', false, '発症から50分。治療に間に合います。']] }
     ] },
-    child: { who: 'アヴァちゃんのお母さん', age: '1歳の娘がけいれんした', face: 5, intro: 'ぐったりした1歳の女の子を抱いて、お母さんが来ました。',
+    child: { who: 'アヴァちゃんのお母さん', age: '1歳の娘がけいれんした', face: 8, intro: 'ぐったりした1歳の女の子を抱いて、お母さんが来ました。',
       end: '熱性けいれんでした。しばらく様子をみて、目が覚めて水分がとれたので帰宅です。', steps: [
       { t: 'hear', en: 'She suddenly went stiff and started shaking all over.', q: 'お母さんは何と言った？', o: [
         ['急に体がかたくなり、全身がふるえだした', true], ['急に泣きだして、止まらなくなった', false], ['急に吐いて、ぐったりした', false]] },
