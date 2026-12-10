@@ -1552,18 +1552,32 @@ function rankIntro(){
   var b = S.rank && S.rank.best;
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
   $('les').innerHTML = '<div class="welcome"><div class="in"><div class="sign">英語力ランク判定</div><div class="mas">'+mascot('yay')+'</div>'
-    + '<h1>いまの実力は？</h1><p>初級から専門まで20問。1問'+RK_SEC+'秒。<br>むずかしい問題ほど点が高く、速いとボーナス。</p>'
+    + '<h1>いまの実力は？</h1><p>20問・1問'+RK_SEC+'秒。速いとボーナス。<br>'+(S.rank && S.rank.last ? '前回の結果に合わせて、出題の範囲が変わります。' : '初回は、初級から専門まで5問ずつ。')+'</p>'
+    + (S.rank && S.rank.last ? '<p style="font-size:14px">今回の配分：'+(function(){ var pl = rankPlan(); return [1,2,3,4].map(function(lv){ return LVC[lv][1]+' '+pl[lv]+'問'; }).join('・'); })()+'</p>' : '')
     + (b ? '<p style="font-size:14px">これまでの最高：<b>'+b.r+'</b>（'+b.score+'点）</p>' : '')
     + '<div style="display:grid;gap:10px;width:100%;margin-top:8px"><button class="pb" type="button" data-rk="go">はじめる</button><button class="pb ghost" type="button" data-rk="x">やめる</button></div></div></div>';
 }
+/* 前回のレベル別の正解率から、出題の配分を決める。できたレベルは確認の2問だけにして、境目のレベルを厚くする */
+function rankPlan(){
+  var last = S.rank && S.rank.last, n = {1:5, 2:5, 3:5, 4:5};
+  if(!last) return n;
+  var A = 0.5; [1,2,3,4].forEach(function(lv){ var x = last[lv]; A += x && x[1] ? x[0] / x[1] : 0; });   /* 実力のめやす（0.5〜4.5） */
+  var w = {}, sum = 0; [1,2,3,4].forEach(function(lv){ w[lv] = Math.exp(-Math.pow(lv - A, 2) / 1.2); sum += w[lv]; });
+  var left = 12, fr = [];
+  [1,2,3,4].forEach(function(lv){ var x = w[lv] / sum * 12; n[lv] = 2 + Math.floor(x); left -= Math.floor(x); fr.push([x - Math.floor(x), lv]); });
+  fr.sort(function(a, b){ return b[0] - a[0]; }).slice(0, left).forEach(function(f){ n[f[1]]++; });
+  return n;
+}
 function rankStart(){
-  var qs = [];
+  var qs = [], plan = rankPlan(), KINDS = ['en2ja','ja2en','hear','en2ja','phrase','ja2en','hear','en2ja','phrase','en2ja','hear','ja2en','en2ja','hear'];
   [1,2,3,4].forEach(function(lv){
     var ws = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'w' && x.ja.length <= 16 && !/^[-〜]|-$/.test(x.en); })), ps = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'p' && x.ja.length <= 34; }));
-    var kinds = ['en2ja','ja2en','hear','en2ja', ps.length ? 'phrase' : 'ja2en'];
-    kinds.forEach(function(k, i){ var it = k === 'phrase' ? ps[0] : ws[i]; if(it) qs.push({it:it, k:k, lv:lv}); });
+    for(var i = 0; i < plan[lv]; i++){
+      var k = KINDS[i % KINDS.length]; if(k === 'phrase' && !ps.length) k = 'ja2en';
+      var it = k === 'phrase' ? ps.pop() : ws.pop(); if(it) qs.push({it:it, k:k, lv:lv});
+    }
   });
-  RK = {qs:qs, i:0, score:0, ok:0, by:{1:0,2:0,3:0,4:0}, bonus:0, lock:false, t0:0, tm:0};
+  RK = {qs:qs, i:0, ok:0, by:{1:[0,0],2:[0,0],3:[0,0],4:[0,0]}, fast:0, lock:false, t0:0, tm:0};
   rankDraw();
 }
 function rankDraw(){
@@ -1573,7 +1587,7 @@ function rankDraw(){
   var head = q.k === 'hear' ? '<div class="rkq">'+spkBtn(it.en)+'<span style="color:var(--mut);font-size:16px">聞こえた言葉の意味は？</span></div>'
     : q.k === 'ja2en' ? '<div class="rkq">'+esc(it.ja)+'</div>' : '<div class="rkq en">'+esc(it.en)+'</div>';
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-rk="x" aria-label="やめる">×</button><div class="rkbar"><i id="rkt"></i></div><b style="font:800 14px Inter,sans-serif;min-width:48px;text-align:right">'+(RK.i+1)+'/'+RK.qs.length+'</b></div>'
-    + '<div class="lbody"><div class="in"><span class="newtag" style="background:'+LVC[q.lv][0]+'">'+LVC[q.lv][1]+'・'+q.lv+'点</span>'+head
+    + '<div class="lbody"><div class="in"><span class="newtag" style="background:'+LVC[q.lv][0]+'">'+LVC[q.lv][1]+'</span>'+head
     + '<div class="opts">'+q.os.map(function(o, k){ return '<button class="opt'+(jaOpts ? '' : ' en')+'" type="button" data-rka="'+k+'">'+esc(jaOpts ? o.ja : o.en)+'</button>'; }).join('')+'</div></div></div>';
   RK.lock = false; RK.t0 = Date.now();
   if(q.k === 'hear') setTimeout(function(){ if(RK && RK.qs[RK.i] === q) speak(it.en); }, 250);
@@ -1588,22 +1602,25 @@ function rankAnswer(k){
   if(!RK || RK.lock) return; RK.lock = true; clearInterval(RK.tm);
   var q = RK.qs[RK.i], ok = k >= 0 && q.os[k] === q.it, sec = (Date.now() - RK.t0) / 1000;
   [].forEach.call(document.querySelectorAll('[data-rka]'), function(b){ b.disabled = true; var o = q.os[+b.dataset.rka]; if(o === q.it) b.classList.add('right'); else if(+b.dataset.rka === k) b.classList.add('wrong'); });
-  if(ok){ SND.ok(); RK.ok++; RK.by[q.lv]++; RK.score += q.lv; if(sec < 4) RK.bonus += 0.5; } else { SND.ng(); seen(q.it, false); }
+  RK.by[q.lv][1]++;
+  if(ok){ SND.ok(); RK.ok++; RK.by[q.lv][0]++; if(sec < 4) RK.fast++; } else { SND.ng(); seen(q.it, false); }
   setTimeout(function(){ if(!RK) return; RK.i++; if(RK.i < RK.qs.length) rankDraw(); else rankEnd(); }, ok ? 450 : 1000);
 }
 function rankEnd(){
-  var total = Math.round(RK.score + RK.bonus), r = rankOf(total), by = RK.by, n = RK.qs.length;
+  /* 点数：レベルごとの正解率 ×12.5 の合計（50点満点）＋ 速さボーナス（最大10点）。配分が変わっても同じ物差しで比べられる */
+  var by = RK.by, n = RK.qs.length, base = 0; [1,2,3,4].forEach(function(lv){ base += by[lv][1] ? by[lv][0] / by[lv][1] * 12.5 : 0; });
+  var bonus = Math.round(RK.fast / n * 10), total = Math.round(base) + bonus, r = rankOf(total);
   S.rank = S.rank || {hist:[]};
   var prev = S.rank.best, first = S.rank.day !== dstr();
   S.rank.hist.push({t:Date.now(), score:total, r:r[1]}); if(S.rank.hist.length > 30) S.rank.hist.shift();
   var up = !prev || total > prev.score; if(up) S.rank.best = {score:total, r:r[1], t:Date.now()};
-  S.rank.day = dstr();
+  S.rank.day = dstr(); S.rank.last = by;
   if(first){ addXP(10); bumpStreak(); }
   save(); SND.win(); if(up) confetti();
   var hist = S.rank.hist.slice(-10), mx = 60;
   $('les').innerHTML = '<div class="done"><div class="in"><div class="rkstamp">'+r[1]+'</div><h2>'+esc(r[2])+'</h2>'
-    + '<p style="margin:0;color:var(--mut)">'+total+'点（正解 '+RK.ok+'/'+n+'・速さボーナス +'+Math.round(RK.bonus)+'）'+(up && prev ? '<br><b style="color:var(--seal)">自己ベスト更新！</b>' : prev ? '<br>最高は '+prev.r+'（'+prev.score+'点）' : '')+'</p>'
-    + '<div class="chart"><dl>'+[1,2,3,4].map(function(lv){ return '<dt>'+LVC[lv][1]+'</dt><dd>'+by[lv]+' / 5</dd>'; }).join('')+'</dl></div>'
+    + '<p style="margin:0;color:var(--mut)">'+total+'点（正解 '+RK.ok+'/'+n+'・速さボーナス +'+bonus+'）'+(up && prev ? '<br><b style="color:var(--seal)">自己ベスト更新！</b>' : prev ? '<br>最高は '+prev.r+'（'+prev.score+'点）' : '')+'</p>'
+    + '<div class="chart"><dl>'+[1,2,3,4].map(function(lv){ return '<dt>'+LVC[lv][1]+'</dt><dd>'+by[lv][0]+' / '+by[lv][1]+'</dd>'; }).join('')+'</dl></div>'
     + (hist.length > 1 ? '<div class="rkhist">'+hist.map(function(h){ return '<i style="height:'+Math.max(6, Math.round(h.score / mx * 100))+'%" title="'+h.r+'"><b>'+h.r+'</b></i>'; }).join('')+'</div><p class="note" style="margin:0">これまでの判定（新しいほど右）</p>' : '')
     + (first ? '<p class="note" style="margin:0">今日の初回ボーナス +10 XP</p>' : '')
     + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-rk="go">もう一度</button><button class="pb ghost" type="button" data-rk="x">おわる</button></div></div></div>';
@@ -1905,7 +1922,7 @@ function mergeEigo(b, l, c){
   /* ランク判定：最高点は高いほう、履歴は時刻で合わせる */
   var lr = ls.rank, cr = cs.rank;
   if(lr || cr){ lr = lr || {hist:[]}; cr = cr || {hist:[]}; var hm = {}; (lr.hist||[]).concat(cr.hist||[]).forEach(function(h){ hm[h.t] = h; });
-    o.rank = {hist:Object.keys(hm).sort().map(function(k){ return hm[k]; }).slice(-30), best:(cr.best && (!lr.best || cr.best.score > lr.best.score)) ? cr.best : lr.best, day:dnum(cr.day||'') > dnum(lr.day||'') ? cr.day : lr.day}; }
+    o.rank = {hist:Object.keys(hm).sort().map(function(k){ return hm[k]; }).slice(-30), best:(cr.best && (!lr.best || cr.best.score > lr.best.score)) ? cr.best : lr.best, last:lr.last || cr.last, day:dnum(cr.day||'') > dnum(lr.day||'') ? cr.day : lr.day}; }
   var pl = ls.placed && ls.placed.lv || 0, pc = cs.placed && cs.placed.lv || 0;
   o.placed = (ls.placed || cs.placed) ? (pc > pl ? cs.placed : (ls.placed || cs.placed)) : null;
   if(ls.rh && cs.rh && cs.rh.auto && !ls.rh.auto) o.rh.auto = cs.rh.auto;
