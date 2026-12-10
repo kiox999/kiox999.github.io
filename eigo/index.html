@@ -2253,7 +2253,7 @@ function rbStart(){
     AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume();
     if(RB.buf) return rbPlay();
     if(RB.loading) return; RB.loading = true;
-    fetch('bgm-rocket.m4a').then(function(r){ return r.arrayBuffer(); }).then(function(b){ AC.decodeAudioData(b, function(buf){ RB.buf = buf; RB.loading = false; rbPlay(); }, function(){ RB.loading = false; }); }).catch(function(){ RB.loading = false; });
+    fetch('bgm-rocket.m4a?v=2').then(function(r){ return r.arrayBuffer(); }).then(function(b){ AC.decodeAudioData(b, function(buf){ RB.buf = buf; RB.loading = false; rbPlay(); }, function(){ RB.loading = false; }); }).catch(function(){ RB.loading = false; });
   }catch(e){}
 }
 function rbStop(){
