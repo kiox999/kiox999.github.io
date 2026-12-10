@@ -4,12 +4,13 @@ const CATS = [
   { key:'p', items:[['Emma','エマ'],['Liam','リアム'],['George','ジョージ'],['Sophia','ソフィア'],['Mary','メアリー']] },
   { key:'s', items:[['a fever','fever','熱','熱のある','熱がある','熱はない'],['a cough','cough','せき','せきのある','せきがある','せきはない'],['a rash','rash','発疹','発疹のある','発疹がある','発疹はない'],['a headache','headache','頭痛','頭痛のある','頭痛がある','頭痛はない'],['nausea','nausea','吐き気','吐き気のある','吐き気がある','吐き気はない']] },
   { key:'t', items:[['an X-ray','X-ray','レントゲン'],['a blood test','blood test','血液検査'],['an IV drip','IV drip','点滴'],['stitches','stitches','縫合'],['an inhaler','inhaler','吸入器']] },
-  { key:'a', items:[['eggs','eggs','卵'],['peanuts','peanuts','ピーナッツ'],['shellfish','shellfish','甲殻類'],['latex','latex','ラテックス'],['penicillin','penicillin','ペニシリン']] }
+  { key:'a', items:[['eggs','eggs','卵'],['peanuts','peanuts','ピーナッツ'],['shellfish','shellfish','甲殻類'],['latex','latex','ラテックス'],['penicillin','penicillin','ペニシリン']] },
+  { key:'d', items:[['Dr. Sato','Dr. Sato','佐藤先生'],['Dr. Kim','Dr. Kim','キム先生'],['Dr. Lee','Dr. Lee','リー先生'],['Dr. Mori','Dr. Mori','森先生'],['Dr. Abe','Dr. Abe','阿部先生']] }
 ];
-const np = (c,k) => c===0 ? CATS[0].items[k][0] : c===1 ? 'the patient with '+CATS[1].items[k][0] : c===2 ? 'the patient who needs '+CATS[2].items[k][0] : 'the patient who is allergic to '+CATS[3].items[k][0];
-const vp = (c,k,neg) => c===1 ? (neg?'does not have ':'has ')+CATS[1].items[k][0] : c===2 ? (neg?'does not need ':'needs ')+CATS[2].items[k][0] : (neg?'is not allergic to ':'is allergic to ')+CATS[3].items[k][0];
-const npj = (c,k) => c===0 ? CATS[0].items[k][1]+'さん' : c===1 ? CATS[1].items[k][3]+'患者さん' : c===2 ? CATS[2].items[k][2]+'が必要な患者さん' : CATS[3].items[k][2]+'アレルギーの患者さん';
-const vpj = (c,k,neg) => c===1 ? (neg?CATS[1].items[k][5]:CATS[1].items[k][4]) : c===2 ? CATS[2].items[k][2]+(neg?'は必要ない':'が必要') : CATS[3].items[k][2]+(neg?'アレルギーではない':'アレルギー');
+const np = (c,k) => c===0 ? CATS[0].items[k][0] : c===1 ? 'the patient with '+CATS[1].items[k][0] : c===2 ? 'the patient who needs '+CATS[2].items[k][0] : c===3 ? 'the patient who is allergic to '+CATS[3].items[k][0] : CATS[4].items[k][0]+"'s patient";
+const vp = (c,k,neg) => c===1 ? (neg?'does not have ':'has ')+CATS[1].items[k][0] : c===2 ? (neg?'does not need ':'needs ')+CATS[2].items[k][0] : c===3 ? (neg?'is not allergic to ':'is allergic to ')+CATS[3].items[k][0] : (neg?'is not seeing ':'is seeing ')+CATS[4].items[k][0];
+const npj = (c,k) => c===0 ? CATS[0].items[k][1]+'さん' : c===1 ? CATS[1].items[k][3]+'患者さん' : c===2 ? CATS[2].items[k][2]+'が必要な患者さん' : c===3 ? CATS[3].items[k][2]+'アレルギーの患者さん' : CATS[4].items[k][2]+'の患者さん';
+const vpj = (c,k,neg) => c===1 ? (neg?CATS[1].items[k][5]:CATS[1].items[k][4]) : c===2 ? CATS[2].items[k][2]+(neg?'は必要ない':'が必要') : c===3 ? CATS[3].items[k][2]+(neg?'アレルギーではない':'アレルギー') : CATS[4].items[k][2]+(neg?'の担当ではない':'が担当');
 const cap = s => s[0].toUpperCase()+s.slice(1);
 // 手がかり： {t, a:[c,k], b:[c,k], c:[c,k], r, r2}
 function text(q){

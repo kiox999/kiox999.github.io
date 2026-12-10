@@ -561,7 +561,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="drama.js"></script>
 <script src="drama2.js"></script>
 <script src="course.js"></script>
-<script src="ward.js?v=2"></script>
+<script src="ward.js?v=3"></script>
 <script>
 (function(){
 'use strict';
@@ -2285,11 +2285,11 @@ function mrEnd(moon){
     if(k < 1){ requestAnimationFrame(up); return; }
     tr.children[reach].classList.add('peak'); $('mrLate').classList.add('in'); SND.win(); if(rec || moon) confetti(); })(t0);
 }
-/* ---------- 病室パズル：英語の手がかりを読んで、だれがどの部屋かを当てる。時間制限なし。全10問、最後は難問 ---------- */
+/* ---------- 病室パズル：英語の手がかりを読んで、だれがどの部屋かを当てる。時間制限なし。後半ほど難しく、最後は難問 ---------- */
 var WD = null, WARD = window.EIGO_WARD;
-var WD_ROW = {p:'患者', s:'症状', t:'必要', a:'アレルギー'};
+var WD_ROW = {p:'患者', s:'症状', t:'必要', a:'アレルギー', d:'担当'};
 if(!S.ward) S.ward = {st:{}, save:null};
-if(S.ward.ver !== WARD.v){ S.ward.save = null; S.ward.ver = WARD.v; }   /* 問題を入れかえたら、解きかけは捨てる */
+if(S.ward.ver !== WARD.v){ S.ward.save = null; for(var wk in S.ward.st) if(+wk >= 9) delete S.ward.st[wk]; S.ward.ver = WARD.v; }   /* 問題を入れかえたら、解きかけは捨てる */
 function wdOpenOk(i){ return i === 0 || S.ward.st[i-1]; }
 function wdStars(n){ return '<span class="wdst">'+[1,2,3].map(function(k){ return '<i class="'+(k <= n ? 'on' : '')+'">★</i>'; }).join('')+'</span>'; }
 function wdIntro(){
@@ -2299,7 +2299,7 @@ function wdIntro(){
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-wdx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('hi')+'</div><div><h2>病室パズル</h2><p class="note">英語の手がかりから、だれがどの部屋かを当てよう。</p></div></div>'
     + '<div class="wdsel">'+WARD.stages.map(function(p, i){ var st = S.ward.st[i], ok = wdOpenOk(i), sv = S.ward.save && S.ward.save.i === i;
-        return '<button type="button" class="'+(i === last ? 'fin' : '')+(st ? ' done' : '')+'" data-wds="'+i+'"'+(ok ? '' : ' disabled')+'><b>'+(i === last ? '最終' : i + 1)+'</b><small>'+p.n+'部屋'+(sv && !st ? '・途中' : '')+'</small>'+(st ? wdStars(st) : '')+'</button>'; }).join('')+'</div>'
+        return '<button type="button" class="'+(i === last ? 'fin' : '')+(st ? ' done' : '')+'" data-wds="'+i+'"'+(ok ? '' : ' disabled')+'><b>'+(i === last ? '最終' : i + 1)+'</b><small>'+(sv && !st ? '途中' : p.n+'×'+p.c)+'</small>'+(st ? wdStars(st) : '')+'</button>'; }).join('')+'</div>'
     + '<p class="note">時間は無制限。途中でやめても、続きから再開できます。</p>'
     + '<div class="opt2"><b>BGM</b><div class="chips"><button class="chip" type="button" data-wdbgm="1" aria-pressed="'+S.pbgm+'">オン</button><button class="chip" type="button" data-wdbgm="0" aria-pressed="'+(!S.pbgm)+'">オフ</button></div></div></div></div>';
 }
