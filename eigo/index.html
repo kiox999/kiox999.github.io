@@ -642,6 +642,7 @@ function speak(text, slow){
     var u = new SpeechSynthesisUtterance(String(text).replace(/\bDr\./g,'Doctor').replace(/\bb\.i\.d\./g,'B I D').replace(/\bt\.i\.d\./g,'T I D').replace(/\bq\.i\.d\./g,'Q I D').replace(/\bs\/p\b/g,'S P').replace(/\br\/o\b/g,'R O').replace(/\bc\/o\b/g,'C O'));
     u.lang = voice ? voice.lang : 'en-US'; if(voice) u.voice = voice;
     u.rate = slow ? Math.max(0.5, S.rate - 0.35) : S.rate;
+    u.onstart = function(){ themeDuck(true); }; u.onend = u.onerror = function(){ themeDuck(false); };
     speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -790,6 +791,7 @@ $('view').addEventListener('click', function(e){
   if((t = e.target.closest('[data-prac]'))){ startPractice(t.dataset.prac); return; }
   if((t = e.target.closest('[data-goal]'))){ S.goal = +t.dataset.goal; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-rate]'))){ S.rate = +t.dataset.rate; save(); me(); speak('Where does it hurt?'); return; }
+  if((t = e.target.closest('[data-bgm]'))){ S.bgm = t.dataset.bgm === '1'; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-snd]'))){ S.snd = t.dataset.snd === '1'; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-vtry]'))){ vTry(t.dataset.vtry); return; }
   if((t = e.target.closest('[data-retest]'))){ welcome(true); return; }
@@ -941,6 +943,7 @@ function begin(o){
 }
 function quit(){
   if(TTS) speechSynthesis.cancel();
+  themeStop();
   $('les').classList.add('hide'); $('les').innerHTML = ''; document.body.style.overflow = ''; L = null; go(tab);
 }
 /* 心電図の進み具合バー */
@@ -1205,7 +1208,7 @@ function startCase(n){
   closeSheet(); L = null;
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-quit="1" aria-label="やめる">×</button><span style="flex:1"></span></div><div class="lbody"><div class="in"><div class="intro"><span class="newtag" style="background:var(--seal)">急患 '+n.no+'番</span><div class="face">'+face(k.face,'oh')+'</div><h2>'+esc(k.who)+'</h2><small>'+esc(k.age)+'</small><p>'+esc(k.intro)+'</p><p style="font-size:14px;color:var(--mut)">問診して、カルテを書いて、診断する。<br>聞ける質問の数には限りがあります。</p></div></div></div><div class="foot"><div class="in"><button class="pb" type="button" id="cgo">診察をはじめる</button></div></div>';
-  $('cgo').onclick = function(){ SND.tap(); begin({node:n, ex:ex, xp:xpOf(n), kase:k}); L.memo = []; };
+  $('cgo').onclick = function(){ SND.tap(); begin({node:n, ex:ex, xp:xpOf(n), kase:k}); L.memo = []; themeStart(); };
 }
 function memoHtml(){
   if(!L.memo || !L.memo.length) return '';
@@ -1312,6 +1315,7 @@ function testEnd(){
 
 /* ---------- 終わったとき ---------- */
 function finishLesson(){
+  themeStop(1.2);
   var perfect = L.miss === 0, stars = perfect ? 3 : L.miss <= 2 ? 2 : 1;
   var xp = L.xp; if(perfect) xp += 5; if(L.best >= 5) xp += 3;
   var sec = Math.round((Date.now() - L.t0)/1000), mm = Math.floor(sec/60), ss = ('0'+sec%60).slice(-2);
@@ -1642,7 +1646,7 @@ function rankStart(){
     }
   });
   RK = {qs:qs, i:0, ok:0, by:{1:[0,0],2:[0,0],3:[0,0],4:[0,0]}, fast:0, lock:false, t0:0, tm:0};
-  rankDraw();
+  themeStart(); rankDraw();
 }
 function rankDraw(){
   var q = RK.qs[RK.i], it = q.it;
@@ -1680,7 +1684,7 @@ function rankEnd(){
   var up = !prev || total > prev.score; if(up) S.rank.best = {score:total, r:r[1], t:Date.now()};
   S.rank.day = dstr(); S.rank.last = by;
   addXP(10); bumpStreak();
-  save(); clearInterval(RK.tm); var okN = RK.ok; RK = null; hdr();
+  save(); clearInterval(RK.tm); var okN = RK.ok; RK = null; hdr(); themeStop(0.8);
   rankReveal(total, r, by, function(){
   if(up) confetti();
   var hist = S.rank.hist.slice(-10), mx = 60;
@@ -1734,7 +1738,7 @@ function rankReveal(total, r, by, done, demo){
   T(t2 + 1300, function(){ var g = $('rvgo'); g.style.visibility = 'visible'; g.onclick = function(){ RV = null; done(); }; });
 }
 
-function rankStop(){ if(RK){ clearInterval(RK.tm); RK = null; } }
+function rankStop(){ if(RK){ clearInterval(RK.tm); RK = null; } themeStop(); }
 /* ---------- ディクテーション（穴あき／全文） ---------- */
 var DK = null;
 if(!S.dk) S.dk = {mode:'cloze', lv:{1:true, 2:true, 3:false, 4:false}};
@@ -1825,6 +1829,35 @@ function dkEnd(){
     + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-dkgo="1">もう一度</button><button class="pb ghost" type="button" data-dkx="1">おわる</button></div></div></div>';
   DK = null; hdr();
 }
+/* ---------- テーマ曲（急患とランク判定のあいだだけ流す）。冒頭を1回、そのあと 7.885〜51.286秒をくり返す ---------- */
+var TH = {buf:null, src:null, gain:null, want:false, A:7.885, B:51.286, vol:0.32};
+if(typeof S.bgm !== 'boolean') S.bgm = true;
+function themeStart(){
+  if(!S.bgm) return; TH.want = true;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume();
+    if(TH.buf) return themePlay();
+    if(TH.loading) return; TH.loading = true;
+    fetch('theme.m4a').then(function(r){ return r.arrayBuffer(); }).then(function(b){ AC.decodeAudioData(b, function(buf){ TH.buf = buf; TH.loading = false; if(TH.want) themePlay(); }, function(){ TH.loading = false; }); }).catch(function(){ TH.loading = false; });
+  }catch(e){}
+}
+function themePlay(){
+  if(TH.src || !TH.buf) return;
+  var src = AC.createBufferSource(), g = AC.createGain();
+  src.buffer = TH.buf; src.loop = true; src.loopStart = TH.A; src.loopEnd = TH.B;
+  g.gain.value = 0.0001; g.gain.exponentialRampToValueAtTime(TH.vol, AC.currentTime + 0.4);
+  src.connect(g); g.connect(AC.destination); src.start();
+  TH.src = src; TH.gain = g;
+}
+function themeStop(fade){
+  TH.want = false; if(!TH.src) return;
+  var src = TH.src, g = TH.gain, t = AC.currentTime, f = fade == null ? 0.5 : fade; TH.src = null; TH.gain = null;
+  try{ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); g.gain.exponentialRampToValueAtTime(0.0001, t + f); src.stop(t + f + 0.05); }catch(e){}
+}
+/* 読み上げのあいだは少し下げる */
+function themeDuck(on){ if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(on ? TH.vol * 0.45 : TH.vol, AC.currentTime, 0.12); }catch(e){} } }
+document.addEventListener('visibilitychange', function(){ if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : TH.vol, AC.currentTime, 0.05); }catch(e){} } });
+window.addEventListener('pagehide', function(){ themeStop(0.05); });
 var BGMS = {};
 function loadBgm(tr, cb){
   if(BGMS[tr.id]) return cb(BGMS[tr.id]);
@@ -2095,6 +2128,7 @@ function me(){
         }).join('')
       + (voiceList('en').length ? '' : '<p style="color:var(--seal)">英語の声が見つかりません。Braveなら「シールド」の指紋防止をゆるめるか、端末の設定で英語の音声を追加してください。</p>')
       + '</div>' : '')
+    + '<div class="set"><b>BGM</b><p>急患とランク判定のあいだだけ流れます。</p><div class="chips"><button class="chip" type="button" data-bgm="1" aria-pressed="'+S.bgm+'">オン</button><button class="chip" type="button" data-bgm="0" aria-pressed="'+(!S.bgm)+'">オフ</button></div></div>'
     + '<div class="set"><b>効果音</b><div class="chips"><button class="chip" type="button" data-snd="1" aria-pressed="'+S.snd+'">オン</button><button class="chip" type="button" data-snd="0" aria-pressed="'+(!S.snd)+'">オフ</button></div></div>'
     + '<div class="set"><b>カシスとXP</b><p>工房トップで 10 XP ＝ 1 カシスに両替できます。カシスはカシオレのおかわりに使えます。</p></div>'
     + '<div class="set"><b>記録を消す</b><p>外来の進み具合・苦手リスト・連勤を消します。XPは消えません。</p><div class="chips"><button class="chip" type="button" data-reset="1" style="color:var(--seal)">消す</button></div></div>'
