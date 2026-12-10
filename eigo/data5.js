@@ -151,7 +151,6 @@ atherosclerosis|粥状動脈硬化|
 stenosis|狭窄|
 regurgitation|逆流|
 hypertrophy|肥大|
-palpitation|動悸|
 angina|狭心痛|
 hemorrhage|出血|
 shock|ショック|
@@ -186,8 +185,7 @@ pulmonary hypertension|肺高血圧症|
 aspiration|誤嚥・吸引|
 respiration|呼吸|
 airway obstruction|気道閉塞|
-pleurisy|胸膜炎|
-lung capacity|肺活量|` },
+pleurisy|胸膜炎|` },
     { lv: 4, cat: '用語：消化器', s: `
 oral cavity|口腔|
 saliva|唾液|
@@ -206,7 +204,7 @@ absorption|吸収|
 peristalsis|蠕動|
 defecation|排便|
 feces|便|
-flatulence|腹部膨満・放屁|
+flatulence|鼓腸・放屁|
 dysphagia|嚥下障害|
 hematemesis|吐血|
 melena|黒色便（下血）|
@@ -314,7 +312,6 @@ herniation|ヘルニア（脱出）|
 sedation|鎮静|` },
     { lv: 4, cat: '用語：内分泌と代謝', s: `
 pituitary gland|下垂体|
-thyroid gland|甲状腺|
 parathyroid gland|副甲状腺|
 adrenal gland|副腎|
 pancreas|膵臓|
@@ -341,8 +338,7 @@ excess|過剰|
 malnutrition|栄養失調|
 nutrient|栄養素|
 carbohydrate|炭水化物|
-fat|脂肪|
-body temperature|体温|` },
+fat|脂肪|` },
     { lv: 4, cat: '用語：血液と免疫', s: `
 plasma|血漿|
 serum|血清|
@@ -726,7 +722,7 @@ ophthalmology|眼科|
 otolaryngology|耳鼻咽喉科|ENT とも言う
 urology|泌尿器科|
 psychiatry|精神科|
-neurology|神経内科|
+neurology|脳神経内科|
 cardiology|循環器内科|
 gastroenterology|消化器内科|
 radiology|放射線科|

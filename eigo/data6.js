@@ -74,7 +74,6 @@ duodenal ulcer|十二指腸潰瘍|
 gastric cancer|胃がん|
 gastroenteritis|胃腸炎|
 ulcerative colitis|潰瘍性大腸炎|
-Crohn disease|クローン病|
 irritable bowel syndrome|過敏性腸症候群|IBS と略す
 colorectal cancer|大腸がん|
 diverticulitis|憩室炎|
@@ -92,7 +91,6 @@ malabsorption|吸収不良|
 constipation|便秘|
 diarrhea|下痢|
 bloody stool|血便|
-abdominal distention|腹部膨満|
 heartburn|胸やけ|
 belching|げっぷ|
 indigestion|消化不良|` },
@@ -107,7 +105,6 @@ hepatic encephalopathy|肝性脳症|
 hepatocellular carcinoma|肝細胞がん|
 portal hypertension|門脈圧亢進症|
 portal vein|門脈|
-gallstone|胆石|
 cholecystitis|胆嚢炎|
 cholangitis|胆管炎|
 bile duct cancer|胆管がん|
@@ -137,7 +134,6 @@ renal failure|腎不全|
 uremia|尿毒症|
 hemodialysis|血液透析|
 peritoneal dialysis|腹膜透析|
-kidney transplantation|腎移植|
 polycystic kidney disease|多発性嚢胞腎|
 hydronephrosis|水腎症|
 urinary tract infection|尿路感染症|UTI と略す
@@ -207,7 +203,6 @@ pancytopenia|汎血球減少|
 disseminated intravascular coagulation|播種性血管内凝固|DIC と略す
 immune thrombocytopenia|免疫性血小板減少症|
 deep vein thrombosis|深部静脈血栓症|DVT と略す
-blood transfusion|輸血|
 bone marrow aspiration|骨髄穿刺|
 lymphadenopathy|リンパ節腫脹|
 purpura|紫斑|
@@ -268,7 +263,6 @@ chlamydia infection|クラミジア感染症|
 genital herpes|性器ヘルペス|
 acquired immunodeficiency syndrome|後天性免疫不全症候群|AIDS と略す
 infectious mononucleosis|伝染性単核球症|
-hand, foot and mouth disease|手足口病|
 scarlet fever|猩紅熱|
 impetigo|伝染性膿痂疹（とびひ）|
 candidiasis|カンジダ症|
@@ -405,8 +399,7 @@ menopausal symptoms|更年期症状|
 contraception|避妊|
 in vitro fertilization|体外受精|IVF と略す
 prenatal checkup|妊婦健診|
-due date|出産予定日|
-pelvic examination|内診|` },
+due date|出産予定日|` },
     { lv: 4, cat: '病名：整形外科', s: `
 osteoarthritis|変形性関節症|
 herniated disc|椎間板ヘルニア|
@@ -467,7 +460,6 @@ sudden deafness|突発性難聴|
 nasal polyp|鼻茸|
 deviated septum|鼻中隔弯曲|
 laryngeal cancer|喉頭がん|
-vocal cord|声帯|
 swallowing|嚥下|` },
     { lv: 4, cat: '用語：腫瘍', s: `
 cancer|がん|
@@ -504,7 +496,6 @@ terminal care|終末期医療|` },
 cardiopulmonary arrest|心肺停止|
 basic life support|一次救命処置|BLS と略す
 advanced life support|二次救命処置|
-chest compression|胸骨圧迫|
 defibrillation|除細動|
 airway management|気道確保|
 triage|トリアージ|
@@ -548,8 +539,6 @@ cephalalgia|頭痛|日常語は headache
 lumbago|腰痛|
 otalgia|耳痛|日常語は earache
 rhinorrhea|鼻汁|日常語は runny nose
-hiccup|しゃっくり|医学用語は singultus
-sneeze|くしゃみ|
 yawn|あくび|
 snoring|いびき|
 thirst|口渇|

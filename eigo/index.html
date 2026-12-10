@@ -188,6 +188,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .lbody .in{max-width:660px;margin:0 auto;padding:4px 16px 24px}
 .qt{font-size:21px;font-weight:900;margin:6px 0 14px;line-height:1.35}
+.drep{display:block;width:100%;text-align:left;margin:8px 0 0;padding:11px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;box-shadow:0 2px 0 var(--ink);cursor:pointer}
+.drep b{display:block;font-size:16px}.drep small{color:var(--mut);font-size:12.5px}
+.drlog{display:grid;gap:10px;padding-bottom:8px}
+.drb{max-width:88%;padding:9px 12px 10px;border:2px solid var(--line);border-radius:14px 14px 14px 4px;background:var(--paper);opacity:.62;cursor:pointer}
+.drb.pt{justify-self:end;border-radius:14px 14px 4px 14px}
+.drb.now{opacity:1;border-color:var(--ink)}
+.drb .who{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:99px;padding:2px 8px;margin-bottom:4px}
+.drb .en{font:700 16.5px/1.45 Inter,sans-serif}.drb .ja{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.5}
 .qt .left{float:right;font:800 13px Inter,'Zen Kaku Gothic New',sans-serif;color:#fff;background:var(--seal);border-radius:99px;padding:4px 10px;margin-top:2px}
 .opt.asked{opacity:.45;text-decoration:line-through}
 .memo{margin:0 0 14px;padding:10px 12px;border:2px dashed var(--line);border-radius:12px;background:var(--paper);font-size:14px}
@@ -398,6 +406,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="data6.js"></script>
 <script src="data7.js"></script>
 <script src="data.js"></script>
+<script src="drama.js"></script>
 <script src="course.js"></script>
 <script>
 (function(){
@@ -976,6 +985,11 @@ $('les').addEventListener('click', function(ev){
     return;
   }
   if((t = ev.target.closest('[data-wl]'))){ var a = t.dataset.wl; if(a === 'test') startTest(); else { S.placed = S.placed || {lv:0, t:Date.now()}; save(); quit(); } return; }
+  if((t = ev.target.closest('[data-dr]'))){ if(t.dataset.dr === 'ja') S.dr.ja = t.dataset.v === '1'; else S.dr.sub = t.dataset.v; save(); SND.tap(); dramaSetup(); return; }
+  if((t = ev.target.closest('[data-drgo]'))){ SND.tap(); dramaStart(+t.dataset.drgo); return; }
+  if((t = ev.target.closest('[data-drc]'))){ dramaCtl(t.dataset.drc); return; }
+  if((t = ev.target.closest('[data-drl]')) && DR){ dramaCtl(+t.dataset.drl); return; }
+  if(ev.target.closest('[data-drx]')){ ev.stopPropagation(); var was = DR; dramaStop(); if(was) dramaSetup(); else quit(); return; }
   if(!L) return;
   if((t = ev.target.closest('#chk'))){ check(); return; }
   if((t = ev.target.closest('[data-next]'))){ next(); return; }
@@ -1045,6 +1059,8 @@ function check(){
     ok = jr > 0; if(jr === 2) extra.alt = true;
   } else if(e.ty === 'type'){
     var v = $('typ').value; ok = norm(v) === norm(it.en); $('typ').disabled = true;
+    /* 同じ訳をもつ別の言い方（略語・同義語）も正解にする */
+    if(!ok){ var nv = norm(v); if(nv && ALL.some(function(x){ return x.ja === it.ja && norm(x.en) === nv; })){ ok = true; extra.alt = true; } }
     if(!ok){ var a = norm(v), b = norm(it.en); if(b.length >= 5 && lev(a,b) === 1){ ok = true; extra.typo = true; } }
   } else if(e.ty === 'csay' || e.ty === 'chear'){
     if(L.sel == null) return;
@@ -1072,9 +1088,9 @@ function result(ok, extra){
   } else {
     SND.ng(); L.combo = 0; L.miss++;
     if(it) L.wrongItems.push(it);
-    if(!L.practice && !L.test) loseHp();
-    /* まちがえた問題は、最後にもう一度出す（急患とテストは出しなおさない） */
-    if(!isCase && !L.test && !L.requeued[L.i]){ L.requeued[L.i] = 1; var again = {}; for(var k in e) again[k] = e[k]; again.isNew = false; L.ex.push(again); }
+    if(!L.practice && !L.test && !e.re) loseHp();
+    /* まちがえた問題は、最後に1回だけ出しなおす。出しなおしでまちがえても、カシオレは減らさず、もう出さない */
+    if(!isCase && !L.test && !e.re){ var again = {}; for(var k in e) again[k] = e[k]; again.isNew = false; again.re = true; L.ex.push(again); }
     else L.done++;
   }
   setProg();
@@ -1355,6 +1371,7 @@ function practice(){
   function card(k, ic, bg, t, s, dis){ return '<button class="card" type="button" data-prac="'+k+'"'+(dis?' disabled':'')+'><span class="ic" style="background:'+bg+'">'+ic+'</span><span><b>'+t+'</b><small>'+s+'</small></span></button>'; }
   $('view').innerHTML = '<div class="h2">自主練</div><p class="lead">カシオレは減りません。クリアで1杯おかわり。</p><div class="cards2">'
     + card('rhythm', '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="#fff"/><circle cx="17.5" cy="16" r="3" fill="#fff"/></svg>', 'var(--cas)', 'リズムで聞き流し', 'BGMに乗せて、英語→日本語を聞き流し', !TTS)
+    + card('drama', '<svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 012 2v5a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V7a2 2 0 012-2z" fill="#fff"/><path d="M19 9h1a2 2 0 012 2v4a2 2 0 01-2 2v2l-3-2h-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>', 'var(--l2)', '外来ドラマ', '診察のやりとりを、通しで聞き流し', !TTS)
     + card('weak', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#e0401c" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="#e0401c"/></svg>', '#fff0ec', '苦手をつぶす', weak.length ? 'まちがえたことば '+weak.length+'個から出題' : 'まちがえたことばは、まだありません', !weak.length)
     + card('listen', '<span style="color:#fff;display:grid">'+I.spk+'</span>', 'var(--mon)', 'リスニング特訓', TTS ? (seenN >= 4 ? '習ったことばを、耳だけで聞きとる' : '外来で1つ診ると使えます') : 'この端末では読み上げが使えません', !TTS || seenN < 4)
     + card('mix', I.star, '#fff4cc', 'ランダム復習', seenN >= 4 ? '習ったことば '+seenN+'個からランダム' : '外来で1つ診ると使えます', seenN < 4)
@@ -1362,6 +1379,7 @@ function practice(){
 }
 function startPractice(k){
   if(k === 'rhythm') return rhythmSetup();
+  if(k === 'drama') return dramaSetup();
   var seenIt = Object.keys(S.seen).map(function(id){ return BY[id]; }).filter(Boolean), items, ex;
   if(k === 'weak') items = shuf(Object.keys(S.weak).map(function(id){ return BY[id]; }).filter(Boolean)).slice(0, 8);
   else if(k === 'patient') items = shuf(ALL.filter(function(it){ return it.sp === 'pt' && (it.lv === 1 || seenIt.indexOf(it) >= 0); })).slice(0, 8);
@@ -1429,6 +1447,90 @@ function rhythmSetup(){
     + '<button class="pb" type="button" data-rhgo="1"'+(n ? '' : ' disabled')+'>'+(n ? '再生する' : 'この条件のことばはありません')+'</button>'
     + '</div></div>';
 }
+/* ---------- 外来ドラマ（診察のやりとりを通しで聞く） ---------- */
+var DRAMA = window.EIGO_DRAMA || [], DR = null;
+if(!S.dr) S.dr = {ja:false, sub:'both'};
+var ROLE = {D:['医師','var(--l1)'], N:['看護師','var(--mon)'], P:['患者','var(--seal)'], F:['家族','var(--cas)']};
+function dramaSetup(){
+  closeSheet(); L = null; DR = null;
+  $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-drx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
+    + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>外来ドラマ</h2><p class="note">医師・看護師と患者さんのやりとりを、通しで。</p></div></div>'
+    + '<div class="opt2"><b>日本語訳の読み上げ</b><div class="chips">'+drChip('ja','0','なし',!S.dr.ja)+drChip('ja','1','1文ごとに読む',S.dr.ja)+'</div></div>'
+    + '<div class="opt2"><b>字幕</b><div class="chips">'+drChip('sub','both','英語＋日本語',S.dr.sub==='both')+drChip('sub','en','英語だけ',S.dr.sub==='en')+drChip('sub','none','なし',S.dr.sub==='none')+'</div></div>'
+    + '<div class="opt2"><b>エピソード</b>'+DRAMA.map(function(d, i){ return '<button class="drep" type="button" data-drgo="'+i+'"><b>'+(i+1)+'. '+esc(d.title)+'</b><small>'+esc(d.place)+'・'+d.lines.length+'セリフ</small></button>'; }).join('')+'</div>'
+    + '<p class="note">選んだ回から、最後の回まで続けて流れます。場面はすべて架空です。</p></div></div>';
+}
+function drChip(k, v, label, on){ return '<button class="chip" type="button" data-dr="'+k+'" data-v="'+v+'" aria-pressed="'+(!!on)+'">'+label+'</button>'; }
+function drVoices(){
+  var vs = voiceList('en').filter(function(v){ return voiceScore(v, 'en') > -50; }).sort(function(a, b){ return voiceScore(b, 'en') - voiceScore(a, 'en'); });
+  var main = voice || vs[0] || null, oth = vs.filter(function(v){ return v !== main; });
+  /* 声が1つしかなくても、高さと速さで役を分ける */
+  return {D:{v:main, p:0.85, r:0.98}, N:{v:oth[0] || main, p:oth[0] ? 1.05 : 1.3, r:1.02}, P:{v:oth[1] || main, p:oth[1] ? 1 : 1.08, r:0.95}, F:{v:oth[2] || oth[0] || main, p:oth[2] ? 1 : 1.2, r:1}};
+}
+function dramaStart(ep){
+  DR = {ep:ep, i:0, playing:true, tok:0, vs:drVoices()};
+  wakeOn(); dramaDraw(); dramaLine();
+}
+function dramaDraw(){
+  var d = DRAMA[DR.ep];
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-drx="1" aria-label="とじる">×</button><span style="flex:1;text-align:center;font-weight:800">'+(DR.ep+1)+'. '+esc(d.title)+'</span></div>'
+    + '<div class="rh" id="drsc"><div class="in"><p class="note" style="text-align:center;margin:0">'+esc(d.place)+'｜'+Object.keys(d.cast).map(function(k){ return esc(d.cast[k]); }).join('・')+'</p><div id="drlog" class="drlog"></div></div></div>'
+    + '<div class="foot"><div class="in"><div class="ctl"><button type="button" data-drc="prev" aria-label="前のセリフ"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>'
+    + '<button class="big" type="button" data-drc="pp" id="drpp" aria-label="一時停止"></button>'
+    + '<button type="button" data-drc="next" aria-label="次のセリフ"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div></div></div>';
+  dramaLog(); dramaPP();
+}
+function dramaPP(){ var b = $('drpp'); if(b) b.innerHTML = DR && DR.playing ? '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>'; }
+function dramaLog(){
+  var d = DRAMA[DR.ep], el = $('drlog'); if(!el) return;
+  el.innerHTML = d.lines.slice(0, DR.i + 1).map(function(l, k){
+    var r = ROLE[l[0]], pt = l[0] === 'P' || l[0] === 'F';
+    return '<div class="drb'+(pt ? ' pt' : '')+(k === DR.i ? ' now' : '')+'" data-drl="'+k+'"><span class="who" style="background:'+r[1]+'">'+esc(d.cast[l[0]])+'</span>'
+      + (S.dr.sub !== 'none' ? '<div class="en">'+esc(l[1])+'</div>' : '<div class="en" style="color:var(--mut)">♪</div>')
+      + (S.dr.sub === 'both' ? '<div class="ja">'+esc(l[2])+'</div>' : '')+'</div>';
+  }).join('');
+  var sc = $('drsc'); if(sc) sc.scrollTop = sc.scrollHeight;
+}
+function drSay(text, lang, role, done){
+  var tok = DR.tok, fired = false;
+  function end(){ if(fired) return; fired = true; if(DR && DR.tok === tok && DR.playing) done(); }
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(lang === 'en' ? String(text).replace(/\bDr\./g, 'Doctor') : jaRead(text));
+    if(lang === 'en'){ var c = DR.vs[role] || DR.vs.D; u.lang = c.v ? c.v.lang : 'en-US'; if(c.v) u.voice = c.v; u.pitch = c.p; u.rate = S.rate * c.r; }
+    else { var jv = jaVoice(); u.lang = jv ? jv.lang : 'ja-JP'; if(jv) u.voice = jv; u.rate = 1.1; }
+    u.onend = end; u.onerror = end;
+    speechSynthesis.speak(u);
+  }catch(e){ end(); return; }
+  setTimeout(end, ((lang === 'en' ? text.length * 0.085 / S.rate : text.length * 0.2) + 4) * 1000);
+}
+function dramaLine(){
+  if(!DR || !DR.playing) return;
+  var d = DRAMA[DR.ep];
+  if(DR.i >= d.lines.length){
+    /* 次の回へ。最後の回なら止まる */
+    if(DR.ep + 1 < DRAMA.length){ var tk = DR.tok; setTimeout(function(){ if(DR && DR.tok === tk && DR.playing){ DR.ep++; DR.i = 0; DR.tok++; dramaDraw(); dramaLine(); } }, 1800); }
+    else { DR.playing = false; DR.i = d.lines.length - 1; dramaPP(); }
+    return;
+  }
+  var l = d.lines[DR.i]; dramaLog();
+  var tok = DR.tok;
+  function next(){ setTimeout(function(){ if(DR && DR.tok === tok && DR.playing){ DR.i++; dramaLine(); } }, 450); }
+  drSay(l[1], 'en', l[0], function(){ if(S.dr.ja) setTimeout(function(){ if(DR && DR.tok === tok && DR.playing) drSay(l[2], 'ja', l[0], next); }, 250); else next(); });
+}
+function dramaCtl(c){
+  if(!DR) return; var d = DRAMA[DR.ep];
+  DR.tok++; speechSynthesis.cancel();
+  if(c === 'pp'){ DR.playing = !DR.playing; if(DR.playing && DR.i >= d.lines.length - 1 && DR.ep === DRAMA.length - 1) DR.i = 0; }
+  else if(c === 'next'){ DR.i = Math.min(d.lines.length, DR.i + 1); DR.playing = true; }
+  else if(c === 'prev'){ DR.i = Math.max(0, DR.i - 1); DR.playing = true; }
+  else if(typeof c === 'number'){ DR.i = c; DR.playing = true; }
+  dramaPP(); if(DR.playing){ wakeOn(); dramaLine(); } else dramaLog();
+}
+function dramaStop(){ if(DR){ DR.tok++; DR = null; } if(TTS) speechSynthesis.cancel(); if(!RH) wakeOff(); }
+document.addEventListener('visibilitychange', function(){ if(document.hidden && DR && DR.playing){ DR.tok++; DR.playing = false; speechSynthesis.cancel(); dramaPP(); } });
+window.addEventListener('pagehide', dramaStop);
 var BGMS = {};
 function loadBgm(tr, cb){
   if(BGMS[tr.id]) return cb(BGMS[tr.id]);

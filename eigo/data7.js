@@ -40,7 +40,7 @@ active ingredient|有効成分|
 drug interaction|薬物相互作用|
 half-life|半減期|
 blood concentration|血中濃度|
-bioavailability|生体利用率|
+bioavailability|生物学的利用能|
 loading dose|負荷量|
 maintenance dose|維持量|
 lethal dose|致死量|
@@ -62,7 +62,6 @@ drug rash|薬疹|
 liver damage|肝障害|
 kidney damage|腎障害|
 addiction|依存（嗜癖）|
-withdrawal symptoms|離脱症状|
 pregnancy category|妊娠中の安全性区分|` },
     { lv: 4, cat: '用語：微生物の名前', s: `
 Staphylococcus aureus|黄色ブドウ球菌|
@@ -76,7 +75,6 @@ Pseudomonas aeruginosa|緑膿菌|
 Clostridioides difficile|クロストリディオイデス・ディフィシル|
 Legionella|レジオネラ|
 Mycoplasma|マイコプラズマ|
-Chlamydia|クラミジア|
 Candida|カンジダ|
 Aspergillus|アスペルギルス|
 norovirus|ノロウイルス|
@@ -136,7 +134,6 @@ arterial blood|動脈血|
 venous blood|静脈血|
 erythrocyte sedimentation rate|赤血球沈降速度（赤沈）|
 prothrombin time|プロトロンビン時間|
-liver enzyme|肝酵素|
 total protein|総蛋白|
 electrolytes|電解質|
 blood sugar level|血糖値|
@@ -254,7 +251,6 @@ prenatal diagnosis|出生前診断|` },
 general appearance|全身状態|
 clubbing|ばち指|
 pitting edema|圧痕性浮腫|
-jugular venous distention|頸静脈怒張|
 bruit|血管雑音|
 wheezing|喘鳴|
 stridor|吸気性喘鳴（ストライダー）|
@@ -270,7 +266,6 @@ Babinski sign|バビンスキー徴候|
 muscle strength|筋力|
 sensory loss|感覚低下|
 skin turgor|皮膚のツルゴール|
-capillary refill time|毛細血管再充満時間|
 dehydrated|脱水の|
 febrile|発熱している|
 afebrile|熱のない|
@@ -309,7 +304,7 @@ venipuncture|静脈穿刺|
 arterial puncture|動脈穿刺|
 thoracentesis|胸腔穿刺|
 paracentesis|腹腔穿刺|
-cardioversion|電気的除細動（カルディオバージョン）|
+cardioversion|同期電気ショック（カルディオバージョン）|
 nebulizer|ネブライザー|
 stretcher|ストレッチャー|` },
     { lv: 3, cat: '用語：高齢者とリハビリ', s: `
@@ -328,7 +323,7 @@ wandering|徘徊|
 polypharmacy|多剤併用|
 long-term care|長期ケア（介護）|
 nursing home|介護施設|
-day care service|デイサービス|
+adult day care|デイサービス|
 home visit|訪問診療|
 care manager|ケアマネジャー|
 assistive device|補助具|
