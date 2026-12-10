@@ -495,6 +495,36 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .htres{display:flex;align-items:center;gap:14px;margin:2px 0 10px}.htres b{font:800 46px/1 Inter,sans-serif}.htres b i{font-style:normal}.htres b small{font:900 16px "Zen Kaku Gothic New",sans-serif}
 .htres span{font:800 30px/1 Inter,sans-serif;background:var(--seal);color:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 16px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.htres span.in{transform:none}
 .htmiss{padding:10px 14px;text-align:left}.htmiss small{color:var(--mut);font-size:12px}.htmiss p{margin:3px 0 0;font-size:14px;display:flex;gap:10px}.htmiss p span{font-weight:800;min-width:42%}
+/* 病室パズル */
+.wdsel{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.wdsel button{display:grid;justify-items:center;gap:1px;padding:8px 2px 7px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 var(--ink);min-height:74px;align-content:start}
+.wdsel button b{font:800 20px/1.2 Inter,"Zen Kaku Gothic New",sans-serif}.wdsel button small{font-size:10.5px;color:var(--mut)}
+.wdsel button:disabled{opacity:.35;box-shadow:none}.wdsel button.done{background:var(--monbg)}.wdsel button.fin{background:var(--hl)}.wdsel button.fin b{font:900 15px/1.6 "Zen Kaku Gothic New",sans-serif}
+.wdst i{font-style:normal;font-size:11px;color:var(--line)}.wdst i.on{color:var(--amber)}.wdbig .wdst i{font-size:40px;margin:0 3px}
+.wdttl{flex:1;text-align:center;font-weight:900;font-size:14px}
+.wd{flex:1;display:flex;flex-direction:column;min-height:0;max-width:660px;width:100%;margin:0 auto;padding:6px 10px 0}
+.wdb{display:grid;gap:4px;align-items:stretch}.wdb.shake{animation:mrshake .25s}
+.wdn{text-align:center;font:800 14px Inter,sans-serif;background:var(--board);color:var(--led);border-radius:7px 7px 0 0;padding:1px 0}
+.wdr{writing-mode:vertical-rl;text-align:center;font-size:10px;font-weight:900;color:var(--mut);letter-spacing:-.02em}
+.wdc{min-height:40px;padding:2px 1px;border:2px solid var(--line);border-radius:8px;background:var(--paper);display:grid;place-items:center;align-content:center;font-size:11.5px;line-height:1.15;font-weight:800;overflow:hidden}
+.wdc.p{min-height:54px}.wdc.set{border-color:var(--ink)}.wdc.sel{border-color:var(--seal);box-shadow:0 0 0 2px var(--seal)}
+.wdc u{text-decoration:none;color:var(--line);letter-spacing:-.25em;font-size:15px}.wdc em{font-style:normal;font:700 9.5px/1.2 Inter,sans-serif;color:var(--mut)}
+.wdc.ok{background:var(--mon);border-color:var(--mond);color:#fff;transition:background .15s}
+.wdf{display:block;width:30px;margin:0 auto}.wdc .en,.wdo .en{font-family:Inter,sans-serif;font-weight:800;word-break:normal}
+.wdp{margin-top:8px;padding:8px 10px;border:2px solid var(--ink);border-radius:12px;background:var(--paper)}.wdp.tip{border-style:dashed;border-color:var(--line);font-size:13px;color:var(--mut);text-align:center}
+.wdph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.wdph b{font-size:13.5px}.wdph .chips{display:flex;gap:6px}.wdph .chip{min-height:32px;padding:2px 12px;font-size:12.5px}
+.wdo{display:flex;flex-wrap:wrap;gap:6px}
+.wdo button{flex:1 1 30%;min-height:36px;padding:3px 6px;border:2px solid var(--line);border-radius:9px;background:var(--bg);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;position:relative}
+.wdo button .wdf{width:26px;margin:0}.wdo button.on{background:var(--mon);border-color:var(--mond);color:#fff}.wdo button.xx{opacity:.4;text-decoration:line-through}.wdo button.else{border-style:dashed}
+.wdo button small{font-size:10px;color:var(--mut);font-weight:700}
+.wdq{flex:1;min-height:0;overflow-y:auto;margin:8px 0 0;padding:0 0 6px 24px;-webkit-overflow-scrolling:touch}
+.wdq li{position:relative;margin:0 0 6px;padding-right:44px;font-size:12px;color:var(--mut)}
+.wdq .t{display:block;width:100%;text-align:left;border:0;background:none;padding:3px 0;font:700 14.5px/1.35 Inter,sans-serif;color:var(--ink)}
+.wdq li.used .t{color:var(--mut);opacity:.45}
+.wdq .j{position:absolute;right:0;top:1px;width:36px;height:30px;border:2px solid var(--line);border-radius:8px;background:var(--paper);font-size:12px;font-weight:900;color:var(--mut)}.wdq .j[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wdq p{margin:0 0 2px;font-size:13px;color:var(--l1)}
+.wdfoot{position:relative;display:flex;gap:8px;padding:8px 0 calc(10px + env(safe-area-inset-bottom))}.wdfoot .pb{min-height:48px}.wdfoot .ghost{flex:0 0 34%}
+.wdmsg{position:absolute;left:0;right:0;bottom:100%;margin:0 0 4px;text-align:center;font-size:13px;font-weight:900;color:#fff;background:var(--seal);border-radius:8px;padding:5px}
 </style>
 </head>
 <body>
@@ -531,6 +561,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="drama.js"></script>
 <script src="drama2.js"></script>
 <script src="course.js"></script>
+<script src="ward.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1085,7 +1116,7 @@ function quit(){
   themeStop();
   $('les').classList.add('hide'); $('les').innerHTML = ''; document.body.style.overflow = ''; L = null; go(tab);
   /* 大きな実績を達成していたら、スタッフロール */
-  setTimeout(function(){ if(!L && !OP && !RK && !DR && !RH && !MR && !HT && $('les').classList.contains('hide')){ var a = achCheck(); if(a) staffRoll(a); } }, 350);
+  setTimeout(function(){ if(!L && !OP && !RK && !DR && !RH && !MR && !HT && !WD && $('les').classList.contains('hide')){ var a = achCheck(); if(a) staffRoll(a); } }, 350);
 }
 /* 心電図の進み具合バー */
 var ECGP = (function(){ var d = 'M0 19', x = 0; while(x < 400){ d += ' h10 l2 -3 l2 3 h4 l2 3 l3 -16 l3 18 l2 -5 h6 q4 -6 8 0 h8'; x += 50; } return d; })();
@@ -1200,6 +1231,17 @@ $('les').addEventListener('click', function(ev){
   if(ev.target.closest('[data-mrsay]')){ if(MR && MR.w) speak(MR.w.en); return; }
   if(ev.target.closest('[data-mrpass]')){ mrPass(); return; }
   if((t = ev.target.closest('[data-mrbgm]'))){ S.rbgm = t.dataset.mrbgm === '1'; save(); SND.tap(); mrIntro(); return; }
+  if(ev.target.closest('[data-wdx]')){ ev.stopPropagation(); if(WD){ wdIntro(); } else quit(); return; }
+  if(ev.target.closest('[data-wdback]')){ wdIntro(); return; }
+  if((t = ev.target.closest('[data-wds]'))){ SND.tap(); wdStart(+t.dataset.wds); return; }
+  if((t = ev.target.closest('[data-wdc]')) && WD){ var cr = t.dataset.wdc.split(','); WD.sel = (WD.sel && WD.sel[0] === +cr[0] && WD.sel[1] === +cr[1]) ? null : [+cr[0], +cr[1]]; wdDraw(); return; }
+  if((t = ev.target.closest('[data-wdo]')) && WD && WD.sel){ wdPick(+t.dataset.wdo); return; }
+  if((t = ev.target.closest('[data-wdm]')) && WD){ WD.mode = t.dataset.wdm; wdDraw(); return; }
+  if((t = ev.target.closest('[data-wdq]')) && WD){ var qi = +t.dataset.wdq; if(WD.used[qi]) delete WD.used[qi]; else WD.used[qi] = 1; wdSave(); wdDraw(); return; }
+  if((t = ev.target.closest('[data-wdj]')) && WD){ var ji = +t.dataset.wdj; WD.ja[ji] = !WD.ja[ji]; wdDraw(); return; }
+  if(ev.target.closest('[data-wdhint]') && WD){ wdHint(); return; }
+  if(ev.target.closest('[data-wdchk]') && WD){ wdCheck(); return; }
+  if(ev.target.closest('[data-wdreset]') && WD){ S.ward.save = null; save(); wdStart(WD.i); return; }
   if(ev.target.closest('[data-htgo]')){ SND.tap(); htStart(); return; }
   if(ev.target.closest('[data-htx]')){ ev.stopPropagation(); htStop(); quit(); return; }
   if(ev.target.closest('[data-mrgo]')){ SND.tap(); mrStart(); return; }
@@ -1596,6 +1638,7 @@ function practice(){
     + card('drama', '<svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 012 2v5a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V7a2 2 0 012-2z" fill="#fff"/><path d="M19 9h1a2 2 0 012 2v4a2 2 0 01-2 2v2l-3-2h-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>', 'var(--l2)', '外来ドラマ', '診察のやりとりを聞き流す', !TTS)
     + card('dict', '<svg viewBox="0 0 24 24"><path d="M4 17l1-4 9-9 3 3-9 9z" fill="#fff"/><path d="M13 20h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>', 'var(--l1)', 'ディクテーション', '聞こえた英語を書きとる', !TTS)
     + card('rocket', '<svg viewBox="0 0 24 24"><path d="M12 2c-4 4-5 9-4 15h8c1-6 0-11-4-15z" fill="#fff"/><path d="M8 13l-3 5 3-1M16 13l3 5-3-1M10.5 19l1.5 3 1.5-3" fill="#fff"/><circle cx="12" cy="9" r="2" fill="#2c5e9e"/></svg>', 'var(--l4)', 'つづりロケット', '聞こえた単語をつづって、月まで飛ぶ', false)
+    + card('ward', '<svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M2 21h20M16 9h3a1 1 0 011 1v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.5" cy="12.5" r="1.3" fill="#fff"/></svg>', 'var(--l1)', '病室パズル', '英語の手がかりで、だれがどの部屋かを推理', false)
     + card('weak', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#e0401c" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="#e0401c"/></svg>', '#fff0ec', '苦手をつぶす', weak.length ? 'まちがえたことば '+weak.length+'個から出題' : 'まちがえたことばは、まだありません', !weak.length)
     + card('listen', '<span style="color:#fff;display:grid">'+I.spk+'</span>', 'var(--mon)', 'リスニング特訓', TTS ? (seenN >= 4 ? '習ったことばを、耳だけで聞きとる' : '外来で1つ診ると使えます') : 'この端末では読み上げが使えません', !TTS || seenN < 4)
     + card('mix', I.star, '#fff4cc', 'ランダム復習', seenN >= 4 ? '習ったことば '+seenN+'個からランダム' : '外来で1つ診ると使えます', seenN < 4)
@@ -1607,6 +1650,7 @@ function startPractice(k){
   if(k === 'dict') return dkIntro();
   if(k === 'rocket') return mrIntro();
   if(k === 'hunt') return htIntro();
+  if(k === 'ward') return wdIntro();
   var seenIt = Object.keys(S.seen).map(function(id){ return BY[id]; }).filter(Boolean), items, ex;
   if(k === 'weak') items = shuf(Object.keys(S.weak).map(function(id){ return BY[id]; }).filter(Boolean)).slice(0, 8);
   else if(k === 'patient') items = shuf(ALL.filter(function(it){ return it.sp === 'pt' && (it.lv === 1 || seenIt.indexOf(it) >= 0); })).slice(0, 8);
@@ -2240,6 +2284,88 @@ function mrEnd(moon){
     if(k < 1){ requestAnimationFrame(up); return; }
     tr.children[reach].classList.add('peak'); $('mrLate').classList.add('in'); SND.win(); if(rec || moon) confetti(); })(t0);
 }
+/* ---------- 病室パズル：英語の手がかりを読んで、だれがどの部屋かを当てる。時間制限なし。全10問、最後は難問 ---------- */
+var WD = null, WARD = window.EIGO_WARD;
+var WD_ROW = {p:'患者', s:'症状', t:'必要', a:'アレルギー'};
+if(!S.ward) S.ward = {st:{}, save:null};
+function wdOpenOk(i){ return i === 0 || S.ward.st[i-1]; }
+function wdStars(n){ return '<span class="wdst">'+[1,2,3].map(function(k){ return '<i class="'+(k <= n ? 'on' : '')+'">★</i>'; }).join('')+'</span>'; }
+function wdIntro(){
+  closeSheet(); L = null; WD = null;
+  $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  var last = WARD.stages.length - 1;
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-wdx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
+    + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('hi')+'</div><div><h2>病室パズル</h2><p class="note">英語の手がかりから、だれがどの部屋かを当てよう。</p></div></div>'
+    + '<div class="wdsel">'+WARD.stages.map(function(p, i){ var st = S.ward.st[i], ok = wdOpenOk(i), sv = S.ward.save && S.ward.save.i === i;
+        return '<button type="button" class="'+(i === last ? 'fin' : '')+(st ? ' done' : '')+'" data-wds="'+i+'"'+(ok ? '' : ' disabled')+'><b>'+(i === last ? '最終' : i + 1)+'</b><small>'+p.n+'部屋'+(sv && !st ? '・途中' : '')+'</small>'+(st ? wdStars(st) : '')+'</button>'; }).join('')+'</div>'
+    + '<p class="note">時間は無制限。途中でやめても、続きから再開できます。</p></div></div>';
+}
+function wdStart(i){
+  var P = WARD.stages[i], sv = S.ward.save, c, r;
+  WD = {i:i, P:P, v:[], x:[], sel:null, mode:'set', used:{}, ja:{}, wrong:0, hint:0};
+  for(c = 0; c < P.c; c++){ WD.v[c] = []; WD.x[c] = []; for(r = 0; r < P.n; r++){ WD.v[c][r] = -1; WD.x[c][r] = {}; } }
+  if(sv && sv.i === i && sv.v && sv.v.length === P.c){ WD.v = sv.v; WD.x = sv.x; WD.used = sv.used || {}; WD.wrong = sv.wrong || 0; WD.hint = sv.hint || 0; }
+  wdDraw();
+}
+function wdSave(){ S.ward.save = {i:WD.i, v:WD.v, x:WD.x, used:WD.used, wrong:WD.wrong, hint:WD.hint}; save(); }
+function wdLabel(c, k){ var it = WARD.cats[c].items[k]; return c === 0 ? '<span class="wdf">'+face(k + 1, 'hi')+'</span><span class="en">'+esc(it.en)+'</span>' : '<span class="en">'+esc(it.en)+'</span>'; }
+function wdWhere(c, k){ return WD.v[c].indexOf(k); }
+function wdCand(c, r){ var out = []; for(var k = 0; k < WD.P.n; k++){ var w = wdWhere(c, k); if((w < 0 || w === r) && !WD.x[c][r][k]) out.push(k); } return out; }
+function wdFull(){ return WD.v.every(function(row){ return row.every(function(k){ return k >= 0; }); }); }
+function wdDraw(){
+  var P = WD.P, n = P.n, last = WD.i === WARD.stages.length - 1, c, r, h = '';
+  h += '<div class="lhead"><button class="x" type="button" data-wdx="1" aria-label="もどる">×</button><span class="wdttl">病室パズル '+(last ? '最終問題' : (WD.i + 1)+' / '+WARD.stages.length)+'</span><button class="chip" type="button" data-wdreset="1">やりなおす</button></div>';
+  h += '<div class="wd"><div class="wdb" style="grid-template-columns:20px repeat('+n+',1fr)"><i></i>';
+  for(r = 0; r < n; r++) h += '<div class="wdn">'+(r + 1)+'</div>';
+  for(c = 0; c < P.c; c++){
+    h += '<div class="wdr">'+WD_ROW[WARD.cats[c].key]+'</div>';
+    for(r = 0; r < n; r++){ var k = WD.v[c][r], sel = WD.sel && WD.sel[0] === c && WD.sel[1] === r, cd = k < 0 ? wdCand(c, r) : null;
+      h += '<button type="button" class="wdc'+(c === 0 ? ' p' : '')+(k >= 0 ? ' set' : '')+(sel ? ' sel' : '')+'" data-wdc="'+c+','+r+'">'+(k >= 0 ? wdLabel(c, k) : cd.length <= 2 && cd.length < n ? '<em>'+cd.map(function(q){ return esc(WARD.cats[c].items[q].en); }).join('<br>')+'</em>' : '<u>'+cd.map(function(){ return '・'; }).join('')+'</u>')+'</button>'; }
+  }
+  h += '</div>';
+  if(WD.sel){ c = WD.sel[0]; r = WD.sel[1];
+    h += '<div class="wdp"><div class="wdph"><b>'+(r + 1)+'号室の'+WD_ROW[WARD.cats[c].key]+'</b><span class="chips"><button class="chip" type="button" data-wdm="set" aria-pressed="'+(WD.mode === 'set')+'">決める</button><button class="chip" type="button" data-wdm="x" aria-pressed="'+(WD.mode === 'x')+'">消す</button></span></div><div class="wdo">';
+    for(var q = 0; q < n; q++){ var w = wdWhere(c, q), here = w === r, xx = !!WD.x[c][r][q];
+      h += '<button type="button" class="'+(here ? 'on' : '')+(xx ? ' xx' : '')+(w >= 0 && !here ? ' else' : '')+'" data-wdo="'+q+'">'+wdLabel(c, q)+(w >= 0 && !here ? '<small>'+(w + 1)+'号室</small>' : '')+'</button>'; }
+    h += '</div></div>';
+  } else h += '<div class="wdp tip">マスをタップして、当てはまるものを入れよう。1号室がいちばん左。</div>';
+  h += '<ol class="wdq">'+P.clues.map(function(q, i){ return '<li class="'+(WD.used[i] ? 'used' : '')+'"><button type="button" class="t en" data-wdq="'+i+'">'+esc(q.en)+'</button><button type="button" class="j" data-wdj="'+i+'" aria-pressed="'+(!!WD.ja[i])+'">訳</button>'+(WD.ja[i] ? '<p>'+esc(q.ja)+'</p>' : '')+'</li>'; }).join('')+'</ol>';
+  h += '<div class="wdfoot">'+(last ? '' : '<button class="pb ghost" type="button" data-wdhint="1">ヒント</button>')+'<button class="pb" type="button" data-wdchk="1"'+(wdFull() ? '' : ' disabled')+'>こたえあわせ</button></div></div>';
+  var old = document.querySelector('.wdq'), sc = old ? old.scrollTop : 0;
+  $('les').innerHTML = h;
+  var nw = document.querySelector('.wdq'); if(nw) nw.scrollTop = sc;
+}
+function wdPick(k){
+  var c = WD.sel[0], r = WD.sel[1];
+  if(WD.mode === 'x'){ if(WD.v[c][r] === k) WD.v[c][r] = -1; if(WD.x[c][r][k]) delete WD.x[c][r][k]; else WD.x[c][r][k] = 1; }
+  else if(WD.v[c][r] === k) WD.v[c][r] = -1;
+  else { var w = wdWhere(c, k); if(w >= 0) WD.v[c][w] = -1; WD.v[c][r] = k; delete WD.x[c][r][k]; }
+  SND.tap(); wdSave(); wdDraw();
+}
+function wdHint(){
+  var P = WD.P, c, r, t = null;
+  if(WD.sel && WD.v[WD.sel[0]][WD.sel[1]] !== P.sol[WD.sel[0]][WD.sel[1]]) t = WD.sel;
+  for(c = 0; c < P.c && !t; c++) for(r = 0; r < P.n && !t; r++) if(WD.v[c][r] >= 0 && WD.v[c][r] !== P.sol[c][r]) t = [c, r];
+  for(c = 0; c < P.c && !t; c++) for(r = 0; r < P.n && !t; r++) if(WD.v[c][r] < 0) t = [c, r];
+  if(!t) return;
+  var k = P.sol[t[0]][t[1]], w = wdWhere(t[0], k); if(w >= 0) WD.v[t[0]][w] = -1;
+  WD.v[t[0]][t[1]] = k; delete WD.x[t[0]][t[1]][k]; WD.hint++; WD.sel = t; SND.pair(); wdSave(); wdDraw();
+}
+function wdCheck(){
+  var P = WD.P, ok = true, c, r;
+  for(c = 0; c < P.c; c++) for(r = 0; r < P.n; r++) if(WD.v[c][r] !== P.sol[c][r]) ok = false;
+  if(!ok){ WD.wrong++; wdSave(); SND.ng(); var b = document.querySelector('.wdb'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    var f = document.querySelector('.wdfoot'), m = document.createElement('p'); m.className = 'wdmsg'; m.textContent = 'どこかがちがうようです'; f.appendChild(m); setTimeout(function(){ m.remove(); }, 1800); return; }
+  var stars = WD.hint ? 1 : WD.wrong ? 2 : 3, i = WD.i, last = i === WARD.stages.length - 1, first = !S.ward.st[i];
+  S.ward.st[i] = Math.max(S.ward.st[i] || 0, stars); S.ward.save = null;
+  var xp = first ? 5 + i * 2 : 2; addXP(xp); bumpStreak(); save();
+  WD.sel = null; wdDraw();
+  var cells = document.querySelectorAll('.wdc'); cells.forEach(function(el, j){ setTimeout(function(){ el.classList.add('ok'); tone([[620 + (j % P.n) * 70, 0, .06, 'sine', .08]]); }, 60 * j); });
+  setTimeout(function(){ if(!WD || WD.i !== i) return; SND.win(); confetti();
+    $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot('yay')+'</div><h2>'+(last ? '全問クリア！' : '解けた！')+'</h2><div class="wdbig">'+wdStars(stars)+'</div>'
+      + '<p class="note" style="margin:0 0 14px">'+(stars === 3 ? 'ヒントなし、一発正解。' : stars === 2 ? 'ヒントなしで正解。' : 'ヒントを使って正解。')+'　+'+xp+' XP</p>'
+      + '<div style="display:grid;gap:10px;width:100%">'+(last ? '' : '<button class="pb" type="button" data-wds="'+(i + 1)+'">つぎの問題</button>')+'<button class="pb ghost" type="button" data-wdback="1">問題の一覧</button></div></div></div>'; hdr(); }, 60 * cells.length + 700);
+}
 /* （いまは自主練の一覧から外してある。入口は startPractice('hunt') のみ） */
 /* ---------- ことばハント：お題のことばを、下の単語たちから見つけてタップ。並ぶ・リールで回る・ふわふわ動く・入れかわる ---------- */
 var HT = null, HT_POOL = null, HT_T0 = 60, HT_GAP = 38;
@@ -2459,7 +2585,8 @@ window.addEventListener('pagehide', function(){ themeStop(0.05); rbStop(); });
 var ACH = [
   {id:'all', name:'外来コンプリート', how:'すべての番号を診る', ok:function(){ return NODES.every(function(n){ return S.done[n.id] != null; }); }},
   {id:'rankS', name:'国際外来のエース', how:'英語力ランクで S を取る', ok:function(){ return !!(S.rank && S.rank.best && S.rank.best.r === 'S'); }},
-  {id:'moon', name:'月面着陸', how:'つづりロケットで月に着く', ok:function(){ return !!(S.roc && S.roc.best >= MR_CLS[0][0]); }}
+  {id:'moon', name:'月面着陸', how:'つづりロケットで月に着く', ok:function(){ return !!(S.roc && S.roc.best >= MR_CLS[0][0]); }},
+  {id:'ward', name:'病棟の名探偵', how:'病室パズルの最終問題を解く', ok:function(){ return !!(S.ward && S.ward.st && S.ward.st[WARD.stages.length - 1]); }}
 ];
 var OP = null;
 function achCheck(){
@@ -2798,6 +2925,7 @@ function mergeEigo(b, l, c){
   var lr = ls.rank, cr = cs.rank;
   if(lr || cr){ lr = lr || {hist:[]}; cr = cr || {hist:[]}; var hm = {}; (lr.hist||[]).concat(cr.hist||[]).forEach(function(h){ hm[h.t] = h; });
     o.rank = {hist:Object.keys(hm).sort().map(function(k){ return hm[k]; }).slice(-30), best:(cr.best && (!lr.best || cr.best.score > lr.best.score)) ? cr.best : lr.best, last:lr.last || cr.last, day:dnum(cr.day||'') > dnum(lr.day||'') ? cr.day : lr.day}; }
+  if(ls.ward || cs.ward){ var lw2 = ls.ward || {st:{}}, cw2 = cs.ward || {st:{}}; o.ward = {st:{}, save:lw2.save || null}; [lw2.st||{}, cw2.st||{}].forEach(function(m){ for(var k in m) o.ward.st[k] = Math.max(o.ward.st[k]||0, m[k]); }); }
   if(ls.hunt || cs.hunt){ var bh = bs.hunt || {}, lh = ls.hunt || {}, chh = cs.hunt || {}; o.hunt = {best:Math.max(lh.best||0, chh.best||0), runs:U.add3(bh.runs, lh.runs, chh.runs)}; }
   if(ls.roc || cs.roc){ var bm = bs.roc || {}, lm = ls.roc || {}, cm = cs.roc || {}; o.roc = {best:Math.max(lm.best||0, cm.best||0), time:(lm.time && cm.time) ? Math.min(lm.time, cm.time) : (lm.time || cm.time || 0), runs:U.add3(bm.runs, lm.runs, cm.runs)}; }
   if(ls.roll || cs.roll){ o.roll = {}; [cs.roll||{}, ls.roll||{}].forEach(function(m){ for(var k in m) o.roll[k] = o.roll[k] ? Math.min(o.roll[k], m[k]) : m[k]; }); }
