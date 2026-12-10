@@ -1976,8 +1976,8 @@ function mrIntro(){
 }
 function mrPick(){
   if(!MR_POOL){ MR_POOL = {1:[],2:[],3:[],4:[]}; D.words.forEach(function(w){ if(/^[a-z][a-z -]*[a-z]$/.test(w.en) && w.en.length >= 3 && w.en.length <= 14) MR_POOL[w.lv].push(w); }); }
-  /* 高度に合わせて、初級 → 専門へ少しずつ移る。2,400km で専門が中心になる */
-  var c = 1 + 3 * Math.min(1, MR.dist / 2400), ws = [1,2,3,4].map(function(v){ return Math.max(0, 1 - Math.abs(v - c) / 1.25); }), r = Math.random() * (ws[0] + ws[1] + ws[2] + ws[3]), lv = 4;
+  /* 高度に合わせて、初級 → 専門へ少しずつ移る。2,000km から先は専門だけ */
+  var c = 1 + 3.3 * Math.min(1, MR.dist / 2000), ws = [1,2,3,4].map(function(v){ return Math.max(0, 1 - Math.abs(v - c) / 1.25); }), r = Math.random() * (ws[0] + ws[1] + ws[2] + ws[3]), lv = 4;
   for(var i = 0; i < 4; i++){ r -= ws[i]; if(r <= 0){ lv = i + 1; break; } }
   var w, n = 0; do { w = MR_POOL[lv][Math.floor(Math.random() * MR_POOL[lv].length)]; } while(MR.used[w.id] && ++n < 20);
   MR.used[w.id] = 1; return w;
@@ -2050,7 +2050,7 @@ function mrFrame(now){
   if(MR.mode === 'fly'){
     MR.el += dt;
     /* 燃料は少しずつ減る。聞いている間（出題直後）は止める。時間がたつほど減りが速い */
-    if(now > MR.hold) MR.fuel -= (1.8 + Math.min(MR.el, 110) * 0.03) * (MR.fuel < 25 ? 0.6 : 1) * dt;   /* 赤ゾーンは減りをゆるめる */
+    if(now > MR.hold) MR.fuel -= (1.8 + MR.el * 0.03) * (MR.fuel < 25 ? 0.6 : 1) * dt;   /* 赤ゾーンは減りをゆるめる */
     /* 同じ場所で4秒止まったら、その1文字をうっすら見せる */
     if(MR.run && MR.w && !MR.hint && now > MR.lock && MR.pos < MR.w.en.length && now - MR.pt > (MR.hn ? 2200 : 4000)){ MR.hint = true; MR.hn++; MR.wm++; MR.st = 0; mrBox(); }   /* 一度ヒントが出た単語は、次の文字から早めに出す */
     if(MR.dist >= MR_CLS[0][0]) mrFinish(true, now);
