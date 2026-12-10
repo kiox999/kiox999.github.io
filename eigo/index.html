@@ -1976,8 +1976,9 @@ function mrIntro(){
 }
 function mrPick(){
   if(!MR_POOL){ MR_POOL = {1:[],2:[],3:[],4:[]}; D.words.forEach(function(w){ if(/^[a-z][a-z -]*[a-z]$/.test(w.en) && w.en.length >= 3 && w.en.length <= 14) MR_POOL[w.lv].push(w); }); }
-  var d = MR.dist, top = d < 250 ? 1 : d < 700 ? 2 : d < 1300 ? 3 : 4, lv = top;
-  if(top > 1 && top < 4 && Math.random() < 0.3) lv = 1 + Math.floor(Math.random() * (top - 1));   /* 1,300km から先は専門レベルだけ */
+  /* 高度に合わせて、初級 → 専門へ少しずつ移る。2,400km で専門が中心になる */
+  var c = 1 + 3 * Math.min(1, MR.dist / 2400), ws = [1,2,3,4].map(function(v){ return Math.max(0, 1 - Math.abs(v - c) / 1.25); }), r = Math.random() * (ws[0] + ws[1] + ws[2] + ws[3]), lv = 4;
+  for(var i = 0; i < 4; i++){ r -= ws[i]; if(r <= 0){ lv = i + 1; break; } }
   var w, n = 0; do { w = MR_POOL[lv][Math.floor(Math.random() * MR_POOL[lv].length)]; } while(MR.used[w.id] && ++n < 20);
   MR.used[w.id] = 1; return w;
 }
