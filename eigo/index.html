@@ -449,6 +449,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .mrd{position:absolute;left:10px;top:8px;display:flex;align-items:baseline;gap:4px;color:#fff;text-shadow:0 1px 3px #0008}.mrd b{font:800 32px/1 Inter,sans-serif}.mrd small{font:800 13px Inter,sans-serif}
 .mrd span{margin-left:8px;font-size:13px;font-weight:900;background:#1b1b1f;color:#fff;border-radius:7px;padding:1px 9px;text-shadow:none}.mrd span.pop{animation:mrpop .5s}
 @keyframes mrpop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+.mrtm{position:absolute;right:10px;top:10px;font:800 15px Inter,sans-serif;color:#fff;text-shadow:0 1px 3px #0009;font-variant-numeric:tabular-nums}
 .mrx{position:absolute;left:10px;bottom:8px;font:800 14px Inter,"Zen Kaku Gothic New",sans-serif;color:#fff;text-shadow:0 1px 3px #0009}.mrx.max{color:#ffe27a}
 .mrq{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px 12px;min-height:0}
 .mrja{font-size:19px;font-weight:900;text-align:center;line-height:1.35}
@@ -1995,7 +1996,7 @@ function mrIntro(){
   var m = S.roc || {};
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-mrx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>つづりロケット</h2><p class="note">聞こえた単語をつづって、月をめざそう。</p></div></div>'
-    + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+' km（'+mrCls(m.best)[2]+'）' : 'まだなし')+'</dd>'+(m.time ? '<dt>月まで最速</dt><dd>'+m.time+'秒</dd>' : '')+'</dl></div>'
+    + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+' km（'+mrCls(m.best)[2]+'）' : 'まだなし')+'</dd>'+(m.time ? '<dt>月まで最速</dt><dd>'+Math.floor(m.time / 60)+'分'+('0'+m.time % 60).slice(-2)+'秒</dd>' : '')+'</dl></div>'
     + '<p class="note">単語を決めると燃料補給。ノーミスが続くほど加速します。</p>'
     + '<div class="opt2"><b>BGM</b><div class="chips"><button class="chip" type="button" data-mrbgm="1" aria-pressed="'+S.rbgm+'">オン</button><button class="chip" type="button" data-mrbgm="0" aria-pressed="'+(!S.rbgm)+'">オフ</button></div></div>'
     + '<button class="pb" type="button" data-mrgo="1">スタート</button></div></div>';
@@ -2017,7 +2018,7 @@ function mrStart(){
   for(i = 0; i < 80; i++) fx.stars.push({x:Math.random(), y:Math.random(), r:0.5 + Math.random() * 1.2, d:0.25 + Math.random() * 0.75, tw:Math.random() * 6});
   var rows = ['qwertyuiop','asdfghjkl','zxcvbnm'];
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-mrx="1" aria-label="やめる">×</button><span class="mrfl">燃料</span><div class="mrbar"><i id="mrT"></i></div></div>'
-    + '<div class="mr"><div class="mrsky" id="mrSky"><canvas id="mrCv"></canvas><div class="mrd"><b id="mrD">0</b><small>km</small><span id="mrC">地上</span></div><div class="mrx" id="mrX"></div></div>'
+    + '<div class="mr"><div class="mrsky" id="mrSky"><canvas id="mrCv"></canvas><div class="mrd"><b id="mrD">0</b><small>km</small><span id="mrC">地上</span></div><div class="mrx" id="mrX"></div><div class="mrtm" id="mrTm">0:00</div></div>'
     + '<div class="mrq"><div class="mrja" id="mrJa">　</div><div class="mrbox en" id="mrBox"></div><div class="mrnext" id="mrNext">　</div>'
     + '<div class="mrtools">'+(TTS ? '<button class="chip" type="button" data-mrsay="1">'+I.spk+'もう一度</button>' : '')+'<button class="chip" type="button" data-mrpass="1">パス</button></div></div>'
     + '<div class="mrkb" id="mrKb">'+rows.map(function(r){ return '<div>'+r.split('').map(function(c){ return '<button type="button" data-mrk="'+c+'">'+c+'</button>'; }).join('')+'</div>'; }).join('')+'</div></div>';
@@ -2086,7 +2087,7 @@ function mrFrame(now){
   var bar = $('mrT'); if(!bar) return;
   bar.style.width = MR.fuel+'%'; var low = MR.fuel < 25 && MR.mode === 'fly'; bar.classList.toggle('low', MR.fuel < 25);
   if(low){ fx.beep -= dt; if(fx.beep <= 0){ fx.beep = 0.9; tone([[440,0,.08,'square',.045],[440,.14,.08,'square',.045]]); } }
-  $('mrD').textContent = Math.round(MR.show);
+  $('mrD').textContent = Math.round(MR.show); var es = Math.floor(MR.el); $('mrTm').textContent = Math.floor(es / 60)+':'+('0'+es % 60).slice(-2);
   var c = mrCls(MR.dist);
   if(fx.stage !== c[1]){ fx.stage = c[1]; $('mrC').textContent = c[2]; if(c[0] > 0 && c[1] !== 'S'){ SND.combo(); fx.banner = {txt:c[2]+' 突破！', t0:now, col:'#fff'}; fx.flash = 0.45; fx.shake = 4; $('mrC').classList.remove('pop'); void $('mrC').offsetWidth; $('mrC').classList.add('pop'); } }
   if(MR.mode === 'fly'){
@@ -2230,7 +2231,7 @@ function mrEnd(moon){
   $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot('yay')+'</div><h2>'+(moon ? '月に着いた！' : rec && d >= 350 ? '自己ベスト！' : '燃料切れ…')+'</h2>'
     + '<div class="mrres"><b><i id="mrN">0</i><small> km</small></b></div>'
     + '<div class="mrtrk" id="mrTrk">'+path.map(function(q, i){ return '<div data-i="'+i+'"><i></i><span>'+q[2]+'</span></div>'; }).join('')+'</div>'
-    + '<div class="chart mrlate" id="mrLate"><dl>'+(moon ? '<dt>かかった時間</dt><dd>'+sec+'秒'+(fast ? '（最速）' : '')+'</dd>' : '')+(lw ? '<dt>最後の単語</dt><dd><span class="en">'+esc(lw.en)+'</span>（'+esc(lw.ja)+'）</dd>' : '')+'<dt>つづれた単語</dt><dd>'+words+'</dd><dt>ノーミス最長</dt><dd>'+maxst+'連続</dd><dt>ミス</dt><dd>'+miss+'</dd><dt>自己ベスト</dt><dd>'+S.roc.best+' km</dd><dt>もらったXP</dt><dd>+'+xp+'</dd></dl></div>'
+    + '<div class="chart mrlate" id="mrLate"><dl>'+'<dt>'+(moon ? '月までの時間' : '飛んだ時間')+'</dt><dd>'+Math.floor(sec / 60)+'分'+('0'+sec % 60).slice(-2)+'秒'+(fast ? '（最速）' : '')+'</dd>'+(lw ? '<dt>最後の単語</dt><dd><span class="en">'+esc(lw.en)+'</span>（'+esc(lw.ja)+'）</dd>' : '')+'<dt>つづれた単語</dt><dd>'+words+'</dd><dt>ノーミス最長</dt><dd>'+maxst+'連続</dd><dt>ミス</dt><dd>'+miss+'</dd><dt>自己ベスト</dt><dd>'+S.roc.best+' km</dd><dt>もらったXP</dt><dd>+'+xp+'</dd></dl></div>'
     + (healed ? '<p class="note" style="margin:0">カシオレを1杯おかわり。</p>' : '')
     + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-mrgo="1">もう一度</button><button class="pb ghost" type="button" data-mrx="1">おわる</button></div></div></div>';
   hdr();
