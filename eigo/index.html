@@ -442,6 +442,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .mrbar{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}.mrbar i{display:block;height:100%;width:100%;background:var(--mon);border-radius:99px}
 .mrfl{font-size:12px;font-weight:900;color:var(--mut)}.mrbar i.low{background:var(--seal);animation:mrlow .4s linear infinite alternate}
 @keyframes mrlow{to{opacity:.45}}
+.mrbar.gain{animation:mrgain .45s}.mrbar i{transition:width .25s}
+@keyframes mrgain{0%{box-shadow:0 0 0 0 var(--mon);transform:scaleY(1)}35%{box-shadow:0 0 0 5px color-mix(in srgb,var(--mon) 45%,transparent);transform:scaleY(1.5)}100%{box-shadow:0 0 0 0 transparent;transform:scaleY(1)}}
 .mrsky{position:relative;height:clamp(120px,28vh,250px);margin:8px 12px 0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#96d7f0}
 .mrsky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mrd{position:absolute;left:10px;top:8px;display:flex;align-items:baseline;gap:4px;color:#fff;text-shadow:0 1px 3px #0008}.mrd b{font:800 32px/1 Inter,sans-serif}.mrd small{font:800 13px Inter,sans-serif}
@@ -1957,6 +1959,7 @@ var MR = null;
 var MR_CLS = [[2800,'S','月'],[2000,'A','宇宙'],[1300,'B','成層圏'],[750,'C','雲の上'],[350,'D','山の上'],[0,'E','地上']];
 var MR_POOL = null;
 function mrMul(){ return 1 + Math.min(4, MR ? MR.st : 0) * 0.25; }
+function mrGain(){ var b = document.querySelector('.mrbar'); if(b){ b.classList.remove('gain'); void b.offsetWidth; b.classList.add('gain'); } }
 function mrFuel(n){ if(MR) MR.fuel = Math.max(0, Math.min(100, MR.fuel + n)); }
 function mrCls(d){ for(var i = 0; i < MR_CLS.length; i++) if(d >= MR_CLS[i][0]) return MR_CLS[i]; return MR_CLS[MR_CLS.length-1]; }
 function mrNextCls(d){ for(var i = MR_CLS.length - 1; i >= 0; i--) if(MR_CLS[i][0] > d) return MR_CLS[i]; return null; }
@@ -1967,7 +1970,7 @@ function mrIntro(){
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-mrx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>つづりロケット</h2><p class="note">聞こえた単語をつづって、月をめざそう。</p></div></div>'
     + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+' km（'+mrCls(m.best)[2]+'）' : 'まだなし')+'</dd>'+(m.time ? '<dt>月まで最速</dt><dd>'+m.time+'秒</dd>' : '')+'</dl></div>'
-    + '<p class="note">つづると燃料補給、ミスで燃料もれ。ノーミスが続くほど加速します。</p>'
+    + '<p class="note">単語を決めると燃料補給、ミスで燃料もれ。ノーミスが続くほど加速します。</p>'
     + '<div class="opt2"><b>BGM</b><div class="chips"><button class="chip" type="button" data-mrbgm="1" aria-pressed="'+S.rbgm+'">オン</button><button class="chip" type="button" data-mrbgm="0" aria-pressed="'+(!S.rbgm)+'">オフ</button></div></div>'
     + '<button class="pb" type="button" data-mrgo="1">スタート</button></div></div>';
 }
@@ -2014,9 +2017,9 @@ function mrKey(c){
   var en = MR.w.en, fx = MR.fx; while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
   var kb = document.querySelector('[data-mrk="'+c+'"]');
   if(en[MR.pos] === c){
-    MR.pos++; MR.dist += 5 * mrMul(); mrFuel(1.3); fx.kick = Math.min(1, fx.kick + 0.35); while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
+    MR.pos++; MR.dist += 5 * mrMul(); mrFuel(1); fx.kick = Math.min(1, fx.kick + 0.35); while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
     tone([[900 + Math.min(MR.pos, 12) * 40, 0, .04, 'sine', .07]]);
-    if(MR.pos >= en.length){ MR.words++; if(!MR.wm){ MR.clean++; MR.st++; MR.maxst = Math.max(MR.maxst, MR.st); } MR.dist += 10 * mrMul(); mrFuel(3); SND.pair(); fx.kick = 1; fx.rings.push({r:14, a:1}); mrBox(); var b = $('mrBox'); b.classList.add('ok'); MR.lock = performance.now() + 260; var w0 = MR.w; setTimeout(function(){ if(MR && MR.run && MR.w === w0){ b.classList.remove('ok'); mrWord(); } }, 260); }
+    if(MR.pos >= en.length){ MR.words++; if(!MR.wm){ MR.clean++; MR.st++; MR.maxst = Math.max(MR.maxst, MR.st); } MR.dist += 10 * mrMul(); mrFuel(6); mrGain(); SND.pair(); fx.kick = 1; fx.rings.push({r:14, a:1}); mrBox(); var b = $('mrBox'); b.classList.add('ok'); MR.lock = performance.now() + 260; var w0 = MR.w; setTimeout(function(){ if(MR && MR.run && MR.w === w0){ b.classList.remove('ok'); mrWord(); } }, 260); }
     else mrBox();
   } else {
     MR.miss++; MR.wm++; MR.st = 0; mrFuel(-6); MR.lock = performance.now() + 250; fx.shake = 6; fx.red = 1; fx.spark = 12;
@@ -2027,7 +2030,7 @@ function mrKey(c){
 }
 function mrPass(){
   if(!MR || !MR.run || !MR.w || performance.now() < MR.lock) return;
-  MR.wm++; MR.st = 0; mrFuel(-4); MR.lock = performance.now() + 1500; MR.hold = MR.lock; mrBox(true); var w0 = MR.w;
+  MR.wm++; MR.st = 0; MR.lock = performance.now() + 1500; MR.hold = 0; mrBox(true); var w0 = MR.w;
   setTimeout(function(){ if(MR && MR.run && MR.w === w0) mrWord(); }, 1500);
 }
 function mrFinish(moon, now){
@@ -2043,7 +2046,7 @@ function mrFrame(now){
   if(MR.mode === 'fly'){
     MR.el += dt;
     /* 燃料は少しずつ減る。聞いている間（出題直後）は止める。時間がたつほど減りが速い */
-    if(now > MR.hold) MR.fuel -= (1.8 + MR.el * 0.03) * dt;
+    if(now > MR.hold) MR.fuel -= (1.8 + MR.el * 0.03) * (MR.fuel < 25 ? 0.6 : 1) * dt;   /* 赤ゾーンは減りをゆるめる */
     if(MR.dist >= MR_CLS[0][0]) mrFinish(true, now);
     else if(MR.fuel <= 0){ MR.fuel = 0; mrFinish(false, now); }
   }
