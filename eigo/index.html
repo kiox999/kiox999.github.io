@@ -1233,7 +1233,7 @@ $('les').addEventListener('click', function(ev){
   if((t = ev.target.closest('[data-mrbgm]'))){ S.rbgm = t.dataset.mrbgm === '1'; save(); SND.tap(); mrIntro(); return; }
   if(ev.target.closest('[data-wdx]')){ ev.stopPropagation(); if(WD){ wdIntro(); } else { pbStop(); quit(); } return; }
   if(ev.target.closest('[data-wdback]')){ wdIntro(); return; }
-  if((t = ev.target.closest('[data-wdbgm]'))){ S.pbgm = t.dataset.wdbgm === '1'; save(); SND.tap(); wdIntro(); return; }
+  if((t = ev.target.closest('[data-wdbgm]'))){ S.pbgm = t.dataset.wdbgm === '1'; save(); SND.tap(); if(!S.pbgm) pbStop(); wdIntro(); return; }
   if((t = ev.target.closest('[data-wds]'))){ SND.tap(); wdStart(+t.dataset.wds); return; }
   if((t = ev.target.closest('[data-wdc]')) && WD){ var cr = t.dataset.wdc.split(','); WD.sel = (WD.sel && WD.sel[0] === +cr[0] && WD.sel[1] === +cr[1]) ? null : [+cr[0], +cr[1]]; wdDraw(); return; }
   if((t = ev.target.closest('[data-wdo]')) && WD && WD.sel){ wdPick(+t.dataset.wdo); return; }
@@ -2292,7 +2292,7 @@ if(!S.ward) S.ward = {st:{}, save:null};
 function wdOpenOk(i){ return i === 0 || S.ward.st[i-1]; }
 function wdStars(n){ return '<span class="wdst">'+[1,2,3].map(function(k){ return '<i class="'+(k <= n ? 'on' : '')+'">★</i>'; }).join('')+'</span>'; }
 function wdIntro(){
-  closeSheet(); L = null; WD = null; pbStop();
+  closeSheet(); L = null; WD = null; pbStart();   /* 一覧でも流しっぱなし。止めるのは閉じたときだけ */
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
   var last = WARD.stages.length - 1;
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-wdx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
