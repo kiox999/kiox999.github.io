@@ -1283,7 +1283,7 @@ function check(){
     var v = $('typ').value; ok = norm(v) === norm(it.en); $('typ').disabled = true;
     /* 同じ訳をもつ別の言い方（略語・同義語）も正解にする */
     if(!ok){ var nv = norm(v); if(nv && ALL.some(function(x){ return x.ja === it.ja && norm(x.en) === nv; })){ ok = true; extra.alt = true; } }
-    if(!ok){ var a = norm(v), b = norm(it.en); if(b.length >= 5 && lev(a,b) === 1){ ok = true; extra.typo = true; } }
+    if(!ok){ var a = norm(v), b = norm(it.en); if(b.length >= 5 && lev(a,b) === 1){ ok = true; extra.typo = true; } else if(a && lev(a,b) <= 2) extra.near = true; }   /* 2文字ちがいまでは「惜しい」 */
   } else if(e.ty === 'csay' || e.ty === 'chear'){
     if(L.sel == null) return;
     ok = !!e.o[L.sel][1];
@@ -1317,7 +1317,7 @@ function result(ok, extra){
   }
   setProg();
   var f = $('foot'), h = '', good = ok || isMatch;
-  var stamp = '<div class="hanko">'+(isMatch ? (ok ? '完璧' : '完了') : ok ? '正解' : '惜しい')+'</div>';
+  var stamp = '<div class="hanko">'+(isMatch ? (ok ? '完璧' : '完了') : ok ? '正解' : extra.near ? '惜しい' : '不正解')+'</div>';
   if(isMatch){
     h = '<div class="verd">'+(ok ? pick(PRAISE) : 'ぜんぶつないだ！（'+extra.match+'回ミス）')+'</div>';
   } else if(isCase){
