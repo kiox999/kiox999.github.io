@@ -1597,7 +1597,6 @@ function practice(){
     + card('drama', '<svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 012 2v5a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V7a2 2 0 012-2z" fill="#fff"/><path d="M19 9h1a2 2 0 012 2v4a2 2 0 01-2 2v2l-3-2h-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>', 'var(--l2)', '外来ドラマ', '診察のやりとりを、通しで聞き流し', !TTS)
     + card('dict', '<svg viewBox="0 0 24 24"><path d="M4 17l1-4 9-9 3 3-9 9z" fill="#fff"/><path d="M13 20h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>', 'var(--l1)', 'ディクテーション', '聞こえた英語を書きとる。穴あきならスマホでも', !TTS)
     + card('rocket', '<svg viewBox="0 0 24 24"><path d="M12 2c-4 4-5 9-4 15h8c1-6 0-11-4-15z" fill="#fff"/><path d="M8 13l-3 5 3-1M16 13l3 5-3-1M10.5 19l1.5 3 1.5-3" fill="#fff"/><circle cx="12" cy="9" r="2" fill="#2c5e9e"/></svg>', 'var(--l4)', 'つづりロケット', '聞こえた単語をつづって、燃料が切れる前に月へ', false)
-    + card('hunt', '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M15 15l5.5 5.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>', 'var(--l3)', 'ことばハント', 'お題のことばを、動く単語の中から見つける', false)
     + card('weak', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#e0401c" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="#e0401c"/></svg>', '#fff0ec', '苦手をつぶす', weak.length ? 'まちがえたことば '+weak.length+'個から出題' : 'まちがえたことばは、まだありません', !weak.length)
     + card('listen', '<span style="color:#fff;display:grid">'+I.spk+'</span>', 'var(--mon)', 'リスニング特訓', TTS ? (seenN >= 4 ? '習ったことばを、耳だけで聞きとる' : '外来で1つ診ると使えます') : 'この端末では読み上げが使えません', !TTS || seenN < 4)
     + card('mix', I.star, '#fff4cc', 'ランダム復習', seenN >= 4 ? '習ったことば '+seenN+'個からランダム' : '外来で1つ診ると使えます', seenN < 4)
@@ -2243,6 +2242,7 @@ function mrEnd(moon){
     if(k < 1){ requestAnimationFrame(up); return; }
     tr.children[reach].classList.add('peak'); $('mrLate').classList.add('in'); SND.win(); if(rec || moon) confetti(); })(t0);
 }
+/* （いまは自主練の一覧から外してある。入口は startPractice('hunt') のみ） */
 /* ---------- ことばハント：お題のことばを、下の単語たちから見つけてタップ。並ぶ・リールで回る・ふわふわ動く・入れかわる ---------- */
 var HT = null, HT_POOL = null, HT_T0 = 60, HT_GAP = 38;
 var HT_CLS = [[10000,'S'],[7000,'A'],[4500,'B'],[2500,'C'],[1000,'D'],[0,'E']];
@@ -2461,8 +2461,7 @@ window.addEventListener('pagehide', function(){ themeStop(0.05); rbStop(); });
 var ACH = [
   {id:'all', name:'外来コンプリート', how:'すべての番号を診る', ok:function(){ return NODES.every(function(n){ return S.done[n.id] != null; }); }},
   {id:'rankS', name:'国際外来のエース', how:'英語力ランクで S を取る', ok:function(){ return !!(S.rank && S.rank.best && S.rank.best.r === 'S'); }},
-  {id:'moon', name:'月面着陸', how:'つづりロケットで月に着く', ok:function(){ return !!(S.roc && S.roc.best >= MR_CLS[0][0]); }},
-  {id:'hunt', name:'千里眼', how:'ことばハントで S を取る', ok:function(){ return !!(S.hunt && S.hunt.best >= HT_CLS[0][0]); }}
+  {id:'moon', name:'月面着陸', how:'つづりロケットで月に着く', ok:function(){ return !!(S.roc && S.roc.best >= MR_CLS[0][0]); }}
 ];
 var OP = null;
 function achCheck(){
