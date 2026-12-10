@@ -485,7 +485,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .htc.en{font:800 15.5px Inter,sans-serif}
 .htc.ok{background:var(--mon);color:#fff;border-color:var(--mond)}.htc.in{animation:htin .25s}@keyframes htin{from{opacity:0}to{opacity:1}}
 .htc.ng{background:var(--ngbg);border-color:var(--seal);color:var(--seal)}
-.htc.hint{animation:hthint .7s ease-in-out infinite alternate}@keyframes hthint{from{box-shadow:0 3px 0 var(--ink)}to{box-shadow:0 3px 0 var(--ink),0 0 0 5px color-mix(in srgb,var(--amber) 70%,transparent);background:var(--hl)}}
+.htq em{font-style:normal;font-size:13px;font-weight:900;color:var(--l3);min-height:20px;opacity:0;transition:opacity .25s}.htq em.on{opacity:1}
 .htc.dim{opacity:.3}.htc.tgt{background:var(--hl);z-index:6;outline:4px solid var(--seal);animation:htans .5s infinite alternate}@keyframes htans{to{outline-color:transparent}}
 .htp{position:absolute;z-index:4;font:800 16px Inter,sans-serif;font-style:normal;color:var(--mond);transform:translate(-50%,-50%);animation:htp .7s forwards;pointer-events:none}
 @keyframes htp{to{transform:translate(-50%,-190%);opacity:0}}
@@ -2255,7 +2255,7 @@ function htIntro(){
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-htx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>ことばハント</h2><p class="note">お題のことばを、下から見つけてタップ。</p></div></div>'
     + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+' 点（'+htCls(m.best)[1]+'）' : 'まだなし')+'</dd></dl></div>'
-    + '<p class="note">見つけると時間が増え、まちがえると減ります。迷ったら、少し待つとヒントが光ります。</p>'
+    + '<p class="note">見つけると時間が増え、まちがえると減ります。迷ったら、少し待つとヒントが出ます。</p>'
     + '<button class="pb" type="button" data-htgo="1">スタート</button></div></div>';
 }
 function htPick(n, avoid){
@@ -2274,7 +2274,7 @@ function htStart(){
   htStop();
   HT = {n:0, score:0, combo:0, best:0, miss:0, missed:[], time:HT_T0, last:performance.now(), raf:0, tm:0, run:false, lock:0, chips:[], target:null, tq:0, ph:-1, mode:'grid', dir:'ja', sp:1, sh:0, over:false};
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-htx="1" aria-label="やめる">×</button><div class="mrbar"><i id="htT"></i></div><b class="htsc" id="htS">0</b></div>'
-    + '<div class="ht"><div class="htq"><small id="htL">　</small><b id="htQ">　</b><span id="htCb"></span></div><div class="htf" id="htF"><div class="htban" id="htB"></div></div></div>';
+    + '<div class="ht"><div class="htq"><small id="htL">　</small><b id="htQ">　</b><em id="htH">　</em><span id="htCb"></span></div><div class="htf" id="htF"><div class="htban" id="htB"></div></div></div>';
   wakeOn();
   HT.raf = requestAnimationFrame(htFrame);
   htPhase();
@@ -2310,7 +2310,7 @@ function htSlots(snap){
 }
 function htNext(skip){
   var cs = HT.chips.filter(function(c){ return c !== skip; }); if(!cs.length) cs = HT.chips;
-  HT.chips.forEach(function(c){ c.el.classList.remove('hint'); });
+  var hh = $('htH'); if(hh){ hh.classList.remove('on'); hh.textContent = '　'; }
   HT.target = cs[Math.floor(Math.random() * cs.length)]; HT.tq = performance.now(); HT.pm = 0; HT.hint = false;
   var w = HT.target.w;
   $('htL').textContent = HT.dir === 'ja' ? '英語は？' : '日本語は？';
@@ -2341,8 +2341,12 @@ function htTap(i){
     var bar = $('htT').parentNode; bar.classList.remove('hit'); void bar.offsetWidth; bar.classList.add('hit');
   }
 }
-/* 6秒見つからないか、2回まちがえたら、答えがうっすら光る */
-function htHint(){ if(HT && HT.target && !HT.hint){ HT.hint = true; HT.target.el.classList.add('hint'); } }
+/* 6秒見つからないか、2回まちがえたら、ことばの手がかりを出す（英語のお題なら分野、日本語のお題なら頭文字と文字数） */
+function htHint(){
+  if(!HT || !HT.target || HT.hint) return; HT.hint = true;
+  var w = HT.target.w, cat = String(w.cat || '').replace(/^用語：/, '').replace(/[0-9０-９]+$/, '').replace(/（.*?）/g, ''), n = w.en.replace(/[^a-z]/gi, '').length;
+  var h = $('htH'); if(h){ h.textContent = HT.dir === 'en' ? 'ヒント：'+cat : 'ヒント：'+w.en[0]+' で始まる '+n+'文字'; h.classList.add('on'); }
+}
 function htFrame(now){
   if(!HT) return;
   var dt = Math.min(0.1, (now - HT.last) / 1000), i, c; HT.last = now;
