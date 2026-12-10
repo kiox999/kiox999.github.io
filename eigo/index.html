@@ -1763,13 +1763,13 @@ var RANKS = [[56,'S','国際外来のエース'],[50,'AAA','通訳いらず'],[4
 var RK = null, RK_SEC = 12;
 function rankOf(score){ for(var i = 0; i < RANKS.length; i++) if(score >= RANKS[i][0]) return RANKS[i]; return RANKS[RANKS.length-1]; }
 function rankTab(){
-  var rk = S.rank || {hist:[]}, b = rk.best, done = rk.day === dstr(), pl = rankPlan(), hist = (rk.hist || []).slice(-14), lastH = hist[hist.length - 1];
+  var rk = S.rank || {hist:[]}, b = rk.best, done = rk.day === dstr(), hist = (rk.hist || []).slice(-14), lastH = hist[hist.length - 1];
   $('view').innerHTML = '<div class="h2">英語力ランク</div>'
     + '<div class="rkcard"><div class="rkstamp'+(b ? '' : ' none')+'" style="animation:none">'+(lastH ? lastH.r : '？')+'</div>'
     + '<div><div class="dela" style="font-size:19px">'+(lastH ? esc(rankOf(lastH.score)[2]) : 'まだ判定なし')+'</div>'
-    + '<p class="note" style="margin:4px 0 0">'+(lastH ? '前回 '+lastH.score+'点'+(b ? '・最高 '+b.r+'（'+b.score+'点）' : '') : '1日1回、いまの実力をS〜Fで判定します。')+'</p></div></div>'
+    + '<p class="note" style="margin:4px 0 0">'+(lastH ? '前回 '+lastH.score+'点'+(b ? '・最高 '+b.r+'（'+b.score+'点）' : '') : 'いまの英語力を、S〜Fの9段階で判定します。1日1回。')+'</p></div></div>'
     + '<button class="pb" type="button" data-rkstart="1"'+(done || !TTS && false ? ' disabled' : '')+' style="margin-top:14px">'+(done ? '今日は受験済み。また明日！' : '今日の判定を受ける')+'</button>'
-    + '<p class="note" style="text-align:center">20問・1問'+RK_SEC+'秒。'+(rk.last ? '次の配分：'+[1,2,3,4].map(function(lv){ return LVC[lv][1]+pl[lv]; }).join('・')+'問' : '初回は各レベル5問ずつ')+'</p>'
+    + '<p class="note" style="text-align:center">20問、1問'+RK_SEC+'秒。速く正しく答えるほど高得点です。</p>'
     + (hist.length ? '<div class="h2" style="margin-top:22px">これまでの判定</div><div class="rkhist" style="height:120px;margin-top:22px">'+hist.map(function(h){ return '<i style="height:'+Math.max(6, Math.round(h.score / 60 * 100))+'%"><b>'+h.r+'</b></i>'; }).join('')+'</div>' : '')
     + '<div class="h2" style="margin-top:22px">ランク表</div><div class="chart"><dl>'+RANKS.map(function(r){ return '<dt>'+r[1]+'</dt><dd>'+r[0]+'点〜　'+esc(r[2])+'</dd>'; }).join('')+'</dl></div>';
 }
