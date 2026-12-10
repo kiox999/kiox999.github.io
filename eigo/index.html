@@ -521,7 +521,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .wdq li{position:relative;margin:0 0 6px;padding-right:44px;font-size:12px;color:var(--mut)}
 .wdq .t{display:block;width:100%;text-align:left;border:0;background:none;padding:3px 0;font:700 14.5px/1.35 Inter,sans-serif;color:var(--ink)}
 .wdq li.used .t{color:var(--mut);opacity:.45}
-.wdq .j{position:absolute;right:0;top:1px;width:36px;height:30px;border:2px solid var(--line);border-radius:8px;background:var(--paper);font-size:12px;font-weight:900;color:var(--mut)}.wdq .j[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wdq .j{position:absolute;right:2px;top:2px;width:30px;height:30px;border:2px solid var(--line);border-radius:8px;background:var(--paper);font-size:17px;line-height:1;font-weight:900;color:#fff;padding:0}.wdq .j[aria-pressed="true"]{background:var(--mon);border-color:var(--mond)}
 .wdq p{margin:0 0 2px;font-size:13px;color:var(--l1)}
 .wdfoot{position:relative;display:flex;gap:8px;padding:8px 0 calc(10px + env(safe-area-inset-bottom))}.wdfoot .pb{min-height:48px}.wdfoot .ghost{flex:0 0 34%}
 .wdmsg{position:absolute;left:0;right:0;bottom:100%;margin:0 0 4px;text-align:center;font-size:13px;font-weight:900;color:#fff;background:var(--seal);border-radius:8px;padding:5px}
@@ -1239,7 +1239,6 @@ $('les').addEventListener('click', function(ev){
   if((t = ev.target.closest('[data-wdo]')) && WD && WD.sel){ wdPick(+t.dataset.wdo); return; }
   if((t = ev.target.closest('[data-wdm]')) && WD){ WD.mode = t.dataset.wdm; wdDraw(); return; }
   if((t = ev.target.closest('[data-wdq]')) && WD){ var qi = +t.dataset.wdq; if(WD.used[qi]) delete WD.used[qi]; else WD.used[qi] = 1; wdSave(); wdDraw(); return; }
-  if((t = ev.target.closest('[data-wdj]')) && WD){ var ji = +t.dataset.wdj; WD.ja[ji] = !WD.ja[ji]; wdDraw(); return; }
   if(ev.target.closest('[data-wdhint]') && WD){ wdHint(); return; }
   if(ev.target.closest('[data-wdchk]') && WD){ wdCheck(); return; }
   if(ev.target.closest('[data-wdreset]') && WD){ S.ward.save = null; save(); wdStart(WD.i); return; }
@@ -2332,7 +2331,7 @@ function wdDraw(){
       h += '<button type="button" class="'+(here ? 'on' : '')+(xx ? ' xx' : '')+(w >= 0 && !here ? ' else' : '')+'" data-wdo="'+q+'">'+wdLabel(c, q)+(w >= 0 && !here ? '<small>'+(w + 1)+'号室</small>' : '')+'</button>'; }
     h += '</div></div>';
   } else h += '<div class="wdp tip">マスをタップして、当てはまるものを入れよう。1号室がいちばん左。</div>';
-  h += '<ol class="wdq">'+P.clues.map(function(q, i){ return '<li class="'+(WD.used[i] ? 'used' : '')+'"><button type="button" class="t en" data-wdq="'+i+'">'+esc(q.en)+'</button><button type="button" class="j" data-wdj="'+i+'" aria-pressed="'+(!!WD.ja[i])+'">訳</button>'+(WD.ja[i] ? '<p>'+esc(q.ja)+'</p>' : '')+'</li>'; }).join('')+'</ol>';
+  h += '<ol class="wdq">'+P.clues.map(function(q, i){ return '<li class="'+(WD.used[i] ? 'used' : '')+'"><button type="button" class="t en" data-wdq="'+i+'">'+esc(q.en)+'</button><button type="button" class="j" data-wdq="'+i+'" aria-pressed="'+(!!WD.used[i])+'" aria-label="確認ずみ">'+(WD.used[i] ? '✓' : '')+'</button></li>'; }).join('')+'</ol>';
   h += '<div class="wdfoot">'+(last ? '' : '<button class="pb ghost" type="button" data-wdhint="1">ヒント</button>')+'<button class="pb" type="button" data-wdchk="1"'+(wdFull() ? '' : ' disabled')+'>こたえあわせ</button></div></div>';
   var old = document.querySelector('.wdq'), sc = old ? old.scrollTop : 0;
   $('les').innerHTML = h;
