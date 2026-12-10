@@ -135,10 +135,14 @@ const WORKS=[
    date:'2026-12-07'},
   {title:'医療英語道場',href:'/eigo/',pic:'eigo',
    text:'英語で外来患者を診察しながら覚える医療英語。初級から専門用語まで。',
-   date:'2026-12-09'}
+   date:'2026-12-09'},
+  {title:'けさの医療ニュース',href:'/news/',pic:'news',
+   text:'論文・行政・新薬のニュースを毎朝。読む人と分野を選べます。',
+   date:'2026-12-11'}
 ];
 /* 更新履歴：作品ごと・日ごとに1行でまとめる。新しいものを上に */
 const LOG=[
+  {date:'2026-12-11',tag:'けさの医療ニュース',text:'掲載。毎朝更新、医師・看護師・一般向けの要約を切り替え'},
   {date:'2026-12-09',tag:'医療英語道場',text:'掲載。初級〜専門のレッスン、英語で診察する急患、BGMに合わせた聞き流し（単語1,190語・フレーズ400文）'},
   {date:'2026-12-08',tag:'カシス',text:'工房共通の通貨を開始。毎日もらえて、遊んだ時間でも増え、XPと両替できる'},
   {date:'2026-12-07',tag:'国試過去問 演習',text:'掲載。第116〜120回の1,991問、疾患事典、Trick mode'},
@@ -150,6 +154,23 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const jp=d=>{const [y,m,dd]=d.split('-').map(Number);return `${y}年${m}月${dd}日`};
 
 const PICS={
+news:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <ellipse cx="240" cy="230" rx="170" ry="7" fill="currentColor" opacity=".1"/>
+ <g transform="rotate(-4 240 128)">
+  <rect x="96" y="30" width="288" height="190" rx="6" fill="#fbfaf6" stroke="currentColor" stroke-width="3"/>
+  <path d="M240 30v190" stroke="#d9d6cc" stroke-width="2"/>
+  <text x="114" y="68" font-size="26" font-weight="900" fill="#18181b" font-family="'Shippori Mincho',serif">医療</text>
+  <text x="170" y="68" font-size="26" font-weight="900" fill="#e0401c" font-family="'Shippori Mincho',serif">新聞</text>
+  <path d="M112 80h116" stroke="#18181b" stroke-width="3"/>
+  <rect x="112" y="92" width="52" height="40" rx="3" fill="#c9ced6"/>
+  <g stroke="#9aa0a6" stroke-width="3" stroke-linecap="round"><path d="M172 96h56M172 108h56M172 120h44M112 146h116M112 158h116M112 170h100M112 186h116M112 198h80"/></g>
+  <text x="254" y="62" font-size="15" font-weight="900" fill="#1d3b6e" font-family="Georgia,serif">MORNING</text>
+  <g stroke="#9aa0a6" stroke-width="3" stroke-linecap="round"><path d="M254 80h114M254 92h114M254 104h90M254 124h114M254 136h114M254 148h70"/></g>
+  <rect x="254" y="164" width="114" height="40" rx="4" fill="none" stroke="#5a6478" stroke-width="2"/>
+  <path d="M262 196l18-14l14 8l20-18l16 6l18-12" fill="none" stroke="#e0401c" stroke-width="3" stroke-linejoin="round"/>
+ </g>
+ <g transform="rotate(10 400 64)"><circle cx="400" cy="64" r="26" fill="#e0401c" stroke="currentColor" stroke-width="3"/><text x="400" y="72" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="'Shippori Mincho',serif">朝</text></g>
+</svg>`,
 eigo:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <ellipse cx="240" cy="230" rx="180" ry="7" fill="currentColor" opacity=".1"/>
  <!-- 問診票（英語） -->
