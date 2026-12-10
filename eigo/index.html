@@ -463,6 +463,12 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .mrtools{display:flex;gap:8px}.mrtools .chip{display:flex;align-items:center;gap:5px}.mrtools svg{width:17px;height:17px}
 .mrkb{padding:6px 4px calc(10px + env(safe-area-inset-bottom));display:grid;gap:6px;touch-action:manipulation}
 .mrkb div{display:flex;justify-content:center;gap:4px}
+.mrfk{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:330px;width:100%;margin:0 auto;padding:6px 10px calc(12px + env(safe-area-inset-bottom));touch-action:none}
+.mrfk button{position:relative;height:clamp(50px,8.2vh,62px);padding:0;border:2px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 var(--ink);display:flex;align-items:baseline;justify-content:center;gap:5px;touch-action:none;-webkit-user-select:none;user-select:none}
+.mrfk button b{font:800 23px/2.3 Inter,sans-serif}.mrfk button span{font:700 14px Inter,sans-serif;color:var(--mut);letter-spacing:.12em}
+.mrfk button.dn{background:var(--hl);transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}.mrfk button.ng{background:var(--ngbg);border-color:var(--seal)}
+.mrfk button i{display:none;position:absolute;left:50%;top:-46px;width:46px;height:46px;margin-left:-23px;border-radius:12px;background:var(--ink);color:var(--paper);font:800 24px/46px Inter,sans-serif;font-style:normal;text-align:center;pointer-events:none;z-index:3}
+.mrfk button.dn i{display:block}.mrfk button i.d1{transform:translateX(-30px)}.mrfk button i.d3{transform:translateX(30px)}.mrfk button i.d2{transform:translateY(-14px)}
 .mrkb button{flex:1;max-width:46px;height:clamp(44px,7vh,54px);touch-action:manipulation;padding:0;border:2px solid var(--ink);border-radius:8px;background:var(--paper);font:800 18px Inter,sans-serif;box-shadow:0 2px 0 var(--ink)}
 .mrkb button:active{transform:translateY(2px);box-shadow:none;background:var(--hl)}.mrkb button.ng{background:var(--ngbg);border-color:var(--seal)}
 .mrres{margin:2px 0 8px}.mrres b{font:800 48px/1 Inter,sans-serif}.mrres b i{font-style:normal}.mrres b small{font-size:18px}
@@ -1230,6 +1236,7 @@ $('les').addEventListener('click', function(ev){
   if(ev.target.closest('[data-dkgo]')){ SND.tap(); dkStart(); return; }
   if(ev.target.closest('[data-mrsay]')){ if(MR && MR.w) speak(MR.w.en); return; }
   if(ev.target.closest('[data-mrpass]')){ mrPass(); return; }
+  if((t = ev.target.closest('[data-mrkb]'))){ S.rkb = t.dataset.mrkb; save(); SND.tap(); mrIntro(); return; }
   if((t = ev.target.closest('[data-mrbgm]'))){ S.rbgm = t.dataset.mrbgm === '1'; save(); SND.tap(); mrIntro(); return; }
   if(ev.target.closest('[data-wdx]')){ ev.stopPropagation(); if(WD){ wdIntro(); } else { pbStop(); quit(); } return; }
   if(ev.target.closest('[data-wdback]')){ wdIntro(); return; }
@@ -2041,6 +2048,7 @@ function mrIntro(){
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>つづりロケット</h2><p class="note">聞こえた単語をつづって、月をめざそう。</p></div></div>'
     + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+' km（'+mrCls(m.best)[2]+'）' : 'まだなし')+'</dd>'+(m.time ? '<dt>月まで最速</dt><dd>'+Math.floor(m.time / 60)+'分'+('0'+m.time % 60).slice(-2)+'秒</dd>' : '')+'</dl></div>'
     + '<p class="note">ノーミスが続くほど加速します。</p>'
+    + '<div class="opt2"><b>キーボード</b><div class="chips"><button class="chip" type="button" data-mrkb="qwerty" aria-pressed="'+(S.rkb !== 'flick')+'">ふつう</button><button class="chip" type="button" data-mrkb="flick" aria-pressed="'+(S.rkb === 'flick')+'">フリック</button></div></div>'
     + '<div class="opt2"><b>BGM</b><div class="chips"><button class="chip" type="button" data-mrbgm="1" aria-pressed="'+S.rbgm+'">オン</button><button class="chip" type="button" data-mrbgm="0" aria-pressed="'+(!S.rbgm)+'">オフ</button></div></div>'
     + '<button class="pb" type="button" data-mrgo="1">スタート</button></div></div>';
 }
@@ -2064,7 +2072,9 @@ function mrStart(){
     + '<div class="mr"><div class="mrsky" id="mrSky"><canvas id="mrCv"></canvas><div class="mrd"><b id="mrD">0</b><small>km</small><span id="mrC">地上</span></div><div class="mrx" id="mrX"></div><div class="mrtm" id="mrTm">0:00</div></div>'
     + '<div class="mrq"><div class="mrja" id="mrJa">　</div><div class="mrbox en" id="mrBox"></div><div class="mrnext" id="mrNext">　</div>'
     + '<div class="mrtools">'+(TTS ? '<button class="chip" type="button" data-mrsay="1">'+I.spk+'もう一度</button>' : '')+'<button class="chip" type="button" data-mrpass="1">パス</button></div></div>'
-    + '<div class="mrkb" id="mrKb">'+rows.map(function(r){ return '<div>'+r.split('').map(function(c){ return '<button type="button" data-mrk="'+c+'">'+c+'</button>'; }).join('')+'</div>'; }).join('')+'</div></div>';
+    + (S.rkb === 'flick'
+      ? '<div class="mrfk" id="mrKb"><u></u>'+MR_FLICK.map(function(g, i){ return '<button type="button" data-mrf="'+i+'"><b>'+g[0]+'</b><span>'+g.slice(1)+'</span><i></i></button>'; }).join('')+'</div></div>'
+      : '<div class="mrkb" id="mrKb">'+rows.map(function(r){ return '<div>'+r.split('').map(function(c){ return '<button type="button" data-mrk="'+c+'">'+c+'</button>'; }).join('')+'</div>'; }).join('')+'</div></div>');
   wakeOn(); rbStart(); mrImg();
   var n = 3;
   (function tick(){ if(!MR) return;
@@ -2095,6 +2105,7 @@ function mrKey(c){
   } else {
     MR.miss++; MR.wm++; MR.st = 0; MR.lock = performance.now() + 250; fx.shake = 6; fx.red = 1; fx.spark = 12;
     tone([[220,0,.1,'triangle',.1]]); try{ navigator.vibrate && navigator.vibrate(40); }catch(e){}
+    if(!kb){ var fi = -1; MR_FLICK.forEach(function(g, i){ if(g.indexOf(c) >= 0) fi = i; }); kb = document.querySelector('[data-mrf="'+fi+'"]'); }
     if(kb){ kb.classList.add('ng'); setTimeout(function(){ kb.classList.remove('ng'); }, 250); }
     if(++MR.pm >= (MR.hn ? 2 : 3) && !MR.hint){ MR.hint = true; MR.hn++; mrBox(); }   /* 同じ場所で3回ミスしたら、その1文字をうっすら見せる */
     var bx = $('mrBox'); bx.classList.remove('shake'); void bx.offsetWidth; bx.classList.add('shake');
@@ -2527,6 +2538,17 @@ function htEnd(){
 }
 $('les').addEventListener('pointerdown', function(e){ var t = e.target.closest('[data-htc]'); if(t){ e.preventDefault(); htTap(+t.dataset.htc); } });
 $('les').addEventListener('pointerdown', function(e){ var t = e.target.closest('[data-mrk]'); if(t){ e.preventDefault(); mrKey(t.dataset.mrk); } });
+/* フリック入力：タップで1文字目、左・上・右にはじくと2〜4文字目（スマホの英語フリックと同じ並び） */
+var MR_FLICK = ['abc','def','ghi','jkl','mno','pqrs','tuv','wxyz'], MF = null;
+function mfPick(g, dx, dy){ var n = 0; if(Math.hypot(dx, dy) > 16){ n = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0); } return g[n] || g[0]; }
+$('les').addEventListener('pointerdown', function(e){
+  var t = e.target.closest('[data-mrf]'); if(!t) return; e.preventDefault();
+  MF = {el:t, g:MR_FLICK[+t.dataset.mrf], x:e.clientX, y:e.clientY, id:e.pointerId}; try{ t.setPointerCapture(e.pointerId); }catch(er){}
+  t.classList.add('dn'); t.querySelector('i').textContent = MF.g[0];
+});
+$('les').addEventListener('pointermove', function(e){ if(!MF || e.pointerId !== MF.id) return; var c = mfPick(MF.g, e.clientX - MF.x, e.clientY - MF.y), n = MF.g.indexOf(c), b = MF.el.querySelector('i'); b.textContent = c; b.className = 'd' + n; });
+function mfUp(e){ if(!MF || e.pointerId !== MF.id) return; var c = mfPick(MF.g, e.clientX - MF.x, e.clientY - MF.y), el = MF.el; MF = null; el.classList.remove('dn'); el.querySelector('i').className = ''; if(e.type === 'pointerup') mrKey(c); }
+$('les').addEventListener('pointerup', mfUp); $('les').addEventListener('pointercancel', mfUp);
 document.addEventListener('keydown', function(e){
   if(!MR || !MR.run || e.metaKey || e.ctrlKey || e.altKey) return;
   var k = (e.key || '').toLowerCase(); if(/^[a-z]$/.test(k)){ e.preventDefault(); mrKey(k); }
