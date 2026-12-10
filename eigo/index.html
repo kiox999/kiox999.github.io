@@ -199,6 +199,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .drb.now{opacity:1;border-color:var(--ink)}
 .drb .who{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:99px;padding:2px 8px;margin-bottom:4px}
 .drb .en{font:700 16.5px/1.45 Inter,sans-serif}.drb .ja{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.5}
+.rkbar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 10px}.rkbar i{display:block;height:100%;width:100%;background:var(--amber);transition:width .1s linear}
+.rkq{display:flex;align-items:center;justify-content:center;gap:8px;min-height:96px;margin:10px 0 16px;font-size:26px;font-weight:900;text-align:center;line-height:1.35}
+.rkstamp{width:150px;height:150px;border-radius:50%;border:7px solid var(--seal);color:var(--seal);display:grid;place-items:center;font:900 54px Inter,sans-serif;transform:rotate(-10deg);margin:6px auto 4px;animation:stampin .35s cubic-bezier(.2,1.6,.4,1)}
+.rkhist{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:90px;width:100%}.rkhist i{position:relative;width:22px;background:var(--amber);border-radius:5px 5px 0 0}.rkhist i b{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font:800 10px Inter,sans-serif;color:var(--mut)}
 .qt .left{float:right;font:800 13px Inter,'Zen Kaku Gothic New',sans-serif;color:#fff;background:var(--seal);border-radius:99px;padding:4px 10px;margin-top:2px}
 .opt.asked{opacity:.45;text-decoration:line-through}
 .memo{margin:0 0 14px;padding:10px 12px;border:2px dashed var(--line);border-radius:12px;background:var(--paper);font-size:14px}
@@ -994,6 +998,8 @@ $('les').addEventListener('click', function(ev){
   if((t = ev.target.closest('[data-drc]'))){ dramaCtl(t.dataset.drc); return; }
   if((t = ev.target.closest('[data-drl]')) && DR){ dramaCtl(+t.dataset.drl); return; }
   if(ev.target.closest('[data-drx]')){ ev.stopPropagation(); var was = DR; dramaStop(); if(was) dramaSetup(); else quit(); return; }
+  if((t = ev.target.closest('[data-rka]'))){ rankAnswer(+t.dataset.rka); return; }
+  if((t = ev.target.closest('[data-rk]'))){ ev.stopPropagation(); if(t.dataset.rk === 'go'){ SND.tap(); rankStart(); } else { rankStop(); quit(); } return; }
   if(!L) return;
   if((t = ev.target.closest('#chk'))){ check(); return; }
   if((t = ev.target.closest('[data-next]'))){ next(); return; }
@@ -1376,6 +1382,7 @@ function practice(){
   $('view').innerHTML = '<div class="h2">自主練</div><p class="lead">カシオレは減りません。クリアで1杯おかわり。</p><div class="cards2">'
     + card('rhythm', '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="#fff"/><circle cx="17.5" cy="16" r="3" fill="#fff"/></svg>', 'var(--cas)', 'リズムで聞き流し', 'BGMに乗せて、英語→日本語を聞き流し', !TTS)
     + card('drama', '<svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 012 2v5a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V7a2 2 0 012-2z" fill="#fff"/><path d="M19 9h1a2 2 0 012 2v4a2 2 0 01-2 2v2l-3-2h-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>', 'var(--l2)', '外来ドラマ', '診察のやりとりを、通しで聞き流し', !TTS)
+    + card('rank', '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="#fff"/></svg>', 'var(--amber)', '英語力ランク判定', '20問・約3分。S〜Fで判定')
     + card('weak', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#e0401c" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="#e0401c"/></svg>', '#fff0ec', '苦手をつぶす', weak.length ? 'まちがえたことば '+weak.length+'個から出題' : 'まちがえたことばは、まだありません', !weak.length)
     + card('listen', '<span style="color:#fff;display:grid">'+I.spk+'</span>', 'var(--mon)', 'リスニング特訓', TTS ? (seenN >= 4 ? '習ったことばを、耳だけで聞きとる' : '外来で1つ診ると使えます') : 'この端末では読み上げが使えません', !TTS || seenN < 4)
     + card('mix', I.star, '#fff4cc', 'ランダム復習', seenN >= 4 ? '習ったことば '+seenN+'個からランダム' : '外来で1つ診ると使えます', seenN < 4)
@@ -1384,6 +1391,7 @@ function practice(){
 function startPractice(k){
   if(k === 'rhythm') return rhythmSetup();
   if(k === 'drama') return dramaSetup();
+  if(k === 'rank') return rankIntro();
   var seenIt = Object.keys(S.seen).map(function(id){ return BY[id]; }).filter(Boolean), items, ex;
   if(k === 'weak') items = shuf(Object.keys(S.weak).map(function(id){ return BY[id]; }).filter(Boolean)).slice(0, 8);
   else if(k === 'patient') items = shuf(ALL.filter(function(it){ return it.sp === 'pt' && (it.lv === 1 || seenIt.indexOf(it) >= 0); })).slice(0, 8);
@@ -1535,6 +1543,73 @@ function dramaCtl(c){
 function dramaStop(){ if(DR){ DR.tok++; DR = null; } if(TTS) speechSynthesis.cancel(); if(!RH) wakeOff(); }
 document.addEventListener('visibilitychange', function(){ if(document.hidden && DR && DR.playing){ DR.tok++; DR.playing = false; speechSynthesis.cancel(); dramaPP(); } });
 window.addEventListener('pagehide', dramaStop);
+/* ---------- 英語力ランク判定（20問、時間つき） ---------- */
+var RANKS = [[56,'S','国際外来の主'],[50,'AAA','指導医'],[44,'AA','上級医'],[38,'A','専攻医'],[30,'B','研修医2年目'],[22,'C','研修医1年目'],[14,'D','実習生'],[7,'E','見学生'],[0,'F','迷子']];
+var RK = null, RK_SEC = 12;
+function rankOf(score){ for(var i = 0; i < RANKS.length; i++) if(score >= RANKS[i][0]) return RANKS[i]; return RANKS[RANKS.length-1]; }
+function rankIntro(){
+  closeSheet(); L = null; RK = null;
+  var b = S.rank && S.rank.best;
+  $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  $('les').innerHTML = '<div class="welcome"><div class="in"><div class="sign">英語力ランク判定</div><div class="mas">'+mascot('yay')+'</div>'
+    + '<h1>いまの実力は？</h1><p>初級から専門まで20問。1問'+RK_SEC+'秒。<br>むずかしい問題ほど点が高く、速いとボーナス。</p>'
+    + (b ? '<p style="font-size:14px">これまでの最高：<b>'+b.r+'</b>（'+b.score+'点）</p>' : '')
+    + '<div style="display:grid;gap:10px;width:100%;margin-top:8px"><button class="pb" type="button" data-rk="go">はじめる</button><button class="pb ghost" type="button" data-rk="x">やめる</button></div></div></div>';
+}
+function rankStart(){
+  var qs = [];
+  [1,2,3,4].forEach(function(lv){
+    var ws = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'w' && x.ja.length <= 16 && !/^[-〜]|-$/.test(x.en); })), ps = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'p' && x.ja.length <= 34; }));
+    var kinds = ['en2ja','ja2en','hear','en2ja', ps.length ? 'phrase' : 'ja2en'];
+    kinds.forEach(function(k, i){ var it = k === 'phrase' ? ps[0] : ws[i]; if(it) qs.push({it:it, k:k, lv:lv}); });
+  });
+  RK = {qs:qs, i:0, score:0, ok:0, by:{1:0,2:0,3:0,4:0}, bonus:0, lock:false, t0:0, tm:0};
+  rankDraw();
+}
+function rankDraw(){
+  var q = RK.qs[RK.i], it = q.it;
+  q.os = shuf([it].concat(similar(it, 3)));
+  var jaOpts = q.k !== 'ja2en';
+  var head = q.k === 'hear' ? '<div class="rkq">'+spkBtn(it.en)+'<span style="color:var(--mut);font-size:16px">聞こえた言葉の意味は？</span></div>'
+    : q.k === 'ja2en' ? '<div class="rkq">'+esc(it.ja)+'</div>' : '<div class="rkq en">'+esc(it.en)+'</div>';
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-rk="x" aria-label="やめる">×</button><div class="rkbar"><i id="rkt"></i></div><b style="font:800 14px Inter,sans-serif;min-width:48px;text-align:right">'+(RK.i+1)+'/'+RK.qs.length+'</b></div>'
+    + '<div class="lbody"><div class="in"><span class="newtag" style="background:'+LVC[q.lv][0]+'">'+LVC[q.lv][1]+'・'+q.lv+'点</span>'+head
+    + '<div class="opts">'+q.os.map(function(o, k){ return '<button class="opt'+(jaOpts ? '' : ' en')+'" type="button" data-rka="'+k+'">'+esc(jaOpts ? o.ja : o.en)+'</button>'; }).join('')+'</div></div></div>';
+  RK.lock = false; RK.t0 = Date.now();
+  if(q.k === 'hear') setTimeout(function(){ if(RK && RK.qs[RK.i] === q) speak(it.en); }, 250);
+  clearInterval(RK.tm);
+  RK.tm = setInterval(function(){
+    if(!RK) return; var left = 1 - (Date.now() - RK.t0) / (RK_SEC * 1000), el = $('rkt');
+    if(el) el.style.width = Math.max(0, left * 100) + '%';
+    if(left <= 0) rankAnswer(-1);
+  }, 100);
+}
+function rankAnswer(k){
+  if(!RK || RK.lock) return; RK.lock = true; clearInterval(RK.tm);
+  var q = RK.qs[RK.i], ok = k >= 0 && q.os[k] === q.it, sec = (Date.now() - RK.t0) / 1000;
+  [].forEach.call(document.querySelectorAll('[data-rka]'), function(b){ b.disabled = true; var o = q.os[+b.dataset.rka]; if(o === q.it) b.classList.add('right'); else if(+b.dataset.rka === k) b.classList.add('wrong'); });
+  if(ok){ SND.ok(); RK.ok++; RK.by[q.lv]++; RK.score += q.lv; if(sec < 4) RK.bonus += 0.5; } else { SND.ng(); seen(q.it, false); }
+  setTimeout(function(){ if(!RK) return; RK.i++; if(RK.i < RK.qs.length) rankDraw(); else rankEnd(); }, ok ? 450 : 1000);
+}
+function rankEnd(){
+  var total = Math.round(RK.score + RK.bonus), r = rankOf(total), by = RK.by, n = RK.qs.length;
+  S.rank = S.rank || {hist:[]};
+  var prev = S.rank.best, first = S.rank.day !== dstr();
+  S.rank.hist.push({t:Date.now(), score:total, r:r[1]}); if(S.rank.hist.length > 30) S.rank.hist.shift();
+  var up = !prev || total > prev.score; if(up) S.rank.best = {score:total, r:r[1], t:Date.now()};
+  S.rank.day = dstr();
+  if(first){ addXP(10); bumpStreak(); }
+  save(); SND.win(); if(up) confetti();
+  var hist = S.rank.hist.slice(-10), mx = 60;
+  $('les').innerHTML = '<div class="done"><div class="in"><div class="rkstamp">'+r[1]+'</div><h2>'+esc(r[2])+'</h2>'
+    + '<p style="margin:0;color:var(--mut)">'+total+'点（正解 '+RK.ok+'/'+n+'・速さボーナス +'+Math.round(RK.bonus)+'）'+(up && prev ? '<br><b style="color:var(--seal)">自己ベスト更新！</b>' : prev ? '<br>最高は '+prev.r+'（'+prev.score+'点）' : '')+'</p>'
+    + '<div class="chart"><dl>'+[1,2,3,4].map(function(lv){ return '<dt>'+LVC[lv][1]+'</dt><dd>'+by[lv]+' / 5</dd>'; }).join('')+'</dl></div>'
+    + (hist.length > 1 ? '<div class="rkhist">'+hist.map(function(h){ return '<i style="height:'+Math.max(6, Math.round(h.score / mx * 100))+'%" title="'+h.r+'"><b>'+h.r+'</b></i>'; }).join('')+'</div><p class="note" style="margin:0">これまでの判定（新しいほど右）</p>' : '')
+    + (first ? '<p class="note" style="margin:0">今日の初回ボーナス +10 XP</p>' : '')
+    + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-rk="go">もう一度</button><button class="pb ghost" type="button" data-rk="x">おわる</button></div></div></div>';
+  clearInterval(RK.tm); RK = null; hdr();
+}
+function rankStop(){ if(RK){ clearInterval(RK.tm); RK = null; } }
 var BGMS = {};
 function loadBgm(tr, cb){
   if(BGMS[tr.id]) return cb(BGMS[tr.id]);
@@ -1782,6 +1857,7 @@ function me(){
   var starN = NODES.reduce(function(a,n){ return a + (S.done[n.id]||0); }, 0);
   $('view').innerHTML = '<div class="chart"><div class="hd"><div class="pic">'+mascot('yay')+'</div><div><div class="dela" style="font-size:20px">研修医カルテ</div><small style="color:var(--mut);font-weight:500">カシオレ記念病院 国際外来</small></div></div><dl>'
     + '<dt>連勤</dt><dd>'+streakNow()+'日</dd>'
+    + (S.rank && S.rank.best ? '<dt>英語力ランク</dt><dd>'+S.rank.best.r+'（最高 '+S.rank.best.score+'点）</dd>' : '')
     + '<dt>累計XP</dt><dd>'+(Math.floor(g.xpTotal||0)).toLocaleString('ja-JP')+' XP</dd>'
     + '<dt>診た番号</dt><dd>'+cleared+' / '+NODES.length+(skipped?'（飛び級 '+skipped+'）':'')+'</dd>'
     + '<dt>星</dt><dd>'+starN+' / '+NODES.length*3+'</dd>'
@@ -1826,6 +1902,10 @@ function mergeEigo(b, l, c){
   if(ld.d === cd.d) o.day = {d:ld.d, xp: bd.d === ld.d ? U.add3(bd.xp, ld.xp, cd.xp) : Math.max(ld.xp, cd.xp)};
   else o.day = dnum(cd.d) > dnum(ld.d) ? cd : ld;
   o.lessons = U.add3(bs.lessons, ls.lessons, cs.lessons); o.perfect = U.add3(bs.perfect, ls.perfect, cs.perfect);
+  /* ランク判定：最高点は高いほう、履歴は時刻で合わせる */
+  var lr = ls.rank, cr = cs.rank;
+  if(lr || cr){ lr = lr || {hist:[]}; cr = cr || {hist:[]}; var hm = {}; (lr.hist||[]).concat(cr.hist||[]).forEach(function(h){ hm[h.t] = h; });
+    o.rank = {hist:Object.keys(hm).sort().map(function(k){ return hm[k]; }).slice(-30), best:(cr.best && (!lr.best || cr.best.score > lr.best.score)) ? cr.best : lr.best, day:dnum(cr.day||'') > dnum(lr.day||'') ? cr.day : lr.day}; }
   var pl = ls.placed && ls.placed.lv || 0, pc = cs.placed && cs.placed.lv || 0;
   o.placed = (ls.placed || cs.placed) ? (pc > pl ? cs.placed : (ls.placed || cs.placed)) : null;
   if(ls.rh && cs.rh && cs.rh.auto && !ls.rh.auto) o.rh.auto = cs.rh.auto;
