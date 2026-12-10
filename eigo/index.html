@@ -2019,13 +2019,13 @@ function mrKey(c){
   if(en[MR.pos] === c){
     MR.pos++; MR.pm = 0; MR.hint = false; MR.pt = performance.now(); MR.dist += 5 * mrMul(); mrFuel(1); fx.kick = Math.min(1, fx.kick + 0.35); while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
     tone([[900 + Math.min(MR.pos, 12) * 40, 0, .04, 'sine', .07]]);
-    if(MR.pos >= en.length){ MR.words++; if(!MR.wm){ MR.clean++; MR.st++; MR.maxst = Math.max(MR.maxst, MR.st); } MR.dist += 10 * mrMul(); mrFuel(6); mrGain(); SND.pair(); fx.kick = 1; fx.rings.push({r:14, a:1}); mrBox(); var b = $('mrBox'); b.classList.add('ok'); MR.lock = performance.now() + 260; var w0 = MR.w; setTimeout(function(){ if(MR && MR.run && MR.w === w0){ b.classList.remove('ok'); mrWord(); } }, 260); }
+    if(MR.pos >= en.length){ MR.words++; if(!MR.wm){ MR.clean++; MR.st++; MR.maxst = Math.max(MR.maxst, MR.st); } MR.dist += 10 * mrMul(); mrFuel(MR.hn ? 2 : 6); mrGain();   /* ヒントを見た単語は、補給が少ない */ SND.pair(); fx.kick = 1; fx.rings.push({r:14, a:1}); mrBox(); var b = $('mrBox'); b.classList.add('ok'); MR.lock = performance.now() + 260; var w0 = MR.w; setTimeout(function(){ if(MR && MR.run && MR.w === w0){ b.classList.remove('ok'); mrWord(); } }, 260); }
     else mrBox();
   } else {
     MR.miss++; MR.wm++; MR.st = 0; MR.lock = performance.now() + 250; fx.shake = 6; fx.red = 1; fx.spark = 12;
     tone([[220,0,.1,'triangle',.1]]); try{ navigator.vibrate && navigator.vibrate(40); }catch(e){}
     if(kb){ kb.classList.add('ng'); setTimeout(function(){ kb.classList.remove('ng'); }, 250); }
-    if(++MR.pm >= (MR.hn ? 1 : 3) && !MR.hint){ MR.hint = true; MR.hn++; mrBox(); }   /* 同じ場所で3回ミスしたら、その1文字をうっすら見せる */
+    if(++MR.pm >= (MR.hn ? 2 : 3) && !MR.hint){ MR.hint = true; MR.hn++; mrBox(); }   /* 同じ場所で3回ミスしたら、その1文字をうっすら見せる */
     var bx = $('mrBox'); bx.classList.remove('shake'); void bx.offsetWidth; bx.classList.add('shake');
   }
 }
@@ -2049,9 +2049,9 @@ function mrFrame(now){
   if(MR.mode === 'fly'){
     MR.el += dt;
     /* 燃料は少しずつ減る。聞いている間（出題直後）は止める。時間がたつほど減りが速い */
-    if(now > MR.hold) MR.fuel -= (1.8 + Math.min(MR.el, 80) * 0.03) * (MR.fuel < 25 ? 0.6 : 1) * dt;   /* 赤ゾーンは減りをゆるめる */
+    if(now > MR.hold) MR.fuel -= (1.8 + Math.min(MR.el, 110) * 0.03) * (MR.fuel < 25 ? 0.6 : 1) * dt;   /* 赤ゾーンは減りをゆるめる */
     /* 同じ場所で4秒止まったら、その1文字をうっすら見せる */
-    if(MR.run && MR.w && !MR.hint && now > MR.lock && MR.pos < MR.w.en.length && now - MR.pt > (MR.hn ? 1200 : 4000)){ MR.hint = true; MR.hn++; mrBox(); }   /* 一度ヒントが出た単語は、次の文字から早めに出す */
+    if(MR.run && MR.w && !MR.hint && now > MR.lock && MR.pos < MR.w.en.length && now - MR.pt > (MR.hn ? 2200 : 4000)){ MR.hint = true; MR.hn++; MR.wm++; MR.st = 0; mrBox(); }   /* 一度ヒントが出た単語は、次の文字から早めに出す */
     if(MR.dist >= MR_CLS[0][0]) mrFinish(true, now);
     else if(MR.fuel <= 0){ MR.fuel = 0; mrFinish(false, now); }
   }
