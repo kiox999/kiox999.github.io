@@ -1231,8 +1231,9 @@ $('les').addEventListener('click', function(ev){
   if(ev.target.closest('[data-mrsay]')){ if(MR && MR.w) speak(MR.w.en); return; }
   if(ev.target.closest('[data-mrpass]')){ mrPass(); return; }
   if((t = ev.target.closest('[data-mrbgm]'))){ S.rbgm = t.dataset.mrbgm === '1'; save(); SND.tap(); mrIntro(); return; }
-  if(ev.target.closest('[data-wdx]')){ ev.stopPropagation(); if(WD){ wdIntro(); } else quit(); return; }
+  if(ev.target.closest('[data-wdx]')){ ev.stopPropagation(); if(WD){ wdIntro(); } else { pbStop(); quit(); } return; }
   if(ev.target.closest('[data-wdback]')){ wdIntro(); return; }
+  if((t = ev.target.closest('[data-wdbgm]'))){ S.pbgm = t.dataset.wdbgm === '1'; save(); SND.tap(); wdIntro(); return; }
   if((t = ev.target.closest('[data-wds]'))){ SND.tap(); wdStart(+t.dataset.wds); return; }
   if((t = ev.target.closest('[data-wdc]')) && WD){ var cr = t.dataset.wdc.split(','); WD.sel = (WD.sel && WD.sel[0] === +cr[0] && WD.sel[1] === +cr[1]) ? null : [+cr[0], +cr[1]]; wdDraw(); return; }
   if((t = ev.target.closest('[data-wdo]')) && WD && WD.sel){ wdPick(+t.dataset.wdo); return; }
@@ -2291,19 +2292,21 @@ if(!S.ward) S.ward = {st:{}, save:null};
 function wdOpenOk(i){ return i === 0 || S.ward.st[i-1]; }
 function wdStars(n){ return '<span class="wdst">'+[1,2,3].map(function(k){ return '<i class="'+(k <= n ? 'on' : '')+'">★</i>'; }).join('')+'</span>'; }
 function wdIntro(){
-  closeSheet(); L = null; WD = null;
+  closeSheet(); L = null; WD = null; pbStop();
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
   var last = WARD.stages.length - 1;
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-wdx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('hi')+'</div><div><h2>病室パズル</h2><p class="note">英語の手がかりから、だれがどの部屋かを当てよう。</p></div></div>'
     + '<div class="wdsel">'+WARD.stages.map(function(p, i){ var st = S.ward.st[i], ok = wdOpenOk(i), sv = S.ward.save && S.ward.save.i === i;
         return '<button type="button" class="'+(i === last ? 'fin' : '')+(st ? ' done' : '')+'" data-wds="'+i+'"'+(ok ? '' : ' disabled')+'><b>'+(i === last ? '最終' : i + 1)+'</b><small>'+p.n+'部屋'+(sv && !st ? '・途中' : '')+'</small>'+(st ? wdStars(st) : '')+'</button>'; }).join('')+'</div>'
-    + '<p class="note">時間は無制限。途中でやめても、続きから再開できます。</p></div></div>';
+    + '<p class="note">時間は無制限。途中でやめても、続きから再開できます。</p>'
+    + '<div class="opt2"><b>BGM</b><div class="chips"><button class="chip" type="button" data-wdbgm="1" aria-pressed="'+S.pbgm+'">オン</button><button class="chip" type="button" data-wdbgm="0" aria-pressed="'+(!S.pbgm)+'">オフ</button></div></div></div></div>';
 }
 function wdStart(i){
   var P = WARD.stages[i], sv = S.ward.save, c, r;
   WD = {i:i, P:P, v:[], x:[], sel:null, mode:'set', used:{}, ja:{}, wrong:0, hint:0};
   for(c = 0; c < P.c; c++){ WD.v[c] = []; WD.x[c] = []; for(r = 0; r < P.n; r++){ WD.v[c][r] = -1; WD.x[c][r] = {}; } }
+  pbStart();
   if(sv && sv.i === i && sv.v && sv.v.length === P.c){ WD.v = sv.v; WD.x = sv.x; WD.used = sv.used || {}; WD.wrong = sv.wrong || 0; WD.hint = sv.hint || 0; }
   wdDraw();
 }
@@ -2577,10 +2580,33 @@ function rbStop(){
   var src = RB.src, g = RB.gain, t = AC.currentTime; RB.src = null; RB.gain = null;
   try{ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); src.stop(t + 0.7); }catch(e){}
 }
+/* 病室パズルのBGM */
+var PB = {buf:null, src:null, gain:null, want:false, loading:false, vol:0.13};
+if(typeof S.pbgm !== 'boolean') S.pbgm = true;
+function pbPlay(){
+  if(PB.src || !PB.buf || !PB.want) return;
+  var src = AC.createBufferSource(), g = AC.createGain(); src.buffer = PB.buf; src.loop = true;
+  g.gain.value = 0.0001; g.gain.exponentialRampToValueAtTime(PB.vol, AC.currentTime + 0.8);
+  src.connect(g); g.connect(AC.destination); src.start(0); PB.src = src; PB.gain = g;
+}
+function pbStart(){
+  if(!S.pbgm) return; PB.want = true;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume();
+    if(PB.buf) return pbPlay();
+    if(PB.loading) return; PB.loading = true;
+    fetch('bgm-puzzle.m4a').then(function(r){ return r.arrayBuffer(); }).then(function(b){ AC.decodeAudioData(b, function(buf){ PB.buf = buf; PB.loading = false; pbPlay(); }, function(){ PB.loading = false; }); }).catch(function(){ PB.loading = false; });
+  }catch(e){}
+}
+function pbStop(){
+  PB.want = false; if(!PB.src) return;
+  var src = PB.src, g = PB.gain, t = AC.currentTime; PB.src = null; PB.gain = null;
+  try{ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); src.stop(t + 0.7); }catch(e){}
+}
 /* 読み上げのあいだは少し下げる */
 function themeDuck(on){ if(RB.gain){ try{ RB.gain.gain.setTargetAtTime(on ? RB.vol * 0.5 : RB.vol, AC.currentTime, 0.1); }catch(e){} } if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(on ? TH.vol * 0.45 : TH.vol, AC.currentTime, 0.12); }catch(e){} } }
-document.addEventListener('visibilitychange', function(){ if(RB.gain){ try{ RB.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : RB.vol, AC.currentTime, 0.05); }catch(e){} } if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : TH.vol, AC.currentTime, 0.05); }catch(e){} } });
-window.addEventListener('pagehide', function(){ themeStop(0.05); rbStop(); });
+document.addEventListener('visibilitychange', function(){ if(PB.gain){ try{ PB.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : PB.vol, AC.currentTime, 0.05); }catch(e){} } if(RB.gain){ try{ RB.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : RB.vol, AC.currentTime, 0.05); }catch(e){} } if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : TH.vol, AC.currentTime, 0.05); }catch(e){} } });
+window.addEventListener('pagehide', function(){ themeStop(0.05); rbStop(); pbStop(); });
 /* ---------- 実績とスタッフロール。大きな実績を達成したときだけ、テーマ曲つきで流す ---------- */
 var ACH = [
   {id:'all', name:'外来コンプリート', how:'すべての番号を診る', ok:function(){ return NODES.every(function(n){ return S.done[n.id] != null; }); }},
