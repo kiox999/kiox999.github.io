@@ -926,7 +926,6 @@ $('view').addEventListener('click', function(e){
   if((t = e.target.closest('[data-node]'))){ SND.tap(); openTicket(t.dataset.node); return; }
   if((t = e.target.closest('[data-start]'))){ startNode(t.dataset.start); return; }
   if(e.target.closest('[data-rkstart]')){ SND.tap(); rankStart(); return; }
-  if(e.target.closest('[data-rkdemo]')){ SND.tap(); var dh = S.rank && S.rank.hist && S.rank.hist[S.rank.hist.length - 1], dsc = dh ? dh.score : 41, dby = (S.rank && S.rank.last) || {1:[5,5],2:[4,5],3:[3,5],4:[2,5]}; rankReveal(dsc, rankOf(dsc), dby, function(){ quit(); }, true); return; }
   if((t = e.target.closest('[data-prac]'))){ startPractice(t.dataset.prac); return; }
   if((t = e.target.closest('[data-goal]'))){ S.goal = +t.dataset.goal; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-rate]'))){ S.rate = +t.dataset.rate; save(); me(); speak('Where does it hurt?'); return; }
@@ -1772,7 +1771,6 @@ function rankTab(){
     + '<button class="pb" type="button" data-rkstart="1"'+(done || !TTS && false ? ' disabled' : '')+' style="margin-top:14px">'+(done ? '今日は受験済み。また明日！' : '今日の判定を受ける')+'</button>'
     + '<p class="note" style="text-align:center">20問・1問'+RK_SEC+'秒。'+(rk.last ? '次の配分：'+[1,2,3,4].map(function(lv){ return LVC[lv][1]+pl[lv]; }).join('・')+'問' : '初回は各レベル5問ずつ')+'</p>'
     + (hist.length ? '<div class="h2" style="margin-top:22px">これまでの判定</div><div class="rkhist" style="height:120px;margin-top:22px">'+hist.map(function(h){ return '<i style="height:'+Math.max(6, Math.round(h.score / 60 * 100))+'%"><b>'+h.r+'</b></i>'; }).join('')+'</div>' : '')
-    + '<button class="chip" type="button" data-rkdemo="1" style="display:block;margin:18px auto 0">発表の演出を見る（見本）</button>'
     + '<div class="h2" style="margin-top:22px">ランク表</div><div class="chart"><dl>'+RANKS.map(function(r){ return '<dt>'+r[1]+'</dt><dd>'+r[0]+'点〜　'+esc(r[2])+'</dd>'; }).join('')+'</dl></div>';
 }
 /* 前回のレベル別の正解率から、出題の配分を決める。できたレベルは確認の2問だけにして、境目のレベルを厚くする */
