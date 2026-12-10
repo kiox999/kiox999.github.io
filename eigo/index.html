@@ -1722,6 +1722,7 @@ function rhythmSetup(){
     + '<div class="opt2"><b>読み上げのタイミング</b><div class="chips" style="align-items:center">'+rhChip('lat','down','− 遅く',false)+'<span style="min-width:96px;text-align:center;font-weight:800">'+(Math.abs(r.lat) < .01 ? '自動' : Math.abs(r.lat).toFixed(2)+'秒 '+(r.lat > 0 ? '早く' : '遅く'))+'</span>'+rhChip('lat','up','早く ＋',false)+(Math.abs(r.lat) < .01 ? '' : rhChip('lat','zero','自動にもどす',false))+'</div><p class="note" style="margin-top:4px">ずれて聞こえるときだけ動かしてください。</p></div>'
     + '<div class="opt2"><b>BGM</b><div class="chips">'+TRACKS.map(function(t){ return rhChip('bgm', t.id, t.name, r.bgm === t.id); }).join('')+'</div></div>'
     + '<div class="opt2"><b>BGMの音量</b><div class="chips">'+[[0.9,'大'],[0.6,'中'],[0.3,'小'],[0,'なし']].map(function(o){ return rhChip('vol', o[0], o[1], Math.abs(r.vol-o[0])<.01); }).join('')+'</div></div>'
+    + '<div class="opt2"><b>画面を自動で暗くする</b><div class="chips">'+rhChip('dim','0','しない',!r.dim)+rhChip('dim','1','30秒で暗く',!!r.dim)+'</div></div>'
     + '<p class="note">'+n+'件をシャッフル再生。</p>'
     + '<button class="pb" type="button" data-rhgo="1"'+(n ? '' : ' disabled')+'>'+(n ? '再生する' : 'この条件のことばはありません')+'</button>'
     + '</div></div>';
@@ -2763,14 +2764,14 @@ function rhythmView(){
     + '<button class="big" type="button" data-rhc="pp" id="rhpp" aria-label="一時停止"></button>'
     + '<button type="button" data-rhc="next" aria-label="次へ"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>'
     + '<button class="chip" type="button" data-rhss="1" style="display:block;margin:14px auto 0">画面を暗くする</button>'
-    + '<p class="note" style="text-align:center">30秒さわらないと自動で暗くなります。</p></div></div>'
+    + (S.rh.dim ? '<p class="note" style="text-align:center">30秒さわらないと自動で暗くなります。</p>' : '')+'</div></div>'
     + '<div id="rhss" hidden><div id="rhssT"><div class="e"></div><div class="j"></div></div><small>タップで戻る</small></div>';
   rhPP(); rhDraw(''); ssArm();
 }
 function rhPP(){ var b = $('rhpp'); if(b) b.innerHTML = RH && RH.playing ? '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>'; }
 /* スクリーンセーバー：真っ黒な画面に、うすい文字だけ。焼きつき防止に1語ごとに位置をずらす */
 var SS = {on:false, t:0, lock:null, i:-1};
-function ssArm(){ clearTimeout(SS.t); if(RH && !SS.on) SS.t = setTimeout(function(){ if(RH && RH.playing) ssOn(); else ssArm(); }, 30000); }
+function ssArm(){ clearTimeout(SS.t); if(RH && !SS.on && S.rh.dim) SS.t = setTimeout(function(){ if(RH && RH.playing) ssOn(); else ssArm(); }, 30000); }
 function ssOn(){ var el = $('rhss'); if(!el || !RH) return; SS.on = true; SS.i = -1; el.hidden = false; cancelAnimationFrame(RH.raf); ssText(); }
 function ssOff(){ var el = $('rhss'); SS.on = false; if(el) el.hidden = true; if(RH){ cancelAnimationFrame(RH.raf); beatLoop(); rhDraw(RH.part || ''); } ssArm(); }
 function ssText(part){
@@ -2846,6 +2847,7 @@ $('les').addEventListener('click', function(ev){
     var k = t.dataset.rh, v = t.dataset.v, r = S.rh;
     if(k === 'lv'){ r.lvs[v] = !r.lvs[v]; if(!r.lvs[1] && !r.lvs[2] && !r.lvs[3] && !r.lvs[4]) r.lvs[v] = true; }
     else if(k === 'shadow') r.shadow = v === '1';
+    else if(k === 'dim') r.dim = v === '1';
     else if(k === 'vol') r.vol = +v;
     else if(k === 'lat') r.lat = v === 'zero' ? 0 : Math.max(-0.4, Math.min(0.4, Math.round((r.lat + (v === 'up' ? 0.05 : -0.05)) * 100) / 100));
     else if(k === 'bgm') r.bgm = v;
@@ -3022,6 +3024,8 @@ document.addEventListener('click', function(e){
   else KSync.syncNow();
 });
 window.__eigo = {get L(){ return L; }, BY:BY, jtok:jtok, jAccept:jAccept, jaRead:jaRead};
+/* 問題やゲームの最中は、カシスのお知らせを出さない（キーボードに重なるので）。カシスはそのまま貯まる */
+if(window.Koubou){ try{ Object.defineProperty(Koubou, 'quiet', {configurable:true, get:function(){ return !$('les').classList.contains('hide'); }, set:function(){} }); }catch(e){} }
 go('learn');
 if(!S.placed && !Object.keys(S.done).length) welcome(false);
 try{ if(window.Koubou) window.Koubou.track('eigo'); }catch(e){}
