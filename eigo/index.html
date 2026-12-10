@@ -439,9 +439,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   .tk .stars svg{filter:brightness(1.2)}}
 /* つづりロケット */
 .mr{flex:1;display:flex;flex-direction:column;max-width:660px;width:100%;margin:0 auto;position:relative;min-height:0}
-.mrbar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.mrbar i{display:block;height:100%;width:100%;background:var(--mon);border-radius:99px}
-.mrsec{font:800 16px Inter,sans-serif;width:30px;text-align:right}.mrsec.hot{color:var(--seal)}
-.mrsky{position:relative;height:170px;margin:8px 12px 0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#96d7f0}
+.mrbar{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}.mrbar i{display:block;height:100%;width:100%;background:var(--mon);border-radius:99px}
+.mrfl{font-size:12px;font-weight:900;color:var(--mut)}.mrbar i.low{background:var(--seal);animation:mrlow .4s linear infinite alternate}
+@keyframes mrlow{to{opacity:.45}}
+.mrsky{position:relative;height:clamp(104px,23vh,170px);margin:8px 12px 0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#96d7f0}
 .mrstars{position:absolute;inset:0;opacity:0;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#fff 1.4px,transparent 2px);background-size:70px 90px,110px 130px;background-position:10px 0,50px 40px}
 .mrrun{position:absolute;left:50%;bottom:14px;width:40px;margin-left:-20px}.mrrun svg{display:block;overflow:visible}
 .mrrun .fl{transform-origin:30px 66px;transform:scaleY(.25);opacity:.5}.mrrun.go .fl{opacity:1;animation:mrfl .09s linear infinite alternate}.mrrun.go{animation:mrbob .12s linear infinite alternate}
@@ -466,7 +467,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .mrtools{display:flex;gap:8px}.mrtools .chip{display:flex;align-items:center;gap:5px}.mrtools svg{width:17px;height:17px}
 .mrkb{padding:6px 4px calc(10px + env(safe-area-inset-bottom));display:grid;gap:6px;touch-action:manipulation}
 .mrkb div{display:flex;justify-content:center;gap:4px}
-.mrkb button{flex:1;max-width:44px;height:48px;padding:0;border:2px solid var(--ink);border-radius:8px;background:var(--paper);font:800 18px Inter,sans-serif;box-shadow:0 2px 0 var(--ink)}
+.mrkb button{flex:1;max-width:46px;height:clamp(44px,7vh,54px);touch-action:manipulation;padding:0;border:2px solid var(--ink);border-radius:8px;background:var(--paper);font:800 18px Inter,sans-serif;box-shadow:0 2px 0 var(--ink)}
 .mrkb button:active{transform:translateY(2px);box-shadow:none;background:var(--hl)}.mrkb button.ng{background:var(--ngbg);border-color:var(--seal)}
 .mrcd{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 70%,transparent)}.mrcd b{font:800 96px Inter,sans-serif}
 .mrres{display:flex;align-items:center;gap:16px;margin:4px 0 12px}.mrres b{font:800 44px/1 Inter,sans-serif}.mrres b small{font-size:18px}
@@ -1174,9 +1175,9 @@ $('les').addEventListener('click', function(ev){
   if((t = ev.target.closest('[data-op]'))){ ev.stopPropagation(); edEnd(); return; }
   if((t = ev.target.closest('[data-dk]'))){ if(t.dataset.dk === 'mode') S.dk.mode = t.dataset.v; else { var dv = t.dataset.v; S.dk.lv[dv] = !S.dk.lv[dv]; if(!S.dk.lv[1] && !S.dk.lv[2] && !S.dk.lv[3] && !S.dk.lv[4]) S.dk.lv[dv] = true; } save(); SND.tap(); dkIntro(); return; }
   if(ev.target.closest('[data-dkgo]')){ SND.tap(); dkStart(); return; }
-  if((t = ev.target.closest('[data-mrk]'))){ mrKey(t.dataset.mrk); return; }
   if(ev.target.closest('[data-mrsay]')){ if(MR && MR.w) speak(MR.w.en); return; }
   if(ev.target.closest('[data-mrpass]')){ mrPass(); return; }
+  if((t = ev.target.closest('[data-mrbgm]'))){ S.rbgm = t.dataset.mrbgm === '1'; save(); SND.tap(); mrIntro(); return; }
   if(ev.target.closest('[data-mrgo]')){ SND.tap(); mrStart(); return; }
   if(ev.target.closest('[data-mrx]')){ ev.stopPropagation(); mrStop(); quit(); return; }
   if(ev.target.closest('#dkchk')){ dkCheck(); return; }
@@ -1570,7 +1571,7 @@ function practice(){
     + card('rhythm', '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="#fff"/><circle cx="17.5" cy="16" r="3" fill="#fff"/></svg>', 'var(--cas)', 'リズムで聞き流し', 'BGMに乗せて、英語→日本語を聞き流し', !TTS)
     + card('drama', '<svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 012 2v5a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V7a2 2 0 012-2z" fill="#fff"/><path d="M19 9h1a2 2 0 012 2v4a2 2 0 01-2 2v2l-3-2h-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>', 'var(--l2)', '外来ドラマ', '診察のやりとりを、通しで聞き流し', !TTS)
     + card('dict', '<svg viewBox="0 0 24 24"><path d="M4 17l1-4 9-9 3 3-9 9z" fill="#fff"/><path d="M13 20h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>', 'var(--l1)', 'ディクテーション', '聞こえた英語を書きとる。穴あきならスマホでも', !TTS)
-    + card('rocket', '<svg viewBox="0 0 24 24"><path d="M12 2c-4 4-5 9-4 15h8c1-6 0-11-4-15z" fill="#fff"/><path d="M8 13l-3 5 3-1M16 13l3 5-3-1M10.5 19l1.5 3 1.5-3" fill="#fff"/><circle cx="12" cy="9" r="2" fill="#2c5e9e"/></svg>', 'var(--l4)', 'つづりロケット', '聞こえた単語をつづって、90秒で月をめざす', false)
+    + card('rocket', '<svg viewBox="0 0 24 24"><path d="M12 2c-4 4-5 9-4 15h8c1-6 0-11-4-15z" fill="#fff"/><path d="M8 13l-3 5 3-1M16 13l3 5-3-1M10.5 19l1.5 3 1.5-3" fill="#fff"/><circle cx="12" cy="9" r="2" fill="#2c5e9e"/></svg>', 'var(--l4)', 'つづりロケット', '聞こえた単語をつづって、燃料が切れる前に月へ', false)
     + card('weak', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#e0401c" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="#e0401c"/></svg>', '#fff0ec', '苦手をつぶす', weak.length ? 'まちがえたことば '+weak.length+'個から出題' : 'まちがえたことばは、まだありません', !weak.length)
     + card('listen', '<span style="color:#fff;display:grid">'+I.spk+'</span>', 'var(--mon)', 'リスニング特訓', TTS ? (seenN >= 4 ? '習ったことばを、耳だけで聞きとる' : '外来で1つ診ると使えます') : 'この端末では読み上げが使えません', !TTS || seenN < 4)
     + card('mix', I.star, '#fff4cc', 'ランダム復習', seenN >= 4 ? '習ったことば '+seenN+'個からランダム' : '外来で1つ診ると使えます', seenN < 4)
@@ -1954,12 +1955,13 @@ function dkEnd(){
     + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-dkgo="1">もう一度</button><button class="pb ghost" type="button" data-dkx="1">おわる</button></div></div></div>';
   DK = null; hdr();
 }
-/* ---------- つづりロケット：聞こえた単語をつづるとロケットが上がる。ノーミスを続けると推力アップ。90秒で月まで ---------- */
-var MR = null, MR_SEC = 90;
-var MR_CLS = [[2200,'S','月'],[1600,'A','宇宙'],[1100,'B','成層圏'],[700,'C','雲の上'],[350,'D','山の上'],[0,'E','地上']];
+/* ---------- つづりロケット：聞こえた単語をつづるとロケットが上がる。つづると燃料が入り、ノーミスを続けると推力アップ。燃料が切れる前に月まで ---------- */
+var MR = null;
+var MR_CLS = [[2800,'S','月'],[2000,'A','宇宙'],[1300,'B','成層圏'],[750,'C','雲の上'],[350,'D','山の上'],[0,'E','地上']];
 var MR_POOL = null;
 function mrMul(){ return 1 + Math.min(4, MR ? MR.st : 0) * 0.25; }
 var MR_SVG = '<svg viewBox="0 0 60 96"><path class="fl" d="M22 66q8 30 8 30t8-30z" fill="#ffb627"/><path class="fl" d="M26 66q4 17 4 17t4-17z" fill="#fff3c4"/><path d="M14 52L4 70l12-4zM46 52l10 18-12-4z" fill="#e0401c" stroke="#1b1b1f" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 3C17 16 14 34 16 66h28c2-32-1-50-14-63z" fill="#fffdf7" stroke="#1b1b1f" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 3c-5 5-8 10-10 16h20C38 13 35 8 30 3z" fill="#7b2d8e" stroke="#1b1b1f" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="36" r="8" fill="#bfe6f5" stroke="#1b1b1f" stroke-width="2.5"/><circle cx="30" cy="37" r="4.5" fill="#8e3aa3"/></svg>';
+function mrFuel(n){ if(MR) MR.fuel = Math.max(0, Math.min(100, MR.fuel + n)); }
 function mrCls(d){ for(var i = 0; i < MR_CLS.length; i++) if(d >= MR_CLS[i][0]) return MR_CLS[i]; return MR_CLS[MR_CLS.length-1]; }
 function mrNextCls(d){ for(var i = MR_CLS.length - 1; i >= 0; i--) if(MR_CLS[i][0] > d) return MR_CLS[i]; return null; }
 function mrIntro(){
@@ -1968,33 +1970,34 @@ function mrIntro(){
   var m = S.roc || {};
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-mrx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>つづりロケット</h2><p class="note">聞こえた単語をつづって、月をめざそう。</p></div></div>'
-    + '<div class="chart"><dl><dt>時間</dt><dd>'+MR_SEC+'秒</dd><dt>自己ベスト</dt><dd>'+(m.best ? m.best+' km（'+mrCls(m.best)[2]+'）' : 'まだなし')+'</dd></dl></div>'
-    + '<p class="note">ノーミスが続くほど加速。ミスすると元の速さに戻ります。</p>'
+    + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+' km（'+mrCls(m.best)[2]+'）' : 'まだなし')+'</dd>'+(m.time ? '<dt>月まで最速</dt><dd>'+m.time+'秒</dd>' : '')+'</dl></div>'
+    + '<p class="note">つづると燃料補給、ミスで燃料もれ。ノーミスが続くほど加速します。</p>'
+    + '<div class="opt2"><b>BGM</b><div class="chips"><button class="chip" type="button" data-mrbgm="1" aria-pressed="'+S.rbgm+'">オン</button><button class="chip" type="button" data-mrbgm="0" aria-pressed="'+(!S.rbgm)+'">オフ</button></div></div>'
     + '<button class="pb" type="button" data-mrgo="1">スタート</button></div></div>';
 }
 function mrPick(){
   if(!MR_POOL){ MR_POOL = {1:[],2:[],3:[],4:[]}; D.words.forEach(function(w){ if(/^[a-z][a-z -]*[a-z]$/.test(w.en) && w.en.length >= 3 && w.en.length <= 14) MR_POOL[w.lv].push(w); }); }
-  var d = MR.dist, top = d < 200 ? 1 : d < 600 ? 2 : d < 1100 ? 3 : 4, lv = top;
+  var d = MR.dist, top = d < 250 ? 1 : d < 700 ? 2 : d < 1300 ? 3 : 4, lv = top;
   if(top > 1 && Math.random() < 0.3) lv = 1 + Math.floor(Math.random() * (top - 1));
   var w, n = 0; do { w = MR_POOL[lv][Math.floor(Math.random() * MR_POOL[lv].length)]; } while(MR.used[w.id] && ++n < 20);
   MR.used[w.id] = 1; return w;
 }
 function mrStart(){
   mrStop();
-  MR = {dist:0, show:0, words:0, miss:0, clean:0, st:0, maxst:0, used:{}, w:null, pos:0, wm:0, lock:0, t0:0, left:MR_SEC, run:false, raf:0, cd:3, tm:0};
+  MR = {dist:0, show:0, words:0, miss:0, clean:0, st:0, maxst:0, used:{}, w:null, pos:0, wm:0, lock:0, t0:0, last:0, el:0, fuel:100, hold:0, run:false, raf:0, cd:3, tm:0};
   var rows = ['qwertyuiop','asdfghjkl','zxcvbnm'];
-  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-mrx="1" aria-label="やめる">×</button><div class="mrbar"><i id="mrT"></i></div><span id="mrS" class="mrsec">'+MR_SEC+'</span></div>'
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-mrx="1" aria-label="やめる">×</button><span class="mrfl">燃料</span><div class="mrbar"><i id="mrT"></i></div></div>'
     + '<div class="mr"><div class="mrsky" id="mrSky"><div class="mrstars" id="mrStars"></div><div id="mrPosts"></div><div class="mrrun" id="mrRun">'+MR_SVG+'</div><div class="mrd"><b id="mrD">0</b><small>km</small><span id="mrC">地上</span></div><div class="mrx" id="mrX"></div></div>'
     + '<div class="mrq"><div class="mrja" id="mrJa">　</div><div class="mrbox en" id="mrBox"></div><div class="mrnext" id="mrNext">　</div>'
     + '<div class="mrtools">'+(TTS ? '<button class="chip" type="button" data-mrsay="1">'+I.spk+'もう一度</button>' : '')+'<button class="chip" type="button" data-mrpass="1">パス</button></div></div>'
     + '<div class="mrkb" id="mrKb">'+rows.map(function(r){ return '<div>'+r.split('').map(function(c){ return '<button type="button" data-mrk="'+c+'">'+c+'</button>'; }).join('')+'</div>'; }).join('')+'</div>'
     + '<div class="mrcd" id="mrCd"><b>3</b></div></div>';
-  wakeOn();
+  wakeOn(); rbStart();
   (function tick(){ if(!MR) return; var el = $('mrCd'); if(MR.cd > 0){ el.innerHTML = '<b>'+MR.cd+'</b>'; tone([[660,0,.09,'sine',.1]]); MR.cd--; MR.tm = setTimeout(tick, 700); }
-    else { el.remove(); tone([[1320,0,.25,'sine',.12]]); MR.run = true; MR.t0 = performance.now(); mrWord(); MR.raf = requestAnimationFrame(mrFrame); } })();
+    else { el.remove(); tone([[1320,0,.25,'sine',.12]]); MR.run = true; MR.t0 = MR.last = performance.now(); mrWord(); MR.raf = requestAnimationFrame(mrFrame); } })();
 }
 function mrWord(){
-  MR.w = mrPick(); MR.pos = 0; MR.wm = 0; mrBox();
+  MR.w = mrPick(); MR.pos = 0; MR.wm = 0; MR.hold = performance.now() + 1100; mrBox();
   $('mrJa').textContent = MR.w.ja; speak(MR.w.en);
 }
 function mrBox(reveal){
@@ -2007,12 +2010,12 @@ function mrKey(c){
   var en = MR.w.en; while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
   var kb = document.querySelector('[data-mrk="'+c+'"]');
   if(en[MR.pos] === c){
-    MR.pos++; MR.dist += 5 * mrMul(); while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
+    MR.pos++; MR.dist += 5 * mrMul(); mrFuel(1.3); while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
     tone([[900 + Math.min(MR.pos, 12) * 40, 0, .04, 'sine', .07]]);
-    if(MR.pos >= en.length){ MR.words++; if(!MR.wm){ MR.clean++; MR.st++; MR.maxst = Math.max(MR.maxst, MR.st); } MR.dist += 10 * mrMul(); SND.pair(); mrBox(); var b = $('mrBox'); b.classList.add('ok'); MR.lock = performance.now() + 260; var w0 = MR.w; setTimeout(function(){ if(MR && MR.run && MR.w === w0){ b.classList.remove('ok'); mrWord(); } }, 260); }
+    if(MR.pos >= en.length){ MR.words++; if(!MR.wm){ MR.clean++; MR.st++; MR.maxst = Math.max(MR.maxst, MR.st); } MR.dist += 10 * mrMul(); mrFuel(3); SND.pair(); mrBox(); var b = $('mrBox'); b.classList.add('ok'); MR.lock = performance.now() + 260; var w0 = MR.w; setTimeout(function(){ if(MR && MR.run && MR.w === w0){ b.classList.remove('ok'); mrWord(); } }, 260); }
     else mrBox();
   } else {
-    MR.miss++; MR.wm++; MR.st = 0; MR.lock = performance.now() + 250;
+    MR.miss++; MR.wm++; MR.st = 0; mrFuel(-6); MR.lock = performance.now() + 250;
     tone([[220,0,.1,'triangle',.1]]); try{ navigator.vibrate && navigator.vibrate(40); }catch(e){}
     if(kb){ kb.classList.add('ng'); setTimeout(function(){ kb.classList.remove('ng'); }, 250); }
     var bx = $('mrBox'); bx.classList.remove('shake'); void bx.offsetWidth; bx.classList.add('shake');
@@ -2020,16 +2023,18 @@ function mrKey(c){
 }
 function mrPass(){
   if(!MR || !MR.run || !MR.w || performance.now() < MR.lock) return;
-  MR.wm++; MR.st = 0; MR.lock = performance.now() + 1500; mrBox(true); var w0 = MR.w;
+  MR.wm++; MR.st = 0; mrFuel(-4); MR.lock = performance.now() + 1500; MR.hold = MR.lock; mrBox(true); var w0 = MR.w;
   setTimeout(function(){ if(MR && MR.run && MR.w === w0) mrWord(); }, 1500);
 }
 function mrFrame(now){
   if(!MR || !MR.run) return;
-  MR.left = MR_SEC - (now - MR.t0) / 1000;
-  if(MR.left <= 0){ mrEnd(); return; }
+  var dt = Math.min(0.1, (now - MR.last) / 1000); MR.last = now; MR.el += dt;
+  /* 燃料は少しずつ減る。聞いている間（出題直後）は止める。時間がたつほど減りが速い */
+  if(now > MR.hold) MR.fuel -= (1.8 + MR.el * 0.03) * dt;
+  if(MR.dist >= MR_CLS[0][0]){ mrEnd(true); return; }
+  if(MR.fuel <= 0){ MR.fuel = 0; mrEnd(false); return; }
   var v = (MR.dist - MR.show); MR.show += v * 0.12; if(Math.abs(v) < 0.3) MR.show = MR.dist;
-  $('mrT').style.width = (MR.left / MR_SEC * 100)+'%'; $('mrS').textContent = Math.ceil(MR.left);
-  if(MR.left <= 10) $('mrS').classList.add('hot');
+  var bar = $('mrT'); bar.style.width = MR.fuel+'%'; var low = MR.fuel < 25; if(low !== bar.classList.contains('low')){ bar.classList.toggle('low', low); if(low) tone([[440,0,.09,'square',.05],[440,.16,.09,'square',.05]]); }
   $('mrD').textContent = Math.round(MR.show); var c = mrCls(MR.dist); if($('mrC').textContent !== c[2]){ $('mrC').textContent = c[2]; if(MR.dist > 0){ SND.combo(); $('mrC').classList.remove('pop'); void $('mrC').offsetWidth; $('mrC').classList.add('pop'); } }
   var PX = 0.9, sky = $('mrSky'), H = sky.offsetHeight, y0 = H - 46, t = Math.min(1, MR.show / MR_CLS[0][0]);
   function mix(a, b, k){ return 'rgb('+a.map(function(x, i){ return Math.round(x + (b[i] - x) * k); }).join(',')+')'; }
@@ -2045,23 +2050,25 @@ function mrFrame(now){
   var nx = mrNextCls(MR.dist); $('mrNext').textContent = nx ? nx[2]+'まで あと '+Math.ceil(nx[0] - MR.dist)+' km' : '月に着いた！';
   MR.raf = requestAnimationFrame(mrFrame);
 }
-function mrStop(){ if(MR){ cancelAnimationFrame(MR.raf); clearTimeout(MR.tm); MR.run = false; } MR = null; if(TTS) speechSynthesis.cancel(); wakeOff(); }
-function mrEnd(){
-  var d = Math.round(MR.dist), c = mrCls(d), words = MR.words, miss = MR.miss, maxst = MR.maxst;
+function mrStop(){ if(MR){ cancelAnimationFrame(MR.raf); clearTimeout(MR.tm); MR.run = false; } MR = null; if(TTS) speechSynthesis.cancel(); wakeOff(); rbStop(); }
+function mrEnd(moon){
+  var sec = Math.round(MR.el), d = Math.round(MR.dist), c = mrCls(d), words = MR.words, miss = MR.miss, maxst = MR.maxst;
   mrStop();
   S.roc = S.roc || {best:0, runs:0};
   var rec = d > (S.roc.best || 0); if(rec) S.roc.best = d;
   S.roc.runs = (S.roc.runs || 0) + 1;
+  var fast = moon && (!S.roc.time || sec < S.roc.time); if(fast) S.roc.time = sec;
   var xp = 4 + (5 - MR_CLS.indexOf(c)); addXP(xp); bumpStreak();
   var healed = false; if(S.hp < MAXHP){ S.hp++; healed = true; }
-  save(); SND.win(); if(rec || c[1] === 'S') confetti();
-  $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot('yay')+'</div><h2>'+(c[1] === 'S' ? '月に着いた！' : rec ? '自己ベスト！' : 'おつかれさま！')+'</h2>'
+  save(); SND.win(); if(rec || moon) confetti();
+  $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot('yay')+'</div><h2>'+(moon ? '月に着いた！' : rec ? '自己ベスト！' : '燃料切れ…')+'</h2>'
     + '<div class="mrres"><b>'+d+'<small> km</small></b><span>'+c[2]+'</span></div>'
-    + '<div class="chart"><dl><dt>つづれた単語</dt><dd>'+words+'</dd><dt>ノーミス最長</dt><dd>'+maxst+'連続</dd><dt>ミス</dt><dd>'+miss+'</dd><dt>自己ベスト</dt><dd>'+S.roc.best+' km</dd><dt>もらったXP</dt><dd>+'+xp+'</dd></dl></div>'
+    + '<div class="chart"><dl>'+(moon ? '<dt>かかった時間</dt><dd>'+sec+'秒'+(fast ? '（最速）' : '')+'</dd>' : '')+'<dt>つづれた単語</dt><dd>'+words+'</dd><dt>ノーミス最長</dt><dd>'+maxst+'連続</dd><dt>ミス</dt><dd>'+miss+'</dd><dt>自己ベスト</dt><dd>'+S.roc.best+' km</dd><dt>もらったXP</dt><dd>+'+xp+'</dd></dl></div>'
     + (healed ? '<p class="note" style="margin:0">カシオレを1杯おかわり。</p>' : '')
     + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-mrgo="1">もう一度</button><button class="pb ghost" type="button" data-mrx="1">おわる</button></div></div></div>';
   hdr();
 }
+$('les').addEventListener('pointerdown', function(e){ var t = e.target.closest('[data-mrk]'); if(t){ e.preventDefault(); mrKey(t.dataset.mrk); } });
 document.addEventListener('keydown', function(e){
   if(!MR || !MR.run || e.metaKey || e.ctrlKey || e.altKey) return;
   var k = (e.key || '').toLowerCase(); if(/^[a-z]$/.test(k)){ e.preventDefault(); mrKey(k); }
@@ -2093,10 +2100,33 @@ function themeStop(fade){
   var src = TH.src, g = TH.gain, t = AC.currentTime, f = fade == null ? 0.5 : fade; TH.src = null; TH.gain = null;
   try{ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); g.gain.exponentialRampToValueAtTime(0.0001, t + f); src.stop(t + f + 0.05); }catch(e){}
 }
+/* つづりロケットのBGM。単語が聞きとれるよう、小さめに流す */
+var RB = {buf:null, src:null, gain:null, want:false, loading:false, vol:0.13};
+if(typeof S.rbgm !== 'boolean') S.rbgm = true;
+function rbPlay(){
+  if(RB.src || !RB.buf || !RB.want) return;
+  var src = AC.createBufferSource(), g = AC.createGain(); src.buffer = RB.buf; src.loop = true;
+  g.gain.value = 0.0001; g.gain.exponentialRampToValueAtTime(RB.vol, AC.currentTime + 0.8);
+  src.connect(g); g.connect(AC.destination); src.start(0); RB.src = src; RB.gain = g;
+}
+function rbStart(){
+  if(!S.rbgm) return; RB.want = true;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume();
+    if(RB.buf) return rbPlay();
+    if(RB.loading) return; RB.loading = true;
+    fetch('bgm-rocket.m4a').then(function(r){ return r.arrayBuffer(); }).then(function(b){ AC.decodeAudioData(b, function(buf){ RB.buf = buf; RB.loading = false; rbPlay(); }, function(){ RB.loading = false; }); }).catch(function(){ RB.loading = false; });
+  }catch(e){}
+}
+function rbStop(){
+  RB.want = false; if(!RB.src) return;
+  var src = RB.src, g = RB.gain, t = AC.currentTime; RB.src = null; RB.gain = null;
+  try{ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); src.stop(t + 0.7); }catch(e){}
+}
 /* 読み上げのあいだは少し下げる */
-function themeDuck(on){ if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(on ? TH.vol * 0.45 : TH.vol, AC.currentTime, 0.12); }catch(e){} } }
-document.addEventListener('visibilitychange', function(){ if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : TH.vol, AC.currentTime, 0.05); }catch(e){} } });
-window.addEventListener('pagehide', function(){ themeStop(0.05); });
+function themeDuck(on){ if(RB.gain){ try{ RB.gain.gain.setTargetAtTime(on ? RB.vol * 0.5 : RB.vol, AC.currentTime, 0.1); }catch(e){} } if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(on ? TH.vol * 0.45 : TH.vol, AC.currentTime, 0.12); }catch(e){} } }
+document.addEventListener('visibilitychange', function(){ if(RB.gain){ try{ RB.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : RB.vol, AC.currentTime, 0.05); }catch(e){} } if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : TH.vol, AC.currentTime, 0.05); }catch(e){} } });
+window.addEventListener('pagehide', function(){ themeStop(0.05); rbStop(); });
 /* ---------- 実績とスタッフロール。大きな実績を達成したときだけ、テーマ曲つきで流す ---------- */
 var ACH = [
   {id:'all', name:'外来コンプリート', how:'すべての番号を診る', ok:function(){ return NODES.every(function(n){ return S.done[n.id] != null; }); }},
@@ -2440,7 +2470,7 @@ function mergeEigo(b, l, c){
   var lr = ls.rank, cr = cs.rank;
   if(lr || cr){ lr = lr || {hist:[]}; cr = cr || {hist:[]}; var hm = {}; (lr.hist||[]).concat(cr.hist||[]).forEach(function(h){ hm[h.t] = h; });
     o.rank = {hist:Object.keys(hm).sort().map(function(k){ return hm[k]; }).slice(-30), best:(cr.best && (!lr.best || cr.best.score > lr.best.score)) ? cr.best : lr.best, last:lr.last || cr.last, day:dnum(cr.day||'') > dnum(lr.day||'') ? cr.day : lr.day}; }
-  if(ls.roc || cs.roc){ var bm = bs.roc || {}, lm = ls.roc || {}, cm = cs.roc || {}; o.roc = {best:Math.max(lm.best||0, cm.best||0), runs:U.add3(bm.runs, lm.runs, cm.runs)}; }
+  if(ls.roc || cs.roc){ var bm = bs.roc || {}, lm = ls.roc || {}, cm = cs.roc || {}; o.roc = {best:Math.max(lm.best||0, cm.best||0), time:(lm.time && cm.time) ? Math.min(lm.time, cm.time) : (lm.time || cm.time || 0), runs:U.add3(bm.runs, lm.runs, cm.runs)}; }
   if(ls.roll || cs.roll){ o.roll = {}; [cs.roll||{}, ls.roll||{}].forEach(function(m){ for(var k in m) o.roll[k] = o.roll[k] ? Math.min(o.roll[k], m[k]) : m[k]; }); }
   var pl = ls.placed && ls.placed.lv || 0, pc = cs.placed && cs.placed.lv || 0;
   o.placed = (ls.placed || cs.placed) ? (pc > pl ? cs.placed : (ls.placed || cs.placed)) : null;
