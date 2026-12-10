@@ -454,7 +454,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .mrja{font-size:19px;font-weight:900;text-align:center;line-height:1.35}
 .mrbox{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .mrbox i{font-style:normal;width:24px;height:34px;display:grid;place-items:center;border-bottom:3px solid var(--line);font:800 21px Inter,sans-serif}
-.mrbox i.on{border-color:var(--mon)}.mrbox i.cur{border-color:var(--ink)}.mrbox i.rv{color:var(--seal);border-color:var(--seal)}
+.mrbox i.hint{color:color-mix(in srgb,var(--ink) 32%,transparent)}.mrbox i.on{border-color:var(--mon)}.mrbox i.cur{border-color:var(--ink)}.mrbox i.rv{color:var(--seal);border-color:var(--seal)}
 .mrbox u{width:12px;height:34px;display:grid;place-items:center;text-decoration:none;font:800 20px Inter,sans-serif}
 .mrbox.ok i{color:var(--mon)}.mrbox.shake{animation:mrshake .22s}
 @keyframes mrshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -2004,12 +2004,12 @@ function mrStart(){
   MR.raf = requestAnimationFrame(mrFrame);
 }
 function mrWord(){
-  MR.w = mrPick(); MR.pos = 0; MR.wm = 0; MR.hold = performance.now() + 1100; mrBox();
+  MR.w = mrPick(); MR.pos = 0; MR.wm = 0; MR.pm = 0; MR.hint = false; MR.pt = performance.now() + 1100; MR.hold = performance.now() + 1100; mrBox();
   $('mrJa').textContent = MR.w.ja; speak(MR.w.en);
 }
 function mrBox(reveal){
   var en = MR.w.en, h = '';
-  for(var i = 0; i < en.length; i++){ var c = en[i]; h += /[a-z]/.test(c) ? '<i class="'+(i < MR.pos ? 'on' : (i === MR.pos && !reveal ? 'cur' : (reveal ? 'rv' : '')))+'">'+(i < MR.pos || reveal ? c : '')+'</i>' : '<u>'+(c === '-' ? '-' : '')+'</u>'; }
+  for(var i = 0; i < en.length; i++){ var c = en[i]; h += /[a-z]/.test(c) ? '<i class="'+(i < MR.pos ? 'on' : (i === MR.pos && !reveal ? (MR.hint ? 'cur hint' : 'cur') : (reveal ? 'rv' : '')))+'">'+(i < MR.pos || reveal || (i === MR.pos && MR.hint) ? c : '')+'</i>' : '<u>'+(c === '-' ? '-' : '')+'</u>'; }
   $('mrBox').innerHTML = h;
 }
 function mrKey(c){
@@ -2017,7 +2017,7 @@ function mrKey(c){
   var en = MR.w.en, fx = MR.fx; while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
   var kb = document.querySelector('[data-mrk="'+c+'"]');
   if(en[MR.pos] === c){
-    MR.pos++; MR.dist += 5 * mrMul(); mrFuel(1); fx.kick = Math.min(1, fx.kick + 0.35); while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
+    MR.pos++; MR.pm = 0; MR.hint = false; MR.pt = performance.now(); MR.dist += 5 * mrMul(); mrFuel(1); fx.kick = Math.min(1, fx.kick + 0.35); while(MR.pos < en.length && !/[a-z]/.test(en[MR.pos])) MR.pos++;
     tone([[900 + Math.min(MR.pos, 12) * 40, 0, .04, 'sine', .07]]);
     if(MR.pos >= en.length){ MR.words++; if(!MR.wm){ MR.clean++; MR.st++; MR.maxst = Math.max(MR.maxst, MR.st); } MR.dist += 10 * mrMul(); mrFuel(6); mrGain(); SND.pair(); fx.kick = 1; fx.rings.push({r:14, a:1}); mrBox(); var b = $('mrBox'); b.classList.add('ok'); MR.lock = performance.now() + 260; var w0 = MR.w; setTimeout(function(){ if(MR && MR.run && MR.w === w0){ b.classList.remove('ok'); mrWord(); } }, 260); }
     else mrBox();
@@ -2025,6 +2025,7 @@ function mrKey(c){
     MR.miss++; MR.wm++; MR.st = 0; MR.lock = performance.now() + 250; fx.shake = 6; fx.red = 1; fx.spark = 12;
     tone([[220,0,.1,'triangle',.1]]); try{ navigator.vibrate && navigator.vibrate(40); }catch(e){}
     if(kb){ kb.classList.add('ng'); setTimeout(function(){ kb.classList.remove('ng'); }, 250); }
+    if(++MR.pm >= 3 && !MR.hint){ MR.hint = true; mrBox(); }   /* 同じ場所で3回ミスしたら、その1文字をうっすら見せる */
     var bx = $('mrBox'); bx.classList.remove('shake'); void bx.offsetWidth; bx.classList.add('shake');
   }
 }
@@ -2049,6 +2050,8 @@ function mrFrame(now){
     MR.el += dt;
     /* 燃料は少しずつ減る。聞いている間（出題直後）は止める。時間がたつほど減りが速い */
     if(now > MR.hold) MR.fuel -= (1.8 + MR.el * 0.03) * (MR.fuel < 25 ? 0.6 : 1) * dt;   /* 赤ゾーンは減りをゆるめる */
+    /* 同じ場所で4秒止まったら、その1文字をうっすら見せる */
+    if(MR.run && MR.w && !MR.hint && now > MR.lock && MR.pos < MR.w.en.length && now - MR.pt > 4000){ MR.hint = true; mrBox(); }
     if(MR.dist >= MR_CLS[0][0]) mrFinish(true, now);
     else if(MR.fuel <= 0){ MR.fuel = 0; mrFinish(false, now); }
   }
