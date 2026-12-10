@@ -485,6 +485,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .htc.en{font:800 15.5px Inter,sans-serif}
 .htc.ok{background:var(--mon);color:#fff;border-color:var(--mond)}.htc.in{animation:htin .25s}@keyframes htin{from{opacity:0}to{opacity:1}}
 .htc.ng{background:var(--ngbg);border-color:var(--seal);color:var(--seal)}
+.htc.hint{animation:hthint .7s ease-in-out infinite alternate}@keyframes hthint{from{box-shadow:0 3px 0 var(--ink)}to{box-shadow:0 3px 0 var(--ink),0 0 0 5px color-mix(in srgb,var(--amber) 70%,transparent);background:var(--hl)}}
 .htc.dim{opacity:.3}.htc.tgt{background:var(--hl);z-index:6;outline:4px solid var(--seal);animation:htans .5s infinite alternate}@keyframes htans{to{outline-color:transparent}}
 .htp{position:absolute;z-index:4;font:800 16px Inter,sans-serif;font-style:normal;color:var(--mond);transform:translate(-50%,-50%);animation:htp .7s forwards;pointer-events:none}
 @keyframes htp{to{transform:translate(-50%,-190%);opacity:0}}
@@ -2243,7 +2244,7 @@ function mrEnd(moon){
     tr.children[reach].classList.add('peak'); $('mrLate').classList.add('in'); SND.win(); if(rec || moon) confetti(); })(t0);
 }
 /* ---------- ことばハント：お題のことばを、下の単語たちから見つけてタップ。並ぶ・リールで回る・ふわふわ動く・入れかわる ---------- */
-var HT = null, HT_POOL = null, HT_T0 = 40;
+var HT = null, HT_POOL = null, HT_T0 = 60, HT_GAP = 38;
 var HT_CLS = [[10000,'S'],[7000,'A'],[4500,'B'],[2500,'C'],[1000,'D'],[0,'E']];
 var HT_MODE = {grid:'ならび', reel:'リール', drift:'ふわふわ', shuffle:'シャッフル'};
 function htCls(v){ for(var i = 0; i < HT_CLS.length; i++) if(v >= HT_CLS[i][0]) return HT_CLS[i]; return HT_CLS[HT_CLS.length-1]; }
@@ -2254,7 +2255,7 @@ function htIntro(){
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-htx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>ことばハント</h2><p class="note">お題のことばを、下から見つけてタップ。</p></div></div>'
     + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+' 点（'+htCls(m.best)[1]+'）' : 'まだなし')+'</dd></dl></div>'
-    + '<p class="note">見つけると時間が増え、まちがえると減ります。単語は回ったり、動いたりします。</p>'
+    + '<p class="note">見つけると時間が増え、まちがえると減ります。迷ったら、少し待つとヒントが光ります。</p>'
     + '<button class="pb" type="button" data-htgo="1">スタート</button></div></div>';
 }
 function htPick(n, avoid){
@@ -2284,7 +2285,7 @@ function htPhase(){
   HT.ph = k; HT.mode = ['grid','reel','drift','shuffle'][k % 4]; HT.dir = k % 2 ? 'en' : 'ja'; HT.sp = 1 + tier * 0.35; HT.sh = 0;
   var W = F.clientWidth, H = F.clientHeight, cols = W < 430 ? 2 : 3, gap = 8, cw = Math.floor((W - gap * (cols + 1)) / cols), ch = 46, n, i;
   HT.W = W; HT.H = H; HT.cw = cw; HT.ch = ch; HT.cols = cols;
-  if(HT.mode === 'reel'){ var per = Math.max(4 + tier, Math.ceil((H + ch + 12) / (ch + 14))); HT.per = per; HT.loop = per * (ch + 14); n = per * cols; }
+  if(HT.mode === 'reel'){ var per = Math.max(4 + tier, Math.ceil((H + ch + 12) / (ch + HT_GAP))); HT.per = per; HT.loop = per * (ch + HT_GAP); n = per * cols; }
   else if(HT.mode === 'drift') n = Math.min(13, 7 + tier * 2);
   else n = Math.min(cols * Math.floor((H - 10) / (ch + 10)), (HT.mode === 'grid' ? 6 : 8) + tier * 2);
   var ws = htPick(n);
@@ -2309,7 +2310,8 @@ function htSlots(snap){
 }
 function htNext(skip){
   var cs = HT.chips.filter(function(c){ return c !== skip; }); if(!cs.length) cs = HT.chips;
-  HT.target = cs[Math.floor(Math.random() * cs.length)]; HT.tq = performance.now();
+  HT.chips.forEach(function(c){ c.el.classList.remove('hint'); });
+  HT.target = cs[Math.floor(Math.random() * cs.length)]; HT.tq = performance.now(); HT.pm = 0; HT.hint = false;
   var w = HT.target.w;
   $('htL').textContent = HT.dir === 'ja' ? '英語は？' : '日本語は？';
   var q = $('htQ'); q.textContent = HT.dir === 'ja' ? w.ja : w.en; q.className = HT.dir === 'en' ? 'en' : ''; q.classList.remove('pop'); void q.offsetWidth; q.classList.add('pop');
@@ -2319,8 +2321,8 @@ function htTap(i){
   var now = performance.now(); if(!HT || !HT.run || HT.over || !HT.target || now < HT.lock) return;
   var c = HT.chips[i]; if(!c) return;
   if(c === HT.target){
-    var dtq = (now - HT.tq) / 1000, pts = Math.round((100 + Math.max(0, 100 - dtq * 25)) * (1 + Math.min(HT.combo, 10) * 0.1));
-    HT.n++; HT.combo++; HT.best = Math.max(HT.best, HT.combo); HT.score += pts; HT.time = Math.min(HT_T0, HT.time + 1);
+    var dtq = (now - HT.tq) / 1000, pts = Math.round((100 + Math.max(0, 100 - dtq * 25)) * (1 + Math.min(HT.combo, 10) * 0.1) * (HT.hint ? 0.5 : 1));   /* ヒントが出たあとは半分 */
+    HT.n++; HT.combo++; HT.best = Math.max(HT.best, HT.combo); HT.score += pts; HT.time = Math.min(HT_T0, HT.time + 2);
     tone([[880 + Math.min(HT.combo, 10) * 45, 0, .06, 'sine', .1],[1320 + Math.min(HT.combo, 10) * 45, .05, .09, 'sine', .08]]);
     if(HT.dir === 'ja') speak(c.w.en);
     var pop = document.createElement('i'); pop.className = 'htp'; pop.textContent = '+'+pts; pop.style.left = (c.x + HT.cw / 2)+'px'; pop.style.top = c.y+'px'; $('htF').appendChild(pop); setTimeout(function(){ pop.remove(); }, 700);
@@ -2332,28 +2334,30 @@ function htTap(i){
     setTimeout(function(){ if(!HT || HT.chips[i] !== c) return; if(nw){ c.w = nw; el.textContent = HT.dir === 'ja' ? nw.en : nw.ja; } el.classList.remove('ok'); el.classList.add('in'); setTimeout(function(){ el.classList.remove('in'); }, 250); }, 220);
     htNext(c);
   } else {
-    HT.miss++; HT.combo = 0; HT.time -= 3; $('htCb').textContent = '';
+    HT.miss++; HT.combo = 0; HT.time -= 2; if(++HT.pm >= 2) htHint(); $('htCb').textContent = '';
     if(HT.missed.indexOf(HT.target.w) < 0) HT.missed.push(HT.target.w);
     tone([[220,0,.12,'triangle',.1]]); try{ navigator.vibrate && navigator.vibrate(40); }catch(e){}
     c.el.classList.remove('ng'); void c.el.offsetWidth; c.el.classList.add('ng'); setTimeout(function(){ c.el.classList.remove('ng'); }, 320);
     var bar = $('htT').parentNode; bar.classList.remove('hit'); void bar.offsetWidth; bar.classList.add('hit');
   }
 }
+/* 6秒見つからないか、2回まちがえたら、答えがうっすら光る */
+function htHint(){ if(HT && HT.target && !HT.hint){ HT.hint = true; HT.target.el.classList.add('hint'); } }
 function htFrame(now){
   if(!HT) return;
   var dt = Math.min(0.1, (now - HT.last) / 1000), i, c; HT.last = now;
-  if(HT.run && !HT.over && HT.target && now > HT.lock){ HT.time -= dt; }
+  if(HT.run && !HT.over && HT.target && now > HT.lock){ HT.time -= dt; if(!HT.hint && now - HT.tq > 6000) htHint(); }
   if(HT.time <= 0 && !HT.over){ HT.time = 0; htOver(); }
   var bar = $('htT'); if(!bar) return;
   bar.style.width = Math.max(0, HT.time / HT_T0 * 100)+'%'; bar.classList.toggle('low', HT.time < 10);
   var W = HT.W, H = HT.H, cw = HT.cw, ch = HT.ch;
   if(!HT.over){
-    if(HT.mode === 'shuffle'){ HT.sh += dt * HT.sp; if(HT.sh > 2.4){ HT.sh = 0; htSlots(false); tone([[500,0,.05,'sine',.05]]); } }
+    if(HT.mode === 'shuffle'){ HT.sh += dt * HT.sp; if(HT.sh > 5){ HT.sh = 0; htSlots(false); tone([[500,0,.05,'sine',.05]]); } }
     for(i = 0; i < HT.chips.length; i++){ c = HT.chips[i];
-      if(HT.mode === 'reel'){ var v = (c.col % 2 ? -1 : 1) * (46 + c.col * 16) * HT.sp; c.off = ((c.off == null ? c.k * (ch + 14) : c.off) + v * dt + HT.loop) % HT.loop; c.x = 8 + c.col * (cw + 8); c.y = c.off - ch - 6; }
+      if(HT.mode === 'reel'){ var v = (c.col % 2 ? -1 : 1) * (24 + c.col * 7) * HT.sp; c.off = ((c.off == null ? c.k * (ch + HT_GAP) : c.off) + v * dt + HT.loop) % HT.loop; c.x = 8 + c.col * (cw + 8); c.y = c.off - ch - 6; }
       else if(HT.mode === 'drift'){ c.x += c.vx * dt; c.y += c.vy * dt; if(c.x < 0){ c.x = 0; c.vx = Math.abs(c.vx); } if(c.x > W - cw){ c.x = W - cw; c.vx = -Math.abs(c.vx); } if(c.y < 0){ c.y = 0; c.vy = Math.abs(c.vy); } if(c.y > H - ch){ c.y = H - ch; c.vy = -Math.abs(c.vy); }
         if(Math.random() < dt * 0.5){ var a = Math.atan2(c.vy, c.vx) + (Math.random() - 0.5) * 1.6, sp = Math.hypot(c.vx, c.vy); c.vx = Math.cos(a) * sp; c.vy = Math.sin(a) * sp; } }
-      else { var kx = Math.min(1, dt * 9); c.x += (c.tx - c.x) * kx; c.y += (c.ty - c.y) * kx; }
+      else { var kx = Math.min(1, dt * 5); c.x += (c.tx - c.x) * kx; c.y += (c.ty - c.y) * kx; }
     }
   }
   for(i = 0; i < HT.chips.length; i++){ c = HT.chips[i]; c.el.style.transform = 'translate3d('+c.x.toFixed(1)+'px,'+c.y.toFixed(1)+'px,0)'; }
