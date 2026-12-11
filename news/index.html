@@ -152,6 +152,22 @@ a{color:inherit;text-decoration:none}
 .points li+li{margin-top:8px}
 .points li::before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--seal);transform:rotate(45deg)}
 .body p{margin:0 0 1.1em}
+.facts{padding:14px 18px 8px;margin:0 0 20px}
+.facts dl,.words dl{margin:0}
+.facts dl div{display:grid;grid-template-columns:7.2em 1fr;gap:10px;padding:8px 0;font-size:calc(var(--fs) - 2.5px);line-height:1.55}
+.facts dl div+div,.words dl div+div{border-top:1px solid var(--line)}
+.facts dt{color:var(--mut);font-weight:700}.facts dd{margin:0;font-variant-numeric:tabular-nums}
+.words{padding:14px 18px 8px;margin:0 0 20px}
+.words dl div{padding:8px 0}
+.words dt{font-weight:700}.words dd{margin:2px 0 0;font-size:calc(var(--fs) - 1.5px);color:var(--mut)}
+.checks{padding:14px 18px;margin:22px 0}
+.checks ul{list-style:none;margin:0;padding:0}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:calc(var(--fs) - 1.5px);line-height:1.6;padding:6px 0}
+.checks li::before{content:'';width:18px;height:18px;margin-top:3px;border:2px solid var(--ok);border-radius:5px}
+.forme{padding:16px 18px;margin:22px 0;background:color-mix(in srgb,var(--seal) 8%,var(--card))}
+.forme p{margin:0}
+body.a-pub{--fs-bump:1px}
+body.a-pub .body p{line-height:1.9}
 .memo{padding:14px 18px;margin:22px 0;background:var(--sunk);box-shadow:none}
 .memo p{margin:0;font-size:calc(var(--fs) - 1px)}
 .quiz{padding:16px 18px;margin:22px 0}
@@ -274,7 +290,7 @@ st.tabs=(Array.isArray(st.tabs)?st.tabs:[]).filter(t=>ALL.includes(t));
 if(!Array.isArray(st.saved))st.saved=[];
 if(st.tab&&!st.tabs.includes(st.tab))st.tab='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const applyFs=()=>{document.body.className='fs-'+st.fs};applyFs();
+const applyFs=()=>{document.body.className='fs-'+st.fs+' a-'+st.aud};applyFs();
 
 /* ---------- データ ---------- */
 let dates=[],days={},loaded=false;
@@ -282,6 +298,10 @@ const items=()=>dates.flatMap(d=>days[d]?days[d].items.map(it=>Object.assign({_d
 const findItem=id=>items().find(x=>x.id===id);
 const tagOf=(it,t)=>it.tags.includes(t)||it.kind===t||(PARENT[t]||[]).some(c=>it.tags.includes(c));
 const pick=o=>o?(o[st.aud]||o.doc||''):'';
+const T=it=>typeof it.title==='object'?pick(it.title):it.title;
+const R=it=>it.rank&&it.rank[st.aud]!=null?it.rank[st.aud]:2;
+const byRank=a=>a.slice().sort((x,y)=>R(y)-R(x));
+const Q=it=>{const q=it.quiz;if(!q)return null;if(q.q)return st.aud==='pub'?null:q;return q[st.aud]||null};
 const W='日月火水木金土';
 const ymd=d=>d.split('-').map(Number);
 const jp=(d,w)=>{const [y,m,dd]=ymd(d);return `${m}月${dd}日`+(w?`（${W[new Date(y,m-1,dd).getDay()]}）`:'')};
@@ -321,9 +341,10 @@ function art(k,big){
 }
 
 /* ---------- 部品 ---------- */
-const kick=it=>`<span class="kick"><span class="kind k${esc(it.kind)}">${esc(it.kind)}</span><span>${it.tags.slice(0,3).map(esc).join('・')}</span></span>`;
+const KN={pub:{'論文':'研究','国内':'国内','海外':'海外'}};
+const kick=it=>`<span class="kick"><span class="kind k${esc(it.kind)}">${esc((KN[st.aud]||{})[it.kind]||it.kind)}</span><span>${it.tags.slice(0,3).map(esc).join('・')}</span></span>`;
 const href=it=>`#/a/${encodeURIComponent(it.id)}`;
-const row=it=>`<li><a class="row${st.read[it.id]?' read':''}" href="${href(it)}"><div>${kick(it)}<h3 class="serif">${esc(it.title)}</h3><div class="meta">${esc(it.source)}${it.published?' ・ '+md(it.published):''} ・ ${mins(it)}分</div></div>${art(it.art)}</a></li>`;
+const row=it=>`<li><a class="row${st.read[it.id]?' read':''}" href="${href(it)}"><div>${kick(it)}<h3 class="serif">${esc(T(it))}</h3><div class="meta">${esc(it.source)}${it.published?' ・ '+md(it.published):''} ・ ${mins(it)}分</div></div>${art(it.art)}</a></li>`;
 const skel=()=>`<div style="margin-top:14px"><div class="skel" style="height:44px;width:60%"></div><div class="skel" style="height:120px;margin-top:18px"></div><div class="skel" style="height:220px;margin-top:18px;border-radius:20px"></div>${'<div class="skel" style="height:76px;margin-top:16px"></div>'.repeat(3)}</div>`;
 
 let toastT=0;
@@ -334,7 +355,7 @@ function view(html,push){$('main').innerHTML=`<div class="view${push?' push':''}
 /* ---------- 上のバー ---------- */
 function barMain(){
   $('bar').innerHTML=`<a class="ib" href="/" aria-label="カシオレ工房へ">${I.home}</a><h1 class="logo">けさの<b>医療</b>ニュース</h1><button type="button" class="who" id="who" aria-label="読む人を切り替え">${esc((AUD.find(a=>a[0]===st.aud)||AUD[0])[2])}向け <span aria-hidden="true">⇄</span></button>`;
-  $('who').onclick=()=>{const i=AUD.findIndex(a=>a[0]===st.aud);st.aud=AUD[(i+1)%AUD.length][0];save();toast(`${esc(AUD.find(a=>a[0]===st.aud)[1])}向けに切り替えました`);route()};
+  $('who').onclick=()=>{const i=AUD.findIndex(a=>a[0]===st.aud);st.aud=AUD[(i+1)%AUD.length][0];save();applyFs();toast(`${esc(AUD.find(a=>a[0]===st.aud)[1])}向けに切り替えました`);route()};
 }
 function barTitle(title){
   $('bar').innerHTML=`<button type="button" class="ib" id="backbtn" aria-label="もどる">${I.back}</button><div class="bartitle on">${esc(title)}</div>`;
@@ -378,15 +399,15 @@ function viewHome(){
   if(!dates.length){view('<p class="empty">まだニュースがありません。</p>');return}
   if(st.tab){viewTab(st.tab);return}
   const d=dates[0],day=days[d],its=day.items;
-  const head=its.find(x=>x.id===day.headline)||its[0],rest=its.filter(x=>x!==head);
+  const head=(st.aud==='doc'&&its.find(x=>x.id===day.headline))||byRank(its)[0],rest=byRank(its.filter(x=>x!==head));
   const nread=its.filter(x=>st.read[x.id]).length,[y,m,dd]=ymd(d);
   let h=`<div class="mast"><div><div class="d">${m}.${dd}<small>${W[new Date(y,m-1,dd).getDay()]}曜日</small></div><div class="sub">朝刊　${its.length}本</div></div><a class="past" href="#/days">過去の号</a></div>
     <div class="meter"><i><b style="width:${Math.round(nread/its.length*100)}%"></b></i>${nread===its.length?'ぜんぶ読みました':`${nread} / ${its.length} 読了`}</div>`;
   h+=installBanner();
   const dg=pick(day.digest);
   if(dg&&dg.length)h+=`<section class="card digest"><span class="eyebrow">3行でけさの医療</span><ol>${dg.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol></section>`;
-  h+=`<a class="card hero" href="${href(head)}">${art(head.art,1)}<div class="in">${kick(head)}<h2 class="serif">${esc(head.title)}</h2><p>${esc(pick(head.lead))}</p></div></a>`;
-  const grp=[['国内','国内のニュース'],['論文','論文'],['海外','海外のニュース']];
+  h+=`<a class="card hero" href="${href(head)}">${art(head.art,1)}<div class="in">${kick(head)}<h2 class="serif">${esc(T(head))}</h2><p>${esc(pick(head.lead))}</p></div></a>`;
+  const grp=[['国内','国内のニュース'],['論文',st.aud==='pub'?'研究のニュース':'論文'],['海外','海外のニュース']];
   const flu=day.widgets&&day.widgets.flu;let shown=false;
   grp.forEach(([k,label])=>{const g=rest.filter(x=>x.kind===k);if(!g.length)return;
     h+=`<div class="sec"><h2>${label}</h2><span>${g.length}本</span></div><ul class="rows">${g.map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`;
@@ -413,29 +434,39 @@ function viewArticle(id){
   if(!it){barTitle('');view(loaded?'<p class="empty">記事が見つかりませんでした。</p>':skel());return}
   st.read[it.id]=1;save();
   const saved=st.saved.includes(it.id);
-  $('bar').innerHTML=`<button type="button" class="ib" id="backbtn" aria-label="もどる">${I.back}</button><div class="bartitle" id="bt">${esc(it.title)}</div><button type="button" class="ib" id="sharebtn" aria-label="共有">${I.share}</button><button type="button" class="ib${saved?' on':''}" id="savebtn" aria-label="あとで読む" aria-pressed="${saved}">${saved?I.marked:I.mark}</button>`;
+  $('bar').innerHTML=`<button type="button" class="ib" id="backbtn" aria-label="もどる">${I.back}</button><div class="bartitle" id="bt">${esc(T(it))}</div><button type="button" class="ib" id="sharebtn" aria-label="共有">${I.share}</button><button type="button" class="ib${saved?' on':''}" id="savebtn" aria-label="あとで読む" aria-pressed="${saved}">${saved?I.marked:I.mark}</button>`;
   $('backbtn').onclick=goBack;
   const body=pick(it.body),paras=Array.isArray(body)?body:(body?[body]:[]);
   let h=`<article class="article">${art(it.art,1)}<div style="margin-top:16px">${kick(it)}</div>
-    <h1 class="serif">${esc(it.title)}</h1>
+    <h1 class="serif">${esc(T(it))}</h1>
     <div class="byline"><span>${esc(it.source)}</span>${it.published?`<span>${jp(it.published)}</span>`:''}<span>${mins(it)}分で読めます</span></div>
     <p class="lead">${esc(pick(it.lead))}</p>`;
-  if(it.points&&it.points.length)h+=`<section class="card points"><span class="eyebrow">ポイント</span><ul>${it.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`;
+  const pts=Array.isArray(it.points)?it.points:pick(it.points)||[];
+  if(st.aud==='doc'){
+    if(it.facts&&it.facts.length)h+=`<section class="card facts"><span class="eyebrow">データ</span><dl>${it.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`;
+    else if(pts.length)h+=`<section class="card points"><span class="eyebrow">ポイント</span><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`;
+  }else if(st.aud==='med'){
+    if(pts.length)h+=`<section class="card points"><span class="eyebrow">ポイント</span><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`;
+  }else if(it.words&&it.words.length){
+    h+=`<section class="card words"><span class="eyebrow">ことば</span><dl>${it.words.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`;
+  }
   h+=`<div class="body">${paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
+  if(st.aud==='med'&&it.checks&&it.checks.length)h+=`<section class="card checks"><span class="eyebrow">現場でやること</span><ul>${it.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></section>`;
+  if(st.aud==='pub'&&it.forme)h+=`<section class="card forme"><span class="eyebrow">わたしに関係ある？</span><p>${esc(it.forme)}</p></section>`;
   const tip=pick(it.tip);if(tip)h+=`<section class="card memo"><span class="eyebrow">${MEMO[st.aud]}</span><p>${esc(tip)}</p></section>`;
-  if(it.quiz)h+=`<section class="card quiz" id="quiz"></section>`;
+  if(Q(it))h+=`<section class="card quiz" id="quiz"></section>`;
   h+=`<div class="card src"><div><b>${esc(it.source)}</b>元の記事・論文</div><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">ひらく ${I.ext}</a></div></article>`;
   const same=(days[it._d]||{items:[]}).items,ix=same.findIndex(x=>x.id===it.id),nx=same[ix+1];
-  if(nx)h+=`<a class="card next" href="${href(nx)}"><span class="eyebrow">つぎの記事</span><b class="serif">${esc(nx.title)}</b></a>`;
+  if(nx)h+=`<a class="card next" href="${href(nx)}"><span class="eyebrow">つぎの記事</span><b class="serif">${esc(T(nx))}</b></a>`;
   const rel=items().filter(x=>x.id!==it.id&&(!nx||x.id!==nx.id)&&x.tags.some(t=>it.tags.includes(t))).slice(0,3);
   if(rel.length)h+=`<div class="sec"><h2>関連ニュース</h2></div><ul class="rows">${rel.map(row).join('')}</ul>`;
   view(h,true);window.scrollTo(0,0);
-  if(it.quiz)drawQuiz(it,null);
+  if(Q(it))drawQuiz(it,null);
   $('savebtn').onclick=()=>{const i=st.saved.indexOf(it.id);if(i<0)st.saved.unshift(it.id);else st.saved.splice(i,1);save();const on=st.saved.includes(it.id),b=$('savebtn');b.classList.toggle('on',on);b.innerHTML=on?I.marked:I.mark;b.setAttribute('aria-pressed',on);toast(on?'あとで読むに入れました':'あとで読むから外しました')};
-  $('sharebtn').onclick=async()=>{const url=location.origin+location.pathname+href(it);try{if(navigator.share){await navigator.share({title:it.title,text:it.title+'｜けさの医療ニュース',url});return}await navigator.clipboard.writeText(url);toast('リンクをコピーしました')}catch(e){}};
+  $('sharebtn').onclick=async()=>{const url=location.origin+location.pathname+href(it);try{if(navigator.share){await navigator.share({title:T(it),text:T(it)+'｜けさの医療ニュース',url});return}await navigator.clipboard.writeText(url);toast('リンクをコピーしました')}catch(e){}};
 }
 function drawQuiz(it,pickN){
-  const q=it.quiz,solved=!!st.solved[it.id];
+  const q=Q(it),solved=!!st.solved[it.id];
   let h=`<span class="eyebrow">1問チェック${solved?'　✓ 正解ずみ':`　正解で +${REWARD} カシス`}</span><p>${esc(q.q)}</p><div class="ch">`+q.choices.map((c,i)=>{
     let cls='';if(pickN!=null){if(i===q.a)cls='right';else if(i===pickN)cls='wrong'}
     return `<button type="button" class="${cls}" data-ans="${i}" ${pickN!=null?'disabled':''}>${esc(c)}</button>`}).join('')+'</div>';
@@ -460,7 +491,7 @@ function drawRes(){
   if(!s){$('res').innerHTML=`<span class="eyebrow" style="margin-top:6px">分野から</span><div class="chips">${['内科','外科','循環器','感染症','小児','くすり','制度・行政','論文'].map(t=>`<button type="button" class="chip" data-go="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
     $('res').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const t=b.dataset.go;if(!st.tabs.includes(t))st.tabs.push(t);st.tab=t;save();location.hash='#/'});return}
   const ws=s.split(/\s+/);
-  const hit=items().filter(it=>{const txt=[it.title,it.source,...it.tags,...(it.points||[]),pick(it.lead)].join(' ').toLowerCase();return ws.every(w=>txt.includes(w))});
+  const hit=items().filter(it=>{const txt=[T(it),it.source,...it.tags,...(it.points||[]),pick(it.lead)].join(' ').toLowerCase();return ws.every(w=>txt.includes(w))});
   $('res').innerHTML=hit.length?`<p class="lede">${hit.length}本</p><ul class="rows">${hit.map(row).join('')}</ul>`:'<p class="empty">見つかりませんでした。</p>';
 }
 
@@ -478,7 +509,7 @@ function viewDay(d){
   setNav('home');barTitle(jp(d,1));drawTabs(false);
   const day=days[d];
   if(!day){view('<p class="empty">この日の号はありません。</p>');return}
-  view(`<h2 class="h">${jp(d,1)}</h2><p class="lede">朝刊 ${day.items.length}本</p><ul class="rows">${day.items.map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`,true);
+  view(`<h2 class="h">${jp(d,1)}</h2><p class="lede">朝刊 ${day.items.length}本</p><ul class="rows">${byRank(day.items).map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`,true);
 }
 
 /* ---------- 設定 ---------- */
@@ -515,7 +546,7 @@ function viewSettings(focus){
 }
 $('main').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.aud){st.aud=b.dataset.aud;save();viewSettings()}
+  if(b.dataset.aud){st.aud=b.dataset.aud;save();applyFs();viewSettings()}
   else if(b.dataset.fs){st.fs=b.dataset.fs;save();applyFs();viewSettings()}
   else if(b.dataset.rm){const t=b.dataset.rm;st.tabs=st.tabs.filter(x=>x!==t);if(st.tab===t)st.tab='';save();viewSettings('g-tabs');toast(`「${esc(t)}」を外しました`)}
   else if(b.dataset.add){st.tabs.push(b.dataset.add);save();viewSettings('g-tabs');toast(`「${esc(b.dataset.add)}」を追加しました`)}
