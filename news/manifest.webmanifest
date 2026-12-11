@@ -1,0 +1,23 @@
+{
+ "id": "/news/",
+ "name": "けさの医療ニュース",
+ "short_name": "医療ニュース",
+ "lang": "ja",
+ "description": "医療ニュースを毎朝、読む人に合わせて",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#18181b",
+ "theme_color": "#18181b",
+ "categories": ["news", "medical"],
+ "icons": [
+  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "あとで読む", "url": "./#/saved", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+  {"name": "さがす", "url": "./#/search", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+ ]
+}

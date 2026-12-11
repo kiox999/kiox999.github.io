@@ -6,12 +6,18 @@
 <title>けさの医療ニュース｜カシオレ工房</title>
 <meta name="description" content="医学論文・医療行政・新薬のニュースを毎朝まとめて、医師・看護師・一般向けに解説。好きな分野をタブにして読めます。無料・登録不要。">
 <link rel="canonical" href="https://kiox999.github.io/news/">
-<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<meta name="theme-color" content="#1d1b22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="医療ニュース">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:site_name" content="カシオレ工房">
 <meta property="og:title" content="けさの医療ニュース">
-<meta property="og:description" content="医療ニュースを毎朝、読む人に合わせて解説。">
+<meta property="og:description" content="医療ニュースを毎朝、読む人に合わせて。">
 <meta property="og:image" content="https://kiox999.github.io/icons/og.png">
 <script src="/common/koubou.js"></script>
 <script>try{window.Koubou&&Koubou.track('news')}catch(e){}</script>
@@ -20,164 +26,223 @@
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 当直明けの朝に読む新聞。短く、正確に。
-   IDEA: 工房の朝刊。白い紙、墨、朱の印。上にタブ、下にナビのニュースアプリ。 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#18181b,#ececee);--mut:light-dark(#55555d,#b9b9c2);--line:light-dark(#e4e4e8,#2c2c31);--panel:light-dark(#f4f4f6,#1b1b1f);--seal:#e0401c;--ok:light-dark(#127a45,#5fd497);--navy:light-dark(#1d3b6e,#8fb0ea)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:110px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;word-break:auto-phrase;line-break:strict;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
-.wrap{max-width:820px;margin:0 auto;padding:0 16px}
-.serif{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800}
+   IDEA: 工房の朝刊。生成りの紙、墨、朱の印。手に収まるニュースアプリ。 */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fbfaf7,#121214);
+  --card:light-dark(#ffffff,#1b1b1f);
+  --sunk:light-dark(#f1efe9,#202025);
+  --ink:light-dark(#18181b,#ededf0);
+  --mut:light-dark(#66666e,#a9a9b3);
+  --line:light-dark(#e6e3dc,#2b2b31);
+  --seal:#e0401c;
+  --sealtx:light-dark(#c8350f,#ff7a59);
+  --ok:light-dark(#127a45,#5fd497);
+  --navy:light-dark(#1d3b6e,#8fb0ea);
+  --fs:17px;
+  --top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+.fs-s{--fs:15.5px}.fs-l{--fs:19px}.fs-xl{--fs:21px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;word-break:auto-phrase;line-break:strict;overflow-x:clip;overscroll-behavior-y:none;padding-bottom:calc(64px + var(--bot))}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--seal);outline-offset:2px;border-radius:6px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.serif{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;letter-spacing:.01em}
+.ico{width:24px;height:24px;flex:none}
 
-/* 上部 */
-.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.head{display:flex;align-items:center;gap:10px;height:56px}
-.home{flex:none;display:inline-grid;place-items:center;min-width:44px;height:40px;padding:0 12px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
-.brand{flex:1;margin:0;font:400 clamp(16px,4.6vw,21px)/1 "Dela Gothic One",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
-.brand span{color:var(--seal)}
-.who{flex:none;height:40px;padding:0 12px;border-radius:999px;border:0;background:var(--panel);font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
-.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 10px}
+/* ===== 上のバー ===== */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);padding-top:var(--top)}
+.top.edge{box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;gap:6px;height:56px}
+.logo{flex:1;margin:0;font:400 20px/1 "Dela Gothic One",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo b{font-weight:400;color:var(--seal)}
+.bartitle{flex:1;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .2s}
+.bartitle.on{opacity:1}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);flex:none}
+.ib:active{background:var(--sunk)}
+.ib.on{color:var(--seal)}
+.who{height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--sunk);font-weight:700;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 14px 8px;max-width:760px;margin:0 auto}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;height:44px;padding:0 12px;border:0;background:none;cursor:pointer;font-weight:700;font-size:15.5px;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
-.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--seal)}
-.tab.plus{color:var(--seal);font-size:20px;padding:0 14px}
+.tabs[hidden]{display:none}
+.tab{flex:none;display:inline-grid;place-items:center;height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-weight:700;font-size:14.5px;color:var(--mut);white-space:nowrap;transition:background .15s,color .15s}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tab.add{padding:0 10px}
+.rp{position:absolute;left:0;bottom:0;height:2px;background:var(--seal);width:0;transition:width .1s linear}
 
-/* トップ */
-.dateline{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:16px 0 10px;border-bottom:3px double var(--ink);padding-bottom:6px}
-.dateline b{font-size:15px}
-.dateline small{color:var(--mut);font-size:13px}
-.digest{background:var(--panel);border-radius:14px;padding:12px 16px;margin-bottom:18px}
-.digest h2{margin:0 0 4px;font-size:14px;color:var(--seal)}
-.digest ol{margin:0;padding-left:1.3em;font-size:15.5px;line-height:1.65}
-.digest li+li{margin-top:4px}
-.hero{display:block;text-decoration:none;border-radius:16px;overflow:hidden;border:1.5px solid var(--ink);margin-bottom:22px}
-.hero .art{height:150px}
-.hero .in{padding:14px 16px 16px}
-.hero h2{margin:6px 0 6px;font-size:clamp(23px,5.6vw,30px);line-height:1.4}
-.hero p{margin:0;color:var(--mut);font-size:16px}
-.art{display:block;width:100%;background:#f2ede3}
+/* ===== 画面の切り替え ===== */
+.view{animation:in .22s var(--ease)}
+.view.push{animation:push .26s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@keyframes push{from{opacity:.4;transform:translateX(24px)}}
+
+/* ===== トップ ===== */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:10px 0 16px}
+.mast .d{font:400 clamp(34px,10vw,46px)/1 "Dela Gothic One",sans-serif;letter-spacing:.02em}
+.mast .d small{font-size:.42em;margin-left:6px;color:var(--mut)}
+.mast .sub{margin-top:6px;font-size:13px;color:var(--mut);font-weight:700}
+.past{display:inline-grid;place-items:center;height:34px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;font-weight:700;white-space:nowrap}
+.meter{display:flex;align-items:center;gap:10px;margin:-4px 0 18px;font-size:12.5px;color:var(--mut);font-weight:700}
+.meter i{flex:1;height:6px;border-radius:9px;background:var(--sunk);overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--seal);border-radius:9px;transition:width .4s var(--ease)}
+
+.card{background:var(--card);border-radius:20px;box-shadow:0 1px 0 var(--line),0 8px 24px -18px rgba(30,20,10,.35)}
+.digest{padding:16px 18px 12px;margin-bottom:18px}
+.eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sealtx);margin-bottom:8px}
+.digest ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.digest li{counter-increment:n;display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:calc(var(--fs) - 1.5px);line-height:1.6;padding:7px 0}
+.digest li+li{border-top:1px dashed var(--line)}
+.digest li::before{content:counter(n);width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700}
+
+.hero{display:block;overflow:hidden;margin-bottom:26px}
+.hero .art{aspect-ratio:12/5}
+.hero .in{padding:14px 18px 18px}
+.hero h2{margin:8px 0 8px;font-size:calc(var(--fs) * 1.45);line-height:1.38}
+.hero p{margin:0;color:var(--mut);font-size:calc(var(--fs) - 1px);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.art{display:block;width:100%}
 .art svg{display:block;width:100%;height:100%}
-.kick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px}
-.kind{font-weight:700;color:#fff;border-radius:5px;padding:0 7px;line-height:1.8;background:var(--seal)}
-.kind.k論文{background:#1d3b6e}.kind.k海外{background:#4d5666}
-.tg{color:var(--mut)}
-.kick .tg+.tg{margin-left:-6px}.tg+.tg::before{content:'・'}
 
-.sec{margin:24px 0 6px;display:flex;align-items:center;gap:10px;font:400 19px "Dela Gothic One",sans-serif}
-.sec::after{content:'';flex:1;height:1.5px;background:var(--ink)}
+.kick{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;color:var(--mut);font-weight:500;line-height:1.4}
+.kind{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--ink)}
+.kind::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--seal)}
+.kind.k論文::before{background:var(--navy)}.kind.k海外::before{background:#8a93a3}
+
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 4px}
+.sec h2{margin:0;font:400 18px/1.2 "Dela Gothic One",sans-serif}
+.sec span{font-size:12.5px;color:var(--mut);font-weight:700}
 .rows{list-style:none;margin:0;padding:0}
-.rows li+li{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;padding:12px 0;text-decoration:none;align-items:start}
-.row h3{margin:2px 0 4px;font-size:17px;line-height:1.5}
+.rows li+li .row{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:14px;padding:14px 0;align-items:start}
+.row h3{margin:5px 0 6px;font-size:calc(var(--fs) - .5px);line-height:1.5}
+.row .meta{font-size:12px;color:var(--mut)}
+.row .art{width:76px;height:76px;border-radius:14px;overflow:hidden}
 .row.read h3{color:var(--mut)}
-.row .src{font-size:12.5px;color:var(--mut)}
-.row .art{height:64px;border-radius:10px;overflow:hidden}
+.row.read .art{opacity:.55}
+.row:active{opacity:.6}
 
-.widget{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:22px 0 4px}
-.widget h2{margin:0;font-size:15px}
-.widget svg{display:block;width:100%;height:auto;margin-top:6px}
-.widget small{display:block;color:var(--mut);font-size:12px;line-height:1.5}
-.widget small a{font-weight:700}
+.widget{padding:14px 16px 12px;margin:22px 0 6px}
+.widget h2{margin:0;font-size:14px}
+.widget .big{display:flex;align-items:baseline;gap:8px;margin:2px 0 0}
+.widget .big b{font:400 30px/1.1 "Dela Gothic One",sans-serif;color:var(--seal)}
+.widget .big span{font-size:13px;color:var(--mut);font-weight:700}
+.widget svg{display:block;width:100%;height:auto;margin-top:4px}
+.widget small{display:block;color:var(--mut);font-size:11.5px;line-height:1.5}
+.widget small a{text-decoration:underline}
 
-/* 記事 */
-.art-top{margin:14px 0 0}
-.art-top .art{height:180px;border-radius:14px;overflow:hidden}
-.article h1{margin:12px 0 6px;font-size:clamp(25px,6vw,34px);line-height:1.4}
-.byline{color:var(--mut);font-size:13.5px;margin-bottom:12px}
-.lead{font-weight:700;font-size:18px;line-height:1.7;margin:0 0 14px}
-.points{background:var(--panel);border-radius:14px;padding:12px 16px;margin:0 0 16px}
-.points h2,.memo h2{margin:0 0 4px;font-size:14px}
-.points ul{margin:0;padding-left:1.2em;font-size:15.5px;line-height:1.65}
-.article .body p{margin:0 0 14px}
-.memo{border:1.5px solid var(--ink);border-radius:14px;padding:12px 16px;margin:18px 0}
-.memo h2{color:var(--seal)}
-.memo p{margin:0;font-size:16px}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:700;font-size:15px;text-decoration:none}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn.on{background:var(--seal);border-color:var(--seal);color:#fff}
-.quiz{margin:18px 0;padding:14px 16px;border-radius:14px;background:var(--panel)}
-.quiz h2{margin:0 0 4px;font-size:14px;color:var(--seal)}
-.quiz p{margin:0 0 10px;font-weight:700}
-.ch{display:grid;gap:6px}
-.ch button{text-align:left;min-height:46px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15.5px}
-.ch button.right{border-color:var(--ok);color:var(--ok);font-weight:700}
-.ch button.wrong{border-color:var(--seal);color:var(--seal)}
-.why{margin:10px 0 0!important;font-weight:400!important;font-size:15px}
-.back{margin-top:6px}
+.banner{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 18px;border-radius:16px;background:var(--ink);color:var(--bg)}
+.banner img{width:40px;height:40px;border-radius:10px;flex:none}
+.banner div{flex:1;font-size:13px;line-height:1.5}
+.banner div b{display:block;font-size:14.5px}
+.banner button{border:0;background:var(--seal);color:#fff;font-weight:700;font-size:13.5px;height:36px;padding:0 14px;border-radius:999px}
+.banner .x{background:none;color:inherit;opacity:.6;width:32px;padding:0;font-size:18px}
 
-.empty{margin:20px 0;padding:24px;border:2px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center}
-.days{list-style:none;margin:0;padding:0}
-.days li+li{border-top:1px solid var(--line)}
-.days a{display:flex;justify-content:space-between;gap:10px;padding:14px 4px;text-decoration:none;font-weight:700}
-.days a span{color:var(--mut);font-weight:400;font-size:14px}
-.note{margin:30px 0 20px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);line-height:1.6}
+/* ===== 記事 ===== */
+.article{padding-top:6px}
+.article > .art{aspect-ratio:12/5;border-radius:20px;overflow:hidden}
+.article h1{margin:14px 0 10px;font-size:calc(var(--fs) * 1.55);line-height:1.38}
+.byline{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mut);font-size:12.5px;margin-bottom:16px}
+.lead{font-weight:700;font-size:calc(var(--fs) + 1px);line-height:1.75;margin:0 0 18px}
+.points{padding:14px 18px;margin:0 0 20px}
+.points ul{margin:0;padding:0;list-style:none}
+.points li{position:relative;padding-left:20px;font-size:calc(var(--fs) - 1.5px);line-height:1.6}
+.points li+li{margin-top:8px}
+.points li::before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--seal);transform:rotate(45deg)}
+.body p{margin:0 0 1.1em}
+.memo{padding:14px 18px;margin:22px 0;background:var(--sunk);box-shadow:none}
+.memo p{margin:0;font-size:calc(var(--fs) - 1px)}
+.quiz{padding:16px 18px;margin:22px 0}
+.quiz p{margin:0 0 12px;font-weight:700}
+.ch{display:grid;gap:8px}
+.ch button{text-align:left;min-height:50px;padding:8px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:calc(var(--fs) - 1px);transition:transform .1s}
+.ch button:active{transform:scale(.98)}
+.ch button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg));color:var(--ok);font-weight:700}
+.ch button.wrong{border-color:var(--seal);color:var(--sealtx)}
+.why{margin:12px 0 0!important;font-weight:400!important;font-size:calc(var(--fs) - 1.5px)}
+.src{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin:22px 0}
+.src div{font-size:12.5px;color:var(--mut);line-height:1.5}
+.src div b{display:block;color:var(--ink);font-size:14.5px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;white-space:nowrap}
+.next{display:block;padding:16px 18px;margin:10px 0 6px}
+.next .eyebrow{margin-bottom:4px}
+.next b{display:block;font-size:calc(var(--fs) + 1px);line-height:1.45}
 
-/* 下ナビ */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.nav .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
-.nav a{display:grid;place-items:center;gap:0;height:60px;text-decoration:none;font-size:11.5px;font-weight:700;color:var(--mut)}
-.nav a[aria-current=page]{color:var(--seal)}
-.nav svg{width:24px;height:24px}
+/* ===== さがす・一覧 ===== */
+.search{position:relative;margin:8px 0 14px}
+.search input{width:100%;height:50px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);padding:0 16px 0 46px;font:inherit;font-size:16px;color:var(--ink)}
+.search svg{position:absolute;left:14px;top:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13.5px;font-weight:700}
+.h{margin:12px 0 4px;font:400 22px/1.3 "Dela Gothic One",sans-serif}
+.lede{margin:0 0 10px;color:var(--mut);font-size:13.5px}
+.empty{margin:28px 0;padding:34px 20px;border-radius:20px;background:var(--sunk);color:var(--mut);text-align:center;font-size:14.5px}
+.days{list-style:none;margin:8px 0;padding:0}
+.days a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 4px;border-bottom:1px solid var(--line);font-weight:700}
+.days a span{color:var(--mut);font-weight:500;font-size:13.5px}
+.skel{border-radius:14px;background:linear-gradient(90deg,var(--sunk) 0,var(--line) 40%,var(--sunk) 80%);background-size:300% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-150% 0}}
 
-/* シート */
-dialog{width:min(520px,100vw);max-width:100vw;max-height:88dvh;margin:auto auto 0;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink)}
-@media(min-width:600px){dialog{margin:auto;border-radius:20px}}
-dialog::backdrop{background:rgba(15,10,20,.5)}
-.sh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
-.sh b{font-size:17px}
-.sh button{width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);font-size:20px;cursor:pointer}
-.sb{padding:8px 18px 22px}
-.sb h3{margin:14px 0 8px;font-size:14px;color:var(--mut)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);border-radius:12px;overflow:hidden}
-.seg button{min-height:48px;border:0;background:none;cursor:pointer;font-weight:700;font-size:14px;line-height:1.3;padding:4px}
-.seg button+button{border-left:1.5px solid var(--ink)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* ===== 設定 ===== */
+.group{margin:22px 0 6px}
+.group > b{display:block;font-size:12.5px;color:var(--mut);margin:0 4px 8px;letter-spacing:.04em}
+.group .card{padding:4px 16px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;font:inherit;color:inherit}
+.line+.line{border-top:1px solid var(--line)}
+.line span{font-weight:700}
+.line small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.seg{display:flex;padding:4px;border-radius:14px;background:var(--sunk)}
+.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;font-weight:700;font-size:13.5px;line-height:1.3;padding:4px 2px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .tl{list-style:none;margin:0;padding:0}
-.tl li{display:flex;align-items:center;gap:10px;min-height:58px;border-bottom:1px solid var(--line);background:var(--bg);position:relative}
-.tl li.dragging{z-index:2;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);border-radius:12px;transition:none!important}
+.tl li{display:flex;align-items:center;gap:12px;min-height:56px;background:var(--card);position:relative}
+.tl li+li{border-top:1px solid var(--line)}
 .tl li[data-i]{transition:transform .15s}
-.rm{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--seal);color:#fff;font-size:20px;line-height:1;cursor:pointer;margin-left:2px}
-.grip{flex:none;display:grid;place-items:center;width:56px;height:52px;margin-right:-6px;font-size:24px;color:var(--mut);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.sb h3 small{font-weight:400}
+.tl li.dragging{z-index:2;transition:none;box-shadow:0 12px 28px -10px rgba(0,0,0,.4);border-radius:12px;padding:0 6px;margin:0 -6px}
 .tl li span{flex:1;font-weight:700}
-.tl li.off span{color:var(--mut);font-weight:500}
-.ib{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px}
-.ib:disabled{opacity:.25;cursor:default}
-.tog{min-width:64px;height:38px;border-radius:999px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:700;font-size:13px}
-.tog[aria-pressed=true]{background:transparent;border-color:var(--line);color:var(--mut)}
-.addrow{display:flex;flex-wrap:wrap;gap:6px}
-.chipadd{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:14px}
-.chipadd:hover{border-color:var(--seal);color:var(--seal)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.rm{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:var(--seal);color:#fff;font-size:18px;line-height:1;display:grid;place-items:center}
+.grip{flex:none;display:grid;place-items:center;width:52px;height:52px;margin-right:-10px;color:var(--mut);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.adds{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 14px;border-top:1px solid var(--line)}
+.adds button{height:38px;padding:0 13px;border-radius:999px;border:1.5px dashed var(--line);background:none;font-weight:700;font-size:13.5px}
+.adds h4{flex:0 0 100%;margin:8px 0 0;font-size:12px;color:var(--mut)}
+.howto{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--sunk);font-size:13.5px;line-height:1.7}
+.note{margin:26px 4px 10px;font-size:12px;color:var(--mut);line-height:1.65}
+
+/* ===== 下のナビ ===== */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);padding-bottom:var(--bot)}
+.nav .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0 6px}
+.nav a{display:grid;justify-items:center;align-content:center;gap:2px;height:60px;font-size:10.5px;font-weight:700;color:var(--mut);position:relative}
+.nav a[aria-current=page]{color:var(--ink)}
+.nav a[aria-current=page] .ico{color:var(--seal)}
+.nav .dot{position:absolute;top:9px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--seal);border:2px solid var(--bg)}
+
+.toast{position:fixed;left:50%;bottom:calc(76px + var(--bot));z-index:40;transform:translate(-50%,20px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:.25s var(--ease);max-width:calc(100vw - 32px);white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.toast button{border:0;background:var(--seal);color:#fff;border-radius:999px;height:32px;padding:0 12px;font-weight:700;font-size:13px}
+@media (prefers-color-scheme:dark){.art{filter:brightness(.8) saturate(.9)}}
+@media (min-width:700px){.row{grid-template-columns:minmax(0,1fr) 120px}.row .art{width:120px;height:80px}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="wrap">
-    <div class="head">
-      <a class="home" href="/" aria-label="カシオレ工房へ戻る">← 工房</a>
-      <h1 class="brand">けさの<span>医療</span>ニュース</h1>
-      <button type="button" class="who" id="who" aria-haspopup="dialog"></button>
-    </div>
-    <nav class="tabs" id="tabs" role="tablist" aria-label="分野"></nav>
-  </div>
+<header class="top" id="top">
+  <div class="wrap bar" id="bar"></div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="分野"></nav>
+  <div class="rp" id="rp"></div>
 </header>
 
 <main class="wrap" id="main"></main>
 
 <nav class="nav" aria-label="メニュー"><div class="wrap">
-  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg>ニュース</a>
-  <a href="#/days" data-nav="days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>バックナンバー</a>
-  <a href="#/saved" data-nav="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg>あとで読む</a>
+  <a href="#/" data-nav="home"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H16v15H6a2 2 0 0 1-2-2z"/><path d="M16 8h3.5v9a2 2 0 0 1-2 2H16"/><path d="M7.5 8h5M7.5 11.5h5M7.5 15h3"/></svg>ニュース<i class="dot" id="newdot" hidden></i></a>
+  <a href="#/search" data-nav="search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>さがす</a>
+  <a href="#/saved" data-nav="saved"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></svg>あとで読む</a>
+  <a href="#/settings" data-nav="settings"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>設定</a>
 </div></nav>
 
-<dialog id="sheet" aria-labelledby="sheet-t">
-  <div class="sh"><b id="sheet-t">表示の設定</b><button type="button" id="sheet-x" aria-label="閉じる">×</button></div>
-  <div class="sb" id="sheet-b"></div>
-</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -185,8 +250,9 @@ dialog::backdrop{background:rgba(15,10,20,.5)}
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='koubou-news-v1';
-const AUD=[['doc','医師・研修医','医師向け'],['med','看護師・コメディカル','看護・コメディカル向け'],['pub','一般のかた','一般向け']];
+const AUD=[['doc','医師・研修医','医師'],['med','看護師・コメディカル','看護・コメディカル'],['pub','一般のかた','一般']];
 const MEMO={doc:'臨床メモ',med:'現場メモ',pub:'くらしのメモ'};
+const FS=[['s','小'],['m','中'],['l','大'],['xl','特大']];
 const GROUPS=[
   ['内科',['循環器','呼吸器','消化器','腎臓','内分泌・代謝','神経','血液','がん','膠原病・アレルギー','感染症','総合診療']],
   ['外科',['消化器外科','乳腺外科','呼吸器外科','心臓血管外科','脳神経外科','整形外科','移植','麻酔']],
@@ -196,237 +262,326 @@ const GROUPS=[
 const PARENT={'内科':GROUPS[0][1],'外科':GROUPS[1][1]};
 const ALL=['内科','外科',...GROUPS.flatMap(g=>g[1])];
 const REWARD=2,KEEP_DAYS=14;
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 
-let st={aud:'doc',tabs:['内科','循環器','消化器','外科','救急・集中治療','小児','くすり','制度・行政'],tab:'',solved:{},read:{},saved:[]};
+/* ---------- 保存 ---------- */
+let st={aud:'doc',fs:'m',tabs:['内科','循環器','消化器','外科','救急・集中治療','小児','くすり','制度・行政'],tab:'',solved:{},read:{},saved:[],seen:'',banner:0};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')for(const k in st)if(s[k]!=null&&typeof s[k]===typeof st[k])st[k]=s[k]}catch(e){}
 if(!AUD.some(a=>a[0]===st.aud))st.aud='doc';
+if(!FS.some(f=>f[0]===st.fs))st.fs='m';
 st.tabs=(Array.isArray(st.tabs)?st.tabs:[]).filter(t=>ALL.includes(t));
 if(!Array.isArray(st.saved))st.saved=[];
 if(st.tab&&!st.tabs.includes(st.tab))st.tab='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const applyFs=()=>{document.body.className='fs-'+st.fs};applyFs();
 
-let dates=[],days={};      // date -> day json
+/* ---------- データ ---------- */
+let dates=[],days={},loaded=false;
 const items=()=>dates.flatMap(d=>days[d]?days[d].items.map(it=>Object.assign({_d:d},it)):[]);
 const findItem=id=>items().find(x=>x.id===id);
 const tagOf=(it,t)=>it.tags.includes(t)||it.kind===t||(PARENT[t]||[]).some(c=>it.tags.includes(c));
-const pick=(o)=>o?(o[st.aud]||o.doc||''):'';
-const jp=(d,w)=>{const [y,m,dd]=d.split('-').map(Number);return `${y}年${m}月${dd}日`+(w?`（${'日月火水木金土'[new Date(y,m-1,dd).getDay()]}）`:'')};
-const md=d=>{if(!d)return '';const [,m,dd]=d.split('-').map(Number);return `${m}/${dd}`};
+const pick=o=>o?(o[st.aud]||o.doc||''):'';
+const W='日月火水木金土';
+const ymd=d=>d.split('-').map(Number);
+const jp=(d,w)=>{const [y,m,dd]=ymd(d);return `${m}月${dd}日`+(w?`（${W[new Date(y,m-1,dd).getDay()]}）`:'')};
+const md=d=>{if(!d)return '';const [,m,dd]=ymd(d);return `${m}/${dd}`};
+const mins=it=>{const b=pick(it.body);const n=(pick(it.lead)+(Array.isArray(b)?b.join(''):b)).length;return Math.max(1,Math.round(n/450))};
 
-/* ---- 挿絵（記事ごとの小さな絵） ---- */
-const ARTC={virus:['#fde6df','#e0401c'],pill:['#e3ebf7','#1d3b6e'],child:['#fff1cc','#c27c0e'],hospital:['#e6f2ea','#127a45'],coin:['#f6ecd2','#a86a00'],factory:['#ecebf3','#4d5666'],heart:['#fbe3e8','#c0264b'],kidney:['#f3e6dc','#9a4a2a'],paper:['#f2ede3','#18181b']};
-function art(k){
+/* ---------- アイコン ---------- */
+const I={
+  back:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  home:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z"/></svg>',
+  share:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>',
+  mark:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></svg>',
+  marked:'<svg class="ico" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></svg>',
+  grip:'<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  search:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
+};
+
+/* ---------- 挿絵 ---------- */
+const ARTC={virus:['#fde4dc','#e0401c'],pill:['#e2eaf6','#1d3b6e'],child:['#fff0c7','#c27c0e'],hospital:['#e2f1e7','#127a45'],coin:['#f5ead0','#a86a00'],factory:['#eceaf3','#4d5666'],heart:['#fbe1e7','#c0264b'],kidney:['#f4e5da','#9a4a2a'],paper:['#efebe2','#3a3a40']};
+function art(k,big){
   const [bg,fg]=ARTC[k]||ARTC.paper;
   const g={
-    virus:`<circle cx="200" cy="60" r="30" fill="${fg}" opacity=".9"/><g stroke="${fg}" stroke-width="5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<path d="M${200+30*Math.cos(r)} ${60+30*Math.sin(r)}L${200+46*Math.cos(r)} ${60+46*Math.sin(r)}"/>`}).join('')}</g><circle cx="190" cy="52" r="6" fill="${bg}"/><circle cx="210" cy="68" r="5" fill="${bg}"/><circle cx="300" cy="44" r="12" fill="${fg}" opacity=".35"/><circle cx="104" cy="84" r="9" fill="${fg}" opacity=".25"/>`,
-    pill:`<g transform="rotate(-30 200 60)"><rect x="150" y="42" width="100" height="36" rx="18" fill="${fg}"/><rect x="200" y="42" width="50" height="36" rx="0" fill="#fff" opacity=".85"/><rect x="150" y="42" width="100" height="36" rx="18" fill="none" stroke="${fg}" stroke-width="4"/></g><circle cx="300" cy="80" r="14" fill="${fg}" opacity=".3"/><circle cx="96" cy="40" r="10" fill="${fg}" opacity=".25"/>`,
-    child:`<circle cx="200" cy="44" r="20" fill="${fg}"/><path d="M168 104q0-38 32-38t32 38z" fill="${fg}"/><circle cx="270" cy="58" r="13" fill="${fg}" opacity=".45"/><path d="M250 104q0-26 20-26t20 26z" fill="${fg}" opacity=".45"/><path d="M110 40l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="${fg}" opacity=".3"/>`,
-    hospital:`<rect x="150" y="30" width="100" height="76" fill="${fg}"/><rect x="186" y="44" width="28" height="28" fill="#fff"/><path d="M200 48v20M190 58h20" stroke="${fg}" stroke-width="6"/><g fill="#fff" opacity=".8"><rect x="160" y="82" width="14" height="12"/><rect x="226" y="82" width="14" height="12"/><rect x="193" y="84" width="14" height="22"/></g>`,
-    coin:`<circle cx="186" cy="62" r="32" fill="${fg}"/><circle cx="186" cy="62" r="22" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><text x="186" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="#fff" font-family="sans-serif">¥</text><path d="M236 92l20-22 16 12 26-34" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M286 46h14v14" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
-    factory:`<path d="M130 106V60l30 18V60l30 18V60l30 18V36h22v70z" fill="${fg}"/><g fill="${bg}"><rect x="142" y="86" width="12" height="10"/><rect x="172" y="86" width="12" height="10"/><rect x="202" y="86" width="12" height="10"/></g><circle cx="250" cy="24" r="9" fill="${fg}" opacity=".3"/><circle cx="266" cy="14" r="6" fill="${fg}" opacity=".2"/>`,
-    heart:`<path d="M200 104C160 78 146 60 146 44a24 24 0 0 1 54-12a24 24 0 0 1 54 12c0 16-14 34-54 60z" fill="${fg}"/><path d="M110 64h26l8-14 10 28 8-14h14" fill="none" stroke="${fg}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="M262 64h14l8-14 10 28 8-14h24" fill="none" stroke="${fg}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`,
-    kidney:`<path d="M178 22c-28 0-40 26-40 44s12 44 40 44c18 0 22-14 16-26s-6-24 0-36s2-26-16-26z" fill="${fg}"/><path d="M222 22c28 0 40 26 40 44s-12 44-40 44c-18 0-22-14-16-26s6-24 0-36s-2-26 16-26z" fill="${fg}"/><path d="M196 62h8" stroke="${fg}" stroke-width="5"/>`,
-    paper:`<rect x="150" y="24" width="100" height="80" rx="4" fill="#fff" stroke="${fg}" stroke-width="4"/><path d="M164 44h72M164 58h72M164 72h50M164 86h60" stroke="${fg}" stroke-width="4" opacity=".6"/>`
+    virus:`<circle cx="200" cy="60" r="30" fill="${fg}"/><g stroke="${fg}" stroke-width="5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<path d="M${(200+30*Math.cos(r)).toFixed(1)} ${(60+30*Math.sin(r)).toFixed(1)}L${(200+46*Math.cos(r)).toFixed(1)} ${(60+46*Math.sin(r)).toFixed(1)}"/>`}).join('')}</g><circle cx="190" cy="52" r="6" fill="${bg}"/><circle cx="210" cy="68" r="5" fill="${bg}"/><circle cx="300" cy="40" r="12" fill="${fg}" opacity=".3"/><circle cx="104" cy="86" r="9" fill="${fg}" opacity=".22"/>`,
+    pill:`<g transform="rotate(-30 200 60)"><rect x="150" y="42" width="100" height="36" rx="18" fill="${fg}"/><path d="M200 42h32a18 18 0 0 1 0 36h-32z" fill="#fff" opacity=".85"/></g><circle cx="300" cy="82" r="14" fill="${fg}" opacity=".28"/><circle cx="96" cy="40" r="10" fill="${fg}" opacity=".22"/>`,
+    child:`<circle cx="200" cy="42" r="20" fill="${fg}"/><path d="M168 104q0-38 32-38t32 38z" fill="${fg}"/><circle cx="268" cy="58" r="13" fill="${fg}" opacity=".45"/><path d="M248 104q0-26 20-26t20 26z" fill="${fg}" opacity=".45"/><path d="M114 40l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="${fg}" opacity=".28"/>`,
+    hospital:`<rect x="150" y="30" width="100" height="76" rx="4" fill="${fg}"/><rect x="186" y="42" width="28" height="28" rx="3" fill="#fff"/><path d="M200 47v18M191 56h18" stroke="${fg}" stroke-width="6"/><g fill="#fff" opacity=".8"><rect x="160" y="82" width="14" height="12"/><rect x="226" y="82" width="14" height="12"/><rect x="193" y="84" width="14" height="22"/></g>`,
+    coin:`<circle cx="186" cy="62" r="32" fill="${fg}"/><circle cx="186" cy="62" r="22" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><text x="186" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="#fff" font-family="sans-serif">¥</text><path d="M236 92l20-22 16 12 26-34" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+    factory:`<path d="M130 106V60l30 18V60l30 18V60l30 18V36h22v70z" fill="${fg}"/><g fill="${bg}"><rect x="142" y="86" width="12" height="10"/><rect x="172" y="86" width="12" height="10"/><rect x="202" y="86" width="12" height="10"/></g><circle cx="252" cy="24" r="9" fill="${fg}" opacity=".3"/><circle cx="268" cy="14" r="6" fill="${fg}" opacity=".2"/>`,
+    heart:`<path d="M200 104C160 78 146 60 146 44a24 24 0 0 1 54-12a24 24 0 0 1 54 12c0 16-14 34-54 60z" fill="${fg}"/><path d="M98 64h28l8-14 10 28 8-14h14M262 64h14l8-14 10 28 8-14h26" fill="none" stroke="${fg}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>`,
+    kidney:`<path d="M178 22c-28 0-40 26-40 44s12 44 40 44c18 0 22-14 16-26s-6-24 0-36s2-26-16-26z" fill="${fg}"/><path d="M222 22c28 0 40 26 40 44s-12 44-40 44c-18 0-22-14-16-26s6-24 0-36s-2-26 16-26z" fill="${fg}"/>`,
+    paper:`<rect x="150" y="24" width="100" height="80" rx="6" fill="#fff" stroke="${fg}" stroke-width="4"/><path d="M164 44h72M164 58h72M164 72h50M164 86h60" stroke="${fg}" stroke-width="4" opacity=".5"/>`
   };
-  return `<span class="art" style="background:${bg}"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[k]||g.paper}</svg></span>`;
+  const vb=big?'0 0 400 120':'130 2 140 116';
+  return `<span class="art" style="background:${bg}"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[k]||g.paper}</svg></span>`;
 }
 
-/* ---- 部品 ---- */
-const kick=it=>`<span class="kick"><span class="kind k${esc(it.kind)}">${esc(it.kind)}</span>${it.tags.map(t=>`<span class="tg">${esc(t)}</span>`).join('')}</span>`;
+/* ---------- 部品 ---------- */
+const kick=it=>`<span class="kick"><span class="kind k${esc(it.kind)}">${esc(it.kind)}</span><span>${it.tags.slice(0,3).map(esc).join('・')}</span></span>`;
 const href=it=>`#/a/${encodeURIComponent(it.id)}`;
-const row=it=>`<li><a class="row${st.read[it.id]?' read':''}" href="${href(it)}"><div>${kick(it)}<h3 class="serif">${esc(it.title)}</h3><div class="src">${esc(it.source)}${it.published?'・'+md(it.published):''}</div></div>${art(it.art)}</a></li>`;
+const row=it=>`<li><a class="row${st.read[it.id]?' read':''}" href="${href(it)}"><div>${kick(it)}<h3 class="serif">${esc(it.title)}</h3><div class="meta">${esc(it.source)}${it.published?' ・ '+md(it.published):''} ・ ${mins(it)}分</div></div>${art(it.art)}</a></li>`;
+const skel=()=>`<div style="margin-top:14px"><div class="skel" style="height:44px;width:60%"></div><div class="skel" style="height:120px;margin-top:18px"></div><div class="skel" style="height:220px;margin-top:18px;border-radius:20px"></div>${'<div class="skel" style="height:76px;margin-top:16px"></div>'.repeat(3)}</div>`;
 
-function drawWho(){$('who').textContent=(AUD.find(a=>a[0]===st.aud)||AUD[0])[2]+' ▾'}
-function drawTabs(){
-  const t=['',...st.tabs];
-  $('tabs').innerHTML=t.map(x=>`<button type="button" class="tab" role="tab" data-tab="${esc(x)}" aria-selected="${st.tab===x}">${x?esc(x):'トップ'}</button>`).join('')
-   +`<button type="button" class="tab plus" id="addtab" aria-label="タブを編集" aria-haspopup="dialog">＋</button>`;
-  const sel=$('tabs').querySelector('[aria-selected=true]');if(sel)sel.scrollIntoView({inline:'nearest',block:'nearest'});
-}
+let toastT=0;
+function toast(html,ms){const t=$('toast');t.innerHTML=html;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||2600)}
 function setNav(n){document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function view(html,push){$('main').innerHTML=`<div class="view${push?' push':''}">${html}</div>`}
 
+/* ---------- 上のバー ---------- */
+function barMain(){
+  $('bar').innerHTML=`<a class="ib" href="/" aria-label="カシオレ工房へ">${I.home}</a><h1 class="logo">けさの<b>医療</b>ニュース</h1><button type="button" class="who" id="who" aria-label="読む人を切り替え">${esc((AUD.find(a=>a[0]===st.aud)||AUD[0])[2])}向け <span aria-hidden="true">⇄</span></button>`;
+  $('who').onclick=()=>{const i=AUD.findIndex(a=>a[0]===st.aud);st.aud=AUD[(i+1)%AUD.length][0];save();toast(`${esc(AUD.find(a=>a[0]===st.aud)[1])}向けに切り替えました`);route()};
+}
+function barTitle(title){
+  $('bar').innerHTML=`<button type="button" class="ib" id="backbtn" aria-label="もどる">${I.back}</button><div class="bartitle on">${esc(title)}</div>`;
+  $('backbtn').onclick=goBack;
+}
+function goBack(){if(sessionStorage.getItem('nv'))history.back();else location.hash='#/'}
+function drawTabs(show){
+  const tb=$('tabs');tb.hidden=!show;if(!show)return;
+  const t=['',...st.tabs];
+  tb.innerHTML=t.map(x=>`<button type="button" class="tab" role="tab" data-tab="${esc(x)}" aria-selected="${st.tab===x}">${x?esc(x):'トップ'}</button>`).join('')
+    +`<a class="tab add" href="#/settings/tabs" aria-label="タブを編集">${I.plus}</a>`;
+  const sel=tb.querySelector('[aria-selected=true]');
+  if(sel){const l=sel.offsetLeft-tb.clientWidth/2+sel.offsetWidth/2;tb.scrollTo({left:Math.max(0,l)})}
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;st.tab=b.dataset.tab;save();route();window.scrollTo({top:0})});
+
+/* ---------- ニュース（トップ・タブ） ---------- */
 function fluChart(w){
   if(!w||!w.values||!w.values.length)return '';
-  const W=320,H=120,P=22,max=Math.max(30,...w.values)*1.08,n=w.values.length,bw=(W-P)/n;
-  const y=v=>H-16-(v/max)*(H-26);
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(w.title)}">`;
-  (w.lines||[]).forEach(l=>{s+=`<line x1="${P}" x2="${W}" y1="${y(l)}" y2="${y(l)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="0" y="${y(l)+4}" font-size="10" fill="var(--mut)">${l}</text>`});
-  w.values.forEach((v,i)=>{const x=P+i*bw+bw*.18,last=i===n-1;s+=`<rect x="${x}" y="${y(v)}" width="${bw*.64}" height="${H-16-y(v)}" rx="3" fill="${last?'var(--seal)':'var(--mut)'}" opacity="${last?1:.45}"><title>${esc(w.labels[i])} ${v}</title></rect>`;
-    if(last)s+=`<text x="${x+bw*.32}" y="${y(v)-5}" font-size="11" font-weight="700" text-anchor="middle" fill="var(--seal)">${v}</text>`;
-    if(i%2===n%2-1||last||i===0)s+=`<text x="${x+bw*.32}" y="${H-3}" font-size="9.5" text-anchor="middle" fill="var(--mut)">${esc(w.labels[i])}</text>`});
-  return `<section class="widget"><h2>${esc(w.title)}</h2>${s}</svg><small>${esc(w.note)} <a href="${esc(w.url)}" target="_blank" rel="noopener">出典</a></small></section>`;
+  const W2=320,H=96,n=w.values.length,max=Math.max(30,...w.values)*1.05,bw=W2/n;
+  const y=v=>H-14-(v/max)*(H-20);
+  const last=w.values[n-1],prev=w.values[n-2];
+  let s=`<svg viewBox="0 0 ${W2} ${H}" role="img" aria-label="${esc(w.title)}">`;
+  (w.lines||[]).forEach(l=>{s+=`<line x1="0" x2="${W2}" y1="${y(l).toFixed(1)}" y2="${y(l).toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="2" y="${(y(l)-3).toFixed(1)}" font-size="9" fill="var(--mut)">${l===10?'注意報 ':l===30?'警報 ':''}${l}</text>`});
+  w.values.forEach((v,i)=>{const x=i*bw+bw*.2,L=i===n-1;s+=`<rect x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw*.6).toFixed(1)}" height="${(H-14-y(v)).toFixed(1)}" rx="3" fill="${L?'var(--seal)':'var(--mut)'}" opacity="${L?1:.35}"><title>${esc(w.labels[i])} ${v}</title></rect>`;
+    if(i===0||L||i===Math.floor(n/2))s+=`<text x="${(x+bw*.3).toFixed(1)}" y="${H-2}" font-size="9.5" text-anchor="middle" fill="var(--mut)">${esc(w.labels[i])}</text>`});
+  const diff=prev!=null?(last-prev):0;
+  return `<section class="card widget"><h2>${esc(w.title)}</h2><div class="big"><b>${last}</b><span>${esc(w.labels[n-1])}${prev!=null?`　前週から ${diff>=0?'+':''}${diff.toFixed(2)}`:''}</span></div>${s}</svg><small>${esc(w.note)} <a href="${esc(w.url)}" target="_blank" rel="noopener">出典</a></small></section>`;
 }
-
-/* ---- 画面 ---- */
+function installBanner(){
+  if(STANDALONE||st.banner>=2||(!deferredPrompt&&!IOS))return '';
+  return `<div class="banner" id="banner"><img src="icons/icon-192.png" alt=""><div><b>アプリとして使う</b>ホーム画面から毎朝すぐ開けます</div><button type="button" id="bInstall">追加</button><button type="button" class="x" id="bX" aria-label="閉じる">×</button></div>`;
+}
+function bindBanner(){
+  const bi=$('bInstall');if(bi)bi.onclick=doInstall;
+  const bx=$('bX');if(bx)bx.onclick=()=>{st.banner=2;save();$('banner').remove()};
+}
 function viewHome(){
-  setNav('home');drawTabs();
-  if(!dates.length){$('main').innerHTML='<p class="empty">まだニュースがありません。</p>';return}
+  setNav('home');barMain();drawTabs(true);
+  if(!loaded){view(skel());return}
+  if(!dates.length){view('<p class="empty">まだニュースがありません。</p>');return}
   if(st.tab){viewTab(st.tab);return}
-  const d=dates[0],day=days[d];
-  if(!day){$('main').innerHTML='<p class="empty">読み込めませんでした。通信を確かめて、もう一度開いてください。</p>';return}
-  const its=day.items,head=its.find(x=>x.id===day.headline)||its[0],rest=its.filter(x=>x!==head);
-  let h=`<div class="dateline"><b>${jp(d,1)} 朝刊</b><small>${its.length}本</small></div>`;
+  const d=dates[0],day=days[d],its=day.items;
+  const head=its.find(x=>x.id===day.headline)||its[0],rest=its.filter(x=>x!==head);
+  const nread=its.filter(x=>st.read[x.id]).length,[y,m,dd]=ymd(d);
+  let h=`<div class="mast"><div><div class="d">${m}.${dd}<small>${W[new Date(y,m-1,dd).getDay()]}曜日</small></div><div class="sub">朝刊　${its.length}本</div></div><a class="past" href="#/days">過去の号</a></div>
+    <div class="meter"><i><b style="width:${Math.round(nread/its.length*100)}%"></b></i>${nread===its.length?'ぜんぶ読みました':`${nread} / ${its.length} 読了`}</div>`;
+  h+=installBanner();
   const dg=pick(day.digest);
-  if(dg&&dg.length)h+=`<section class="digest"><h2>3行でけさの医療</h2><ol>${dg.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`;
-  h+=`<a class="hero" href="${href(head)}">${art(head.art)}<div class="in">${kick(head)}<h2 class="serif">${esc(head.title)}</h2><p>${esc(pick(head.lead))}</p></div></a>`;
+  if(dg&&dg.length)h+=`<section class="card digest"><span class="eyebrow">3行でけさの医療</span><ol>${dg.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol></section>`;
+  h+=`<a class="card hero" href="${href(head)}">${art(head.art,1)}<div class="in">${kick(head)}<h2 class="serif">${esc(head.title)}</h2><p>${esc(pick(head.lead))}</p></div></a>`;
   const grp=[['国内','国内のニュース'],['論文','論文'],['海外','海外のニュース']];
-  grp.forEach(([k,label],gi)=>{const g=rest.filter(x=>x.kind===k);if(!g.length)return;
-    h+=`<h2 class="sec">${label}</h2><ul class="rows">${g.map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`;
-    if(gi===0&&day.widgets&&day.widgets.flu)h+=fluChart(day.widgets.flu)});
+  const flu=day.widgets&&day.widgets.flu;let shown=false;
+  grp.forEach(([k,label])=>{const g=rest.filter(x=>x.kind===k);if(!g.length)return;
+    h+=`<div class="sec"><h2>${label}</h2><span>${g.length}本</span></div><ul class="rows">${g.map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`;
+    if(!shown&&flu){h+=fluChart(flu);shown=true}});
   const other=rest.filter(x=>!grp.some(g=>g[0]===x.kind));
-  if(other.length)h+=`<h2 class="sec">そのほか</h2><ul class="rows">${other.map(row).join('')}</ul>`;
-  if(!rest.some(x=>x.kind==='国内')&&day.widgets&&day.widgets.flu)h+=fluChart(day.widgets.flu);
-  h+=`<p class="note">毎朝更新。元記事や論文をもとに、読む人に合わせて書き直しています。診療の判断は、元の論文・ガイドライン・添付文書で確かめてください。</p>`;
-  $('main').innerHTML=h;
+  if(other.length)h+=`<div class="sec"><h2>そのほか</h2></div><ul class="rows">${other.map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`;
+  if(!shown&&flu)h+=fluChart(flu);
+  h+=`<p class="note">毎朝6時ごろ更新。元の記事や論文をもとに、読む人に合わせて書き直しています。診療の判断は、元の論文・ガイドライン・添付文書で確かめてください。</p>`;
+  view(h);bindBanner();
+  if(st.seen!==d){st.seen=d;save()}$('newdot').hidden=true;
 }
 function viewTab(t){
   const list=items().filter(it=>tagOf(it,t));
-  let h=`<div class="dateline"><b>${esc(t)}</b><small>直近${KEEP_DAYS}日</small></div>`;
-  if(!list.length){h+='<p class="empty">この分野のニュースは、まだありません。</p>'}
-  else{let cur='';h+='';list.forEach(it=>{if(it._d!==cur){if(cur)h+='</ul>';cur=it._d;h+=`<h2 class="sec">${jp(cur,1)}</h2><ul class="rows">`}h+=row(it)});h+='</ul>'}
-  $('main').innerHTML=h;
+  let h=`<h2 class="h">${esc(t)}</h2><p class="lede">直近${KEEP_DAYS}日ぶん・${list.length}本</p>`;
+  if(!list.length)h+='<p class="empty">この分野のニュースは、まだありません。<br>明日の朝刊を待ちましょう。</p>';
+  else{let cur='';list.forEach(it=>{if(it._d!==cur){if(cur)h+='</ul>';cur=it._d;h+=`<div class="sec"><h2>${jp(cur,1)}</h2></div><ul class="rows">`}h+=row(it)});h+='</ul>'}
+  view(h);
 }
+
+/* ---------- 記事 ---------- */
 function viewArticle(id){
-  setNav('');
+  setNav('');drawTabs(false);
   const it=findItem(id);
-  if(!it){$('main').innerHTML='<p class="empty">記事が見つかりませんでした。</p><p><a class="btn" href="#/">ニュースへ</a></p>';return}
+  if(!it){barTitle('');view(loaded?'<p class="empty">記事が見つかりませんでした。</p>':skel());return}
   st.read[it.id]=1;save();
   const saved=st.saved.includes(it.id);
-  const body=pick(it.body);const paras=Array.isArray(body)?body:(body?[body]:[]);
-  let h=`<article class="article"><div class="art-top">${art(it.art)}</div><div style="margin-top:12px">${kick(it)}</div>
+  $('bar').innerHTML=`<button type="button" class="ib" id="backbtn" aria-label="もどる">${I.back}</button><div class="bartitle" id="bt">${esc(it.title)}</div><button type="button" class="ib" id="sharebtn" aria-label="共有">${I.share}</button><button type="button" class="ib${saved?' on':''}" id="savebtn" aria-label="あとで読む" aria-pressed="${saved}">${saved?I.marked:I.mark}</button>`;
+  $('backbtn').onclick=goBack;
+  const body=pick(it.body),paras=Array.isArray(body)?body:(body?[body]:[]);
+  let h=`<article class="article">${art(it.art,1)}<div style="margin-top:16px">${kick(it)}</div>
     <h1 class="serif">${esc(it.title)}</h1>
-    <div class="byline">${esc(it.source)}${it.published?'・'+jp(it.published):''}　｜　${jp(it._d)} 掲載</div>
+    <div class="byline"><span>${esc(it.source)}</span>${it.published?`<span>${jp(it.published)}</span>`:''}<span>${mins(it)}分で読めます</span></div>
     <p class="lead">${esc(pick(it.lead))}</p>`;
-  if(it.points&&it.points.length)h+=`<section class="points"><h2>ポイント</h2><ul>${it.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`;
+  if(it.points&&it.points.length)h+=`<section class="card points"><span class="eyebrow">ポイント</span><ul>${it.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`;
   h+=`<div class="body">${paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
-  const tip=pick(it.tip);if(tip)h+=`<section class="memo"><h2>${MEMO[st.aud]}</h2><p>${esc(tip)}</p></section>`;
-  if(it.quiz)h+=`<section class="quiz" id="quiz"></section>`;
-  h+=`<div class="acts"><a class="btn solid" href="${esc(it.url)}" target="_blank" rel="noopener">元の記事を読む ↗</a><button type="button" class="btn${saved?' on':''}" id="savebtn">${saved?'保存ずみ':'あとで読む'}</button></div></article>`;
-  const rel=items().filter(x=>x.id!==it.id&&x.tags.some(t=>it.tags.includes(t))).slice(0,4);
-  if(rel.length)h+=`<h2 class="sec">関連ニュース</h2><ul class="rows">${rel.map(row).join('')}</ul>`;
-  h+=`<p class="back"><a class="btn" href="#/" id="backbtn">← ニュースへ</a></p>`;
-  $('main').innerHTML=h;
+  const tip=pick(it.tip);if(tip)h+=`<section class="card memo"><span class="eyebrow">${MEMO[st.aud]}</span><p>${esc(tip)}</p></section>`;
+  if(it.quiz)h+=`<section class="card quiz" id="quiz"></section>`;
+  h+=`<div class="card src"><div><b>${esc(it.source)}</b>元の記事・論文</div><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">ひらく ${I.ext}</a></div></article>`;
+  const same=(days[it._d]||{items:[]}).items,ix=same.findIndex(x=>x.id===it.id),nx=same[ix+1];
+  if(nx)h+=`<a class="card next" href="${href(nx)}"><span class="eyebrow">つぎの記事</span><b class="serif">${esc(nx.title)}</b></a>`;
+  const rel=items().filter(x=>x.id!==it.id&&(!nx||x.id!==nx.id)&&x.tags.some(t=>it.tags.includes(t))).slice(0,3);
+  if(rel.length)h+=`<div class="sec"><h2>関連ニュース</h2></div><ul class="rows">${rel.map(row).join('')}</ul>`;
+  view(h,true);window.scrollTo(0,0);
   if(it.quiz)drawQuiz(it,null);
-  $('savebtn').onclick=()=>{const i=st.saved.indexOf(it.id);if(i<0)st.saved.unshift(it.id);else st.saved.splice(i,1);save();const b=$('savebtn'),on=st.saved.includes(it.id);b.classList.toggle('on',on);b.textContent=on?'保存ずみ':'あとで読む'};
-  $('backbtn').onclick=e=>{if(sessionStorage.getItem('nv')){e.preventDefault();history.back()}};
+  $('savebtn').onclick=()=>{const i=st.saved.indexOf(it.id);if(i<0)st.saved.unshift(it.id);else st.saved.splice(i,1);save();const on=st.saved.includes(it.id),b=$('savebtn');b.classList.toggle('on',on);b.innerHTML=on?I.marked:I.mark;b.setAttribute('aria-pressed',on);toast(on?'あとで読むに入れました':'あとで読むから外しました')};
+  $('sharebtn').onclick=async()=>{const url=location.origin+location.pathname+href(it);try{if(navigator.share){await navigator.share({title:it.title,text:it.title+'｜けさの医療ニュース',url});return}await navigator.clipboard.writeText(url);toast('リンクをコピーしました')}catch(e){}};
 }
 function drawQuiz(it,pickN){
   const q=it.quiz,solved=!!st.solved[it.id];
-  let h=`<h2>1問チェック${solved?'　✓ 正解ずみ':''}</h2><p>${esc(q.q)}</p><div class="ch">`+q.choices.map((c,i)=>{
+  let h=`<span class="eyebrow">1問チェック${solved?'　✓ 正解ずみ':`　正解で +${REWARD} カシス`}</span><p>${esc(q.q)}</p><div class="ch">`+q.choices.map((c,i)=>{
     let cls='';if(pickN!=null){if(i===q.a)cls='right';else if(i===pickN)cls='wrong'}
     return `<button type="button" class="${cls}" data-ans="${i}" ${pickN!=null?'disabled':''}>${esc(c)}</button>`}).join('')+'</div>';
-  if(pickN!=null)h+=`<p class="why">${pickN===q.a?'正解。':'ざんねん。'}${esc(q.why||'')}</p>`;
+  if(pickN!=null)h+=`<p class="why">${pickN===q.a?'<b>正解。</b>':'<b>ざんねん。</b>'}${esc(q.why||'')}</p>`;
   const box=$('quiz');box.innerHTML=h;
   box.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{
     const n=Number(b.dataset.ans);
-    if(n===q.a&&!st.solved[it.id]){st.solved[it.id]=1;save();try{window.Koubou&&Koubou.add(REWARD,'ニュースの1問に正解','news')}catch(e){}}
+    if(n===q.a&&!st.solved[it.id]){st.solved[it.id]=1;save();try{window.Koubou&&Koubou.add(REWARD,'ニュースの1問に正解','news')}catch(e){}toast(`正解！ +${REWARD} カシス`)}
+    try{navigator.vibrate&&navigator.vibrate(n===q.a?12:[8,40,8])}catch(e){}
     drawQuiz(it,n)});
 }
+
+/* ---------- さがす ---------- */
+let qtext='';
+function viewSearch(){
+  setNav('search');barMain();drawTabs(false);
+  view(`<h2 class="h">さがす</h2><div class="search">${I.search}<input id="q" type="search" placeholder="病名・薬・キーワード" value="${esc(qtext)}" enterkeyhint="search" autocomplete="off"></div><div id="res"></div>`);
+  const q=$('q');q.oninput=()=>{qtext=q.value;drawRes()};drawRes();
+}
+function drawRes(){
+  const s=qtext.trim().toLowerCase();
+  if(!s){$('res').innerHTML=`<span class="eyebrow" style="margin-top:6px">分野から</span><div class="chips">${['内科','外科','循環器','感染症','小児','くすり','制度・行政','論文'].map(t=>`<button type="button" class="chip" data-go="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+    $('res').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const t=b.dataset.go;if(!st.tabs.includes(t))st.tabs.push(t);st.tab=t;save();location.hash='#/'});return}
+  const ws=s.split(/\s+/);
+  const hit=items().filter(it=>{const txt=[it.title,it.source,...it.tags,...(it.points||[]),pick(it.lead)].join(' ').toLowerCase();return ws.every(w=>txt.includes(w))});
+  $('res').innerHTML=hit.length?`<p class="lede">${hit.length}本</p><ul class="rows">${hit.map(row).join('')}</ul>`:'<p class="empty">見つかりませんでした。</p>';
+}
+
+/* ---------- あとで読む・過去の号 ---------- */
+function viewSaved(){
+  setNav('saved');barMain();drawTabs(false);
+  const list=st.saved.map(findItem).filter(Boolean);
+  view(`<h2 class="h">あとで読む</h2>`+(list.length?`<p class="lede">${list.length}本</p><ul class="rows">${list.map(row).join('')}</ul>`:`<p class="empty">記事の右上のしおりを押すと、ここに入ります。</p>`));
+}
 function viewDays(){
-  setNav('days');drawTabs();
-  $('main').innerHTML=`<div class="dateline"><b>バックナンバー</b><small>直近${KEEP_DAYS}日</small></div>`
-   +(dates.length?`<ul class="days">${dates.map(d=>`<li><a href="#/d/${d}">${jp(d,1)}<span>${days[d]?days[d].items.length+'本 ›':'›'}</span></a></li>`).join('')}</ul>`:'<p class="empty">まだありません。</p>');
+  setNav('home');barTitle('過去の号');drawTabs(false);
+  view(`<h2 class="h">過去の号</h2><p class="lede">直近${KEEP_DAYS}日ぶん</p>`+(dates.length?`<ul class="days">${dates.map(d=>{const its=days[d].items,r=its.filter(x=>st.read[x.id]).length;return `<li><a href="#/d/${d}">${jp(d,1)}<span>${r?`${r}/${its.length} 読了`:`${its.length}本`} ›</span></a></li>`}).join('')}</ul>`:'<p class="empty">まだありません。</p>'),true);
 }
 function viewDay(d){
-  setNav('days');
+  setNav('home');barTitle(jp(d,1));drawTabs(false);
   const day=days[d];
-  if(!day){$('main').innerHTML='<p class="empty">この日の号はありません。</p>';return}
-  $('main').innerHTML=`<div class="dateline"><b>${jp(d,1)} 朝刊</b><small>${day.items.length}本</small></div><ul class="rows">${day.items.map(it=>row(Object.assign({_d:d},it))).join('')}</ul><p class="back"><a class="btn" href="#/days">← バックナンバー</a></p>`;
-  window.scrollTo(0,0);
-}
-function viewSaved(){
-  setNav('saved');drawTabs();
-  const list=st.saved.map(findItem).filter(Boolean);
-  $('main').innerHTML=`<div class="dateline"><b>あとで読む</b><small>${list.length}本</small></div>`
-   +(list.length?`<ul class="rows">${list.map(row).join('')}</ul>`:'<p class="empty">記事の「あとで読む」を押すと、ここに並びます。</p>');
+  if(!day){view('<p class="empty">この日の号はありません。</p>');return}
+  view(`<h2 class="h">${jp(d,1)}</h2><p class="lede">朝刊 ${day.items.length}本</p><ul class="rows">${day.items.map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`,true);
 }
 
-/* ---- 設定シート ---- */
-function openSheet(focusTabs){
-  drawSheet();const d=$('sheet');if(!d.open)d.showModal();
-  if(focusTabs){const el=$('tabsec');if(el)el.scrollIntoView()}
+/* ---------- 設定 ---------- */
+let deferredPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const h=location.hash;if(!h||h==='#/'||h.startsWith('#/settings'))route()});
+addEventListener('appinstalled',()=>{deferredPrompt=null;st.banner=2;save();toast('ホーム画面に追加しました')});
+async function doInstall(){
+  if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;route();return}
+  location.hash='#/settings/app';
 }
-function drawSheet(){
+function viewSettings(focus){
+  setNav('settings');barMain();drawTabs(false);
   const on=st.tabs,off=ALL.filter(t=>!on.includes(t));
-  $('sheet-b').innerHTML=`<h3>読む人</h3><div class="seg">${AUD.map(([k,l])=>`<button type="button" data-aud="${k}" aria-pressed="${st.aud===k}">${l}</button>`).join('')}</div>
-   <h3 id="tabsec">表示中のタブ<small>　≡ をドラッグで並べ替え</small></h3><ul class="tl" id="tl">`
-   +(on.length?on.map((t,i)=>`<li data-i="${i}"><button type="button" class="rm" data-tg="${esc(t)}" aria-label="${esc(t)}を外す">−</button><span>${esc(t)}</span><span class="grip" data-grip="${i}" aria-label="${esc(t)}をドラッグして並べ替え" role="button" tabindex="0">≡</span></li>`).join(''):'<li class="off"><span>トップだけ</span></li>')+'</ul>'
-   +[['まとめ',['内科','外科']],...GROUPS].map(([g,ts])=>{const rest=ts.filter(t=>off.includes(t));if(!rest.length)return '';
-     return `<h3>${g==='まとめ'?'内科・外科をまとめて':esc(g)}</h3><div class="addrow">${rest.map(t=>`<button type="button" class="chipadd" data-tg="${esc(t)}">＋ ${esc(t)}</button>`).join('')}</div>`}).join('');
+  let app='';
+  if(STANDALONE)app=`<div class="line"><span>アプリとして使っています<small>ホーム画面から開けます</small></span><span aria-hidden="true">✓</span></div>`;
+  else if(deferredPrompt)app=`<div class="line"><span>ホーム画面に追加<small>アプリとして毎朝すぐ開けます</small></span><button type="button" class="pill" id="inst">追加</button></div>`;
+  else if(IOS)app=`<div class="howto"><b>iPhone・iPad</b><br>Safari の共有ボタン（□に↑）→「ホーム画面に追加」→「追加」</div>`;
+  else app=`<div class="howto"><b>Android（Chrome）</b><br>右上の ︙ →「ホーム画面に追加」または「アプリをインストール」<br><b>iPhone（Safari）</b><br>共有ボタン →「ホーム画面に追加」</div>`;
+  const h=`<h2 class="h">設定</h2>
+  <div class="group"><b>読む人</b><div class="seg">${AUD.map(([k,l])=>`<button type="button" data-aud="${k}" aria-pressed="${st.aud===k}">${l}</button>`).join('')}</div></div>
+  <div class="group"><b>文字の大きさ</b><div class="seg">${FS.map(([k,l])=>`<button type="button" data-fs="${k}" aria-pressed="${st.fs===k}">${l}</button>`).join('')}</div></div>
+  <div class="group" id="g-tabs"><b>タブ　<span style="font-weight:400">右のつまみをドラッグで並べ替え</span></b><div class="card"><ul class="tl" id="tl">${on.length?on.map((t,i)=>`<li data-i="${i}"><button type="button" class="rm" data-rm="${esc(t)}" aria-label="${esc(t)}を外す">−</button><span>${esc(t)}</span><span class="grip" data-grip="${i}" role="button" tabindex="0" aria-label="${esc(t)}を並べ替え（上下キーでも動かせます）">${I.grip}</span></li>`).join(''):'<li><span style="color:var(--mut);font-weight:400">トップだけ表示中</span></li>'}</ul>
+    <div class="adds">${[['内科・外科をまとめて',['内科','外科']],...GROUPS].map(([g,ts])=>{const r=ts.filter(t=>off.includes(t));return r.length?`<h4>${esc(g)}</h4>${r.map(t=>`<button type="button" data-add="${esc(t)}">＋ ${esc(t)}</button>`).join('')}`:''}).join('')}</div></div></div>
+  <div class="group" id="g-app"><b>アプリ</b><div class="card">${app}</div></div>
+  <div class="group"><b>そのほか</b><div class="card">
+    <a class="line" href="#/days"><span>過去の号</span><span aria-hidden="true">›</span></a>
+    <button type="button" class="line" id="reload" style="width:100%;border:0;background:none;padding:0;text-align:left"><span>最新の号を読み込む</span><span aria-hidden="true">↻</span></button>
+    <a class="line" href="/"><span>カシオレ工房へ<small>ほかの作品も無料で遊べます</small></span><span aria-hidden="true">›</span></a></div></div>
+  <p class="note">要約は元の記事・論文をもとに AI（Claude）が書いています。誤りに気づいたら、工房のお問い合わせからお知らせください。</p>`;
+  view(h);
+  if(focus){const el=$(focus);if(el)el.scrollIntoView({block:'start'})}
+  const inst=$('inst');if(inst)inst.onclick=doInstall;
+  $('reload').onclick=async()=>{toast('読み込み中…');try{await load(true);toast('最新の号です')}catch(e){toast('読み込めませんでした')}};
 }
-$('sheet-b').addEventListener('click',e=>{
+$('main').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.aud){st.aud=b.dataset.aud}
-  else if(b.dataset.tg){const t=b.dataset.tg;st.tabs=st.tabs.includes(t)?st.tabs.filter(x=>x!==t):st.tabs.concat(t);if(st.tab&&!st.tabs.includes(st.tab))st.tab=''}
-  else return;
-  save();drawSheet();drawWho();route();
+  if(b.dataset.aud){st.aud=b.dataset.aud;save();viewSettings()}
+  else if(b.dataset.fs){st.fs=b.dataset.fs;save();applyFs();viewSettings()}
+  else if(b.dataset.rm){const t=b.dataset.rm;st.tabs=st.tabs.filter(x=>x!==t);if(st.tab===t)st.tab='';save();viewSettings('g-tabs');toast(`「${esc(t)}」を外しました`)}
+  else if(b.dataset.add){st.tabs.push(b.dataset.add);save();viewSettings('g-tabs');toast(`「${esc(b.dataset.add)}」を追加しました`)}
 });
-
-/* 並べ替え：≡ をドラッグ */
+/* 並べ替え */
 (function(){
-  let drag=null;
-  const sb=$('sheet-b');
-  sb.addEventListener('pointerdown',e=>{
-    const g=e.target.closest('[data-grip]');if(!g)return;
-    e.preventDefault();
+  let dr=null;const m=$('main');
+  m.addEventListener('pointerdown',e=>{
+    const g=e.target.closest('[data-grip]');if(!g)return;e.preventDefault();
     const li=g.closest('li'),list=[...$('tl').querySelectorAll('li[data-i]')];
-    const h=li.getBoundingClientRect().height;
-    drag={li,list,from:+li.dataset.i,to:+li.dataset.i,y0:e.clientY,h,id:e.pointerId};
-    g.setPointerCapture(e.pointerId);li.classList.add('dragging');
+    dr={li,list,from:+li.dataset.i,to:+li.dataset.i,y0:e.clientY,h:li.getBoundingClientRect().height,id:e.pointerId};
+    g.setPointerCapture(e.pointerId);li.classList.add('dragging');try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
   });
-  sb.addEventListener('pointermove',e=>{
-    if(!drag||e.pointerId!==drag.id)return;
-    const dy=e.clientY-drag.y0,n=drag.list.length;
-    drag.li.style.transform=`translateY(${dy}px)`;
-    drag.to=Math.max(0,Math.min(n-1,drag.from+Math.round(dy/drag.h)));
-    drag.list.forEach((el,i)=>{if(el===drag.li)return;let s=0;
-      if(drag.from<drag.to&&i>drag.from&&i<=drag.to)s=-drag.h;
-      if(drag.from>drag.to&&i<drag.from&&i>=drag.to)s=drag.h;
-      el.style.transform=s?`translateY(${s}px)`:''});
+  m.addEventListener('pointermove',e=>{
+    if(!dr||e.pointerId!==dr.id)return;
+    const dy=e.clientY-dr.y0,n=dr.list.length;dr.li.style.transform=`translateY(${dy}px)`;
+    dr.to=Math.max(0,Math.min(n-1,dr.from+Math.round(dy/dr.h)));
+    dr.list.forEach((el,i)=>{if(el===dr.li)return;let s=0;if(dr.from<dr.to&&i>dr.from&&i<=dr.to)s=-dr.h;if(dr.from>dr.to&&i<dr.from&&i>=dr.to)s=dr.h;el.style.transform=s?`translateY(${s}px)`:''});
   });
-  const end=e=>{
-    if(!drag||e.pointerId!==drag.id)return;
-    const {from,to}=drag;drag.list.forEach(el=>{el.style.transform='';el.classList.remove('dragging')});drag=null;
-    if(from!==to){const t=st.tabs.splice(from,1)[0];st.tabs.splice(to,0,t);save();drawTabs();try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}}
-    drawSheet();
-  };
-  sb.addEventListener('pointerup',end);sb.addEventListener('pointercancel',end);
-  sb.addEventListener('keydown',e=>{const g=e.target.closest('[data-grip]');if(!g)return;const i=+g.dataset.grip;
-    let j=null;if(e.key==='ArrowUp'&&i>0)j=i-1;if(e.key==='ArrowDown'&&i<st.tabs.length-1)j=i+1;if(j==null)return;e.preventDefault();
-    [st.tabs[i],st.tabs[j]]=[st.tabs[j],st.tabs[i]];save();drawTabs();drawSheet();const n=$('sheet-b').querySelector(`[data-grip="${j}"]`);if(n)n.focus()});
+  const end=e=>{if(!dr||e.pointerId!==dr.id)return;const {from,to}=dr;dr=null;
+    if(from!==to){const t=st.tabs.splice(from,1)[0];st.tabs.splice(to,0,t);save()}
+    const y=scrollY;viewSettings();window.scrollTo(0,y)};
+  m.addEventListener('pointerup',end);m.addEventListener('pointercancel',end);
+  m.addEventListener('keydown',e=>{const g=e.target.closest('[data-grip]');if(!g)return;const i=+g.dataset.grip;let j=null;
+    if(e.key==='ArrowUp'&&i>0)j=i-1;if(e.key==='ArrowDown'&&i<st.tabs.length-1)j=i+1;if(j==null)return;e.preventDefault();
+    [st.tabs[i],st.tabs[j]]=[st.tabs[j],st.tabs[i]];save();const y=scrollY;viewSettings();window.scrollTo(0,y);const n=document.querySelector(`[data-grip="${j}"]`);if(n)n.focus({preventScroll:true})});
 })();
-$('sheet-x').onclick=()=>$('sheet').close();
-$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()});
-$('who').onclick=()=>openSheet(false);
-$('tabs').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.id==='addtab'){openSheet(true);return}
-  st.tab=b.dataset.tab||'';save();
-  if(location.hash&&location.hash!=='#/')location.hash='#/';else route();
-  window.scrollTo(0,0);
-});
 
-/* ---- ルーティング ---- */
+/* ---------- スクロール（バーの影・読んだ量） ---------- */
+addEventListener('scroll',()=>{
+  const y=scrollY;$('top').classList.toggle('edge',y>4);
+  const bt=$('bt');if(bt)bt.classList.toggle('on',y>240);
+  if(location.hash.startsWith('#/a/')){const max=document.documentElement.scrollHeight-innerHeight;$('rp').style.width=(max>0?Math.min(100,y/max*100):0)+'%'}
+},{passive:true});
+
+/* ---------- 画面の振り分け ---------- */
 function route(){
-  drawTabs();
-  const h=decodeURIComponent(location.hash.replace(/^#/,''))||'/';
-  let m;
+  $('rp').style.width='0';
+  const h=decodeURIComponent(location.hash.replace(/^#/,''))||'/';let m;
   if((m=h.match(/^\/a\/(.+)$/)))viewArticle(m[1]);
+  else if(h==='/search')viewSearch();
+  else if(h==='/saved')viewSaved();
   else if(h==='/days')viewDays();
   else if((m=h.match(/^\/d\/(\d{4}-\d\d-\d\d)$/)))viewDay(m[1]);
-  else if(h==='/saved')viewSaved();
+  else if(h==='/settings')viewSettings();
+  else if(h==='/settings/tabs')viewSettings('g-tabs');
+  else if(h==='/settings/app')viewSettings('g-app');
   else viewHome();
 }
-window.addEventListener('hashchange',()=>{sessionStorage.setItem('nv','1');route();if(/^#\/(a|d)\//.test(location.hash))window.scrollTo(0,0)});
+addEventListener('hashchange',()=>{sessionStorage.setItem('nv','1');route();if(!/^#\/(a|settings\/)/.test(location.hash))window.scrollTo(0,0)});
 
-drawWho();drawTabs();
-$('main').innerHTML='<p class="empty">読み込み中…</p>';
-fetch('data/index.json',{cache:'no-cache'}).then(r=>r.json()).then(async j=>{
-  dates=(j.dates||[]).slice().sort().reverse().slice(0,KEEP_DAYS);
-  await Promise.all(dates.map(d=>fetch(`data/${d}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{if(x)days[d]=x}).catch(()=>{})));
-  dates=dates.filter(d=>days[d]);
-  route();
-}).catch(()=>{$('main').innerHTML='<p class="empty">読み込めませんでした。通信を確かめて、もう一度開いてください。</p>'});
+/* ---------- 読み込み ---------- */
+async function load(force){
+  const j=await fetch('data/index.json',{cache:'no-cache'}).then(r=>r.json());
+  const ds=(j.dates||[]).slice().sort().reverse().slice(0,KEEP_DAYS);
+  await Promise.all(ds.filter(d=>force||!days[d]).map(d=>fetch(`data/${d}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{if(x)days[d]=x}).catch(()=>{})));
+  const before=dates[0];dates=ds.filter(d=>days[d]);loaded=true;
+  return !!before&&dates[0]!==before;
+}
+route();
+load().then(()=>{route();if(dates[0]&&st.seen&&st.seen!==dates[0])$('newdot').hidden=false}).catch(()=>{loaded=true;view('<p class="empty">読み込めませんでした。<br>通信を確かめて、もう一度開いてください。</p>')});
+/* アプリに戻ってきたら新しい号を確かめる */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!loaded)return;
+  load().then(isNew=>{if(!isNew)return;$('newdot').hidden=false;toast('新しい号が届きました <button type="button" id="tgo">読む</button>',6000);const b=$('tgo');if(b)b.onclick=()=>{st.tab='';save();location.hash='#/';route()}}).catch(()=>{})});
+
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 })();
 </script>
 </body>
