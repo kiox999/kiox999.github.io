@@ -21,7 +21,7 @@
        外科系 消化器外科／乳腺外科／呼吸器外科／心臓血管外科／脳神経外科／整形外科／移植／麻酔
        ほかの科 救急・集中治療／小児／産婦人科／精神科／皮膚科／眼科／耳鼻咽喉科／泌尿器科／放射線科
        テーマ くすり／制度・行政／研究／医療安全／AI・テクノロジー／公衆衛生
-     `kind`（国内／論文／海外）、`art`（virus / pill / child / hospital / coin / factory / heart / kidney / paper）、
+     `kind`（国内／論文／海外）、`art`（挿絵：virus / heart / brain / lungs / kidney / gut / pill / syringe / dna / child / hospital / coin / factory / scalpel / monitor / pollen / cell / paper。記事の中身にいちばん近いものを選び、同じ号で同じ絵が続かないようにする）、
      `title`、`source`、`url`、`published`（不明なら null）、`points`（3つ）、
      `lead`・`body`・`tip` は doc（医師・研修医）/ med（看護師・コメディカル）/ pub（一般）ごと、`quiz`（任意）
    - 本文は自分の言葉で書く。元記事の文をそのまま写さない。数値は出典で確かめたものだけ。
@@ -42,3 +42,9 @@
 - `words`（一般に出る）：[["用語","やさしい説明"]] を1〜3個。
 - `forme`（一般に出る）：「わたしに関係ある？」の答えを2〜3文。
 - `quiz`：{doc, med, pub} で別の問題にしてよい。pub はくらしの知識の問題に。不要な人のキーは省く。
+
+## 見出しの数字・写真
+- `stat`：記事のいちばん大事な数字を、トップと記事の絵の上に大きく出す。{"value":"15.74","label":"定点当たり・第48週"}。
+  一般向けに専門的すぎる数字（RR・HRなど）なら "pub": null、言い換えるなら "pub": {"value":"5週連続","label":"増加中"}。数字がない記事は付けない。
+- 写真：news/photos/ に置かれ photos.json に登録された写真があれば、tags（科名や art の名前）が合うものが自動で使われる。
+  特定の写真を使いたいときは記事に `photo`（ファイル名）を書く。写真の追加・登録は毎朝の作業ではしない。
