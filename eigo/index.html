@@ -970,7 +970,6 @@ $('view').addEventListener('click', function(e){
   if((t = e.target.closest('[data-bgm]'))){ S.bgm = t.dataset.bgm === '1'; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-snd]'))){ S.snd = t.dataset.snd === '1'; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-vtry]'))){ vTry(t.dataset.vtry); return; }
-  if((t = e.target.closest('[data-retest]'))){ welcome(true); return; }
   if((t = e.target.closest('[data-reset]'))){ if(confirm('外来の進み具合・苦手リスト・連勤を消します。元に戻せません。よろしいですか？')){ S.done = {}; S.seen = {}; S.weak = {}; S.streak = {n:0,last:''}; S.lessons = 0; S.perfect = 0; S.placed = null; save(); hdr(); me(); } return; }
 });
 function closeSheet(){ $('bsw').innerHTML = ''; }
@@ -1143,7 +1142,7 @@ function setProg(){
 }
 function renderEx(){
   if(TTS) speechSynthesis.cancel();
-  if(L.i >= L.ex.length) return L.test ? testEnd() : finishLesson();
+  if(L.i >= L.ex.length) return finishLesson();
   var e = L.ex[L.i]; L.sel = null; L.answered = false;
   var body = '', foot = '<button class="pb ink" type="button" id="chk" disabled>チェック</button>';
   var it = e.it;
@@ -1225,7 +1224,7 @@ $('les').addEventListener('click', function(ev){
     else quit();
     return;
   }
-  if((t = ev.target.closest('[data-wl]'))){ var a = t.dataset.wl; if(a === 'test') startTest(); else { S.placed = S.placed || {lv:0, t:Date.now()}; save(); quit(); } return; }
+  if((t = ev.target.closest('[data-wl]'))){ var a = t.dataset.wl; S.placed = S.placed || {lv:0, t:Date.now()}; save(); if(a === 'test'){ SND.tap(); rankStart(); } else quit(); return; }
   if((t = ev.target.closest('[data-dr]'))){ if(t.dataset.dr === 'ja') S.dr.ja = t.dataset.v === '1'; else S.dr.sub = t.dataset.v; save(); SND.tap(); dramaSetup(); return; }
   if((t = ev.target.closest('[data-drgo]'))){ SND.tap(); dramaStart(+t.dataset.drgo); return; }
   if((t = ev.target.closest('[data-drc]'))){ dramaCtl(t.dataset.drc); return; }
@@ -1456,59 +1455,25 @@ function caseBody(e){
     + '<div class="opts">'+e.o.map(function(o,i){ return '<button class="opt en" type="button" data-o="'+i+'">'+esc(o[0])+'</button>'; }).join('')+'</div>';
 }
 
-/* ---------- 英語力チェック（飛び級） ---------- */
-function welcome(again){
+/* ---------- はじめての画面。最初の判定は、英語力ランク判定がかねる（結果に合わせて飛び級） ---------- */
+function welcome(){
   closeSheet(); L = null;
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
   $('les').innerHTML = '<div class="welcome"><div class="in"><div class="sign">カシオレ記念病院 国際外来</div><div class="mas">'+mascot('yay')+'</div>'
-    + '<h1>'+(again ? '英語力チェック' : 'ようこそ、国際外来へ！')+'</h1>'
-    + '<p>'+(again ? '受けなおすと、飛び級できる診察室が開きます。記録は消えません。' : '研修医のカシスくんです。ここには英語の患者さんが次々やって来ます。まずは英語力チェックから！')+'</p>'
-    + '<p style="font-size:14px">約5分で終わります。</p>'
-    + '<div style="display:grid;gap:10px;width:100%;margin-top:8px"><button class="pb" type="button" data-wl="test">英語力チェックを受ける</button><button class="pb ghost" type="button" data-wl="skip">'+(again ? 'やめる' : 'スキップして最初から')+'</button></div>'
+    + '<h1>ようこそ、国際外来へ！</h1>'
+    + '<p>研修医のカシスくんです。ここには英語の患者さんが次々やって来ます。まずは英語力ランクの判定から！</p>'
+    + '<p style="font-size:14px">20問、約4分。結果に合わせて、始める場所が決まります。</p>'
+    + '<div style="display:grid;gap:10px;width:100%;margin-top:8px"><button class="pb" type="button" data-wl="test">ランク判定を受ける</button><button class="pb ghost" type="button" data-wl="skip">スキップして最初から</button></div>'
     + '</div></div>';
 }
-/* 1レベル6問。単語の4択・並べ替え（英訳と和訳）・リスニング。5問以上で合格。つづりは同義語が多いので出さない */
-var TEST_N = 6, TEST_PASS = 5;
-function testStage(lv){
-  var ws = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'w'; }));
-  var ps = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'p' && tok(x.en).length >= 5 && tok(x.en).length <= 14; }));
-  var ex = [];
-  ex.push({ty:'pick', it:ws[0], dir:'ja2en'});
-  ex.push({ty:'pick', it:ws[1], dir:'en2ja'});
-  ex.push({ty:'order', it:ps[0]});
-  var jp = ps.slice(1).filter(canJ)[0];
-  ex.push(jp ? {ty:'jorder', it:jp} : {ty:'order', it:ps[1]});
-  ex.push(TTS ? {ty:'hear', it:ps[2]} : {ty:'pick', it:ps[2], dir:'ja2en'});
-  ex.push(TTS ? {ty:'hear', it:ws[2]} : {ty:'pick', it:ws[2], dir:'ja2en'});
-  return ex;
-}
-function startTest(){
-  var t = {lv:1, ok:0, n:0, passed:0, log:[]};
-  t.check = function(i){
-    if((i + 1) % TEST_N !== 0) return false;
-    var stageOk = t.ok; t.ok = 0; t.log.push(stageOk);
-    if(stageOk >= TEST_PASS){ t.passed = t.lv; if(t.lv < 3){ t.lv++; L.ex = L.ex.concat(testStage(t.lv)); } }
-    L.i++; renderEx(); return true;
-  };
-  begin({node:null, ex:testStage(1), xp:0, test:t});
-  L.base = TEST_N * 3;
-}
-function testEnd(){
-  var lv = L.test.passed, before = S.placed ? S.placed.lv : 0;
-  S.placed = {lv: Math.max(lv, before), t: Date.now()};
-  var skipped = 0;
-  NODES.forEach(function(n){ if(n.unit.lv <= lv && S.done[n.id] == null){ S.done[n.id] = 0; skipped++; } });
-  save(); SND.win(); confetti();
-  var start = ['初級','中級','上級','専門'][lv] + 'から';
-  var msg = lv === 0 ? '初級の診察室1からスタート！'
-    : lv === 1 ? '初級は飛び級！ 中級「痛みの問診」からスタート。'
-    : lv === 2 ? '中級まで飛び級！ 上級「診断と入院の説明」からスタート。'
-    : '上級まで飛び級！ 専門（科ごとの用語）からスタート。';
-  $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot(lv ? 'yay' : 'hi')+'</div><h2>判定：'+esc(start)+'</h2><p>'+esc(msg)+'</p>'
-    + '<div class="lvres">'+[1,2,3].map(function(v,i){ var sc = L.test.log[i]; return '<div class="'+(v <= lv ? 'on' : '')+'"><b>'+LVC[v][1]+'</b>'+(sc == null ? '──' : sc+' / '+TEST_N+(v <= lv ? ' 合格' : ''))+'</div>'; }).join('')+'</div>'
-    + (skipped ? '<p style="font-size:13.5px">飛び級した番号も、あとで診なおせます。</p>' : '')
-    + '</div></div><div class="foot"><div class="in"><button class="pb" type="button" id="fin">外来へ</button></div></div>';
-  $('fin').onclick = function(){ SND.tap(); quit(); };
+/* ランク判定の結果から、飛び級できるレベルを決める。下のレベルから順に、正解率8割（出題が3問以下なら全問正解）で合格 */
+function rankPlace(by){
+  var pass = 0;
+  for(var lv = 1; lv <= 3; lv++){ var x = by[lv]; if(x && x[1] >= 2 && x[0] / x[1] >= (x[1] >= 4 ? 0.8 : 1)) pass = lv; else break; }
+  var before = S.placed ? S.placed.lv : 0;
+  if(pass > before){ S.placed = {lv:pass, t:Date.now()}; NODES.forEach(function(n){ if(n.unit.lv <= pass && S.done[n.id] == null) S.done[n.id] = 0; }); return pass; }
+  if(!S.placed) S.placed = {lv:0, t:Date.now()};
+  return 0;
 }
 
 /* ---------- 終わったとき ---------- */
@@ -1820,7 +1785,7 @@ function rankTab(){
   $('view').innerHTML = '<div class="h2">英語力ランク</div>'
     + '<div class="rkcard"><div class="rkstamp'+(b ? '' : ' none')+'" style="animation:none">'+(lastH ? lastH.r : '？')+'</div>'
     + '<div><div class="dela" style="font-size:19px">'+(lastH ? esc(rankOf(lastH.score)[2]) : 'まだ判定なし')+'</div>'
-    + '<p class="note" style="margin:4px 0 0">'+(lastH ? '前回 '+lastH.score+'点'+(b ? '・最高 '+b.r+'（'+b.score+'点）' : '') : 'いまの英語力を、S〜Fの9段階で判定します。1日1回。')+'</p></div></div>'
+    + '<p class="note" style="margin:4px 0 0">'+(lastH ? '前回 '+lastH.score+'点'+(b ? '・最高 '+b.r+'（'+b.score+'点）' : '') : 'いまの英語力を、S〜Fの9段階で判定します。1日1回。結果がよければ、外来を飛び級できます。')+'</p></div></div>'
     + '<button class="pb" type="button" data-rkstart="1"'+(done || !TTS && false ? ' disabled' : '')+' style="margin-top:14px">'+(done ? '今日は受験済み。また明日！' : '今日の判定を受ける')+'</button>'
     + '<p class="note" style="text-align:center">20問、1問'+RK_SEC+'秒。速く正しく答えるほど高得点です。</p>'
     + (hist.length ? '<div class="h2" style="margin-top:22px">これまでの判定</div><div class="rkhist" style="height:120px;margin-top:22px">'+hist.map(function(h){ return '<i style="height:'+Math.max(6, Math.round(h.score / 60 * 100))+'%"><b>'+h.r+'</b></i>'; }).join('')+'</div>' : '')
@@ -1886,6 +1851,7 @@ function rankEnd(){
   S.rank.hist.push({t:Date.now(), score:total, r:r[1]}); if(S.rank.hist.length > 30) S.rank.hist.shift();
   var up = !prev || total > prev.score; if(up) S.rank.best = {score:total, r:r[1], t:Date.now()};
   S.rank.day = dstr(); S.rank.last = by;
+  var jump = rankPlace(by);
   addXP(10); bumpStreak();
   save(); clearInterval(RK.tm); var okN = RK.ok; RK = null; hdr();
   rankReveal(total, r, by, function(){
@@ -1895,6 +1861,7 @@ function rankEnd(){
     + '<p style="margin:0;color:var(--mut)">'+total+'点（正解 '+okN+'/'+n+'・速さボーナス +'+bonus+'）'+(up && prev ? '<br><b style="color:var(--seal)">自己ベスト更新！</b>' : prev ? '<br>最高は '+prev.r+'（'+prev.score+'点）' : '')+'</p>'
     + '<div class="chart"><dl>'+[1,2,3,4].map(function(lv){ return '<dt>'+LVC[lv][1]+'</dt><dd>'+by[lv][0]+' / '+by[lv][1]+'</dd>'; }).join('')+'</dl></div>'
     + (hist.length > 1 ? '<div class="rkhist">'+hist.map(function(h){ return '<i style="height:'+Math.max(6, Math.round(h.score / mx * 100))+'%" title="'+h.r+'"><b>'+h.r+'</b></i>'; }).join('')+'</div><p class="note" style="margin:0">これまでの判定</p>' : '')
+    + (jump ? '<p style="margin:0;font-weight:900;color:var(--seal)">'+['', '初級は飛び級！ 中級から始められます。', '中級まで飛び級！ 上級から始められます。', '上級まで飛び級！ 専門から始められます。'][jump]+'</p>' : '')
     + '<p class="note" style="margin:0">+10 XP。次の判定は明日。</p>'
     + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-rk="x">おわる</button></div></div></div>';
   });
@@ -2930,10 +2897,9 @@ function me(){
     + '<dt>星</dt><dd>'+starN+' / '+NODES.length*3+'</dd>'
     + '<dt>習ったことば</dt><dd>'+Object.keys(S.seen).length+' / '+ALL.length+'</dd>'
     + '<dt>ノーミス</dt><dd>'+S.perfect+'回</dd>'
-    + '<dt>英語力判定</dt><dd>'+(S.placed && S.placed.lv ? LVC[Math.min(3,S.placed.lv)][1]+' 合格' : '─')+'</dd>'
+    + '<dt>英語力ランク</dt><dd>'+(S.rank && S.rank.best ? S.rank.best.r+'（'+S.rank.best.score+'点）' : '─')+'</dd><dt>飛び級</dt><dd>'+(S.placed && S.placed.lv ? LVC[Math.min(3,S.placed.lv)][1]+'まで' : '─')+'</dd>'
     + '</dl></div>'
     + '<div class="set"><b>Googleで引き継ぎ</b><div id="syncbox"></div></div>'
-    + '<div class="set"><b>英語力チェック</b><p>受けなおすと、飛び級できる診察室が開きます。</p><div class="chips"><button class="chip" type="button" data-retest="1">チェックを受ける</button></div></div>'
     + '<div class="set"><b>1日の目標</b><div class="chips">'+[[10,'ゆるく'],[30,'ふつう'],[50,'しっかり'],[80,'激務']].map(function(o){ return '<button class="chip" type="button" data-goal="'+o[0]+'" aria-pressed="'+(S.goal===o[0])+'">'+o[1]+' '+o[0]+'XP</button>'; }).join('')+'</div></div>'
     + '<div class="set"><b>読み上げの速さ</b><div class="chips">'+[[0.7,'ゆっくり'],[0.9,'ふつう'],[1.05,'はやめ']].map(function(o){ return '<button class="chip" type="button" data-rate="'+o[0]+'" aria-pressed="'+(Math.abs(S.rate-o[0])<.01)+'">'+o[1]+'</button>'; }).join('')+'</div>'
     + (TTS ? '' : '<p>この端末では英語の読み上げが使えません。</p>')+'</div>'
@@ -3027,7 +2993,7 @@ window.__eigo = {get L(){ return L; }, BY:BY, jtok:jtok, jAccept:jAccept, jaRead
 /* 問題やゲームの最中は、カシスのお知らせを出さない（キーボードに重なるので）。カシスはそのまま貯まる */
 if(window.Koubou){ try{ Object.defineProperty(Koubou, 'quiet', {configurable:true, get:function(){ return !$('les').classList.contains('hide'); }, set:function(){} }); }catch(e){} }
 go('learn');
-if(!S.placed && !Object.keys(S.done).length) welcome(false);
+if(!S.placed && !Object.keys(S.done).length) welcome();
 try{ if(window.Koubou) window.Koubou.track('eigo'); }catch(e){}
 })();
 </script>
