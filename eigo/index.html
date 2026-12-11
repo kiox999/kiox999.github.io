@@ -2897,7 +2897,7 @@ function me(){
     + '<dt>星</dt><dd>'+starN+' / '+NODES.length*3+'</dd>'
     + '<dt>習ったことば</dt><dd>'+Object.keys(S.seen).length+' / '+ALL.length+'</dd>'
     + '<dt>ノーミス</dt><dd>'+S.perfect+'回</dd>'
-    + '<dt>英語力ランク</dt><dd>'+(S.rank && S.rank.best ? S.rank.best.r+'（'+S.rank.best.score+'点）' : '─')+'</dd><dt>飛び級</dt><dd>'+(S.placed && S.placed.lv ? LVC[Math.min(3,S.placed.lv)][1]+'まで' : '─')+'</dd>'
+    + '<dt>飛び級</dt><dd>'+(S.placed && S.placed.lv ? LVC[Math.min(3,S.placed.lv)][1]+'まで' : '─')+'</dd>'
     + '</dl></div>'
     + '<div class="set"><b>Googleで引き継ぎ</b><div id="syncbox"></div></div>'
     + '<div class="set"><b>1日の目標</b><div class="chips">'+[[10,'ゆるく'],[30,'ふつう'],[50,'しっかり'],[80,'激務']].map(function(o){ return '<button class="chip" type="button" data-goal="'+o[0]+'" aria-pressed="'+(S.goal===o[0])+'">'+o[1]+' '+o[0]+'XP</button>'; }).join('')+'</div></div>'
