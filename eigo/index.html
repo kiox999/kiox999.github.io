@@ -1245,7 +1245,6 @@ $('les').addEventListener('click', function(ev){
   if((t = ev.target.closest('[data-wdo]')) && WD && WD.sel){ wdPick(+t.dataset.wdo); return; }
   if((t = ev.target.closest('[data-wdm]')) && WD){ WD.mode = t.dataset.wdm; wdDraw(); return; }
   if((t = ev.target.closest('[data-wdq]')) && WD){ var qi = +t.dataset.wdq; if(WD.used[qi]) delete WD.used[qi]; else WD.used[qi] = 1; wdSave(); wdDraw(); return; }
-  if(ev.target.closest('[data-wdhint]') && WD){ wdHint(); return; }
   if(ev.target.closest('[data-wdchk]') && WD){ wdCheck(); return; }
   if(ev.target.closest('[data-wdreset]') && WD){ S.ward.save = null; save(); wdStart(WD.i); return; }
   if(ev.target.closest('[data-htgo]')){ SND.tap(); htStart(); return; }
@@ -2313,7 +2312,7 @@ function wdDraw(){
     h += '</div></div>';
   } else h += '<div class="wdp tip">マスをタップして、当てはまるものを入れよう。1号室がいちばん左。</div>';
   h += '<ol class="wdq">'+P.clues.map(function(q, i){ return '<li class="'+(WD.used[i] ? 'used' : '')+'"><button type="button" class="t en" data-wdq="'+i+'">'+esc(q.en)+'</button><button type="button" class="j" data-wdq="'+i+'" aria-pressed="'+(!!WD.used[i])+'" aria-label="確認ずみ">'+(WD.used[i] ? '✓' : '')+'</button></li>'; }).join('')+'</ol>';
-  h += '<div class="wdfoot">'+(last ? '' : '<button class="pb ghost" type="button" data-wdhint="1">ヒント</button>')+'<button class="pb" type="button" data-wdchk="1"'+(wdFull() ? '' : ' disabled')+'>こたえあわせ</button></div></div>';
+  h += '<div class="wdfoot"><button class="pb" type="button" data-wdchk="1"'+(wdFull() ? '' : ' disabled')+'>こたえあわせ</button></div></div>';
   var old = document.querySelector('.wdq'), sc = old ? old.scrollTop : 0;
   $('les').innerHTML = h;
   var nw = document.querySelector('.wdq'); if(nw) nw.scrollTop = sc;
@@ -2339,14 +2338,14 @@ function wdCheck(){
   for(c = 0; c < P.c; c++) for(r = 0; r < P.n; r++) if(WD.v[c][r] !== P.sol[c][r]) ok = false;
   if(!ok){ WD.wrong++; wdSave(); SND.ng(); var b = document.querySelector('.wdb'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
     var f = document.querySelector('.wdfoot'), m = document.createElement('p'); m.className = 'wdmsg'; m.textContent = 'どこかがちがうようです'; f.appendChild(m); setTimeout(function(){ m.remove(); }, 1800); return; }
-  var stars = WD.hint ? 1 : WD.wrong ? 2 : 3, i = WD.i, last = i === WARD.stages.length - 1, first = !S.ward.st[i];
+  var stars = WD.wrong === 0 ? 3 : WD.wrong <= 2 ? 2 : 1, i = WD.i, last = i === WARD.stages.length - 1, first = !S.ward.st[i];
   S.ward.st[i] = Math.max(S.ward.st[i] || 0, stars); S.ward.save = null;
   var xp = first ? 5 + i * 2 : 2; addXP(xp); bumpStreak(); save();
   WD.sel = null; wdDraw();
   var cells = document.querySelectorAll('.wdc'); cells.forEach(function(el, j){ setTimeout(function(){ el.classList.add('ok'); tone([[620 + (j % P.n) * 70, 0, .06, 'sine', .08]]); }, 60 * j); });
   setTimeout(function(){ if(!WD || WD.i !== i) return; SND.win(); confetti();
     $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot('yay')+'</div><h2>'+(last ? '全問クリア！' : '解けた！')+'</h2><div class="wdbig">'+wdStars(stars)+'</div>'
-      + '<p class="note" style="margin:0 0 14px">'+(stars === 3 ? 'ヒントなし、一発正解。' : stars === 2 ? 'ヒントなしで正解。' : 'ヒントを使って正解。')+'　+'+xp+' XP</p>'
+      + '<p class="note" style="margin:0 0 14px">'+(stars === 3 ? '一発正解。' : stars === 2 ? '少しまちがえて正解。' : 'ねばって正解。')+'　+'+xp+' XP</p>'
       + '<div style="display:grid;gap:10px;width:100%">'+(last ? '' : '<button class="pb" type="button" data-wds="'+(i + 1)+'">つぎの問題</button>')+'<button class="pb ghost" type="button" data-wdback="1">問題の一覧</button></div></div></div>'; hdr(); }, 60 * cells.length + 700);
 }
 /* （いまは自主練の一覧から外してある。入口は startPractice('hunt') のみ） */
