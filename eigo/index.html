@@ -1792,7 +1792,10 @@ function rankTab(){
     + '<div class="h2" style="margin-top:22px">ランク表</div><div class="chart"><dl>'+RANKS.filter(function(r){ return r[1] !== 'SS' || rkSS(); }).map(function(r){ return '<dt>'+r[1]+'</dt><dd>'+r[0]+'点〜　'+esc(r[2])+'</dd>'; }).join('')+'</dl></div>';
 }
 /* 前回のレベル別の正解率から、出題の配分を決める。できたレベルは確認の2問だけにして、境目のレベルを厚くする */
+/* 前回 S 以上なら、次は上級・専門だけの難しい編成。SS はこの編成でしか出ない */
+function rankHard(){ var h = S.rank && S.rank.hist; return !!(h && h.length && h[h.length - 1].score >= 56); }
 function rankPlan(){
+  if(rankHard()) return {1:0, 2:0, 3:4, 4:16};
   var last = S.rank && S.rank.last, n = {1:5, 2:5, 3:5, 4:5};
   if(!last) return n;
   var A = 0.5; [1,2,3,4].forEach(function(lv){ var x = last[lv]; A += x && x[1] ? x[0] / x[1] : 0; });   /* 実力のめやす（0.5〜4.5） */
@@ -1813,7 +1816,7 @@ function rankStart(){
       var it = k === 'phrase' ? ps.pop() : ws.pop(); if(it) qs.push({it:it, k:k, lv:lv});
     }
   });
-  RK = {qs:qs, i:0, ok:0, by:{1:[0,0],2:[0,0],3:[0,0],4:[0,0]}, fast:0, lock:false, t0:0, tm:0};
+  RK = {hard:rankHard(), qs:qs, i:0, ok:0, by:{1:[0,0],2:[0,0],3:[0,0],4:[0,0]}, fast:0, lock:false, t0:0, tm:0};
   rankDraw();
 }
 function rankDraw(){
@@ -1844,10 +1847,10 @@ function rankAnswer(k){
 }
 function rankEnd(){
   /* 点数：レベルごとの正解率 ×12.5 の合計（50点満点）＋ 速さボーナス（最大10点）。配分が変わっても同じ物差しで比べられる */
-  var by = RK.by, n = RK.qs.length, base = 0; [1,2,3,4].forEach(function(lv){ base += by[lv][1] ? by[lv][0] / by[lv][1] * 12.5 : 0; });
+  var by = RK.by, n = RK.qs.length, base = 0, hard = RK.hard; [1,2,3,4].forEach(function(lv){ base += by[lv][1] ? by[lv][0] / by[lv][1] * 12.5 : (hard ? 12.5 : 0); });   /* 難しい編成で出ない初級・中級は満点あつかい */
   var bonus = Math.round(RK.fast / n * 10), total = Math.round(base) + bonus, r = rankOf(total);
   S.rank = S.rank || {hist:[]};
-  if(!S.rank.hist.length && r[1] === 'SS') r = rankOf(58);   /* はじめての判定では SS は出さない（S どまり） */
+  if(!hard && r[1] === 'SS') r = rankOf(58);   /* ふつうの編成では S どまり */
   var prev = S.rank.best, first = S.rank.day !== dstr();
   S.rank.hist.push({t:Date.now(), score:total, r:r[1]}); if(S.rank.hist.length > 30) S.rank.hist.shift();
   var up = !prev || total > prev.score; if(up) S.rank.best = {score:total, r:r[1], t:Date.now()};
@@ -1860,7 +1863,7 @@ function rankEnd(){
   var hist = S.rank.hist.slice(-10), mx = 60;
   $('les').innerHTML = '<div class="done"><div class="in"><div class="rkstamp">'+r[1]+'</div><h2>'+esc(r[2])+'</h2>'
     + '<p style="margin:0;color:var(--mut)">'+total+'点（正解 '+okN+'/'+n+'・速さボーナス +'+bonus+'）'+(up && prev ? '<br><b style="color:var(--seal)">自己ベスト更新！</b>' : prev ? '<br>最高は '+prev.r+'（'+prev.score+'点）' : '')+'</p>'
-    + '<div class="chart"><dl>'+[1,2,3,4].map(function(lv){ return '<dt>'+LVC[lv][1]+'</dt><dd>'+by[lv][0]+' / '+by[lv][1]+'</dd>'; }).join('')+'</dl></div>'
+    + '<div class="chart"><dl>'+[1,2,3,4].map(function(lv){ return '<dt>'+LVC[lv][1]+'</dt><dd>'+(by[lv][1] ? by[lv][0]+' / '+by[lv][1] : '免除')+'</dd>'; }).join('')+'</dl></div>'
     + (hist.length > 1 ? '<div class="rkhist">'+hist.map(function(h){ return '<i style="height:'+Math.max(6, Math.round(h.score / mx * 100))+'%" title="'+h.r+'"><b>'+h.r+'</b></i>'; }).join('')+'</div><p class="note" style="margin:0">これまでの判定</p>' : '')
     + (jump ? '<p style="margin:0;font-weight:900;color:var(--seal)">'+['', '初級は飛び級！ 中級から始められます。', '中級まで飛び級！ 上級から始められます。', '上級まで飛び級！ 専門から始められます。'][jump]+'</p>' : '')
     + '<p class="note" style="margin:0">+10 XP。次の判定は明日。</p>'
@@ -1880,7 +1883,7 @@ function rankReveal(total, r, by, done, demo){
     + (demo ? '<p class="rvdemo">これは見本です</p>' : '')+'</div></div>';
   /* 1) レベルごとのバーが順に伸びる */
   [1,2,3,4].forEach(function(lv, k){ T(500 + k * 520, function(){
-    var x = by[lv], pct = x && x[1] ? x[0] / x[1] * 100 : 0; $('rvb'+lv).style.width = pct + '%'; $('rve'+lv).textContent = x ? x[0]+'/'+x[1] : '';
+    var x = by[lv], pct = x && x[1] ? x[0] / x[1] * 100 : 0; $('rvb'+lv).style.width = pct + '%'; if(x && !x[1]) pct = 100; $('rvb'+lv).style.width = pct + '%'; $('rve'+lv).textContent = x ? (x[1] ? x[0]+'/'+x[1] : '免除') : '';
     tone([[330 + lv * 70, 0, .09, 'triangle', .12]]);
   }); });
   /* 2) 点数がカタカタ上がる */
