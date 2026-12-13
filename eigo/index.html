@@ -1847,6 +1847,7 @@ function rankEnd(){
   var by = RK.by, n = RK.qs.length, base = 0; [1,2,3,4].forEach(function(lv){ base += by[lv][1] ? by[lv][0] / by[lv][1] * 12.5 : 0; });
   var bonus = Math.round(RK.fast / n * 10), total = Math.round(base) + bonus, r = rankOf(total);
   S.rank = S.rank || {hist:[]};
+  if(!S.rank.hist.length && r[1] === 'SS') r = rankOf(58);   /* はじめての判定では SS は出さない（S どまり） */
   var prev = S.rank.best, first = S.rank.day !== dstr();
   S.rank.hist.push({t:Date.now(), score:total, r:r[1]}); if(S.rank.hist.length > 30) S.rank.hist.shift();
   var up = !prev || total > prev.score; if(up) S.rank.best = {score:total, r:r[1], t:Date.now()};
