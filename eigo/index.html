@@ -2766,10 +2766,15 @@ function rhDraw(part){
   el.innerHTML = '<div class="cnt"><span>'+esc(LVC[it.lv][1]+'・'+it.cat)+'</span><span>'+(RH.i+1)+' / '+RH.items.length+'</span></div>'
     + (S.rh.order === 'en' ? en + ja : ja + en) + '<div class="gap">'+(part === 'gap' ? 'まねして言ってみよう' : '')+'</div>';
 }
+/* いま耳に届いている音の時刻。端末やイヤホンの遅れぶんだけ、ビートの表示を遅らせる（読み上げの手動調整とは無関係） */
+function heardNow(){
+  try{ if(AC.getOutputTimestamp){ var o = AC.getOutputTimestamp(); if(o && o.contextTime > 0 && o.performanceTime > 0) return o.contextTime + (performance.now() - o.performanceTime) / 1000; } }catch(e){}
+  return AC.currentTime - (AC.outputLatency || 0) - (AC.baseLatency || 0);
+}
 function beatLoop(){
   if(!RH) return;
   var dots = document.querySelectorAll('#beat i');
-  if(dots.length && RH.playing){ var t = AC.currentTime - (RH.g0 || RH.t0), b = t < 0 ? -1 : Math.floor(t / BEAT) % 4, ph = t < 0 ? 1 : (t % BEAT) / BEAT;
+  if(dots.length && RH.playing){ var t = heardNow() - (RH.g0 || RH.t0), b = t < 0 ? -1 : Math.floor(t / BEAT) % 4, ph = t < 0 ? 1 : (t % BEAT) / BEAT;
     for(var i=0;i<4;i++) dots[i].classList.toggle('on', i === b && ph < 0.35); }
   RH.raf = requestAnimationFrame(beatLoop);
 }
