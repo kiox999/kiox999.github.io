@@ -138,10 +138,14 @@ const WORKS=[
    date:'2026-12-09'},
   {title:'けさの医療ニュース',href:'/news/',pic:'news',
    text:'論文・行政・新薬のニュースを毎朝。読む人と分野を選べます。',
-   date:'2026-12-11'}
+   date:'2026-12-11'},
+  {title:'かなつなぎ',href:'/kanatsunagi/',pic:'kana',
+   text:'ひらがなをなぞって言葉をつくるパズル。日替わり、CPU対戦、みんなで対戦。',
+   date:'2026-12-14'}
 ];
 /* 更新履歴：作品ごと・日ごとに1行でまとめる。新しいものを上に */
 const LOG=[
+  {date:'2026-12-14',text:'「かなつなぎ」を工房に入れました。'},
   {date:'2026-12-11',tag:'けさの医療ニュース',text:'掲載。毎朝更新、医師・看護師・一般向けの要約を切り替え'},
   {date:'2026-12-09',tag:'医療英語道場',text:'掲載。初級〜専門のレッスン、英語で診察する急患、BGMに合わせた聞き流し（単語1,190語・フレーズ400文）'},
   {date:'2026-12-08',tag:'カシス',text:'工房共通の通貨を開始。毎日もらえて、遊んだ時間でも増え、XPと両替できる'},
@@ -209,6 +213,17 @@ eigo:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden
  <path d="M24 118h70a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H58l-14 14l2-14H24a10 10 0 0 1-10-10v-30a10 10 0 0 1 10-10z" fill="#1d3b6e" stroke="currentColor" stroke-width="3"/>
  <text x="59" y="140" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">Where does</text>
  <text x="59" y="155" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">it hurt?</text>
+</svg>`,
+kana:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <ellipse cx="240" cy="228" rx="150" ry="7" fill="currentColor" opacity=".1"/>
+ <g transform="translate(36 22) scale(.85)">
+ <rect x="130" y="10" width="220" height="214" rx="18" fill="#2f5f4f" stroke="currentColor" stroke-width="3"/>
+ ${['あ','し','た','か','い','ま','な','こ','り','つ','な','ぎ','ろ','く','も','は'].map((c,i)=>{const x=146+(i%4)*48,y=24+Math.floor(i/4)*48;const sel=[3,6,9,10,11].includes(i);return `<rect x="${x}" y="${y}" width="44" height="44" rx="9" fill="${sel?'#ffcf5a':'#fbf6e8'}" stroke="#1d2b25" stroke-width="2.5"/><text x="${x+22}" y="${y+31}" font-size="24" font-weight="900" text-anchor="middle" fill="#1d2b25" font-family="system-ui,sans-serif">${c}</text>`}).join('')}
+ <path d="M312 46 L264 94 L216 142 L264 142 L312 142" fill="none" stroke="#e0401c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+ <circle cx="312" cy="46" r="7" fill="#e0401c"/>
+ </g>
+ <g transform="rotate(-6 412 60)"><rect x="366" y="40" width="94" height="40" rx="20" fill="#ffcf5a" stroke="currentColor" stroke-width="3"/><text x="413" y="67" font-size="18" font-weight="900" text-anchor="middle" fill="#1d2b25" font-family="system-ui,sans-serif">+500</text></g>
+ <g transform="rotate(5 64 170)"><rect x="18" y="150" width="96" height="40" rx="12" fill="#fbf6e8" stroke="currentColor" stroke-width="3"/><text x="66" y="177" font-size="18" font-weight="900" text-anchor="middle" fill="#1d2b25" font-family="system-ui,sans-serif">かなつなぎ</text></g>
 </svg>`,
 monitor:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <ellipse cx="240" cy="214" rx="170" ry="10" fill="currentColor" opacity=".08"/>
