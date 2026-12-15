@@ -1916,7 +1916,6 @@ function rankStop(){ if(RK){ clearInterval(RK.tm); RK = null; } themeStop(); }
 /* ---------- ディクテーション（穴あき／全文） ---------- */
 var DK = null;
 if(!S.dk) S.dk = {mode:'cloze', lv:{1:true, 2:true, 3:false, 4:false}};
-var DK_STOP = /^(the|and|for|you|your|are|was|were|have|has|had|with|this|that|from|will|can|not|any|but|did|does|him|her|his|she|they|them|our|out|get|got|let|its|it's|i'm|i'll|we'll|i'd|dr|tanaka|sato|please|there|here|what|when|where|how|who|why|then|than|about|into|some|been|just|more|much|very|also|would|could|should)$/;
 function dkIntro(){
   closeSheet(); L = null; DK = null;
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
@@ -1934,13 +1933,29 @@ function dkStart(){
   DK = {qs:ps, i:0, ok:0, words:0, hit:0, done:false};
   dkDraw();
 }
+/* 穴にする語を選ぶ：辞書にある医療の語・意味の中心になる語を優先し、ありふれた語は選ばない */
+var DK_STOP = /^(the|and|for|you|your|are|was|were|have|has|had|with|this|that|from|will|can|not|any|but|did|does|him|her|his|she|they|them|our|out|get|got|let|its|it's|i'm|i'll|we'll|i'd|you're|you'll|we're|don't|doesn't|didn't|can't|won't|isn't|aren't|that's|there's|what's|dr|tanaka|sato|mori|please|there|here|what|when|where|how|who|why|which|then|than|about|into|some|been|just|more|much|very|also|would|could|should|may|might|must|shall|being|it|is|am|be|do|me|my|we|us|he|i|a|an|to|of|in|on|at|by|or|if|so|up|no|yes|okay|ok|well|now|still|even|only|really|right|sure|like|make|made|take|took|give|gave|come|came|going|gone|goes|tell|told|know|think|want|need|look|let's|see|say|said|feel|feels|felt|keep|put|try|use|used|one|two|all|each|every|other|another|same|thing|things|something|anything|anyone|someone|time|times|today|day|days|ago|back|again|first|next|last|little|bit|lot|lots|good|fine|well|over|after|before|while|because|until|soon|later|long|many|few|both|either|these|those|their|there|yours|ours|mine|hello|thank|thanks|sorry|excuse|mr|mrs|ms|ever|never|against|always|usually|maybe|perhaps|already)$/;
+var DK_KEY = null;
+function dkKey(){
+  if(DK_KEY) return DK_KEY; DK_KEY = {};
+  D.words.forEach(function(w){ norm(w.en).split(' ').forEach(function(t){ if(t.length >= 3 && !DK_STOP.test(t)) DK_KEY[t] = Math.max(DK_KEY[t] || 0, w.en.indexOf(' ') < 0 ? 2 : 1); }); });
+  return DK_KEY;
+}
+function dkStem(w){ return w.replace(/'s$/,'').replace(/(ies)$/,'y').replace(/(ing|ed|es|s)$/,''); }
+function dkScore(w){
+  var K = dkKey(), k = K[w] || K[dkStem(w)] || K[dkStem(w)+'e'] || 0;
+  return k * 10 + Math.min(w.length, 12);
+}
 function dkBlanks(it, max){
-  /* 穴にするのは、長めの内容語を2〜3個 */
   var toks = it.en.split(/\s+/), cand = [];
-  toks.forEach(function(t, i){ var w = norm(t); if(w.length >= 4 && w.indexOf(' ') < 0 && !DK_STOP.test(w) && !/\d/.test(w)) cand.push(i); });
-  if(cand.length < 2) toks.forEach(function(t, i){ var w = norm(t); if(w.length >= 3 && w.indexOf(' ') < 0 && cand.indexOf(i) < 0 && !/\d/.test(w)) cand.push(i); });
-  var n = Math.min(max || 3, toks.length >= 10 ? 3 : 2);
-  return {toks:toks, idx:shuf(cand).slice(0, n).sort(function(a, b){ return a - b; })};
+  toks.forEach(function(t, i){ var w = norm(t); if(w.length >= 3 && w.indexOf(' ') < 0 && !DK_STOP.test(w) && !/\d/.test(w)) cand.push({i:i, s:dkScore(w) + Math.random() * 1.5}); });
+  if(!cand.length) toks.forEach(function(t, i){ var w = norm(t); if(w.length >= 3 && !/\d/.test(w)) cand.push({i:i, s:w.length}); });
+  var n = Math.min(max || 3, toks.length >= 10 ? 3 : 2), pick = [];
+  cand.sort(function(a, b){ return b.s - a.s; });
+  /* となり合う語は続けて抜かない（聞きとりの手がかりがなくなるので） */
+  cand.forEach(function(c){ if(pick.length < n && !pick.some(function(p){ return Math.abs(p - c.i) === 1; })) pick.push(c.i); });
+  cand.forEach(function(c){ if(pick.length < n && pick.indexOf(c.i) < 0) pick.push(c.i); });
+  return {toks:toks, idx:pick.sort(function(a, b){ return a - b; })};
 }
 function dkDraw(){
   var it = DK.qs[DK.i], body;
