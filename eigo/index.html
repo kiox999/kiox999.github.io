@@ -2118,7 +2118,7 @@ function mrFrame(now){
   if(MR.mode === 'fly'){
     MR.el += dt;
     /* 燃料は少しずつ減る。聞いている間（出題直後）は止める。時間がたつほど減りが速い */
-    if(now > MR.hold) MR.fuel -= (1.8 + MR.el * 0.03) * (MR.fuel < 25 ? 0.6 : 1) * dt;   /* 赤ゾーンは減りをゆるめる */
+    if(now > MR.hold) MR.fuel -= (1.8 + MR.el * 0.03) * (MR.fuel < 25 ? 0.6 : 1) * (S.rkb === 'flick' ? 0.8 : 1) * dt;   /* 赤ゾーンは減りをゆるめる。フリックは打つのに手間がかかるので、減りを2割ゆるく */
     /* 同じ場所で4秒止まったら、その1文字をうっすら見せる */
     if(MR.run && MR.w && !MR.hint && now > MR.lock && MR.pos < MR.w.en.length && now - MR.pt > (MR.hn ? 2200 : 4000)){ MR.hint = true; MR.hn++; MR.wm++; MR.st = 0; mrBox(); }   /* 一度ヒントが出た単語は、次の文字から早めに出す */
     if(MR.dist >= MR_CLS[0][0]) mrFinish(true, now);
