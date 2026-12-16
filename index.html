@@ -141,10 +141,14 @@ const WORKS=[
    date:'2026-12-11'},
   {title:'かなつなぎ',href:'/kanatsunagi/',pic:'kana',
    text:'ひらがなをなぞって言葉をつくるパズル。日替わり、CPU対戦、みんなで対戦。',
-   date:'2026-12-14'}
+   date:'2026-12-14'},
+  {title:'きょうの講義',href:'/kogi/',pic:'kogi',
+   text:'内科・救急・外科・小児科と、日替わりでもう1科。研修医向けの短い講義を毎日。読む・聞く・PDFで。',
+   date:'2026-12-17'}
 ];
 /* 更新履歴：作品ごと・日ごとに1行でまとめる。新しいものを上に */
 const LOG=[
+  {date:'2026-12-17',text:'「きょうの講義」を始めました。内科・救急・外科・小児科と日替わりの1科、毎日5本の講義を公開します。'},
   {date:'2026-12-14',text:'「かなつなぎ」を工房に入れました。'},
   {date:'2026-12-11',tag:'けさの医療ニュース',text:'掲載。毎朝更新、医師・看護師・一般向けの要約を切り替え'},
   {date:'2026-12-09',tag:'医療英語道場',text:'掲載。初級〜専門のレッスン、英語で診察する急患、BGMに合わせた聞き流し（単語1,190語・フレーズ400文）'},
@@ -224,6 +228,15 @@ kana:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden
     :`<rect x="${x}" y="${y+3}" width="40" height="40" rx="10" fill="#e8dcc3"/><rect x="${x}" y="${y}" width="40" height="40" rx="10" fill="#fffdf7" stroke="#eadfc8" stroke-width="1.5"/><text x="${x+20}" y="${y+28}" font-size="20" font-weight="800" text-anchor="middle" fill="#8a7d66" font-family="'M PLUS Rounded 1c',system-ui,sans-serif">${ch}</text>`}).join('')})()}
  <g transform="rotate(-8 400 70)"><rect x="356" y="50" width="88" height="38" rx="19" fill="#ffd36b" stroke="currentColor" stroke-width="3"/><text x="400" y="76" font-size="18" font-weight="900" text-anchor="middle" fill="#3a2a00" font-family="system-ui,sans-serif">+840</text></g>
  <g fill="#ffb02e"><path d="M92 70l5 12l12 5l-12 5l-5 12l-5-12l-12-5l12-5z"/><path d="M386 170l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z"/><path d="M110 168l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z" fill="#3d9df3"/></g>
+</svg>`,
+kogi:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <ellipse cx="240" cy="230" rx="190" ry="7" fill="currentColor" opacity=".1"/>
+ <rect x="40" y="14" width="400" height="208" rx="14" fill="#264d3b" stroke="currentColor" stroke-width="3"/>
+ <rect x="48" y="22" width="384" height="192" rx="8" fill="#2f5f49"/>
+ <text x="66" y="58" font-size="22" font-weight="900" fill="#f6f2e6" font-family="system-ui,sans-serif">本日の講義</text>
+ ${[['内科','#2f6fdd',66,74],['救急','#e0401c',178,74],['外科','#1f9a55',290,74],['小児科','#ef8a12',66,138],['皮膚科','#7b4bd6',178,138]].map(([t,c,x,y])=>`<rect x="${x}" y="${y}" width="100" height="52" rx="6" fill="#fbfaf6" transform="rotate(${(x*7%5)-2} ${x+50} ${y+26})"/><rect x="${x}" y="${y}" width="100" height="10" rx="3" fill="${c}" transform="rotate(${(x*7%5)-2} ${x+50} ${y+26})"/><text x="${x+50}" y="${y+40}" font-size="16" font-weight="900" text-anchor="middle" fill="${c}" font-family="system-ui,sans-serif" transform="rotate(${(x*7%5)-2} ${x+50} ${y+26})">${t}</text>`).join('')}
+ <g transform="translate(316 140)"><circle cx="28" cy="28" r="28" fill="#e0401c" stroke="#fbfaf6" stroke-width="3"/><path d="M21 15v26l21-13z" fill="#fff"/></g>
+ <path d="M60 214h120" stroke="#e9e4d4" stroke-width="5" stroke-linecap="round"/><rect x="190" y="206" width="26" height="8" rx="2" fill="#f6f2e6"/>
 </svg>`,
 monitor:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <ellipse cx="240" cy="214" rx="170" ry="10" fill="currentColor" opacity=".08"/>

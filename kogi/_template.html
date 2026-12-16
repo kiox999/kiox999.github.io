@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- ▼ ここから下の {{…}} を埋める。HOWTO.md を必ず読むこと -->
+<title>{{タイトル}}｜きょうの講義（{{科名}}）｜カシオレ工房</title>
+<meta name="description" content="{{要約 80字以内}}">
+<link rel="canonical" href="https://kiox999.github.io/kogi/l/{{YYYY-MM-DD}}-{{dept}}.html">
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="カシオレ工房">
+<meta property="og:title" content="{{タイトル}}（{{科名}}）">
+<meta property="og:description" content="{{要約 80字以内}}">
+<meta property="og:image" content="https://kiox999.github.io/kogi/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kogi.css">
+</head>
+<body data-dept="{{dept}}">
+<header class="kbar"><div class="wrap"><a class="kback" href="../">← きょうの講義</a><b>きょうの講義</b></div></header>
+<main class="wrap">
+  <header class="khead">
+    <span class="kchip">{{科名}}</span><span class="kdate">{{YYYY年M月D日}}</span>
+    <h1>{{タイトル}}</h1>
+    <p class="kmeta">対象：{{対象}}　・　読む目安 {{分}}分</p>
+    <div class="kacts">
+      <button class="kbtn" id="k-listen" type="button">▶ 聞く</button>
+      <a class="kbtn ghost" href="../pdf/{{YYYY-MM-DD}}-{{dept}}.pdf">PDF</a>
+    </div>
+  </header>
+
+  <article class="kbody">
+    <!-- 本文。section ごとに id を付ける（読み上げで今の場所を光らせるのに使う） -->
+    <section id="s1">
+      <p class="k-lead">{{導入：今日のポイントを2〜3文で}}</p>
+    </section>
+    <section id="s2">
+      <h2>{{見出し}}</h2>
+      <p>{{本文}}</p>
+      <div class="k-point"><b>ここがポイント</b>{{要点}}</div>
+    </section>
+    <!-- 使える部品：.k-point（要点）/ .k-warn（注意）/ <div class="k-scroll"><table class="k-tbl">…</table></div> / <ol class="k-flow">（フローチャート）/ <figure class="k-fig"><svg>…</svg><figcaption>…</figcaption></figure> / <details class="k-quiz"><summary>Q.…</summary><p>A.…</p></details> -->
+    <section id="take" class="k-take">
+      <h2>Take home message</h2>
+      <ol><li>{{1}}</li><li>{{2}}</li><li>{{3}}</li></ol>
+    </section>
+    <section id="src" class="k-src">
+      <h2>参考文献・資料</h2>
+      <ol><li>{{確かめた出典。URL つき}}</li></ol>
+    </section>
+    <details class="k-script" id="k-script"></details>
+  </article>
+
+  <footer class="kfoot">
+    この講義は AI（Claude）が作成し、自動で公開している学習用の資料です。カシオレ工房の医師が毎回の内容を確かめているわけではありません。診療に使うときは、必ず最新のガイドラインや添付文書で確かめてください。
+  </footer>
+</main>
+
+<!-- 読み上げの台本：話し言葉で。1段落は100〜200字。at は対応する section の id -->
+<script type="application/json" id="k-say">
+[
+ {"at":"s1","t":"{{話し言葉の台本}}"},
+ {"at":"take","t":"{{最後のまとめ}}"}
+]
+</script>
+<script src="../kogi.js"></script>
+</body>
+</html>

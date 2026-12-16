@@ -1,0 +1,72 @@
+/* きょうの講義：台本の読み上げ（端末の読み上げ機能を使う。録音ファイルは使わない） */
+(function(){
+  'use strict';
+  var data=document.getElementById('k-say');
+  var btn=document.getElementById('k-listen');
+  if(!data||!btn)return;
+  var lines=[];try{lines=JSON.parse(data.textContent)}catch(e){}
+  if(!lines.length){btn.hidden=true;return}
+  lines=lines.map(function(x){return typeof x==='string'?{t:x}:x});
+  var synth=window.speechSynthesis;
+  if(!synth||!window.SpeechSynthesisUtterance){btn.hidden=true;return}
+
+  /* 台本の一覧 */
+  var box=document.getElementById('k-script');
+  if(box){box.innerHTML='<summary>台本を見る（'+lines.length+'段落）</summary><ol>'+lines.map(function(l,i){return '<li data-i="'+i+'"></li>'}).join('')+'</ol>';
+    Array.prototype.forEach.call(box.querySelectorAll('li'),function(li,i){li.textContent=lines[i].t;li.style.cursor='pointer';li.addEventListener('click',function(){play(i)})})}
+
+  /* 操作バー */
+  var bar=document.createElement('div');bar.className='kplay';bar.setAttribute('role','region');bar.setAttribute('aria-label','読み上げ');
+  bar.innerHTML='<button class="main" type="button" aria-label="一時停止">❚❚</button><span class="now" aria-live="polite"></span><button class="nx" type="button" aria-label="次の段落">⏭</button><select class="sp" aria-label="速さ"><option value="0.9">0.9×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option></select><select class="vc" aria-label="声" hidden></select><button class="x" type="button" aria-label="閉じる">✕</button>';
+  document.body.appendChild(bar);
+  var bMain=bar.querySelector('.main'),now=bar.querySelector('.now'),sp=bar.querySelector('.sp'),vc=bar.querySelector('.vc');
+  function pref(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+  function setPref(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  sp.value=pref('kogi-rate','1');
+
+  /* 声：自然に聞こえるものから順に */
+  var voices=[];
+  function rank(v){var n=v.name;if(/Google/i.test(n))return 0;if(/Natural|Online|Neural/i.test(n))return 1;if(/Premium|Enhanced|拡張|Kyoko|Otoya|O-ren|Hattori/i.test(n))return 2;if(/Haruka|Ayumi|Ichiro|Sayaka/i.test(n))return 4;return 3}
+  function loadVoices(){voices=synth.getVoices().filter(function(v){return /^ja/i.test(v.lang)}).sort(function(a,b){return rank(a)-rank(b)});
+    vc.innerHTML=voices.map(function(v,i){return '<option value="'+i+'">'+v.name.replace(/Microsoft |Google /,'').slice(0,18)+'</option>'}).join('');
+    vc.hidden=voices.length<2;var want=pref('kogi-voice','');var k=voices.findIndex(function(v){return v.name===want});vc.value=String(k>=0?k:0)}
+  loadVoices();synth.onvoiceschanged=loadVoices;
+
+  /* 長い段落は文で区切って読む（ブラウザによっては長文が途中で止まるため） */
+  function chunks(t){var out=[],buf='';String(t).split(/(?<=[。！？!?])/).forEach(function(s){if((buf+s).length>110&&buf){out.push(buf);buf=s}else buf+=s});if(buf.trim())out.push(buf);return out}
+  var idx=-1,parts=[],pi=0,paused=false,playing=false,token=0;
+  function mark(i){
+    Array.prototype.forEach.call(document.querySelectorAll('.saying'),function(e){e.classList.remove('saying')});
+    if(i<0)return;
+    var l=lines[i];now.textContent=l.t;
+    if(box){var li=box.querySelector('li[data-i="'+i+'"]');if(li)li.classList.add('saying')}
+    if(l.at){var s=document.getElementById(l.at);if(s){s.classList.add('saying');var r=s.getBoundingClientRect();if(r.top<60||r.top>innerHeight*.6)s.scrollIntoView({behavior:'smooth',block:'start'})}}
+  }
+  function speakPart(my){
+    if(my!==token)return;
+    if(pi>=parts.length){next();return}
+    var u=new SpeechSynthesisUtterance(parts[pi].replace(/～/g,'から'));
+    u.lang='ja-JP';var v=voices[+vc.value||0];if(v)u.voice=v;u.rate=+sp.value||1;u.pitch=1;
+    u.onend=function(){if(my!==token)return;pi++;speakPart(my)};
+    u.onerror=function(){if(my!==token)return;pi++;speakPart(my)};
+    synth.speak(u);
+  }
+  function play(i){
+    token++;synth.cancel();bar.classList.add('on');playing=true;paused=false;bMain.textContent='❚❚';bMain.setAttribute('aria-label','一時停止');
+    idx=i;if(idx>=lines.length){stop(true);return}
+    mark(idx);parts=chunks(lines[idx].t);pi=0;var my=token;setTimeout(function(){speakPart(my)},60);
+  }
+  function next(){play(idx+1)}
+  function stop(done){token++;synth.cancel();playing=false;paused=false;mark(-1);if(done){now.textContent='最後まで読みました';bMain.textContent='▶';idx=-1}}
+  btn.addEventListener('click',function(){if(playing&&!paused){return}play(idx>=0?idx:0)});
+  bMain.addEventListener('click',function(){
+    if(!playing){play(idx>=0?idx:0);return}
+    if(paused){paused=false;bMain.textContent='❚❚';if(synth.paused)synth.resume();else play(idx)}
+    else{paused=true;bMain.textContent='▶';bMain.setAttribute('aria-label','再開');synth.pause()}
+  });
+  bar.querySelector('.nx').addEventListener('click',function(){play(idx+1)});
+  bar.querySelector('.x').addEventListener('click',function(){stop(false);bar.classList.remove('on');idx=-1});
+  sp.addEventListener('change',function(){setPref('kogi-rate',sp.value);if(playing&&!paused)play(idx)});
+  vc.addEventListener('change',function(){var v=voices[+vc.value];if(v)setPref('kogi-voice',v.name);if(playing&&!paused)play(idx)});
+  addEventListener('pagehide',function(){synth.cancel()});
+})();
