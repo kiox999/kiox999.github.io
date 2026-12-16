@@ -73,7 +73,7 @@ rep("try{ var r = JSON.parse(localStorage.getItem(K)); if(r) for(var k in r) d[k
 rep("  d.cats = d.cats.filter(function(c){ return CATS.indexOf(c) >= 0; });   /* 旧バージョンの分野名など無効値を除去 */",
     "  var nc0 = d.cats.length;\n  d.cats = d.cats.filter(function(c){ return CATS.indexOf(c) >= 0; });   /* 旧バージョンの分野名など無効値を除去 */\n  if(d.cats.length < nc0) d.cats = CATS.slice();   /* 分野の分け方が変わったときは全選択に戻す */")
 rep("var id = (last && byId(last)) ? last : 'naika';", "var id = (last && byId(last)) ? last : SUBJECTS[0].id;")
-rep("科目ごとに、1日に解く問題数の目標を決められます", "1日に解く問題数の目標を決められます")
+rep("科目ごとに、1日に解く問題数の目標。", "1日に解く問題数の目標。")
 # 正解が複数認められた問題（alt）も正解にする
 rep("function letterOf(c){ return CAT_LETTER[c] || '–'; }",
     "function letterOf(c){ return CAT_LETTER[c] || '–'; }\n"
@@ -526,5 +526,11 @@ rep("function pointCard(t, more){\n  var sp=more ? [t, more] : splitPoint(t);\n 
 rep(".ddlist li{margin:2px 0}", ".ddlist li{margin:2px 0}\n.pointcard .ptitle{font-weight:700;margin:2px 0 4px}\n.pointcard .plist{margin:0;padding-left:1.25em}\n.pointcard .plist li{margin:3px 0}\n.pointcard .plist ul{margin:2px 0 0;padding-left:1.1em}\n.pointcard .plead{font-weight:600}")
 # 国試では正答率の集計（qstats）を使わないので、データの取り扱いの説明からも外す
 rep('、各問題に初めて答えたときの正誤が、誰の回答かわからない形で問題ごとの正答率の集計に使われます（メモの写真は同期されません）。', 'ます（メモの写真は同期されません）。')
+# 事典：過去問で問われたところを太字に（tools/kako.js）
+rep("function mark(s){", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kako.js'), encoding='utf8').read() + "function mark(s){")
+rep("    h += renderContentWithTable(sec.text); if(kk) h += '</div>';   /* [TABLE]記法を表として描画 */", "    h += kakoBold(renderContentWithTable(sec.text), e); if(kk) h += '</div>';   /* [TABLE]記法を表として描画 */")
+rep("          h += renderContentWithTable(sec.text); if(kk) h += '</div>';", "          h += kakoBold(renderContentWithTable(sec.text), ent); if(kk) h += '</div>';")
+rep("      h += xContent(sec.text); if(kk) h += '</div>';", "      h += kakoBold(xContent(sec.text), it); if(kk) h += '</div>';")
+rep(".ddlist li{margin:2px 0}", ".ddlist li{margin:2px 0}\nb.kako{font-weight:800;color:inherit}")
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))
