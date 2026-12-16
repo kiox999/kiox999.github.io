@@ -531,6 +531,29 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .wdq p{margin:0 0 2px;font-size:13px;color:var(--l1)}
 .wdfoot{position:relative;display:flex;gap:8px;padding:8px 0 calc(10px + env(safe-area-inset-bottom))}.wdfoot .pb{min-height:48px}.wdfoot .ghost{flex:0 0 34%}
 .wdmsg{position:absolute;left:0;right:0;bottom:100%;margin:0 0 4px;text-align:center;font-size:13px;font-weight:900;color:#fff;background:var(--seal);border-radius:8px;padding:5px}
+/* カルテチェック */
+.kcn{font-size:13px;font-weight:900;white-space:nowrap}.kcsec{font:800 16px Inter,sans-serif;min-width:26px;text-align:right}
+.mrbar i.low{background:var(--seal)}
+.kc{flex:1;display:flex;flex-direction:column;max-width:660px;width:100%;margin:0 auto;padding:6px 12px 0;min-height:0;overflow-y:auto}
+.kcroom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px}
+.kcw{display:grid;justify-items:center;gap:2px;opacity:.55;transition:opacity .15s,transform .15s}.kcw small{font-size:11px;font-weight:900;color:var(--mut)}
+.kcw.talk{opacity:1;transform:scale(1.08)}.kcw.talk .kcf{animation:kctalk .35s ease-in-out infinite alternate}
+@keyframes kctalk{to{transform:translateY(-3px)}}
+.kcf{width:58px}.kcbub{flex:1;text-align:center;font:800 18px Inter,sans-serif;color:var(--seal);opacity:0;transition:opacity .15s}.kcbub.on{opacity:1}
+.kcst{text-align:center;font-size:13px;font-weight:800;color:var(--mut);min-height:22px;margin:2px 0 6px}
+.kcok{color:var(--mond);font-size:16px}.kcng{color:var(--seal);font-size:15px}
+.kcchart{border:2px solid var(--ink);border-radius:12px;background:var(--paper);padding:4px 10px 6px;box-shadow:0 4px 0 var(--ink);transition:background .2s}
+.kcchart.okk{background:var(--monbg)}.kcchart.ngk{border-color:var(--seal)}
+.kchd{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0 6px;border-bottom:2px solid var(--ink);margin-bottom:2px}.kchd b{font:800 13px Inter,sans-serif}.kchd span{font:700 11px Inter,sans-serif;color:var(--mut)}
+.kcr{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);min-height:44px}.kcr:last-child{border-bottom:0}
+.kcr.rx{border-top:2px solid var(--ink);margin-top:4px}
+.kcr>span{flex:0 0 86px;font:700 12px Inter,sans-serif;color:var(--mut)}
+.kcv{flex:1;text-align:left;border:0;background:none;padding:8px 4px;font:700 16px Inter,sans-serif;color:var(--ink);border-radius:8px;min-height:40px}
+button.kcv:active{background:var(--hl)}.kcv.ed{color:var(--seal)}.kcv s{color:var(--mut);font-weight:500;font-size:13px}.kcv.bad{color:var(--mond)}
+.kcin{flex:1;min-width:0;height:40px;border:2px solid var(--seal);border-radius:8px;padding:0 8px;font:700 16px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.kcfoot{display:flex;gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:auto}.kcfoot .ghost{flex:0 0 48%;font-size:14px}
+.kctr{margin-top:12px;padding:10px 12px;border:2px dashed var(--line);border-radius:12px;font:500 14px/1.5 Inter,sans-serif}.kctr small{font:800 12px "Zen Kaku Gothic New",sans-serif;color:var(--mut)}
+.kctr p{margin:4px 0}.kctr p b{display:inline-block;width:26px;color:var(--mut);font-size:12px}
 </style>
 </head>
 <body>
@@ -1121,7 +1144,7 @@ function quit(){
   themeStop();
   $('les').classList.add('hide'); $('les').innerHTML = ''; document.body.style.overflow = ''; L = null; go(tab);
   /* 大きな実績を達成していたら、スタッフロール */
-  setTimeout(function(){ if(!L && !OP && !RK && !DR && !RH && !MR && !HT && !WD && $('les').classList.contains('hide')){ var a = achCheck(); if(a) staffRoll(a); } }, 350);
+  setTimeout(function(){ if(!L && !OP && !RK && !DR && !RH && !MR && !HT && !WD && !KC && $('les').classList.contains('hide')){ var a = achCheck(); if(a) staffRoll(a); } }, 350);
 }
 /* 心電図の進み具合バー */
 var ECGP = (function(){ var d = 'M0 19', x = 0; while(x < 400){ d += ' h10 l2 -3 l2 3 h4 l2 3 l3 -16 l3 18 l2 -5 h6 q4 -6 8 0 h8'; x += 50; } return d; })();
@@ -1237,6 +1260,13 @@ $('les').addEventListener('click', function(ev){
   if(ev.target.closest('[data-mrpass]')){ mrPass(); return; }
   if((t = ev.target.closest('[data-mrkb]'))){ S.rkb = t.dataset.mrkb; save(); SND.tap(); mrIntro(); return; }
   if((t = ev.target.closest('[data-mrbgm]'))){ S.rbgm = t.dataset.mrbgm === '1'; save(); SND.tap(); mrIntro(); return; }
+  if(ev.target.closest('[data-kcgo]')){ SND.tap(); kcStart(); return; }
+  if(ev.target.closest('[data-kcx]')){ ev.stopPropagation(); kcStop(); quit(); return; }
+  if(ev.target.closest('[data-kcend]')){ kcEnd(); return; }
+  if(ev.target.closest('[data-kcpd]')){ kcPardon(); return; }
+  if(ev.target.closest('[data-kcsub]')){ kcSubmit(false); return; }
+  if((t = ev.target.closest('[data-kce]')) && KC && !KC.done){ if(KC.open != null) kcCommit(); KC.open = +t.dataset.kce; SND.tap(); kcDraw(); return; }
+  if(KC && KC.open != null && !ev.target.closest('#kcin') && !KC.done){ kcCommit(); kcDraw(); }
   if(ev.target.closest('[data-wdx]')){ ev.stopPropagation(); if(WD){ wdIntro(); } else { pbStop(); quit(); } return; }
   if(ev.target.closest('[data-wdback]')){ wdIntro(); return; }
   if((t = ev.target.closest('[data-wdbgm]'))){ S.pbgm = t.dataset.wdbgm === '1'; save(); SND.tap(); if(!S.pbgm) pbStop(); wdIntro(); return; }
@@ -1614,7 +1644,8 @@ function practice(){
     + card('patient', face(2,'hi'), '#dbe7f3', '患者さんのことば', '患者さんがよく使う言い方', false) + '</div>'
     + '<div class="h2" style="margin-top:24px">ちょっと休憩</div><div class="cards2">'
     + card('rocket', '<svg viewBox="0 0 24 24"><path d="M12 2c-4 4-5 9-4 15h8c1-6 0-11-4-15z" fill="#fff"/><path d="M8 13l-3 5 3-1M16 13l3 5-3-1M10.5 19l1.5 3 1.5-3" fill="#fff"/><circle cx="12" cy="9" r="2" fill="#2c5e9e"/></svg>', 'var(--l4)', 'つづりロケット', '聞こえた単語をつづって、月まで飛ぶ', false)
-    + card('ward', '<svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M2 21h20M16 9h3a1 1 0 011 1v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.5" cy="12.5" r="1.3" fill="#fff"/></svg>', 'var(--l1)', '病室パズル', '英語の手がかりで部屋割りを推理', false) + '</div>';
+    + card('ward', '<svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M2 21h20M16 9h3a1 1 0 011 1v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.5" cy="12.5" r="1.3" fill="#fff"/></svg>', 'var(--l1)', '病室パズル', '英語の手がかりで部屋割りを推理', false)
+    + card('kc', '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'var(--seal)', 'カルテチェック', '会話を聞いて、カルテの誤りを直す', false) + '</div>';
 }
 function startPractice(k){
   if(k === 'rhythm') return rhythmSetup();
@@ -1623,6 +1654,7 @@ function startPractice(k){
   if(k === 'rocket') return mrIntro();
   if(k === 'hunt') return htIntro();
   if(k === 'ward') return wdIntro();
+  if(k === 'kc') return kcIntro();
   var seenIt = Object.keys(S.seen).map(function(id){ return BY[id]; }).filter(Boolean), items, ex;
   if(k === 'weak') items = shuf(Object.keys(S.weak).map(function(id){ return BY[id]; }).filter(Boolean)).slice(0, 8);
   else if(k === 'patient') items = shuf(ALL.filter(function(it){ return it.sp === 'pt' && (it.lv === 1 || seenIt.indexOf(it) >= 0); })).slice(0, 8);
@@ -2368,6 +2400,228 @@ function wdCheck(){
       + '<p class="note" style="margin:0 0 14px">'+(stars === 3 ? '一発正解。' : stars === 2 ? '少しまちがえて正解。' : 'ねばって正解。')+'　+'+xp+' XP</p>'
       + '<div style="display:grid;gap:10px;width:100%">'+(last ? '' : '<button class="pb" type="button" data-wds="'+(i + 1)+'">つぎの問題</button>')+'<button class="pb ghost" type="button" data-wdback="1">問題の一覧</button></div></div></div>'; hdr(); }, 60 * cells.length + 700);
 }
+/* ---------- カルテチェック：医師と患者の会話を聞いて、カルテ・処方箋の誤りを直す。1回まちがえるまで続く ---------- */
+var KC = null, KC_SEC = 20, KC_PARDON = 2;
+var KC_CLS = [[30,'S','カルテの守護神'],[20,'A','頼れる記録係'],[12,'B','ていねいな聞き手'],[6,'C','見習い記録係'],[2,'D','研修中'],[0,'E','はじめの一歩']];
+function kcCls(n){ for(var i = 0; i < KC_CLS.length; i++) if(n >= KC_CLS[i][0]) return KC_CLS[i]; return KC_CLS[KC_CLS.length-1]; }
+var KC_NUM = {zero:0, one:1, once:1, two:2, twice:2, three:3, thrice:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, eleven:11, twelve:12, thirteen:13, fourteen:14, fifteen:15, sixteen:16, seventeen:17, eighteen:18, nineteen:19, twenty:20, thirty:30};
+function kcNums(s){ var out = []; String(s).toLowerCase().replace(/(\d+(?:\.\d+)?)|([a-z]+)/g, function(m, d, w){ if(d) out.push(parseFloat(d)); else if(w in KC_NUM) out.push(KC_NUM[w]); return m; }); return out; }
+/* 値が同じかどうか（打ち方のゆれは許す） */
+function kcSame(f, a, b){
+  if(f.t === 'enum'){ var A = norm(a).replace(/^(no known allergies|nka|no allergies|no)$/, 'none'), B = norm(b).replace(/^(no known allergies|nka|no allergies|no)$/, 'none'); return A === B; }
+  var x = kcNums(a), y = kcNums(b);
+  if(f.t === 'bp') return x.length >= 2 && y.length >= 2 && x[0] === y[0] && x[1] === y[1];
+  return x.length > 0 && y.length > 0 && Math.abs(x[0] - y[0]) < 0.001;
+}
+function kcPick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function kcOther(a, v){ var o = a.filter(function(x){ return String(x) !== String(v); }); return kcPick(o); }
+var KC_FREQ = {1:'once a day', 2:'twice a day', 3:'3 times a day'}, KC_FSAY = {1:'once a day', 2:'twice a day', 3:'three times a day'};
+var KC_ALG = ['penicillin','aspirin','peanuts','eggs','latex','shellfish','none'];
+function kcAlgSay(a){ return a === 'none' ? kcPick(["No, I don't have any allergies.", "No allergies."]) : kcPick(["Yes, I'm allergic to "+a+".", "I'm allergic to "+a+"."]); }
+/* 会話とカルテのひな形。f の順がカルテの並び */
+function kcCase(n){
+  var t = kcPick(['inj','resp','stom','skin','head']), F = [], L = [], ask = function(d, p){ L.push(['D', d]); L.push(['P', p]); };
+  var alg = kcPick(KC_ALG), days = kcPick([2,3,4,5,6,7,8,9,10]);
+  function rx(drug, doses, dose, freqs, freq, durs, dur){
+    F.push({k:'drug', l:'Drug', t:'enum', v:drug, pool:[drug]});
+    F.push({k:'dose', l:'Dose', t:'num', v:dose+' mg', pool:doses.map(function(d){ return d+' mg'; })});
+    F.push({k:'freq', l:'Frequency', t:'num', v:KC_FREQ[freq], pool:freqs.map(function(q){ return KC_FREQ[q]; })});
+    F.push({k:'dur', l:'Duration', t:'num', v:dur+' days', pool:durs.map(function(d){ return d+' days'; })});
+    return drug+', '+dose+' milligrams, '+KC_FSAY[freq]+', for '+dur+' days';
+  }
+  var onsetF = {k:'onset', l:'Onset', t:'num', v:days+' days ago', pool:[2,3,4,5,6,7,8,9,10].map(function(d){ return d+' days ago'; })};
+  var algF = {k:'alg', l:'Allergy', t:'enum', v:alg, pool:KC_ALG};
+  if(t === 'inj'){
+    var side = kcPick(['left','right']), site = kcPick(['knee','ankle','wrist','shoulder','elbow']), pain = kcPick([3,4,5,6,7,8,9]);
+    F.push({k:'side', l:'Side', t:'enum', v:side, pool:['left','right']}, {k:'site', l:'Site', t:'enum', v:site, pool:['knee','ankle','wrist','shoulder','elbow']}, onsetF, {k:'pain', l:'Pain', t:'num', v:pain+' / 10', pool:[3,4,5,6,7,8,9].map(function(p){ return p+' / 10'; })}, algF);
+    ask('Hello. What brings you in today?', kcPick(['I hurt my '+side+' '+site+'.', 'My '+side+' '+site+' hurts.']));
+    ask('When did it happen?', '@onset '+kcPick(['I fell on the stairs.', 'I was playing soccer.', 'I slipped on the ice.']));
+    ask('On a scale of one to ten, how bad is the pain?', 'About a '+pain+'.');
+    ask('Do you have any allergies?', kcAlgSay(alg));
+    var dg = kcPick([['ibuprofen',[200,400],[2,3]],['acetaminophen',[300,500],[2,3]]]);
+    L.push(['D', "It's not broken. I'll give you "+rx(dg[0], dg[1], kcPick(dg[1]), dg[2], kcPick(dg[2]), [3,5,7], kcPick([3,5,7]))+'.']);
+  } else if(t === 'resp'){
+    var sym = kcPick(['cough','sore throat']), tmp = (376 + Math.floor(Math.random() * 23)) / 10;
+    F.push({k:'sym', l:'Symptom', t:'enum', v:sym, pool:['cough','sore throat']}, onsetF, {k:'temp', l:'Temp', t:'num', v:tmp.toFixed(1)+' °C', pool:[37.6,37.9,38.2,38.5,38.8,39.1,39.4].map(function(x){ return x.toFixed(1)+' °C'; })}, algF);
+    ask("What seems to be the problem?", "I have a bad "+sym+".");
+    ask('When did it start?', '@onset');
+    L.push(['D', "Let me check your temperature. It's "+tmp.toFixed(1)+" degrees."]);
+    ask('Are you allergic to any medicine?', kcAlgSay(alg));
+    var ab = alg === 'penicillin' ? ['azithromycin',[250,500],[1],[3,5]] : kcPick([['amoxicillin',[250,500],[2,3],[5,7,10]],['azithromycin',[250,500],[1],[3,5]]]);
+    L.push(['D', "It looks like an infection. I'll prescribe "+rx(ab[0], ab[1], kcPick(ab[1]), ab[2], kcPick(ab[2]), ab[3], kcPick(ab[3]))+'.']);
+  } else if(t === 'stom'){
+    var ss = kcPick(['stomach pain','heartburn','nausea']), wk = kcPick([1,2,3,4]);
+    F.push({k:'sym', l:'Symptom', t:'enum', v:ss, pool:['stomach pain','heartburn','nausea']}, {k:'onset', l:'Onset', t:'num', v:wk+(wk > 1 ? ' weeks' : ' week')+' ago', pool:[1,2,3,4].map(function(w){ return w+(w > 1 ? ' weeks' : ' week')+' ago'; })}, algF);
+    ask('How can I help you today?', "I've been having "+ss+".");
+    ask('Since when?', 'For about '+(wk === 1 ? 'a week' : wk+' weeks')+'. It gets worse after meals.');
+    ask('Any allergies?', kcAlgSay(alg));
+    L.push(['D', "I'll start you on "+rx('omeprazole', [10,20,40], kcPick([10,20,40]), [1,2], kcPick([1,1,2]), [7,14,28], kcPick([7,14,28]))+'.']);
+  } else if(t === 'skin'){
+    var part = kcPick(['arms','legs','back','chest','neck']);
+    F.push({k:'site', l:'Rash', t:'enum', v:part, pool:['arms','legs','back','chest','neck']}, onsetF, algF);
+    ask("What's the problem today?", "I have an itchy rash on my "+part+".");
+    ask('When did it start?', '@onset');
+    ask('Are you allergic to anything?', kcAlgSay(alg));
+    var sk = kcPick([['loratadine',[5,10],[1],[5,7,14]],['prednisone',[10,20,40],[1,2],[3,5,7]]]);
+    L.push(['D', "It looks like an allergic reaction. Take "+rx(sk[0], sk[1], kcPick(sk[1]), sk[2], kcPick(sk[2]), sk[3], kcPick(sk[3]))+'.']);
+  } else {
+    var hp = kcPick([4,5,6,7,8,9]), sys = kcPick([128,134,138,142,146,152,158]), dia = kcPick([78,82,86,88,92,96]);
+    F.push(onsetF, {k:'pain', l:'Pain', t:'num', v:hp+' / 10', pool:[4,5,6,7,8,9].map(function(p){ return p+' / 10'; })}, {k:'bp', l:'BP', t:'bp', v:sys+'/'+dia, pool:[sys+'/'+kcOther([78,82,86,88,92,96], dia), kcOther([128,134,138,142,146,152,158], sys)+'/'+dia]}, algF);
+    ask('What brings you here today?', "I've had a headache that won't go away.");
+    ask('When did it start?', '@onset');
+    ask('How bad is it, from one to ten?', "It's a "+hp+".");
+    L.push(['D', 'Your blood pressure is '+sys+' over '+dia+'.']);
+    ask('Do you have any allergies?', kcAlgSay(alg));
+    L.push(['D', "I'll give you "+rx('acetaminophen', [300,500], kcPick([300,500]), [2,3], kcPick([2,3]), [3,5], kcPick([3,5]))+". Come back if it gets worse."]);
+  }
+  /* 誤りを仕込む（3割は誤りなし）。カルテの欄数は、進むほど増える */
+  var show = Math.min(F.length, n < 4 ? 5 : n < 10 ? 7 : 99);
+  var shown = F.length <= show ? F.slice() : F.slice(0, show - 4).concat(F.slice(F.length - 4));
+  if(shown.length > show) shown = shown.slice(shown.length - show);
+  var bad = null, slip = false;
+  var on = F.filter(function(f){ return f.k === 'onset'; })[0];
+  if(Math.random() >= 0.3){
+    var cand = shown.filter(function(f){ return f.pool.length > 1; }); bad = kcPick(cand);
+    bad.wrong = kcOther(bad.pool, bad.v);
+    /* 進んだら、言いなおしで引っかける：最初に言った数字がカルテに書かれている */
+    if(bad === on && n >= 8 && Math.random() < 0.5) slip = true;
+  }
+  L = L.map(function(l){
+    if(l[1].indexOf('@onset') < 0) return l;
+    var say = on.v.replace(' ago', '') + ' ago.';
+    if(slip) say = bad.wrong.replace(' ago', '')+'... no, sorry. '+say.charAt(0).toUpperCase()+say.slice(1);
+    return [l[0], l[1].replace('@onset', say.charAt(0).toUpperCase()+say.slice(1)).trim()];
+  });
+  return {t:t, f:shown, bad:bad, lines:L};
+}
+if(/[?&]kcdebug=1/.test(location.search)) window.__KC = function(){ return KC; };   /* 確認用 */
+function kcIntro(){
+  closeSheet(); L = null; kcStop();
+  $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  var m = S.kc || {};
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-kcx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
+    + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('hi')+'</div><div><h2>カルテチェック</h2><p class="note">診察の会話を聞いて、カルテの誤りを直そう。</p></div></div>'
+    + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+'人（'+kcCls(m.best)[1]+'）' : 'まだなし')+'</dd></dl></div>'
+    + '<p class="note">会話は1回きり。Pardon? は1人2回まで。誤りのないカルテもあります。会話のあと'+KC_SEC+'秒で提出、1回まちがえたら終わり。</p>'
+    + '<button class="pb" type="button" data-kcgo="1">スタート</button></div></div>';
+}
+function kcStart(){
+  kcStop();
+  KC = {n:0, tok:0, vs:drVoices(), over:false};
+  wakeOn(); kcNext();
+}
+function kcNext(){
+  var c = kcCase(KC.n);
+  KC.c = c; KC.i = -1; KC.last = -1; KC.pardon = KC_PARDON; KC.edit = {}; KC.open = null; KC.end = 0; KC.done = false; KC.tok++;
+  KC.rate = Math.min(1.45, 0.9 + KC.n * 0.022);
+  kcDraw();
+  var tok = KC.tok; setTimeout(function(){ if(KC && KC.tok === tok) kcLine(); }, 900);
+}
+function kcSay(i, after){
+  var l = KC.c.lines[i], v = KC.vs[l[0]], tok = KC.tok, fired = false;
+  function end(){ if(fired) return; fired = true; if(KC && KC.tok === tok) after(); }
+  kcWho(l[0]);
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(l[1].replace(/\bDr\./g, 'Doctor').replace(/(\d+)\.(\d)/g, '$1 point $2'));
+    u.lang = v.v ? v.v.lang : 'en-US'; if(v.v) u.voice = v.v; u.pitch = v.p; u.rate = KC.rate * v.r;
+    u.onend = end; u.onerror = end; speechSynthesis.speak(u);
+  }catch(e){ end(); return; }
+  setTimeout(end, (l[1].length * 0.085 / KC.rate + 3) * 1000);
+}
+function kcLine(){
+  if(!KC) return;
+  KC.i++;
+  if(KC.i >= KC.c.lines.length){ kcWho(''); kcTalkEnd(); return; }
+  KC.last = KC.i;
+  kcSay(KC.i, function(){ var tok = KC.tok; setTimeout(function(){ if(KC && KC.tok === tok) kcLine(); }, 350); });
+}
+function kcPardon(){
+  if(!KC || KC.done || KC.pardon <= 0 || KC.last < 0 || KC.busy) return;
+  KC.pardon--; KC.busy = true; kcPB();
+  var playing = KC.i < KC.c.lines.length, idx = KC.last, tok = ++KC.tok;
+  /* 話の途中なら、いまの文を最初から言いなおす */
+  var b = $('kcbub'); if(b){ b.textContent = 'Pardon?'; b.classList.add('on'); }
+  setTimeout(function(){ if(!KC || KC.tok !== tok) return; if(b) b.classList.remove('on');
+    kcSay(idx, function(){ KC.busy = false; kcPB(); if(playing){ var t2 = KC.tok; setTimeout(function(){ if(KC && KC.tok === t2) kcLine(); }, 350); } else kcWho(''); }); }, 700);
+}
+function kcTalkEnd(){
+  KC.end = performance.now() + KC_SEC * 1000;
+  var tok = KC.tok;
+  (function tick(){ if(!KC || KC.done) return; var left = (KC.end - performance.now()) / 1000, bar = $('kctm');
+    if(bar){ bar.style.width = Math.max(0, left / KC_SEC * 100)+'%'; bar.classList.toggle('low', left < 6); }
+    var s = $('kcsec'); if(s) s.textContent = Math.max(0, Math.ceil(left));
+    if(left <= 0){ kcSubmit(true); return; } requestAnimationFrame(tick); })();
+  var st = $('kcst'); if(st) st.textContent = '提出まで';
+}
+function kcWho(r){ ['D','P'].forEach(function(k){ var e = $('kcw'+k); if(e) e.classList.toggle('talk', r === k); }); }
+function kcPB(){ var b = $('kcpd'); if(b){ b.textContent = 'Pardon? ×'+KC.pardon; b.disabled = KC.pardon <= 0 || KC.busy || KC.done; } }
+function kcDraw(){
+  var c = KC.c;
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-kcx="1" aria-label="やめる">×</button><span class="kcn">'+(KC.n + 1)+'人目</span><div class="mrbar"><i id="kctm" style="width:100%"></i></div><b class="kcsec" id="kcsec">─</b></div>'
+    + '<div class="kc"><div class="kcroom"><div class="kcw" id="kcwD"><div class="kcf">'+face(0, 'hi')+'</div><small>医師</small></div><div class="kcbub" id="kcbub"></div><div class="kcw" id="kcwP"><div class="kcf">'+face(1 + KC.n % 8, 'oh')+'</div><small>患者さん</small></div></div>'
+    + '<div class="kcst" id="kcst">会話を聞きながら、カルテを確認</div>'
+    + '<div class="kcchart"><div class="kchd"><b>Medical record / Prescription</b><span>No. '+(1000 + KC.n * 7)+'</span></div>'
+    + c.f.map(function(f, i){ var cur = KC.edit[i] != null ? KC.edit[i] : (f.wrong != null ? f.wrong : f.v), ed = KC.edit[i] != null;
+        return '<div class="kcr'+(f.k === 'drug' ? ' rx' : '')+'"><span>'+esc(f.l)+'</span>'+(KC.open === i
+          ? '<input class="kcin en" id="kcin" data-kci="'+i+'" value="'+esc(cur)+'" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">'
+          : '<button type="button" class="kcv en'+(ed ? ' ed' : '')+'" data-kce="'+i+'">'+(ed ? '<s>'+esc(f.wrong != null ? f.wrong : f.v)+'</s> ' : '')+esc(cur)+'</button>')+'</div>'; }).join('')
+    + '</div><div class="kcfoot"><button class="pb ghost" type="button" data-kcpd="1" id="kcpd"></button><button class="pb" type="button" data-kcsub="1">提出</button></div></div>';
+  kcPB();
+  var inp = $('kcin'); if(inp){ inp.focus(); inp.select(); }
+}
+function kcCommit(){
+  var inp = $('kcin'); if(!inp) return;
+  var i = +inp.dataset.kci, f = KC.c.f[i], orig = f.wrong != null ? f.wrong : f.v, val = inp.value.trim();
+  if(!val || kcSame(f, val, orig)) delete KC.edit[i]; else KC.edit[i] = val;
+  KC.open = null;
+}
+function kcSubmit(auto){
+  if(!KC || KC.done) return;
+  if(KC.open != null) kcCommit();
+  KC.done = true; KC.tok++; speechSynthesis.cancel(); kcWho('');
+  var c = KC.c, ok = true, why = '';
+  c.f.forEach(function(f, i){
+    var e = KC.edit[i];
+    if(f === c.bad){ if(e == null){ ok = false; why = why || 'miss'; } else if(!kcSame(f, e, f.v)){ ok = false; why = why || 'wrongfix'; } }
+    else if(e != null){ ok = false; why = why || 'extra'; }
+  });
+  if(ok){
+    KC.n++; SND.ok(); tone([[880,0,.07,'sine',.1],[1320,.07,.12,'sine',.09]]);
+    var st = $('kcst'); if(st){ st.innerHTML = '<b class="kcok">'+(c.bad ? '修正OK' : '誤りなし、OK')+'</b>'; }
+    var ch = document.querySelector('.kcchart'); if(ch) ch.classList.add('okk');
+    if(KC.n === 10 || KC.n === 20 || KC.n === 30) confetti();
+    setTimeout(function(){ if(KC && !KC.over) kcNext(); }, 1300);
+  } else kcOver(why, auto);
+}
+function kcOver(why, auto){
+  KC.over = true; SND.ng();
+  var c = KC.c, msg = why === 'miss' ? '誤りを見のがしました' : why === 'wrongfix' ? '直した内容がちがいます' : '正しいところを書きかえました';
+  /* 正しいカルテを見せる */
+  var ch = document.querySelector('.kcchart');
+  if(ch){ ch.classList.add('ngk'); ch.querySelectorAll('.kcr').forEach(function(r, i){ var f = c.f[i], e = KC.edit[i], wrong = f === c.bad ? f.wrong : null, bad = (f === c.bad && (e == null || !kcSame(f, e, f.v))) || (f !== c.bad && e != null);
+    r.querySelector('button,input').outerHTML = '<span class="kcv en'+(bad ? ' bad' : '')+'">'+(bad ? '<s>'+esc(e != null ? e : wrong)+'</s> ' : '')+esc(f.v)+'</span>'; }); }
+  var st = $('kcst'); if(st) st.innerHTML = '<b class="kcng">'+(auto ? '時間切れ。' : '')+msg+'</b>';
+  var tr = c.lines.map(function(l){ return '<p><b>'+(l[0] === 'D' ? 'Dr' : 'Pt')+'</b>'+esc(l[1])+'</p>'; }).join('');
+  var foot = document.querySelector('.kcfoot'); if(foot) foot.innerHTML = '<button class="pb" type="button" data-kcend="1">結果へ</button>';
+  var box = document.createElement('div'); box.className = 'kctr'; box.innerHTML = '<small>会話</small>'+tr; if(ch) ch.after(box);
+}
+function kcStop(){ if(KC){ KC.tok++; KC = null; } try{ speechSynthesis.cancel(); }catch(e){} wakeOff(); }
+function kcEnd(){
+  var n = KC ? KC.n : 0, c = kcCls(n);
+  kcStop();
+  S.kc = S.kc || {best:0, runs:0};
+  var rec = n > (S.kc.best || 0); if(rec) S.kc.best = n; S.kc.runs = (S.kc.runs || 0) + 1;
+  var xp = 3 + Math.min(12, n); addXP(xp); bumpStreak();
+  var healed = false; if(S.hp < MAXHP && n >= 3){ S.hp++; healed = true; }
+  save(); SND.win(); if(rec && n >= 6) confetti();
+  $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot(n >= 6 ? 'yay' : 'hi')+'</div><h2>'+(rec && n ? '自己ベスト！' : 'おつかれさま')+'</h2>'
+    + '<div class="htres"><b>'+n+'<small> 人</small></b><span class="in">'+c[1]+'</span></div><p style="margin:0 0 10px;font-weight:900">'+esc(c[2])+'</p>'
+    + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+S.kc.best+' 人</dd><dt>もらったXP</dt><dd>+'+xp+'</dd></dl></div>'
+    + (healed ? '<p class="note" style="margin:0">カシオレを1杯おかわり。</p>' : '')
+    + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-kcgo="1">もう一度</button><button class="pb ghost" type="button" data-kcx="1">おわる</button></div></div></div>';
+  hdr();
+}
 /* （いまは自主練の一覧から外してある。入口は startPractice('hunt') のみ） */
 /* ---------- ことばハント：お題のことばを、下の単語たちから見つけてタップ。並ぶ・リールで回る・ふわふわ動く・入れかわる ---------- */
 var HT = null, HT_POOL = null, HT_T0 = 60, HT_GAP = 38;
@@ -2537,6 +2791,7 @@ $('les').addEventListener('pointermove', function(e){ if(!MF || e.pointerId !== 
 function mfUp(e){ if(!MF || e.pointerId !== MF.id) return; var c = mfPick(MF.g, e.clientX - MF.x, e.clientY - MF.y), el = MF.el; MF = null; el.classList.remove('dn'); el.querySelector('i').className = ''; if(e.type === 'pointerup') mrKey(c); }
 $('les').addEventListener('pointerup', mfUp); $('les').addEventListener('pointercancel', mfUp);
 document.addEventListener('keydown', function(e){
+  if(e.target && e.target.id === 'kcin' && e.key === 'Enter' && KC){ e.preventDefault(); kcCommit(); kcDraw(); return; }
   if(!MR || !MR.run || e.metaKey || e.ctrlKey || e.altKey) return;
   var k = (e.key || '').toLowerCase(); if(/^[a-z]$/.test(k)){ e.preventDefault(); mrKey(k); }
 });
@@ -2622,6 +2877,7 @@ var ACH = [
   {id:'all', name:'外来コンプリート', how:'すべての番号を診る', ok:function(){ return NODES.every(function(n){ return S.done[n.id] != null; }); }},
   {id:'rankSS', name:'院内の伝説', how:'英語力ランクで SS を取る', ok:function(){ return !!(S.rank && S.rank.best && S.rank.best.r === 'SS'); }},
   {id:'moon', name:'月面着陸', how:'つづりロケットで月に着く', ok:function(){ return !!(S.roc && S.roc.best >= MR_CLS[0][0]); }},
+  {id:'kc30', name:'カルテの守護神', how:'カルテチェックで30人正解', ok:function(){ return !!(S.kc && S.kc.best >= 30); }},
   {id:'ward', name:'病棟の名探偵', how:'病室パズルの最終問題を解く', ok:function(){ return !!(S.ward && S.ward.st && S.ward.st[WARD.stages.length - 1]); }}
 ];
 var OP = null;
@@ -2967,6 +3223,7 @@ function mergeEigo(b, l, c){
   var lr = ls.rank, cr = cs.rank;
   if(lr || cr){ lr = lr || {hist:[]}; cr = cr || {hist:[]}; var hm = {}; (lr.hist||[]).concat(cr.hist||[]).forEach(function(h){ hm[h.t] = h; });
     o.rank = {hist:Object.keys(hm).sort().map(function(k){ return hm[k]; }).slice(-30), best:(cr.best && (!lr.best || cr.best.score > lr.best.score)) ? cr.best : lr.best, last:lr.last || cr.last, day:dnum(cr.day||'') > dnum(lr.day||'') ? cr.day : lr.day}; }
+  if(ls.kc || cs.kc){ var bk = bs.kc || {}, lk = ls.kc || {}, ck = cs.kc || {}; o.kc = {best:Math.max(lk.best||0, ck.best||0), runs:U.add3(bk.runs, lk.runs, ck.runs)}; }
   if(ls.ward || cs.ward){ var lw2 = ls.ward || {st:{}}, cw2 = cs.ward || {st:{}}; o.ward = {st:{}, save:lw2.save || null}; [lw2.st||{}, cw2.st||{}].forEach(function(m){ for(var k in m) o.ward.st[k] = Math.max(o.ward.st[k]||0, m[k]); }); }
   if(ls.hunt || cs.hunt){ var bh = bs.hunt || {}, lh = ls.hunt || {}, chh = cs.hunt || {}; o.hunt = {best:Math.max(lh.best||0, chh.best||0), runs:U.add3(bh.runs, lh.runs, chh.runs)}; }
   if(ls.roc || cs.roc){ var bm = bs.roc || {}, lm = ls.roc || {}, cm = cs.roc || {}; o.roc = {best:Math.max(lm.best||0, cm.best||0), time:(lm.time && cm.time) ? Math.min(lm.time, cm.time) : (lm.time || cm.time || 0), runs:U.add3(bm.runs, lm.runs, cm.runs)}; }
