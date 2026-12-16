@@ -547,6 +547,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .kchd{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0 6px;border-bottom:2px solid var(--ink);margin-bottom:2px}.kchd b{font:800 13px Inter,sans-serif}.kchd span{font:700 11px Inter,sans-serif;color:var(--mut)}
 .kcr{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);min-height:44px}.kcr:last-child{border-bottom:0}
 .kcr.rx{border-top:2px solid var(--ink);margin-top:4px}
+.kcv,.kcin{word-break:normal;overflow-wrap:normal}
 .kcr>span{flex:0 0 86px;font:700 12px Inter,sans-serif;color:var(--mut)}
 .kcv{flex:1;text-align:left;border:0;background:none;padding:8px 4px;font:700 16px Inter,sans-serif;color:var(--ink);border-radius:8px;min-height:40px}
 button.kcv:active{background:var(--hl)}.kcv.ed{color:var(--seal)}.kcv s{color:var(--mut);font-weight:500;font-size:13px}.kcv.bad{color:var(--mond)}
@@ -2407,6 +2408,20 @@ function kcCls(n){ for(var i = 0; i < KC_CLS.length; i++) if(n >= KC_CLS[i][0]) 
 var KC_NUM = {zero:0, one:1, once:1, two:2, twice:2, three:3, thrice:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, eleven:11, twelve:12, thirteen:13, fourteen:14, fifteen:15, sixteen:16, seventeen:17, eighteen:18, nineteen:19, twenty:20, thirty:30};
 function kcNums(s){ var out = []; String(s).toLowerCase().replace(/(\d+(?:\.\d+)?)|([a-z]+)/g, function(m, d, w){ if(d) out.push(parseFloat(d)); else if(w in KC_NUM) out.push(KC_NUM[w]); return m; }); return out; }
 /* 値が同じかどうか（打ち方のゆれは許す） */
+function kcTok(x){ return norm(x).replace(/^(no known allergies|nka|no allergies|no)$/, 'none').split(' ').filter(Boolean); }
+/* 書きかえていないとみなすか：もとの語を含んでいて、ちがう語が混ざっていなければ同じ（"left" に "left elbow" と打っても書きかえではない） */
+function kcKeep(f, input, orig){
+  if(f.t !== 'enum') return kcSame(f, input, orig);
+  var a = kcTok(input), b = kcTok(orig);
+  return b.every(function(w){ return a.indexOf(w) >= 0; }) || a.every(function(w){ return b.indexOf(w) >= 0; });
+}
+/* 直した内容が正しいか：変わった語が入っていて、まちがいの語が残っていなければOK（"right" だけでも "right elbow" でも通る） */
+function kcFixed(f, input, wrong, right){
+  if(f.t !== 'enum') return kcSame(f, input, right);
+  var a = kcTok(input), w = kcTok(wrong), r = kcTok(right);
+  var need = r.filter(function(x){ return w.indexOf(x) < 0; }), bad = w.filter(function(x){ return r.indexOf(x) < 0; });
+  return need.every(function(x){ return a.indexOf(x) >= 0; }) && !bad.some(function(x){ return a.indexOf(x) >= 0; });
+}
 function kcSame(f, a, b){
   if(f.t === 'enum'){ var A = norm(a).replace(/^(no known allergies|nka|no allergies|no)$/, 'none'), B = norm(b).replace(/^(no known allergies|nka|no allergies|no)$/, 'none'); return A === B; }
   var x = kcNums(a), y = kcNums(b);
@@ -2433,7 +2448,7 @@ function kcCase(n){
   var algF = {k:'alg', l:'Allergy', t:'enum', v:alg, pool:KC_ALG};
   if(t === 'inj'){
     var side = kcPick(['left','right']), site = kcPick(['knee','ankle','wrist','shoulder','elbow']), pain = kcPick([3,4,5,6,7,8,9]);
-    F.push({k:'side', l:'Side', t:'enum', v:side, pool:['left','right']}, {k:'site', l:'Site', t:'enum', v:site, pool:['knee','ankle','wrist','shoulder','elbow']}, onsetF, {k:'pain', l:'Pain', t:'num', v:pain+' / 10', pool:[3,4,5,6,7,8,9].map(function(p){ return p+' / 10'; })}, algF);
+    F.push({k:'site', l:'Site', t:'enum', v:side+' '+site, pool:[(side === 'left' ? 'right' : 'left')+' '+site, side+' '+kcOther(['knee','ankle','wrist','shoulder','elbow'], site)]}, onsetF, {k:'pain', l:'Pain', t:'num', v:pain+' / 10', pool:[3,4,5,6,7,8,9].map(function(p){ return p+' / 10'; })}, algF);
     ask('Hello. What brings you in today?', kcPick(['I hurt my '+side+' '+site+'.', 'My '+side+' '+site+' hurts.']));
     ask('When did it happen?', '@onset '+kcPick(['I fell on the stairs.', 'I was playing soccer.', 'I slipped on the ice.']));
     ask('On a scale of one to ten, how bad is the pain?', 'About a '+pain+'.');
@@ -2476,8 +2491,8 @@ function kcCase(n){
   }
   /* 誤りを仕込む（3割は誤りなし）。カルテの欄数は、進むほど増える */
   var show = Math.min(F.length, n < 4 ? 5 : n < 10 ? 7 : 99);
-  var shown = F.length <= show ? F.slice() : F.slice(0, show - 4).concat(F.slice(F.length - 4));
-  if(shown.length > show) shown = shown.slice(shown.length - show);
+  var hist = F.slice(0, F.length - 4), keep = shuf(hist).slice(0, Math.max(0, show - 4));
+  var shown = hist.filter(function(f){ return keep.indexOf(f) >= 0; }).concat(F.slice(F.length - 4));
   var bad = null, slip = false;
   var on = F.filter(function(f){ return f.k === 'onset'; })[0];
   if(Math.random() >= 0.3){
@@ -2573,7 +2588,7 @@ function kcDraw(){
 function kcCommit(){
   var inp = $('kcin'); if(!inp) return;
   var i = +inp.dataset.kci, f = KC.c.f[i], orig = f.wrong != null ? f.wrong : f.v, val = inp.value.trim();
-  if(!val || kcSame(f, val, orig)) delete KC.edit[i]; else KC.edit[i] = val;
+  if(!val || kcKeep(f, val, orig)) delete KC.edit[i]; else KC.edit[i] = val;
   KC.open = null;
 }
 function kcSubmit(auto){
@@ -2583,7 +2598,7 @@ function kcSubmit(auto){
   var c = KC.c, ok = true, why = '';
   c.f.forEach(function(f, i){
     var e = KC.edit[i];
-    if(f === c.bad){ if(e == null){ ok = false; why = why || 'miss'; } else if(!kcSame(f, e, f.v)){ ok = false; why = why || 'wrongfix'; } }
+    if(f === c.bad){ if(e == null){ ok = false; why = why || 'miss'; } else if(!kcFixed(f, e, f.wrong, f.v)){ ok = false; why = why || 'wrongfix'; } }
     else if(e != null){ ok = false; why = why || 'extra'; }
   });
   if(ok){
@@ -2599,7 +2614,7 @@ function kcOver(why, auto){
   var c = KC.c, msg = why === 'miss' ? '誤りを見のがしました' : why === 'wrongfix' ? '直した内容がちがいます' : '正しいところを書きかえました';
   /* 正しいカルテを見せる */
   var ch = document.querySelector('.kcchart');
-  if(ch){ ch.classList.add('ngk'); ch.querySelectorAll('.kcr').forEach(function(r, i){ var f = c.f[i], e = KC.edit[i], wrong = f === c.bad ? f.wrong : null, bad = (f === c.bad && (e == null || !kcSame(f, e, f.v))) || (f !== c.bad && e != null);
+  if(ch){ ch.classList.add('ngk'); ch.querySelectorAll('.kcr').forEach(function(r, i){ var f = c.f[i], e = KC.edit[i], wrong = f === c.bad ? f.wrong : null, bad = (f === c.bad && (e == null || !kcFixed(f, e, f.wrong, f.v))) || (f !== c.bad && e != null);
     r.querySelector('button,input').outerHTML = '<span class="kcv en'+(bad ? ' bad' : '')+'">'+(bad ? '<s>'+esc(e != null ? e : wrong)+'</s> ' : '')+esc(f.v)+'</span>'; }); }
   var st = $('kcst'); if(st) st.innerHTML = '<b class="kcng">'+(auto ? '時間切れ。' : '')+msg+'</b>';
   var tr = c.lines.map(function(l){ return '<p><b>'+(l[0] === 'D' ? 'Dr' : 'Pt')+'</b>'+esc(l[1])+'</p>'; }).join('');
