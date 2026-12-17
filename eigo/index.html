@@ -869,10 +869,18 @@ function speak(text, slow){
     var u = new SpeechSynthesisUtterance(String(text).replace(/\bDr\./g,'Doctor').replace(/\bb\.i\.d\./g,'B I D').replace(/\bt\.i\.d\./g,'T I D').replace(/\bq\.i\.d\./g,'Q I D').replace(/\bs\/p\b/g,'S P').replace(/\br\/o\b/g,'R O').replace(/\bc\/o\b/g,'C O'));
     u.lang = voice ? voice.lang : 'en-US'; if(voice) u.voice = voice;
     u.rate = slow ? Math.max(0.5, S.rate - 0.35) : S.rate;
-    u.onstart = function(){ themeDuck(true); }; u.onend = u.onerror = function(){ themeDuck(false); };
-    speechSynthesis.speak(u);
+    /* Chrome（とくにAndroid）は、cancel 直後の speak を取りこぼしたり、発話オブジェクトが途中で消えて無音になることがある。
+       参照を持っておき、少し間をあけて話す。始まらなければ1回だけ言いなおす */
+    var id = ++SPK.id, busy = speechSynthesis.speaking || speechSynthesis.pending;
+    u.onstart = function(){ if(id === SPK.id) SPK.ok = true; themeDuck(true); }; u.onend = u.onerror = function(){ themeDuck(false); };
+    SPK.u = u; SPK.ok = false;
+    var go = function(){ if(id !== SPK.id) return; try{ speechSynthesis.resume(); speechSynthesis.speak(u); }catch(e){} };
+    if(busy) setTimeout(go, 80); else go();
+    setTimeout(function(){ if(id !== SPK.id || SPK.ok || speechSynthesis.speaking) return; try{ speechSynthesis.cancel(); }catch(e){}
+      setTimeout(function(){ if(id !== SPK.id || SPK.ok) return; var u2 = new SpeechSynthesisUtterance(u.text); u2.lang = u.lang; if(u.voice) u2.voice = u.voice; u2.rate = u.rate; u2.onstart = u.onstart; u2.onend = u2.onerror = u.onend; SPK.u = u2; try{ speechSynthesis.resume(); speechSynthesis.speak(u2); }catch(e){} }, 120); }, 1500);
   }catch(e){}
 }
+var SPK = {id:0, u:null, ok:false};
 function spkBtn(text, cls, slow){ return TTS ? '<button class="spk '+(cls||'')+'" type="button" data-say="'+esc(text)+'"'+(slow?' data-slow="1"':'')+' aria-label="'+(slow?'ゆっくり聞く':'聞く')+'">'+(slow?I.turtle:I.spk)+'</button>' : ''; }
 document.addEventListener('click', function(e){
   var b = e.target.closest('[data-say]'); if(!b) return;
@@ -2119,7 +2127,7 @@ function mrPick(){
   MR.used[w.id] = 1; return w;
 }
 function mrStart(){
-  mrStop();
+  mrStop(); warmEn();
   MR = {dist:0, show:0, words:0, miss:0, clean:0, st:0, maxst:0, used:{}, w:null, pos:0, wm:0, lock:0, last:performance.now(), el:0, fuel:100, hold:0, run:false, raf:0, tm:0, mode:'pad', tEnd:0, moon:false,
     fx:{parts:[], rings:[], clouds:[], stars:[], amb:0, vel:0, prev:0, kick:0, shake:0, flash:0, red:0, banner:null, cd:'3', ign:0, beep:0, stage:'E', ry:null}};
   var i, fx = MR.fx;
@@ -2568,7 +2576,7 @@ function kcIntro(){
 function kcStart(){
   kcStop();
   KC = {n:0, tok:0, vs:drVoices(), over:false};
-  wakeOn(); kcNext();
+  warmEn(); wakeOn(); kcNext();
 }
 function kcNext(){
   var c = kcCase(KC.n);
@@ -2733,7 +2741,7 @@ function trStart(){
     + '<div class="tr"><div class="trq"><small id="trL"></small><b id="trQ"></b><button class="trear" type="button" data-trsay="1" id="trEar" hidden>'+I.spk+'</button></div>'
     + '<div class="trsky"><canvas id="trCv"></canvas><div class="trcnt" id="trCd"><i id="trCdI"></i><span>分かれ道まで</span><b id="trCdN"></b></div><div class="trban" id="trB"></div></div>'
     + '<div class="trinfo" id="trInfo"><p class="tip">標識をタップして、正しい線路へ</p></div></div>';
-  wakeOn(); tbStart(); trShowQ(); TR.run = true;
+  wakeOn(); tbStart(); warmEn(); trShowQ(); TR.run = true;
   TR.raf = requestAnimationFrame(trFrame);
 }
 function trShowQ(){
@@ -3350,6 +3358,8 @@ function rhSay(text, lang, target, done){
   setTimeout(end, est * 1000);
 }
 /* 最初の1回は特に遅れるので、無音で一度しゃべらせて読み上げを起こしておく */
+/* 読み上げエンジンを、タップした瞬間に起こしておく（最初の音声問題で無音になるのを防ぐ） */
+function warmEn(){ if(!TTS) return; try{ var u = new SpeechSynthesisUtterance('ok'); u.lang = voice ? voice.lang : 'en-US'; if(voice) u.voice = voice; u.volume = 0; speechSynthesis.resume(); speechSynthesis.speak(u); }catch(e){} }
 function warmTTS(){ try{ ['en-US','ja-JP'].forEach(function(l){ var u = new SpeechSynthesisUtterance(l === 'en-US' ? 'ok' : 'はい'); u.lang = l; u.volume = 0; if(l === 'en-US' && voice) u.voice = voice; if(l === 'ja-JP'){ var jv = jaVoice(); if(jv) u.voice = jv; } speechSynthesis.speak(u); }); }catch(e){} }
 function duck(on){ if(RH && RH.gain){ var g = RH.gain.gain, t = AC.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(on ? S.rh.vol * 0.35 : S.rh.vol, t, 0.08); } }
 function rhItem(target){
