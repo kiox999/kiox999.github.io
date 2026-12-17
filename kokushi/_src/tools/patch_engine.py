@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""専門医試験 演習（kiox999/senmoni）の index.html を、国試過去問 演習 用に書き換える。
+"""専門医への演習（kiox999/senmoni）の index.html を、国試過去問 演習 用に書き換える。
 使い方: python3 -I patch_engine.py <senmoniのindex.html> <出力index.html>
 エンジンを更新したら、これを流し直せば国試版にも反映できる。
 """
@@ -27,7 +27,7 @@ rsub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" c
 rsub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="医師国家試験の過去問を解説・一問一答つきで演習。登録不要・無料。">', 1)
 rep('https://kiox999.github.io/senmoni/', 'https://kiox999.github.io/kokushi/', s.count('https://kiox999.github.io/senmoni/'))
 rep('<meta name="apple-mobile-web-app-title" content="専門医演習">', '<meta name="apple-mobile-web-app-title" content="国試演習">')
-rep('<title>専門医試験 演習</title>', '<title>国試過去問 演習</title>')
+rep('<title>専門医への演習</title>', '<title>国試過去問 演習</title>')
 rep('Koubou.track("senmoni")', 'Koubou.track("kokushi")')
 
 # ---- 端末内の保存キー・キャッシュ名を専門医試験と分ける（同じ kiox999.github.io の上で動くため） ----
@@ -43,7 +43,7 @@ assert 'vapidKey' not in cfg and 'senmoni-board' in cfg
 rep('<script src="firebase-config.js"></script>', '<script>\n' + cfg.strip() + '\n</script>')
 
 # ---- ハブ（回を選ぶ画面） ----
-rep('<div class="hubk">BOARD PREP</div>\n  <h1>専門医試験 演習</h1>\n  <div class="hubsub">科目を選んでください。学習の記録と段位は科目ごと、XPは全科目共通です。</div>',
+rep('<div class="hubk">ORIGINAL QUESTIONS</div>\n  <h1>専門医への演習</h1>\n  <div class="hubsub">専門医レベルのオリジナル問題です。学会の試験問題や過去問ではありません。<br>科目を選んでください。学習の記録と段位は科目ごと、XPは全科目共通です。</div>',
     '<div class="hubk">NATIONAL MEDICAL LICENSING EXAM</div>\n  <h1>国試過去問 演習</h1>\n  <div class="hubsub">問題・正答・画像は厚生労働省の公開資料を加工して作成、解説と一問一答はカシオレ侍の作成です。回はひとつにまとめてあり、解く回は演習の画面で選べます。</div>')
 rep('<span>全科目の事典を検索<small>内科・小児科・救急科の疾患と、薬剤・略語・検査値をまとめて調べられます</small></span>',
     '<span>薬剤・略語・検査値を調べる<small>解説に出てくる薬や略語、検査値の読み方をまとめて調べられます</small></span>')
@@ -55,7 +55,13 @@ rep('title="科目を切り替える">科目切替</button>', 'title="トップ�
 rep("var SUBJ_NAME = {naika:'内科', shouni:'小児科', kyukyu:'救急科'};",
     "var SUBJ_NAME = {kokushi:'国試', k120:'第120回'};")
 rep("subject: '[専門医演習] '", "subject: '[国試演習] '")
-rep("from_name: '専門医試験 演習アプリ'", "from_name: '国試過去問 演習アプリ'")
+rep("from_name: '専門医への演習アプリ'", "from_name: '国試過去問 演習アプリ'")
+
+# ---- 専門医版だけの言い回しを国試版の内容に戻す ----
+rep('本アプリは作成者が独自に作った問題による自己学習用の教材です。学会や専門医機構の試験問題・過去問ではなく、範囲や形式が実際の試験と同じとは限りません。医療機器ではありません。',
+    '本アプリは医師国家試験の受験準備を目的とした自己学習用の演習ツールであり、医療機器ではありません。')
+rep('実際の診療では患者に重大な害を及ぼしうる選択です。</div>', '実際の診療では患者に重大な害を及ぼしうる選択です（本番の試験では禁忌肢の選択が合否に響くことがあります）。</div>')
+rep("専門医への演習　'+SUBJ.short+' 段位認定", "国試過去問 演習　段位認定", 2)
 rep("var where = d.qid ? ((SUBJ_NAME[d.subj]||d.subj)+' #'+d.qid)", "var where = d.qid ? ((SUBJ_NAME[d.subj]||d.subj)+' '+(window.BOARD_QLAB ? window.BOARD_QLAB(d.qid) : '#'+d.qid))")
 rep("(qid ? (h(SUBJ_NAME[subj]||'')+' 問題 #'+qid+' について') : 'お問い合わせ')",
     "(qid ? ('問題 '+h(window.BOARD_QLAB ? window.BOARD_QLAB(qid) : '#'+qid)+' について') : 'お問い合わせ')")
