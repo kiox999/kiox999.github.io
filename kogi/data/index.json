@@ -2,6 +2,16 @@
  "items": [
   {
    "date": "2026-12-18",
+   "dept": "other",
+   "deptName": "脳神経外科",
+   "title": "くも膜下出血を見逃さない：雷鳴頭痛から CT・腰椎穿刺までの道筋",
+   "summary": "SAHは歩いて来る。Ottawa SAH Ruleで疑い、6時間以内の単純CTで除外、過ぎたら腰椎穿刺かCTA。診断後は再出血を防ぐ。",
+   "mins": 9,
+   "url": "l/2026-12-18-other.html",
+   "pdf": "pdf/2026-12-18-other.pdf"
+  },
+  {
+   "date": "2026-12-18",
    "dept": "geka",
    "deptName": "外科",
    "title": "大腸癌の術後：病理を読み、補助化学療法を決め、5年間追いかける",
