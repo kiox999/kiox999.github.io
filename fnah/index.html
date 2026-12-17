@@ -1101,12 +1101,12 @@ f:[{q:"酸素とバッグマスク換気をしてもHR 45。手足は冷たく�
 ["3:1、アドレナリン0.01mg/kg",-1,"3:1は新生児の蘇生。"]]}]}];
 
 const NIGHTS=[
-{n:6,pairs:1,mul:1.6,code:0,lv1:1,line:[55,75,90],t:'1夜目',s:'はじめての当直',d:'コールは少なめ。急ぐ患者さんも少し待ってくれます。'},
-{n:8,pairs:2,mul:1.3,code:0,lv1:2,line:[52,72,88],t:'2夜目',s:'慣れてきた頃',d:'同時に鳴ることが増えてきます。'},
-{n:10,pairs:3,mul:1.1,code:0,lv1:4,line:[47,65,82],t:'3夜目',s:'金曜の夜',d:'急ぐコールと待てるコールが入り混じります。'},
-{n:12,pairs:4,mul:1.0,code:1,lv1:5,line:[42,60,76],t:'4夜目',s:'嵐の前',d:'コードブルーがかかることがあります。'},
-{n:14,pairs:5,mul:.85,code:2,lv1:7,line:[35,52,65],t:'5夜目',s:'全部鳴る夜',d:'休む暇はありません。コードブルーは2回。'},
-{extra:true,n:18,pairs:7,mul:.7,code:3,lv1:9,line:[35,47,58],t:'Extra Night',s:'年越し当直',d:''}];
+{n:6,pairs:1,mul:1.6,code:0,lv1:1,line:[45,65,82],t:'1夜目',s:'はじめての当直',d:'コールは少なめ。急ぐ患者さんも少し待ってくれます。'},
+{n:8,pairs:2,mul:1.3,code:0,lv1:2,line:[42,62,80],t:'2夜目',s:'慣れてきた頃',d:'同時に鳴ることが増えてきます。'},
+{n:10,pairs:3,mul:1.1,code:0,lv1:4,line:[40,58,76],t:'3夜目',s:'金曜の夜',d:'急ぐコールと待てるコールが入り混じります。'},
+{n:12,pairs:4,mul:1.0,code:1,lv1:5,line:[36,54,70],t:'4夜目',s:'嵐の前',d:'コードブルーがかかることがあります。'},
+{n:14,pairs:5,mul:.85,code:2,lv1:7,line:[32,48,62],t:'5夜目',s:'全部鳴る夜',d:'休む暇はありません。コードブルーは2回。'},
+{extra:true,n:18,pairs:7,mul:.7,code:3,lv1:9,line:[30,44,56],t:'Extra Night',s:'年越し当直',d:''}];
 const BASE=NIGHTS.filter(n=>!n.extra);
 
 const $=id=>document.getElementById(id);
@@ -1325,7 +1325,7 @@ function choose(i,k){
   const rec={at:x.at,c,o,s,late,vl,vc,fu:[]};
   S.log.push(rec);S.queue.splice(i,1);
   cur={c,o,rec,dur:goMin(o)};
-  const deep=c.f&&o[3]>=1;
+  const deep=c.f&&o[3]>=1;rec.skip=!!c.f&&!deep&&o[3]>=0;
   $('callCard').innerHTML=`<p class="who">${esc(c.w)}「${esc(c.pre)}」</p><h2>${esc(o[0])}</h2><div class="fb"><div class="vd ${vc}">${vl}</div><p>${esc(o[4])}</p>${late?`<p class="late">対応の遅れ：${esc(c.late)}</p>`:''}${o[1]==='go'&&!deep?`<p class="who">約${goMin(o)}分、${esc(c.w)}で診察します。その間ほかのコールには出られません。</p>`:''}</div><div class="row">${deep?`<button class="btn pri" id="bNext">${o[1]==='go'?'病棟へ向かう':'つづきへ'}（つづきの問題 ${c.f.length}問）</button>`:`<button class="btn pri" id="bNext">電話を切る</button>`}</div>`;
   $('bNext').focus();
   $('bNext').onclick=()=>deep?followUp(0):hang();
@@ -1359,7 +1359,7 @@ function finish(){
   S.done=true;setDrone(false);document.body.classList.remove('t1','t2');[523,659,784,1047].forEach((f,i)=>tone(f,.5,.07,'triangle',i*.28));
   S.queue.forEach(x=>{const p=x.c.lv<=2?-4:x.c.lv===3?-2:0;S.safety+=p;S.log.push({at:x.at,c:x.c,o:null,s:p,late:false,vl:'未対応',vc:'vx',fu:[]})});
   S.queue=[];
-  const max=S.log.reduce((a,r)=>a+3+2*(r.c.f?r.c.f.length:0),0);
+  const max=S.log.reduce((a,r)=>a+3+2*(r.c.f&&!r.skip?r.c.f.length:0),0);
   const pct=max?S.safety/max:0;
   const N=NIGHTS[S.ni],p100=Math.round(pct*100);
   const rk=p100>=N.line[2]?['','S','文句なしの当直でした。']:p100>=N.line[1]?['','A','安定した当直でした。']:p100>=N.line[0]?['','B','なんとか朝を迎えました。']:['','C','患者さんを守りきれませんでした。解説を読んで、もう一度。'];
