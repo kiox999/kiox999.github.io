@@ -20,13 +20,13 @@ a{color:var(--acc)}
 .kbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .kbar .wrap{display:flex;align-items:center;gap:10px;min-height:54px;max-width:1080px}
 .kback{display:inline-flex;align-items:center;min-height:40px;padding:2px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
-.kbar b{font:400 19px "Dela Gothic One",sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbar b{font:900 19px "KashioreGothic",sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* 講義の頭 */
 .khead{padding:28px 0 18px;border-bottom:3px solid var(--acc)}
 .kchip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:2px 14px}
 .kdate{font-size:14px;color:var(--mut);margin-inline-start:10px}
-.khead h1{font:400 clamp(28px,5vw,40px)/1.25 "Dela Gothic One",sans-serif;margin-top:12px}
+.khead h1{font:900 clamp(28px,5vw,40px)/1.25 "KashioreGothic",sans-serif;margin-top:12px}
 .kmeta{margin:10px 0 0;color:var(--mut);font-size:15px}
 .kacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .kbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:4px 18px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#fff;font:700 16px "Zen Kaku Gothic New",sans-serif;text-decoration:none;cursor:pointer}

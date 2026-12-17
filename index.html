@@ -25,18 +25,19 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"カシオレ工房","url":"https://kiox999.github.io/","inLanguage":"ja","author":{"@type":"Person","name":"カシオレ侍"},"description":"研修医向けの無料の医療機器シミュレータと専門医試験の問題演習"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common/kashiore-gothic.css">
 <style>
 /* VOICE: a working doctor's workshop shelf — plain, exact, a little playful
    IDEA: the お品書き board of a doujin circle's table: each work is an item on the board
    PICTURE: each item drawn as its own object — a defib monitor, a mark sheet
-   COLOUR and TYPE: white paper, sumi ink, one vermilion seal; Dela Gothic One titles + Zen Kaku Gothic New
+   COLOUR and TYPE: white paper, sumi ink, one vermilion seal; KashioreGothic (極太) titles + Zen Kaku Gothic New
    LAYOUT: seal + title band, then the board of works by shelf (category), footer log */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#18181b,#ececee);--mut:light-dark(#3d3d45,#cfcfd6);--line:light-dark(#e2e2e6,#2c2c31);--panel:light-dark(#f4f4f6,#1b1b1f);--seal:#e0401c;--sealt:#fff;--scr:#10241a;--scrt:#8ff0b0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);word-break:auto-phrase;line-break:strict;font:17px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:"KashioreGothic","Zen Kaku Gothic New",sans-serif;font-weight:900;line-height:1.1;text-wrap:balance;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--seal);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
@@ -384,7 +385,7 @@ if(LOG.length>SHOW){more.hidden=false;more.querySelector('summary').textContent=
 #wallet::backdrop{background:rgba(20,10,25,.55)}
 .wl-head{display:flex;align-items:center;gap:14px;padding:18px 20px;background:#2a1430;color:#fff;position:sticky;top:0;z-index:1}
 .wl-head svg{width:44px;height:44px;flex:none}
-.wl-head b{display:block;font:400 30px/1.1 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+.wl-head b{display:block;font:900 30px/1.1 "KashioreGothic",sans-serif;font-variant-numeric:tabular-nums}
 .wl-head small{opacity:.85;font-size:13px}
 .wl-head button{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:22px;cursor:pointer}
 .wl-body{padding:6px 20px 22px}

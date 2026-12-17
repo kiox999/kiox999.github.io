@@ -20,7 +20,8 @@
 <meta property="og:image" content="https://kiox999.github.io/icons/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common/kashiore-gothic.css">
 <style>
 :root{color-scheme:light dark;
   --bg:#f3efe6;--paper:#fffdf7;--ink:#1b1b1f;--mut:#5d5a55;--line:#d9d3c5;
@@ -34,7 +35,7 @@ body{font:700 16.5px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;word-break:
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--seal);outline-offset:3px}
 .en{font-family:Inter,"Zen Kaku Gothic New",system-ui,sans-serif;word-break:normal;overflow-wrap:anywhere}
-.dela{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400}
+.dela{font-family:"KashioreGothic","Zen Kaku Gothic New",sans-serif;font-weight:900}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -53,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg)}
 .top .in{max-width:620px;margin:0 auto;padding:6px 10px;display:flex;align-items:center;gap:2px;min-height:56px}
 .top a.home{display:flex;align-items:center;min-height:44px;padding:0 8px;color:inherit;opacity:.75;text-decoration:none;font-size:14px}
-.top .ttl{flex:1;font:400 15px "Dela Gothic One",sans-serif;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .ttl{flex:1;font:900 15px "KashioreGothic",sans-serif;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border:0;background:transparent;color:inherit;font:800 15.5px Inter,sans-serif;min-height:44px;white-space:nowrap}
 .stat svg{width:24px;height:24px;flex:none}
 .stat small{font:700 10.5px "Zen Kaku Gothic New",sans-serif;opacity:.7}
@@ -74,7 +75,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .goalrow .gb{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .goalrow .gb i{display:block;height:100%;background:var(--seal)}
 .goalrow b{font:800 13.5px Inter,sans-serif;white-space:nowrap}
-.lvh{display:flex;align-items:center;gap:10px;width:100%;margin:22px 0 4px;padding:6px 2px;border:0;background:none;font:400 16px "Dela Gothic One",sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+.lvh{display:flex;align-items:center;gap:10px;width:100%;margin:22px 0 4px;padding:6px 2px;border:0;background:none;font:900 16px "KashioreGothic",sans-serif;color:var(--ink);text-align:left;cursor:pointer}
 .lvh .dot{width:12px;height:12px;border-radius:50%;background:var(--lc);flex:none}
 .lvh small{font:700 12px "Zen Kaku Gothic New",sans-serif;color:var(--mut)}
 .lvh .cnt{margin-left:auto;font:800 13px Inter,sans-serif;color:var(--mut)}
@@ -136,7 +137,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tab[aria-current=page] svg{transform:translateY(-1px)}
 
 /* 練習・辞書・記録 */
-.h2{font:400 24px "Dela Gothic One",sans-serif;margin:22px 0 4px}
+.h2{font:900 24px "KashioreGothic",sans-serif;margin:22px 0 4px}
 .lead{color:var(--mut);font-size:14.5px;margin:0 0 14px;font-weight:500}
 .card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:0 4px 0 var(--ink);margin-bottom:14px}
 .card:active:not(:disabled){transform:translateY(4px);box-shadow:none}
@@ -206,7 +207,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rkrev.flash{animation:rvflash .5s ease-out}
 @keyframes rvflash{0%{background:#fff}100%{background:#0d1210}}
 .rvin{width:min(360px,88vw);display:grid;justify-items:center;gap:14px}
-.rvlab{min-height:24px;font:400 17px "Dela Gothic One",sans-serif;letter-spacing:.08em;color:var(--led)}
+.rvlab{min-height:24px;font:900 17px "KashioreGothic",sans-serif;letter-spacing:.08em;color:var(--led)}
 .rvbars{width:100%;display:grid;gap:7px}
 .rvbars div{display:grid;grid-template-columns:44px 1fr 38px;align-items:center;gap:8px;font-size:12.5px;font-weight:800}
 .rvbars i{height:9px;border-radius:9px;background:#22302a;overflow:hidden}.rvbars i b{display:block;height:100%;width:0;transition:width .45s cubic-bezier(.2,.9,.3,1)}
@@ -220,7 +221,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes rvpulse{50%{transform:scale(1.05)}}
 @keyframes rvshake{0%{transform:translate(2px,0)}50%{transform:translate(-2px,1px)}100%{transform:translate(1px,-2px)}}
 @keyframes rvhit{0%{transform:rotate(-10deg) scale(3.2);opacity:0}60%{opacity:1}100%{transform:rotate(-10deg) scale(1)}}
-.rvtitle{min-height:34px;font:400 24px "Dela Gothic One",sans-serif;opacity:0;transform:translateY(8px);transition:all .4s}.rvtitle.on{opacity:1;transform:none}
+.rvtitle{min-height:34px;font:900 24px "KashioreGothic",sans-serif;opacity:0;transform:translateY(8px);transition:all .4s}.rvtitle.on{opacity:1;transform:none}
 .rvdemo{margin:0;font-size:12px;opacity:.55}
 @media (prefers-reduced-motion:reduce){.rvring.on,.rvring.hold{animation:none}}
 .oped{flex:1;min-height:100%;background:#0d1210;color:#eafff3;display:grid;place-items:center;overflow:hidden;position:relative;transition:opacity .5s}
@@ -229,7 +230,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opsign{font:800 12px "Zen Kaku Gothic New",sans-serif;letter-spacing:.2em;color:var(--led);border:1.5px solid #244a36;border-radius:99px;padding:5px 14px}
 .opmas{width:120px}.oped.run .opmas{animation:opbob .986s ease-in-out infinite}
 @keyframes opbob{50%{transform:translateY(-8px)}}
-.oplogo{margin:0;font:400 34px/1.2 "Dela Gothic One",sans-serif;color:#fff}
+.oplogo{margin:0;font:900 34px/1.2 "KashioreGothic",sans-serif;color:#fff}
 .opled{min-height:30px;font:800 19px Inter,sans-serif;color:var(--led);letter-spacing:.02em;text-shadow:0 0 12px rgba(87,242,160,.5);transition:opacity .4s}.opled.dim{opacity:.35}
 .opstat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;opacity:0;transform:translateY(10px);transition:all .5s}.opstat.on{opacity:1;transform:none}
 .opstat div{border:1.5px solid #244a36;border-radius:12px;padding:8px 4px}.opstat small{display:block;font-size:11px;opacity:.7}.opstat b{font:900 20px Inter,"Zen Kaku Gothic New",sans-serif}
@@ -238,7 +239,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .oped.ed{place-items:start center}
 .edtitle{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;opacity:0;transition:opacity 1s}
 .oped.title .edtitle{opacity:1}.oped.run .edtitle{opacity:0}
-.edach{display:grid;gap:2px;margin-top:8px;padding:10px 22px;border:2px solid var(--amber);border-radius:14px}.edach small{font-size:11px;letter-spacing:.25em;color:var(--amber)}.edach b{font:400 22px "Dela Gothic One",sans-serif;color:#fff}
+.edach{display:grid;gap:2px;margin-top:8px;padding:10px 22px;border:2px solid var(--amber);border-radius:14px}.edach small{font-size:11px;letter-spacing:.25em;color:var(--amber)}.edach b{font:900 22px "KashioreGothic",sans-serif;color:#fff}
 .edroll{width:min(360px,88vw);display:grid;justify-items:center;gap:6px;text-align:center;padding:100vh 0 45vh;animation:edroll 43.4s linear forwards;animation-play-state:paused}
 .edfaces{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 8px;margin-top:10px;width:100%}.edfaces i{display:block;width:64px;margin:0 auto 2px}.edfaces span{font-size:14px}
 .edrec{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:6px}.edrec div{border:1.5px solid #244a36;border-radius:12px;padding:10px 4px}.edrec b{display:block;font:900 26px Inter,sans-serif}.edrec span{font-size:12px;opacity:.75}
@@ -246,7 +247,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .oped.ed.run .edroll{animation-play-state:running}
 @keyframes edroll{to{transform:translateY(calc(-100% + 100vh))}}
 .edsec{display:grid;gap:2px;margin:26px 0 0}.edsec small{font-size:12px;letter-spacing:.2em;color:var(--led)}.edsec b{font:900 30px Inter,"Zen Kaku Gothic New",sans-serif}.edsec span{font-size:15px}
-.edbye{font:400 20px/1.7 "Dela Gothic One",sans-serif}
+.edbye{font:900 20px/1.7 "KashioreGothic",sans-serif}
 .edclose{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top));background:rgba(13,18,16,.8);border-radius:99px;padding:6px 12px;text-decoration:none;border:1px solid #2a3a33}
 @media (prefers-reduced-motion:reduce){.edroll{animation:none;padding:40px 0}.oped.ed{overflow-y:auto}}
 .rkcard{display:flex;align-items:center;gap:16px;padding:14px 16px;background:var(--paper);border:2px solid var(--ink);border-radius:14px}
@@ -323,7 +324,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .done .in{max-width:520px;margin:0 auto;padding:22px 16px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .done .mas{width:140px;animation:jump 1s ease-in-out infinite}
 @keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px) rotate(-3deg)}}
-.done h2{font:400 26px "Dela Gothic One",sans-serif;margin:10px 0 2px}
+.done h2{font:900 26px "KashioreGothic",sans-serif;margin:10px 0 2px}
 .done p{margin:0 0 6px;color:var(--mut);font-weight:500}
 .done .chart{width:100%;text-align:left}
 .bigstars{display:flex;gap:6px;justify-content:center;margin:6px 0 0}
@@ -333,7 +334,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* リズムで聞き流し */
 .rh{flex:1;overflow-y:auto}
 .rh .in{max-width:560px;margin:0 auto;padding:10px 16px 24px;display:grid;gap:14px}
-.rh h2{margin:0;font:400 22px "Dela Gothic One",sans-serif}
+.rh h2{margin:0;font:900 22px "KashioreGothic",sans-serif}
 .rh .opt2 b{display:block;font-size:14px;margin-bottom:4px}
 .rh .note{font-size:13px;color:var(--mut);font-weight:500;margin:0}
 .beat{display:flex;justify-content:center;gap:14px;padding:8px 0}
@@ -404,17 +405,17 @@ dialog{width:min(420px,calc(100vw - 28px));padding:0;border:3px solid var(--ink)
 dialog::backdrop{background:rgba(0,0,0,.55)}
 .dl{padding:20px 18px 18px;display:grid;gap:10px}
 .dl .mas{width:100px;margin:0 auto}
-.dl h2{margin:0;font:400 20px "Dela Gothic One",sans-serif}
+.dl h2{margin:0;font:900 20px "KashioreGothic",sans-serif}
 .dl p{margin:0 0 4px;color:var(--mut);font-size:14.5px;font-weight:500}
 .intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding-top:12px}
 .intro .face{width:136px}
-.intro h2{margin:6px 0 0;font:400 24px "Dela Gothic One",sans-serif}
+.intro h2{margin:6px 0 0;font:900 24px "KashioreGothic",sans-serif}
 .intro small{color:var(--mut)}
 .intro p{margin:8px 0 0;font-size:16px;font-weight:500}
 .welcome{flex:1;overflow-y:auto}
 .welcome .in{max-width:520px;margin:0 auto;padding:28px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .welcome .mas{width:150px}
-.welcome h1{font:400 26px/1.3 "Dela Gothic One",sans-serif;margin:0}
+.welcome h1{font:900 26px/1.3 "KashioreGothic",sans-serif;margin:0}
 .welcome p{margin:0;font-weight:500;color:var(--mut)}
 .welcome .sign{font-family:DotGothic16,monospace;background:var(--board);color:var(--led);padding:8px 16px;border-radius:8px;font-size:15px;letter-spacing:.1em}
 .lvres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:8px 0}
@@ -495,7 +496,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .htc.dim{opacity:.3}.htc.tgt{background:var(--hl);z-index:6;outline:4px solid var(--seal);animation:htans .5s infinite alternate}@keyframes htans{to{outline-color:transparent}}
 .htp{position:absolute;z-index:4;font:800 16px Inter,sans-serif;font-style:normal;color:var(--mond);transform:translate(-50%,-50%);animation:htp .7s forwards;pointer-events:none}
 @keyframes htp{to{transform:translate(-50%,-190%);opacity:0}}
-.htban{position:absolute;inset:0;z-index:5;display:grid;place-items:center;font:400 30px "Dela Gothic One","Zen Kaku Gothic New",sans-serif;color:#fff;background:rgba(27,27,31,.72);opacity:0;pointer-events:none}
+.htban{position:absolute;inset:0;z-index:5;display:grid;place-items:center;font:900 30px "KashioreGothic","Zen Kaku Gothic New",sans-serif;color:#fff;background:rgba(27,27,31,.72);opacity:0;pointer-events:none}
 .htban.go{animation:htban .75s}.htban.stay{opacity:1;background:rgba(27,27,31,.35);place-items:start center;padding-top:10px;font-size:22px}
 @keyframes htban{0%{opacity:0;letter-spacing:.6em}20%,70%{opacity:1;letter-spacing:.08em}100%{opacity:0}}
 .htres{display:flex;align-items:center;gap:14px;margin:2px 0 10px}.htres b{font:800 46px/1 Inter,sans-serif}.htres b i{font-style:normal}.htres b small{font:900 16px "Zen Kaku Gothic New",sans-serif}
@@ -2276,7 +2277,7 @@ function mrScene(now, dt){
   x.textAlign = 'center'; x.textBaseline = 'middle';
   if(fx.cd){ x.font = '800 '+Math.round(H * 0.34)+'px Inter,sans-serif'; x.lineWidth = 6; x.strokeStyle = 'rgba(27,27,31,.55)'; x.strokeText(fx.cd, W / 2, H * 0.3); x.fillStyle = '#fff'; x.fillText(fx.cd, W / 2, H * 0.3); }
   if(fx.banner){ var bt = (now - fx.banner.t0) / 1000, dur = 1.5; if(bt > dur && !fx.banner.hold) fx.banner = null; else { var sc = bt < 0.18 ? 0.6 + bt / 0.18 * 0.5 : bt < 0.3 ? 1.1 - (bt - 0.18) / 0.12 * 0.1 : 1, al = fx.banner.hold ? 1 : cl((dur - bt) / 0.35);
-      x.save(); x.globalAlpha = al; x.translate(W / 2, H * 0.3); x.scale(sc, sc); x.fillStyle = 'rgba(10,10,20,.5)'; x.fillRect(-W, -19, W * 2, 38); x.font = '400 22px "Dela Gothic One","Zen Kaku Gothic New",sans-serif'; x.fillStyle = fx.banner.col; x.fillText(fx.banner.txt, 0, 1); x.restore(); } }
+      x.save(); x.globalAlpha = al; x.translate(W / 2, H * 0.3); x.scale(sc, sc); x.fillStyle = 'rgba(10,10,20,.5)'; x.fillRect(-W, -19, W * 2, 38); x.font = '900 22px "KashioreGothic","Zen Kaku Gothic New",sans-serif'; x.fillStyle = fx.banner.col; x.fillText(fx.banner.txt, 0, 1); x.restore(); } }
 }
 function mrFlame(x, fx0, fy0, inten, blue, rw){
   var L = (12 + inten * 44) * (0.82 + Math.random() * 0.36), w = rw * (0.2 + inten * 0.08);
@@ -3022,7 +3023,7 @@ function rhItem(target){
   });
 }
 function rhythmView(){
-  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-rhx="1" aria-label="やめる">×</button><span style="flex:1;font:400 16px \'Dela Gothic One\',sans-serif">リズムで聞き流し<small style="display:block;font:700 12px \'Zen Kaku Gothic New\',sans-serif;color:var(--mut)">♪ '+esc(curTrack().name)+'</small></span><span class="hr"><span>BPM</span><b>'+BPM+'</b></span></div>'
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-rhx="1" aria-label="やめる">×</button><span style="flex:1;font:900 16px \'KashioreGothic\',sans-serif">リズムで聞き流し<small style="display:block;font:700 12px \'Zen Kaku Gothic New\',sans-serif;color:var(--mut)">♪ '+esc(curTrack().name)+'</small></span><span class="hr"><span>BPM</span><b>'+BPM+'</b></span></div>'
     + '<div class="rh"><div class="in"><div class="beat" id="beat"><i></i><i></i><i></i><i></i></div>'
     + '<div class="now" id="now"></div>'
     + '<div class="ctl"><button type="button" data-rhc="prev" aria-label="前へ"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>'

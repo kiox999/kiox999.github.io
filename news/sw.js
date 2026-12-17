@@ -1,5 +1,5 @@
 /* けさの医療ニュース：オフライン用。SHELL を変えたら版を上げる */
-var V = 'news-v2';
+var V = 'news-v3';
 var SHELL = ['./', 'index.html', 'art.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', '/common/koubou.js'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
@@ -20,7 +20,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var u = new URL(req.url);
   /* フォントは一度取ったら使い回す */
-  if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
+  if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com' || (u.origin === location.origin && u.pathname.indexOf('/common/fonts/') === 0)) {
     e.respondWith(caches.open('news-font').then(function (c) {
       return c.match(req).then(function (hit) {
         var net = fetch(req).then(function (r) { if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()); return r; }).catch(function () { return hit; });
