@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>きょうの講義｜研修医・専攻医向けの毎日の医学講義（無料）｜カシオレ工房</title>
-<meta name="description" content="内科・救急・外科・小児科と、日替わりでもう1科。研修医・専攻医向けの短い医学講義を毎日公開。読むことも、聞くことも、PDFで持ち歩くこともできます。無料・登録不要。">
+<meta name="description" content="研修医・専攻医のための、毎日の医学講義と症例問題。内科・救急・外科・小児科ほか。無料・登録不要。">
 <link rel="canonical" href="https://kiox999.github.io/kogi/">
 <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="カシオレ工房">
 <meta property="og:title" content="きょうの講義 ─ 毎日の医学講義">
-<meta property="og:description" content="内科・救急・外科・小児科と、日替わりでもう1科。読む・聞く・PDFで。無料・登録不要。">
+<meta property="og:description" content="研修医・専攻医のための、毎日の医学講義と症例問題。無料・登録不要。">
 <meta property="og:image" content="https://kiox999.github.io/kogi/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,90 +20,148 @@
 <link rel="stylesheet" href="/common/kashiore-gothic.css">
 <link rel="stylesheet" href="kogi.css">
 <style>
-/* VOICE: 朝の医局の掲示板。毎日貼り替わる講義の時間割
-   IDEA: 科ごとの色札が並ぶ「本日の講義」掲示
-   PICTURE: 今日の5本の色札そのもの
-   COLOUR and TYPE: 白地に墨、科ごとの色（内科 青・救急 朱・外科 緑・小児科 橙・ほか 紫）、KashioreGothic 極太 + Zen Kaku Gothic New
-   LAYOUT: 題字 → 今日の5本 → 科で絞る → これまでの講義 */
-.wrap{max-width:1080px}
-.hero{padding:30px 0 6px}
-.hero h1{font:900 clamp(34px,6vw,52px)/1.1 "KashioreGothic",sans-serif}
-.hero p{margin:10px 0 0;color:var(--mut);max-width:40em}
-.today{margin:24px 0 0}
-.today h2,.past h2{font:700 18px "Zen Kaku Gothic New",sans-serif;display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
-.today h2 small,.past h2 small{font-weight:500;color:var(--mut);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.card{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:18px;background:var(--tint);border:2px solid var(--acc);color:var(--ink);text-decoration:none;transition:transform .15s}
-.card:hover{transform:translateY(-2px)}
-.card .kchip{align-self:flex-start;font-size:13px}
-.card h3{font-size:20px;line-height:1.35}
-.card p{margin:0;font-size:15px;color:var(--mut);line-height:1.6}
-.card .foot{margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mut)}
-.card .foot b{margin-left:auto;color:var(--acc)}
-.empty{padding:24px;border:2px dashed var(--line);border-radius:18px;color:var(--mut)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 14px}
-.tabs button{min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+/* VOICE: 医局の時間割。毎朝貼り替わる、その日の講義
+   IDEA: 1限〜5限＋夕方の症例、という一日の時間割
+   LAYOUT: 日付の題字 → 今日の時間割 → 夕方の症例 → 講義をさがす（検索＋科）→ 一覧 */
+.wrap{max-width:980px}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 0 18px;border-bottom:3px solid var(--ink)}
+.mast h1{font:900 clamp(34px,6vw,54px)/1.05 "KashioreGothic",sans-serif}
+.mast p{margin:10px 0 0;color:var(--mut)}
+.day{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums;line-height:1}
+.day b{font:900 clamp(40px,7vw,64px)/1 "KashioreGothic",sans-serif;letter-spacing:-.02em}
+.day span{font-weight:700;color:var(--mut);font-size:18px}
+.day i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;align-self:center}
+h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-spacing:.08em;margin:30px 0 10px}
+.tt{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tt li{border-bottom:1px solid var(--line)}
+.tt a,.tt .wait{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:16px 6px;color:var(--ink);text-decoration:none;border-radius:12px;transition:background .15s}
+.tt a:hover{background:var(--tint)}
+.per{display:grid;justify-items:center;gap:6px;align-self:start;padding-top:2px}
+.per b{font:900 26px/1 "KashioreGothic",sans-serif;color:var(--acc)}
+.per small{font-size:11px;font-weight:700;color:var(--mut)}
+.tt .kchip{font-size:12px;padding:1px 10px}
+.tt h3{font-size:clamp(18px,2.4vw,21px);line-height:1.4;margin:6px 0 4px}
+.tt p{margin:0;font-size:15px;color:var(--mut);line-height:1.6}
+.tt .go{display:grid;justify-items:end;gap:4px;font-size:13px;color:var(--mut);white-space:nowrap}
+.tt .go b{color:var(--acc);font-size:15px}
+.tt .wait{opacity:.5}
+.tt .wait h3{font-size:16px;color:var(--mut)}
+@media(max-width:620px){.tt a,.tt .wait{grid-template-columns:3em minmax(0,1fr)}.tt .go{grid-column:2;justify-items:start;grid-auto-flow:column;gap:12px}}
+.ev{margin:0}
+.ev a{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:18px 16px 18px 6px;border-radius:18px;background:#1d2130;color:#f1f1f4;text-decoration:none}
+.ev a:hover{background:#262b3d}
+.ev .per b{color:#ffb35c}.ev .per small{color:#a9adbd}
+.ev .tag{font-size:12px;font-weight:700;color:#ffb35c}
+.ev h3{font-size:clamp(18px,2.4vw,21px);margin:4px 0}
+.ev p{margin:0;font-size:15px;color:#bfc2cf}
+.ev .go{color:#bfc2cf;font-size:13px;display:grid;justify-items:end;gap:4px;white-space:nowrap}.ev .go b{color:#ffb35c;font-size:15px}
+@media(max-width:620px){.ev a{grid-template-columns:3em minmax(0,1fr)}.ev .go{grid-column:2;justify-items:start;grid-auto-flow:column;gap:12px}}
+.find{display:grid;gap:12px;margin:0 0 6px}
+.q{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:52px;border-radius:999px;border:2px solid var(--line);background:var(--bg)}
+.q:focus-within{border-color:var(--ink)}
+.q svg{flex:none;width:20px;height:20px;color:var(--mut)}
+.q input{flex:1;border:0;background:transparent;color:var(--ink);font:500 17px "Zen Kaku Gothic New",sans-serif;outline:none;min-width:0}
+.q button{border:0;background:var(--panel);color:var(--mut);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:38px;padding:2px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs button[data-k=case][aria-pressed=true]{background:#1d2130;border-color:#1d2130}
+.cnt{font-size:14px;color:var(--mut);margin:14px 0 4px}
 .list{list-style:none;margin:0;padding:0}
 .list li{border-bottom:1px solid var(--line)}
-.list a{display:grid;grid-template-columns:7.5em 6.5em minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 4px;color:var(--ink);text-decoration:none}
+.list a{display:grid;grid-template-columns:6.2em 5.6em minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px 4px;color:var(--ink);text-decoration:none}
 .list a:hover{background:var(--panel)}
 .list time{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
 .list .kchip{justify-self:start;font-size:12px;padding:1px 10px}
-.list span.t{font-weight:700}
-.list span.m{font-size:13px;color:var(--mut);white-space:nowrap}
-@media(max-width:600px){.list a{grid-template-columns:auto minmax(0,1fr)}.list span.t{grid-column:1/-1}.list span.m{display:none}}
+.list .kchip.cs{background:light-dark(#1d2130,#3a4058)}
+.list .t{font-weight:700}
+.list .s{grid-column:3;font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.list mark{background:light-dark(#ffe58a,#6b5a12);color:inherit;border-radius:3px;padding:0 1px}
+@media(max-width:620px){.list a{grid-template-columns:auto minmax(0,1fr)}.list .t,.list .s{grid-column:1/-1}}
+.none{padding:22px 4px;color:var(--mut)}
 .more{margin:14px 0 0;min-height:44px;padding:4px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
-.case{margin:30px 0 0}
-.case h2{font:700 18px "Zen Kaku Gothic New",sans-serif;display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
-.case h2 small{font-weight:500;font-size:14px}
-.case .card{max-width:640px}
-.how{margin:34px 0 60px;padding:16px 18px;border-radius:14px;background:var(--panel);font-size:14px;color:var(--mut)}
+.how{margin:40px 0 60px;padding:14px 18px;border-radius:14px;background:var(--panel);font-size:13px;color:var(--mut)}
 </style>
 </head>
 <body>
 <header class="kbar"><div class="wrap"><a class="kback" href="/">← カシオレ工房</a><b>きょうの講義</b></div></header>
 <main class="wrap">
-  <section class="hero">
-    <h1>きょうの講義</h1>
-    <p>研修医・専攻医向けの短い講義と、夕方の症例を毎日公開しています。</p>
+  <section class="mast">
+    <div><h1>きょうの講義</h1><p>研修医・専攻医のための、毎日の講義です。</p></div>
+    <div class="day" id="day"></div>
   </section>
-  <section class="today"><h2 id="todayH">今日の講義</h2><div class="grid" id="todayGrid"><div class="empty">読み込み中…</div></div></section>
-  <section class="case" id="caseBox" hidden><h2>夕方の症例<small><a href="shorei/">これまでの症例 →</a></small></h2><div id="caseCard"></div></section>
-  <section class="past">
+
+  <h2 class="sec" id="ttH">今日の時間割</h2>
+  <ul class="tt" id="tt"><li class="none">読み込み中…</li></ul>
+  <h2 class="sec" id="evH" hidden>夕方</h2>
+  <div class="ev" id="ev"></div>
+
+  <h2 class="sec">講義をさがす</h2>
+  <div class="find">
+    <label class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="text" placeholder="病名・薬・キーワード" autocomplete="off" enterkeyhint="search"><button id="qx" type="button" aria-label="消す" hidden>×</button></label>
     <div class="tabs" id="tabs" role="group" aria-label="科で絞る"></div>
-    <h2>これまでの講義<small id="cnt"></small></h2>
-    <ul class="list" id="list"></ul>
-    <button class="more" id="more" type="button" hidden>もっと見る</button>
-  </section>
-  <p class="how">講義は AI（Claude）が作成し、自動で公開している学習用の資料です。カシオレ工房の医師が毎回の内容を確かめているわけではありません。診療に使うときは、必ず最新のガイドラインや添付文書で確かめてください。</p>
+  </div>
+  <p class="cnt" id="cnt"></p>
+  <ul class="list" id="list"></ul>
+  <button class="more" id="more" type="button" hidden>もっと見る</button>
+
+  <p class="how">講義と症例は AI（Claude）が作成し、自動で公開しています。カシオレ工房の医師が毎回の内容を確かめているわけではありません。診療に使うときは、必ず最新のガイドラインや添付文書で確かめてください。</p>
 </main>
 <script>
 {
-const DEPTS=[['all','すべて'],['naika','内科'],['kyukyu','救急'],['geka','外科'],['shoni','小児科'],['other','ほかの科']];
+const PER=[['naika','内科'],['kyukyu','救急'],['geka','外科'],['shoni','小児科'],['other','ほかの科']];
 const ORDER={naika:0,kyukyu:1,geka:2,shoni:3,other:4};
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const jp=d=>{const [y,m,dd]=d.split('-').map(Number);return `${m}月${dd}日`};
-let items=[],cur='all',shown=30;
+const TABS=[['all','すべて'],...PER,['case','症例']];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W='日月火水木金土';
+const jst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const md=d=>{const [y,m,dd]=d.split('-').map(Number);return {m,d:dd,w:W[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]}};
+let L=[],C=[],cur='all',q='',shown=30,done={};
 try{cur=sessionStorage.getItem('kogi-tab')||'all'}catch(e){}
-function card(x){return `<a class="card" data-dept="${esc(x.dept)}" href="${esc(x.url)}"><span class="kchip">${esc(x.deptName)}</span><h3>${esc(x.title)}</h3><p>${esc(x.summary||'')}</p><div class="foot"><span>読む目安 ${esc(x.mins||5)}分</span>${x.pdf?'<span>PDFあり</span>':''}<b>読む →</b></div></a>`}
-function render(){
+try{done=JSON.parse(localStorage.getItem('shorei-done')||'{}')}catch(e){}
+const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+function hl(text,terms){let h=esc(text);if(!terms.length)return h;for(const t of terms){if(!t)continue;const re=new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(re,m=>`<mark>${m}</mark>`)}return h}
+function today(){
+  const latest=L.length?L[0].date:null, d=latest||jst(), x=md(d);
+  document.getElementById('day').innerHTML=`<b>${x.m}.${String(x.d).padStart(2,'0')}</b><i>${x.w}</i>`;
+  document.getElementById('ttH').textContent=latest===jst()||!latest?'今日の時間割':`${x.m}月${x.d}日の時間割`;
+  const by={};L.filter(it=>it.date===latest).forEach(it=>by[it.dept]=it);
+  const live=latest===jst();
+  document.getElementById('tt').innerHTML=!latest?'<li class="none">最初の講義は、まもなく出ます。</li>':PER.map(([k,n],i)=>{
+    const it=by[k];
+    if(!it)return live?`<li data-dept="${k}"><div class="wait"><div class="per"><b>${i+1}</b><small>限</small></div><div><span class="kchip">${n}</span><h3>準備中</h3></div></div></li>`:'';
+    return `<li data-dept="${esc(k)}"><a href="${esc(it.url)}"><div class="per"><b>${i+1}</b><small>限</small></div><div><span class="kchip">${esc(it.deptName)}</span><h3>${esc(it.title)}</h3><p>${esc(it.summary)}</p></div><div class="go"><b>読む →</b><span>${esc(it.mins||5)}分${it.pdf?'・PDF':''}</span></div></a></li>`;
+  }).join('');
+  const c=C[0];
+  if(c){const r=done[c.date];document.getElementById('evH').hidden=false;
+    document.getElementById('ev').innerHTML=`<a href="shorei/${esc(c.url)}"><div class="per"><b>17</b><small>時</small></div><div><span class="tag">夕方の症例・${esc(c.area)}</span><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div><div class="go"><b>${r?'✓ '+esc(r):'解く →'}</b><span>設問${esc(c.qs)}つ</span></div></a>`}
+}
+function all(){return [...L.map(it=>({...it,kind:'l',href:it.url})),...C.map(it=>({...it,kind:'c',dept:it.dept,deptName:it.area,href:'shorei/'+it.url}))]}
+function list(){
   const tabs=document.getElementById('tabs');
-  tabs.innerHTML=DEPTS.map(([k,n])=>`<button type="button" data-k="${k}" data-dept="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
-  const latest=items.length?items[0].date:null;
-  const today=latest?items.filter(x=>x.date===latest).sort((a,b)=>(ORDER[a.dept]??9)-(ORDER[b.dept]??9)):[];
-  document.getElementById('todayH').innerHTML=latest?`${jp(latest)}の講義 <small>${today.length}本</small>`:'今日の講義';
-  document.getElementById('todayGrid').innerHTML=today.length?today.map(card).join(''):'<div class="empty">最初の講義は、まもなく出ます。</div>';
-  const pool=items.filter(x=>cur==='all'||x.dept===cur);
-  document.getElementById('cnt').textContent=pool.length?`${pool.length}本`:'';
-  document.getElementById('list').innerHTML=pool.slice(0,shown).map(x=>`<li><a href="${esc(x.url)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip">${esc(x.deptName)}</span><span class="t">${esc(x.title)}</span><span class="m">${esc(x.mins||5)}分</span></a></li>`).join('')||'<li class="empty" style="border:0">まだありません。</li>';
+  tabs.innerHTML=TABS.map(([k,n])=>`<button type="button" data-k="${k}" data-dept="${k==='case'?'':k}" aria-pressed="${k===cur}">${n}</button>`).join('');
+  const terms=norm(q).split(/\s+/).filter(Boolean);
+  let pool=all().filter(x=>cur==='all'||(cur==='case'?x.kind==='c':x.kind==='l'&&x.dept===cur));
+  if(terms.length)pool=pool.filter(x=>{const hay=norm([x.title,x.summary,x.deptName,x.date].join(' '));return terms.every(t=>hay.includes(t))});
+  pool.sort((a,b)=>b.date.localeCompare(a.date)||(a.kind===b.kind?(ORDER[a.dept]??9)-(ORDER[b.dept]??9):a.kind==='l'?-1:1));
+  const raw=q.trim().split(/\s+/).filter(Boolean);
+  document.getElementById('cnt').textContent=terms.length?`「${q.trim()}」${pool.length}件`:`${pool.length}件`;
+  document.getElementById('list').innerHTML=pool.slice(0,shown).map(x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}</a></li>`).join('')||'<li class="none">見つかりませんでした。</li>';
   document.getElementById('more').hidden=pool.length<=shown;
 }
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;shown=30;try{sessionStorage.setItem('kogi-tab',cur)}catch(err){}render()});
-document.getElementById('more').addEventListener('click',()=>{shown+=30;render()});
-fetch('shorei/data/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const it=(d.items||[]).slice().sort((a,b)=>b.date.localeCompare(a.date))[0];if(!it)return;let r=null;try{r=JSON.parse(localStorage.getItem('shorei-done')||'{}')[it.date]}catch(e){}
-  document.getElementById('caseCard').innerHTML=`<a class="card" data-dept="${esc(it.dept)}" href="shorei/${esc(it.url)}"><span class="kchip">${esc(it.area)}</span><h3>${esc(it.title)}</h3><p>${esc(it.summary||'')}</p><div class="foot"><span>${jp(it.date)}・設問${esc(it.qs)}つ</span><b>${r?'✓ '+esc(r):'解く →'}</b></div></a>`;document.getElementById('caseBox').hidden=false}).catch(()=>{});
-fetch('data/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{items=(d.items||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)||(ORDER[a.dept]??9)-(ORDER[b.dept]??9));render()}).catch(()=>{document.getElementById('todayGrid').innerHTML='<div class="empty">読み込めませんでした。再読み込みしてください。</div>'});
+const qi=document.getElementById('q'),qx=document.getElementById('qx');
+let tm;qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{q=qi.value;qx.hidden=!q;shown=30;list()},120)});
+qx.onclick=()=>{qi.value='';q='';qx.hidden=true;list();qi.focus()};
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;shown=30;try{sessionStorage.setItem('kogi-tab',cur)}catch(err){}list()});
+document.getElementById('more').addEventListener('click',()=>{shown+=30;list()});
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.json()).then(d=>d.items||[]).catch(()=>[]);
+Promise.all([get('data/index.json'),get('shorei/data/index.json')]).then(([a,b])=>{
+  L=a.sort((x,y)=>y.date.localeCompare(x.date)||(ORDER[x.dept]??9)-(ORDER[y.dept]??9));
+  C=b.sort((x,y)=>y.date.localeCompare(x.date));
+  const p=new URLSearchParams(location.search).get('q');if(p){qi.value=p;q=p;qx.hidden=false}
+  today();list();
+});
 }
 </script>
 </body>
