@@ -2910,7 +2910,7 @@ function trDraw(now, dt){
   if(TR.parts.length){ var cx = W / 2, cy = H * 0.8;
     TR.parts = TR.parts.filter(function(p){ p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; if(p.age > p.life) return false; x.globalAlpha = 1 - p.age / p.life; x.fillStyle = p.c; x.fillRect(cx + p.x, cy + p.y, 7, 5); return true; }); x.globalAlpha = 1; }
   x.restore();
-  /* 手前：自分が乗っているトロッコのへりと、つかまっている両手 */
+  /* 手前：自分が乗っているトロッコのへり */
   x.save(); var fy = H * 0.86 + bob * 0.6 + (tc ? tc * tc * H * 1.2 : 0);
   x.translate(W / 2, fy); x.rotate(-roll * 0.6 + (tc ? -dir * tc * 0.8 : 0));
   var fw = W * 0.62;
@@ -2919,10 +2919,6 @@ function trDraw(now, dt){
   x.strokeStyle = 'rgba(40,24,10,.45)'; x.lineWidth = 2; for(i = 1; i < 3; i++){ x.beginPath(); x.moveTo(-fw * 1.05, H * 0.1 * i); x.lineTo(fw * 1.05, H * 0.1 * i); x.stroke(); }
   x.fillStyle = '#5b6069'; x.fillRect(-fw - 4, -7, fw * 2 + 8, 11); x.fillStyle = '#9aa0a8'; x.fillRect(-fw - 4, -7, fw * 2 + 8, 3);
   x.fillStyle = '#c9c2b4'; [-0.8, -0.3, 0.3, 0.8].forEach(function(r){ x.beginPath(); x.arc(fw * r, H * 0.05, 3, 0, 7); x.fill(); });
-  [-1, 1].forEach(function(sd){ var hx = sd * fw * 0.62, hy = -4;
-    x.fillStyle = '#ffffff'; x.strokeStyle = '#2b2b2b'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(hx - sd * W * 0.02, hy + 6); x.lineTo(hx + sd * W * 0.3, H * 0.2); x.lineTo(hx + sd * W * 0.42, H * 0.2); x.lineTo(hx + sd * W * 0.1, hy - 4); x.closePath(); x.fill(); x.stroke();
-    x.fillStyle = '#f3c9a6'; x.beginPath(); x.ellipse(hx, hy, W * 0.07, W * 0.045, sd * 0.25, 0, 7); x.fill(); x.stroke();
-    x.strokeStyle = 'rgba(120,70,40,.6)'; x.lineWidth = 1.5; for(var f = -1; f <= 1; f++){ x.beginPath(); x.moveTo(hx + f * W * 0.022, hy - W * 0.03); x.lineTo(hx + f * W * 0.022, hy + W * 0.005); x.stroke(); } });
   x.restore();
   if(tc > 0.6){ x.fillStyle = 'rgba(10,8,8,'+Math.min(0.85, (tc - 0.6) * 0.8)+')'; x.fillRect(0, 0, W, H); }
 }
