@@ -541,7 +541,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .kcw.talk{opacity:1;transform:scale(1.08)}.kcw.talk .kcf{animation:kctalk .35s ease-in-out infinite alternate}
 @keyframes kctalk{to{transform:translateY(-3px)}}
 .kcf{width:58px}.kcbub{flex:1;text-align:center;font:800 18px Inter,sans-serif;color:var(--seal);opacity:0;transition:opacity .15s}.kcbub.on{opacity:1}
-.kcst{text-align:center;font-size:13px;font-weight:800;color:var(--mut);min-height:22px;margin:2px 0 6px}
+.kcst{text-align:center;font-size:13px;font-weight:800;color:var(--mut);min-height:32px;display:flex;align-items:center;justify-content:center;margin:2px 0 6px}
+.kccd{display:inline-block;color:var(--ink);font-size:14px;padding:2px 14px;border-radius:99px;background:var(--line)}.kccd b{font:900 24px/1 Inter,sans-serif;vertical-align:-2px;margin:0 2px}
+.kcst.low .kccd{background:var(--seal);color:#fff}.kcst.beat .kccd{animation:kcbeat .35s}@keyframes kcbeat{30%{transform:scale(1.18)}}
 .kcok{color:var(--mond);font-size:16px}.kcng{color:var(--seal);font-size:15px}
 .kcchart{border:2px solid var(--ink);border-radius:12px;background:var(--paper);padding:4px 10px 6px;box-shadow:0 4px 0 var(--ink);transition:background .2s}
 .kcchart.okk{background:var(--monbg)}.kcchart.ngk{border-color:var(--seal)}
@@ -2549,7 +2551,7 @@ function kcCase(n){
   });
   return {t:t, f:shown, bad:bad, lines:L};
 }
-if(/[?&]kcdebug=1/.test(location.search)){ window.__KC = function(){ return KC; }; window.__TR = function(){ return TR; }; }   /* 確認用 */
+if(/[?&]kcdebug=1/.test(location.search)){ window.__KC = function(){ return KC; }; window.__TR = function(){ return TR; }; window.__KCend = function(){ kcTalkEnd(); }; }   /* 確認用 */
 function kcIntro(){
   closeSheet(); L = null; kcStop();
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
@@ -2605,17 +2607,18 @@ function kcTalkEnd(){
   var tok = KC.tok;
   (function tick(){ if(!KC || KC.done) return; var left = (KC.end - performance.now()) / 1000, bar = $('kctm');
     if(bar){ bar.style.width = Math.max(0, left / KC_SEC * 100)+'%'; bar.style.opacity = ''; bar.classList.toggle('low', left < 6); }
-    var s = $('kcsec'); if(s) s.textContent = Math.max(0, Math.ceil(left));
+    var n = Math.max(0, Math.ceil(left)), s = $('kcsec'); if(s) s.textContent = n;
+    var st = $('kcst'); if(st){ if(!st.querySelector('.kccd')) st.innerHTML = kcCdHtml(); var cd = $('kccd'); if(cd && cd.textContent != n){ cd.textContent = n; st.classList.toggle('low', n <= 5); if(n <= 5 && n > 0){ st.classList.remove('beat'); void st.offsetWidth; st.classList.add('beat'); tone([[n <= 3 ? 990 : 880, 0, 0.07, 'square', 0.05]]); } } }
     if(left <= 0){ kcSubmit(true); return; } requestAnimationFrame(tick); })();
-  var st = $('kcst'); if(st) st.textContent = '提出まで';
 }
+function kcCdHtml(){ var n = Math.max(0, Math.ceil((KC.end - performance.now()) / 1000)); return '<span class="kccd">提出まで <b id="kccd">'+n+'</b> 秒</span>'; }
 function kcWho(r){ ['D','P'].forEach(function(k){ var e = $('kcw'+k); if(e) e.classList.toggle('talk', r === k); }); }
 function kcPB(){ var b = $('kcpd'); if(b){ b.textContent = 'Pardon? ×'+KC.pardon; b.disabled = KC.pardon <= 0 || KC.busy || KC.done; } }
 function kcDraw(){
   var c = KC.c;
-  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-kcx="1" aria-label="やめる">×</button><span class="kcn">'+(KC.n + 1)+'人目</span><div class="mrbar"><i id="kctm" style="width:'+(KC.end ? Math.max(0, (KC.end - performance.now()) / (KC_SEC * 10)) : 100)+'%'+(KC.end ? '' : ';opacity:.25')+'"></i></div><b class="kcsec" id="kcsec">'+(KC.end ? Math.max(0, Math.ceil((KC.end - performance.now()) / 1000)) : '─')+'</b></div>'
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-kcx="1" aria-label="やめる">×</button><span class="kcn">'+(KC.n + 1)+'人目</span><div class="mrbar"><i id="kctm" style="width:'+(KC.end ? Math.max(0, (KC.end - performance.now()) / (KC_SEC * 10)) : 100)+'%'+(KC.end ? '' : ';opacity:.25')+'"></i></div></div>'
     + '<div class="kc"><div class="kcroom"><div class="kcw" id="kcwD"><div class="kcf">'+face(0, 'hi')+'</div><small>医師</small></div><div class="kcbub" id="kcbub"></div><div class="kcw" id="kcwP"><div class="kcf">'+face(1 + KC.n % 8, 'oh')+'</div><small>患者さん</small></div></div>'
-    + '<div class="kcst" id="kcst">'+(KC.end ? '提出まで' : '会話を聞きながら、カルテを確認')+'</div>'
+    + '<div class="kcst'+(KC.end && KC.end - performance.now() <= 5000 ? ' low' : '')+'" id="kcst">'+(KC.end ? kcCdHtml() : '会話を聞きながら、カルテを確認')+'</div>'
     + '<div class="kcchart"><div class="kchd"><b>Medical record / Prescription</b><span>No. '+(1000 + KC.n * 7)+'</span></div>'
     + c.f.map(function(f, i){ var cur = KC.edit[i] != null ? KC.edit[i] : (f.wrong != null ? f.wrong : f.v), ed = KC.edit[i] != null;
         return '<div class="kcr'+(f.k === 'drug' ? ' rx' : '')+'"><span>'+esc(f.l)+'</span>'+(KC.open === i
