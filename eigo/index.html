@@ -566,6 +566,9 @@ button.kcv:active{background:var(--hl)}.kcv.ed{color:var(--seal)}.kcv s{display:
 .trq{position:relative;margin:6px 0 8px;padding:8px 44px 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);text-align:center;display:grid;gap:1px;box-shadow:0 3px 0 var(--ink)}
 .trq small{font-size:12px;color:var(--mut);font-weight:800}.trq b{font-size:24px;line-height:1.3;min-height:31px}.trq b.en{font-family:Inter,sans-serif;font-weight:800}
 .trear[hidden]{display:none}.trear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:var(--hl);display:grid;place-items:center;padding:0}.trear svg{width:18px;height:18px}
+.trcnt{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:6px;padding:3px 14px;border-radius:99px;background:rgba(20,20,28,.62);color:#fff;font-size:12px;font-weight:800;overflow:hidden;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.trcnt.on{opacity:1}.trcnt i{position:absolute;left:0;top:0;bottom:0;height:auto;display:block;border:0;border-radius:0;margin:0;box-shadow:none;background:rgba(255,255,255,.22)}.trcnt span,.trcnt b{position:relative}.trcnt b{font:900 22px/1 Inter,sans-serif;min-width:14px;text-align:center}
+.trcnt.low{background:rgba(214,58,36,.9)}.trcnt.beat b{animation:kcbeat .3s}
 .trsky{position:relative;flex:1;min-height:200px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#9cc77e}
 .trsky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .trban{position:absolute;left:0;right:0;top:22%;text-align:center;font:400 28px "Dela Gothic One","Zen Kaku Gothic New",sans-serif;text-shadow:0 2px 0 #000,0 0 10px rgba(0,0,0,.5);opacity:0;pointer-events:none}
@@ -2725,10 +2728,10 @@ function trMix(a, b, k){ var A = trHex(a), B = trHex(b); return 'rgb('+A.map(fun
 function trStart(){
   trStop();
   TR = {th:0, thFrom:0, thT:0, stars:Array.from({length:70}, function(){ return [Math.random(), Math.random() * 0.95, Math.random()]; }), n:0, used:{}, v:TR_V0, camZ:-4, cz:0, camX:0, raf:0, last:performance.now(), run:false, mode:'go', tCrash:0, hist:[], shake:0, clack:0, beep:0, parts:[]};
-  TR.seg = {bx:0, z0:-60, zf:TR_L * 0.75, q:trQuiz(0)};
+  TR.seg = {bx:0, z0:-60, zf:TR_L * 0.75, cz0:0, q:trQuiz(0)};
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-trx="1" aria-label="やめる">×</button><span class="trn" id="trN">0 駅</span><span style="flex:1"></span><span class="trsp" id="trV"></span></div>'
     + '<div class="tr"><div class="trq"><small id="trL"></small><b id="trQ"></b><button class="trear" type="button" data-trsay="1" id="trEar" hidden>'+I.spk+'</button></div>'
-    + '<div class="trsky"><canvas id="trCv"></canvas><div class="trban" id="trB"></div></div>'
+    + '<div class="trsky"><canvas id="trCv"></canvas><div class="trcnt" id="trCd"><i id="trCdI"></i><span>分かれ道まで</span><b id="trCdN"></b></div><div class="trban" id="trB"></div></div>'
     + '<div class="trinfo" id="trInfo"><p class="tip">標識をタップして、正しい線路へ</p></div></div>';
   wakeOn(); tbStart(); trShowQ(); TR.run = true;
   TR.raf = requestAnimationFrame(trFrame);
@@ -2768,10 +2771,12 @@ function trFrame(now){
     if(TR.mode === 'go' && TR.cz >= s.zf + TR_S){
       TR.hist.push({bx:s.bx, off:q.offs[q.sel], zf:s.zf}); if(TR.hist.length > 2) TR.hist.shift();
       TR.v = Math.min(27, TR_V0 * Math.pow(1.045, TR.n));
-      TR.seg = {bx:s.bx + q.offs[q.sel] * TR_W, z0:s.zf + TR_S, zf:s.zf + TR_S + TR_L, q:trQuiz(TR.n)};
+      TR.seg = {bx:s.bx + q.offs[q.sel] * TR_W, z0:s.zf + TR_S, zf:s.zf + TR_S + TR_L, cz0:TR.cz, q:trQuiz(TR.n)};
       trShowQ();
     }
-  } else if(TR.mode === 'doom'){
+  }
+  trCd();
+  if(TR.mode === 'doom'){
     /* 線路が切れた先はがけ。そのまま飛び出して落ちる */
     var stopZ = TR.endZ - 0.6;
     TR.cz = Math.min(stopZ, TR.cz + TR.v * dt);
@@ -2789,6 +2794,14 @@ function trFrame(now){
   trDraw(now, dt);
   if(TR.mode === 'crash' && now - TR.tCrash > 3300){ trEnd(); return; }
   TR.raf = requestAnimationFrame(trFrame);
+}
+/* 分かれ道までの秒読み（残り2秒から赤） */
+function trCd(){
+  var el = $('trCd'); if(!el) return; var s = TR.seg, on = TR.mode === 'go' && TR.cz < s.zf;
+  el.classList.toggle('on', on); if(!on) return;
+  var left = Math.max(0, (s.zf - TR.cz) / TR.v), n = Math.ceil(left), fr = Math.max(0, Math.min(1, (s.zf - TR.cz) / (s.zf - s.cz0)));
+  $('trCdI').style.width = (fr * 100)+'%';
+  var nb = $('trCdN'); if(nb.textContent != n){ nb.textContent = n; el.classList.toggle('low', n <= 2); el.classList.remove('beat'); void el.offsetWidth; el.classList.add('beat'); }
 }
 function trBan(t, col){ var b = $('trB'); if(!b) return; b.textContent = t; b.style.color = col || '#fff'; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
 /* 下に、通った分かれ道の単語と意味を出していく */
