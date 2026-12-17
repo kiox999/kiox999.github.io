@@ -568,16 +568,24 @@ button.kcv:active{background:var(--hl)}.kcv.ed{color:var(--seal)}.kcv s{display:
 .trsky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .trban{position:absolute;left:0;right:0;top:22%;text-align:center;font:400 28px "Dela Gothic One","Zen Kaku Gothic New",sans-serif;text-shadow:0 2px 0 #000,0 0 10px rgba(0,0,0,.5);opacity:0;pointer-events:none}
 .trban.go{animation:trban 1.6s forwards}@keyframes trban{0%{opacity:0;transform:scale(.6)}15%,70%{opacity:1;transform:scale(1)}100%{opacity:0}}
-.trsg{position:absolute;inset:0;pointer-events:none}
-.trsg button{position:absolute;left:0;top:0;max-width:46%;padding:7px 12px;border:3px solid #3a2a18;border-radius:8px;background:#f3e6c8;color:#2a1d10;font-weight:900;font-size:16px;line-height:1.15;box-shadow:0 3px 0 #3a2a18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation;will-change:transform,opacity}
-.trsg button.en{font:800 16px/1.15 Inter,sans-serif}.trsg button.on{background:#ffd84a;box-shadow:0 0 0 4px rgba(255,216,74,.5),0 3px 0 #3a2a18}
-.trinfo{height:calc(118px + env(safe-area-inset-bottom));overflow:hidden;flex:none;padding:8px 2px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:5px}
+.trlv{position:absolute;left:50%;bottom:3%;width:min(56%,260px);height:74px;transform:translateX(-50%);touch-action:none;z-index:3}
+.trlvs{position:absolute;left:0;right:0;bottom:8px;height:22px;border-radius:12px;background:#2b2b2b;border:3px solid #111;box-shadow:inset 0 3px 0 rgba(255,255,255,.08)}
+.trlvs span{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#555}
+.trlv[data-n="2"] .trlvs span:nth-child(1){left:12%}.trlv[data-n="2"] .trlvs span:nth-child(2){display:none}.trlv[data-n="2"] .trlvs span:nth-child(3){left:88%}
+.trlv[data-n="3"] .trlvs span:nth-child(1){left:12%}.trlv[data-n="3"] .trlvs span:nth-child(2){left:50%}.trlv[data-n="3"] .trlvs span:nth-child(3){left:88%}
+.trlvk{position:absolute;bottom:19px;left:50%;width:0;height:0;transition:left .12s ease-out}
+.trlvk i{position:absolute;left:-4px;bottom:0;width:8px;height:56px;background:linear-gradient(90deg,#9aa0a8,#d8dce0,#80868e);border-radius:4px;transform-origin:50% 100%;transition:transform .12s}
+.trlvk b{position:absolute;left:-17px;bottom:44px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a70,#e0401c 55%,#9a2a10);border:3px solid #3a1a10;transition:transform .12s}
+.trlv.off .trlvk b{background:radial-gradient(circle at 35% 30%,#ccc,#888 55%,#555)}
+.trinfo{height:calc(96px + env(safe-area-inset-bottom));overflow:hidden;flex:none;padding:10px 0 calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .trinfo .tip{margin:auto;color:var(--mut);font-size:13px;font-weight:800}
-.trlg{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:10px;background:var(--paper);border:2px solid var(--line);animation:trlg .3s}
-.trlg:first-child{border-color:var(--ink)}.trlg:not(:first-child){opacity:.55}
-.trlg i{font-style:normal;font-weight:900;width:16px}.trlg.ok i{color:var(--mond)}.trlg.ng i{color:var(--seal)}
-.trlg b{font-size:16px}.trlg span{font-size:14px;font-weight:800}.trlg small{flex-basis:100%;font-size:12px;color:var(--mut);padding-left:24px}
-@keyframes trlg{from{transform:translateY(-6px);opacity:0}}
+.trcards{display:grid;gap:8px;height:100%}
+.trcd{position:relative;display:grid;place-items:center;align-content:center;gap:3px;padding:6px 6px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 var(--ink);text-align:center;animation:trcd .25s;opacity:.6}
+.trcd b{font-size:15px;line-height:1.15;word-break:normal;overflow-wrap:anywhere}.trcd span{font-size:13px;font-weight:800;color:var(--mut)}
+.trcd i{position:absolute;top:4px;left:8px;font-style:normal;font-weight:900}
+.trcd.ans{opacity:1;background:var(--mon);border-color:var(--mond);color:#fff}.trcd.ans span{color:#eafff3}
+.trcd.ng{opacity:1;background:var(--ngbg);border-color:var(--seal);color:var(--seal)}.trcd.ng span{color:var(--seal)}
+@keyframes trcd{from{transform:translateY(6px);opacity:0}}
 </style>
 </head>
 <body>
@@ -2685,7 +2693,7 @@ function trIntro(){
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-trx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>ことばトロッコ</h2><p class="note">分かれ道で、正しい答えの線路へ。</p></div></div>'
     + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+' 駅（'+trCls(m.best)[1]+'）' : 'まだなし')+'</dd></dl></div>'
-    + '<p class="note">分かれ道に着く前に、下のボタンで線路を切りかえよう。まちがえたら脱線。進むほど速くなります。</p>'
+    + '<p class="note">分かれ道の標識を見て、レバーで線路を切りかえよう。まちがえたら脱線。進むほど速くなります。</p>'
     + '<div class="opt2"><b>BGM</b><div class="chips"><button class="chip" type="button" data-trbgm="1" aria-pressed="'+S.tbgm+'">オン</button><button class="chip" type="button" data-trbgm="0" aria-pressed="'+(!S.tbgm)+'">オフ</button></div></div>'
     + '<button class="pb" type="button" data-trgo="1">出発</button></div></div>';
 }
@@ -2722,8 +2730,8 @@ function trStart(){
   TR.seg = {bx:0, z0:-60, zf:TR_L * 0.75, q:trQuiz(0)};
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-trx="1" aria-label="やめる">×</button><span class="trn" id="trN">0 駅</span><span style="flex:1"></span><span class="trsp" id="trV"></span></div>'
     + '<div class="tr"><div class="trq"><small id="trL"></small><b id="trQ"></b><button class="trear" type="button" data-trsay="1" id="trEar" hidden>'+I.spk+'</button></div>'
-    + '<div class="trsky"><canvas id="trCv"></canvas><div class="trsg" id="trSg"></div><div class="trban" id="trB"></div></div>'
-    + '<div class="trinfo" id="trInfo"><p class="tip">看板をタップして、線路を切りかえよう</p></div></div>';
+    + '<div class="trsky"><canvas id="trCv"></canvas><div class="trban" id="trB"></div><div class="trlv" id="trLv"><div class="trlvs"><span></span><span></span><span></span></div><div class="trlvk" id="trLvK"><i></i><b></b></div></div></div>'
+    + '<div class="trinfo" id="trInfo"><p class="tip">レバーを倒して、正しい線路へ</p></div></div>';
   wakeOn(); tbStart(); trShowQ(); TR.run = true;
   TR.raf = requestAnimationFrame(trFrame);
 }
@@ -2734,13 +2742,22 @@ function trShowQ(){
   $('trQ').className = q.mode === 'en' ? 'en' : '';
   $('trEar').hidden = q.mode !== 'ear';
   if(q.mode === 'ear') speak(w.en);
-  /* 看板（線路の分かれ目に立つ。タップで切りかえ） */
-  $('trSg').innerHTML = q.opts.map(function(o, i){ var t = q.mode === 'ja' ? o.en : o.ja;
-    return '<button type="button" class="'+(q.mode === 'ja' ? 'en' : '')+'" data-trs="'+i+'" style="opacity:0">'+esc(t)+'</button>'; }).join('');
+  /* レバーの目盛り（2本なら左右、3本なら左・まん中・右）。最初はどこにも入っていない */
+  var lv = $('trLv'); if(lv){ lv.dataset.n = q.opts.length; trLever(); }
+}
+function trLever(){
+  var lv = $('trLv'), k = $('trLvK'); if(!lv || !k || !TR) return;
+  var q = TR.seg.q, n = q.opts.length, pos = q.sel < 0 ? 0.5 : (n === 2 ? [0.12, 0.88][q.sel] : [0.12, 0.5, 0.88][q.sel]), lean = q.sel < 0 ? 0 : q.offs[q.sel] * 28;
+  k.style.left = (pos * 100)+'%'; k.querySelector('i').style.transform = 'rotate('+lean+'deg)'; k.querySelector('b').style.transform = 'translate('+(Math.sin(lean * Math.PI / 180) * 44)+'px,'+((1 - Math.cos(lean * Math.PI / 180)) * 44)+'px)';
+  lv.classList.toggle('off', q.sel < 0);
+}
+function trLeverAt(clientX){
+  var lv = $('trLv'); if(!lv || !TR) return; var r = lv.getBoundingClientRect(), f = (clientX - r.left) / r.width, n = TR.seg.q.opts.length;
+  var i = n === 2 ? (f < 0.5 ? 0 : 1) : (f < 0.33 ? 0 : f < 0.67 ? 1 : 2); if(i !== TR.seg.q.sel) trPick(i);
 }
 function trPick(i){
   if(!TR || TR.mode !== 'go') return; var q = TR.seg.q; if(TR.cz >= TR.seg.zf) return;
-  q.sel = i; tone([[1500,0,.03,'square',.05],[900,.03,.04,'square',.04]]);
+  q.sel = i; trLever(); tone([[320,0,.05,'square',.07],[180,.04,.06,'square',.06],[900,.08,.03,'square',.04]]); try{ navigator.vibrate && navigator.vibrate(15); }catch(e){}
 }
 function trSS(t){ t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
 /* 今いる線路の横位置。分かれ道を過ぎたら、選んだ方へなめらかに */
@@ -2783,13 +2800,11 @@ function trFrame(now){
 function trBan(t, col){ var b = $('trB'); if(!b) return; b.textContent = t; b.style.color = col || '#fff'; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
 /* 下に、通った分かれ道の単語と意味を出していく */
 function trLog(ok){
-  var q = TR.seg.q, w = q.w, el = $('trInfo'); if(!el) return;
-  var tip = el.querySelector('.tip'); if(tip) tip.remove();
-  var picked = q.sel >= 0 ? q.opts[q.sel] : null;
-  var row = document.createElement('div'); row.className = 'trlg '+(ok ? 'ok' : 'ng');
-  row.innerHTML = '<i>'+(ok ? '✓' : '✗')+'</i><b class="en">'+esc(w.en)+'</b><span>'+esc(w.ja)+'</span>'+(!ok && picked ? '<small>選んだのは <span class="en">'+esc(picked.en)+'</span>（'+esc(picked.ja)+'）</small>' : !ok ? '<small>線路を選べなかった</small>' : '');
-  el.insertBefore(row, el.firstChild);
-  while(el.children.length > 2) el.removeChild(el.lastChild);
+  /* 通った分かれ道の選択肢を、ボタンの形で答え合わせ（正解は緑、選んでまちがえたものは赤） */
+  var q = TR.seg.q, el = $('trInfo'); if(!el) return;
+  el.innerHTML = '<div class="trcards" style="grid-template-columns:repeat('+q.opts.length+',1fr)">'+q.opts.map(function(o, i){
+    var cls = i === q.ans ? 'ans' : i === q.sel ? 'ng' : '';
+    return '<div class="trcd '+cls+'"><i>'+(i === q.ans ? '✓' : i === q.sel ? '✗' : '')+'</i><b class="en">'+esc(o.en)+'</b><span>'+esc(o.ja)+'</span></div>'; }).join('')+'</div>';
 }
 function trReveal(){
   var q = TR.seg.q; if(TTS) speak(q.w.en);
@@ -2866,14 +2881,26 @@ function trDraw(now, dt){
     var isEnd = past ? (k !== q.ans) : false, zEnd = isEnd ? s.zf + TR_S + 4 : far;
     rail(function(zz){ return s.bx + off * TR_W * trSS((zz - s.zf) / TR_S); }, s.zf, Math.min(far, zEnd), chosen, isEnd);
   });
-  /* 分かれ道の看板の柱（看板そのものは画面の上に重ねて出す） */
-  var SG = [];
-  if(TR.cz < s.zf + 2) q.offs.forEach(function(off, k){
-    var zz = s.zf + TR_S * 0.9, bxk = s.bx + off * TR_W * trSS(0.9), p = P(bxk, zz), top = P(bxk, zz), d = zz - TR.camZ; if(!p) return;
-    var sc = Math.min(p[2], H / 6);
-    x.fillStyle = '#5a3d22'; x.fillRect(p[0] - Math.max(1.5, sc * 0.08), p[1] - 2.4 * sc, Math.max(3, sc * 0.16), 2.4 * sc);
-    SG[k] = {x:p[0], y:p[1] - 2.4 * sc, d:d};
-  });
+  /* 分かれ道の手前に立つ大きな標識（門形）。遠くても読めるよう、小さくなりすぎない */
+  if(TR.cz < s.zf - 1.5){ var zg = s.zf - 1, dg = zg - TR.camZ, B0 = P(s.bx, zg);
+    if(B0 && dg > 1.5){ var nO = q.opts.length, sc = Math.max(B0[2], W * 0.058), half = (nO === 2 ? 4.6 : 6.4), bx0 = B0[0], by0 = B0[1];
+      var op = Math.min(1, (190 - dg) / 40) * Math.max(0, Math.min(1, (TR.cz - s.z0 + 1) / 7)); if(op <= 0.01){ op = 0; } x.globalAlpha = Math.max(0, op);   /* カーブを曲がり切るまでは出さない */
+      var postH = 5.6, beamT = 0.5, X0 = function(wx){ return bx0 + wx * sc; }, Y0 = function(wy){ return by0 - wy * sc; };
+      x.fillStyle = '#4a4f58'; x.strokeStyle = '#2a2d33'; x.lineWidth = Math.max(1, sc * 0.05);
+      [-half, half].forEach(function(px){ x.fillRect(X0(px) - sc * 0.15, Y0(postH), sc * 0.3, postH * sc); });
+      x.fillStyle = '#5b6069'; x.fillRect(X0(-half - 0.3), Y0(postH), (half * 2 + 0.6) * sc, beamT * sc); x.strokeRect(X0(-half - 0.3), Y0(postH), (half * 2 + 0.6) * sc, beamT * sc);
+      var pw = (half * 2 - 0.4) / nO, ph = 2.0;
+      q.opts.forEach(function(o, k){
+        var l = -half + 0.2 + k * pw + 0.12, w2 = pw - 0.24, top = postH - beamT, on = k === q.sel, t = q.mode === 'ja' ? o.en : o.ja;
+        x.fillStyle = on ? '#ffd84a' : '#1f6f4a'; x.strokeStyle = on ? '#3a2a18' : '#e8f2ec'; x.lineWidth = Math.max(1.5, sc * 0.07);
+        x.beginPath(); x.rect(X0(l), Y0(top), w2 * sc, ph * sc); x.fill(); x.stroke();
+        var cxp = X0(l + w2 / 2), ar = ['↖','↑','↗'][q.offs[k] + 1];
+        x.fillStyle = on ? '#2a1d10' : '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.font = '900 '+(0.62 * sc)+'px Inter,sans-serif'; x.fillText(ar, cxp, Y0(top - 0.5));
+        var fs = 0.62 * sc; x.font = '800 '+fs+'px Inter,"Zen Kaku Gothic New",sans-serif'; var tw = x.measureText(t).width; if(tw > w2 * sc * 0.9){ fs *= w2 * sc * 0.9 / tw; x.font = '800 '+fs+'px Inter,"Zen Kaku Gothic New",sans-serif'; }
+        x.fillText(t, cxp, Y0(top - 1.35));
+      });
+      x.globalAlpha = 1; } }
   /* 分かれ道の手前の切りかえ矢印 */
   if(TR.cz < s.zf && q.sel >= 0){ var pa = P(s.bx, s.zf - 1.5); if(pa){ x.fillStyle = '#ffd84a'; x.strokeStyle = '#3a2a18'; x.lineWidth = 2; var dir = q.offs[q.sel], ax = pa[0], ay = pa[1] - pa[2] * 0.6, sz = pa[2] * 0.8;
     x.beginPath(); if(dir === 0){ x.moveTo(ax, ay - sz); x.lineTo(ax + sz * .7, ay); x.lineTo(ax - sz * .7, ay); } else { x.moveTo(ax + dir * sz, ay); x.lineTo(ax, ay - sz * .6); x.lineTo(ax, ay + sz * .6); } x.closePath(); x.fill(); x.stroke(); } }
@@ -2883,19 +2910,6 @@ function trDraw(now, dt){
   if(TR.parts.length){ var cx = W / 2, cy = H * 0.8;
     TR.parts = TR.parts.filter(function(p){ p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; if(p.age > p.life) return false; x.globalAlpha = 1 - p.age / p.life; x.fillStyle = p.c; x.fillRect(cx + p.x, cy + p.y, 7, 5); return true; }); x.globalAlpha = 1; }
   x.restore();
-  /* 看板を、世界と同じ傾きで重ねる。遠いうちは横に並べ、近づくと柱の上へ */
-  var sgEl = $('trSg');
-  if(sgEl){ var ang = -roll + (tc ? dir * Math.min(1.1, tc * 1.4) : 0), ca = Math.cos(ang), sa = Math.sin(ang), dy0 = bob - (tc ? Math.min(H * 0.9, tc * tc * H * 0.8) : 0), nOp = q.opts.length;
-    [].forEach.call(sgEl.children, function(b, k){
-      var g2 = SG[k]; if(!g2 || TR.mode !== 'go' || TR.cz >= s.zf - 1){ b.style.opacity = 0; b.style.pointerEvents = 'none'; return; }
-      var px = g2.x - W / 2, py = g2.y - H + dy0, X = W / 2 + px * ca - py * sa, Y = H + px * sa + py * ca;
-      var t2 = Math.max(0, Math.min(1, (70 - g2.d) / 45)), fxp = W * (k + 0.5) / nOp, bw = b.offsetWidth, bh = b.offsetHeight;
-      var X2 = fxp + (X - fxp) * t2, Y2 = Math.min(H * 0.6, (HY - 46) + (Y - (HY - 46)) * t2) - bh;
-      X2 = Math.max(6, Math.min(W - bw - 6, X2 - bw / 2));
-      var op = Math.min(1, (150 - g2.d) / 30) * Math.min(1, (g2.d - 3) / 6);
-      b.style.transform = 'translate('+X2.toFixed(1)+'px,'+Math.max(4, Y2).toFixed(1)+'px)'; b.style.opacity = Math.max(0, op).toFixed(2); b.style.pointerEvents = op > 0.2 ? 'auto' : 'none';
-      b.classList.toggle('on', k === q.sel);
-    }); }
   /* 手前：自分が乗っているトロッコのへりと、つかまっている両手 */
   x.save(); var fy = H * 0.86 + bob * 0.6 + (tc ? tc * tc * H * 1.2 : 0);
   x.translate(W / 2, fy); x.rotate(-roll * 0.6 + (tc ? -dir * tc * 0.8 : 0));
@@ -3084,8 +3098,10 @@ function htEnd(){
     $('htK').classList.add('in'); $('htLate').classList.add('in'); SND.win(); if(rec || c[1] === 'S') confetti(); })(t0);
 }
 $('les').addEventListener('pointerdown', function(e){ var t = e.target.closest('[data-htc]'); if(t){ e.preventDefault(); htTap(+t.dataset.htc); } });
-$('les').addEventListener('pointerdown', function(e){ if(!TR) return; var t = e.target.closest('[data-trs]'); if(t){ e.preventDefault(); trPick(+t.dataset.trs); return; }
-  if(e.target.id === 'trCv'){ var r = e.target.getBoundingClientRect(), n = TR.seg.q.opts.length; e.preventDefault(); trPick(Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n)))); } });
+var TRDRAG = null;
+$('les').addEventListener('pointerdown', function(e){ if(!TR) return; var lv = e.target.closest('#trLv'); if(!lv) return; e.preventDefault(); TRDRAG = e.pointerId; try{ lv.setPointerCapture(e.pointerId); }catch(er){} trLeverAt(e.clientX); });
+$('les').addEventListener('pointermove', function(e){ if(TR && TRDRAG === e.pointerId) trLeverAt(e.clientX); });
+$('les').addEventListener('pointerup', function(e){ if(TRDRAG === e.pointerId) TRDRAG = null; });
 $('les').addEventListener('pointerdown', function(e){ var t = e.target.closest('[data-mrk]'); if(t){ e.preventDefault(); mrKey(t.dataset.mrk); } });
 /* フリック入力：タップで1文字目、左・上・右にはじくと2〜4文字目（スマホの英語フリックと同じ並び） */
 var MR_FLICK = ['abc','def','ghi','jkl','mno','pqrs','tuv','wxyz'], MF = null;
