@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/common/kashiore-gothic.css">
 <link rel="stylesheet" href="kogi.css">
 <style>
@@ -28,9 +28,9 @@
 .mast h1{font:900 clamp(34px,6vw,54px)/1.05 "KashioreGothic",sans-serif}
 .mast p{margin:10px 0 0;color:var(--mut)}
 .day{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums;line-height:1}
-.day b{font:900 clamp(40px,7vw,64px)/1 "KashioreGothic",sans-serif;letter-spacing:-.02em}
+.day b{font:900 clamp(40px,7vw,64px)/1 "Zen Maru Gothic",sans-serif;letter-spacing:0}
 .day span{font-weight:700;color:var(--mut);font-size:18px}
-.day i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;align-self:center}
+.day i{font-family:"Zen Maru Gothic",sans-serif;font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;align-self:center}
 h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-spacing:.08em;margin:30px 0 10px}
 .tt{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .tt li{border-bottom:1px solid var(--line)}
@@ -47,7 +47,7 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .tt .wait{opacity:.5}
 .tt .wait h3{font-size:16px;color:var(--mut)}
 @media(max-width:620px){.tt a,.tt .wait{grid-template-columns:3em minmax(0,1fr)}.tt .go{grid-column:2;justify-items:start;grid-auto-flow:column;gap:12px}}
-.ev{margin:0}
+.tt li.ev{border-bottom:0;padding:10px 0 0}
 .ev a{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:18px 16px 18px 6px;border-radius:18px;background:#1d2130;color:#f1f1f4;text-decoration:none}
 .ev a:hover{background:#262b3d}
 .ev .per b{color:#ffb35c}.ev .per small{color:#a9adbd}
@@ -93,8 +93,6 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 
   <h2 class="sec" id="ttH">今日の時間割</h2>
   <ul class="tt" id="tt"><li class="none">読み込み中…</li></ul>
-  <h2 class="sec" id="evH" hidden>夕方</h2>
-  <div class="ev" id="ev"></div>
 
   <h2 class="sec">講義をさがす</h2>
   <div class="find">
@@ -110,9 +108,9 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 </main>
 <script>
 {
-const PER=[['naika','内科'],['kyukyu','救急'],['geka','外科'],['shoni','小児科'],['other','ほかの科']];
-const ORDER={naika:0,kyukyu:1,geka:2,shoni:3,other:4};
-const TABS=[['all','すべて'],...PER,['case','症例']];
+const PER=[['naika','内科'],['kyukyu','救急'],['geka','外科'],['other','ほかの科'],['shoni','小児科']];
+const ORDER={naika:0,kyukyu:1,geka:2,other:3,shoni:4};
+const TABS=[['all','すべて'],['naika','内科'],['kyukyu','救急'],['geka','外科'],['shoni','小児科'],['other','ほかの科'],['case','症例']];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const W='日月火水木金土';
 const jst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -133,9 +131,10 @@ function today(){
     if(!it)return live?`<li data-dept="${k}"><div class="wait"><div class="per"><b>${i+1}</b><small>限</small></div><div><span class="kchip">${n}</span><h3>準備中</h3></div></div></li>`:'';
     return `<li data-dept="${esc(k)}"><a href="${esc(it.url)}"><div class="per"><b>${i+1}</b><small>限</small></div><div><span class="kchip">${esc(it.deptName)}</span><h3>${esc(it.title)}</h3><p>${esc(it.summary)}</p></div><div class="go"><b>読む →</b><span>${esc(it.mins||5)}分${it.pdf?'・PDF':''}</span></div></a></li>`;
   }).join('');
-  const c=C[0];
-  if(c){const r=done[c.date];document.getElementById('evH').hidden=false;
-    document.getElementById('ev').innerHTML=`<a href="shorei/${esc(c.url)}"><div class="per"><b>17</b><small>時</small></div><div><span class="tag">夕方の症例・${esc(c.area)}</span><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div><div class="go"><b>${r?'✓ '+esc(r):'解く →'}</b><span>設問${esc(c.qs)}つ</span></div></a>`}
+  const c=C[0],tt=document.getElementById('tt');
+  if(c&&(c.date===latest||!live)){const r=done[c.date];
+    tt.insertAdjacentHTML('beforeend',`<li class="ev"><a href="shorei/${esc(c.url)}"><div class="per"><b>6</b><small>限</small></div><div><span class="tag">夕方の症例・${esc(c.area)}</span><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div><div class="go"><b>${r?'✓ '+esc(r):'解く →'}</b><span>設問${esc(c.qs)}つ</span></div></a></li>`)}
+  else if(live)tt.insertAdjacentHTML('beforeend',`<li><div class="wait"><div class="per"><b>6</b><small>限</small></div><div><span class="kchip" style="background:#1d2130">症例</span><h3>夕方に公開</h3></div></div></li>`);
 }
 function all(){return [...L.map(it=>({...it,kind:'l',href:it.url})),...C.map(it=>({...it,kind:'c',dept:it.dept,deptName:it.area,href:'shorei/'+it.url}))]}
 function list(){
