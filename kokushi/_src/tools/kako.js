@@ -43,6 +43,11 @@ function kakoDf(w){
 function kakoTerms(ent){
   var key = (ent.kind || '') + '|' + ent.n;
   if(key in KAKO_CACHE) return KAKO_CACHE[key];
+  /* アプリでは、前もって計算した語句（data/kokushi.js の raw.kako）を使う */
+  if(typeof RAW !== 'undefined' && RAW.kako){
+    var pre = RAW.kako[ent.n] || [];
+    return (KAKO_CACHE[key] = pre.length ? new RegExp(pre.map(function(t){ return esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'g') : null);
+  }
   var qs = kakoQs(ent), set = {};
   if(qs.length){
     var all = qs.map(kakoText).join('\n');

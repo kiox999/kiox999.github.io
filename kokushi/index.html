@@ -2157,6 +2157,11 @@ function kakoDf(w){
 function kakoTerms(ent){
   var key = (ent.kind || '') + '|' + ent.n;
   if(key in KAKO_CACHE) return KAKO_CACHE[key];
+  /* アプリでは、前もって計算した語句（data/kokushi.js の raw.kako）を使う */
+  if(typeof RAW !== 'undefined' && RAW.kako){
+    var pre = RAW.kako[ent.n] || [];
+    return (KAKO_CACHE[key] = pre.length ? new RegExp(pre.map(function(t){ return esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'g') : null);
+  }
   var qs = kakoQs(ent), set = {};
   if(qs.length){
     var all = qs.map(kakoText).join('\n');
@@ -6435,7 +6440,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "d9ad08b04802";
+<script>window.BOARD_BUILD = "ce7a838cc7b1";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
