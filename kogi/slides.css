@@ -1,4 +1,4 @@
-/* きょうの講義：PDF 用のスライド（16:9・1280×720）。講義ページとは別に作る。文字はすべてカシオレゴシック */
+/* きょうの講義：PDF 用のスライド（16:9・1280×720）。講義ページとは別に作る。文字はすべてカシオレゴシック標準（特太・極太は使わない。強調は色と大きさで） */
 @page{size:1280px 720px;margin:0}
 :root{--ink:#18181b;--mut:#55555e;--line:#d6d6de;--panel:#f3f3f6;--acc:#e0401c;--tint:#fff1ec;--red:#d42a1e;--ok:#1f8a4c}
 [data-dept=naika]{--acc:#2f6fdd;--tint:#eaf1ff}
@@ -8,20 +8,20 @@
 [data-dept=other]{--acc:#7b4bd6;--tint:#f2ecff}
 *{box-sizing:border-box}
 html,body{margin:0;background:#888}
-body{color:var(--ink);font:400 28px/1.6 "KashioreGothic","Noto Sans CJK JP","IPAGothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;word-break:auto-phrase;line-break:strict}
+body{font-synthesis:none;color:var(--ink);font:400 28px/1.6 "KashioreGothic","Noto Sans CJK JP","IPAGothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;word-break:auto-phrase;line-break:strict}
 .s{position:relative;width:1280px;height:720px;overflow:hidden;background:#fff;padding:50px 72px 64px;margin:0 auto 24px;display:flex;flex-direction:column;gap:18px;break-after:page}
 @media print{html,body{background:#fff}.s{margin:0}}
-.s>h2{font:900 44px/1.25 "KashioreGothic","Noto Sans CJK JP",sans-serif;color:var(--acc);margin:0 0 4px;padding-bottom:12px;border-bottom:3px solid var(--acc)}
-.s h3{font:800 30px/1.35 "KashioreGothic","Noto Sans CJK JP",sans-serif;margin:0;color:var(--ink)}
+.s>h2{font:400 44px/1.25 "KashioreGothic","Noto Sans CJK JP",sans-serif;color:var(--acc);margin:0 0 4px;padding-bottom:12px;border-bottom:3px solid var(--acc)}
+.s h3{font:400 30px/1.35 "KashioreGothic","Noto Sans CJK JP",sans-serif;margin:0;color:var(--ink)}
 .s p{margin:0}
 .s ul,.s ol{margin:0;padding-left:1.2em}
 .s li{margin:0 0 8px}
-b,strong{font-weight:800}
-.r{color:var(--red);font-weight:700;font-style:normal}
-.a{color:var(--acc);font-weight:700}
+b,strong{font-weight:400}
+.r{color:var(--red);font-weight:400;font-style:normal}
+.a{color:var(--acc);font-weight:400}
 .mut{color:var(--mut)}
 .sm{font-size:22px;line-height:1.5}
-.big{font:900 46px/1.35 "KashioreGothic","Noto Sans CJK JP",sans-serif}
+.big{font:400 46px/1.35 "KashioreGothic","Noto Sans CJK JP",sans-serif}
 .center{text-align:center}
 .grow{flex:1;min-height:0}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
@@ -32,32 +32,35 @@ b,strong{font-weight:800}
 .warn>b:first-child{display:block;color:#a86a00;font-size:24px;margin-bottom:4px}
 .card{border:2px solid var(--line);border-radius:18px;padding:18px 22px;background:#fff}
 .card h3{color:var(--acc);margin-bottom:6px}
-.num{font:900 64px/1.1 "KashioreGothic","Noto Sans CJK JP",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.num{font:400 64px/1.1 "KashioreGothic","Noto Sans CJK JP",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
 table.t{border-collapse:collapse;width:100%;font-size:23px;line-height:1.4}
 table.t th,table.t td{border:1.5px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
 table.t thead th{background:var(--acc);color:#fff;border-color:var(--acc)}
 table.t tbody th{background:var(--panel);white-space:nowrap}
-table.t td.c{text-align:center;font-weight:700}
+table.t td.c{text-align:center;font-weight:400}
 .flow{display:flex;gap:0;align-items:stretch}
 .flow>div{flex:1;border:2px solid var(--acc);border-radius:16px;padding:14px 16px;background:#fff;font-size:23px;line-height:1.45;position:relative}
 .flow>div>b{display:block;color:var(--acc);font-size:26px;margin-bottom:4px}
-.flow>i{flex:0 0 34px;display:flex;align-items:center;justify-content:center;color:var(--acc);font-style:normal;font-size:30px;font-weight:900}
+.flow>i{flex:0 0 34px;display:flex;align-items:center;justify-content:center;color:var(--acc);font-style:normal;font-size:30px;font-weight:400}
 .src{position:absolute;left:72px;right:150px;bottom:20px;font-size:15px;line-height:1.35;color:var(--mut)}
 .pg{position:absolute;right:40px;bottom:18px;font-size:16px;color:var(--mut)}
-.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:2px 18px;font-size:22px;font-weight:700}
+.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:2px 18px;font-size:22px;font-weight:400}
 /* 表紙 */
 .s.cover{background:var(--acc);color:#fff;justify-content:center;padding:72px 96px}
-.s.cover .kicker{font-size:28px;font-weight:700;opacity:.92}
-.s.cover h1{font:900 72px/1.22 "KashioreGothic","Noto Sans CJK JP",sans-serif;margin:8px 0 14px}
+.s.cover .kicker{font-size:28px;font-weight:400;opacity:.92}
+.s.cover h1{font:400 72px/1.22 "KashioreGothic","Noto Sans CJK JP",sans-serif;margin:8px 0 14px}
 .s.cover .sub{font-size:32px;line-height:1.5;opacity:.95}
 .s.cover .meta{position:absolute;left:96px;bottom:48px;font-size:22px;opacity:.9}
-.s.cover .brand{position:absolute;right:72px;bottom:44px;font:900 30px "KashioreGothic","Noto Sans CJK JP",sans-serif}
+.s.cover .brand{position:absolute;right:72px;bottom:44px;font:400 30px "KashioreGothic","Noto Sans CJK JP",sans-serif}
 /* 章扉・まとめ */
 .s.take{background:var(--tint)}
 .s.take ol{font-size:30px;line-height:1.55}
 .s.take li{margin-bottom:18px}
-.s.take li::marker{color:var(--acc);font-weight:900}
+.s.take li::marker{color:var(--acc);font-weight:400}
 .s.refs ol{font-size:17px;line-height:1.45}
 .s.refs li{margin-bottom:6px;word-break:break-all}
 .note{position:absolute;left:72px;right:72px;bottom:44px;font-size:16px;color:var(--mut)}
 svg text{font-family:"KashioreGothic","Noto Sans CJK JP",sans-serif}
+
+/* 太字は使わない（SVG の font-weight 指定も含めて標準に） */
+.s,.s *{font-weight:400!important;font-synthesis:none}
