@@ -558,6 +558,25 @@ button.kcv:active{background:var(--hl)}.kcv.ed{color:var(--seal)}.kcv s{display:
 .kctr p{margin:4px 0}.kctr p b{display:inline-block;width:26px;color:var(--mut);font-size:12px}
 .wltoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--paper);font-weight:900;font-size:14px;padding:10px 18px;border-radius:99px;animation:wlt 2.6s forwards}
 @keyframes wlt{0%{opacity:0;transform:translate(-50%,10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+/* ことばトロッコ */
+.trn{font-weight:900;font-size:14px}.trsp{font:800 13px Inter,sans-serif;color:var(--mut)}
+.tr{flex:1;display:flex;flex-direction:column;max-width:660px;width:100%;margin:0 auto;min-height:0;padding:0 12px}
+.trq{position:relative;margin:6px 0 8px;padding:8px 44px 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);text-align:center;display:grid;gap:1px;box-shadow:0 3px 0 var(--ink)}
+.trq small{font-size:12px;color:var(--mut);font-weight:800}.trq b{font-size:24px;line-height:1.3;min-height:31px}.trq b.en{font-family:Inter,sans-serif;font-weight:800}
+.trear[hidden]{display:none}.trear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:var(--hl);display:grid;place-items:center;padding:0}.trear svg{width:18px;height:18px}
+.trsky{position:relative;flex:1;min-height:200px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#9cc77e}
+.trsky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.trcart{position:absolute;left:50%;bottom:2%;width:min(30%,150px);aspect-ratio:1.25;transform:translateX(-50%);transform-origin:50% 90%;pointer-events:none}
+.trcart::before{content:"";position:absolute;left:6%;right:6%;bottom:12%;height:46%;background:#8a5a2b;border:3px solid #3a2a18;border-radius:6px 6px 10px 10px;box-shadow:inset 0 -6px 0 #6b4220;z-index:2}
+.trcart::after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:20%;background:radial-gradient(circle at 18% 50%,#2b2b2b 30%,transparent 33%),radial-gradient(circle at 82% 50%,#2b2b2b 30%,transparent 33%);z-index:1}
+.trmas{position:absolute;left:50%;bottom:36%;width:60%;transform:translateX(-50%);z-index:1}
+.trban{position:absolute;left:0;right:0;top:22%;text-align:center;font:400 28px "Dela Gothic One","Zen Kaku Gothic New",sans-serif;text-shadow:0 2px 0 #000,0 0 10px rgba(0,0,0,.5);opacity:0;pointer-events:none}
+.trban.go{animation:trban 1.6s forwards}@keyframes trban{0%{opacity:0;transform:scale(.6)}15%,70%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.trbtn{display:grid;gap:8px;padding:10px 0 calc(12px + env(safe-area-inset-bottom))}
+.trbtn button{min-height:64px;padding:6px 6px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 var(--ink);font-weight:900;font-size:15px;line-height:1.2;display:grid;gap:2px;place-items:center;touch-action:manipulation;word-break:normal;overflow-wrap:anywhere}
+.trbtn button.en{font:800 15px/1.2 Inter,sans-serif}.trbtn button i{font-style:normal;font-size:12px;color:var(--mut)}
+.trbtn button.on{background:#ffd84a;color:#1b1b1f;transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}.trbtn button.on i{color:#1b1b1f}
+.trbtn button.ans{background:var(--mon);color:#fff;border-color:var(--mond)}.trbtn button.ng{background:var(--ngbg);border-color:var(--seal);color:var(--seal)}
 </style>
 </head>
 <body>
@@ -1148,7 +1167,7 @@ function quit(){
   themeStop();
   $('les').classList.add('hide'); $('les').innerHTML = ''; document.body.style.overflow = ''; L = null; go(tab);
   /* 大きな実績を達成していたら、スタッフロール */
-  setTimeout(function(){ if(!L && !OP && !RK && !DR && !RH && !MR && !HT && !WD && !KC && $('les').classList.contains('hide')){ var a = achCheck(); if(a) staffRoll(a); } }, 350);
+  setTimeout(function(){ if(!L && !OP && !RK && !DR && !RH && !MR && !HT && !WD && !KC && !TR && $('les').classList.contains('hide')){ var a = achCheck(); if(a) staffRoll(a); } }, 350);
 }
 /* 心電図の進み具合バー */
 var ECGP = (function(){ var d = 'M0 19', x = 0; while(x < 400){ d += ' h10 l2 -3 l2 3 h4 l2 3 l3 -16 l3 18 l2 -5 h6 q4 -6 8 0 h8'; x += 50; } return d; })();
@@ -1265,6 +1284,9 @@ $('les').addEventListener('click', function(ev){
   if(ev.target.closest('[data-mrpass]')){ mrPass(); return; }
   if((t = ev.target.closest('[data-mrkb]'))){ S.rkb = t.dataset.mrkb; save(); SND.tap(); mrIntro(); return; }
   if((t = ev.target.closest('[data-mrbgm]'))){ S.rbgm = t.dataset.mrbgm === '1'; save(); SND.tap(); mrIntro(); return; }
+  if(ev.target.closest('[data-trgo]')){ SND.tap(); trStart(); return; }
+  if(ev.target.closest('[data-trx]')){ ev.stopPropagation(); trStop(); quit(); return; }
+  if(ev.target.closest('[data-trsay]')){ if(TR) speak(TR.seg.q.w.en); return; }
   if(ev.target.closest('[data-kcgo]')){ SND.tap(); kcStart(); return; }
   if(ev.target.closest('[data-kcx]')){ ev.stopPropagation(); kcStop(); quit(); return; }
   if(ev.target.closest('[data-kcend]')){ kcEnd(); return; }
@@ -1650,7 +1672,8 @@ function practice(){
     + '<div class="h2" style="margin-top:24px">ちょっと休憩</div><div class="cards2">'
     + card('rocket', '<svg viewBox="0 0 24 24"><path d="M12 2c-4 4-5 9-4 15h8c1-6 0-11-4-15z" fill="#fff"/><path d="M8 13l-3 5 3-1M16 13l3 5-3-1M10.5 19l1.5 3 1.5-3" fill="#fff"/><circle cx="12" cy="9" r="2" fill="#2c5e9e"/></svg>', 'var(--l4)', 'つづりロケット', '聞こえた単語をつづって、月まで飛ぶ', false)
     + card('ward', '<svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M2 21h20M16 9h3a1 1 0 011 1v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.5" cy="12.5" r="1.3" fill="#fff"/></svg>', 'var(--l1)', '病室パズル', '英語の手がかりで部屋割りを推理', false)
-    + card('kc', '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'var(--seal)', 'カルテチェック', '会話を聞いて、カルテの誤りを直す', false) + '</div>';
+    + card('kc', '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'var(--seal)', 'カルテチェック', '会話を聞いて、カルテの誤りを直す', false)
+    + card('trolley', '<svg viewBox="0 0 24 24"><path d="M4 9h16l-2 7H6z" fill="#fff"/><circle cx="8" cy="18.5" r="1.8" fill="#fff"/><circle cx="16" cy="18.5" r="1.8" fill="#fff"/><path d="M2 22h20" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>', 'var(--amber)', 'ことばトロッコ', '分かれ道で、正しい答えの線路へ', false) + '</div>';
 }
 function startPractice(k){
   if(k === 'rhythm') return rhythmSetup();
@@ -1660,6 +1683,7 @@ function startPractice(k){
   if(k === 'hunt') return htIntro();
   if(k === 'ward') return wdIntro();
   if(k === 'kc') return kcIntro();
+  if(k === 'trolley') return trIntro();
   var seenIt = Object.keys(S.seen).map(function(id){ return BY[id]; }).filter(Boolean), items, ex;
   if(k === 'weak') items = shuf(Object.keys(S.weak).map(function(id){ return BY[id]; }).filter(Boolean)).slice(0, 8);
   else if(k === 'patient') items = shuf(ALL.filter(function(it){ return it.sp === 'pt' && (it.lv === 1 || seenIt.indexOf(it) >= 0); })).slice(0, 8);
@@ -2520,7 +2544,7 @@ function kcCase(n){
   });
   return {t:t, f:shown, bad:bad, lines:L};
 }
-if(/[?&]kcdebug=1/.test(location.search)) window.__KC = function(){ return KC; };   /* 確認用 */
+if(/[?&]kcdebug=1/.test(location.search)){ window.__KC = function(){ return KC; }; window.__TR = function(){ return TR; }; }   /* 確認用 */
 function kcIntro(){
   closeSheet(); L = null; kcStop();
   $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
@@ -2646,6 +2670,191 @@ function kcEnd(){
     + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+S.kc.best+' 人</dd><dt>もらったXP</dt><dd>+'+xp+'</dd></dl></div>'
     + (healed ? '<p class="note" style="margin:0">カシオレを1杯おかわり。</p>' : '')
     + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-kcgo="1">もう一度</button><button class="pb ghost" type="button" data-kcx="1">おわる</button></div></div></div>';
+  hdr();
+}
+/* ---------- ことばトロッコ：分かれ道で正しい答えの線路を選び続ける。1回まちがえたら脱線。だんだん速くなる ---------- */
+var TR = null, TR_POOL = null, TR_L = 58, TR_S = 10, TR_W = 4.2, TR_V0 = 9;
+var TR_CLS = [[40,'S','線路の主'],[28,'A','ベテラン運転士'],[18,'B','一人前の運転士'],[10,'C','見習い運転士'],[4,'D','乗客'],[0,'E','はじめての乗車']];
+function trCls(n){ for(var i = 0; i < TR_CLS.length; i++) if(n >= TR_CLS[i][0]) return TR_CLS[i]; return TR_CLS[TR_CLS.length-1]; }
+function trIntro(){
+  closeSheet(); L = null; trStop();
+  $('les').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  var m = S.tr || {};
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-trx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
+    + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>ことばトロッコ</h2><p class="note">分かれ道で、正しい答えの線路へ。</p></div></div>'
+    + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+' 駅（'+trCls(m.best)[1]+'）' : 'まだなし')+'</dd></dl></div>'
+    + '<p class="note">分かれ道に着く前に、下のボタンで線路を切りかえよう。まちがえたら脱線。進むほど速くなります。</p>'
+    + '<button class="pb" type="button" data-trgo="1">出発</button></div></div>';
+}
+function trQuiz(n){
+  if(!TR_POOL){ TR_POOL = {1:[],2:[],3:[],4:[]}; D.words.forEach(function(w){ if(w.en.length <= 15 && w.ja.length <= 8 && !/[（(、・]/.test(w.ja)) TR_POOL[w.lv].push(w); }); }
+  var c = 1 + 3 * Math.min(1, n / 40), ws = [1,2,3,4].map(function(v){ return Math.max(0, 1 - Math.abs(v - c) / 1.25); }), r = Math.random() * (ws[0] + ws[1] + ws[2] + ws[3]), lv = 4;
+  for(var i = 0; i < 4; i++){ r -= ws[i]; if(r <= 0){ lv = i + 1; break; } }
+  var pool = TR_POOL[lv], w, g = 0;
+  do { w = pool[Math.floor(Math.random() * pool.length)]; } while(TR.used[w.en] && ++g < 30);
+  TR.used[w.en] = 1;
+  var k = n < 6 ? 2 : 3, mode = n < 10 ? 'ja' : TTS && n >= 16 && Math.random() < 0.35 ? 'ear' : Math.random() < 0.5 ? 'en' : 'ja';
+  /* まぎらわしい選択肢：同じ分野・同じレベルから */
+  var same = pool.filter(function(x){ return x.cat === w.cat && x.en !== w.en && x.ja !== w.ja; }), opts = [w], tries = 0;
+  while(opts.length < k && tries++ < 80){ var src = same.length > 4 && Math.random() < 0.8 ? same : pool, x = src[Math.floor(Math.random() * src.length)];
+    if(!opts.some(function(o){ return o.en === x.en || o.ja === x.ja; })) opts.push(x); }
+  opts = shuf(opts);
+  return {w:w, mode:mode, opts:opts, ans:opts.indexOf(w), offs:k === 2 ? [-1, 1] : [-1, 0, 1], sel:-1};
+}
+function trStart(){
+  trStop();
+  TR = {n:0, used:{}, v:TR_V0, camZ:-4, cz:0, camX:0, raf:0, last:performance.now(), run:false, mode:'go', tCrash:0, hist:[], shake:0, clack:0, beep:0, parts:[]};
+  TR.seg = {bx:0, z0:-60, zf:TR_L * 0.75, q:trQuiz(0)};
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-trx="1" aria-label="やめる">×</button><span class="trn" id="trN">0 駅</span><span style="flex:1"></span><span class="trsp" id="trV"></span></div>'
+    + '<div class="tr"><div class="trq"><small id="trL"></small><b id="trQ"></b><button class="trear" type="button" data-trsay="1" id="trEar" hidden>'+I.spk+'</button></div>'
+    + '<div class="trsky"><canvas id="trCv"></canvas><div class="trcart" id="trCart"><div class="trmas">'+mascot('yay')+'</div></div><div class="trban" id="trB"></div></div>'
+    + '<div class="trbtn" id="trBtn"></div></div>';
+  wakeOn(); trShowQ(); TR.run = true;
+  TR.raf = requestAnimationFrame(trFrame);
+}
+function trShowQ(){
+  var q = TR.seg.q, w = q.w;
+  $('trL').textContent = q.mode === 'ja' ? '英語は？' : q.mode === 'en' ? '意味は？' : '聞こえたのは？';
+  $('trQ').textContent = q.mode === 'ja' ? w.ja : q.mode === 'en' ? w.en : '♪';
+  $('trQ').className = q.mode === 'en' ? 'en' : '';
+  $('trEar').hidden = q.mode !== 'ear';
+  if(q.mode === 'ear') speak(w.en);
+  $('trBtn').innerHTML = q.opts.map(function(o, i){ var t = q.mode === 'ja' ? o.en : o.ja;
+    return '<button type="button" class="'+(q.mode === 'ja' ? 'en' : '')+'" data-trs="'+i+'"><i>'+['←','↑','→'][q.offs[i] + 1]+'</i>'+esc(t)+'</button>'; }).join('');
+  $('trBtn').style.gridTemplateColumns = 'repeat('+q.opts.length+',1fr)';
+}
+function trPick(i){
+  if(!TR || TR.mode !== 'go') return; var q = TR.seg.q; if(TR.cz >= TR.seg.zf) return;
+  q.sel = i; tone([[1500,0,.03,'square',.05],[900,.03,.04,'square',.04]]);
+  [].forEach.call(document.querySelectorAll('[data-trs]'), function(b){ b.classList.toggle('on', +b.dataset.trs === i); });
+}
+function trSS(t){ t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+/* 今いる線路の横位置。分かれ道を過ぎたら、選んだ方へなめらかに */
+function trX(z){
+  var s = TR.seg, q = s.q;
+  if(z < s.z0 && TR.hist.length){ var h = TR.hist[TR.hist.length - 1]; return h.bx + h.off * TR_W * trSS((z - h.zf) / TR_S); }
+  if(z < s.zf || q.sel < 0) return s.bx;
+  return s.bx + q.offs[q.sel] * TR_W * trSS((z - s.zf) / TR_S);
+}
+function trFrame(now){
+  if(!TR) return;
+  var dt = Math.min(0.05, (now - TR.last) / 1000); TR.last = now;
+  var s = TR.seg, q = s.q;
+  if(TR.mode === 'go'){
+    TR.cz += TR.v * dt;
+    TR.clack -= TR.v * dt; if(TR.clack <= 0){ TR.clack += 6; tone([[110,0,.03,'triangle',.05],[95,.06,.03,'triangle',.04]]); }
+    if(q.sel < 0 && s.zf - TR.cz < TR.v * 1.6){ TR.beep -= dt; if(TR.beep <= 0){ TR.beep = 0.35; tone([[1200,0,.06,'square',.04]]); } }
+    if(TR.cz >= s.zf && !s.locked){ s.locked = true;
+      if(q.sel !== q.ans){ TR.mode = 'doom'; TR.endZ = s.zf + (q.sel < 0 ? 1.5 : TR_S + 4); TR.wrong = q.sel; trBan(q.sel < 0 ? 'ポイントが動かない！' : 'あっ…', '#ff8a70'); speechSynthesis.cancel(); }
+      else { TR.n++; SND.ok(); $('trN').textContent = TR.n+' 駅'; TR.ok = 1; if(TR.n % 10 === 0){ trBan(TR.n+' 駅 通過！', '#ffe27a'); SND.combo(); } } }
+    if(TR.mode === 'go' && TR.cz >= s.zf + TR_S){
+      TR.hist.push({bx:s.bx, off:q.offs[q.sel], zf:s.zf}); if(TR.hist.length > 2) TR.hist.shift();
+      TR.v = Math.min(27, TR_V0 * Math.pow(1.045, TR.n));
+      TR.seg = {bx:s.bx + q.offs[q.sel] * TR_W, z0:s.zf + TR_S, zf:s.zf + TR_S + TR_L, q:trQuiz(TR.n)};
+      trShowQ();
+    }
+  } else if(TR.mode === 'doom'){
+    TR.cz = Math.min(TR.endZ, TR.cz + TR.v * dt);
+    if(TR.cz >= TR.endZ){ TR.mode = 'crash'; TR.tCrash = now; TR.shake = 14; SND.ng(); tone([[90,0,.5,'sawtooth',.12],[60,.1,.6,'sawtooth',.1]]);
+      for(var i = 0; i < 30; i++) TR.parts.push({x:0, y:0, vx:(Math.random() - 0.5) * 300, vy:-Math.random() * 260, age:0, life:0.6 + Math.random() * 0.6, c:Math.random() < 0.5 ? '#8a5a2b' : '#c9c2b4'});
+      trReveal(); }
+  }
+  TR.camZ = TR.cz - 4; TR.camX = trX(TR.cz);   /* トロッコはいつも画面のまん中の線路の上 */
+  $('trV').textContent = Math.round(TR.v * 6)+' km/h';
+  trDraw(now, dt);
+  if(TR.mode === 'crash' && now - TR.tCrash > 2600){ trEnd(); return; }
+  TR.raf = requestAnimationFrame(trFrame);
+}
+function trBan(t, col){ var b = $('trB'); if(!b) return; b.textContent = t; b.style.color = col || '#fff'; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+function trReveal(){
+  var q = TR.seg.q; if(TTS) speak(q.w.en);
+  [].forEach.call(document.querySelectorAll('[data-trs]'), function(b){ var i = +b.dataset.trs; b.classList.toggle('ans', i === q.ans); b.classList.toggle('ng', i === q.sel && i !== q.ans); b.disabled = true; });
+  trBan('脱線！', '#ff8a70');
+}
+function trDraw(now, dt){
+  var cv = $('trCv'); if(!cv) return;
+  var dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if(!W || !H) return;
+  if(cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  var x = cv.getContext('2d'), F = H * 1.0, HY = H * 0.36, EYE = 2.2, s = TR.seg, q = s.q, i, z;
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  TR.shake = Math.max(0, TR.shake - dt * 20);
+  x.save(); if(TR.shake) x.translate((Math.random() - .5) * TR.shake, (Math.random() - .5) * TR.shake);
+  function P(px, pz){ var d = pz - TR.camZ; return d < 0.6 ? null : [W / 2 + (px - TR.camX) * F / d, HY + EYE * F / d, F / d]; }
+  /* 空・山・地面 */
+  var g = x.createLinearGradient(0, 0, 0, HY); g.addColorStop(0, '#7cc4ea'); g.addColorStop(1, '#d6eef6'); x.fillStyle = g; x.fillRect(-20, -20, W + 40, HY + 21);
+  var px0 = -TR.camX * 4;
+  x.fillStyle = '#8fb3c4'; x.beginPath(); x.moveTo(-20, HY); for(i = -1; i <= 8; i++){ var mx = ((i * 90 + px0) % (W + 180) + W + 180) % (W + 180) - 90; x.lineTo(mx, HY - 34 - (i % 3) * 14); x.lineTo(mx + 45, HY); } x.lineTo(W + 20, HY); x.fill();
+  var gg = x.createLinearGradient(0, HY, 0, H); gg.addColorStop(0, '#9cc77e'); gg.addColorStop(1, '#5f9a48'); x.fillStyle = gg; x.fillRect(-20, HY, W + 40, H - HY + 20);
+  /* 道ばたの木（速さが分かるように） */
+  var z0 = Math.floor((TR.camZ + 1) / 9) * 9;
+  for(z = z0 + 120; z >= z0; z -= 9){ [-1, 1].forEach(function(sd){ var bx = trX(Math.min(z, s.zf)) + sd * (7 + ((z * 7) % 5)), p = P(bx, z); if(!p) return; var hgt = 3.2 * p[2], wd = 1.3 * p[2];
+    x.fillStyle = '#6b4a2b'; x.fillRect(p[0] - wd * 0.12, p[1] - hgt * 0.35, wd * 0.24, hgt * 0.35); x.fillStyle = (Math.floor(z / 9) % 2) ? '#3f7d3a' : '#4d8f45'; x.beginPath(); x.moveTo(p[0], p[1] - hgt); x.lineTo(p[0] - wd, p[1] - hgt * 0.3); x.lineTo(p[0] + wd, p[1] - hgt * 0.3); x.fill(); }); }
+  /* 線路を描く。fx(z) が線路の真ん中 */
+  function rail(fx, za, zb, sel, broken){
+    za = Math.max(za, TR.camZ + 1.6); if(zb <= za) return;
+    var step = 0.5, pts = [];
+    for(z = zb; z >= za; z -= step){ var p1 = P(fx(z) - 0.72, z), p2 = P(fx(z) + 0.72, z); if(p1 && p2) pts.push([p1, p2, z]); }
+    if(pts.length < 2) return;
+    /* まくら木 */
+    x.fillStyle = sel ? '#7a5636' : '#8b6a4a';
+    var sz0 = Math.ceil(za / 1.6) * 1.6;
+    for(var zz = Math.floor(zb / 1.6) * 1.6; zz >= sz0; zz -= 1.6){ var a = P(fx(zz) - 1.05, zz), b = P(fx(zz) + 1.05, zz), a2 = P(fx(zz + 0.45) - 1.05, zz + 0.45), b2 = P(fx(zz + 0.45) + 1.05, zz + 0.45); if(!a || !a2) continue;
+      x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.lineTo(b2[0], b2[1]); x.lineTo(a2[0], a2[1]); x.fill(); }
+    x.strokeStyle = sel ? '#5b6069' : '#7d828b'; x.lineCap = 'round';
+    [0, 1].forEach(function(k){ x.beginPath(); pts.forEach(function(p, j){ x.lineWidth = Math.max(1.2, p[k][2] * 0.055); if(j) x.lineTo(p[k][0], p[k][1]); else x.moveTo(p[k][0], p[k][1]); }); x.stroke(); });
+    if(broken){ var e = P(fx(zb), zb + 0.2), e2 = P(fx(zb), zb + 7); if(e && e2){ x.fillStyle = '#2b2620'; x.beginPath(); x.ellipse(e[0], (e[1] + e2[1]) / 2, e[2] * 2.6, Math.max(2, (e[1] - e2[1]) / 2), 0, 0, 7); x.fill();
+      x.fillStyle = '#e0401c'; x.fillRect(e[0] - e[2] * 1.3, e[1] - e[2] * 1.2, e[2] * 2.6, e[2] * 0.35); x.fillStyle = '#fff'; for(var k2 = 0; k2 < 4; k2++) x.fillRect(e[0] - e[2] * 1.3 + k2 * e[2] * 0.7, e[1] - e[2] * 1.2, e[2] * 0.35, e[2] * 0.35); } }
+  }
+  var far = TR.camZ + 130;
+  if(TR.hist.length){ var h = TR.hist[TR.hist.length - 1]; rail(function(zz){ return h.bx + h.off * TR_W * trSS((zz - h.zf) / TR_S); }, TR.camZ, s.z0, true); }
+  rail(function(){ return s.bx; }, Math.max(s.z0, TR.camZ), s.zf, true);
+  var dead = TR.mode !== 'go';
+  q.offs.forEach(function(off, k){
+    var chosen = k === q.sel, past = TR.cz >= s.zf;
+    if(past && !chosen) return;
+    var isEnd = past ? (k !== q.ans) : false, zEnd = isEnd ? s.zf + TR_S + 4 : far;
+    rail(function(zz){ return s.bx + off * TR_W * trSS((zz - s.zf) / TR_S); }, s.zf, Math.min(far, zEnd), chosen, isEnd);
+  });
+  /* 分かれ道の看板 */
+  if(TR.cz < s.zf + 2) q.offs.forEach(function(off, k){
+    var zz = s.zf + TR_S * 0.9, p = P(s.bx + off * TR_W * trSS(0.9), zz); if(!p || zz - TR.camZ < 9) return;
+    var sc = Math.min(p[2], H / 7), bw = 3.2 * sc, bh = 1.15 * sc, by = p[1] - 2.7 * sc, on = k === q.sel;
+    x.fillStyle = '#5a3d22'; x.fillRect(p[0] - sc * 0.08, by + bh, sc * 0.16, p[1] - by - bh);
+    x.fillStyle = on ? '#ffd84a' : '#f3e6c8'; x.strokeStyle = '#3a2a18'; x.lineWidth = Math.max(1, sc * 0.1);
+    x.beginPath(); x.rect(p[0] - bw / 2, by, bw, bh); x.fill(); x.stroke();
+    var fs = bh * 0.42; if(fs > 6){ var t = q.mode === 'ja' ? q.opts[k].en : q.opts[k].ja; x.fillStyle = '#2a1d10'; x.font = '800 '+fs+'px Inter,"Zen Kaku Gothic New",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      var tw = x.measureText(t).width; if(tw > bw * 0.92){ fs *= bw * 0.92 / tw; x.font = '800 '+fs+'px Inter,"Zen Kaku Gothic New",sans-serif'; } x.fillText(t, p[0], by + bh / 2); }
+  });
+  /* 分かれ道の手前の切りかえ矢印 */
+  if(TR.cz < s.zf && q.sel >= 0){ var pa = P(s.bx, s.zf - 1.5); if(pa){ x.fillStyle = '#ffd84a'; x.strokeStyle = '#3a2a18'; x.lineWidth = 2; var dir = q.offs[q.sel], ax = pa[0], ay = pa[1] - pa[2] * 0.6, sz = pa[2] * 0.8;
+    x.beginPath(); if(dir === 0){ x.moveTo(ax, ay - sz); x.lineTo(ax + sz * .7, ay); x.lineTo(ax - sz * .7, ay); } else { x.moveTo(ax + dir * sz, ay); x.lineTo(ax, ay - sz * .6); x.lineTo(ax, ay + sz * .6); } x.closePath(); x.fill(); x.stroke(); } }
+  /* 速さの線 */
+  var sp = (TR.v - TR_V0) / 18; if(sp > 0.15 && TR.mode === 'go'){ x.strokeStyle = 'rgba(255,255,255,'+(sp * 0.5)+')'; x.lineWidth = 1.5; x.beginPath(); for(i = 0; i < 10; i++){ var ly = HY + 20 + ((now / 4 * (1 + sp) + i * 53) % (H - HY)), lx = i % 2 ? W * 0.04 + (i * 13) % 30 : W * 0.96 - (i * 13) % 30; x.moveTo(lx, ly); x.lineTo(lx, ly + 18 + sp * 40); } x.stroke(); }
+  /* 破片 */
+  var cart = $('trCart'), cb = cart ? cart.getBoundingClientRect() : null, vb = cv.getBoundingClientRect();
+  if(TR.parts.length && cb){ var cx = cb.left - vb.left + cb.width / 2, cy = cb.top - vb.top + cb.height * 0.6;
+    TR.parts = TR.parts.filter(function(p){ p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; if(p.age > p.life) return false; x.globalAlpha = 1 - p.age / p.life; x.fillStyle = p.c; x.fillRect(cx + p.x, cy + p.y, 6, 4); return true; }); x.globalAlpha = 1; }
+  x.restore();
+  /* トロッコ（左右の傾き・脱線） */
+  if(cart){ var tilt = (trX(TR.cz + 3) - trX(TR.cz)) * 6, tf = 'translateX(-50%) rotate('+tilt.toFixed(1)+'deg)';
+    if(TR.mode === 'crash'){ var tc = (now - TR.tCrash) / 1000; tf = 'translateX(-50%) translate('+(tc * 60 * (TR.wrong < 0 ? 1 : (q.offs[TR.wrong] || 1)))+'px,'+(tc * tc * 380 - Math.min(tc, 0.25) * 120)+'px) rotate('+(tc * 220)+'deg)'; }
+    else if(TR.mode === 'go') tf += ' translateY('+(Math.sin(now / 60) * Math.min(2, TR.v / 12)).toFixed(1)+'px)';
+    cart.style.transform = tf; }
+}
+function trStop(){ if(TR){ cancelAnimationFrame(TR.raf); TR.run = false; } TR = null; try{ speechSynthesis.cancel(); }catch(e){} wakeOff(); }
+function trEnd(){
+  var n = TR ? TR.n : 0, c = trCls(n), q = TR ? TR.seg.q : null;
+  trStop();
+  S.tr = S.tr || {best:0, runs:0};
+  var rec = n > (S.tr.best || 0); if(rec) S.tr.best = n; S.tr.runs = (S.tr.runs || 0) + 1;
+  var xp = 3 + Math.min(12, Math.floor(n / 2)); addXP(xp); bumpStreak();
+  var healed = false; if(S.hp < MAXHP && n >= 5){ S.hp++; healed = true; }
+  save(); SND.win(); if(rec && n >= 10) confetti();
+  $('les').innerHTML = '<div class="done"><div class="in"><div class="mas">'+mascot(n >= 10 ? 'yay' : 'hi')+'</div><h2>'+(rec && n ? '自己ベスト！' : '終点')+'</h2>'
+    + '<div class="htres"><b>'+n+'<small> 駅</small></b><span class="in">'+c[1]+'</span></div><p style="margin:0 0 10px;font-weight:900">'+esc(c[2])+'</p>'
+    + '<div class="chart"><dl>'+(q ? '<dt>最後の問題</dt><dd><span class="en">'+esc(q.w.en)+'</span>（'+esc(q.w.ja)+'）</dd>' : '')+'<dt>自己ベスト</dt><dd>'+S.tr.best+' 駅</dd><dt>もらったXP</dt><dd>+'+xp+'</dd></dl></div>'
+    + (healed ? '<p class="note" style="margin:0">カシオレを1杯おかわり。</p>' : '')
+    + '<div style="display:grid;gap:10px;width:100%"><button class="pb" type="button" data-trgo="1">もう一度</button><button class="pb ghost" type="button" data-trx="1">おわる</button></div></div></div>';
   hdr();
 }
 /* （いまは自主練の一覧から外してある。入口は startPractice('hunt') のみ） */
@@ -2804,6 +3013,7 @@ function htEnd(){
     $('htK').classList.add('in'); $('htLate').classList.add('in'); SND.win(); if(rec || c[1] === 'S') confetti(); })(t0);
 }
 $('les').addEventListener('pointerdown', function(e){ var t = e.target.closest('[data-htc]'); if(t){ e.preventDefault(); htTap(+t.dataset.htc); } });
+$('les').addEventListener('pointerdown', function(e){ var t = e.target.closest('[data-trs]'); if(t && TR){ e.preventDefault(); trPick(+t.dataset.trs); } });
 $('les').addEventListener('pointerdown', function(e){ var t = e.target.closest('[data-mrk]'); if(t){ e.preventDefault(); mrKey(t.dataset.mrk); } });
 /* フリック入力：タップで1文字目、左・上・右にはじくと2〜4文字目（スマホの英語フリックと同じ並び） */
 var MR_FLICK = ['abc','def','ghi','jkl','mno','pqrs','tuv','wxyz'], MF = null;
@@ -2903,6 +3113,7 @@ var ACH = [
   {id:'all', name:'外来コンプリート', how:'すべての番号を診る', ok:function(){ return NODES.every(function(n){ return S.done[n.id] != null; }); }},
   {id:'rankSS', name:'院内の伝説', how:'英語力ランクで SS を取る', ok:function(){ return !!(S.rank && S.rank.best && S.rank.best.r === 'SS'); }},
   {id:'moon', name:'月面着陸', how:'つづりロケットで月に着く', ok:function(){ return !!(S.roc && S.roc.best >= MR_CLS[0][0]); }},
+  {id:'tr40', name:'線路の主', how:'ことばトロッコで40駅', ok:function(){ return !!(S.tr && S.tr.best >= 40); }},
   {id:'kc30', name:'カルテの守護神', how:'カルテチェックで30人正解', ok:function(){ return !!(S.kc && S.kc.best >= 30); }},
   {id:'ward', name:'病棟の名探偵', how:'病室パズルの最終問題を解く', ok:function(){ return !!(S.ward && S.ward.st && S.ward.st[WARD.stages.length - 1]); }}
 ];
@@ -3249,6 +3460,7 @@ function mergeEigo(b, l, c){
   var lr = ls.rank, cr = cs.rank;
   if(lr || cr){ lr = lr || {hist:[]}; cr = cr || {hist:[]}; var hm = {}; (lr.hist||[]).concat(cr.hist||[]).forEach(function(h){ hm[h.t] = h; });
     o.rank = {hist:Object.keys(hm).sort().map(function(k){ return hm[k]; }).slice(-30), best:(cr.best && (!lr.best || cr.best.score > lr.best.score)) ? cr.best : lr.best, last:lr.last || cr.last, day:dnum(cr.day||'') > dnum(lr.day||'') ? cr.day : lr.day}; }
+  if(ls.tr || cs.tr){ var bt = bs.tr || {}, lt = ls.tr || {}, ct = cs.tr || {}; o.tr = {best:Math.max(lt.best||0, ct.best||0), runs:U.add3(bt.runs, lt.runs, ct.runs)}; }
   if(ls.kc || cs.kc){ var bk = bs.kc || {}, lk = ls.kc || {}, ck = cs.kc || {}; o.kc = {best:Math.max(lk.best||0, ck.best||0), runs:U.add3(bk.runs, lk.runs, ck.runs)}; }
   if(ls.ward || cs.ward){ var lw2 = ls.ward || {st:{}}, cw2 = cs.ward || {st:{}}; o.ward = {st:{}, save:lw2.save || null}; [lw2.st||{}, cw2.st||{}].forEach(function(m){ for(var k in m) o.ward.st[k] = Math.max(o.ward.st[k]||0, m[k]); }); }
   if(ls.hunt || cs.hunt){ var bh = bs.hunt || {}, lh = ls.hunt || {}, chh = cs.hunt || {}; o.hunt = {best:Math.max(lh.best||0, chh.best||0), runs:U.add3(bh.runs, lh.runs, chh.runs)}; }
