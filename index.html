@@ -232,22 +232,21 @@ kana:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden
  <g fill="#ffb02e"><path d="M92 70l5 12l12 5l-12 5l-5 12l-5-12l-12-5l12-5z"/><path d="M386 170l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z"/><path d="M110 168l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z" fill="#3d9df3"/></g>
 </svg>`,
 kogi:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
- <ellipse cx="240" cy="230" rx="180" ry="7" fill="currentColor" opacity=".1"/>
- <g transform="rotate(-4 160 124)">
-  <rect x="78" y="40" width="168" height="182" rx="12" fill="#f2efe6" stroke="currentColor" stroke-width="3"/>
-  <rect x="72" y="34" width="168" height="182" rx="12" fill="#fff" stroke="currentColor" stroke-width="3"/>
-  <path d="M72 46a12 12 0 0 1 12-12h144a12 12 0 0 1 12 12v30H72z" fill="#e0401c" stroke="currentColor" stroke-width="3"/>
-  <text x="156" y="64" font-size="20" font-weight="900" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">きょう</text>
-  <circle cx="110" cy="34" r="7" fill="#fff" stroke="currentColor" stroke-width="3"/><circle cx="202" cy="34" r="7" fill="#fff" stroke="currentColor" stroke-width="3"/>
-  <text x="156" y="168" font-size="84" font-weight="900" text-anchor="middle" fill="#18181b" font-family="system-ui,sans-serif">${new Date().getDate()}</text>
-  <text x="156" y="200" font-size="16" font-weight="700" text-anchor="middle" fill="#6b6b75" font-family="system-ui,sans-serif">${'日月火水木金土'[new Date().getDay()]}曜日</text>
- </g>
- <g transform="rotate(5 340 130)">
-  <rect x="262" y="62" width="150" height="150" rx="10" fill="#fff" stroke="currentColor" stroke-width="3"/>
-  <path d="M282 96h110M282 120h110M282 144h80M282 168h96" stroke="#c9d6f2" stroke-width="5" stroke-linecap="round"/>
-  <path d="M282 192h24l8-16 10 30 10-22 6 8h52" fill="none" stroke="#e0401c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
- </g>
- <g transform="rotate(38 404 74)"><rect x="396" y="26" width="16" height="96" rx="3" fill="#ef8a12" stroke="currentColor" stroke-width="3"/><path d="M396 122l8 18 8-18z" fill="#f6e2c4" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g>
+ <rect x="0" y="0" width="480" height="240" fill="#2b2f3a" opacity=".07"/>
+ <rect x="98" y="12" width="284" height="8" rx="4" fill="currentColor" opacity=".55"/>
+ <rect x="104" y="18" width="272" height="150" rx="6" fill="#fff" stroke="currentColor" stroke-width="3"/>
+ <rect x="104" y="18" width="272" height="32" rx="6" fill="#2f6fdd"/><rect x="104" y="40" width="272" height="10" fill="#2f6fdd"/>
+ <text x="120" y="41" font-size="17" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">本日の講義</text>
+ <rect x="300" y="25" width="66" height="18" rx="9" fill="#fff"/><text x="333" y="39" font-size="12" font-weight="900" text-anchor="middle" fill="#2f6fdd" font-family="system-ui,sans-serif">${new Date().getMonth()+1}/${new Date().getDate()}</text>
+ <path d="M122 72h96M122 90h80M122 108h88" stroke="#c9d1df" stroke-width="7" stroke-linecap="round"/>
+ <rect x="122" y="124" width="14" height="30" fill="#ef8a12"/><rect x="142" y="112" width="14" height="42" fill="#1f9a55"/><rect x="162" y="100" width="14" height="54" fill="#e0401c"/><rect x="182" y="118" width="14" height="36" fill="#7b4bd6"/>
+ <path d="M236 128h30l10-22 14 44 12-30 8 8h46" fill="none" stroke="#e0401c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="318" cy="84" r="6" fill="#e0401c"/><circle cx="318" cy="84" r="13" fill="#e0401c" opacity=".25"/>
+ <path d="M400 150l-80-64" stroke="#e0401c" stroke-width="2" opacity=".55"/>
+ <path d="M384 238v-58l16-14h46l12 14v58z" fill="#8a5a33" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M392 166h58" stroke="currentColor" stroke-width="3"/>
+ <path d="M404 166v-22q0-8 8-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="408" y="124" width="12" height="16" rx="6" fill="#3a3a42" transform="rotate(-30 414 132)"/>
+ ${[[40,206],[96,212],[152,206],[208,212],[264,206],[320,212]].map(([x,y],i)=>`<g fill="${['#3a3f4c','#535a6b','#2f3440','#4a5060','#3a3f4c','#535a6b'][i]}"><circle cx="${x}" cy="${y}" r="17"/><path d="M${x-30} 240q2-26 30-26t30 26z"/></g>`).join('')}
 </svg>`,
 monitor:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <ellipse cx="240" cy="214" rx="170" ry="10" fill="currentColor" opacity=".08"/>
