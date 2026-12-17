@@ -108,9 +108,9 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 </main>
 <script>
 {
-const PER=[['naika','内科'],['kyukyu','救急'],['geka','外科'],['other','ほかの科'],['shoni','小児科']];
-const ORDER={naika:0,kyukyu:1,geka:2,other:3,shoni:4};
-const TABS=[['all','すべて'],['naika','内科'],['kyukyu','救急'],['geka','外科'],['shoni','小児科'],['other','ほかの科'],['case','症例']];
+const PER=[['naika','内科'],['geka','外科'],['other','ほかの科'],['kyukyu','救急'],['shoni','小児科']];
+const ORDER={naika:0,geka:1,other:2,kyukyu:3,shoni:4};
+const TABS=[['all','すべて'],['naika','内科'],['geka','外科'],['other','ほかの科'],['kyukyu','救急'],['shoni','小児科'],['case','症例']];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const W='日月火水木金土';
 const jst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
