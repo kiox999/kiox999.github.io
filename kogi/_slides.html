@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<!-- PDF 用のスライド（16:9）。kogi/s/YYYY-MM-DD-<dept>.html にコピーして使う。HOWTO.md の「4. PDF を作る」を読むこと -->
+<title>{{タイトル}}（スライド）｜きょうの講義</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../common/kashiore-gothic.css">
+<link rel="stylesheet" href="../slides.css">
+</head>
+<body data-dept="{{dept}}">
+
+<!-- 表紙 -->
+<section class="s cover">
+  <div class="kicker">きょうの講義　{{科名}}　{{YYYY.MM.DD}}</div>
+  <h1>{{タイトル（2行まで）}}</h1>
+  <div class="sub">{{ひとことで}}</div>
+  <div class="meta">対象：{{対象}}</div>
+  <div class="brand">カシオレ工房</div>
+</section>
+
+<!-- 本文スライド：1枚1メッセージ。h2 の下に、以下の部品を組み合わせる -->
+<section class="s">
+  <h2>{{見出し}}</h2>
+  <!-- 部品の例（使わないものは消す）
+    <p>本文（28px）</p>  <p class="sm">小さめの本文</p>  <span class="r">赤で強調</span>  <span class="a">科の色で強調</span>
+    <div class="box"><b>ここがポイント</b>…</div>   <div class="warn"><b>注意</b>…</div>
+    <div class="cols">…2列…</div>  <div class="cols3">…3列…</div>
+    <div class="card"><h3>見出し</h3><p class="sm">…</p></div>
+    <div class="num">7</div>（大きな数字）
+    <div class="flow"><div><b>①</b>…</div><i>›</i><div><b>②</b>…</div></div>（横のフローチャート）
+    <table class="t"><thead><tr><th>…</th></tr></thead><tbody><tr><th>…</th><td>…</td></tr></tbody></table>
+    <svg viewBox="0 0 1136 420" width="1136" height="420">…</svg>（図は自分で描く）
+  -->
+  <div class="src">{{このスライドの出典（著者・誌名・年）}}</div>
+  <div class="pg">2</div>
+</section>
+
+<!-- まとめ -->
+<section class="s take">
+  <h2>Take home message</h2>
+  <ol><li>{{1}}</li><li>{{2}}</li><li>{{3}}</li></ol>
+  <div class="pg">{{n}}</div>
+</section>
+
+<!-- 参考文献（最後） -->
+<section class="s refs">
+  <h2>参考文献</h2>
+  <ol><li>{{出典}}</li></ol>
+  <div class="note">この資料は AI（Claude）が作成した学習用の資料です。診療に使うときは、必ず最新のガイドラインや添付文書で確かめてください。　講義ページ：kiox999.github.io/kogi/l/{{YYYY-MM-DD}}-{{dept}}.html</div>
+  <div class="pg">{{n}}</div>
+</section>
+
+</body>
+</html>

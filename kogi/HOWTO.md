@@ -4,7 +4,7 @@
 定期タスクは科ごとに分かれていて、それぞれが自分の科の1本だけを作ります。
 
 - 科と dept の対応：内科 `naika`、救急 `kyukyu`、外科 `geka`、小児科 `shoni`、ほかの科（日替わり）`other`
-- 変更してよいのは `kogi/l/`・`kogi/pdf/`・`kogi/data/index.json` だけ。ほかのファイルは触らない。
+- 変更してよいのは `kogi/l/`・`kogi/s/`・`kogi/pdf/`・`kogi/data/index.json` だけ。ほかのファイルは触らない。
 
 ## 1. 今日のテーマを決める
 
@@ -54,19 +54,31 @@ else:
 - 記号や略語は読める形にする（例：「SpO2」→「サチュレーション」、「mg/kg」→「キログラムあたりミリグラム」、「≧」→「以上」）。表の中身を全部読むのではなく、要点を言葉で言う。
 - JSON として正しく読めること（ダブルクオートのエスケープに注意）。
 
-## 4. PDF を作る
+## 4. PDF を作る（講義ページの印刷ではなく、スライドで）
 
-Playwright（Chromium）で講義ページを A4 で印刷する。印刷用の見た目は `kogi.css` に入っている。
+PDF は講義ページをそのまま印刷したものではなく、**横長（16:9）の講義スライド**として別に作る。講義ページは読み物、PDF はスライド、と役割を分ける（カシの希望。ページの印刷版は読みにくい）。
+
+1. `kogi/_slides.html` をコピーして `kogi/s/YYYY-MM-DD-<dept>.html` を作る。見た目は `kogi/slides.css`（1枚 1280×720）。見本：`kogi/s/2026-12-17-kyukyu.html`。
+2. 中身は講義ページと同じ内容・同じ出典で、スライド向けに組み直す。
+   - 12〜18枚。表紙 →「今日の内容」→ 本文 → 確認クイズ（答えも載せる）→ Take home message → 参考文献。
+   - **1枚1メッセージ**。文は短く、本文は大きな文字のまま（`.sm` より小さくしない）。長い説明は講義ページに任せる。
+   - 表・フローチャート・大きな数字・自分で描いた SVG の図を多めに。強調は `.r`（赤）。
+   - 各スライドの下に小さく出典（`.src`）とページ番号（`.pg`）。
+   - カードや囲みの左側に太い縦線は入れない（`slides.css` の部品をそのまま使う）。
+3. Playwright（Chromium）で PDF にする。リポジトリのルートを http で配ってから開く（`../slides.css` と `../../common/` を読むため）。
 
 ```python
 from playwright.sync_api import sync_playwright
 import http.server, threading, functools
-# リポジトリのルートを http で配ってから開く（../kogi.css を読むため）
+# root を http://127.0.0.1:PORT/ で配る
+pg.goto(f'http://127.0.0.1:{PORT}/kogi/s/{name}.html'); pg.wait_for_load_state('networkidle'); pg.wait_for_timeout(800)
+# はみ出しチェック：各 .s の中の要素がスライドの外に出ていないこと
+pg.emulate_media(media='print')
+pg.pdf(path=f'kogi/pdf/{name}.pdf', width='1280px', height='720px', print_background=True, prefer_css_page_size=True)
 ```
 
-- `page.pdf(path='kogi/pdf/YYYY-MM-DD-<dept>.pdf', format='A4', print_background=True)`
-- Web フォントが読めない環境でも、日本語が豆腐（□）にならないこと。全ページを画像にして目で確かめ、はみ出し・重なり・文字化けがあれば直す。
-- `kogi/pdf/` の中で、日付が今日から30日より前の PDF は消し、`index.json` の該当する `pdf` を `null` にする。
+- 全ページを画像にして目で確かめ、はみ出し・重なり・文字化け（□）・SVG の文字が枠からはみ出していないかを直す。
+- `kogi/pdf/` の中で、日付が今日から30日より前の PDF は消し、`index.json` の該当する `pdf` を `null` にする（`kogi/s/` の HTML は残してよい）。
 
 ## 5. 一覧に足す
 
@@ -80,6 +92,6 @@ import http.server, threading, functools
 
 ## 6. 公開する
 
-- JSON が正しく読めること、講義ページの `k-say` が JSON として読めることを確かめる。
+- JSON が正しく読めること、講義ページの `k-say` が JSON として読めることを確かめる。`kogi/s/` のスライドも一緒にコミットする。
 - ほかの科の定期タスクも同じリポジトリに書き込むので、push の前に `git fetch` して rebase する。push が拒否されたら、fetch・rebase して最大3回までやり直す。`index.json` が衝突したら、両方の items を残して日付の新しい順に並べ直す。
 - コミットメッセージ例「きょうの講義 YYYY-MM-DD 内科」。
