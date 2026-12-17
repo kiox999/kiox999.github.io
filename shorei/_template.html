@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- ▼ {{…}} を埋め、下の <script id="case"> に症例の JSON を書く。HOWTO.md を必ず読むこと -->
+<title>{{タイトル}}｜夕方の症例｜カシオレ工房</title>
+<meta name="description" content="{{要約 80字以内。診断名は書かない}}">
+<link rel="canonical" href="https://kiox999.github.io/shorei/c/{{YYYY-MM-DD}}.html">
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="カシオレ工房">
+<meta property="og:title" content="{{タイトル}}｜夕方の症例">
+<meta property="og:description" content="{{要約 80字以内。診断名は書かない}}">
+<meta property="og:image" content="https://kiox999.github.io/shorei/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common/kashiore-gothic.css">
+<link rel="stylesheet" href="/kogi/kogi.css">
+<link rel="stylesheet" href="../shorei.css">
+<script src="/common/koubou.js"></script>
+<script>try{window.Koubou&&Koubou.track('shorei')}catch(e){}</script>
+</head>
+<body data-dept="{{dept}}">
+<header class="kbar"><div class="wrap"><a class="kback" href="../">← 夕方の症例</a><b>夕方の症例</b></div></header>
+<main class="wrap">
+  <header class="khead">
+    <span class="kchip">{{分野}}</span><span class="kdate">{{YYYY年M月D日}}</span>
+    <h1>{{タイトル}}</h1>
+    <p class="kmeta">設問 {{設問数}}つ　・　目安 {{分}}分</p>
+  </header>
+  <article class="kbody">
+    <section id="case0">
+      <h2>症例</h2>
+      {{最初の提示（HTML）}}
+    </section>
+    <div id="steps"></div>
+    <div id="end"></div>
+  </article>
+  <p class="kfoot">症例は学習用に作った架空のものです。問題と解説は AI（Claude）が作成し、自動で公開しています。カシオレ工房の医師が毎回の内容を確かめているわけではありません。診療に使うときは、必ず最新のガイドラインや添付文書で確かめてください。</p>
+</main>
+<script type="application/json" id="case">
+{{症例の JSON}}
+</script>
+<script src="../shorei.js"></script>
+</body>
+</html>

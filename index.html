@@ -145,10 +145,14 @@ const WORKS=[
    date:'2026-12-14'},
   {title:'きょうの講義',href:'/kogi/',pic:'kogi',
    text:'内科・救急・外科・小児科と、日替わりでもう1科。研修医向けの短い講義を毎日。読む・聞く・PDFで。',
+   date:'2026-12-17'},
+  {title:'夕方の症例',href:'/shorei/',pic:'shorei',
+   text:'救急を中心に、研修医向けの症例問題を毎日夕方に1題。経過を追いながら答えて、その場で答え合わせ。',
    date:'2026-12-17'}
 ];
 /* 更新履歴：作品ごと・日ごとに1行でまとめる。新しいものを上に */
 const LOG=[
+  {date:'2026-12-17',text:'「夕方の症例」を始めました。救急を中心に、研修医向けの症例問題を毎日夕方に1題公開します。'},
   {date:'2026-12-17',text:'「きょうの講義」を始めました。内科・救急・外科・小児科と日替わりの1科、毎日5本の講義を公開します。'},
   {date:'2026-12-14',text:'「かなつなぎ」を工房に入れました。'},
   {date:'2026-12-11',tag:'けさの医療ニュース',text:'掲載。毎朝更新、医師・看護師・一般向けの要約を切り替え'},
@@ -238,6 +242,15 @@ kogi:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden
  ${[['内科','#2f6fdd',66,74],['救急','#e0401c',178,74],['外科','#1f9a55',290,74],['小児科','#ef8a12',66,138],['皮膚科','#7b4bd6',178,138]].map(([t,c,x,y])=>`<rect x="${x}" y="${y}" width="100" height="52" rx="6" fill="#fbfaf6" transform="rotate(${(x*7%5)-2} ${x+50} ${y+26})"/><rect x="${x}" y="${y}" width="100" height="10" rx="3" fill="${c}" transform="rotate(${(x*7%5)-2} ${x+50} ${y+26})"/><text x="${x+50}" y="${y+40}" font-size="16" font-weight="900" text-anchor="middle" fill="${c}" font-family="system-ui,sans-serif" transform="rotate(${(x*7%5)-2} ${x+50} ${y+26})">${t}</text>`).join('')}
  <g transform="translate(316 140)"><circle cx="28" cy="28" r="28" fill="#e0401c" stroke="#fbfaf6" stroke-width="3"/><path d="M21 15v26l21-13z" fill="#fff"/></g>
  <path d="M60 214h120" stroke="#e9e4d4" stroke-width="5" stroke-linecap="round"/><rect x="190" y="206" width="26" height="8" rx="2" fill="#f6f2e6"/>
+</svg>`,
+shorei:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <ellipse cx="240" cy="230" rx="190" ry="7" fill="currentColor" opacity=".1"/>
+ <rect x="0" y="0" width="480" height="240" fill="#ffe9dc" opacity=".55"/>
+ <circle cx="404" cy="56" r="30" fill="#ef8a12" opacity=".85"/>
+ <rect x="70" y="26" width="300" height="196" rx="16" fill="#fff" stroke="currentColor" stroke-width="3"/>
+ <rect x="90" y="44" width="70" height="20" rx="10" fill="#e0401c"/><text x="125" y="59" font-size="12" font-weight="900" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">症例</text>
+ <path d="M92 84h200M92 100h150" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".25"/>
+ ${[['A',122,0],['B',152,1],['C',182,0]].map(([l,y,ok])=>`<rect x="92" y="${y-6}" width="258" height="24" rx="8" fill="${ok?'#ecf8f1':'#fff'}" stroke="${ok?'#1f9a55':'#d6d6dc'}" stroke-width="2.5"/><circle cx="106" cy="${y+6}" r="8" fill="${ok?'#1f9a55':'#ececf0'}"/><text x="106" y="${y+10}" font-size="10" font-weight="900" text-anchor="middle" fill="${ok?'#fff':'#666'}" font-family="system-ui,sans-serif">${l}</text>${ok?`<path d="M322 ${y+6}l6 6 12-13" fill="none" stroke="#1f9a55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:''}`).join('')}
 </svg>`,
 monitor:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <ellipse cx="240" cy="214" rx="170" ry="10" fill="currentColor" opacity=".08"/>

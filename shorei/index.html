@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夕方の症例｜研修医向けの毎日の症例問題（無料）｜カシオレ工房</title>
+<meta name="description" content="救急を中心に、初期研修医向けの症例問題を毎日夕方に1題。経過を追いながら設問に答えて、その場で答え合わせ。無料・登録不要。">
+<link rel="canonical" href="https://kiox999.github.io/shorei/">
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="カシオレ工房">
+<meta property="og:title" content="夕方の症例 ─ 毎日1題の症例問題">
+<meta property="og:description" content="救急を中心に、研修医向けの症例問題を毎日夕方に1題。無料・登録不要。">
+<meta property="og:image" content="https://kiox999.github.io/shorei/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common/kashiore-gothic.css">
+<link rel="stylesheet" href="/kogi/kogi.css">
+<script src="/common/koubou.js"></script>
+<script>try{window.Koubou&&Koubou.track('shorei')}catch(e){}</script>
+<style>
+.wrap{max-width:1000px}
+.hero{padding:30px 0 6px}
+.hero h1{font:900 clamp(34px,6vw,52px)/1.1 "KashioreGothic",sans-serif}
+.hero p{margin:10px 0 0;color:var(--mut);max-width:40em}
+.today{margin:24px 0 0}
+.today h2,.past h2{font:700 18px "Zen Kaku Gothic New",sans-serif;display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.past h2 small{font-weight:500;color:var(--mut);font-size:14px}
+.big{display:flex;flex-direction:column;gap:10px;padding:22px 24px;border-radius:22px;background:var(--tint);border:2px solid var(--acc);color:var(--ink);text-decoration:none;transition:transform .15s}
+.big:hover{transform:translateY(-2px)}
+.big .kchip{align-self:flex-start;font-size:13px}
+.big h3{font-size:clamp(22px,3.4vw,28px);line-height:1.35}
+.big p{margin:0;color:var(--mut)}
+.big .foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.big .foot b{margin-left:auto;color:var(--acc);font-size:16px}
+.empty{padding:24px;border:2px dashed var(--line);border-radius:18px;color:var(--mut)}
+.past{margin-top:34px}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-bottom:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:7.5em 6em minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 4px;color:var(--ink);text-decoration:none}
+.list a:hover{background:var(--panel)}
+.list time{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.list .kchip{justify-self:start;font-size:12px;padding:1px 10px}
+.list span.t{font-weight:700}
+.list span.m{font-size:13px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.list span.m.done{color:#1f9a55;font-weight:700}
+@media(max-width:600px){.list a{grid-template-columns:auto minmax(0,1fr) auto}.list span.t{grid-column:1/-1;order:3}}
+.more{margin:14px 0 0;min-height:44px;padding:4px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.how{margin:34px 0 60px;padding:16px 18px;border-radius:14px;background:var(--panel);font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body data-dept="kyukyu">
+<header class="kbar"><div class="wrap"><a class="kback" href="/">← カシオレ工房</a><b>夕方の症例</b></div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>夕方の症例</h1>
+    <p>救急を中心に、研修医向けの症例を毎日夕方に1題。経過を追いながら答えていきます。</p>
+  </section>
+  <section class="today"><h2 id="todayH">今日の症例</h2><div id="today"><div class="empty">読み込み中…</div></div></section>
+  <section class="past">
+    <h2>これまでの症例<small id="cnt"></small></h2>
+    <ul class="list" id="list"></ul>
+    <button class="more" id="more" type="button" hidden>もっと見る</button>
+  </section>
+  <p class="how">症例は学習用に作った架空のものです。問題と解説は AI（Claude）が作成し、自動で公開しています。カシオレ工房の医師が毎回の内容を確かめているわけではありません。診療に使うときは、必ず最新のガイドラインや添付文書で確かめてください。</p>
+</main>
+<script>
+(function(){
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var done={};try{done=JSON.parse(localStorage.getItem('shorei-done')||'{}')}catch(e){}
+  var items=[],shown=30;
+  function md(d){var p=d.split('-');return (+p[1])+'月'+(+p[2])+'日'}
+  function list(){
+    var L=document.getElementById('list');
+    L.innerHTML=items.slice(0,shown).map(function(it){
+      var r=done[it.date];
+      return '<li><a href="'+esc(it.url)+'" data-dept="'+esc(it.dept)+'"><time>'+esc(it.date)+'</time><span class="kchip">'+esc(it.area)+'</span><span class="t">'+esc(it.title)+'</span><span class="m'+(r?' done':'')+'">'+(r?'✓ '+esc(r):'設問'+esc(it.qs))+'</span></a></li>';
+    }).join('');
+    document.getElementById('cnt').textContent=items.length?items.length+'題':'';
+    document.getElementById('more').hidden=items.length<=shown;
+  }
+  document.getElementById('more').onclick=function(){shown+=30;list()};
+  fetch('data/index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+    items=(d.items||[]).slice().sort(function(a,b){return a.date<b.date?1:-1});
+    var T=document.getElementById('today');
+    if(!items.length){T.innerHTML='<div class="empty">最初の症例は、まもなく出ます。</div>';document.getElementById('list').innerHTML='';return}
+    var it=items[0],r=done[it.date];
+    document.getElementById('todayH').textContent=md(it.date)+'の症例';
+    T.innerHTML='<a class="big" href="'+esc(it.url)+'" data-dept="'+esc(it.dept)+'"><span class="kchip">'+esc(it.area)+'</span><h3>'+esc(it.title)+'</h3><p>'+esc(it.summary)+'</p><div class="foot"><span>設問'+esc(it.qs)+'つ・目安'+esc(it.mins)+'分</span><b>'+(r?'✓ '+esc(r)+' もう一度 →':'解く →')+'</b></div></a>';
+    list();
+  }).catch(function(){document.getElementById('today').innerHTML='<div class="empty">読み込めませんでした。</div>'});
+})();
+</script>
+</body>
+</html>

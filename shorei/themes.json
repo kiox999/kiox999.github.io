@@ -1,0 +1,366 @@
+{
+ "start": "2026-12-17",
+ "rule": "N = 日本時間の今日 - start の日数。cases[N % len] が今日の題材。",
+ "cases": [
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "胸痛（急性冠症候群）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "突然の背部痛（急性大動脈解離）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "呼吸困難（肺血栓塞栓症）"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "熱性けいれん"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "意識障害（低血糖・AIUEOTIPS）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "めまい（後方循環の脳梗塞を見逃さない）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "頭痛（くも膜下出血）"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "右下腹部痛（虫垂炎）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "失神（心原性失神の見分け方）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "発熱と低血圧（敗血症性ショック）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "アナフィラキシー"
+  },
+  {
+   "area": "病棟急変",
+   "dept": "naika",
+   "theme": "夜間の SpO2 低下"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "急性発症の片麻痺（脳梗塞と血栓溶解）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "高齢者の転倒（頭部外傷と抗凝固薬）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "動悸（頻脈性不整脈）"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "乳児の発熱（重症細菌感染症）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "徐脈（高K血症・房室ブロック）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "喘息発作"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "COPD 増悪と CO2 ナルコーシス"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "腹痛と嘔吐（腸閉塞・絞扼）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "吐血（上部消化管出血）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "下血（下部消化管出血）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "糖尿病性ケトアシドーシス"
+  },
+  {
+   "area": "病棟急変",
+   "dept": "naika",
+   "theme": "術後・入院中の発熱"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "急性中毒（過量服薬）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "アルコール離脱"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "熱中症"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "小児の脱水（胃腸炎）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "偶発性低体温症"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "一酸化炭素中毒"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "急性心不全（クリニカルシナリオ）"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "高エネルギー外傷（Primary survey）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "けいれん重積"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "髄膜炎・脳炎"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "低ナトリウム血症"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "クループと喉頭蓋炎"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "高カリウム血症"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "急性腎障害"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "腹痛の高齢者（腸間膜虚血）"
+  },
+  {
+   "area": "病棟急変",
+   "dept": "naika",
+   "theme": "夜間の不穏・せん妄"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "胸痛（気胸）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "喀血"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "尿路結石と腎盂腎炎の重なり"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "胆管炎・胆嚢炎"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "精巣捻転・陰嚢痛"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "異所性妊娠"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "高血圧緊急症"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "小児の誤飲（ボタン電池・磁石）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "急性膵炎"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "大動脈瘤破裂"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "深部静脈血栓症"
+  },
+  {
+   "area": "病棟急変",
+   "dept": "naika",
+   "theme": "入院中の急な血圧低下"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "咽頭痛（危険な咽頭痛）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "眼の痛みと視力低下（急性緑内障）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "皮膚軟部組織感染症（壊死性筋膜炎）"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "乳児の不機嫌・嘔吐（腸重積）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "脊髄損傷を疑う外傷"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "熱傷（初期輸液と気道熱傷）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "動物咬傷と破傷風"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "鼠径ヘルニア嵌頓"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "高齢者の発熱と意識障害"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "甲状腺クリーゼ"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "副腎不全"
+  },
+  {
+   "area": "病棟急変",
+   "dept": "naika",
+   "theme": "輸血中の発熱・呼吸苦"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "横紋筋融解症"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "低血糖を繰り返す高齢者"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "くも膜下出血以外の雷鳴頭痛"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "小児のけいれん重積"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "心タンポナーデ"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "心肺停止（ROSC 後の管理）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "肺炎（重症度と入院判断）"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "外傷性気胸・血胸"
+  }
+ ]
+}
