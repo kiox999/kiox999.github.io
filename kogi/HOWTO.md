@@ -63,10 +63,10 @@ PDF は講義ページをそのまま印刷したものではなく、**横長�
    - 12〜18枚。表紙 →「今日の内容」→ 本文 → 確認クイズ（答えも載せる）→ Take home message → 参考文献。
    - **1枚1メッセージ**。文は短く、本文は大きな文字のまま（`.sm` より小さくしない）。長い説明は講義ページに任せる。
    - 表・フローチャート・大きな数字・自分で描いた SVG の図を多めに。強調は `.r`（赤）。
-   - 文字はカシオレゴシック標準だけ。特太・極太・太字は使わない（`slides.css` で固定済み。強調は色と大きさで）。
+   - 文字は Noto Sans JP（`slides.css` で指定済み）。カシオレゴシックは使わない。
    - 各スライドの下に小さく出典（`.src`）とページ番号（`.pg`）。
    - カードや囲みの左側に太い縦線は入れない（`slides.css` の部品をそのまま使う）。
-3. Playwright（Chromium）で PDF にする。リポジトリのルートを http で配ってから開く（`../slides.css` と `../../common/` を読むため）。
+3. Playwright（Chromium）で PDF にする。リポジトリのルートを http で配ってから開く（`../slides.css` を読むため）。
 
 ```python
 from playwright.sync_api import sync_playwright
