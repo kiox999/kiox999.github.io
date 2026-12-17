@@ -69,11 +69,11 @@
     var b=el('div','score');
     b.appendChild(el('div','big',m?n+' / '+m:'おつかれさま'));
     if(m&&m<C.steps.length)b.appendChild(el('p','sub','選択式の設問'));
-    b.appendChild(el('p','dx','<small>この症例は</small>'+C.dx));
     var ag=el('button','kbtn ghost again','もう一度');ag.type='button';ag.onclick=function(){st={a:[],m:st.m};save();render();window.scrollTo({top:0,behavior:'smooth'})};
     b.appendChild(ag);end.appendChild(b);
     if(C.discuss){var d=el('section','discuss');d.innerHTML='<h2>解説</h2>'+C.discuss;end.appendChild(d)}
-    var t=el('section','k-take');t.innerHTML='<h2>Clinical pearls</h2><ol>'+C.take.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>';end.appendChild(t);
+    if(C.course){var g=el('section','discuss');g.innerHTML='<h2>症例の経過</h2>'+C.course;end.appendChild(g)}
+    var t=el('section','k-take');t.innerHTML='<h2>Take home message</h2><ol>'+C.take.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>';end.appendChild(t);
     var s=el('section','k-src');s.innerHTML='<h2>参考文献・資料</h2><ol>'+C.src.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>';end.appendChild(s);
     if(!st.fin){st.fin=n;save();try{localStorage.setItem('shorei-done',JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('shorei-done')||'{}'),(function(o){o[C.date]=m?n+'/'+m:'済';return o})({}))))}catch(e){}}
   }
