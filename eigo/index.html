@@ -2742,6 +2742,7 @@ function trShowQ(){
   $('trQ').textContent = q.mode === 'ja' ? w.ja : q.mode === 'en' ? w.en : '♪';
   $('trQ').className = q.mode === 'en' ? 'en' : '';
   $('trEar').hidden = q.mode !== 'ear';
+  tbDuck(q.mode === 'ear');
   if(q.mode === 'ear') speak(w.en);
 
 }
@@ -2763,7 +2764,7 @@ function trFrame(now){
   var s = TR.seg, q = s.q;
   if(TR.mode === 'go'){
     TR.cz += TR.v * dt;
-    TR.clack -= TR.v * dt; if(TR.clack <= 0){ TR.clack += 6; tone([[110,0,.03,'triangle',.05],[95,.06,.03,'triangle',.04]]); }
+    TR.clack -= TR.v * dt; if(TR.clack <= 0){ TR.clack += 6; var cg = q.mode === 'ear' ? 0.4 : 1; tone([[110,0,.03,'triangle',.05 * cg],[95,.06,.03,'triangle',.04 * cg]]); }
     if(TR.cz >= s.zf && !s.locked){ s.locked = true;
       if(q.sel !== q.ans){ TR.mode = 'doom'; TR.endZ = s.zf + (q.sel < 0 ? 3 : TR_S + 4); TR.wrong = q.sel; speechSynthesis.cancel(); }
       else { trLog(true); TR.n++; SND.ok(); $('trN').textContent = TR.n+' 駅'; TR.ok = 1; var ni = trThIdx(TR.n); if(ni !== TR.th){ TR.thFrom = TR.th; TR.th = ni; TR.thT = now; trBan(TR_CLS[TR_CLS.length - 1 - ni][1]+'ランク　'+TR_TH[ni].name+'へ', '#ffe27a'); SND.combo(); tone([[660,0,.1,'sine',.1],[880,.1,.1,'sine',.1],[1320,.2,.25,'sine',.1]]); } else if(TR.n % 10 === 0){ trBan(TR.n+' 駅 通過！', '#ffe27a'); SND.combo(); } } }
@@ -2794,11 +2795,11 @@ function trFrame(now){
   if(TR.mode === 'crash' && now - TR.tCrash > 3300){ trEnd(); return; }
   TR.raf = requestAnimationFrame(trFrame);
 }
-/* 分かれ道までの秒読み（残り2秒から赤） */
+/* 分かれ道までの秒読み。時間ではなく距離で数えるので、速くなるほど数字の進みも速くなる（残り2から赤） */
 function trCd(){
   var el = $('trCd'); if(!el) return; var s = TR.seg, on = TR.mode === 'go' && TR.cz < s.zf;
   el.classList.toggle('on', on); if(!on) return;
-  var left = Math.max(0, (s.zf - TR.cz) / TR.v), n = Math.ceil(left), fr = Math.max(0, Math.min(1, (s.zf - TR.cz) / (s.zf - s.cz0)));
+  var n = Math.ceil(Math.max(0, s.zf - TR.cz) / 6), fr = Math.max(0, Math.min(1, (s.zf - TR.cz) / (s.zf - s.cz0)));
   $('trCdI').style.width = (fr * 100)+'%';
   var nb = $('trCdN'); if(nb.textContent != n){ nb.textContent = n; el.classList.toggle('low', n <= 2); el.classList.remove('beat'); void el.offsetWidth; el.classList.add('beat');
     /* 秒読みの音（選んだときの「カチッ」とは別の、やわらかい鐘の音）。残り3秒から */
@@ -2943,7 +2944,7 @@ function trDraw(now, dt){
   if(TR.flash){ x.fillStyle = 'rgba(255,255,255,'+TR.flash+')'; x.fillRect(0, 0, W, H); TR.flash = Math.max(0, TR.flash - dt * 4); }
   if(hitT > 0.3){ x.fillStyle = 'rgba(10,8,8,'+Math.min(0.8, (hitT - 0.3) * 0.6)+')'; x.fillRect(0, 0, W, H); }
 }
-function trStop(){ if(TR){ cancelAnimationFrame(TR.raf); TR.run = false; } TR = null; try{ speechSynthesis.cancel(); }catch(e){} wakeOff(); tbStop(); }
+function trStop(){ if(TR){ cancelAnimationFrame(TR.raf); TR.run = false; } TR = null; try{ speechSynthesis.cancel(); }catch(e){} wakeOff(); TB.duck = false; tbStop(); }
 function trEnd(){
   var n = TR ? TR.n : 0, c = trCls(n), q = TR ? TR.seg.q : null;
   trStop();
@@ -3186,7 +3187,10 @@ function rbStop(){
   try{ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); src.stop(t + 0.7); }catch(e){}
 }
 /* ことばトロッコのBGM */
-var TB = {buf:null, src:null, gain:null, want:false, loading:false, vol:0.12};
+var TB = {buf:null, src:null, gain:null, want:false, loading:false, vol:0.12, duck:false};
+function tbVol(){ return TB.duck ? TB.vol * 0.35 : TB.vol; }
+/* 音声問題のあいだは曲を小さく */
+function tbDuck(on){ TB.duck = !!on; if(TB.gain && !document.hidden){ try{ TB.gain.gain.setTargetAtTime(tbVol(), AC.currentTime, 0.12); }catch(e){} } }
 if(typeof S.tbgm !== 'boolean') S.tbgm = true;
 function tbStart(){
   if(!S.tbgm) return; TB.want = true;
@@ -3200,7 +3204,7 @@ function tbStart(){
 function tbPlay(){
   if(TB.src || !TB.buf || !TB.want) return;
   var src = AC.createBufferSource(), g = AC.createGain(); src.buffer = TB.buf; src.loop = true;
-  g.gain.value = 0.0001; g.gain.exponentialRampToValueAtTime(TB.vol, AC.currentTime + 0.6);
+  g.gain.value = 0.0001; g.gain.exponentialRampToValueAtTime(tbVol(), AC.currentTime + 0.6);
   src.connect(g); g.connect(AC.destination); src.start(0); TB.src = src; TB.gain = g;
 }
 function tbStop(){
@@ -3233,7 +3237,7 @@ function pbStop(){
 }
 /* 読み上げのあいだは少し下げる */
 function themeDuck(on){ if(RB.gain){ try{ RB.gain.gain.setTargetAtTime(on ? RB.vol * 0.5 : RB.vol, AC.currentTime, 0.1); }catch(e){} } if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(on ? TH.vol * 0.45 : TH.vol, AC.currentTime, 0.12); }catch(e){} } }
-document.addEventListener('visibilitychange', function(){ if(TB.gain){ try{ TB.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : TB.vol, AC.currentTime, 0.05); }catch(e){} } if(PB.gain){ try{ PB.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : PB.vol, AC.currentTime, 0.05); }catch(e){} } if(RB.gain){ try{ RB.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : RB.vol, AC.currentTime, 0.05); }catch(e){} } if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : TH.vol, AC.currentTime, 0.05); }catch(e){} } });
+document.addEventListener('visibilitychange', function(){ if(TB.gain){ try{ TB.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : tbVol(), AC.currentTime, 0.05); }catch(e){} } if(PB.gain){ try{ PB.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : PB.vol, AC.currentTime, 0.05); }catch(e){} } if(RB.gain){ try{ RB.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : RB.vol, AC.currentTime, 0.05); }catch(e){} } if(TH.gain){ try{ TH.gain.gain.setTargetAtTime(document.hidden ? 0.0001 : TH.vol, AC.currentTime, 0.05); }catch(e){} } });
 window.addEventListener('pagehide', function(){ themeStop(0.05); rbStop(); pbStop(); tbStop(); });
 /* ---------- 実績とスタッフロール。大きな実績を達成したときだけ、テーマ曲つきで流す ---------- */
 var ACH = [
