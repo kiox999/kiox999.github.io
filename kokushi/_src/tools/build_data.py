@@ -178,6 +178,19 @@ encyc = []
 efn = os.path.join(CROOT, 'encyc.json')
 if os.path.exists(efn):
     encyc = json.load(open(efn, encoding='utf8'))
+    # 出題基準の一覧にない重要な項目（敗血症・ショック・ALS・心肺停止など）を足す
+    afn = os.path.join(CROOT, 'encyc_add.json')
+    if os.path.exists(afn):
+        have = {e['n'] for e in encyc}
+        encyc += [e for e in json.load(open(afn, encoding='utf8')) if e['n'] not in have]
+    # 検索用の別名（項目名にない言葉でも引けるように）
+    alfn = os.path.join(CROOT, 'encyc_alias.json')
+    if os.path.exists(alfn):
+        al = json.load(open(alfn, encoding='utf8'))
+        for e in encyc:
+            if e['n'] in al: e['sk'] = al[e['n']]
+        miss = [k for k in al if not k.startswith('_') and k not in {e['n'] for e in encyc}]
+        assert not miss, ('encyc_alias.json に事典にない項目名', miss)
     txt = {}
     for q in qs:
         t = ' '.join([re.sub(r'<[^>]+>', '', q.get('stem') or ''), ' '.join(q.get('choices') or []), q.get('explanation') or '', q.get('exl') or ''] + list((q.get('notes') or {}).values()))

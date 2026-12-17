@@ -537,5 +537,19 @@ rep("[^{}]{1,40}", "[^{}]{1,120}", 3)
 # 事典：検索したときは、関連項目（子）も親の中に隠さず、それ自体を結果に出す
 rep("    var top = (e.p && studyTab==='dis') ? (ENCYC.filter(function(x){ return x.n === e.p; })[0] || e) : e;",
     "    var top = (e.p && studyTab==='dis' && !studyQ.trim()) ? (ENCYC.filter(function(x){ return x.n === e.p; })[0] || e) : e;")
+# 事典の検索：剥/剝・嚢/囊・頚/頸などの字体の違いを同じとみなす
+rep("function studyList(){\n  var q = studyQ.trim().toLowerCase();",
+    "function nzk(s){ return String(s).replace(/剝/g,'剥').replace(/囊/g,'嚢').replace(/頚/g,'頸').replace(/[〈〉]/g,''); }\nfunction studyList(){\n  var q = nzk(studyQ.trim().toLowerCase());")
+rep("    var nm = e.n.toLowerCase();\n    var ab = ((e.ab||'')+(e.sk?' '+e.sk:'')).toLowerCase();",
+    "    var nm = nzk(e.n.toLowerCase());\n    var ab = nzk(((e.ab||'')+(e.sk?' '+e.sk:'')).toLowerCase());")
+rep("    var body = stripMark(e.b);\n    if(re ? re.test(body) : body.toLowerCase().indexOf(q) >= 0) rest.push(e);",
+    "    var body = nzk(stripMark(e.b));\n    if(re ? re.test(body) : body.toLowerCase().indexOf(q) >= 0) rest.push(e);")
+# 事典の検索：項目名の完全一致 → 名前に含む（短い名前から） → 略称・別名の順に並べる
+rep("  if(!q) out.sort(encCompare);   /* 検索していないときは50音順（欧文が先） */",
+    "  if(!q) out.sort(encCompare);   /* 検索していないときは50音順（欧文が先） */\n"
+    "  else {\n"
+    "    var sc = function(e){ var n = nzk(e.n.toLowerCase()), b = n.replace(/[（(].*$/, ''); return (n === q || b === q || b.split('・').indexOf(q) >= 0) ? 0 : n.indexOf(q) >= 0 ? 1 : 3; };\n"
+    "    out = out.map(function(e, i){ return [sc(e), i, e]; }).sort(function(a, b){ return a[0] - b[0] || (a[0] === 1 ? a[2].n.length - b[2].n.length : 0) || a[1] - b[1]; }).map(function(x){ return x[2]; });\n"
+    "  }")
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))

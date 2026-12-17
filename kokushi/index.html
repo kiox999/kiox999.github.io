@@ -3948,8 +3948,9 @@ function mlHas(e){ return !!(e && (studyMlNames ? studyMlNames.indexOf(e.n) >= 0
 /* 「マーカーあり」「マイリスト」の絞り込み：該当する項目を開いた状態で並べる */
 function sheetHas(e){ return studyCat === HLCAT ? hlHas(e) : studyCat === MLCAT ? mlHas(e) : false; }
 function studyHlMode(){ return (studyCat === HLCAT || studyCat === MLCAT) && !studyQ.trim(); }
+function nzk(s){ return String(s).replace(/剝/g,'剥').replace(/囊/g,'嚢').replace(/頚/g,'頸').replace(/[〈〉]/g,''); }
 function studyList(){
-  var q = studyQ.trim().toLowerCase();
+  var q = nzk(studyQ.trim().toLowerCase());
   var qa = q.replace(/[\s\-・.]/g,'');
   var ascii = /^[\x00-\x7f]+$/.test(q);
   var re = null;
@@ -3963,17 +3964,21 @@ function studyList(){
     else if(studyCat && catOf(e) !== studyCat) return;
     if(studyTab==='dis' && studyLv && e.lv !== studyLv) return;
     if(!q){ out.push(e); return; }
-    var nm = e.n.toLowerCase();
-    var ab = ((e.ab||'')+(e.sk?' '+e.sk:'')).toLowerCase();
+    var nm = nzk(e.n.toLowerCase());
+    var ab = nzk(((e.ab||'')+(e.sk?' '+e.sk:'')).toLowerCase());
     var yo = (e.y||'');
     var head = re ? (re.test(e.n) || re.test((e.ab||'')+' '+(e.sk||''))) :
       (nm.indexOf(q) >= 0 || ab.indexOf(q) >= 0 || (yo && yo.indexOf(q) >= 0) ||
       (qa && (nm.replace(/[\s\-・.]/g,'').indexOf(qa) >= 0 || ab.replace(/[\s\-・.]/g,'').indexOf(qa) >= 0)));
     if(head){ out.push(e); return; }
-    var body = stripMark(e.b);
+    var body = nzk(stripMark(e.b));
     if(re ? re.test(body) : body.toLowerCase().indexOf(q) >= 0) rest.push(e);
   });
   if(!q) out.sort(encCompare);   /* 検索していないときは50音順（欧文が先） */
+  else {
+    var sc = function(e){ var n = nzk(e.n.toLowerCase()), b = n.replace(/[（(].*$/, ''); return (n === q || b === q || b.split('・').indexOf(q) >= 0) ? 0 : n.indexOf(q) >= 0 ? 1 : 3; };
+    out = out.map(function(e, i){ return [sc(e), i, e]; }).sort(function(a, b){ return a[0] - b[0] || (a[0] === 1 ? a[2].n.length - b[2].n.length : 0) || a[1] - b[1]; }).map(function(x){ return x[2]; });
+  }
   return q ? out.concat(rest) : out;
 }
 /* マウス／トラックパッドでも横に動かせるようにする */
@@ -6440,7 +6445,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "40fc3b9dfa9a";
+<script>window.BOARD_BUILD = "7f6f2cf88e0b";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
