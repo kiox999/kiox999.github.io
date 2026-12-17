@@ -2186,8 +2186,8 @@ function kakoBold(html, ent){
   if(!re) return html;
   return html.replace(/(^|>)([^<]*)/g, function(_, a, t){ return a + t.replace(re, function(m){ return '<b class="kako">' + m + '</b>'; }); });
 }
-function mark(s){ return String(s).replace(/\{\{([^{}]{1,40})\}\}/g, '$1'); }
-function stripMark(s){ return String(s).replace(/\{\{([^{}]{1,40})\}\}/g, '$1'); }
+function mark(s){ return String(s).replace(/\{\{([^{}]{1,120})\}\}/g, '$1'); }
+function stripMark(s){ return String(s).replace(/\{\{([^{}]{1,120})\}\}/g, '$1'); }
 function renderContentWithTable(content){
   return renderBlocks(content, function(t){ return mark(esc(t)); });
 }
@@ -6440,7 +6440,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "ce7a838cc7b1";
+<script>window.BOARD_BUILD = "6b5106bbb4f4";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
@@ -6713,7 +6713,7 @@ function xSecs(body){
   }
   return out.filter(function(x){ return x.text; });
 }
-function xPlain(t){ return String(t).replace(/\{\{([^{}]{1,40})\}\}/g, '$1'); }
+function xPlain(t){ return String(t).replace(/\{\{([^{}]{1,120})\}\}/g, '$1'); }
 function xContent(c){
   return renderBlocks(c, function(t){ return esc(xPlain(t)); });
 }

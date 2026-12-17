@@ -532,5 +532,7 @@ rep("    h += renderContentWithTable(sec.text); if(kk) h += '</div>';   /* [TABL
 rep("          h += renderContentWithTable(sec.text); if(kk) h += '</div>';", "          h += kakoBold(renderContentWithTable(sec.text), ent); if(kk) h += '</div>';")
 rep("      h += xContent(sec.text); if(kk) h += '</div>';", "      h += kakoBold(xContent(sec.text), it); if(kk) h += '</div>';")
 rep(".ddlist li{margin:2px 0}", ".ddlist li{margin:2px 0}\nb.kako{font-weight:800;color:inherit}")
+# 事典の穴埋め記号 {{…}} は長いもの（40字超）もあるので、120字まで外す（外れないと { } がそのまま出る）
+rep("[^{}]{1,40}", "[^{}]{1,120}", 3)
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))
