@@ -2701,9 +2701,21 @@ function trQuiz(n){
   opts = shuf(opts);
   return {w:w, mode:mode, opts:opts, ans:opts.indexOf(w), offs:k === 2 ? [-1, 1] : [-1, 0, 1], sel:-1};
 }
+/* ランク（駅の数）ごとの景色。色はなめらかに切りかえる */
+var TR_TH = [
+  {at:0,  name:'草原',         sky:['#7cc4ea','#d6eef6'], mtn:'#8fb3c4', gnd:['#9cc77e','#5f9a48'], tree:['#3f7d3a','#4d8f45'], trunk:'#6b4a2b', kind:'pine'},
+  {at:4,  name:'紅葉の森',     sky:['#8ec9e6','#f4e3c8'], mtn:'#b08a6e', gnd:['#c9a45a','#8a6a2e'], tree:['#d0582a','#e39a2b'], trunk:'#5a3a22', kind:'round'},
+  {at:10, name:'夕焼けの荒野', sky:['#e8703f','#ffd08a'], mtn:'#9a5a4a', gnd:['#d8a068','#a0643c'], tree:['#4f8a3a','#5d9a44'], trunk:'#4f8a3a', kind:'cactus'},
+  {at:18, name:'雪山',         sky:['#9fb8cc','#e8eef3'], mtn:'#f7fafc', gnd:['#f1f5f8','#c9d6e0'], tree:['#2f5d4a','#3d6e58'], trunk:'#4a3a2a', kind:'snow'},
+  {at:28, name:'夜の街',       sky:['#0b1a3a','#2a3d6b'], mtn:'#18213b', gnd:['#2c3a2a','#141c14'], tree:['#1d3324','#24402c'], trunk:'#2a2018', kind:'city'},
+  {at:40, name:'宇宙',         sky:['#05030f','#22124a'], mtn:'#3b2a6a', gnd:['#4a3d70','#1c1630'], tree:['#7ff3ff','#c39bff'], trunk:'#7ff3ff', kind:'space'}
+];
+function trThIdx(n){ var k = 0; TR_TH.forEach(function(t, i){ if(n >= t.at) k = i; }); return k; }
+function trHex(h){ return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)]; }
+function trMix(a, b, k){ var A = trHex(a), B = trHex(b); return 'rgb('+A.map(function(v, i){ return Math.round(v + (B[i] - v) * k); }).join(',')+')'; }
 function trStart(){
   trStop();
-  TR = {n:0, used:{}, v:TR_V0, camZ:-4, cz:0, camX:0, raf:0, last:performance.now(), run:false, mode:'go', tCrash:0, hist:[], shake:0, clack:0, beep:0, parts:[]};
+  TR = {th:0, thFrom:0, thT:0, stars:Array.from({length:70}, function(){ return [Math.random(), Math.random() * 0.95, Math.random()]; }), n:0, used:{}, v:TR_V0, camZ:-4, cz:0, camX:0, raf:0, last:performance.now(), run:false, mode:'go', tCrash:0, hist:[], shake:0, clack:0, beep:0, parts:[]};
   TR.seg = {bx:0, z0:-60, zf:TR_L * 0.75, q:trQuiz(0)};
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-trx="1" aria-label="やめる">×</button><span class="trn" id="trN">0 駅</span><span style="flex:1"></span><span class="trsp" id="trV"></span></div>'
     + '<div class="tr"><div class="trq"><small id="trL"></small><b id="trQ"></b><button class="trear" type="button" data-trsay="1" id="trEar" hidden>'+I.spk+'</button></div>'
@@ -2746,7 +2758,7 @@ function trFrame(now){
     if(q.sel < 0 && s.zf - TR.cz < TR.v * 1.6){ TR.beep -= dt; if(TR.beep <= 0){ TR.beep = 0.35; tone([[1200,0,.06,'square',.04]]); } }
     if(TR.cz >= s.zf && !s.locked){ s.locked = true;
       if(q.sel !== q.ans){ TR.mode = 'doom'; TR.endZ = s.zf + (q.sel < 0 ? 1.5 : TR_S + 4); TR.wrong = q.sel; trBan(q.sel < 0 ? 'ポイントが動かない！' : 'あっ…', '#ff8a70'); speechSynthesis.cancel(); }
-      else { TR.n++; SND.ok(); $('trN').textContent = TR.n+' 駅'; TR.ok = 1; if(TR.n % 10 === 0){ trBan(TR.n+' 駅 通過！', '#ffe27a'); SND.combo(); } } }
+      else { TR.n++; SND.ok(); $('trN').textContent = TR.n+' 駅'; TR.ok = 1; var ni = trThIdx(TR.n); if(ni !== TR.th){ TR.thFrom = TR.th; TR.th = ni; TR.thT = now; trBan(TR_CLS[TR_CLS.length - 1 - ni][1]+'ランク　'+TR_TH[ni].name+'へ', '#ffe27a'); SND.combo(); tone([[660,0,.1,'sine',.1],[880,.1,.1,'sine',.1],[1320,.2,.25,'sine',.1]]); } else if(TR.n % 10 === 0){ trBan(TR.n+' 駅 通過！', '#ffe27a'); SND.combo(); } } }
     if(TR.mode === 'go' && TR.cz >= s.zf + TR_S){
       TR.hist.push({bx:s.bx, off:q.offs[q.sel], zf:s.zf}); if(TR.hist.length > 2) TR.hist.shift();
       TR.v = Math.min(27, TR_V0 * Math.pow(1.045, TR.n));
@@ -2780,15 +2792,34 @@ function trDraw(now, dt){
   TR.shake = Math.max(0, TR.shake - dt * 20);
   x.save(); if(TR.shake) x.translate((Math.random() - .5) * TR.shake, (Math.random() - .5) * TR.shake);
   function P(px, pz){ var d = pz - TR.camZ; return d < 0.6 ? null : [W / 2 + (px - TR.camX) * F / d, HY + EYE * F / d, F / d]; }
-  /* 空・山・地面 */
-  var g = x.createLinearGradient(0, 0, 0, HY); g.addColorStop(0, '#7cc4ea'); g.addColorStop(1, '#d6eef6'); x.fillStyle = g; x.fillRect(-20, -20, W + 40, HY + 21);
+  /* 空・山・地面（ランクごとの景色） */
+  var A = TR_TH[TR.thFrom], B = TR_TH[TR.th], k = Math.min(1, (now - TR.thT) / 2200), T = k < 0.5 ? A : B;
+  function C(f, j){ return j == null ? trMix(A[f], B[f], k) : trMix(A[f][j], B[f][j], k); }
+  var g = x.createLinearGradient(0, 0, 0, HY); g.addColorStop(0, C('sky', 0)); g.addColorStop(1, C('sky', 1)); x.fillStyle = g; x.fillRect(-20, -20, W + 40, HY + 21);
+  var night = (T.kind === 'city' || T.kind === 'space') ? (T === B ? Math.min(1, k * 2 - 1) : 1 - k * 2) : 0;
+  if(T.kind === 'city' || T.kind === 'space'){ x.fillStyle = '#fff'; TR.stars.forEach(function(st){ x.globalAlpha = Math.max(0, night) * (0.4 + 0.6 * Math.abs(Math.sin(now / 700 + st[2] * 9))); x.fillRect(st[0] * W, st[1] * HY, 1.6, 1.6); }); x.globalAlpha = 1; }
+  if(T.kind === 'space'){ var ag = x.createLinearGradient(0, HY * 0.1, 0, HY * 0.7); ag.addColorStop(0, 'rgba(120,255,200,0)'); ag.addColorStop(0.5, 'rgba(120,255,200,'+(0.22 * Math.max(0, night))+')'); ag.addColorStop(1, 'rgba(160,120,255,0)');
+    x.fillStyle = ag; x.beginPath(); x.moveTo(0, HY * 0.6); for(i = 0; i <= 10; i++) x.lineTo(W * i / 10, HY * (0.25 + 0.12 * Math.sin(now / 1500 + i * 0.9))); x.lineTo(W, HY * 0.75); x.lineTo(0, HY * 0.75); x.fill();
+    x.fillStyle = 'rgba(255,214,140,'+Math.max(0, night)+')'; x.beginPath(); x.arc(W * 0.78, HY * 0.3, Math.min(W, HY) * 0.12, 0, 7); x.fill(); x.strokeStyle = 'rgba(255,214,140,'+(0.6 * Math.max(0, night))+')'; x.lineWidth = 2; x.beginPath(); x.ellipse(W * 0.78, HY * 0.3, Math.min(W, HY) * 0.22, Math.min(W, HY) * 0.05, -0.3, 0, 7); x.stroke(); }
+  if(T.kind === 'cactus'){ x.fillStyle = 'rgba(255,230,150,.9)'; x.beginPath(); x.arc(W * 0.7, HY * 0.92, HY * 0.16, Math.PI, 0); x.fill(); }
   var px0 = -TR.camX * 4;
-  x.fillStyle = '#8fb3c4'; x.beginPath(); x.moveTo(-20, HY); for(i = -1; i <= 8; i++){ var mx = ((i * 90 + px0) % (W + 180) + W + 180) % (W + 180) - 90; x.lineTo(mx, HY - 34 - (i % 3) * 14); x.lineTo(mx + 45, HY); } x.lineTo(W + 20, HY); x.fill();
-  var gg = x.createLinearGradient(0, HY, 0, H); gg.addColorStop(0, '#9cc77e'); gg.addColorStop(1, '#5f9a48'); x.fillStyle = gg; x.fillRect(-20, HY, W + 40, H - HY + 20);
-  /* 道ばたの木（速さが分かるように） */
+  x.fillStyle = C('mtn');
+  if(T.kind === 'city'){ for(i = -1; i <= 14; i++){ var bxp = ((i * 34 + px0) % (W + 68) + W + 68) % (W + 68) - 34, bh = 26 + ((i * 37) % 5) * 12; x.fillStyle = C('mtn'); x.fillRect(bxp, HY - bh, 30, bh + 1);
+      x.fillStyle = 'rgba(255,214,110,'+(0.85 * Math.max(0, night))+')'; for(var wy = HY - bh + 5; wy < HY - 4; wy += 8) for(var wx = 4; wx < 26; wx += 8) if(((i * 13 + wy * 7 + wx) % 5) > 1) x.fillRect(bxp + wx, wy, 3, 4); } }
+  else { x.beginPath(); x.moveTo(-20, HY); for(i = -1; i <= 8; i++){ var mx = ((i * 90 + px0) % (W + 180) + W + 180) % (W + 180) - 90, mh = T.kind === 'snow' ? 56 + (i % 3) * 20 : T.kind === 'space' ? 14 + (i % 3) * 8 : 34 + (i % 3) * 14; x.lineTo(mx, HY - mh); x.lineTo(mx + 45, HY); } x.lineTo(W + 20, HY); x.fill();
+    if(T.kind === 'snow'){ x.strokeStyle = '#9fb3c2'; x.lineWidth = 1.5; x.stroke(); } }
+  var gg = x.createLinearGradient(0, HY, 0, H); gg.addColorStop(0, C('gnd', 0)); gg.addColorStop(1, C('gnd', 1)); x.fillStyle = gg; x.fillRect(-20, HY, W + 40, H - HY + 20);
+  /* 道ばたの木（速さが分かるように）。景色ごとに形を変える */
   var z0 = Math.floor((TR.camZ + 1) / 9) * 9;
-  for(z = z0 + 120; z >= z0; z -= 9){ [-1, 1].forEach(function(sd){ var bx = trX(Math.min(z, s.zf)) + sd * (7 + ((z * 7) % 5)), p = P(bx, z); if(!p) return; var hgt = 3.2 * p[2], wd = 1.3 * p[2];
-    x.fillStyle = '#6b4a2b'; x.fillRect(p[0] - wd * 0.12, p[1] - hgt * 0.35, wd * 0.24, hgt * 0.35); x.fillStyle = (Math.floor(z / 9) % 2) ? '#3f7d3a' : '#4d8f45'; x.beginPath(); x.moveTo(p[0], p[1] - hgt); x.lineTo(p[0] - wd, p[1] - hgt * 0.3); x.lineTo(p[0] + wd, p[1] - hgt * 0.3); x.fill(); }); }
+  for(z = z0 + 120; z >= z0; z -= 9){ [-1, 1].forEach(function(sd){ var bx = trX(Math.min(z, s.zf)) + sd * (7 + ((z * 7) % 5)), p = P(bx, z); if(!p) return; var hgt = 3.2 * p[2], wd = 1.3 * p[2], c2 = C('tree', Math.floor(z / 9) % 2), kd = T.kind;
+    if(kd === 'cactus'){ x.fillStyle = c2; x.fillRect(p[0] - wd * 0.14, p[1] - hgt * 0.8, wd * 0.28, hgt * 0.8); x.fillRect(p[0] - wd * 0.55, p[1] - hgt * 0.55, wd * 0.2, hgt * 0.3); x.fillRect(p[0] - wd * 0.55, p[1] - hgt * 0.35, wd * 0.45, wd * 0.16); x.fillRect(p[0] + wd * 0.35, p[1] - hgt * 0.65, wd * 0.2, hgt * 0.3); x.fillRect(p[0] + wd * 0.1, p[1] - hgt * 0.45, wd * 0.45, wd * 0.16); return; }
+    if(kd === 'space'){ x.fillStyle = c2; x.globalAlpha = 0.85; x.beginPath(); x.moveTo(p[0], p[1] - hgt * 0.9); x.lineTo(p[0] + wd * 0.35, p[1] - hgt * 0.2); x.lineTo(p[0], p[1]); x.lineTo(p[0] - wd * 0.35, p[1] - hgt * 0.2); x.fill(); x.globalAlpha = 1; return; }
+    if(kd === 'city' && Math.floor(z / 9) % 3 === 0){ x.fillStyle = '#3a3f48'; x.fillRect(p[0] - wd * 0.05, p[1] - hgt, wd * 0.1, hgt); x.fillStyle = 'rgba(255,230,150,'+Math.max(.3, night)+')'; x.beginPath(); x.arc(p[0], p[1] - hgt, wd * 0.22, 0, 7); x.fill(); return; }
+    x.fillStyle = C('trunk'); x.fillRect(p[0] - wd * 0.12, p[1] - hgt * 0.35, wd * 0.24, hgt * 0.35); x.fillStyle = c2;
+    if(kd === 'round'){ x.beginPath(); x.arc(p[0], p[1] - hgt * 0.62, wd * 0.75, 0, 7); x.fill(); return; }
+    x.beginPath(); x.moveTo(p[0], p[1] - hgt); x.lineTo(p[0] - wd, p[1] - hgt * 0.3); x.lineTo(p[0] + wd, p[1] - hgt * 0.3); x.fill();
+    if(kd === 'snow'){ x.fillStyle = '#fff'; x.beginPath(); x.moveTo(p[0], p[1] - hgt); x.lineTo(p[0] - wd * 0.45, p[1] - hgt * 0.68); x.lineTo(p[0] + wd * 0.45, p[1] - hgt * 0.68); x.fill(); } }); }
+  if(T.kind === 'snow'){ x.fillStyle = 'rgba(255,255,255,.9)'; for(i = 0; i < 40; i++){ var sx = ((i * 97.7 + now * 0.02 * (1 + i % 3)) % W), sy = ((i * 53.3 + now * 0.06 * (1 + i % 2)) % H); x.fillRect(sx, sy, 2, 2); } }
   /* 線路を描く。fx(z) が線路の真ん中 */
   function rail(fx, za, zb, sel, broken){
     za = Math.max(za, TR.camZ + 1.6); if(zb <= za) return;
