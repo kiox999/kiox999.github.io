@@ -2,6 +2,16 @@
  "items": [
   {
    "date": "2026-12-17",
+   "dept": "shoni",
+   "deptName": "小児科",
+   "title": "小児の不整脈：上室頻拍を止める、QT延長を見逃さない",
+   "summary": "乳児220/分・小児180/分が目安のSVTは迷走神経刺激からアデノシンへ。QTcは手で測りFridericiaで。LQTの型と誘因、TdPの初期対応も整理。",
+   "mins": 9,
+   "url": "l/2026-12-17-shoni.html",
+   "pdf": "pdf/2026-12-17-shoni.pdf"
+  },
+  {
+   "date": "2026-12-17",
    "dept": "kyukyu",
    "deptName": "救急",
    "title": "消化管出血の初療：内視鏡までの数時間で決めること",
