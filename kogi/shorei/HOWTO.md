@@ -7,6 +7,7 @@
   - 解説の形：主訴・症候へのアプローチ（鑑別を小見出しで整理）→ 今回の疾患（特徴・診察・検査・治療）→ 症例の経過（診断名はここで地の文で明かす）→ Take home message 3つ → 文献は英文論文中心に10件以上。解説は「である」調、締めは柔らかく。
   - ただし EMA症例の文章・症例・解説を写したり、元にしたりはしない。形式だけ参考にして、症例も文章もすべて自分で作る。
 - 対象：初期研修医。救急外来・当直・病棟急変の症例が中心。
+- 毎回つくるのは `c/YYYY-MM-DD.html`（症例ページ）、`c/YYYY-MM-DD.slides.json` と `c/YYYY-MM-DD.pdf`（スライド版 PDF）の3つ。
 - 変更してよいのは `kogi/shorei/c/` と `kogi/shorei/data/index.json` だけ。ほかのファイルは触らない（`kogi/data/index.json` も触らない）。
 
 ## 1. 今日の題材を決める
@@ -97,7 +98,21 @@ EMA症例の解説のように、読みごたえのあるものにする。目�
 - ページエラーがないこと。全設問を順に解いて（選択式は正解と不正解の両方を試す）、解説・「次へ」・最後のスコア・解説・症例の経過・Take home message が出ることを確かめる。スマホ幅（390px）とパソコン幅でスクリーンショットを撮って目で見て、はみ出し・重なりを直す。
 - 解いた記録は localStorage に残るので、確かめるたびに新しいブラウザで開く。
 
-## 8. 一覧に足して公開する
+## 8. スライド版 PDF を作る
+
+症例ページのいちばん下（注意書きのすぐ上）に「スライドを PDF で保存（解答・解説つき）」ボタンがある（テンプレートに入っている）。そのリンク先の `c/YYYY-MM-DD.pdf` を、ページの印刷ではなく **16:9 のスライド**として作る。
+
+1. `c/YYYY-MM-DD.slides.json` を書く。形は `{"date":"YYYY-MM-DD","slides":[{"label":"見出し","html":"中身の HTML","cls":"クラス"}]}`。
+   - 表紙・Take home message・参考文献（注意書きつき）は道具が症例ページから自動で足すので書かない。書くのは表紙と Take home message のあいだ。
+   - 並べ方：症例（設定・現病歴）→ 症例（既往・内服・生活とバイタル）→ 症例（身体所見）→ 設問ごとに「新しい情報・設問」のスライドと「答え・考え方」のスライドを分ける（めくるまで答えが見えないように）→ 解説を見出しごとに1枚ずつ（4〜7枚）→「症例の経過」（診断名はここで初めて出す）。
+   - ページの文章を縮めて、1枚に箇条書き4〜6行ほど。数値はページと同じもの（確かめたもの）だけを使う。
+   - 使える部品（`html` の中で）：`<h3>`、`<ul>`、`<ol class="num">`、`<div class="two">`（2段組）、`<div class="three">` と `<div class="card">`、`<p class="set">`（設定の囲み）、`<div class="vit">`（バイタル）、`<p class="say">`（研修医などのせりふ）、`<div class="info">`（新しい情報）、`<div class="q"><span class="qn">設問 1 / 5</span><p class="qt">設問文</p></div>`、選択肢 `<ol class="ch"><li><span>A</span>…</li>`（正解スライドでは正解の `li` に `class="ok"`）、表 `<table>`、`<div class="stat"><b>42.0%</b><span>説明</span></div>`、`<div class="fig">`（ページと同じ自作 SVG）＋`<p class="cap">`、`<div class="dx"><small>診断</small><b>診断名</b><span>補足</span></div>`、`<p class="note">`。
+   - `cls`：設問スライドは `qslide`、答えのスライドは `ans`（選択肢つき）、字を大きくしたい一覧は `big`、詰めたいときは `tight`。
+   - 書き方の見本：`c/2026-12-17.slides.json`。
+2. リポジトリのルートで `python3 kogi/shorei/tools/make_slides.py kogi/shorei/c/YYYY-MM-DD.slides.json` を実行すると `c/YYYY-MM-DD.pdf` ができる。文字があふれたスライドがあると番号を出して止まるので、そのスライドを短くするか分けて、やり直す。
+3. `pdftoppm -r 40 -png` などで全ページを画像にして目で見て、重なり・読みにくさがないか確かめる。
+
+## 9. 一覧に足して公開する
 
 `kogi/shorei/data/index.json` の `items` の先頭に足す（「きょうの講義」のトップにも自動で出る）：
 
@@ -106,4 +121,4 @@ EMA症例の解説のように、読みごたえのあるものにする。目�
 ```
 
 - push の前に `git fetch` して rebase する（講義のタスクも同じリポジトリに書き込む）。拒否されたら fetch・rebase して最大3回までやり直す。
-- コミットメッセージ例「夕方の症例 YYYY-MM-DD」。`sitemap.xml` は触らない。
+- コミットには `c/YYYY-MM-DD.html`・`c/YYYY-MM-DD.slides.json`・`c/YYYY-MM-DD.pdf`・`data/index.json` を入れる。コミットメッセージ例「夕方の症例 YYYY-MM-DD」。`sitemap.xml` は触らない。
