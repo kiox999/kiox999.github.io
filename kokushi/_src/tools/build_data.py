@@ -183,6 +183,8 @@ if os.path.exists(efn):
         t = ' '.join([re.sub(r'<[^>]+>', '', q.get('stem') or ''), ' '.join(q.get('choices') or []), q.get('explanation') or '', q.get('exl') or ''] + list((q.get('notes') or {}).values()))
         txt[q['id']] = t
     for e in encyc:
+        # 出題基準でAランクの疾患（くも膜下出血・ネフローゼ症候群・Basedow病など）は、親の項目の中に隠さず独立させる
+        if e.get('p') and e.get('lv') == 'a': e.pop('p')
         keys = e.pop('_keys', [e['n']])
         e['q'] = [q['id'] for q in qs if any(k in txt[q['id']] for k in keys)]
     print('encyc', len(encyc), 'linked', sum(1 for e in encyc if e['q']))

@@ -534,5 +534,8 @@ rep("      h += xContent(sec.text); if(kk) h += '</div>';", "      h += kakoBold
 rep(".ddlist li{margin:2px 0}", ".ddlist li{margin:2px 0}\nb.kako{font-weight:800;color:inherit}")
 # 事典の穴埋め記号 {{…}} は長いもの（40字超）もあるので、120字まで外す（外れないと { } がそのまま出る）
 rep("[^{}]{1,40}", "[^{}]{1,120}", 3)
+# 事典：検索したときは、関連項目（子）も親の中に隠さず、それ自体を結果に出す
+rep("    var top = (e.p && studyTab==='dis') ? (ENCYC.filter(function(x){ return x.n === e.p; })[0] || e) : e;",
+    "    var top = (e.p && studyTab==='dis' && !studyQ.trim()) ? (ENCYC.filter(function(x){ return x.n === e.p; })[0] || e) : e;")
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))

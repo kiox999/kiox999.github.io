@@ -4116,7 +4116,7 @@ function studyResultsHtml(){
   /* 子だけがヒットした場合は親を表に出す（親は重複させない） */
   var shown = [], seen = {};
   hit.forEach(function(e){
-    var top = (e.p && studyTab==='dis') ? (ENCYC.filter(function(x){ return x.n === e.p; })[0] || e) : e;
+    var top = (e.p && studyTab==='dis' && !studyQ.trim()) ? (ENCYC.filter(function(x){ return x.n === e.p; })[0] || e) : e;
     if(seen[top.n]) return;
     seen[top.n] = 1; shown.push(top);
   });
@@ -6440,7 +6440,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "6b5106bbb4f4";
+<script>window.BOARD_BUILD = "40fc3b9dfa9a";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
