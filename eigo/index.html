@@ -556,6 +556,8 @@ button.kcv:active{background:var(--hl)}.kcv.ed{color:var(--seal)}.kcv s{display:
 .kcfoot{display:flex;gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:auto}.kcfoot .ghost{flex:0 0 48%;font-size:14px}
 .kctr{margin-top:12px;padding:10px 12px;border:2px dashed var(--line);border-radius:12px;font:500 14px/1.5 Inter,sans-serif}.kctr small{font:800 12px "Zen Kaku Gothic New",sans-serif;color:var(--mut)}
 .kctr p{margin:4px 0}.kctr p b{display:inline-block;width:26px;color:var(--mut);font-size:12px}
+.wltoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--paper);font-weight:900;font-size:14px;padding:10px 18px;border-radius:99px;animation:wlt 2.6s forwards}
+@keyframes wlt{0%{opacity:0;transform:translate(-50%,10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -1249,6 +1251,7 @@ $('les').addEventListener('click', function(ev){
     else quit();
     return;
   }
+  if((t = ev.target.closest('[data-wl="sync"]'))){ SND.tap(); t.disabled = true; wlNote('Googleのログイン画面を開いています…'); KSync.login(); return; }
   if((t = ev.target.closest('[data-wl]'))){ var a = t.dataset.wl; S.placed = S.placed || {lv:0, t:Date.now()}; save(); if(a === 'test'){ SND.tap(); rankStart(); } else quit(); return; }
   if((t = ev.target.closest('[data-dr]'))){ if(t.dataset.dr === 'ja') S.dr.ja = t.dataset.v === '1'; else S.dr.sub = t.dataset.v; save(); SND.tap(); dramaSetup(); return; }
   if((t = ev.target.closest('[data-drgo]'))){ SND.tap(); dramaStart(+t.dataset.drgo); return; }
@@ -1494,7 +1497,7 @@ function welcome(){
     + '<h1>ようこそ、国際外来へ！</h1>'
     + '<p>研修医のカシスくんです。ここには英語の患者さんが次々やって来ます。まずは英語力ランクの判定から！</p>'
     + '<p style="font-size:14px">20問、約4分。結果に合わせて、始める場所が決まります。</p>'
-    + '<div style="display:grid;gap:10px;width:100%;margin-top:8px"><button class="pb" type="button" data-wl="test">ランク判定を受ける</button><button class="pb ghost" type="button" data-wl="skip">スキップして最初から</button></div>'
+    + '<div style="display:grid;gap:10px;width:100%;margin-top:8px"><button class="pb" type="button" data-wl="test">ランク判定を受ける</button><button class="pb ghost" type="button" data-wl="skip">スキップして最初から</button>'+(window.KSync ? '<button class="pb ghost" type="button" data-wl="sync">ほかの端末から引き継ぐ</button><p class="note" id="wlsync" style="margin:0;text-align:center"></p>' : '')+'</div>'
     + '</div></div>';
 }
 /* ランク判定の結果から、飛び級できるレベルを決める。下のレベルから順に、正解率8割（出題が3問以下なら全問正解）で合格 */
@@ -3267,10 +3270,16 @@ if(window.KSync){
       write: function(m){ for(var k in S) if(!(k in m.s)) delete S[k]; for(k in m.s) S[k] = m.s[k]; try{ localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(GKEY, JSON.stringify(m.g)); }catch(e){} },
       merge: mergeEigo
     }, KSync.walletDoc()],
-    onApplied: function(){ if(!L && $('les').classList.contains('hide')) go(tab); else hdr(); },
-    onStatus: function(st){ if(tab === 'me' && !L) drawSync(st); }
+    onApplied: function(){
+      /* はじめての画面から引き継いだら、記録が入った時点で画面を閉じる */
+      if(document.querySelector('.welcome')){ if(S.placed || Object.keys(S.done).length){ quit(); go('learn'); toastMsg('記録を引き継ぎました'); } else wlNote('このアカウントには、まだ記録がありません。'); return; }
+      if(!L && $('les').classList.contains('hide')) go(tab); else hdr(); },
+    onStatus: function(st){ if(tab === 'me' && !L) drawSync(st); if(document.querySelector('.welcome')){ if(st.error) wlNote('ログインできませんでした（'+st.error+'）。'), wlBtn(); else if(st.user && st.busy) wlNote(st.user.email+' の記録を読みこんでいます…'); } }
   });
 }
+function wlNote(t){ var e = $('wlsync'); if(e) e.textContent = t; }
+function wlBtn(){ var b = document.querySelector('[data-wl="sync"]'); if(b) b.disabled = false; }
+function toastMsg(t){ var d = document.createElement('div'); d.className = 'wltoast'; d.textContent = t; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2600); }
 function drawSync(st){
   var el = $('syncbox'); if(!el || !window.KSync) return;
   st = st || KSync.status();
