@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""専門医試験 演習の同期ソース（senmoni/sync-src）を、国試過去問 演習 用に書き換える。
+"""専門医への演習の同期ソース（senmoni/sync-src）を、国試過去問 演習 用に書き換える。
 使い方: python3 -I ksync.py <senmoni/sync-src> <出力 sync-src>
 保存場所を専門医と分ける：クラウドは users/<uid>/state/kokushi_global と kokushi、端末内は kokushi-*-v1、同期の控えは ksync-*"""
 import sys, os, re, shutil

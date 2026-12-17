@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>カシオレ工房｜研修医向け医療機器シミュレータ・専門医試験の問題演習（無料）</title>
-<meta name="description" content="医師・カシオレ侍が作った無料の医療教材とゲームの置き場。輸液ポンプ・人工呼吸器・除細動器などの医療機器シミュレータ「医療機器道場」、内科・小児科・救急科の専門医試験の問題演習を、登録不要・ブラウザですぐに使えます。">
+<title>カシオレ工房｜研修医向け医療機器シミュレータ・専門医レベルの問題演習（無料）</title>
+<meta name="description" content="医師・カシオレ侍が作った無料の医療教材とゲームの置き場。輸液ポンプ・人工呼吸器・除細動器などの医療機器シミュレータ「医療機器道場」、内科・小児科・救急科の専門医レベルのオリジナル問題演習を、登録不要・ブラウザですぐに使えます。">
 <meta name="google-site-verification" content="7tjn6dE2is2YWCSzw9ItljSCz0_6i_t2OTczu9oZKas" />
 <link rel="canonical" href="https://kiox999.github.io/">
 <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
@@ -15,14 +15,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="カシオレ工房">
 <meta property="og:title" content="カシオレ工房 ─ 研修医向けの無料シミュレータと問題演習">
-<meta property="og:description" content="医療機器シミュレータ、専門医試験の問題演習、ゲーム。すべて無料・登録不要で、ブラウザですぐに使えます。">
+<meta property="og:description" content="医療機器シミュレータ、専門医レベルの問題演習、ゲーム。すべて無料・登録不要で、ブラウザですぐに使えます。">
 <meta property="og:url" content="https://kiox999.github.io/">
 <meta property="og:image" content="https://kiox999.github.io/icons/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"カシオレ工房","url":"https://kiox999.github.io/","inLanguage":"ja","author":{"@type":"Person","name":"カシオレ侍"},"description":"研修医向けの無料の医療機器シミュレータと専門医試験の問題演習"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"カシオレ工房","url":"https://kiox999.github.io/","inLanguage":"ja","author":{"@type":"Person","name":"カシオレ侍"},"description":"研修医向けの無料の医療機器シミュレータと専門医レベルの問題演習"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -125,8 +125,8 @@ const WORKS=[
   {title:'医療機器道場',href:'/iryou-kiki-dojo-/',pic:'monitor',
    text:'病棟や救急外来の医療機器を、実機に近い画面で練習。講義とシナリオ演習つき。',
    date:'2026-12-04'},
-  {title:'専門医試験 演習',href:'/senmoni/',pic:'sheet',
-   text:'内科・小児科・救急科の専門医試験の問題演習。',
+  {title:'専門医への演習',href:'/senmoni/',pic:'sheet',
+   text:'内科・小児科・救急科の、専門医レベルのオリジナル問題。',
    date:'2026-12-04'},
   {title:'Night Calls',href:'/fnah/',pic:'phs',
    text:'当直の夜、鳴り続けるPHSをさばくゲーム。全5夜。',
@@ -149,6 +149,7 @@ const WORKS=[
 ];
 /* 更新履歴：作品ごと・日ごとに1行でまとめる。新しいものを上に */
 const LOG=[
+  {date:'2026-12-17',tag:'専門医への演習',text:'「専門医試験 演習」から改名。試験問題や過去問ではなく、オリジナル問題です'},
   {date:'2026-12-17',text:'「きょうの講義」に「夕方の症例」を追加。救急を中心に、研修医向けの症例問題を毎日夕方に1題。'},
   {date:'2026-12-17',text:'「きょうの講義」を始めました。内科・救急・外科・小児科と日替わりの1科、毎日5本の講義を公開します。'},
   {date:'2026-12-14',text:'「かなつなぎ」を工房に入れました。'},
@@ -434,7 +435,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('ja-JP');
 /* XPを持っているアプリ（どれも同じ形で使えるXPを保存している） */
-const XPAPPS=[{id:'senmoni',name:'専門医試験 演習',key:'board-global-v1',href:'/senmoni/'},{id:'kokushi',name:'国試過去問 演習',key:'kokushi-global-v1',href:'/kokushi/'},{id:'eigo',name:'医療英語道場',key:'iryoeigo-global-v1',href:'/eigo/'}];
+const XPAPPS=[{id:'senmoni',name:'専門医への演習',key:'board-global-v1',href:'/senmoni/'},{id:'kokushi',name:'国試過去問 演習',key:'kokushi-global-v1',href:'/kokushi/'},{id:'eigo',name:'医療英語道場',key:'iryoeigo-global-v1',href:'/eigo/'}];
 const RATE=10;
 const readG=k=>{try{const o=JSON.parse(localStorage.getItem(k)||'null');return o&&typeof o==='object'?o:null}catch(e){return null}};
 const writeG=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}};

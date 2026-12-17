@@ -1,5 +1,5 @@
 /* カシオレ工房 Googleログインでの引き継ぎ（クラウド同期）
-   保存先は Firebase（専門医試験 演習・国試過去問 演習と同じ senmoni-board プロジェクト）の
+   保存先は Firebase（専門医への演習・国試過去問 演習と同じ senmoni-board プロジェクト）の
    users/<本人のID>/state/<doc>。本人しか読み書きできない（firestore.rules で保護）。
 
    使い方：

@@ -1,6 +1,6 @@
 # 国試過去問 演習 — 作り方メモ
 
-アプリ本体（`kokushi/index.html`）は、専門医試験 演習（`kiox999/senmoni`）のエンジンを `tools/patch_engine.py` で書き換えたものです。
+アプリ本体（`kokushi/index.html`）は、専門医への演習（`kiox999/senmoni`）のエンジンを `tools/patch_engine.py` で書き換えたものです。
 問題・正答・別冊画像は厚生労働省の公開PDFから取り出し、解説と一問一答は `content/<回>/*.jsonl` に書いています。
 
 ## 回を足す（例：第119回）
