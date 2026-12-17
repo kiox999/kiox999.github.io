@@ -8,6 +8,7 @@
   var L='ABCDEFGHIJ';
   function same(a,b){a=a.slice().sort();b=b.slice().sort();return a.length===b.length&&a.every(function(x,i){return x===b[i]})}
   function stepQ(s,i){
+    if(s.type==='open')return openQ(s,i);
     var multi=s.answer.length>1,done=st.a[i]!=null,pick=done?st.a[i].slice():[];
     var q=el('div','qcard');
     q.appendChild(el('span','qn','設問 '+(i+1)+' / '+C.steps.length));
@@ -49,16 +50,32 @@
     }
     if(st.a.length>=C.steps.length&&st.a.every(function(x){return x!=null}))finish();
   }
+  function openQ(s,i){
+    var done=st.a[i]!=null,q=el('div','qcard');
+    q.appendChild(el('span','qn','設問 '+(i+1)+' / '+C.steps.length));
+    q.appendChild(el('p','qt',s.q));
+    var ta=el('textarea','memo');ta.rows=3;ta.placeholder='自分の考えをメモ（この端末だけに残ります）';
+    ta.value=(st.m&&st.m[i])||'';ta.oninput=function(){st.m=st.m||{};st.m[i]=ta.value;save()};
+    q.appendChild(ta);
+    if(!done){var go=el('button','kbtn go','答えを見る');go.type='button';go.onclick=function(){st.a[i]=[];save();render();var n=document.getElementById('q'+(i+1));n&&n.querySelector('.res').scrollIntoView({behavior:'smooth',block:'nearest'})};q.appendChild(go)}
+    else{
+      var r=el('div','res');r.appendChild(el('p','v','考え方'));r.appendChild(el('div',null,s.explain));q.appendChild(r);
+      if(i<C.steps.length-1&&(st.open==null||st.open<=i)){var nx=el('button','kbtn ghost next','次へ');nx.type='button';nx.onclick=function(){st.open=i+1;save();render();var n=document.getElementById('q'+(i+2));n&&n.scrollIntoView({behavior:'smooth',block:'start'})};q.appendChild(nx)}
+    }
+    return q;
+  }
   function finish(){
-    var n=0;C.steps.forEach(function(s,i){if(same(st.a[i],s.answer))n++});
+    var n=0,m=0;C.steps.forEach(function(s,i){if(s.type==='open')return;m++;if(same(st.a[i],s.answer))n++});
     var b=el('div','score');
-    b.appendChild(el('div','big',n+' / '+C.steps.length));
+    b.appendChild(el('div','big',m?n+' / '+m:'おつかれさま'));
+    if(m&&m<C.steps.length)b.appendChild(el('p','sub','選択式の設問'));
     b.appendChild(el('p','dx','<small>この症例は</small>'+C.dx));
-    var ag=el('button','kbtn ghost again','もう一度');ag.type='button';ag.onclick=function(){st={a:[]};save();render();window.scrollTo({top:0,behavior:'smooth'})};
+    var ag=el('button','kbtn ghost again','もう一度');ag.type='button';ag.onclick=function(){st={a:[],m:st.m};save();render();window.scrollTo({top:0,behavior:'smooth'})};
     b.appendChild(ag);end.appendChild(b);
-    var t=el('section','k-take');t.innerHTML='<h2>Take home message</h2><ol>'+C.take.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>';end.appendChild(t);
+    if(C.discuss){var d=el('section','discuss');d.innerHTML='<h2>解説</h2>'+C.discuss;end.appendChild(d)}
+    var t=el('section','k-take');t.innerHTML='<h2>Clinical pearls</h2><ol>'+C.take.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>';end.appendChild(t);
     var s=el('section','k-src');s.innerHTML='<h2>参考文献・資料</h2><ol>'+C.src.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>';end.appendChild(s);
-    if(!st.fin){st.fin=n;save();try{localStorage.setItem('shorei-done',JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('shorei-done')||'{}'),(function(o){o[C.date]=n+'/'+C.steps.length;return o})({}))))}catch(e){}}
+    if(!st.fin){st.fin=n;save();try{localStorage.setItem('shorei-done',JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('shorei-done')||'{}'),(function(o){o[C.date]=m?n+'/'+m:'済';return o})({}))))}catch(e){}}
   }
   render();
 })();

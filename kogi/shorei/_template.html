@@ -6,14 +6,14 @@
 <!-- ▼ {{…}} を埋め、下の <script id="case"> に症例の JSON を書く。HOWTO.md を必ず読むこと -->
 <title>{{タイトル}}｜夕方の症例｜カシオレ工房</title>
 <meta name="description" content="{{要約 80字以内。診断名は書かない}}">
-<link rel="canonical" href="https://kiox999.github.io/shorei/c/{{YYYY-MM-DD}}.html">
+<link rel="canonical" href="https://kiox999.github.io/kogi/shorei/c/{{YYYY-MM-DD}}.html">
 <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="カシオレ工房">
 <meta property="og:title" content="{{タイトル}}｜夕方の症例">
 <meta property="og:description" content="{{要約 80字以内。診断名は書かない}}">
-<meta property="og:image" content="https://kiox999.github.io/shorei/og.png">
+<meta property="og:image" content="https://kiox999.github.io/kogi/shorei/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,17 +25,27 @@
 <script>try{window.Koubou&&Koubou.track('shorei')}catch(e){}</script>
 </head>
 <body data-dept="{{dept}}">
-<header class="kbar"><div class="wrap"><a class="kback" href="../">← 夕方の症例</a><b>夕方の症例</b></div></header>
+<header class="kbar"><div class="wrap"><a class="kback" href="/kogi/">← きょうの講義</a><b>夕方の症例</b></div></header>
 <main class="wrap">
   <header class="khead">
     <span class="kchip">{{分野}}</span><span class="kdate">{{YYYY年M月D日}}</span>
     <h1>{{タイトル}}</h1>
     <p class="kmeta">設問 {{設問数}}つ　・　目安 {{分}}分</p>
+    <div class="kacts"><a class="kbtn ghost" href="../">これまでの症例</a></div>
   </header>
   <article class="kbody">
-    <section id="case0">
+    <section id="case0" class="pres">
       <h2>症例</h2>
-      {{最初の提示（HTML）}}
+      <p class="set">{{設定：季節・時間帯・場所・当直体制などを1〜2文}}</p>
+      <h3>主訴</h3><p>{{主訴}}</p>
+      <h3>現病歴</h3>{{現病歴（<p>を2〜4段落）}}
+      <h3>既往歴</h3><p>{{既往歴}}</p>
+      <h3>内服薬</h3><p>{{内服薬}}</p>
+      <h3>アレルギー</h3><p>{{アレルギー}}</p>
+      <h3>生活歴</h3><p>{{生活歴：喫煙・飲酒・ADL・同居者など}}</p>
+      <h3>来院時バイタルサイン</h3>
+      <div class="vit">{{<div><small>項目</small><b>値</b></div> を並べる}}</div>
+      <h3>身体所見</h3>{{身体所見（<p> または <ul>）}}
     </section>
     <div id="steps"></div>
     <div id="end"></div>
