@@ -338,13 +338,6 @@
     if (cb) o += '<section class="sect swsec"><h2><i></i>別々にするなら</h2><ul class="cbl">' + cb.v.map(function (v) {
       return '<li><span class="cbv">' + esc(v[0]) + '</span>' + v[1].map(function (x) { return '<span class="cbc">' + dlink(x[0], esc(x[0])) + '<b class="num">' + mg(x) + '</b></span>'; }).join('<span class="cbp">＋</span>') + '</li>';
     }).join('') + '</ul><p class="swsub">配合錠1錠＝それぞれの単剤を1錠ずつ。量は1回分</p></section>';
-    var inc = CBIN[d.n] || [];
-    if (inc.length) o += '<section class="sect swsec"><h2><i></i>配合剤にまとめるなら</h2><ul class="cbl">' + inc.map(function (c) {
-      var cd = DB.drugs.find(function (x) { return x.n === c.n; });
-      var partner = c.v[0][1].filter(function (x) { return x[0] !== d.n; }).map(function (x) { return x[0]; }).join('＋');
-      return '<li class="cbm"><div class="cbhd">＋ <b>' + esc(partner) + '</b> なら</div><a class="cbto" href="' + (cd ? '#/sw/' + esc(cd.id) : '#/sw') + '">' + esc(cd ? cd.b.join('・') : c.n) + '</a>' +
-        '<div class="cbvs">' + c.v.map(function (v) { return '<span><em>' + esc(v[0]) + '</em>' + v[1].map(function (x) { return esc(x[0]) + mg(x); }).join('＋') + '</span>'; }).join('') + '</div></li>';
-    }).join('') + '</ul><p class="swsub">' + esc(CB.note) + '</p></section>';
     var gs = SWBY[d.n] || [];
     gs.forEach(function (gi) {
       var g = gi[0], me = g.items[gi[1]];
@@ -355,6 +348,13 @@
     });
     var sib = gs.length ? null : siblings(d);
     if (sib) o += '<section class="sect swsec"><h2><i></i>同じ系統（' + esc(sib.lab) + '）</h2><ul class="list">' + sib.list.slice().sort(function (a, b) { return adopted(b) - adopted(a); }).map(function (x) { return row(x); }).join('') + '</ul></section>';
+    var inc = CBIN[d.n] || [];
+    if (inc.length) o += '<section class="sect swsec"><h2><i></i>配合剤にまとめるなら</h2><ul class="cbl">' + inc.map(function (c) {
+      var cd = DB.drugs.find(function (x) { return x.n === c.n; });
+      var partner = c.v[0][1].filter(function (x) { return x[0] !== d.n; }).map(function (x) { return x[0]; }).join('＋');
+      return '<li class="cbm"><div class="cbhd">＋ <b>' + esc(partner) + '</b> なら</div><a class="cbto" href="' + (cd ? '#/sw/' + esc(cd.id) : '#/sw') + '">' + esc(cd ? cd.b.join('・') : c.n) + '</a>' +
+        '<div class="cbvs">' + c.v.map(function (v) { return '<span><em>' + esc(v[0]) + '</em>' + v[1].map(function (x) { return esc(x[0]) + mg(x); }).join('＋') + '</span>'; }).join('') + '</div></li>';
+    }).join('') + '</ul><p class="swsub">' + esc(CB.note) + '</p></section>';
     o += '<p class="note">' + esc(SW.note) + '。換算は目安で、添付文書の用量の範囲で決める。</p>';
     $('swout').innerHTML = o;
     function drawG(inpEl) {
