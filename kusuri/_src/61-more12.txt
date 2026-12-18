@@ -604,7 +604,7 @@ i —
 m 凍瘡・角化症に。眼には使わない
 v 2026-12-18 | ユベラ軟膏 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00012215
 
-@ タカルシトール | tacalcitol | ボンアルファ | 活性型ビタミンD3外用
+@ タカルシトール | tacalcitol | ボンアルファ, ボンアルファハイ | 活性型ビタミンD3外用
 f 軟膏・クリーム・ローション2μg/g
 d 1日2回塗る
 r 調整不要

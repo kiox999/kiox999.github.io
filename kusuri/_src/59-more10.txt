@@ -12,7 +12,7 @@ i 併用禁忌：エノキサシン・ロメフロキサシン・ノルフロキ
 m 経皮でも血中濃度が内服並みに上がるので2枚まで
 v 2026-12-18 | ロコアテープ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065942
 
-@ フルルビプロフェン（貼付） | flurbiprofen | アドフィード, ゼポラス | NSAIDs外用
+@ フルルビプロフェン（貼付） | flurbiprofen | アドフィード, ゼポラス, ヤクバン | NSAIDs外用
 f パップ40mg、テープ20・40mg
 d 1日2回貼る
 r 調整不要

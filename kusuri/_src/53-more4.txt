@@ -158,7 +158,7 @@ i 特になし
 m 頭皮にはローション
 v 2026-12-18 | トプシム軟膏・クリーム0.05% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054911
 
-@ ジフルコルトロン吉草酸エステル | diflucortolone valerate | ネリゾナ | ステロイド外用（very strong）
+@ ジフルコルトロン吉草酸エステル | diflucortolone valerate | ネリゾナ, テクスメテン | ステロイド外用（very strong）
 f 軟膏・クリーム・ユニバーサルクリーム0.1%
 d 1日1〜3回、患部に塗る
 r 関係なし
