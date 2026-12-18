@@ -289,7 +289,7 @@ i ワルファリン（作用増強）
 m ステロイドを含まない痔の薬
 v 2026-12-18 | ボラザG軟膏 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00004826
 
-@ ヒドロコルチゾン・フラジオマイシン（痔） | hydrocortisone/fradiomycin | 強力ポステリザン | 痔疾用外用薬（ステロイド配合）
+@ ヒドロコルチゾン・フラジオマイシン（痔） | hydrocortisone/fradiomycin | 強力ポステリザン, ヘモポリゾン | 痔疾用外用薬（ステロイド配合）
 f 軟膏
 d 1日1〜3回、患部に塗るか注入
 r 調整不要
@@ -356,7 +356,7 @@ i —
 m 膵外分泌不全にはパンクレリパーゼのほうが強い
 v 2026-12-18 | ベリチーム配合顆粒 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057202
 
-@ プロナーゼ | pronase | ガスチーム、プロナーゼMS | 消化管粘液除去剤
+@ プロナーゼ | pronase | ガスチーム, プロナーゼMS | 消化管粘液除去剤
 f 散（ガスチーム散4万単位/g、プロナーゼMS）
 d 検査15〜30分前に2万単位を炭酸水素ナトリウム1gと水50〜80mLに溶かして飲む
 r 調整不要
@@ -367,7 +367,7 @@ i —
 m 胃カメラ前に粘液を溶かして視野を良くする
 v 2026-12-18 | ガスチーム散4万単位/g、プロナーゼMS | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065605
 
-@ 肝不全用アミノ酸（注射） | amino acids for hepatic failure | アミノレバン | 肝不全用アミノ酸製剤
+@ 肝不全用アミノ酸（注射） | amino acids for hepatic failure | アミノレバン, モリヘパミン, テルフィス | 肝不全用アミノ酸製剤
 f 点滴500mL
 d 1回500〜1000mLを点滴（500mLあたり180〜300分）。中心静脈なら糖質輸液に混ぜて24時間で
 r 重い腎障害は禁忌（透析・血液ろ過中は除く）

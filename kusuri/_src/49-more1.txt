@@ -236,7 +236,7 @@ m 冠動脈造影時の冠攣縮にも
 # resp | x | x
 v 2026-12-18 | ニトロール注5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00008698
 
-@ アミノフィリン | aminophylline | ネオフィリン | キサンチン誘導体（注射）
+@ アミノフィリン | aminophylline | ネオフィリン, アプニション | キサンチン誘導体（注射）
 f 注250mg
 d 1回250mgを1日1〜2回、薄めて5〜10分でゆっくり静注（必要なら点滴）
 d 喘息発作：テオフィリン未服用なら4〜5mg/kgを30分以上かけて点滴、続いて0.6〜0.8mg/kg/時。服用中なら3〜4mg/kg。初回は250mgまで、肥満は標準体重で
@@ -486,7 +486,7 @@ m 臀部の上部外側に深部皮下注。安定すれば120mgで6〜8週ご�
 # neuro | x | x
 v 2026-12-18 | ソマチュリン皮下注60・90・120mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060813
 
-@ ボツリヌス毒素A型 | botulinum toxin type A | ボトックス | 神経筋接合部遮断薬（局注）
+@ ボツリヌス毒素A型 | botulinum toxin type A | ボトックス, ボトックスビスタ | 神経筋接合部遮断薬（局注）
 f 注50・100単位
 d 眼瞼痙攣：1部位1.25〜2.5単位を片眼6部位（1か月で累積45単位まで）
 d 片側顔面痙攣：初回計10単位、再投与は計30単位まで
@@ -897,7 +897,7 @@ m 白内障の術後炎症に
 # uro | x | x
 v 2026-12-18 | ジクロード点眼液0.1% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052683
 
-@ デソゲストレル・エチニルエストラジオール | desogestrel/ethinylestradiol | マーベロン | 低用量経口避妊薬
+@ デソゲストレル・エチニルエストラジオール | desogestrel/ethinylestradiol | マーベロン, マルシロン, ファボワール | 低用量経口避妊薬
 f 錠21・28
 d 21錠：1日1錠を一定の時刻に21日、7日休薬
 d 28錠：白色錠21日＋緑色錠7日を休薬なしで続ける
@@ -909,7 +909,7 @@ i 肝酵素誘導薬
 m 他のOCが合わないときに。LNG製剤より静脈血栓が多いとの報告
 v 2026-12-18 | マーベロン21・28 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052379
 
-@ レボノルゲストレル・エチニルエストラジオール（三相性） | levonorgestrel/ethinylestradiol triphasic | トリキュラー, アンジュ | 低用量経口避妊薬
+@ レボノルゲストレル・エチニルエストラジオール（三相性） | levonorgestrel/ethinylestradiol triphasic | トリキュラー, アンジュ, ラベルフィーユ | 低用量経口避妊薬
 f 錠21・28
 d 28錠：1日1錠を一定の時刻に決められた順で28日、29日目から次の周期
 d 21錠（アンジュ21）：21日服用・7日休薬

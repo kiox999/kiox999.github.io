@@ -285,7 +285,7 @@ m PPIベースのパック
 
 # resp | x | x
 
-@ 非ピリン系感冒剤 | acetaminophen/promethazine/caffeine compound | PL配合顆粒 | 総合感冒薬
+@ 非ピリン系感冒剤 | acetaminophen/promethazine/caffeine compound | PL配合顆粒, サラザック, セラピナ, トーワチーム, マリキナ | 総合感冒薬
 f 配合顆粒（1g中アセトアミノフェン150mg・サリチルアミド270mg・プロメタジン13.5mg・カフェイン60mg）
 d 1回1gを1日4回
 r 腎障害を悪化させるおそれ。慎重に
@@ -311,7 +311,7 @@ m 2歳未満には使わない
 # resp | x | x
 v 2026-12-18 | 幼児用PL配合顆粒 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057615
 
-@ ジヒドロコデイン・dl-メチルエフェドリン・クロルフェニラミン | dihydrocodeine/methylephedrine/chlorpheniramine | フスコデ | 鎮咳配合剤
+@ ジヒドロコデイン・dl-メチルエフェドリン・クロルフェニラミン | dihydrocodeine/methylephedrine/chlorpheniramine | フスコデ, クロフェドリンS, ライトゲン, ムコブロチン | 鎮咳配合剤
 f 配合錠／配合シロップ
 d 錠：1日9錠を分3
 d シロップ：1日10mLを分3

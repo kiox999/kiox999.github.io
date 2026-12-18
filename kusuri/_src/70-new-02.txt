@@ -208,7 +208,7 @@ m 胃粘膜の血流とプロスタグランジンを増やす粘膜保護薬。
 v 2026-12-18 | ウルグートカプセル200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054868
 
 # gi | x | x
-@ ケノデオキシコール酸 | chenodeoxycholic acid | チノ, フジケノン | 利胆薬
+@ ケノデオキシコール酸 | chenodeoxycholic acid | フジケノン, チノ | 利胆薬
 f カプセル125mg、粒状錠125mg
 d コレステロール胆石（外殻に石灰化のないもの）の溶解：1日300〜400mgを2〜3回に分けて。最大1日600mg
 r 添付文書に腎機能での調整の記載なし

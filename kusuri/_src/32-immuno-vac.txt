@@ -485,7 +485,7 @@ i 帯状疱疹の予防ではステロイド・免疫抑制薬と併用禁忌。
 m 生ワクチン同士は27日以上あける（同日接種は可）
 v 2026-12-18 | 乾燥弱毒生水痘ワクチン「ビケン」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062576
 
-@ 麻しん風しん混合ワクチン | measles-rubella vaccine | MRワクチン | 生ワクチン
+@ 麻しん風しん混合ワクチン | measles-rubella vaccine | MRワクチン, ミールビック | 生ワクチン
 f 皮下注0.5mL
 d 0.5mLを1回皮下注
 r 関係なし
@@ -586,7 +586,7 @@ i 特になし
 m 生後6か月から定期接種で打てる（流行地では早めに）
 v 2026-12-18 | ジェービックV | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056709
 
-@ 新型コロナウイルスワクチン（mRNA） | COVID-19 mRNA vaccine | コミナティ, スパイクバックス | mRNAワクチン
+@ 新型コロナウイルスワクチン（mRNA） | COVID-19 mRNA vaccine | コミナティ, スパイクバックス, ダイチロナ, コスタイベ | mRNAワクチン
 f 筋注（製剤・年齢で量が違う）
 d コミナティ（12歳以上用）：0.3mLを筋注
 d スパイクバックス（12歳以上用）：0.5mLを筋注

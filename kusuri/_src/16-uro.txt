@@ -100,7 +100,7 @@ i 硝酸薬（重い低血圧・禁忌）、CYP3A4阻害薬、α遮断薬
 m 硝酸薬を持っている人には出さない
 v 2026-12-18 | ザルティア錠5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062691
 
-@ クエン酸カリウム・クエン酸ナトリウム | potassium citrate/sodium citrate | ウラリット | 尿アルカリ化薬
+@ クエン酸カリウム・クエン酸ナトリウム | potassium citrate/sodium citrate | ウラリット, ウラリット-U, クエンメット | 尿アルカリ化薬
 f 配合錠／配合散
 d 痛風・高尿酸の酸性尿の改善：1回2錠（散1g）を1日3回。尿pH 6.2〜6.8に合わせて調整
 d アシドーシスの改善：1日12錠（散6g）を3〜4回に分けて

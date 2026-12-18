@@ -826,7 +826,7 @@ i レボドパ
 m 高齢者の興奮に少量で
 v 2026-12-18 | グラマリール錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00004386
 
-@ メチルフェニデート | methylphenidate | コンサータ | 中枢刺激薬（ADHD）
+@ メチルフェニデート | methylphenidate | コンサータ, リタリン | 中枢刺激薬（ADHD）
 f 徐放錠18・27・36mg
 d 18歳以上：1日1回18mgを朝から、1週以上あけて9〜18mgずつ増量、72mgまで
 r 減量不要
