@@ -41,6 +41,9 @@ f 注300・600mg、1・1.5g／カプセル250mg
 d 点滴：1回600mgを1日2〜3回
 d 筋注：1回300mgを1日2〜3回、または1回600mgを1日2回
 d 内服：1日1.5〜2gを3〜4回に分けて
+o 筋注：600mgを24時間ごと、重症は12時間ごと以上
+o 点滴：600mg〜1gを8〜12時間ごと（1gあたり100mL以上で1時間以上）
+o 最大：1日8gまで
 r 減量不要（半減期は延びることがある）
 p 筋注：1回10〜15mg/kgを1日2〜3回。内服：1日20〜30mg/kgを3〜4回に
 x 本剤・クリンダマイシンに過敏症の既往、エリスロマイシン投与中
@@ -53,12 +56,17 @@ m クリンダマイシンが主
 pc 小児 筋注 ; 10-15 mg/kg/回 ; 1日2〜3回筋注
 pc 小児 内服 ; 20-30 mg/kg/日 分3 ; 分3〜4
 v 2026-12-18 | リンコシン注射液／カプセル250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054325
+os FDA添付文書（リンコマイシン注） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61f4851d-d919-400d-912a-05eb9dca11d4
 
 @ オフロキサシン | ofloxacin | タリビッド | ニューキノロン系
 f 錠100mg
 d 1日300〜600mgを2〜3回に分けて
 d ハンセン病：1日400〜600mgを2〜3回に
 d 腸チフス・パラチフス：1回200mgを1日4回、14日間
+o 市中肺炎・皮膚・慢性気管支炎増悪：1回400mgを12時間ごと10日
+o 単純性膀胱炎：1回200mgを12時間ごと3〜7日
+o 複雑性尿路感染：1回200mgを12時間ごと10日
+o 前立腺炎：1回300mgを12時間ごと6週
 r CCr30未満では血中濃度が持続。減量や間隔をあける
 p 小児・妊婦は禁忌
 x 本剤・レボフロキサシンに過敏症の既往、妊婦、小児
@@ -66,10 +74,15 @@ a 下痢、けいれん、QT延長
 i 制酸剤・鉄（吸収低下）
 m 古いキノロン。点眼・点耳でよく使う
 v 2026-12-18 | タリビッド錠100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055118
+os FDA添付文書（オフロキサシン錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=93ed9f70-b44f-496b-bdfc-c1bd5f1c260b
 
 @ テトラサイクリン | tetracycline | アクロマイシンV | テトラサイクリン系
 f カプセル50・250mg
 d 1日1gを4回に分けて
+o 通常：1日1g（250mgを1日4回か500mgを1日2回）
+o 重症：500mgを1日4回
+o 梅毒（ペニシリンアレルギー）：500mgを1日4回、早期15日・1年超30日
+o マラリア（キニーネと併用、CDC）：250mgを1日4回7日
 r 腎障害では副作用が強く出るおそれ
 p 1日30mg/kgを4回に。8歳未満は歯の着色があり、ほかに手がないときだけ
 x テトラサイクリン過敏
@@ -80,10 +93,12 @@ pc 小児 ; 30 mg/kg/日 分4 ; 内服
 v 2026-12-18 | アクロマイシンVカプセル50mg・250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00026229
 
 # antiinf | x | x
+os FDA添付文書（テトラサイクリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=32a409a0-fea6-411a-8218-c1c7df46d664／／CDC マラリア治療表（2026年8月） | https://www.cdc.gov/malaria/media/pdfs/2026/06/Malaria-Treatment-Tables-8-11-26.pdf
 
 @ アミカシン（吸入） | amikacin liposome inhalation | アリケイス | アミノグリコシド系（吸入）
 f 吸入液590mg
 d MAC肺症（難治）：1日1回590mgを専用ネブライザ（ラミラ）で
+o 難治性MAC肺症：1日1回590mgを専用ネブライザ（Lamira）で吸入、多剤併用に上乗せ
 r 腎障害では血中濃度が続き、腎障害・聴覚障害が出やすい
 p 小児の用量は決まっていない（臨床試験なし）
 x 本剤・ほかのアミノグリコシド・バシトラシンに過敏症の既往
@@ -91,10 +106,13 @@ a 嗄声、咳、過敏性肺臓炎、聴覚障害
 i 特になし
 m 多剤併用に上乗せ。12か月で培養陰性化しなければ見直す
 v 2026-12-18 | アリケイス吸入液590mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069358
+os FDA添付文書（Arikayce） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=499ab990-2b21-474f-aaba-d86388965f40
 
 @ ベダキリン | bedaquiline | サチュロ | 抗結核薬（多剤耐性）
 f 錠100mg
 d 最初の2週は1日1回400mg、3週以降は1回200mgを週3回（48時間以上あけて）。いずれも食直後。原則6か月
+o 添付文書：400mgを1日1回2週、その後200mgを週3回（48時間以上あけて）22週、食後
+o WHO（BPaLMなど）：200mgを1日1回8週、その後100mgを1日1回でもよい
 r 減量不要
 p 小児の用量は決まっていない（臨床試験なし）
 x 本剤過敏
@@ -102,10 +120,12 @@ a QT延長、肝障害
 i QT延長薬、CYP3A4誘導薬
 m 多剤耐性結核に（専門施設）
 v 2026-12-18 | サチュロ錠100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067287
+os FDA添付文書（Sirturo） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1534c9ae-4948-4cf4-9f66-222a99db6d0e／／WHO 結核ハンドブック BPaLM | https://tbksp.who.int/en/node/2483
 
 @ デラマニド | delamanid | デルティバ | 抗結核薬（多剤耐性）
 f 錠50mg
 d 1回100mgを1日2回、朝夕の食後（空腹時は避ける）
+o 多剤耐性結核：100mgを1日2回、24週、食後
 r 減量不要
 p 18歳未満は臨床試験なし（専門施設で）
 x 本剤過敏、妊婦
@@ -113,6 +133,7 @@ a QT延長、悪心
 i QT延長薬
 m 国内で開発。多剤耐性結核に
 v 2026-12-18 | デルティバ錠50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00063088
+os EMA 製品概要（Deltyba） | https://www.ema.europa.eu/en/documents/product-information/deltyba-epar-product-information_en.pdf
 
 @ ポリミキシンB（内服） | polymyxin B (oral) | ポリミキシンB硫酸塩錠「ファイザー」, ポリミキシンB硫酸塩散「ファイザー」 | ポリペプチド系（腸管非吸収）
 f 錠25万・100万単位／散50万・300万単位

@@ -28,6 +28,11 @@ elif key == 'pc':
     lines = [l for l in lines if not l.startswith('pc ')]
     if text:
         lines += ['pc ' + t for t in text.split('／／')]
+elif key == 'o':
+    lines = [l for l in lines if not l.startswith('o ')]
+    if text and text != '-':
+        pos = max(j for j, l in enumerate(lines) if l.startswith('d ')) + 1
+        lines[pos:pos] = ['o ' + t for t in text.split('／／')]
 elif key == 'hdr':  # replace header line
     lines[0] = '@ ' + text
 else:

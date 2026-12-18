@@ -6,6 +6,9 @@ f 錠30mg
 d リルピビリン経口剤と併用し1日1回30mg（併用時は食中・食直後）
 d 注射導入前に約1か月（28日以上）内服して忍容性を確認
 d 注射が遅れる時の代替は2か月まで
+o 注射前の導入：30mgをリルピビリン25mgと1日1回、食事と一緒に約1か月（28日以上）
+o 注射が遅れるとき：同じ量で最大2か月まで代替
+o PrEP導入：30mgを1日1回、約1か月
 r 調整不要
 p 小児の用量は決まっていない
 x 本剤過敏、リファンピシン・カルバマゼピン・フェニトイン・ホスフェニトイン・フェノバルビタール併用
@@ -13,11 +16,14 @@ a 頭痛、悪心
 i UGT1A1誘導薬（併用禁忌）、Mg・Ca・Al制酸薬（2時間前か4時間後に）、メトトレキサート
 m 持効性注射に移る前に忍容性を確かめる
 v 2026-12-18 | ボカブリア錠30mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070466
+os FDA添付文書（Vocabria） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66d450fb-cca4-476c-b0c7-c0730e3e4cf3
 
 @ ネビラピン | nevirapine | ビラミューン | 抗HIV薬（NNRTI）
 f 錠200mg
 d 1日1回200mgを14日、その後1回200mgを1日2回
 d 発疹があれば治るまで増量しない。7日以上休薬したら導入量から再開
+o HIV治療：200mgを1日1回14日、その後200mgを1日2回
+o 徐放錠：導入14日のあと400mgを1日1回
 r 腎障害で血中濃度に影響のおそれ
 p 添付文書に小児量はない（小児の試験なし）
 x 本剤過敏、本剤で重い発疹・肝障害が出た人、重い肝障害、ケトコナゾール・経口避妊薬の併用
@@ -25,11 +31,14 @@ a 重い皮疹（SJS）、肝障害
 i CYP3A誘導（多くの薬の濃度低下）
 m 最初の数週で皮疹・肝障害が出やすい
 v 2026-12-18 | ビラミューン錠200 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00044630
+os FDA添付文書（nevirapine錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6e93829-7024-48f6-8023-da6ff27dfc0a／／FDA添付文書（nevirapine徐放錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=690da74b-2481-47fc-93ae-8340e0caf0a4
 
 @ ペグインターフェロン アルファ-2a | peginterferon alfa-2a | ペガシス | 抗HBV薬（インターフェロン）
 f 皮下注90・180μg
 d B型慢性活動性肝炎：1回90μgを週1回皮下注（年齢・HBV-DNA量で180μgまで）。標準48週
 d C型慢性肝炎：1回180μgを週1回皮下注
+o B型慢性肝炎：180μgを週1回皮下注、48週
+o C型慢性肝炎：180μgを週1回皮下注（併用薬・遺伝子型で期間を決める）
 r 重い腎障害は慎重に（減量基準の記載はない）
 p 3歳未満は禁忌（添加物ベンジルアルコール）。3歳以上も試験なし
 x 小柴胡湯投与中、間質性肺炎の既往、自己免疫性肝炎、インターフェロン過敏、3歳未満、ワクチン等生物学的製剤への過敏
@@ -39,6 +48,7 @@ m B型肝炎の期間限定治療に
 v 2026-12-18 | ペガシス皮下注90μg/180μg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068045
 
 # resp | x | x
+os FDA添付文書（Pegasys） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d9290e5b-6d40-2318-e053-2995a90a9916
 
 @ デキサメタゾン シペシル酸エステル（点鼻） | dexamethasone cipecilate | エリザス | ステロイド点鼻薬
 f 点鼻粉末200μg

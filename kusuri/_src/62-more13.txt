@@ -43,6 +43,7 @@ v 2026-12-18 | パズクロス点滴静注液 | https://www.kegg.jp/medicus-bin/
 @ デメクロサイクリン | demeclocycline | レダマイシン | テトラサイクリン系
 f カプセル150mg
 d 1日450〜600mgを2〜4回に分けて
+o 一般的な感染症：1回150mgを1日4回、または300mgを1日2回（1日600mg）
 r 慎重に
 p 他剤が使えない時のみ。8歳未満は歯の着色・エナメル質形成不全
 x テトラサイクリン過敏
@@ -53,10 +54,12 @@ m 腎性尿崩症を起こす作用でSIADHに使われることがある
 
 # antiinf | x | x
 v 2026-12-18 | レダマイシンカプセル150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058329
+os FDA添付文書（demeclocycline錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=539add06-e0a0-401a-b4f6-20776084aa9c
 
 @ スピラマイシン | spiramycin | スピラマイシン錠150万単位「サノフィ」 | マクロライド系
 f 錠150万単位
 d 妊婦に1回2錠（300万単位）を1日3回。胎児感染がなければ分娩まで続ける
+o 妊婦のトキソプラズマ初感染：1回1g（300万単位）を8時間ごと（1日3g）
 r 調整不要
 p 小児の適応はない（妊婦に使う薬）
 x 本剤過敏
@@ -67,6 +70,7 @@ m 妊婦のトキソプラズマ初感染で胎児への感染を防ぐ
 
 # pain | x | x
 v 2026-12-18 | スピラマイシン錠150万単位「サノフィ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067625
+os 米国HIV日和見感染症ガイドライン（トキソプラズマ） | https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/toxoplasma-gondii
 
 @ インドメタシン ファルネシル | indometacin farnesil | インフリー | NSAIDs
 f カプセル100・200mg

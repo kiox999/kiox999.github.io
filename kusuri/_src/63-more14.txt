@@ -397,6 +397,8 @@ v 2026-12-18 | レプチラーゼ注1単位（2020年2月改訂版） | https://
 @ アバカビル | abacavir | ザイアジェン | 抗HIV薬（NRTI）
 f 錠300mg
 d 1日600mgを1日1回または2回に分けて（他の抗HIV薬と併用）
+o HIV（成人）：1回300mg 1日2回、または600mg 1日1回
+o 軽い肝障害（Child-Pugh A）：1回200mg 1日2回（内用液）
 r 調整不要
 p 添付文書の薬物動態の項では3か月以上・30kg未満は8mg/kgを1日2回（外国データ）。3か月未満は試験なし
 x 本剤過敏、重い肝障害
@@ -405,10 +407,12 @@ i —
 m 開始前にHLA-B*5701を確認。過敏症のあと再投与しない
 pc HIV（3か月以上・30kg未満） ; 8 mg/kg/回 ; 1日2回 ; 上限 300mg/回
 v 2026-12-18 | ザイアジェン錠300mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052970
+os FDA添付文書（Ziagen） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ca73b519-015a-436d-aa3c-af53492825a1
 
 @ アバカビル・ラミブジン | abacavir/lamivudine | エプジコム | 抗HIV薬（NRTI配合）
 f 配合錠
 d 1日1回1錠
+o HIV（成人・25kg以上）：1日1回1錠（600mg/300mg）
 r Ccr30未満はラミブジンが高濃度に。Ccr30〜49は慎重に観察し、必要なら単剤で調節
 p 用量調節が要る12歳未満は単剤（エピビル・ザイアジェン）を使う
 x 本剤過敏、重い肝障害
@@ -416,11 +420,15 @@ a 過敏症（致死的）、頭痛
 i —
 m バックボーンの2剤配合
 v 2026-12-18 | エプジコム配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057658
+os FDA添付文書（abacavir/lamivudine） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=deda1a24-2f51-4601-9881-347f47270940
 
 @ ロピナビル・リトナビル | lopinavir/ritonavir | カレトラ | 抗HIV薬（プロテアーゼ阻害）
 f 配合錠（LPV200mg/RTV50mg）、内用液（LPV80mg/RTV20mg/mL）
 d 錠：1回2錠を1日2回、または1回4錠を1日1回（耐性変異2以下に限る）
 d 内用液：1回5mLを1日2回食後
+o HIV（成人）：400/100mgを1日2回、または800/200mgを1日1回
+o 1日1回にしない：耐性変異3つ以上・妊婦・エファビレンツなど併用時
+o エファビレンツ・ネビラピン併用：錠500/125mgを1日2回
 r 調整不要
 p 40kg以上は錠1回2錠1日2回。40kg未満は内用液：7〜15kgは12mg/kg、15〜40kgは10mg/kg（ロピナビル量）を1日2回食後、最大400mg/回。6か月未満は試験なし
 x 本剤過敏、併用禁忌薬（ピモジド、エルゴタミン類、ミダゾラム、トリアゾラム、ルラシドン、ブロナンセリン、アゼルニジピン、リバーロキサバン、ボリコナゾール、バルデナフィル、レバチオ、アドシルカ、ロミタピド、グラゾプレビルなど）、腎・肝障害でコルヒチン投与中
@@ -430,6 +438,7 @@ m 内用液はエタノール42.4%・プロピレングリコール入り。新�
 pc HIV（7〜15kg） ; 12 mg/kg/回 ; 1日2回食後（ロピナビル量） ; 上限 400mg/回 ; 80mg/mL カレトラ内用液
 pc HIV（15〜40kg） ; 10 mg/kg/回 ; 1日2回食後（ロピナビル量） ; 上限 400mg/回 ; 80mg/mL カレトラ内用液
 v 2026-12-18 | カレトラ配合錠／配合内用液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057452
+os FDA添付文書（Kaletra） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8290add3-4449-4e58-6c97-8fe1eec972e3
 
 @ イノシン プラノベクス | inosine pranobex | イソプリノシン | 免疫賦活薬（抗ウイルス）
 f 錠400mg

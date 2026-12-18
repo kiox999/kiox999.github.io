@@ -88,6 +88,10 @@ def main():
                 cur['d'].append(body)
             elif key == 'pc':
                 cur['pc'].append(parse_pc(body, where))
+            elif key == 'o':
+                cur.setdefault('o', []).append(body)
+            elif key == 'os':
+                cur['os'] = [[t.strip() for t in x.split('|', 1)] for x in body.split('／／')]
             elif key in ('f', 'r', 'p', 'x', 'a', 'i', 'm'):
                 if key in cur:
                     raise SystemExit(f'{where}: {key} が2回ある')

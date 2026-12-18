@@ -4,6 +4,9 @@
 f 錠250mg／カプセル125・250mg／細粒10%・20%（ワイドシリン20%＝200mg/g）
 d 1回250mgを1日3〜4回（実際は1回500mgも使う）
 d ピロリ除菌：1回750mgを1日2回、PPI（またはボノプラザン）・クラリスロマイシン（1回200〜400mg）と7日間。二次除菌はクラリスの代わりにメトロニダゾール1回250mg
+o 軽〜中等症：1回500mgを12時間ごと、または1回250mgを8時間ごと
+o 重症・下気道感染：1回875mgを12時間ごと、または1回500mgを8時間ごと
+o ピロリ除菌：1回1gを1日2回、クラリスロマイシン500mg・PPIと14日
 r 高度の腎障害では減量し間隔をあける。海外の目安：CCr 10〜30は1回250〜500mgを12時間ごと、<10は24時間ごと
 p 1日20〜40mg/kgを3〜4回に分けて。1日90mg/kgまで（中耳炎・副鼻腔炎などで高用量）
 pc 標準 ; 20-40 mg/kg/日 分3 ; 1日3回 ; 上限 1500mg/日 ; 200mg/g ワイドシリン細粒20%
@@ -13,10 +16,13 @@ a 下痢、皮疹（伝染性単核症で高頻度）、過敏症
 i ワルファリン、アロプリノール（皮疹）
 m 溶連菌咽頭炎は10日間。経口ペニシリンの基本薬
 v 2026-12-18 | サワシリン・ワイドシリン細粒20% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059434
+os FDA添付文書（アモキシシリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230
 
 @ アモキシシリン・クラブラン酸 | amoxicillin/clavulanate | オーグメンチン, クラバモックス | βラクタマーゼ阻害薬配合ペニシリン
 f オーグメンチン配合錠250RS（AMPC 250mg＋CVA 125mg）／クラバモックス小児用配合ドライシロップ（AMPC:CVA＝14:1、1.01g中AMPC 600mg）
 d 成人：オーグメンチン250RS 1回1錠（125SSなら1回2錠）を1日3〜4回、6〜8時間ごと。実際はアモキシシリン（サワシリン）を足して量を増やすことが多い（いわゆるオグサワ）
+o 一般的な感染症：875/125mgを12時間ごと、または500/125mgを8時間ごと
+o 副鼻腔炎・市中肺炎（徐放錠）：2000/125mgを12時間ごと
 r 高度の腎障害では間隔をあける。目安（添付文書に数値なし）：CCr<30で12〜24時間ごと
 p クラバモックス：1日96.4mg/kg（AMPC 90mg/kg＋CVA 6.4mg/kg）を2回に分けて12時間ごと、食直前
 pc クラバモックス（製剤量で計算） ; 96.4 mg/kg/日 分2 ; 1日2回 食直前 ;  ; 636.5mg/g クラバモックスDS
@@ -25,6 +31,7 @@ a 下痢（クラブラン酸による）、肝障害、皮疹
 i ワルファリン（INR上昇）、プロベネシド、メトトレキサート、経口避妊薬（効果低下）、ミコフェノール酸
 m 動物咬傷・誤嚥性肺炎・中耳炎（再発例）・副鼻腔炎に。オーグメンチン単独はクラブラン酸の比率が高く下痢しやすい
 v 2026-12-18 | オーグメンチン配合錠250RS／クラバモックス小児用配合DS | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057363
+os FDA添付文書（Augmentin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=174cc098-fe49-4f1a-87e2-601c7573f0db／／FDA添付文書（Augmentin XR） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=046da5ed-06d5-46fc-b734-de5c2978d261
 
 @ スルタミシリン | sultamicillin | ユナシン | βラクタマーゼ阻害薬配合ペニシリン
 f 錠375mg／細粒10%（小児用）
@@ -41,6 +48,8 @@ v 2026-12-18 | ユナシン錠375mg・細粒小児用10% | https://www.kegg.jp/m
 @ セファレキシン | cefalexin | ケフレックス, L-ケフレックス | 第1世代セフェム
 f カプセル250mg／シロップ用細粒100・200／L-ケフレックス顆粒・小児用顆粒
 d 1回250mgを6時間ごと（成人・20kg以上の小児）。重症は1回500mgを6時間ごと
+o 一般的な感染症：1回250mgを6時間ごと（1日1〜4g）
+o 咽頭炎・皮膚感染・膀胱炎：1回500mgを12時間ごと
 r 高度の腎障害では減量か間隔をあける。海外の目安：CCr 10〜50は8〜12時間ごと、<10は12〜24時間ごと
 p 1日25〜50mg/kgを6時間ごとに（シロップ用細粒）。重症は1日50〜100mg/kg。L-ケフレックス小児用顆粒は同じ量を1日2回、朝夕食後
 x 本剤過敏
@@ -51,10 +60,13 @@ pc 一般 ; 25-50 mg/kg/日 分4 ; 6時間ごと ; 上限 1000mg/日
 pc 重症 ; 50-100 mg/kg/日 分4 ; 6時間ごと ; 上限 2000mg/日
 pc L-ケフレックス小児用顆粒 ; 25-50 mg/kg/日 分2 ; 朝夕食後
 v 2026-12-18 | ケフレックスカプセル250mg・シロップ用細粒・L-ケフレックス小児用顆粒 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052950
+os FDA添付文書（Keflex） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68fba58a-7748-4581-8432-f5286c46d90a
 
 @ セファクロル | cefaclor | ケフラール | 第1世代セフェム
 f カプセル250mg／細粒小児用10%（100mg/g）／徐放顆粒
 d 1日750mgを3回に分けて（成人・20kg以上の小児）。重症は1日1500mgまで
+o 一般的な感染症：1回250mgを8時間ごと
+o 重症（肺炎など）：1回500mgを8時間ごと
 r 高度の腎障害では減量か間隔をあける
 p 1日20〜40mg/kgを3回に分けて
 pc 一般 ; 20-40 mg/kg/日 分3 ; 1日3回 ; 上限 1500mg/日 ; 100mg/g 細粒小児用10%
@@ -63,10 +75,13 @@ a 血清病様反応（小児）、下痢、皮疹
 i 特になし
 m 血清病様反応が他のセフェムより多い
 v 2026-12-18 | ケフラールカプセル250mg・細粒小児用100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00044326
+os FDA添付文書（セファクロル） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f61354e-bcb0-41aa-955f-51eabc11387b
 
 @ セフジニル | cefdinir | セフゾン | 第3世代セフェム（経口）
 f カプセル50・100mg／細粒小児用10%
 d 1回100mgを1日3回
+o 市中肺炎・皮膚感染：1回300mgを12時間ごと
+o 副鼻腔炎・咽頭炎など：1回300mgを12時間ごと、または600mgを1日1回
 r 高度の腎障害では減量し間隔をあける。透析患者は1日1回100mg
 p 1日9〜18mg/kgを3回に分けて
 pc 一般 ; 9-18 mg/kg/日 分3 ; 1日3回 ; 上限 300mg/日 ; 100mg/g 細粒小児用10%
@@ -75,6 +90,7 @@ a 下痢、赤色便（鉄剤・粉ミルクと）、皮疹
 i 鉄剤（吸収が約1/10に。本剤の3時間以上後に）、Al・Mg制酸剤（2時間以上あける）、ワルファリン
 m 経口第3世代セフェムは吸収が悪い。安易に出さない
 v 2026-12-18 | セフゾンカプセル・細粒小児用10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00004393
+os FDA添付文書（セフジニル） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cb7366ce-1778-451f-aba5-65cf73c9b87a
 
 @ セフカペンピボキシル | cefcapene pivoxil | フロモックス | 第3世代セフェム（経口）
 f 錠75・100mg／細粒小児用10%
@@ -91,6 +107,8 @@ v 2026-12-18 | フロモックス錠・小児用細粒100mg | https://www.kegg.j
 @ セフジトレンピボキシル | cefditoren pivoxil | メイアクトMS | 第3世代セフェム（経口）
 f 錠100mg／細粒小児用10%
 d 1回100mgを1日3回。重症は1回200mg
+o 市中肺炎・慢性気管支炎の増悪：1回400mgを1日2回
+o 咽頭炎・皮膚感染：1回200mgを1日2回（食後）
 r 高度の腎障害では間隔をあける
 p 1回3mg/kgを1日3回食後。肺炎・中耳炎・副鼻腔炎は1回6mg/kgまで（1日600mgを超えない）。3歳未満で6mg/kgは下痢が多い
 pc 一般 ; 3-6 mg/kg/回 ; 1日3回 ; 上限 200mg/回 ; 100mg/g 細粒小児用10%
@@ -99,12 +117,16 @@ a 低カルニチン血症による低血糖（乳幼児）、下痢
 i 鉄剤・制酸剤
 m 中耳炎で高用量（1回6mg/kg）を使うことがある
 v 2026-12-18 | メイアクトMS錠100mg・小児用細粒10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056315
+os FDA添付文書（Spectracef） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c90b649-5536-417c-82cb-89663137f14f
 
 @ クラリスロマイシン | clarithromycin | クラリス, クラリシッド | マクロライド系
 f 錠50・200mg／ドライシロップ10%（100mg/g）
 d 1日400mgを2回に分けて
 d ピロリ除菌：1回200mg（400mgまで）を1日2回、アモキシシリン・PPIと7日間
 d 非結核性抗酸菌症：1日800mgを2回に分けて
+o 気道・皮膚感染：1回250〜500mgを12時間ごと
+o ピロリ除菌：1回500mgを1日2回、アモキシシリン1g・PPIと10〜14日
+o MAC症：1回500mgを1日2回（他剤と併用）
 r 腎障害で血中濃度が上がる。海外の目安：CCr<30で半量。腎障害でコルヒチン併用は禁忌
 p 1日10〜15mg/kgを2〜3回に分けて（1日400mgまで）。レジオネラは1日15mg/kg
 pc 一般 ; 10-15 mg/kg/日 分2 ; 1日2回 ; 上限 400mg/日 ; 100mg/g ドライシロップ10%
@@ -113,12 +135,16 @@ a 下痢、味覚異常、QT延長、肝障害
 i CYP3A4で多数（スタチン・カルシウム拮抗薬・DOAC・タクロリムス・コルヒチン・ベンゾジアゼピン）
 m 相互作用が非常に多い。処方前に併用薬を必ず確認
 v 2026-12-18 | クラリス錠200・錠50小児用・DS10%小児用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00016704
+os FDA添付文書（Biaxin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2e899f4a-a2e9-445c-a0ed-6ad811e997e6
 
 @ アジスロマイシン | azithromycin | ジスロマック | マクロライド系
 f 錠250・600mg／カプセル小児用100mg／細粒小児用10%（100mg/g）／点滴静注用500mg
 d 1日1回500mgを3日間
 d 尿道炎・子宮頸管炎（クラミジアなど）：1000mgを1回
 d MAC症（錠600mg）：治療は1日1回600mg（エタンブトール併用）、発症抑制は週1回1200mg
+o 市中肺炎・皮膚感染：初日500mg、2〜5日目250mgを1日1回
+o 副鼻腔炎：500mgを1日1回3日
+o クラミジア（代替）：1gを1回
 r 減量不要
 p 1日1回10mg/kgを3日間（成人量を超えない）
 pc 一般 ; 10 mg/kg/日 分1 ; 1日1回・3日間 ; 上限 500mg/日 ; 100mg/g 細粒小児用10%
@@ -127,11 +153,13 @@ a 下痢（ドライシロップで多い）、肝障害、QT延長
 i QT延長薬、ワルファリン
 m 3日間で1週間ほど効く。マイコプラズマ・クラミジア・百日咳に
 v 2026-12-18 | ジスロマック錠250mg・細粒小児用10%・錠600mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00046011
+os FDA添付文書（Zithromax） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45／／CDC 性感染症治療ガイドライン（クラミジア） | https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm
 
 @ エリスロマイシン | erythromycin | エリスロシン | マクロライド系
 f 錠100・200mg／ドライシロップ10%・W20%
 d 1日800〜1200mgを4〜6回に分けて
 d 消化管運動の促進：適応外で少量（1回200mg程度）を使うことがある
+o 一般的な感染症：1回250mgを1日4回、または500mgを12時間ごと（重症は1日4gまで）
 r 減量不要
 p 1日25〜50mg/kgを4〜6回に分けて
 pc 一般 ; 25-50 mg/kg/日 分4 ; 1日4回 ; 上限 1200mg/日
@@ -140,11 +168,15 @@ a 胃腸障害（多い）、QT延長、肝障害、新生児・乳児で肥厚�
 i CYP3A4で多数（クラリスロマイシンと同様）、クリンダマイシン（併用禁忌・拮抗）
 m 百日咳や新生児で使われてきた。いまはクラリス・ジスロマックが主流
 v 2026-12-18 | エリスロシン錠・ドライシロップ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049486
+os FDA添付文書（Ery-Tab） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fda44eb6-7901-4b80-ba0b-216f6cacf3fd
 
 @ ドキシサイクリン | doxycycline | ビブラマイシン | テトラサイクリン系
 f 錠50・100mg
 d 初日200mgを1〜2回に分け、2日目から1日1回100mg（実際は重症で1日200mgを続けることもある）
 d クラミジアは原則14日間
+o 一般的な感染症：初日100mgを12時間ごと、以後1日100mg（重症は100mgを12時間ごと）
+o クラミジア：100mgを1日2回7日
+o リケッチア：100mgを12時間ごと、解熱後3日以上（最低5〜7日）
 r 減量不要
 p 小児は他剤が使えないときのみ（8歳未満は歯の着色・骨発育不全）。炭疽では45kg以上は成人量、45kg未満は体重換算
 x テトラサイクリン過敏
@@ -152,10 +184,12 @@ a 食道潰瘍（多めの水で、寝る前は避ける）、光線過敏、胃
 i カルシウム・マグネシウム・鉄・制酸剤（吸収低下、2〜3時間ずらす）、ワルファリン
 m リケッチア・マイコプラズマ・クラミジア・梅毒（ペニシリン過敏）に
 v 2026-12-18 | ビブラマイシン錠50mg・100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054327
+os FDA添付文書（ドキシサイクリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a569ba80-ffea-40b2-9fbe-a42810b1fccb／／CDC 性感染症治療ガイドライン（クラミジア） | https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm／／CDC ロッキー山紅斑熱（臨床） | https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/clinical-care/index.html
 
 @ ミノサイクリン | minocycline | ミノマイシン | テトラサイクリン系
 f 錠50mg／カプセル50・100mg／顆粒2%
 d 初回100〜200mg、以後1回100mgを12〜24時間ごと
+o 一般的な感染症：初回200mg、以後100mgを12時間ごと
 r 減量不要
 p 小児は他剤が使えないときのみ（8歳未満は歯の着色・骨発育不全）。顆粒：1日2〜4mg/kgを12または24時間ごと
 x テトラサイクリン過敏
@@ -164,12 +198,17 @@ i カルシウム・マグネシウム・鉄（吸収低下）、ワルファリ
 m めまいが出やすい。ざ瘡やリケッチアに
 pc 小児（顆粒） ; 2-4 mg/kg/日 分2 ; 12時間ごと（24時間ごとも可） ;  ; 20mg/g ミノマイシン顆粒2%
 v 2026-12-18 | ミノマイシン錠50mg・カプセル・顆粒2% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067451
+os FDA添付文書（ミノサイクリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a5fc4d50-50b2-46e0-b722-4c6b2ec47d06
 
 @ レボフロキサシン | levofloxacin | クラビット | ニューキノロン系
 f 錠250・500mg／細粒10%／注500mg
 d 1日1回500mg。減量時も分割せず1日1回で
 d 腸チフス・パラチフス：500mgを1日1回14日間
 d 結核では他の抗結核薬と併用
+o 市中肺炎：750mgを1日1回5日、または500mgを1日1回7〜14日
+o 院内肺炎・複雑性皮膚感染：750mgを1日1回
+o 複雑性尿路感染・腎盂腎炎：750mgを1日1回5日
+o 単純性膀胱炎：250mgを1日1回3日
 r CCr 20〜50：初日500mg、以後250mgを24時間ごと。CCr<20：初日500mg、3日目から250mgを48時間ごと。透析後の追加は不要
 p 小児・妊婦は禁忌（炭疽などの例外あり）
 x 本剤・オフロキサシン過敏、妊婦・小児（炭疽など重篤な疾患を除く）
@@ -177,11 +216,15 @@ a QT延長、腱障害・アキレス腱断裂、低血糖・高血糖、大動�
 i 制酸剤・鉄・カルシウム・マグネシウム（吸収低下、2時間ずらす）、NSAIDs（けいれん）、QT延長薬、副腎皮質ステロイド（腱障害）
 m 肺炎球菌にも効くレスピラトリーキノロン。結核を見落とさない（培養前の安易な使用はしない）
 v 2026-12-18 | クラビット錠250mg・500mg・細粒10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056893
+os FDA添付文書（レボフロキサシン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5c6c117c-9d91-48f4-9aaa-ee70b99218c2
 
 @ シプロフロキサシン | ciprofloxacin | シプロキサン | ニューキノロン系
 f 錠100・200mg
 d 1回100〜200mgを1日2〜3回
 d 炭疽：1回400mgを1日2回
+o 一般的な感染症：1回500〜750mgを12時間ごと
+o 尿路感染：1回250〜500mgを12時間ごと
+o 単純性膀胱炎：1回250mgを12時間ごと3日
 r 高度の腎障害では減量か間隔をあける
 p 小児・妊婦は禁忌（炭疽のみ例外。CDCは小児の炭疽に1回15mg/kgを1日2回、成人量まで）
 x 本剤過敏、ケトプロフェン（注・坐剤）・チザニジン・ロミタピド併用、妊婦・小児（炭疽を除く）
@@ -189,11 +232,13 @@ a QT延長、腱障害、低血糖、けいれん
 i チザニジン（禁忌）、テオフィリン（濃度上昇）、制酸剤・鉄（吸収低下）
 m 緑膿菌に使える経口薬。肺炎球菌には弱い
 v 2026-12-18 | シプロキサン錠100mg・200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049279
+os FDA添付文書（シプロフロキサシン錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68
 
 @ モキシフロキサシン | moxifloxacin | アベロックス | ニューキノロン系
 f 錠400mg
 d 1日1回400mg。40kg未満は200mgなど低用量を考える
 d 投与期間は原則、皮膚・上気道など7日以内、肺炎・副鼻腔炎10日以内
+o 市中肺炎・皮膚感染・腹腔内感染など：400mgを1日1回
 r 減量不要
 p 小児・妊婦は禁忌
 x 本剤・ほかのキノロン過敏、重度の肝障害、QT延長（先天性など）、低カリウム血症、クラスIA・III抗不整脈薬併用、妊婦、小児
@@ -201,6 +246,7 @@ a QT延長、肝障害、腱障害、低血糖
 i QT延長薬、制酸剤・鉄（吸収低下）
 m 嫌気性菌にもある程度効く。尿中濃度が低く尿路感染には不向き
 v 2026-12-18 | アベロックス錠400mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051087
+os FDA添付文書（モキシフロキサシン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=656f582c-ecba-4ec8-9420-9562114d889b
 
 @ トスフロキサシン | tosufloxacin | オゼックス | ニューキノロン系（小児用あり）
 f 錠75・150mg／小児用錠60mg／細粒小児用15%（150mg/g）
@@ -221,6 +267,10 @@ f 配合錠（SMX 400mg＋TMP 80mg）／ミニ配合錠（SMX 100mg＋TMP 20mg�
 d 一般感染症：1日4錠を2回に分けて（他剤が効かない・使えないときに）
 d ニューモシスチス肺炎の治療：1日9〜12錠を3〜4回に分けて
 d ニューモシスチス肺炎の予防：1日1〜2錠を1回、毎日または週3日
+o 尿路感染・慢性気管支炎増悪：DS錠（SMX800/TMP160mg）1錠を12時間ごと（尿路10〜14日）
+o 旅行者下痢・赤痢：同量を5日
+o PCP治療：TMPとして15〜20mg/kg/日を6時間ごとに分けて14〜21日
+o PCP予防：DS錠1錠を1日1回
 r CCr 15〜30：半量。CCr<15：原則避ける
 p 低出生体重児・新生児は禁忌。PCP治療はトリメトプリムとして1日15〜20mg/kgを3〜4回に、予防は1日4〜8mg/kgを2回に分けて（毎日または週3日）
 x 本剤・サルファ剤過敏、妊婦・妊娠の可能性、低出生体重児・新生児、G6PD欠乏
@@ -230,6 +280,7 @@ m 尿路感染・PCP・ノカルジア・トキソプラズマに。高齢者の
 pc PCP治療（TMPとして） ; 15-20 mg/kg/日 分3 ; 内服 ;  ; 80mg/g バクタ配合顆粒
 pc PCP予防（TMPとして） ; 4-8 mg/kg/日 分2 ; 内服（毎日または週3日） ;  ; 80mg/g バクタ配合顆粒
 v 2026-12-18 | バクタ配合錠/ミニ配合錠/配合顆粒 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070053
+os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266e9076-7235-f8d6-e063-6394a90a4a7f
 
 @ メトロニダゾール | metronidazole | フラジール | ニトロイミダゾール系
 f 錠250mg／腟錠250mg
@@ -239,6 +290,10 @@ d トリコモナス：1回250mgを1日2回で10日（または腟錠）
 d 細菌性腟症：1回250mgを1日3回、または1回500mgを1日2回で7日
 d ピロリ二次除菌：1回250mgを、アモキシシリン750mg・PPIと1日2回で7日間
 d アメーバ赤痢：1回500mgを1日3回10日（750mgまで）。ランブル鞭毛虫：1回250mgを1日3回5〜7日
+o 嫌気性菌感染：1回500mg（7.5mg/kg）を6時間ごと（1日4gまで）
+o CDI（他剤が使えないとき）：1回500mgを1日3回10日。劇症は500mg静注8時間ごとをバンコマイシン内服に追加
+o トリコモナス：女性は1回500mgを1日2回7日、男性は2gを1回
+o 細菌性腟症：1回500mgを1日2回7日
 r 腎機能での減量規定なし（透析で約45%除かれる）。肝障害では血中濃度が上がる
 p 添付文書に小児量なし。実際は1日15〜30mg/kgを3回に分けて（専門医の指示で）
 x 本剤過敏、脳・脊髄の器質的疾患（脳膿瘍は除く）、妊娠3か月以内（内服）
@@ -246,10 +301,14 @@ a 末梢神経障害（長期）、悪心、金属味、脳症
 i アルコール（ジスルフィラム様作用、終了後3日も控える）、ワルファリン、リチウム
 m 嫌気性菌・CDI・原虫に。飲酒をやめるよう必ず伝える
 v 2026-12-18 | フラジール内服錠250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054871
+os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26aaf15d-33b6-5aa1-e063-6394a90aab58／／CDC 性感染症治療ガイドライン（トリコモナス） | https://www.cdc.gov/std/treatment-guidelines/trichomoniasis.htm／／CDC 性感染症治療ガイドライン（細菌性腟症） | https://www.cdc.gov/std/treatment-guidelines/bv.htm／／IDSA/SHEA CDIガイドライン2017 | https://academic.oup.com/cid/article/66/7/e1/4855916
 
 @ クリンダマイシン | clindamycin | ダラシン | リンコマイシン系
 f カプセル75・150mg
 d 1回150mgを6時間ごと。重症は1回300mgを8時間ごと
+o 重い感染：1回150〜300mgを6時間ごと
+o より重症：1回300〜450mgを6時間ごと
+o 細菌性腟症（代替）：1回300mgを1日2回7日
 r 減量不要
 p 1日15mg/kgを3〜4回に、重症は20mg/kgまで
 pc 一般 ; 15-20 mg/kg/日 分3 ; 1日3〜4回 ; 上限 1200mg/日
@@ -258,10 +317,12 @@ a 下痢・CDI、皮疹
 i エリスロマイシン（併用禁忌・効果が出ない）、筋弛緩薬
 m 皮膚軟部組織感染・歯性感染・βラクタム過敏時の代わりに
 v 2026-12-18 | ダラシンカプセル75mg・150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054323
+os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26b91118-5250-8fc5-e063-6394a90a99bd／／CDC 性感染症治療ガイドライン（細菌性腟症） | https://www.cdc.gov/std/treatment-guidelines/bv.htm
 
 @ ホスホマイシン | fosfomycin | ホスミシン | ホスホマイシン系
 f 錠250・500mg／ドライシロップ200・400（200・400mg/g）
 d 1日2〜3gを3〜4回に分けて
+o 単純性膀胱炎（成人女性）：ホスホマイシン・トロメタモール3gを水に溶かして1回だけ
 r 腎の記載はない。腎排泄なので高齢者は減量
 p 1日40〜120mg/kgを3〜4回に分けて
 pc 一般 ; 40-120 mg/kg/日 分3 ; 1日3回 ; 上限 3000mg/日 ; 400mg/g ドライシロップ40%
@@ -270,6 +331,7 @@ a 下痢、悪心
 i 特になし
 m 腸管出血性大腸菌（O157など）で使われることがある（効果は議論あり）。膀胱炎にも
 v 2026-12-18 | ホスミシン錠・ドライシロップ400 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00000233
+os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36bca22f-49ea-42ce-926b-035c42eb6038
 
 @ ファロペネム | faropenem | ファロム | ペネム系
 f 錠150・200mg／ドライシロップ小児用10%
@@ -287,6 +349,7 @@ v 2026-12-18 | ファロム錠・ドライシロップ小児用10% | https://www
 @ テビペネムピボキシル | tebipenem pivoxil | オラペネム | カルバペネム系（経口・小児用）
 f 細粒小児用10%（100mg/g）
 d 成人の適応はない。投与は7日以内が目安
+o 複雑性尿路感染・腎盂腎炎（成人）：1回600mgを6時間ごと、7〜10日
 r 高度の腎障害で排泄が遅れる。腎障害ではけいれん・意識障害が起きやすい
 p 1回4mg/kgを1日2回、食後。必要なら1回6mg/kgまで。3歳未満は下痢が多い
 pc 小児 ; 4-6 mg/kg/回 ; 1日2回 ;  ; 100mg/g 細粒小児用10%
@@ -295,11 +358,16 @@ a 下痢、低カルニチン血症による低血糖
 i バルプロ酸（併用禁忌・濃度低下で発作再発）
 m 唯一の経口カルバペネム。難治性中耳炎・副鼻腔炎・肺炎に限る
 v 2026-12-18 | オラペネム小児用細粒10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056939
+os FDA添付文書（UTEBZI） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0511453-5f6f-4e3a-b7d0-a5cfde985656
 
 @ バンコマイシン（内服） | vancomycin (oral) | 塩酸バンコマイシン散 | グリコペプチド系
 f 散0.5g
 d 感染性腸炎（CDIなど）：1回0.125〜0.5gを1日4回。7〜10日で改善がなければ中止。ガイドラインではCDIは通常1回125mgを10日間、劇症は1回500mg
 d 骨髄移植時の消化管内殺菌：1回0.5gを1日4〜6回（非吸収性の抗菌薬・抗真菌薬と併用）
+o CDI：1回125mgを1日4回、10日
+o 劇症CDI：1回500mgを1日4回（内服か経鼻胃管）
+o 再発CDI（漸減・パルス）：125mgを1日4回10〜14日→1日2回1週→1日1回1週→2〜3日ごとに2〜8週
+o ブドウ球菌性腸炎：1日0.5〜2gを3〜4回に分けて7〜10日
 r 通常は吸収されないが、重い腸炎がある高度の腎障害（透析など）では吸収・蓄積しうる。量・間隔を調節
 p 添付文書に小児量はない。ガイドラインでは1日40mg/kgを4回に分けて（1回125mgまでが目安）
 x 本剤でショックの既往
@@ -308,10 +376,13 @@ i 特になし
 m 全身感染には効かない（吸収されない）。散を水に溶かして使う
 v 2026-12-18 | 塩酸バンコマイシン散0.5g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069570
 pc CDI（ガイドライン） ; 10 mg/kg/回 ; 1日4回 ; 上限 125mg/回
+os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=127d95d1-8070-41ac-8343-3168b0cf1312／／IDSA/SHEA CDIガイドライン2021 | https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/／／IDSA/SHEA CDIガイドライン2017 | https://academic.oup.com/cid/article/66/7/e1/4855916
 
 @ フィダキソマイシン | fidaxomicin | ダフクリア | マクロライド系（CDI用）
 f 錠200mg
 d 1回200mgを1日2回、10日間
+o CDI：1回200mgを1日2回、10日
+o 延長パルス法：1回200mgを1日2回5日、その後7〜25日目は隔日1回
 r 減量不要
 p 小児の用量は決まっていない
 x 本剤過敏
@@ -319,12 +390,16 @@ a 悪心、便秘
 i P糖タンパク阻害薬（シクロスポリンなど）
 m CDIの再発を減らす。初発・再発どちらにも
 v 2026-12-18 | ダフクリア錠200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067626
+os FDA添付文書（DIFICID） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dd966338-c820-4270-b704-09ef75fa3ceb／／IDSA/SHEA CDIガイドライン2021 | https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/
 
 @ リファンピシン | rifampicin | リファジン | 抗結核薬
 f カプセル150mg
 d 結核：1日1回450mg、朝食前の空腹時。感受性のある併用薬があれば週2日も可
 d 非結核性抗酸菌症（MAC症など）：1日1回450mg、朝食前（1日600mgまで）
 d ハンセン病：600mgを月1〜2回、または1日1回450mg
+o 結核：1日1回10mg/kg（600mgまで）、空腹時
+o 潜在性結核（4R）：1日1回10mg/kg（600mgまで）を4か月。3HRならイソニアジドと3か月
+o 髄膜炎菌の保菌者：1回600mgを12時間ごと、2日
 r 減量不要
 p 添付文書に小児量なし。ガイドラインでは1日1回10〜20mg/kg（600mgまで）
 x 胆道閉塞・重い肝障害、本剤過敏、併用禁忌薬（HIV薬の多く、ボリコナゾール、タダラフィル、チカグレロル、ソホスブビルなどC型肝炎薬、ニルマトレルビル・リトナビル、エンシトレルビル、プラジカンテルなど）
@@ -333,11 +408,15 @@ i 強いCYP誘導：ワルファリン・DOAC・ステロイド・経口避妊�
 m 相互作用が最も多い薬のひとつ。始める前に全処方を見直す
 v 2026-12-18 | リファジンカプセル150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058152
 pc 結核（ガイドライン） ; 10-20 mg/kg/日 分1 ; 1日1回 朝食前 ; 上限 600mg/日
+os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c／／CDC 潜在性結核の治療 | https://www.cdc.gov/tb/hcp/treatment/latent-tuberculosis-infection.html
 
 @ イソニアジド | isoniazid | イスコチン | 抗結核薬
 f 錠100mg／原末
 d 結核：1日200〜500mg（4〜10mg/kg）を1〜3回に分けて、毎日または週2日。必要なら1日1gまで
 d ガイドラインでは1日1回5mg/kg（300mgまで）。潜在性結核は6〜9か月
+o 結核：1日1回5mg/kg（300mgまで）。週2〜3回なら15mg/kg（900mgまで）
+o 潜在性結核：1日1回5mg/kg（300mgまで）を6〜9か月
+o 3HP：15mg/kg（900mgまで）をリファペンチンと週1回、12回
 r 減量の規定なし。腎障害では濃度が上がり末梢神経炎が出やすい（透析後に投与）
 p 13歳未満は1日20mg/kgまで増量可。ガイドラインでは1日1回10mg/kg（300mgまで）
 x 重い肝障害
@@ -346,11 +425,15 @@ i フェニトイン・カルバマゼピン（濃度上昇）、チーズ・マ
 m ピリドキシン（ビタミンB6）を併用。肝機能を定期的に
 pc 結核（ガイドライン） ; 10 mg/kg/日 分1 ; 1日1回 ; 上限 300mg/日
 v 2026-12-18 | イスコチン錠100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054956
+os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=312cd403-b211-64ef-e063-6394a90aab88／／CDC 潜在性結核の治療 | https://www.cdc.gov/tb/hcp/treatment/latent-tuberculosis-infection.html／／ATS/CDC/IDSA 結核治療ガイドライン2016 | https://academic.oup.com/cid/article/63/7/e147/2196792
 
 @ エタンブトール | ethambutol | エサンブトール, エブトール | 抗結核薬
 f 錠125・250mg
 d 結核：1日0.75〜1gを1〜2回に分けて（体重で15〜20mg/kg、60kg以上で1000mg）。他の抗結核薬と併用
 d MAC症など：1日1回0.5〜0.75g（約15mg/kg）。1日1gまで
+o 結核（初回）：1日1回15mg/kg
+o 体重別（1日1回）：40〜55kgで800mg、56〜75kgで1200mg、76〜90kgで1600mg
+o 再治療：1日1回25mg/kgを60日、その後15mg/kg
 r 腎障害で蓄積する。ガイドラインではCCr<30で週3回に
 p 乳幼児は原則使わない（視力障害に気づけない）。ガイドラインでは小児1日1回15〜25mg/kg
 x 本剤過敏
@@ -358,10 +441,13 @@ a 視神経障害（視力低下・色覚異常）
 i 制酸剤（吸収低下）
 m 開始前と月1回の視力・色覚検査を
 v 2026-12-18 | エサンブトール錠125mg/250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048190
+os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c732b415-e1f9-478f-896d-1dc8b6362da4／／ATS/CDC/IDSA 結核治療ガイドライン2016 | https://academic.oup.com/cid/article/63/7/e147/2196792
 
 @ ピラジナミド | pyrazinamide | ピラマイド | 抗結核薬
 f 原末
 d 結核（最初の2か月）：1日1.5〜2.0gを1〜3回に分けて。他の抗結核薬と併用（ガイドラインでは1日1回25mg/kg）
+o 結核（最初の2か月）：1日1回15〜30mg/kg（1日3gまで）
+o 体重別（1日1回）：40〜55kgで1000mg、56〜75kgで1500mg、76〜90kgで2000mg
 r 腎排泄で用量調節が必要。ガイドラインではCCr<30で週3回に
 p 添付文書に小児量なし。ガイドラインでは1日1回30〜40mg/kg
 x 肝障害
@@ -369,3 +455,4 @@ a 肝障害、高尿酸血症・痛風、関節痛
 i 特になし
 m 4剤併用の最初の2か月だけ使う
 v 2026-12-18 | ピラマイド原末 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054958
+os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=262d8829-728c-48db-b89b-88d13b87e684／／ATS/CDC/IDSA 結核治療ガイドライン2016 | https://academic.oup.com/cid/article/63/7/e147/2196792

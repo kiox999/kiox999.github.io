@@ -3,6 +3,9 @@
 @ ビクテグラビル・エムトリシタビン・テノホビル アラフェナミド | bictegravir/emtricitabine/tenofovir alafenamide | ビクタルビ | 抗HIV薬（INSTI配合）
 f 配合錠
 d 1日1回1錠
+o 成人・25kg以上：1日1回1錠（BIC 50mg/FTC 200mg/TAF 25mg）、食事に関係なく
+o ウイルス抑制済みで維持透析中（CCr<15）：1日1回1錠、透析日は透析後に
+o 14〜25kgの小児：低用量錠（BIC 30mg/FTC 120mg/TAF 15mg）1日1回
 r CCr<30に下がったら中止を考える（維持透析中は使える。透析日は透析後に飲む）
 p 国内の添付文書では小児の臨床試験はない
 x 本剤過敏。併用禁忌：リファンピシン、カルバマゼピン、フェノバルビタール、フェニトイン・ホスフェニトイン、アパルタミド、エンザルタミド、エンコラフェニブ、イボシデニブ、ミトタン、セント・ジョーンズ・ワート
@@ -10,12 +13,16 @@ a 悪心、頭痛、下痢
 i 強いCYP3A・P-gp誘導薬（禁忌）、多価陽イオン（鉄・マグネシウム・カルシウム、時間をずらす）、メトホルミン（濃度上昇）
 m HIVの初回治療で最もよく使われる1日1錠の薬。HBV合併例は中止で肝炎が再燃する（警告）
 v 2026-12-18 | ビクタルビ配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068004
+os FDA添付文書（Biktarvy） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=664cb8f0-1f65-441b-b0d9-ba3d798be309
 
 @ ドルテグラビル | dolutegravir | テビケイ | 抗HIV薬（インテグラーゼ阻害）
 f 錠50mg
 d 未治療・INSTI以外の治療歴：50mgを1日1回（他剤と併用、食事に関係なく）
 d INSTI耐性：50mgを1日2回
 d リファンピシン・カルバマゼピン・フェニトイン・エファビレンツなどの誘導薬と併用：50mgを1日2回に増量
+o 未治療・INSTI治療歴なし：50mgを1日1回
+o INSTI耐性（疑いを含む）：50mgを1日2回
+o リファンピシンなどの誘導薬と併用：50mgを1日2回
 r 減量不要
 p 12歳以上かつ40kg以上：50mgを1日1回。それ未満の臨床試験はない
 x 本剤過敏
@@ -23,10 +30,13 @@ a 頭痛、不眠、クレアチニン軽度上昇
 i 多価陽イオン（吸収低下）、メトホルミン（濃度上昇）、リファンピシンなどの誘導薬（増量が必要）
 m 耐性ができにくい
 v 2026-12-18 | テビケイ錠50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062687
+os FDA添付文書（Tivicay） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63df5af3-b8ac-4e76-9830-2dbb340af922
 
 @ エムトリシタビン・テノホビル アラフェナミド | emtricitabine/tenofovir alafenamide | デシコビ | 抗HIV薬（NRTI配合）
 f 配合錠LT（FTC 200mg/TAF 10mg）・HT（FTC 200mg/TAF 25mg）
 d 1日1回1錠（他の抗HIV薬と併用）。リトナビル・コビシスタットと併用ならLT、併用しないならHT
+o HIV治療（35kg以上）：1日1回1錠（FTC 200mg/TAF 25mg）、他の抗HIV薬と併用
+o 曝露前予防（PrEP、35kg以上）：1日1回1錠。腟性交による感染の予防には勧められない
 r CCr<30に下がったら中止を考える
 p 12歳以上かつ35kg以上は成人と同じ
 x 本剤過敏、テラプレビル併用
@@ -34,11 +44,15 @@ a 悪心、頭痛
 i リファンピシン（濃度低下）
 m HIV治療の骨格薬。HBV合併例は中止で肝炎が再燃する（警告）
 v 2026-12-18 | デシコビ配合錠LT・HT | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066579
+os FDA添付文書（Descovy） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06f66e98-e6ee-4538-9506-6c1282cc14c1／／CDC PrEP 臨床ガイダンス | https://www.cdc.gov/hivnexus/hcp/prep/
 
 @ エムトリシタビン・テノホビル ジソプロキシル | emtricitabine/tenofovir disoproxil | ツルバダ | 抗HIV薬（NRTI配合）・PrEP
 f 配合錠
 d 治療：1日1回1錠（他の抗HIV薬と併用）
 d 曝露前予防（PrEP）：1日1回1錠。HIV陰性を確認してから（急性HIV感染を疑う症状があれば使わない）
+o HIV治療（35kg以上）：1日1回1錠（FTC 200mg/TDF 300mg）、他の抗HIV薬と併用
+o 曝露前予防（PrEP）：1日1回1錠。3か月ごとにHIV検査
+o オンデマンド（2-1-1、成人MSMのみ・適応外）：性交の2〜24時間前に2錠、その24時間後と48時間後に1錠ずつ
 r CCr 30〜49：2日に1回。CCr<30・血液透析は使わない。PrEPはCCr<60で推奨されない
 p 小児の臨床試験はない
 x 本剤過敏
@@ -46,11 +60,15 @@ a 腎障害、骨密度低下、悪心
 i 腎毒性のある薬
 m 2024年にPrEPの適応が国内で承認。HBV合併例は中止で肝炎が再燃する（警告）
 v 2026-12-18 | ツルバダ配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057386
+os FDA添付文書（Truvada） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=54e82b13-a037-49ed-b4b3-030b37c0ecdd／／CDC PrEP 臨床ガイダンス | https://www.cdc.gov/hivnexus/hcp/prep/
 
 @ ラルテグラビル | raltegravir | アイセントレス | 抗HIV薬（インテグラーゼ阻害）
 f 錠400・600mg
 d 400mg錠：1回400mgを1日2回（他剤と併用、食事に関係なく）
 d 600mg錠：1回1,200mg（2錠）を1日1回。未治療か、400mg1日2回で抑制できている人
+o 未治療・400mg2回で抑制中：1回1,200mg（600mg錠×2）1日1回、または400mg 1日2回
+o 治療歴あり：400mg 1日2回
+o リファンピシン併用：800mg 1日2回（1日1回法は不可）
 r 減量不要
 p 国内の添付文書では小児の臨床試験はない
 x 本剤過敏
@@ -58,10 +76,12 @@ a 頭痛、CK上昇
 i リファンピシンなどUGT1A1誘導薬（濃度低下）、マグネシウム・アルミニウム制酸剤（吸収低下）
 m 相互作用が少ない。ガイドラインでは妊婦や曝露後予防にも使われる
 v 2026-12-18 | アイセントレス錠400mg・600mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055287
+os FDA添付文書（ISENTRESS） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89a5ec53-d956-4329-8004-0f40f51c88a3
 
 @ ダルナビル・コビシスタット | darunavir/cobicistat | プレジコビックス | 抗HIV薬（プロテアーゼ阻害）
 f 配合錠（ダルナビル800mg/コビシスタット150mg）
 d 1日1回1錠、食事中か食直後（他の抗HIV薬と併用）
+o 成人：1日1回1錠（800mg/150mg）を食事と一緒に
 r 減量不要。腎・肝障害でコルヒチン併用は禁忌
 p 3歳未満は禁忌。小児の有効性・安全性は確立していない
 x 本剤過敏、3歳未満、腎・肝障害でのコルヒチン併用。併用禁忌が多い：リファンピシン・抗てんかん薬（フェニトイン・カルバマゼピン・フェノバルビタール）・セント・ジョーンズ・ワート、トリアゾラム・ミダゾラム、ピモジド、シンバスタチン、エルゴタミン類、PDE5阻害薬（肺高血圧用）、ブロナンセリン、アゼルニジピン、エプレレノン、リバーロキサバンなど
@@ -69,11 +89,15 @@ a 下痢、皮疹（スルホンアミド過敏で注意）、脂質異常、肝
 i 強いCYP3A阻害（多数の薬と相互作用）
 m 耐性に強い。併用薬を必ず確認
 v 2026-12-18 | プレジコビックス配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066568
+os FDA添付文書（PREZCOBIX） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9c38fdb6-d0ba-4f16-a0e3-85d9ec334d9f
 
 @ エンテカビル | entecavir | バラクルード | 抗HBV薬（核酸アナログ）
 f 錠0.5mg
 d B型慢性肝炎：1日1回0.5mgを空腹時（食後2時間以降、次の食事まで2時間以上）
 d ラミブジン不応：1日1回1mg
+o 未治療・代償性：1日1回0.5mg（空腹時）
+o ラミブジン不応・耐性：1日1回1mg
+o 非代償性肝硬変：1日1回1mg
 r CCr 30〜50：2日に1回、10〜30：3日に1回、<10・透析・CAPD：7日に1回（1回量は通常量のまま。透析日は透析後）
 p 小児の臨床試験はない
 x 本剤過敏
@@ -81,10 +105,12 @@ a 頭痛、乳酸アシドーシス（まれ）、中止後の肝炎再燃
 i 特になし
 m 中止後に肝炎が急に悪化することがある（警告）。やめた後も数か月は経過をみる。免疫抑制治療前のHBV再活性化予防にも
 v 2026-12-18 | バラクルード錠0.5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052162
+os FDA添付文書（BARACLUDE） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20
 
 @ テノホビル アラフェナミド | tenofovir alafenamide | ベムリディ | 抗HBV薬（核酸アナログ）
 f 錠25mg
 d B型慢性肝炎：1日1回25mg
+o B型慢性肝炎：1日1回25mg、食事と一緒に。日本と同じ
 r CCr<15に下がったら中止を考える（維持透析中は使える。透析日は透析後）
 p 国内の添付文書では小児の臨床試験はない
 x 本剤過敏、リファンピシン・セント・ジョーンズ・ワート併用
@@ -92,11 +118,16 @@ a 頭痛、腹部不快、中止後の肝炎再燃
 i リファンピシン（禁忌）、カルバマゼピンなどP-gp誘導薬（濃度低下）
 m 腎・骨への影響がTDFより少ない。中止後に肝炎が重く再燃することがある（警告）。HIV合併では単独で使わない
 v 2026-12-18 | ベムリディ錠25mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066590
+os FDA添付文書（VEMLIDY） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72e6b33c-0351-4070-9172-eeaa186c01d2
 
 @ グレカプレビル・ピブレンタスビル | glecaprevir/pibrentasvir | マヴィレット | 抗HCV薬（DAA）
 f 配合錠（G100mg/P40mg）／配合顆粒小児用（1包 G50mg/P20mg）
 d 1日1回3錠、食後。ジェノタイプ1・2の慢性肝炎は8週（DAA治療歴があれば12週）
 d 代償性肝硬変、ジェノタイプ1・2以外：12週
+o 成人：1日1回3錠（G300mg/P120mg）、食事と一緒に
+o 未治療：全ジェノタイプ、肝硬変なし・代償性肝硬変とも8週
+o 治療歴あり：前治療とジェノタイプで8〜16週（NS5A阻害薬歴のみ16週）
+o 肝・腎移植後：12週
 r 減量不要（透析中も使える）
 p 12歳以上と、3〜11歳で45kg以上は錠3錠。3〜11歳で45kg未満は顆粒：12〜20kg未満3包、20〜30kg未満4包、30〜45kg未満5包（1日1回、食後）。錠と顆粒は互換しない
 x 本剤過敏、重い肝障害（Child-Pugh C）、アタザナビル・アトルバスタチン・リファンピシン併用
@@ -104,11 +135,16 @@ a かゆみ、倦怠感、ビリルビン上昇
 i スタチン（アトルバスタチンは禁忌）・ダビガトラン（濃度上昇）、エチニルエストラジオール含有薬
 m 全ジェノタイプに。HBV再活性化に注意
 v 2026-12-18 | マヴィレット配合錠・配合顆粒小児用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067158
+os FDA添付文書（MAVYRET） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7bf99777-0401-9095-8645-16c6e907fcc0
 
 @ ソホスブビル・ベルパタスビル | sofosbuvir/velpatasvir | エプクルーサ | 抗HCV薬（DAA）
 f 配合錠
 d 未治療（DAA治療歴なし）の慢性肝炎・代償性肝硬変、非代償性肝硬変：1日1回1錠を12週
 d DAA治療歴あり：リバビリンと併用で1日1回1錠を24週
+o 成人：1日1回1錠（S400mg/V100mg）、食事に関係なく
+o 肝硬変なし・代償性肝硬変：12週（全ジェノタイプ、治療歴を問わない）
+o 非代償性肝硬変：リバビリン併用で12週
+o 透析を含む腎障害：減量不要
 r eGFR<30・透析が必要な腎不全では禁忌
 p 小児の臨床試験はない
 x 本剤過敏、重い腎障害（eGFR<30）・透析、カルバマゼピン・フェニトイン・フェノバルビタール・リファンピシン・セント・ジョーンズ・ワート併用
@@ -116,10 +152,16 @@ a 頭痛、倦怠感
 i アミオダロン（重い徐脈）、PPI・H2遮断薬（吸収低下）
 m 非代償性肝硬変でも使えるDAA。HBV再活性化に注意
 v 2026-12-18 | エプクルーサ配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067888
+os FDA添付文書（EPCLUSA） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f30631a-ee3b-4cfe-866b-964df3f0a44f
 
 @ ソホスブビル・レジパスビル | sofosbuvir/ledipasvir | ハーボニー | 抗HCV薬（DAA）
 f 配合錠（レジパスビル90mg/ソホスブビル400mg）
 d 1日1回1錠を12週
+o 成人：1日1回1錠（L90mg/S400mg）、食事に関係なく
+o ジェノタイプ1 未治療：12週（肝硬変なし・HCV RNA<600万IU/mLなら8週も可）
+o ジェノタイプ1 治療歴あり・代償性肝硬変：24週
+o 非代償性肝硬変：リバビリン併用で12週
+o 透析を含む腎障害：減量不要
 r eGFR<30・透析が必要な腎不全では禁忌
 p 国内の添付文書では小児の臨床試験はない
 x 本剤過敏、重い腎障害（eGFR<30）・透析、非代償性肝硬変には使わない、カルバマゼピン・フェニトイン・リファンピシン・セント・ジョーンズ・ワート併用
@@ -127,10 +169,14 @@ a 頭痛、倦怠感
 i アミオダロン（重い徐脈）、制酸剤・PPI（吸収低下）
 m ジェノタイプ1・2の慢性肝炎・代償性肝硬変に。HBV再活性化に注意
 v 2026-12-18 | ハーボニー配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065737
+os FDA添付文書（HARVONI） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4ec77e4-bae8-4db0-b3d5-bde09c5fa075
 
 @ レテルモビル | letermovir | プレバイミス | 抗CMV薬（ターミナーゼ阻害）
 f 錠240mg／顆粒分包20・120mg／注240mg
 d 同種造血幹細胞移植・臓器移植後のCMV発症抑制：1日1回480mg（シクロスポリン併用時は240mg）。注は約60分で点滴。移植後200日目までを目安
+o 造血幹細胞移植：1日1回480mg（内服・点滴）を移植後100日まで、晩期CMVのリスクがあれば200日まで
+o 腎移植：1日1回480mgを移植後200日まで
+o シクロスポリン併用：1日1回240mg
 r 減量不要。注はCCr<50で腎機能に注意（添加剤の蓄積）
 p 内服1日1回（シクロスポリンなし／あり）：30kg以上480/240mg、15〜30kg未満240/120mg、7.5〜15kg未満120/60mg、5〜7.5kg未満80/40mg。注は30kg未満で量が異なる（15〜30kg未満120mg、7.5〜15kg未満60mg、5〜7.5kg未満40mg）
 x 本剤過敏、ピモジド・エルゴタミン類（クリアミン、ジヒドロエルゴタミン、メチルエルゴメトリン、エルゴメトリン）併用
@@ -138,6 +184,7 @@ a 悪心、下痢
 i シクロスポリン（相互に濃度上昇）、タクロリムス、ボリコナゾール（濃度低下）
 m 骨髄抑制がなく予防に使いやすい。CMV血症・感染症が出たら中止して治療へ
 v 2026-12-18 | プレバイミス錠240mg・顆粒分包・点滴静注240mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071656
+os FDA添付文書（PREVYMIS） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b49df80-be4f-47e0-a0b7-123f3e69395b
 
 @ ホスカルネット | foscarnet | ホスカビル | 抗ウイルス薬（CMV・HSV）
 f 注24mg/mL
@@ -146,6 +193,9 @@ d 維持：90〜120mg/kgを1日1回（2時間以上）
 d 移植後CMV血症（初期）：60mg/kgを12時間ごと
 d HHV-6脳炎：60mg/kgを8時間ごと
 d 末梢からは2倍に薄めて（12mg/mL）。毎回、生理食塩液0.5〜1Lを併せて
+o CMV網膜炎（導入）：90mg/kg 12時間ごと（1.5〜2時間）、または60mg/kg 8時間ごと（1時間以上）を2〜3週
+o CMV網膜炎（維持）：90〜120mg/kg 1日1回（2時間）。まず90mg/kgから
+o アシクロビル耐性HSV：40mg/kg 8〜12時間ごとを2〜3週か治癒まで
 r CCr（mL/分/kg）で用量表に沿って減量。0.4未満は禁忌
 p 専門医の指示で
 x 本剤過敏、CCr 0.4mL/分/kg未満、ペンタミジン投与中
@@ -154,10 +204,13 @@ i 腎毒性のある薬
 m ガンシクロビル耐性・骨髄抑制時に。輸液負荷をかけながら
 ! hi
 v 2026-12-18 | 点滴静注用ホスカビル注24mg/mL | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051601
+os FDA添付文書（FOSCAVIR） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=90e3da4e-3b1f-428b-99ca-e4bed1c80028
 
 @ パリビズマブ | palivizumab | シナジス | 抗RSウイルスヒト化モノクローナル抗体
 f 筋注50mg・100mg
 d RSウイルス流行期を通して、月1回15mg/kgを筋注（1mLを超えたら分けて打つ）
+o RS流行期の予防（小児）：15mg/kgを月1回筋注、流行期を通して。日本と同じ
+o 人工心肺後：状態が安定したらすぐ15mg/kgを追加
 r 関係なし
 p 早産児・先天性心疾患などのハイリスク乳幼児が対象
 pc 一般 ; 15 mg/kg/回 ; 月1回 筋注 ;  ; 100mg/mL シナジス
@@ -166,11 +219,14 @@ a 注射部位反応、発熱
 i 特になし
 m 人工心肺のあとは1か月たっていなくても早めに追加投与。流行期を通して毎月。ニルセビマブ（1回）への切り替えが進む
 v 2026-12-18 | シナジス筋注液50mg・100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061251
+os 英国SmPC（Synagis） | https://www.medicines.org.uk/emc/product/6963/smpc
 
 @ ニルセビマブ | nirsevimab | ベイフォータス | 抗RSウイルスモノクローナル抗体（長時間作用）
 f 筋注50mg・100mg
 d 生後初回の流行期：1回筋注（5kg未満50mg、5kg以上100mg）。重症化リスクのない児も対象
 d 生後2回目の流行期（重症化リスクのある児）：200mgを1回筋注
+o 初回の流行期：5kg未満50mg、5kg以上100mgを1回筋注
+o 2回目の流行期（24か月まで・重症化リスクあり）：200mg（100mg×2本）を1回筋注。日本と同じ
 r 関係なし
 p 人工心肺を使った心臓手術後は補充を：初回投与から90日未満なら初回シーズン50か100mg（体重で）・2回目シーズン200mg、90日以上なら初回シーズン50mg・2回目シーズン100mg。1.6kg未満は使用経験がない
 x 本剤過敏
@@ -178,6 +234,7 @@ a 注射部位反応、発疹
 i 特になし
 m 1回でシーズンをカバーする。発症後の治療効果はない
 v 2026-12-18 | ベイフォータス筋注50mg・100mgシリンジ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071367
+os FDA添付文書（BEYFORTUS） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f08fa60-f674-432d-801b-1f9514bd9b39
 
 @ ホスフルコナゾール | fosfluconazole | プロジフ | アゾール系抗真菌薬（注射）
 f 静注100・200・400mg（フルコナゾールとして）
@@ -196,6 +253,10 @@ v 2026-12-18 | プロジフ静注液100・200・400 | https://www.kegg.jp/medicu
 @ ポサコナゾール | posaconazole | ノクサフィル | アゾール系抗真菌薬
 f 錠100mg／注300mg
 d 深在性真菌症の予防（造血幹細胞移植・好中球減少が予測される血液腫瘍）、アスペルギルス症・ムーコル症などの治療：初日は300mgを1日2回、2日目から300mgを1日1回（錠・注とも。注は中心静脈から約90分で）
+o 侵襲性アスペルギルス症（錠・注）：初日300mg 1日2回、2日目から300mg 1日1回。計6〜12週
+o 予防（錠・注）：同じ量で好中球・免疫が戻るまで
+o 予防（懸濁液）：200mg 1日3回、食事と一緒に
+o 口腔咽頭カンジダ（懸濁液）：初日100mg 1日2回、以後100mg 1日1回で計14日
 r 注はeGFR<50で有益性が上回るときだけ（添加剤が蓄積、Crが上がれば錠へ）。eGFR<20は曝露がばらつく
 p 小児の国内臨床試験はない
 x 本剤過敏。併用禁忌：エルゴタミン類、シンバスタチン・アトルバスタチン、ピモジド、キニジン、ベネトクラクス（CLLなどの用量漸増期）
@@ -203,10 +264,12 @@ a 肝障害、QT延長、悪心
 i 強いCYP3A4阻害（タクロリムス・シクロスポリンなど）
 m 造血器腫瘍の真菌症予防・ムーコル症に
 v 2026-12-18 | ノクサフィル錠100mg・点滴静注300mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068469
+os FDA添付文書（NOXAFIL） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b073b082-7b57-4423-8c06-4fd4263d6f84
 
 @ イサブコナゾール | isavuconazole | クレセンバ | アゾール系抗真菌薬
 f カプセル40・100mg／注200mg
 d 1回200mgを約8時間ごとに6回、6回目の12〜24時間後から1日1回200mg（内服・点滴とも同じ。切り替え可）
+o 成人（内服・点滴とも）：イサブコナゾール200mg（硫酸イサブコナゾニウム372mg）を8時間ごとに6回、最終の12〜24時間後から1日1回200mg。日本と同じ
 r 減量不要
 p 小児の臨床試験はなく、用量は決まっていない
 x 本剤過敏／リトナビル・コビシスタット含有製剤、イトラコナゾール、ボリコナゾール、クラリスロマイシン、リファンピシン、リファブチン、カルバマゼピン、フェノバルビタール、フェニトイン・ホスフェニトイン、ロミタピド、セイヨウオトギリソウを使用中
@@ -214,11 +277,14 @@ a 肝障害、QT短縮、悪心
 i CYP3A4（中等度阻害）
 m アスペルギルス・ムーコルに。QTを延ばさない
 v 2026-12-18 | クレセンバカプセル100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071555
+os FDA添付文書（CRESEMBA） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f7f73b8-586a-4df0-935f-fecd4696c16c
 
 @ フルシトシン | flucytosine | アンコチル | 抗真菌薬（ピリミジン系）
 f 錠500mg
 d 真菌血症・真菌性髄膜炎・呼吸器真菌症・黒色真菌症：1日100〜200mg/kgを4回に分けて
 d 尿路・消化管真菌症：1日50〜100mg/kgを4回に分けて
+o 一般：1日50〜150mg/kgを6時間ごとに分けて（アムホテリシンBと併用）
+o クリプトコックス髄膜炎（導入）：1日100mg/kgを4回に分けて、アムホテリシンBと2週以上
 r 腎排泄で蓄積する。投与前にCcrを測り、量と間隔を調整
 p 小児の臨床試験はない（mg/kgで使われる）
 x 本剤過敏、妊婦・妊娠の可能性、テガフール・ギメラシル・オテラシル配合剤の使用中と中止後7日以内
@@ -226,6 +292,7 @@ a 骨髄抑制、肝障害
 i S-1（禁忌）
 m クリプトコックス髄膜炎の導入療法に
 v 2026-12-18 | アンコチル錠500mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052364
+os FDA添付文書（flucytosine） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01d874f9-e073-4092-94ad-da361551d4bf／／IDSA クリプトコックス症ガイドライン（2010、AAFP要約） | https://www.aafp.org/afp/2010/0915/p711
 
 @ アムホテリシンB（内服） | amphotericin B (oral) | ファンギゾンシロップ | ポリエン系抗真菌薬
 f シロップ100mg/mL
@@ -244,6 +311,8 @@ d ゲル（口腔カンジダ）：1日10〜20g（200〜400mg）を毎食後と�
 d ゲル（食道カンジダ）：同量を口に含み、少しずつ飲み込む
 d オラビ：1日1回50mg錠を上顎の歯肉（犬歯窩）に付着
 d 原則14日まで。ゲルは7日で改善なければ切り替え
+o 口腔咽頭カンジダ（付着錠）：50mg錠を1日1回、朝、上顎の犬歯窩に付着、14日
+o 口腔カンジダ（2%ゲル、英国）：1回2.5mLを1日4回食後、口に長く含んでから飲み込む。症状が消えてから1週間は続ける
 r 減量不要
 p 小児の臨床試験はない。6か月未満の乳児で誤嚥・窒息の報告あり
 x 本剤過敏、妊婦・妊娠の可能性／ワルファリン、ピモジド、キニジン、トリアゾラム、シンバスタチン、アゼルニジピン（配合剤含む）、ニソルジピン、ブロナンセリン、エルゴタミン、ジヒドロエルゴタミン、リバーロキサバン、アスナプレビル、ロミタピド、ルラシドンを使用中
@@ -251,11 +320,17 @@ a 悪心、肝障害
 i ワルファリン（作用が大きく増強・禁忌）
 m ワルファリン内服中は禁忌
 v 2026-12-18 | フロリードゲル経口用2%／オラビ錠口腔用50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059753
+os FDA添付文書（ORAVIG） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dc2427ff-e566-4b48-b289-9e51c011250a／／英国SmPC（Daktarin Oral Gel） | https://www.medicines.org.uk/emc/product/14746/smpc
 
 @ アルベンダゾール | albendazole | エスカゾール | 駆虫薬
 f 錠200mg
 d 包虫症：1日600mgを3回に分けて食事と一緒に。28日投与・14日休薬をくり返す
 d 回虫・鉤虫など（適応外）：実際は400mgを1回
+o 包虫症：60kg以上400mg 1日2回（60kg未満は1日15mg/kgを2回に分けて、1日800mgまで）、食事と一緒に。28日投与・14日休薬を3サイクル
+o 神経嚢虫症：同じ量を8〜30日（嚢胞が3個以上ならプラジカンテル併用）
+o 回虫・鉤虫：400mgを1回
+o 鞭虫：400mg 1日1回を3日
+o 蟯虫：400mgを1回、2週後にもう1回
 r 減量不要
 p 低出生体重児・新生児・乳児・6歳未満は使わないのが望ましい。小児の臨床試験はない
 x 妊婦・妊娠の可能性、本剤過敏
@@ -263,10 +338,13 @@ a 肝障害、骨髄抑制
 i 特になし
 m 包虫症の治療に
 v 2026-12-18 | エスカゾール錠200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054362
+os FDA添付文書（ALBENZA） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1977a867-0ee1-44c0-8da3-fe59c48699f5／／CDC 土壌伝播蠕虫症 | https://www.cdc.gov/sth/hcp/clinical-care/index.html／／CDC 蟯虫症 | https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html／／CDC 嚢虫症 | https://www.cdc.gov/cysticercosis/hcp/clinical-care/index.html
 
 @ ピランテル | pyrantel pamoate | コンバントリン | 駆虫薬
 f 錠100mg／ドライシロップ100mg/g
 d 回虫・鉤虫・蟯虫・東洋毛様線虫：10mg/kgを1回（下剤は不要）
+o 蟯虫：11mg/kgを1回（1gまで）、2週後にもう1回
+o 鉤虫：11mg/kgを1日1回3日（1gまで）
 r 減量不要
 p 成人と同じmg/kg
 x 本剤過敏、ピペラジン系駆虫薬を投与中
@@ -275,6 +353,7 @@ i ピペラジン（禁忌・拮抗）
 m 蟯虫は家族も一緒に治療する
 pc 一般 ; 10 mg/kg/回 ; 1回（蟯虫は実際は2週後にもう1回） ; 上限 500mg/回 ; 100mg/g ドライシロップ
 v 2026-12-18 | コンバントリン錠100mg・ドライシロップ100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058444
+os CDC 蟯虫症 | https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html／／CDC 土壌伝播蠕虫症 | https://www.cdc.gov/sth/hcp/clinical-care/index.html
 
 @ プラジカンテル | praziquantel | ビルトリシド | 駆虫薬
 f 錠600mg
@@ -282,6 +361,10 @@ d 肝吸虫症・肺吸虫症：1回20mg/kgを1日2回、2日間
 d 横川吸虫症：1回20mg/kgを1日1〜2回、1日
 d 日本海裂頭条虫（適応外）：実際は10mg/kgを1回
 d 2回のときは昼食後と夕食後、4時間以上あける。50mg/kgの高用量で血中濃度が急に上がる
+o 住血吸虫症：20mg/kgを1日3回（4〜6時間あけて）、1日だけ
+o 肝吸虫・タイ肝吸虫：25mg/kgを1日3回、1日だけ
+o 肺吸虫：25mg/kgを1日3回、2日
+o 条虫（テニア）：5〜10mg/kgを1回
 r 排泄が遅れる可能性（減量基準はない）
 p 体重あたりで成人と同じ（小児の個別の記載はない）
 x 本剤過敏、有鉤嚢虫症、リファンピシン使用中
@@ -289,11 +372,14 @@ a 腹痛、めまい
 i リファンピシン（濃度が大きく低下）
 m サナダムシ・肝吸虫・肺吸虫に
 v 2026-12-18 | ビルトリシド錠600mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057563
+os FDA添付文書（BILTRICIDE） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34ce1cdd-648e-4f1e-8512-bf3d4cc22eb9／／CDC 肺吸虫症 | https://www.cdc.gov/paragonimus/hcp/clinical-overview/index.html／／CDC 条虫症 | https://www.cdc.gov/taeniasis/hcp/clinical-care/index.html
 
 @ アトバコン | atovaquone | サムチレール | 抗ニューモシスチス薬
 f 内用懸濁液750mg/5mL
 d 治療：1回750mgを1日2回、21日、食後
 d 予防：1日1回1500mg、食後
+o PCP治療（軽〜中等症）：750mg 1日2回、食事と一緒に21日
+o PCP予防：1,500mg 1日1回、食事と一緒に。日本と同じ
 r 減量の記載なし（重度の腎障害は臨床試験で除外）
 p 小児の臨床試験はない
 x 本剤過敏
@@ -301,12 +387,15 @@ a 皮疹、悪心、下痢
 i リファンピシン（濃度低下）
 m ST合剤が使えない人のPCP予防・治療に。食後に飲まないと吸収されない
 v 2026-12-18 | サムチレール内用懸濁液15% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060209
+os FDA添付文書（MEPRON） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b426b6bf-f07e-4580-97ae-dfca1ddf5b8f
 
 @ アトバコン・プログアニル | atovaquone/proguanil | マラロン | 抗マラリア薬
 f 配合錠（アトバコン250mg/プログアニル100mg）／小児用配合錠（62.5mg/25mg）
 d 治療：1日1回4錠（1000mg/400mg）を3日、食後
 d 予防：1日1回1錠（250mg/100mg）を流行地に入る24〜48時間前から、滞在中と出てから7日まで、毎日食後
 d 食後か乳飲料と。服用後1時間以内に吐いたら飲み直す
+o 治療：1日1回4錠（1,000mg/400mg）を3日
+o 予防：1日1回1錠（250mg/100mg）を流行地に入る1〜2日前から、滞在中と出てから7日まで。日本と同じ
 r 予防は重度腎障害で禁忌。治療でも重度腎障害は慎重に（プログアニルが蓄積）
 p 治療（1日1回3日）：5〜8kg 125/50mg、9〜10kg 187.5/75mg、11〜20kg 250/100mg、21〜30kg 500/200mg、31〜40kg 750/300mg、40kg超 1000/400mg／／予防（1日1回）：11〜20kg 62.5/25mg、21〜30kg 125/50mg、31〜40kg 187.5/75mg、40kg超 250/100mg
 x 本剤過敏、重度の腎障害（予防のとき）
@@ -314,6 +403,7 @@ a 腹痛、悪心、頭痛
 i リファンピシン（濃度低下）
 m 渡航者のマラリア予防の第一選択
 v 2026-12-18 | マラロン配合錠・小児用配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066324
+os FDA添付文書（MALARONE） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fc22e8d8-3bfb-4f70-a599-dd81262a4887
 
 @ メフロキン | mefloquine | メファキン | 抗マラリア薬
 f 錠275mg
@@ -321,6 +411,9 @@ d 治療：初回550mg（2錠）、6〜8時間後に45kg以上は550mg・30〜45
 d 耐性地域の治療：初回825mg、6〜8時間後に550mg（30〜45kgは275mg）、60kg以上はさらに6〜8時間後に275mg
 d 予防：週1回275mg（30〜45kgは3/4錠）を流行地に入る1週前から、出て4週後まで。原則12週まで
 d 空腹時は避ける
+o 治療（FDA）：塩酸塩1250mgを1回で
+o 治療（CDC）：塩酸塩750mg、6〜12時間後に500mg（他剤が使えないときだけ）
+o 予防：塩酸塩250mgを週1回、流行地の1週前から出て4週後まで
 r 血中濃度が上がるおそれ（減量基準はない）
 p 添付文書は成人のみ。低出生体重児・新生児・乳児は禁忌
 x 本剤・キニーネ等への過敏、低出生体重児・新生児・乳児、妊婦・妊娠の可能性、てんかん（既往含む）、精神病（既往含む）、キニーネ・ハロファントリン使用中
@@ -328,11 +421,14 @@ a 精神神経症状（悪夢・不安・抑うつ）、めまい
 i QT延長薬
 m 週1回で済むが、精神症状に注意
 v 2026-12-18 | メファキン「ヒサミツ」錠275 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00050560
+os FDA添付文書（メフロキン錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09716a24-d7da-42b2-af29-c03a1b6670bd／／CDC マラリア治療表（2026年8月） | https://www.cdc.gov/malaria/media/pdfs/2026/06/Malaria-Treatment-Tables-8-11-26.pdf
 
 @ アルテメテル・ルメファントリン | artemether/lumefantrine | リアメット | 抗マラリア薬
 f 配合錠（アルテメテル20mg/ルメファントリン120mg）
 d 体重35kg以上：1回4錠を初回・8時間後、その後朝夕1日2回を2日（計6回）、食直後
 d 服用後1時間以内に吐いたら飲み直す
+o 35kg以上（FDA）：1回4錠を初回・8時間後、以後1日2回を2日（計6回）、食後
+o CDC：同じ1回量で5日間に延長（1日目2回、2〜5日目1日2回）
 r 減量不要
 p 1回量：5〜15kg 1錠、15〜25kg 2錠、25〜35kg 3錠、35kg以上4錠（回数は成人と同じ）。5kg未満は試験なし
 x 本剤過敏、妊娠14週未満・妊娠の可能性／リファンピシン、リファブチン、カルバマゼピン、フェノバルビタール、フェニトイン・ホスフェニトイン、セイヨウオトギリソウを使用中
@@ -340,10 +436,14 @@ a 頭痛、めまい、QT延長
 i CYP3A4、QT延長薬
 m 合併症のない熱帯熱マラリアに
 v 2026-12-18 | リアメット配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066586
+os FDA添付文書（Coartem） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7866ec19-dfac-47d4-a53f-511a12643cbf／／CDC マラリア治療表（2026年8月） | https://www.cdc.gov/malaria/media/pdfs/2026/06/Malaria-Treatment-Tables-8-11-26.pdf
 
 @ プリマキン | primaquine | プリマキン | 抗マラリア薬（根治）
 f 錠15mg（塩基として）
 d 三日熱・卵形マラリアの根治（再発予防）：1日1回30mgを14日、食後。赤血球内の原虫を他剤で治療した後に
+o 三日熱・卵形の根治（CDC）：塩基30mgを1日1回14日
+o 70kg以上：総量6mg/kgになるよう1日30mgで日数を延ばす
+o FDA添付文書：塩基15mgを1日1回14日
 r 減量不要
 p 1日1回0.5mg/kg（最大30mg）を14日、食後。4歳未満は試験なし
 x 本剤過敏、G6PD欠損症、妊婦・妊娠の可能性
@@ -352,12 +452,15 @@ i キナクリン
 m 開始前にG6PDを必ず調べる
 pc 三日熱・卵形マラリア根治 ; 0.5 mg/kg/回 ; 1日1回 14日 食後 ; 上限 30mg/回
 v 2026-12-18 | プリマキン錠15mg「サノフィ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066295
+os FDA添付文書（Sanofi） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bfbf4ae-81b8-4160-a00d-6322aadd4b59／／CDC マラリア治療表（2026年8月） | https://www.cdc.gov/malaria/media/pdfs/2026/06/Malaria-Treatment-Tables-8-11-26.pdf
 
 @ ペンタミジン | pentamidine | ベナンバックス | 抗ニューモシスチス薬
 f 注300mg
 d 治療（注射）：1日1回4mg/kgを1〜2時間かけて点滴（または筋注）
 d 治療（吸入）：1日1回300〜600mgを30分かけて吸入
 d 予防：実際は300mgを月1回吸入（添付文書にない使い方）
+o ニューモシスチス肺炎の治療：1日1回4mg/kgを14〜21日、60〜120分で点滴または筋注
+o 予防：300mgを4週に1回吸入（Respirgard II）
 r 腎障害は悪化しやすい（添付文書に減量の目安なし）。14日以上は慎重に
 p 小児の臨床試験なし（実際は成人と同じmg/kg）
 x 本剤過敏、ホスカルネット・アミオダロン注・ザルシタビン投与中、重い換気障害（PaO2 60mmHg以下、吸入時）
@@ -366,6 +469,7 @@ i QT延長薬
 m 臥位で、血圧・血糖をみながら
 ! hi
 v 2026-12-18 | ベナンバックス注用300mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057482
+os FDA添付文書（Pentam 300） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cc2b635e-4840-4dc3-a177-5484371680e8／／FDA添付文書（NebuPent） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e2ad9d3c-b6c3-4f70-87e0-722a8ff94ccb
 
 @ ビダラビン（注射） | vidarabine | アラセナ-A点滴静注用 | 抗ヘルペスウイルス薬
 f 注300mg
@@ -384,6 +488,9 @@ v 2026-12-18 | アラセナ-A点滴静注用300mg | https://www.kegg.jp/medicus-
 f 錠100mg（HBV）／錠150・300mg（HIV）
 d B型肝炎：1日1回100mg
 d HIV：1日300mgを1回か2回（150mg×2）、他の抗HIV薬と併用。エムトリシタビン製剤とは併用しない
+o HIV：1日300mg（300mgを1回か150mgを1日2回）、他剤と併用
+o B型肝炎：1日1回100mg
+o HIV・HBV重複感染：HIVの量（300mg/日）で
 r B型肝炎（Ccr）：30〜49は初回100mg→50mg/日、15〜29は初回100mg→25mg/日、5〜14は初回35mg→15mg/日、5未満は初回35mg→10mg/日／／HIV（Ccr）：30〜49は150mg/日、15〜29は初回150mg→100mg/日、5〜14は初回150mg→50mg/日、5未満は初回50mg→25mg/日
 p 小児の臨床試験はない。膵炎のリスクがある小児は他に手がないときだけ
 x 本剤過敏
@@ -391,10 +498,14 @@ a 頭痛、膵炎（小児）、中止後の肝炎再燃
 i ST合剤（濃度上昇）
 m HBVでは耐性が出やすく、いまはエンテカビル・TAFが主
 v 2026-12-18 | ゼフィックス錠100／エピビル錠150・300 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00046338
+os FDA添付文書（Epivir） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89226149-47fa-4f7d-bb1f-1aa7034486b8／／FDA添付文書（Epivir-HBV） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=83009c27-f54b-47df-b8b2-e2e4e0b8f4e8
 
 @ メベンダゾール | mebendazole | メベンダゾール | 駆虫薬
 f 錠100mg
 d 鞭虫症：1回100mgを1日2回（朝・夕）、3日
+o 蟯虫：100mgを1回
+o 鞭虫・回虫・鉤虫：1回100mgを1日2回、3日
+o 3週後に治っていなければもう1コース
 r 減量不要
 p 成人と同じ1回100mgを1日2回3日。体重20kg以下は半量など減量。けいれんの報告あり
 x 妊婦
@@ -402,10 +513,14 @@ a 腹痛、下痢
 i メトロニダゾール（皮膚障害の報告）
 m 鞭虫に
 v 2026-12-18 | メベンダゾール錠100 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00017020
+os FDA添付文書（Emverm） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d
 
 @ キニーネ | quinine | 塩酸キニーネ | 抗マラリア薬
 f 原末（キニーネ塩酸塩水和物）
 d マラリア：1回0.5gを1日3回（添付文書）。熱帯熱マラリアでは実際は7日間、他剤と併用
+o 熱帯熱マラリア（FDA）：硫酸塩648mgを8時間ごと7日、食後
+o CDC：塩基542mg（硫酸塩650mg）を1日3回7日＋ドキシサイクリン100mgを1日2回7日
+o 重い慢性腎障害：初回648mg、12時間後から324mgを12時間ごと
 r 添付文書に腎の記載なし（透析ではほとんど除去されない）
 p 添付文書に小児量なし
 x 本剤過敏、妊婦・妊娠の可能性、アステミゾール使用中
@@ -413,3 +528,4 @@ a 黒水熱（血管内溶血）、黒内障、血小板減少、シンコニズ
 i アステミゾール（禁忌）、ワルファリン（作用増強）、リトナビル（濃度上昇）、QT延長薬
 m 重症例・他剤が使えないときに
 v 2026-12-18 | 塩酸キニーネ「ホエイ」（2013年1月改訂版、KEGG未収載） | https://assets.di.m3.com/pdfs/00000743.pdf
+os FDA添付文書（硫酸キニーネ） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e782283e-2608-4fd6-a8b2-6c30b9d5d3b0／／CDC マラリア治療表（2026年8月） | https://www.cdc.gov/malaria/media/pdfs/2026/06/Malaria-Treatment-Tables-8-11-26.pdf

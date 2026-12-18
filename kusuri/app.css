@@ -209,3 +209,8 @@ table.sp td.s0{font-weight:500}
 .fchips,.toc{flex-wrap:wrap;overflow-x:visible}
 .scroller,.kana{scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:10px}
 }
+.ovs{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.ovs h3{margin:0 0 2px;font:700 12.5px "Zen Kaku Gothic New",sans-serif;letter-spacing:.06em;color:var(--mut)}
+.sect.dose .ovs li{font-size:15px}
+.osrc{margin:4px 0 0!important;font-size:12px;color:var(--mut)}
+.osrc a{color:inherit}
