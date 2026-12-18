@@ -1,6 +1,6 @@
 # htn | x | x
 
-@ アムロジピン・カンデサルタン | amlodipine/candesartan | ユニシア | ARB・Ca拮抗薬配合剤
+@ アムロジピン・カンデサルタン | amlodipine/candesartan | ユニシア, カムシア | ARB・Ca拮抗薬配合剤
 f 配合錠LD（カンデサルタン8/アムロジピン2.5mg）・HD（8/5mg）
 d 1日1回1錠（第一選択にはしない）
 r 腎障害・透析では急な血圧低下に注意。高カリウムにも注意
@@ -13,7 +13,7 @@ m 単剤で血圧が安定した人の切り替えに
 # htn | x | x
 v 2026-12-18 | ユニシア配合錠LD/HD | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058531
 
-@ アムロジピン・テルミサルタン | amlodipine/telmisartan | ミカムロ | ARB・Ca拮抗薬配合剤
+@ アムロジピン・テルミサルタン | amlodipine/telmisartan | ミカムロ, テラムロ | ARB・Ca拮抗薬配合剤
 f 配合錠AP（40/5mg）・BP（80/5mg）
 d 1日1回1錠（第一選択にはしない）。肝障害ではAP（40/5mg）まで
 r 重い腎障害（Cr≧3.0）は腎機能悪化のおそれ。透析は急な血圧低下に注意
@@ -26,7 +26,7 @@ m テルミサルタン＋アムロジピン
 # htn | x | x
 v 2026-12-18 | ミカムロ配合錠AP/BP | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068663
 
-@ アムロジピン・バルサルタン | amlodipine/valsartan | エックスフォージ | ARB・Ca拮抗薬配合剤
+@ アムロジピン・バルサルタン | amlodipine/valsartan | エックスフォージ, アムバロ | ARB・Ca拮抗薬配合剤
 f 配合錠・配合OD錠（バルサルタン80/アムロジピン5mg）
 d 1日1回1錠（第一選択にはしない）
 r 重い腎障害（Cr≧3.0）は悪化のおそれ。透析は急な血圧低下に注意
@@ -39,7 +39,7 @@ m バルサルタン＋アムロジピン
 # htn | x | x
 v 2026-12-18 | エックスフォージ配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058446
 
-@ アムロジピン・イルベサルタン | amlodipine/irbesartan | アイミクス | ARB・Ca拮抗薬配合剤
+@ アムロジピン・イルベサルタン | amlodipine/irbesartan | アイミクス, イルアミクス | ARB・Ca拮抗薬配合剤
 f 配合錠LD（100/5mg）・HD（100/10mg）
 d 1日1回1錠（第一選択にはしない）
 r 重い腎障害は過度の降圧で悪化のおそれ。透析は急な血圧低下に注意
@@ -65,7 +65,7 @@ m オルメサルタン＋アゼルニジピン
 # htn | x | x
 v 2026-12-18 | レザルタス配合錠LD/HD | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058294
 
-@ ロサルタン・ヒドロクロロチアジド | losartan/hydrochlorothiazide | プレミネント | ARB・利尿薬配合剤
+@ ロサルタン・ヒドロクロロチアジド | losartan/hydrochlorothiazide | プレミネント, ロサルヒド | ARB・利尿薬配合剤
 f 配合錠LD（50/12.5mg）・HD（100/12.5mg）
 d 1日1回1錠（第一選択にはしない）
 r 無尿・透析・急性腎障害は禁忌。Cr>2.0mg/dLは原則避ける。Crと尿酸を定期的に
@@ -78,7 +78,7 @@ m サイアザイドで尿酸が上がるのをロサルタンが打ち消す
 # htn | x | x
 v 2026-12-18 | プレミネント配合錠LD/HD | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062067
 
-@ カンデサルタン・ヒドロクロロチアジド | candesartan/hydrochlorothiazide | エカード | ARB・利尿薬配合剤
+@ カンデサルタン・ヒドロクロロチアジド | candesartan/hydrochlorothiazide | エカード, カデチア | ARB・利尿薬配合剤
 f 配合錠LD（4/6.25mg）・HD（8/6.25mg）
 d 1日1回1錠（第一選択にはしない）
 r 無尿・透析・急性腎障害は禁忌。Cr>2.0mg/dLは原則避ける。Crと尿酸を定期的に
@@ -91,7 +91,7 @@ m 利尿薬との配合
 # htn | x | x
 v 2026-12-18 | エカード配合錠LD/HD | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056576
 
-@ バルサルタン・ヒドロクロロチアジド | valsartan/hydrochlorothiazide | コディオ | ARB・利尿薬配合剤
+@ バルサルタン・ヒドロクロロチアジド | valsartan/hydrochlorothiazide | コディオ, バルヒディオ | ARB・利尿薬配合剤
 f 配合錠MD（80/6.25mg）・EX（80/12.5mg）
 d 1日1回1錠（第一選択にはしない）
 r 無尿・透析・急性腎障害は禁忌。Cr>2.0mg/dLは原則避ける。Crと尿酸を定期的に
@@ -104,7 +104,7 @@ m 利尿薬との配合
 # htn | x | x
 v 2026-12-18 | コディオ配合錠MD/EX | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056572
 
-@ テルミサルタン・ヒドロクロロチアジド | telmisartan/hydrochlorothiazide | ミコンビ | ARB・利尿薬配合剤
+@ テルミサルタン・ヒドロクロロチアジド | telmisartan/hydrochlorothiazide | ミコンビ, テルチア | ARB・利尿薬配合剤
 f 配合錠AP（40/12.5mg）・BP（80/12.5mg）
 d 1日1回1錠（第一選択にはしない）。肝障害ではAP（40/12.5mg）まで
 r 無尿・透析・急性腎障害は禁忌。Cr>2.0mg/dLは原則避ける。Crと尿酸を定期的に
@@ -130,7 +130,7 @@ m 3剤を1錠に
 # metab | x | x
 v 2026-12-18 | ミカトリオ配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068662
 
-@ ロスバスタチン・エゼチミブ | rosuvastatin/ezetimibe | ロスーゼット | スタチン・小腸コレステロール吸収阻害薬配合剤
+@ ロスバスタチン・エゼチミブ | rosuvastatin/ezetimibe | ロスーゼット, エゼロス | スタチン・小腸コレステロール吸収阻害薬配合剤
 f 配合錠LD（エゼチミブ10/ロスバスタチン2.5mg）・HD（10/5mg）
 d 1日1回1錠、食後
 r CCr<30ではロスバスタチン1日5mgまで（HDまで）。横紋筋融解に注意
@@ -143,7 +143,7 @@ m LDLを大きく下げる
 # metab | x | x
 v 2026-12-18 | ロスーゼット配合錠LD/HD | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068010
 
-@ アトルバスタチン・エゼチミブ | atorvastatin/ezetimibe | アトーゼット | スタチン・小腸コレステロール吸収阻害薬配合剤
+@ アトルバスタチン・エゼチミブ | atorvastatin/ezetimibe | アトーゼット, エゼアト | スタチン・小腸コレステロール吸収阻害薬配合剤
 f 配合錠LD（エゼチミブ10/アトルバスタチン10mg）・HD（10/20mg）
 d 1日1回1錠、食後
 r 減量不要。腎障害では横紋筋融解に注意（フィブラート併用は慎重）
@@ -156,7 +156,7 @@ m エゼチミブ10mgと配合
 # metab | x | x
 v 2026-12-18 | アトーゼット配合錠LD/HD | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067159
 
-@ アムロジピン・アトルバスタチン | amlodipine/atorvastatin | カデュエット | Ca拮抗薬・スタチン配合剤
+@ アムロジピン・アトルバスタチン | amlodipine/atorvastatin | カデュエット, アマルエット | Ca拮抗薬・スタチン配合剤
 f 配合錠1番（アムロジピン2.5/アトルバスタチン5mg）・2番（2.5/10mg）・3番（5/5mg）・4番（5/10mg）
 d 1日1回1錠
 r 減量不要
@@ -208,7 +208,7 @@ m 2剤を1錠に
 # endo | x | x
 v 2026-12-18 | トラディアンス配合錠AP/BP | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067768
 
-@ ビルダグリプチン・メトホルミン | vildagliptin/metformin | エクメット | DPP-4阻害薬・ビグアナイド配合剤
+@ ビルダグリプチン・メトホルミン | vildagliptin/metformin | エクメット, メホビル | DPP-4阻害薬・ビグアナイド配合剤
 f 配合錠LD（50/250mg）・HD（50/500mg）
 d 1回1錠を1日2回、朝夕
 r eGFR<30・透析は禁忌。eGFR 30〜60は本剤を使わず単剤併用で
@@ -285,7 +285,7 @@ m PPIベースのパック
 
 # resp | x | x
 
-@ 非ピリン系感冒剤 | acetaminophen/promethazine/caffeine compound | PL配合顆粒, サラザック, セラピナ, トーワチーム, マリキナ | 総合感冒薬
+@ 非ピリン系感冒剤 | acetaminophen/promethazine/caffeine compound | PL配合顆粒, サラザック, セラピナ, トーワチーム, マリキナ, ペレックス, ピーエイ | 総合感冒薬
 f 配合顆粒（1g中アセトアミノフェン150mg・サリチルアミド270mg・プロメタジン13.5mg・カフェイン60mg）
 d 1回1gを1日4回
 r 腎障害を悪化させるおそれ。慎重に
@@ -298,7 +298,7 @@ m 高齢者の排尿障害・眠気に注意。アセトアミノフェンの合
 # resp | x | x
 v 2026-12-18 | PL配合顆粒 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057760
 
-@ 幼児用非ピリン系感冒剤 | pediatric PL | 幼児用PL配合顆粒 | 総合感冒薬（小児用）
+@ 幼児用非ピリン系感冒剤 | pediatric PL | 幼児用PL配合顆粒, 小児用ペレックス | 総合感冒薬（小児用）
 f 配合顆粒
 d 小児用製剤（成人は通常のPLを）
 r 腎障害を悪化させうる（慎重に）
@@ -364,7 +364,7 @@ m 低用量アスピリンの潰瘍予防を1錠で
 # anticoag | x | x
 v 2026-12-18 | タケルダ配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062746
 
-@ クロピドグレル・アスピリン | clopidogrel/aspirin | コンプラビン | 抗血小板薬配合剤
+@ クロピドグレル・アスピリン | clopidogrel/aspirin | コンプラビン, ロレアス | 抗血小板薬配合剤
 f 配合錠（75/100mg）
 d 1日1回1錠（クロピドグレル75mg／アスピリン100mg）。ローディング（300mg）にはクロピドグレル単剤を使う
 r 重い腎障害では控える（出血が増える）

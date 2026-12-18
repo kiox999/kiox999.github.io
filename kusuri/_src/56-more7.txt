@@ -137,7 +137,7 @@ i リチウム、NSAIDs
 m ARBと少量サイアザイドの配合
 v 2026-12-18 | イルトラ配合錠LD・HD | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061946
 
-@ アジルサルタン・アムロジピン | azilsartan/amlodipine | ザクラス | ARB・Ca拮抗薬配合剤
+@ アジルサルタン・アムロジピン | azilsartan/amlodipine | ザクラス, ジルムロ | ARB・Ca拮抗薬配合剤
 f 配合錠LD（20/2.5mg）・HD（20/5mg）
 d 1日1回1錠（LD：アジルサルタン20mg/アムロジピン2.5mg、HD：20mg/5mg）。第一選択にはしない
 r 重い腎障害（eGFR 15未満）・透析中は慎重に

@@ -413,7 +413,7 @@ v 2026-12-18 | ザイアジェン錠300mg | https://www.kegg.jp/medicus-bin/japi
 os FDA添付文書（Ziagen） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ca73b519-015a-436d-aa3c-af53492825a1
 ab ABC
 
-@ アバカビル・ラミブジン | abacavir/lamivudine | エプジコム | 抗HIV薬（NRTI配合）
+@ アバカビル・ラミブジン | abacavir/lamivudine | エプジコム, ラバミコム | 抗HIV薬（NRTI配合）
 f 配合錠
 d 1日1回1錠
 o HIV（成人・25kg以上）：1日1回1錠（600mg/300mg）

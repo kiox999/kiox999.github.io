@@ -352,7 +352,7 @@ i 抗コリン薬
 m 過敏性腸症候群の腹痛・下痢に
 v 2026-12-18 | メペンゾラート臭化物錠7.5mg「ツルハラ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062431
 
-@ アズレンスルホン酸・L-グルタミン | sodium gualenate/L-glutamine | マーズレンS | 胃粘膜保護薬
+@ アズレンスルホン酸・L-グルタミン | sodium gualenate/L-glutamine | マーズレンS, マーズレン, マナミンGA | 胃粘膜保護薬
 f 顆粒
 d 1日1.5〜2gを3〜4回に分けて
 r 減量不要

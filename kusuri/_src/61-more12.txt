@@ -64,7 +64,7 @@ i —
 m 粉末タイプで垂れにくい
 v 2026-12-18 | エリザス点鼻粉末200μg28噴霧用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060365
 
-@ フェキソフェナジン・プソイドエフェドリン | fexofenadine/pseudoephedrine | ディレグラ | 抗ヒスタミン薬・血管収縮薬配合
+@ フェキソフェナジン・プソイドエフェドリン | fexofenadine/pseudoephedrine | ディレグラ, プソフェキ | 抗ヒスタミン薬・血管収縮薬配合
 f 配合錠
 d 1回2錠を1日2回、朝・夕の空腹時（12歳以上）
 r 腎障害は適宜減量
