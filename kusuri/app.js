@@ -278,6 +278,8 @@
     var idx = S.cols.findIndex(function (c) { return c[0] === spSel; });
     if (vis.indexOf(idx) < 0) idx = -1;
     var rows = S.rows.filter(function (r) { return fg || spRG === 'all' || rowGroup(r) === spRG; });
+    var gk = function (r) { var m = r[1].match(/第(\d)世代/); return m ? +m[1] : /セファマイシン/.test(r[1]) ? 2.5 : 9; };
+    if (spRG === 'ceph') rows.sort(function (a, b) { return gk(a) - gk(b); });
     if (idx >= 0) { var ord = '◎○△×'; rows.sort(function (a, b) { return ord.indexOf(a[2][idx]) - ord.indexOf(b[2][idx]); }); }
     var link = function (name) { var x = DB.drugs.find(function (o) { return o.n === name; }) || DB.drugs.find(function (o) { return o.n === name + '（注射）'; }); return x ? '#/d/' + x.id : null; };
     var seg = function (list, cur, key) { return '<div class="spf" data-k="' + key + '">' + list.map(function (g) { return '<button type="button" data-v="' + g[0] + '" aria-pressed="' + (g[0] === cur) + '">' + esc(g[1]) + '</button>'; }).join('') + '</div>'; };
@@ -289,7 +291,8 @@
       '<div class="spwrap"><table class="sp"><thead><tr><th scope="col">薬</th>' + vis.map(function (i) { var c = S.cols[i]; return '<th scope="col" class="' + (i === idx ? 'on' : '') + '" title="' + esc(c[2]) + '"><span>' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) { var u = link(r[0]), dd = u ? BYID[u.slice(4)] : null, ab = dd && dd.ab ? dd.ab.filter(function (x) { return /^[A-Za-z0-9/\-]+$/.test(x); })[0] : '';
         var nm = (ab ? '<b class="spab">' + esc(ab) + '</b>' : '') + '<span class="spn' + (ab ? ' has' : '') + '">' + esc(r[0]) + '</span>';
-        return '<tr><th scope="row">' + (u ? '<a href="' + u + '">' + nm + '</a>' : nm) + '<small>' + esc(r[1]) + '</small></th>' + vis.map(function (i) { var m = r[2][i]; return '<td class="' + MARK[m][0] + (i === idx ? ' on' : '') + '">' + m + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
+        var gm = r[1].match(/第\d世代|セファマイシン|モノバクタム|内服/), gen = gm ? '<em class="spgen">' + esc(gm[0]) + '</em>' : '';
+        return '<tr><th scope="row">' + (u ? '<a href="' + u + '">' + nm + '</a>' : nm) + gen + '<small>' + esc(r[1]) + '</small></th>' + vis.map(function (i) { var m = r[2][i]; return '<td class="' + MARK[m][0] + (i === idx ? ' on' : '') + '">' + m + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
       '<p class="note">' + esc(S.note) + '。◎は第一選択になりうるもの、△は耐性が多い・株によるもの。</p>';
     view.innerHTML = h;
     view.querySelectorAll('.fchips button').forEach(function (b) {
