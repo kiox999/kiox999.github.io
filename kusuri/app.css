@@ -330,3 +330,6 @@ details.kpcard>ul{padding:0 6px 6px}
 .cbl b{display:inline!important;font-size:inherit!important;color:var(--ink)!important;margin:0!important}
 .cbc b{color:#7c3aed!important;margin-left:4px!important}
 .cbl li{border:0!important}
+.spwrap{padding-left:0}
+table.sp tbody th,table.sp thead th:first-child{padding-left:calc(var(--gut) + 6px)}
+table.sp tbody th{box-shadow:6px 0 8px -6px rgba(0,0,0,.18)}
