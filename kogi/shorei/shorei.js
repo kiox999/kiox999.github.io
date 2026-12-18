@@ -79,3 +79,22 @@
   }
   render();
 })();
+
+/* お気に入り（この端末に保存。一覧の「お気に入り」タブに出る） */
+(function(){
+  var K='kogi-fav',p=location.pathname.replace(/^.*?\/kogi\//,'');
+  function get(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}
+  function put(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+  var acts=document.querySelector('.kacts');
+  if(!acts){acts=document.createElement('div');acts.className='kacts';var h=document.querySelector('.khead');if(!h)return;h.appendChild(acts)}
+  var b=document.createElement('button');b.type='button';b.className='kbtn ghost kfav';
+  function on(){return get().some(function(x){return x.p===p})}
+  function draw(){var f=on();b.textContent=f?'★ お気に入り':'☆ お気に入り';b.setAttribute('aria-pressed',f)}
+  b.onclick=function(){
+    var a=get().filter(function(x){return x.p!==p});
+    if(!on()){var h1=document.querySelector('.khead h1'),ch=document.querySelector('.khead .kchip'),m=p.match(/(\d{4}-\d{2}-\d{2})/);
+      a.unshift({p:p,t:h1?h1.textContent.trim():document.title,d:m?m[1]:'',dept:document.body.dataset.dept||'',n:ch?ch.textContent.trim():'',c:/^shorei\//.test(p)?1:0,at:Date.now()})}
+    put(a);draw();
+  };
+  draw();acts.appendChild(b);
+})();

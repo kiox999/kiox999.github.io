@@ -99,3 +99,5 @@ details.k-script summary{cursor:pointer;font-weight:700}
   details.k-quiz>*{display:block!important}
   .kfoot{margin-bottom:0}
 }
+
+.kfav[aria-pressed=true]{color:#c98a00;border-color:#e8b93a}

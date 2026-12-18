@@ -65,6 +65,7 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs button{min-height:38px;padding:2px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs button[data-k=fav][aria-pressed=true]{background:#c98a00;border-color:#c98a00}
 .tabs button[data-k=case][aria-pressed=true]{background:#1d2130;border-color:#1d2130}
 .cnt{font-size:14px;color:var(--mut);margin:14px 0 4px}
 .list{list-style:none;margin:0;padding:0}
@@ -132,7 +133,7 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 {
 const PER=[['naika','内科'],['geka','外科'],['other','ほかの科'],['kyukyu','救急'],['shoni','小児科']];
 const ORDER={naika:0,geka:1,other:2,kyukyu:3,shoni:4};
-const TABS=[['all','すべて'],['naika','内科'],['geka','外科'],['other','ほかの科'],['kyukyu','救急'],['shoni','小児科'],['case','症例']];
+const TABS=[['all','すべて'],['naika','内科'],['geka','外科'],['other','ほかの科'],['kyukyu','救急'],['shoni','小児科'],['case','症例'],['fav','★ お気に入り']];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const W='日月火水木金土';
 const jst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -163,9 +164,10 @@ function list(){
   const tabs=document.getElementById('tabs');
   tabs.innerHTML=TABS.map(([k,n])=>`<button type="button" data-k="${k}" data-dept="${k==='case'?'':k}" aria-pressed="${k===cur}">${n}</button>`).join('');
   const terms=norm(q).split(/\s+/).filter(Boolean);
-  let pool=all().filter(x=>cur==='all'||(cur==='case'?x.kind==='c':x.kind==='l'&&x.dept===cur));
+  let fav=[];try{fav=JSON.parse(localStorage.getItem('kogi-fav')||'[]')}catch(e){}
+  let pool=cur==='fav'?fav.map(f=>{const hit=all().find(x=>x.href===f.p);return hit||{kind:f.c?'c':'l',href:f.p,title:f.t,summary:'',date:f.d,dept:f.dept,deptName:f.n}}):all().filter(x=>cur==='all'||(cur==='case'?x.kind==='c':x.kind==='l'&&x.dept===cur));
   if(terms.length)pool=pool.filter(x=>{const hay=norm([x.title,x.summary,x.deptName,x.date].join(' '));return terms.every(t=>hay.includes(t))});
-  pool.sort((a,b)=>b.date.localeCompare(a.date)||(a.kind===b.kind?(ORDER[a.dept]??9)-(ORDER[b.dept]??9):a.kind==='l'?-1:1));
+  if(cur!=='fav')pool.sort((a,b)=>b.date.localeCompare(a.date)||(a.kind===b.kind?(ORDER[a.dept]??9)-(ORDER[b.dept]??9):a.kind==='l'?-1:1));
   const raw=q.trim().split(/\s+/).filter(Boolean);
   const row=x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}</a></li>`;
   const calEl=document.getElementById('cal');calEl.hidden=true;document.getElementById('list').classList.remove('day');
@@ -190,7 +192,7 @@ function list(){
     document.getElementById('more').hidden=true;return;
   }
   document.getElementById('cnt').textContent=terms.length?`「${q.trim()}」${pool.length}件`:`${pool.length}件`;
-  document.getElementById('list').innerHTML=pool.slice(0,shown).map(row).join('')||'<li class="none">見つかりませんでした。</li>';
+  document.getElementById('list').innerHTML=pool.slice(0,shown).map(row).join('')||`<li class="none">${cur==='fav'&&!terms.length?'講義や症例のページで「☆ お気に入り」を押すと、ここに並びます。':'見つかりませんでした。'}</li>`;
   document.getElementById('more').hidden=pool.length<=shown;
 }
 const qi=document.getElementById('q'),qx=document.getElementById('qx');
