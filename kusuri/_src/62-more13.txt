@@ -474,7 +474,7 @@ i CYP2D6・CYP3A4阻害薬
 m ゴーシェ病I型の飲み薬
 v 2026-12-18 | サデルガカプセル25mg/100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00072115
 
-@ ミグルスタット | miglustat | ブレーザベス | グルコシルセラミド合成酵素阻害薬
+@ ミグルスタット | miglustat | ブレーザベス, オプフォルダ | グルコシルセラミド合成酵素阻害薬
 f カプセル100mg
 d 成人：1回200mgを1日3回
 d 小児（体表面積）：0.47m²以下 100mg 1日1回、〜0.73 100mg 1日2回、〜0.88 100mg 1日3回、〜1.25 200mg 1日2回、1.25超 200mg 1日3回
@@ -727,7 +727,7 @@ i テオフィリン
 m 眠気・倦怠感、呼吸中枢の刺激に
 v 2026-12-18 | 安息香酸ナトリウムカフェイン原末「マルイシ」・安息香酸Naカフェイン注「フソー」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057479 , https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069144
 
-@ 無水カフェイン | caffeine anhydrous | カフェイン | 中枢神経興奮薬
+@ 無水カフェイン | caffeine anhydrous | カフェイン, レスピア | 中枢神経興奮薬
 f 原末
 d 1回0.1〜0.3gを1日2〜3回
 r 調整不要
@@ -901,7 +901,7 @@ m 尋常性白斑のPUVA療法に。PUVAで皮膚癌の報告あり
 # eye | x | x
 v 2026-12-18 | オクソラレン錠10mg・ローション | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053037
 
-@ デキサメタゾン点眼 | dexamethasone | サンテゾーン | ステロイド点眼薬（強め）
+@ デキサメタゾン点眼 | dexamethasone | サンテゾーン, ビジュアリン | ステロイド点眼薬（強め）
 f 点眼0.02・0.1%、眼軟膏
 d 1回1〜2滴1日3〜4回
 r 調整不要
@@ -992,7 +992,7 @@ m 筋層非浸潤性膀胱がんの再発予防に
 ! hi
 v 2026-12-18 | イムノブラダー膀注用80mg/40mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00050421
 
-@ ピラルビシン | pirarubicin | テラルビシン、ピノルビン | アントラサイクリン系
+@ ピラルビシン | pirarubicin | テラルビシン, ピノルビン | アントラサイクリン系
 f 注射用10・20・30mg
 d 静注I法：1日1回40〜60mg（25〜40mg/m²）を投与し3〜4週休薬（ほかII〜V法あり）
 d 動注：1日1回10〜20mgを連日か隔日に5〜10回

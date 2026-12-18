@@ -167,7 +167,7 @@ i ほかの内服薬（吸着、時間をずらす）
 m 透析導入を遅らせる目的に。6か月をめどに続けるか判断
 v 2026-12-18 | クレメジンカプセル200mg・細粒分包2g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057404
 
-@ 腹膜透析液 | peritoneal dialysis solution | ダイアニール, ミッドペリック, エクストラニール | 腹膜透析液
+@ 腹膜透析液 | peritoneal dialysis solution | ダイアニール, ミッドペリック, エクストラニール, レギュニール, ペリセート, ニコペリック | 腹膜透析液
 f 1.5L・2Lなど（ブドウ糖1.36〜3.86%／イコデキストリン）
 d ブドウ糖液：1回1.5〜2Lを注入し4〜8時間貯留、1日3〜5回交換（除水量で濃度を選ぶ）
 d エクストラニール：1日1回のみ、1.5〜2Lを8〜12時間貯留
@@ -236,7 +236,7 @@ m よく振って混ぜる。ステロイド使用時の日中の高血糖に
 ! hi
 v 2026-12-18 | ヒューマリンN注カート・ミリオペン | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061348
 
-@ エストリオール | estriol | エストリール | 卵胞ホルモン（弱い）
+@ エストリオール | estriol | エストリール, ホーリン | 卵胞ホルモン（弱い）
 f 錠0.1・0.5・1mg／腟錠0.5mg
 d 更年期障害・腟炎など：1回0.1〜1mgを1日1〜2回
 d 老人性骨粗鬆症：1回1mgを1日2回（0.5・1mg錠）
@@ -321,7 +321,7 @@ m 投与予定日の前後7日以内に。遅れるときは経口剤でつな�
 v 2026-12-18 | ボカブリア水懸筋注400mg/600mg、リカムビス水懸筋注600mg/900mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070467
 os FDA添付文書（Cabenuva） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1698baf3-f895-4c42-a1b1-e9ee3f20da36
 
-@ テノホビル ジソプロキシル | tenofovir disoproxil | テノゼット | 抗HBV薬（核酸アナログ）
+@ テノホビル ジソプロキシル | tenofovir disoproxil | ビリアード, テノゼット | 抗HBV薬（核酸アナログ）
 f 錠300mg
 d B型慢性肝炎：1日1回300mg
 o HIV・B型肝炎：300mgを1日1回、食事に関係なく
@@ -368,7 +368,7 @@ m 2剤で治療できる
 v 2026-12-18 | ドウベイト配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068453
 os FDA添付文書（Dovato） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68e45422-43ed-4cfb-9356-fae88d14a53a
 
-@ テガフール・ウラシル | tegafur/uracil | ユーエフティ | 代謝拮抗薬（5-FU系）
+@ テガフール・ウラシル | tegafur/uracil | ユーエフティ, ユーエフティE | 代謝拮抗薬（5-FU系）
 f 配合カプセルT100／E配合顆粒T100・T150・T200
 d 通常療法：テガフールとして1日300〜600mgを2〜3回に分けて（子宮頸がんは1日600mg）
 d 大腸がん（ホリナート併用）：1日300〜600mg（300mg/m²基準）を約8時間ごと分3、ホリナート1日75mgと同時に。食事の前後1時間を避け、28日内服・7日休薬
@@ -381,7 +381,7 @@ m 肺がん・大腸がんの術後補助に
 ! hi
 v 2026-12-18 | ユーエフティ配合カプセルT100 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057368
 
-@ ホリナート（内服） | calcium folinate (oral) | ユーゼル | 活性型葉酸（UFTの増強）
+@ ホリナート（内服） | calcium folinate (oral) | ユーゼル, ロイコボリン | 活性型葉酸（UFTの増強）
 f 錠25mg
 d 結腸・直腸癌（UFTと併用）：1日75mgを3回に分けて約8時間ごと、UFTと同時に。食事の前後1時間は避ける。28日服用・7日休薬
 r 減量不要
@@ -544,7 +544,7 @@ v 2026-12-18 | セスデンカプセル30mg／注7.5mg | https://www.kegg.jp/med
 
 # htn | x | x
 
-@ ニカルジピン（内服） | nicardipine (oral) | ペルジピンLA | カルシウム拮抗薬
+@ ニカルジピン（内服） | nicardipine (oral) | ペルジピン, ペルジピンLA | カルシウム拮抗薬
 f 徐放カプセル20・40mg
 d 本態性高血圧：徐放カプセル1回20〜40mgを1日2回
 r 減量不要

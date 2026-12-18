@@ -35,7 +35,7 @@ m 腸球菌（E. faecalis）・リステリアに。新生児の髄膜炎のエ�
 v 2026-12-18 | ビクシリン注射用0.25g・0.5g・1g・2g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057343
 os FDA添付文書（ampicillin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a194f310-a669-4d8f-8c04-ee9ca01939b1／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
 
-@ アンピシリン・スルバクタム | ampicillin/sulbactam | ユナシン-S | βラクタマーゼ阻害薬配合ペニシリン
+@ アンピシリン・スルバクタム | ampicillin/sulbactam | ユナシン-S, スルバシリン, ピシリバクタ | βラクタマーゼ阻害薬配合ペニシリン
 f 注0.75g・1.5g・3g（ABPC:SBT＝2:1）
 d 肺炎・肺膿瘍・腹膜炎：1日6gを2回に分けて点滴。重症は1回3gを1日4回（1日12g）まで
 d 膀胱炎：1日3gを2回に分けて
@@ -206,7 +206,7 @@ pc 髄膜炎 ; 120 mg/kg/日 分3 ; 8時間ごと ; 上限 6000mg/日
 v 2026-12-18 | メロペン点滴用バイアル | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054716
 os FDA添付文書（meropenem） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12714f80-d6e5-4453-b66c-62f57c16ddfc／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
 
-@ イミペネム・シラスタチン | imipenem/cilastatin | チエナム | カルバペネム系
+@ イミペネム・シラスタチン | imipenem/cilastatin | チエナム, チエクール | カルバペネム系
 f 点滴静注用0.5g
 d 1日0.5〜1gを2〜3回に分け、30分以上かけて点滴
 d 重症・難治性は1日2gまで（1gを12時間ごとなど）

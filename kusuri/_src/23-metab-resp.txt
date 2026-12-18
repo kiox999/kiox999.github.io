@@ -45,7 +45,7 @@ i 抗凝固薬・抗血小板薬
 m EPAとDHAの合剤
 v 2026-12-18 | ロトリガ粒状カプセル2g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060775
 
-@ プロブコール | probucol | シンレスタール | 脂質低下薬
+@ プロブコール | probucol | シンレスタール, ロレルコ | 脂質低下薬
 f 錠250mg／細粒50%
 d 1日500mgを2回に分けて食後。家族性高コレステロール血症は1日1000mgまで
 r 減量不要

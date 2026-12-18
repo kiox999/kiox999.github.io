@@ -886,7 +886,7 @@ m クッシング症候群の鑑別などに
 pc CRH試験 ; 1.5 μg/kg/回 ; 早朝空腹時に30秒で静注 ; 上限 100μg/回
 v 2026-12-18 | ヒトCRH静注用100μg「ニプロ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070895
 
-@ ゴナドレリン | gonadorelin | LH-RH注 | 視床下部ホルモン（診断用）
+@ ゴナドレリン | gonadorelin | LH-RH注, ヒポクライン | 視床下部ホルモン（診断用）
 f 注0.1mg
 d 0.1mgを静注・皮下注・筋注しLHを測る（30分でピーク）
 r 調整不要
@@ -972,7 +972,7 @@ v 2026-12-18 | SG配合顆粒 | https://www.kegg.jp/medicus-bin/japic_med?japic_
 
 # htn | x | x
 
-@ ファレカルシトリオール | falecalcitriol | ホーネル、フルスタン | 活性型ビタミンD3
+@ ファレカルシトリオール | falecalcitriol | ホーネル, フルスタン | 活性型ビタミンD3
 f 錠0.15・0.3μg
 d 透析下の二次性副甲状腺機能亢進症：1日1回0.3μg（適宜減量）
 d 副甲状腺機能低下症・クル病・骨軟化症：1日1回0.3〜0.9μg
@@ -984,7 +984,7 @@ i カルシウム製剤、他のビタミンD製剤、テリパラチド、Mg製
 m 作用が強く長い活性型ビタミンD。投与初期・増量時は2週に1回以上Caを測る
 v 2026-12-18 | ホーネル錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047859
 
-@ フィトナジオン | phytonadione | ケーワン | ビタミンK1
+@ フィトナジオン | phytonadione | ケーワン, カチーフN | ビタミンK1
 f 錠5mg
 d 1日5〜15mgを分けて
 d 薬剤による低プロトロンビン血症：1日20〜50mgを分けて
