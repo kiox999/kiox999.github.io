@@ -238,7 +238,8 @@
     return a.length ? { lab: lab, list: a.sort(byKana).slice(0, 14) } : null;
   }
   function sibRow(o, lab) {
-    var sub = (o.c !== lab ? o.c : '') + (o.b.length ? (o.c !== lab ? '・' : '') + o.b.join('・') : '');
+    var cl = o.c === lab ? '' : (o.c.indexOf(lab) === 0 ? o.c.slice(lab.length).replace(/^（(.*)）$/, '$1') : o.c);
+    var sub = cl + (o.b.length ? (cl ? '・' : '') + o.b.join('・') : '');
     return '<li><a class="row" href="#/d/' + esc(o.id) + '">' + ico(o.cat) + '<span class="t"><b>' + esc(o.n) + '</b><small>' + esc(sub) + '</small></span></a></li>';
   }
   /* 抗菌薬スペクトル */
@@ -277,7 +278,7 @@
     var spr = spRow(d);
     var toc = [['s-d', '用量', '']].concat(spr ? [['s-s', '効く菌', '']] : []).concat([['s-r', '腎機能', ''], ['s-p', '小児', 'k'], ['s-x', '禁忌', 'x'], ['s-a', '副作用', ''], ['s-i', '相互作用', ''], ['s-f', '剤形', '']])
       .filter(function (t) { return t[0] !== 's-i' || d.i; });
-    var h = '<div style="' + cvar(d.cat) + '"><div class="dhead">' + ico(d.cat, 'lg') + '<a class="cls" href="#/c/' + esc(d.cat) + '">' + esc(d.c) + '</a>' +
+    var h = '<div class="dpage" style="' + cvar(d.cat) + '"><div class="dhead">' + ico(d.cat, 'lg') + '<a class="cls" href="#/c/' + esc(d.cat) + '">' + esc(d.c) + '</a>' +
       '<div class="dacts"><button class="btn ic" id="fav" type="button" aria-pressed="' + faved + '" aria-label="お気に入り">' + STAR + '</button>' +
       '<a class="btn ic" href="https://www.kegg.jp/medicus-bin/search_drug?display=med&search_keyword=' + encodeURIComponent(kw) + '" target="_blank" rel="noopener" aria-label="添付文書をさがす"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>添付文書</a></div>' +
       '<h1>' + esc(d.n) + '</h1><div class="en">' + esc(d.e) + '</div></div>' +
