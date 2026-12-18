@@ -1,0 +1,23 @@
+{
+ "id": "/kusuri/",
+ "name": "くすり帳",
+ "short_name": "くすり帳",
+ "lang": "ja",
+ "description": "研修医のための薬の早見帳",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fbfaf7",
+ "theme_color": "#0f5c55",
+ "categories": ["medical", "education"],
+ "icons": [
+  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "小児量", "url": "./#/kids", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+  {"name": "お気に入り", "url": "./#/fav", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+ ]
+}

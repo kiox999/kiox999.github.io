@@ -145,10 +145,14 @@ const WORKS=[
    date:'2026-12-14'},
   {title:'きょうの講義',href:'/kogi/',pic:'kogi',
    text:'研修医・専攻医向けの短い講義と、研修医向けの症例問題を毎日公開しています。',
-   date:'2026-12-17'}
+   date:'2026-12-17'},
+  {title:'くすり帳',href:'/kusuri/',pic:'kusuri',
+   text:'研修医がよく使う薬を、商品名からでも引ける早見帳。体重を入れれば小児量も。',
+   date:'2026-12-18'}
 ];
 /* 更新履歴：作品ごと・日ごとに1行でまとめる。新しいものを上に */
 const LOG=[
+  {date:'2026-12-18',tag:'くすり帳',text:'掲載。431剤の用量・腎機能・小児量・禁忌・相互作用、体重から小児量を計算'},
   {date:'2026-12-17',tag:'専門医への演習',text:'「専門医試験 演習」から改名。試験問題や過去問ではなく、オリジナル問題です'},
   {date:'2026-12-17',text:'「きょうの講義」に「夕方の症例」を追加。救急を中心に、研修医向けの症例問題を毎日夕方に1題。'},
   {date:'2026-12-17',text:'「きょうの講義」を始めました。内科・救急・外科・小児科と日替わりの1科、毎日5本の講義を公開します。'},
@@ -231,6 +235,25 @@ kana:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden
     :`<rect x="${x}" y="${y+3}" width="40" height="40" rx="10" fill="#e8dcc3"/><rect x="${x}" y="${y}" width="40" height="40" rx="10" fill="#fffdf7" stroke="#eadfc8" stroke-width="1.5"/><text x="${x+20}" y="${y+28}" font-size="20" font-weight="800" text-anchor="middle" fill="#8a7d66" font-family="'M PLUS Rounded 1c',system-ui,sans-serif">${ch}</text>`}).join('')})()}
  <g transform="rotate(-8 400 70)"><rect x="356" y="50" width="88" height="38" rx="19" fill="#ffd36b" stroke="currentColor" stroke-width="3"/><text x="400" y="76" font-size="18" font-weight="900" text-anchor="middle" fill="#3a2a00" font-family="system-ui,sans-serif">+840</text></g>
  <g fill="#ffb02e"><path d="M92 70l5 12l12 5l-12 5l-5 12l-5-12l-12-5l12-5z"/><path d="M386 170l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z"/><path d="M110 168l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z" fill="#3d9df3"/></g>
+</svg>`,
+kusuri:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <ellipse cx="240" cy="228" rx="180" ry="7" fill="currentColor" opacity=".1"/>
+ <g transform="rotate(-3 220 128)">
+  <path d="M90 40q75-14 140 8v176q-65-20-140-6z" fill="#fbfaf7" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M370 40q-75-14-140 8v176q65-20 140-6z" fill="#fbfaf7" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="106" y="58" width="64" height="18" rx="9" fill="#0f5c55"/>
+  <text x="138" y="72" font-size="12" font-weight="900" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">抗菌薬</text>
+  <text x="106" y="102" font-size="19" font-weight="900" fill="#18181b" font-family="system-ui,sans-serif">セファゾリン</text>
+  <g stroke="#c9ced6" stroke-width="6" stroke-linecap="round"><path d="M106 120h104M106 136h88M106 152h100M106 182h70"/></g>
+  <rect x="104" y="160" width="112" height="14" rx="4" fill="#fff3dc"/><path d="M110 167h60" stroke="#ef8a12" stroke-width="5" stroke-linecap="round"/>
+  <rect x="246" y="66" width="104" height="52" rx="10" fill="#fff3dc"/>
+  <text x="258" y="86" font-size="12" font-weight="900" fill="#9a5b00" font-family="system-ui,sans-serif">体重 12kg</text>
+  <text x="258" y="108" font-size="18" font-weight="900" fill="#18181b" font-family="system-ui,sans-serif">1回 300mg</text>
+  <g stroke="#c9ced6" stroke-width="6" stroke-linecap="round"><path d="M250 140h96M250 156h80M250 172h92"/></g>
+  <rect x="246" y="186" width="96" height="16" rx="5" fill="#fdecea"/><path d="M254 194h50" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <g transform="rotate(-30 412 70)"><rect x="372" y="52" width="80" height="34" rx="17" fill="#fbfaf7" stroke="currentColor" stroke-width="3"/><path d="M412 52h23a17 17 0 0 1 0 34h-23z" fill="#ffb347" stroke="currentColor" stroke-width="3"/></g>
+ <g><circle cx="58" cy="190" r="20" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M44 190h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g>
 </svg>`,
 kogi:`<svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <rect x="0" y="0" width="480" height="240" fill="#2b2f3a" opacity=".07"/>
