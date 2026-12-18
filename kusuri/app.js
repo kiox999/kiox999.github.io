@@ -113,7 +113,7 @@
 
   /* 行 */
   function row(d, t, bi) {
-    var tags = (d.v ? '<span class="pill ok">照合済</span>' : '') + (d.hi ? '<span class="pill hi">注意</span>' : '') + (d.pc ? '<span class="pill kid">小児量</span>' : '');
+    var tags = (d.hi ? '<span class="pill hi">注意</span>' : '') + (d.pc ? '<span class="pill kid">小児量</span>' : '');
     var sub;
     if (bi != null && bi >= 0) sub = hl(d.b[bi], t) + (d.b.length > 1 ? '・' + esc(d.b.filter(function (_, i) { return i !== bi; }).join('・')) : '');
     else sub = esc(d.b.length ? d.b.join('・') : d.c);
@@ -231,11 +231,15 @@
   }
   function root(c) { return String(c).replace(/（.*?）/g, '').trim(); }
   function siblings(d) {
-    if (d.cat === 'kampo' || d.cat === 'vaccine') return [];
-    var r = root(d.c);
+    if (d.cat === 'kampo' || d.cat === 'vaccine') return null;
+    var r = root(d.c), lab = r;
     var a = DB.drugs.filter(function (o) { return o.id !== d.id && o.cat === d.cat && root(o.c) === r; });
-    if (a.length > 14) a = a.filter(function (o) { return o.c === d.c; });
-    return a.sort(byKana).slice(0, 14);
+    if (a.length > 14) { a = a.filter(function (o) { return o.c === d.c; }); lab = d.c; }
+    return a.length ? { lab: lab, list: a.sort(byKana).slice(0, 14) } : null;
+  }
+  function sibRow(o, lab) {
+    var sub = (o.c !== lab ? o.c : '') + (o.b.length ? (o.c !== lab ? '・' : '') + o.b.join('・') : '');
+    return '<li><a class="row" href="#/d/' + esc(o.id) + '">' + ico(o.cat) + '<span class="t"><b>' + esc(o.n) + '</b><small>' + esc(sub) + '</small></span></a></li>';
   }
   /* 抗菌薬スペクトル */
   var MARK = { '◎': ['s2', 'よく効く'], '○': ['s1', '効く'], '△': ['s3', '株による・耐性あり'], '×': ['s0', '効かない'] };
@@ -278,7 +282,6 @@
       '<a class="btn ic" href="https://www.kegg.jp/medicus-bin/search_drug?display=med&search_keyword=' + encodeURIComponent(kw) + '" target="_blank" rel="noopener" aria-label="添付文書をさがす"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>添付文書</a></div>' +
       '<h1>' + esc(d.n) + '</h1><div class="en">' + esc(d.e) + '</div></div>' +
       (d.b.length ? '<ul class="brands">' + d.b.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
-      (d.v ? '<p class="vrf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>添付文書と照合済み（' + esc(d.v[0]) + '・<a href="' + esc(d.v[2]) + '" target="_blank" rel="noopener">' + esc(d.v[1]) + '</a>）</span></p>' : '') +
       (d.m ? '<p class="lead tint">' + esc(d.m) + '</p>' : '') +
       (d.hi ? '<p class="hiwarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>ハイリスク薬。投与前にダブルチェックを</p>' : '') +
       '<nav class="toc" aria-label="目次">' + toc.map(function (t) { return '<a href="#' + t[0] + '" data-s="' + t[0] + '" class="' + t[2] + '">' + t[1] + '</a>'; }).join('') + '</nav>';
@@ -290,7 +293,7 @@
     h += '<div class="pair">' + sect('s-a', '', '主な副作用', para(d.a)) + sect('s-i', '', '相互作用', para(d.i)) + '</div>';
     h += sect('s-f', '', '剤形・規格', para(d.f));
     var sib = siblings(d);
-    if (sib.length) h += '<h2 class="sec">同じ系統の薬</h2>' + list(sib);
+    if (sib) h += '<h2 class="sec">同じ系統の薬</h2><p class="sibnote">どれも<b>' + esc(sib.lab) + '</b></p><ul class="list">' + sib.list.map(function (o) { return sibRow(o, sib.lab); }).join('') + '</ul>';
     h += NOTE + '</div>';
     view.innerHTML = h;
     $('fav').addEventListener('click', function () {
