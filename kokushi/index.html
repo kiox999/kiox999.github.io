@@ -201,6 +201,11 @@ details.deep p{font:400 13.5px/1.85 var(--sans);color:var(--ink);margin:10px 0 0
 .ddlist{margin:8px 0 0;font:400 13.5px/1.75 var(--sans);color:var(--ink)}
 .ddlist ul{margin:2px 0 6px;padding-left:1.3em}
 .ddlist li{margin:2px 0}
+.peekbtn{display:block;margin:10px auto 0;background:none;border:0;color:var(--soft);font:600 13px var(--sans);text-decoration:underline;text-underline-offset:3px;padding:6px 10px;cursor:pointer}
+.banner.pk{background:var(--card);border:1px solid var(--line)}
+.banner.pk .glyph{color:var(--soft)}
+.exdot.pk{background:var(--line);color:var(--soft)}
+.resli.pk .resj{color:var(--soft)}
 b.kako{font-weight:800;color:inherit}
 .pointcard .ptitle{font-weight:700;margin:2px 0 4px}
 .pointcard .plist{margin:0;padding-left:1.25em}
@@ -3194,6 +3199,14 @@ function comboHtml(gain){
 }
 
 /* ベットしてから開示する。bet は 'low' | 'mid' | 'high' */
+function peekAnswer(){
+  var s=S.session, q=curQ(); if(!s||!q||s.revealed||s.exam) return;
+  s.hist = s.hist || {}; s.hist[s.i] = s.picked.slice();
+  s.pendPick = null; s.pendOpen = null; s.mapPage = null;
+  s.revealed = true; s.lastGain = null;
+  s.res.push({ id:q.id, ok:false, peek:true, sec:0 });
+  save(); renderQuiz();
+}
 function submitAnswer(bet){
   var s=S.session, q=curQ(); if(!s||!q||s.revealed||!s.picked.length) return;
   if(s.tut){
@@ -5222,7 +5235,7 @@ function renderHome(){
      + '<span style="display:block;font:400 11px var(--sans);color:var(--soft);margin-top:2px">過去問から作った○×と2択（正解で +1 XP）</span></span>'
      + '<span class="mono" style="opacity:.6">›</span></button>';
 
-  h += '<h2>問題を検索</h2><input class="search" id="sq" type="search" inputmode="text" lang="ja" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="キーワードまたは問題番号（例：'+SUBJ.phSearch+'、A16）" value="'+esc(searchQ)+'"><div id="searchResults">'+searchResultsHtml()+'</div>';
+  h += '<h2>問題を検索</h2><input class="search" id="sq" type="search" inputmode="text" lang="ja" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="キーワードまたは問題番号（例：'+SUBJ.phSearch+'、119A37）" value="'+esc(searchQ)+'"><div id="searchResults">'+searchResultsHtml()+'</div>';
   h += '<div style="height:8px"></div>';
 
   h += '<div id="homeSetup"><h2>出題設定</h2><div class="card" id="homeSetupCard">';
@@ -5560,7 +5573,11 @@ function renderQuiz(){
 
   /* 番号から前の問題を開いたときは、その問題の正誤だけを示す（XP・コンボは最新の問題のもの） */
   var pastView = !!(s.revealed && !s.tut && !ex && s.res.length && s.i < s.res.length-1 && s.hist && s.hist[s.i]);
-  if(pastView){
+  var lastR = s.res[s.res.length-1];
+  var peekNow = s.revealed && !pastView && lastR && lastR.peek, peekPast = pastView && s.res[s.i] && s.res[s.i].peek;
+  if(peekNow || peekPast){
+    h += '<div class="banner pk"><div class="glyph">－</div><div style="flex:1"><b>答えを表示</b><div class="m">正解: '+toDisp(q.correct)+' ／ '+esc(catLabel(q.category))+' ／ '+qLab(q)+'</div></div></div>';
+  } else if(pastView){
     var px = s.res[s.i];
     h += '<div class="banner '+(px.ok?'ok':'ng')+'"><div class="glyph">'+(px.ok?'○':'✕')+'</div><div style="flex:1"><b>'+(px.ok?'正解':'不正解')+'<span class="pastlab">見直し中</span></b><div class="m">'
        + (px.ok?('正解: '+toDisp(q.correct)):('あなたの解答: '+toDisp(s.picked)+' ／ 正解: '+toDisp(q.correct)))+' ／ '+esc(catLabel(q.category))+' ／ '+qLab(q)+'</div></div></div>';
@@ -5705,7 +5722,7 @@ function renderQuiz(){
                         : '<div class="bp"><span class="up">+'+win+'</span>'+(lose<0?'<span class="dn">'+lose+'</span>':'<span class="dn zero">±0</span>')+'</div>')
                 + '</button>';
          }).join('')
-       + '</div></div>';
+       + '</div>'+(s.tut ? '' : '<button class="peekbtn" data-peek="1">答えだけ見る</button>')+'</div>';
     }
   }
   /* 解いた問題の番号一覧。正解は緑、不正解は赤で、押すとその問題を見直せる（段位試験では正誤を伏せるので出さない） */
@@ -5714,8 +5731,8 @@ function renderQuiz(){
     var nShow = Math.min(s.ids.length, s.res.length+1), PG = 40;
     var nPg = Math.ceil(nShow / PG);
     var pg = (s.mapPage != null && s.mapPage < nPg) ? s.mapPage : Math.floor(s.i / PG);
-    var nOk = s.res.filter(function(x){ return x.ok; }).length;
-    h += '<details class="exmap qmap"'+(s.mapClosed?'':' open')+'><summary>解答状況（○ '+nOk+' ／ ✕ '+(s.res.length-nOk)+'）</summary>';
+    var nOk = s.res.filter(function(x){ return x.ok; }).length, nPk = s.res.filter(function(x){ return x.peek; }).length;
+    h += '<details class="exmap qmap"'+(s.mapClosed?'':' open')+'><summary>解答状況（○ '+nOk+' ／ ✕ '+(s.res.length-nOk-nPk)+'）</summary>';
     if(nPg > 1){
       h += '<div class="qmpages">';
       for(var pj=0; pj<nPg; pj++) h += '<button data-qpage="'+pj+'"'+(pj===pg?' class="on"':'')+'>'+(pj*PG+1)+'–'+Math.min(nShow,(pj+1)*PG)+'</button>';
@@ -5724,7 +5741,7 @@ function renderQuiz(){
     h += '<div class="exgrid">';
     for(var qi=pg*PG; qi<Math.min(nShow,(pg+1)*PG); qi++){
       var rr = s.res[qi];
-      h += '<button class="exdot'+(rr?(rr.ok?' ok':' ng'):'')+(qi===s.i?' cur':'')+'" data-qjump="'+qi+'">'+(qi+1)+'</button>';
+      h += '<button class="exdot'+(rr?(rr.peek?' pk':rr.ok?' ok':' ng'):'')+(qi===s.i?' cur':'')+'" data-qjump="'+qi+'">'+(qi+1)+'</button>';
     }
     h += '</div></details>';
   }
@@ -5800,6 +5817,7 @@ function renderQuiz(){
     if(e.target.closest('[data-exfin]')){ examConfirmFinish(); return; }
     var bt = e.target.closest('[data-bet]');
     if(bt && !s.revealed && !bt.disabled){ submitAnswer(bt.dataset.bet); return; }
+    if(e.target.closest('[data-peek]')){ peekAnswer(); return; }
     if(e.target.closest('#nextBtn')){ nextQuestion(); return; }
   };
   if(s.taEnd && !s.taOver) startTaClock();
@@ -5826,13 +5844,14 @@ function renderResult(){
   var s = S.session; if(!s){ go('home'); return; }
   if(s.examResult){ renderExamResult(s); return; }
   var ok = s.res.filter(function(r){ return r.ok; }).length;
-  var wrong = s.res.filter(function(r){ return !r.ok; });
-  var secs = s.res.reduce(function(a,r){ return a+r.sec; },0);
-  var avg = s.res.length ? Math.round(secs/s.res.length) : 0;
+  var wrong = s.res.filter(function(r){ return !r.ok && !r.peek; });
+  var nAns = s.res.filter(function(r){ return !r.peek; }).length;
+  var secs = s.res.reduce(function(a,r){ return a+(r.sec||0); },0);
+  var avg = nAns ? Math.round(secs/nAns) : 0;
   var h = '';
   h += '<div class="kicker" style="margin-top:10px">'+(s.reviewing?'REVIEW COMPLETE':'SESSION COMPLETE')+'</div>';
   h += '<h1 style="margin:6px 0 10px">'+(s.reviewing?'復習が終わりました':'演習が終わりました')+'</h1>';
-  h += '<div style="display:flex;align-items:baseline;gap:10px"><span class="big">'+ok+'/'+s.res.length+'</span><span class="mono" style="margin-left:auto;font-weight:700;font-size:20px;color:var(--accent)">'+(s.res.length?Math.round(100*ok/s.res.length):0)+'%</span></div>';
+  h += '<div style="display:flex;align-items:baseline;gap:10px"><span class="big">'+ok+'/'+nAns+'</span><span class="mono" style="margin-left:auto;font-weight:700;font-size:20px;color:var(--accent)">'+(nAns?Math.round(100*ok/nAns):0)+'%</span></div>';
   h += '<div class="sub">1問あたり平均 '+avg+'秒 ／ 合計 '+Math.floor(secs/60)+'分'+(secs%60)+'秒</div>';
   var bc = s.bestCombo||0, bt = comboTier(bc);
   h += '<div class="statrow" style="margin:16px 0 12px"><div class="statbox"><b>+'+(s.gained||0)+'</b><div class="label">獲得XP</div></div>'
@@ -5847,10 +5866,10 @@ function renderResult(){
   s.res.forEach(function(r){
     var q = QUESTIONS.filter(function(x){ return x.id===r.id; })[0];
     if(!q) return;
-    h += '<div class="resli'+(r.ok?'':' ng')+'">'
+    h += '<div class="resli'+(r.peek?' pk':r.ok?'':' ng')+'">'
        +   starBtn('q', q.id, 'resmk', 'data-mark="'+q.id+'"')
        +   '<button class="resopen" data-open="'+q.id+'">'
-       +     '<span class="resj">'+(r.ok?'○':'✕')+'</span>'
+       +     '<span class="resj">'+(r.peek?'－':r.ok?'○':'✕')+'</span>'
        +     '<span class="resq">'+esc(plainStem(q).slice(0,30))+(plainStem(q).length>30?'…':'')+'</span>'
        +     '<span class="n">'+letterOf(q.category)+'</span>'
        +     '<span class="n" style="color:var(--soft)">'+qLab(q)+'</span>'
@@ -5890,7 +5909,7 @@ function searchResultsHtml(){
   var qraw = searchQ.trim();
   if(!qraw) return '';
   var idMatch = qraw.match(/^#?(\d+)$/);
-  var hits, labM = qraw.toUpperCase().replace(/[Ａ-Ｆ０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }).match(/^(\d{3})?\s*([A-F])\s*(\d{1,2})$/);
+  var hits, labM = qraw.toUpperCase().replace(/[Ａ-Ｆ０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }).replace(/[第回問番号\s\-ー－‐・.]/g, '').replace(/^NO/, '').match(/^(\d{3})?([A-F])0*(\d{1,2})$/);
   if(labM){
     hits = QUESTIONS.filter(function(q){ return q.blk === labM[2] && q.no === parseInt(labM[3],10) && (!labM[1] || q.kai === parseInt(labM[1],10)); });
   } else if(idMatch){
@@ -6445,7 +6464,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "34d2dcce7cec";
+<script>window.BOARD_BUILD = "3b340984040d";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>

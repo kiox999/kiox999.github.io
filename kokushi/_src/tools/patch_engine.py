@@ -27,7 +27,7 @@ rsub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" c
 rsub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="医師国家試験の過去問を解説・一問一答つきで演習。登録不要・無料。">', 1)
 rep('https://kiox999.github.io/senmoni/', 'https://kiox999.github.io/kokushi/', s.count('https://kiox999.github.io/senmoni/'))
 rep('<meta name="apple-mobile-web-app-title" content="専門医演習">', '<meta name="apple-mobile-web-app-title" content="国試演習">')
-rep('<title>専門医試験 演習</title>', '<title>国試過去問 演習</title>')
+rep('<title>専門医への演習</title>', '<title>国試過去問 演習</title>')
 rep('Koubou.track("senmoni")', 'Koubou.track("kokushi")')
 
 # ---- 端末内の保存キー・キャッシュ名を専門医試験と分ける（同じ kiox999.github.io の上で動くため） ----
@@ -43,7 +43,7 @@ assert 'vapidKey' not in cfg and 'senmoni-board' in cfg
 rep('<script src="firebase-config.js"></script>', '<script>\n' + cfg.strip() + '\n</script>')
 
 # ---- ハブ（回を選ぶ画面） ----
-rep('<div class="hubk">BOARD PREP</div>\n  <h1>専門医試験 演習</h1>\n  <div class="hubsub">科目を選んでください。学習の記録と段位は科目ごと、XPは全科目共通です。</div>',
+rep('<div class="hubk">ORIGINAL QUESTIONS</div>\n  <h1>専門医への演習</h1>\n  <div class="hubsub">専門医レベルのオリジナル問題です。学会の試験問題や過去問ではありません。<br>科目を選んでください。学習の記録と段位は科目ごと、XPは全科目共通です。</div>',
     '<div class="hubk">NATIONAL MEDICAL LICENSING EXAM</div>\n  <h1>国試過去問 演習</h1>\n  <div class="hubsub">問題・正答・画像は厚生労働省の公開資料を加工して作成、解説と一問一答はカシオレ侍の作成です。回はひとつにまとめてあり、解く回は演習の画面で選べます。</div>')
 rep('<span>全科目の事典を検索<small>内科・小児科・救急科の疾患と、薬剤・略語・検査値をまとめて調べられます</small></span>',
     '<span>薬剤・略語・検査値を調べる<small>解説に出てくる薬や略語、検査値の読み方をまとめて調べられます</small></span>')
@@ -55,7 +55,7 @@ rep('title="科目を切り替える">科目切替</button>', 'title="トップ�
 rep("var SUBJ_NAME = {naika:'内科', shouni:'小児科', kyukyu:'救急科'};",
     "var SUBJ_NAME = {kokushi:'国試', k120:'第120回'};")
 rep("subject: '[専門医演習] '", "subject: '[国試演習] '")
-rep("from_name: '専門医試験 演習アプリ'", "from_name: '国試過去問 演習アプリ'")
+rep("from_name: '専門医への演習アプリ'", "from_name: '国試過去問 演習アプリ'")
 rep("var where = d.qid ? ((SUBJ_NAME[d.subj]||d.subj)+' #'+d.qid)", "var where = d.qid ? ((SUBJ_NAME[d.subj]||d.subj)+' '+(window.BOARD_QLAB ? window.BOARD_QLAB(d.qid) : '#'+d.qid))")
 rep("(qid ? (h(SUBJ_NAME[subj]||'')+' 問題 #'+qid+' について') : 'お問い合わせ')",
     "(qid ? ('問題 '+h(window.BOARD_QLAB ? window.BOARD_QLAB(qid) : '#'+qid)+' について') : 'お問い合わせ')")
@@ -198,7 +198,7 @@ rep("""  var idMatch = qraw.match(/^#?(\\d+)$/);
   if(labM){
     hits = QUESTIONS.filter(function(q){ return q.blk === labM[2] && q.no === parseInt(labM[3],10) && (!labM[1] || q.kai === parseInt(labM[1],10)); });
   } else if(idMatch){""")
-rep("placeholder=\"キーワードまたは問題番号（例：'+SUBJ.phSearch+'、#123）\"", "placeholder=\"キーワードまたは問題番号（例：'+SUBJ.phSearch+'、A16）\"")
+rep("placeholder=\"キーワードまたは問題番号（例：'+SUBJ.phSearch+'、#123）\"", "placeholder=\"キーワードまたは問題番号（例：'+SUBJ.phSearch+'、119A37）\"")
 rep("hits = QUESTIONS.filter(function(q){ return (q.stem+q.explanation", "hits = QUESTIONS.filter(function(q){ return ((q.case||'')+q.stem+(q.choices||[]).join(' ')+q.explanation")
 
 # 問題の種類：必修・一般・臨床、ブロック
@@ -551,5 +551,46 @@ rep("  if(!q) out.sort(encCompare);   /* 検索していないときは50音順�
     "    var sc = function(e){ var n = nzk(e.n.toLowerCase()), b = n.replace(/[（(].*$/, ''); return (n === q || b === q || b.split('・').indexOf(q) >= 0) ? 0 : n.indexOf(q) >= 0 ? 1 : 3; };\n"
     "    out = out.map(function(e, i){ return [sc(e), i, e]; }).sort(function(a, b){ return a[0] - b[0] || (a[0] === 1 ? a[2].n.length - b[2].n.length : 0) || a[1] - b[1]; }).map(function(x){ return x[2]; });\n"
     "  }")
+# 「答えだけ見る」：解答せずに正解と解説を開く。成績・XP・コンボ・復習には残さない（res に peek:true で記録）
+rep("function submitAnswer(bet){",
+    "function peekAnswer(){\n"
+    "  var s=S.session, q=curQ(); if(!s||!q||s.revealed||s.exam) return;\n"
+    "  s.hist = s.hist || {}; s.hist[s.i] = s.picked.slice();\n"
+    "  s.pendPick = null; s.pendOpen = null; s.mapPage = null;\n"
+    "  s.revealed = true; s.lastGain = null;\n"
+    "  s.res.push({ id:q.id, ok:false, peek:true, sec:0 });\n"
+    "  save(); renderQuiz();\n"
+    "}\n"
+    "function submitAnswer(bet){")
+rep("         }).join('')\n       + '</div></div>';\n    }\n  }",
+    "         }).join('')\n       + '</div>'+(s.tut ? '' : '<button class=\"peekbtn\" data-peek=\"1\">答えだけ見る</button>')+'</div>';\n    }\n  }")
+rep("    if(bt && !s.revealed && !bt.disabled){ submitAnswer(bt.dataset.bet); return; }",
+    "    if(bt && !s.revealed && !bt.disabled){ submitAnswer(bt.dataset.bet); return; }\n    if(e.target.closest('[data-peek]')){ peekAnswer(); return; }")
+# 答えを見ただけのときの表示
+rep("  if(pastView){\n    var px = s.res[s.i];",
+    "  var lastR = s.res[s.res.length-1];\n"
+    "  var peekNow = s.revealed && !pastView && lastR && lastR.peek, peekPast = pastView && s.res[s.i] && s.res[s.i].peek;\n"
+    "  if(peekNow || peekPast){\n"
+    "    h += '<div class=\"banner pk\"><div class=\"glyph\">－</div><div style=\"flex:1\"><b>答えを表示</b><div class=\"m\">正解: '+toDisp(q.correct)+' ／ '+esc(catLabel(q.category))+' ／ '+qLab(q)+'</div></div></div>';\n"
+    "  } else if(pastView){\n    var px = s.res[s.i];")
+rep("    var nOk = s.res.filter(function(x){ return x.ok; }).length;\n    h += '<details class=\"exmap qmap\"'+(s.mapClosed?'':' open')+'><summary>解答状況（○ '+nOk+' ／ ✕ '+(s.res.length-nOk)+'）</summary>';",
+    "    var nOk = s.res.filter(function(x){ return x.ok; }).length, nPk = s.res.filter(function(x){ return x.peek; }).length;\n    h += '<details class=\"exmap qmap\"'+(s.mapClosed?'':' open')+'><summary>解答状況（○ '+nOk+' ／ ✕ '+(s.res.length-nOk-nPk)+'）</summary>';")
+rep("      h += '<button class=\"exdot'+(rr?(rr.ok?' ok':' ng'):'')+(qi===s.i?' cur':'')+'\" data-qjump=\"'+qi+'\">'+(qi+1)+'</button>';",
+    "      h += '<button class=\"exdot'+(rr?(rr.peek?' pk':rr.ok?' ok':' ng'):'')+(qi===s.i?' cur':'')+'\" data-qjump=\"'+qi+'\">'+(qi+1)+'</button>';")
+# 結果画面：答えを見ただけの問題は正誤に数えない
+rep("  var ok = s.res.filter(function(r){ return r.ok; }).length;\n  var wrong = s.res.filter(function(r){ return !r.ok; });\n  var secs = s.res.reduce(function(a,r){ return a+r.sec; },0);\n  var avg = s.res.length ? Math.round(secs/s.res.length) : 0;",
+    "  var ok = s.res.filter(function(r){ return r.ok; }).length;\n  var wrong = s.res.filter(function(r){ return !r.ok && !r.peek; });\n  var nAns = s.res.filter(function(r){ return !r.peek; }).length;\n  var secs = s.res.reduce(function(a,r){ return a+(r.sec||0); },0);\n  var avg = nAns ? Math.round(secs/nAns) : 0;")
+rep("<span class=\"big\">'+ok+'/'+s.res.length+'</span>", "<span class=\"big\">'+ok+'/'+nAns+'</span>")
+rep("    h += '<div class=\"resli'+(r.ok?'':' ng')+'\">'", "    h += '<div class=\"resli'+(r.peek?' pk':r.ok?'':' ng')+'\">'")
+rep("       +     '<span class=\"resj\">'+(r.ok?'○':'✕')+'</span>'", "       +     '<span class=\"resj\">'+(r.peek?'－':r.ok?'○':'✕')+'</span>'")
+rep(".ddlist li{margin:2px 0}", ".ddlist li{margin:2px 0}\n.peekbtn{display:block;margin:10px auto 0;background:none;border:0;color:var(--soft);font:600 13px var(--sans);text-decoration:underline;text-underline-offset:3px;padding:6px 10px;cursor:pointer}\n.banner.pk{background:var(--card);border:1px solid var(--line)}\n.banner.pk .glyph{color:var(--soft)}\n.exdot.pk{background:var(--line);color:var(--soft)}\n.resli.pk .resj{color:var(--soft)}")
+# 専門医側で「オリジナル問題」向けに変えた文言を、国試（過去問）向けに戻す
+rep("'<div class=\"certsub\">専門医への演習　'+SUBJ.short+' 段位認定</div>'", "'<div class=\"certsub\">'+SUBJ.short+'　段位認定</div>'")
+rep("text('専門医への演習　'+SUBJ.short+' 段位認定', W/2", "text(SUBJ.short+'　段位認定', W/2")
+rep("実際の診療では患者に重大な害を及ぼしうる選択です。</div>", "実際の診療では患者に重大な害を及ぼしうる選択です（本番の試験では禁忌肢の選択が合否に響くことがあります）。</div>")
+rep("本アプリは作成者が独自に作った問題による自己学習用の教材です。学会や専門医機構の試験問題・過去問ではなく、範囲や形式が実際の試験と同じとは限りません。医療機器ではありません。", "本アプリは'+SUBJ.exam+'の受験準備を目的とした自己学習用の演習ツールであり、医療機器ではありません。")
+rep("color:var(--accent)\">'+(s.res.length?Math.round(100*ok/s.res.length):0)+'%</span>", "color:var(--accent)\">'+(nAns?Math.round(100*ok/nAns):0)+'%</span>")
+# 問題番号の検索：「第119回A37」「119-A-37」「119 a 037」なども受け付ける
+rep(".match(/^(\\d{3})?\\s*([A-F])\\s*(\\d{1,2})$/);", ".replace(/[第回問番号\\s\\-ー－‐・.]/g, '').replace(/^NO/, '').match(/^(\\d{3})?([A-F])0*(\\d{1,2})$/);")
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))
