@@ -315,3 +315,18 @@ details[open].infcard>summary::after,details[open].kpcard>summary::after{transfo
 details.infcard>:not(summary){margin-left:14px;margin-right:14px}
 details.infcard>.infr:last-child{padding-bottom:12px}
 details.kpcard>ul{padding:0 6px 6px}
+.cbl{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.cbl>li{padding:10px 12px;border-radius:14px;background:var(--bg);line-height:1.6}
+.cbv{display:block;font-size:12px;font-weight:700;color:var(--mut)}
+.cbc{font-size:15.5px;font-weight:700}
+.cbc a{color:var(--ink)}
+.cbc b{margin-left:2px}
+.cbp{margin:0 6px;color:var(--mut)}
+.cbhd{font-size:13px;color:var(--mut)}
+.cbhd b{color:var(--ink);font-size:15px}
+.cbto{display:inline-block;font-size:16px;font-weight:900;color:#7c3aed;text-decoration:none;margin:2px 0}
+.cbvs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.cbvs em{font-style:normal;font-weight:700;color:var(--mut);margin-right:4px}
+.cbl b{display:inline!important;font-size:inherit!important;color:var(--ink)!important;margin:0!important}
+.cbc b{color:#7c3aed!important;margin-left:4px!important}
+.cbl li{border:0!important}

@@ -305,7 +305,9 @@
   }
 
   /* 持参薬の切り替え */
-  var SW = null, SWBY = {};
+  var SW = null, SWBY = {}, CB = null, CBBY = {}, CBIN = {};
+  function dlink(n, inner) { var x = DB.drugs.find(function (o) { return o.n === n; }); return x ? '<a href="#/d/' + esc(x.id) + '">' + inner + '</a>' : inner; }
+  function mg(x) { return x[1] ? ' ' + fmt(x[1]) + 'mg' : ''; }
   function adopted(d) { return S.adopt.indexOf(d.id) >= 0; }
   function adoptTag(d) { return adopted(d) ? '<span class="pill adp">採用</span>' : ''; }
   function fmt(x) { return x >= 10 ? String(Math.round(x * 10) / 10) : String(Math.round(x * 100) / 100); }
@@ -332,6 +334,17 @@
     var o = '<section class="sect swsec"><h2><i></i>同じ成分</h2><p class="swnm"><a href="#/d/' + esc(d.id) + '"><b>' + rb(d, esc(d.n)) + '</b></a>' + adoptTag(d) + '</p>' +
       (d.b.length ? '<p class="swbr">' + d.b.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>' : '') +
       '<p class="swsub">名前が違っても中身は同じ。後発品（〇〇「会社名」）もここに入ります</p></section>';
+    var cb = CBBY[d.n];
+    if (cb) o += '<section class="sect swsec"><h2><i></i>別々にするなら</h2><ul class="cbl">' + cb.v.map(function (v) {
+      return '<li><span class="cbv">' + esc(v[0]) + '</span>' + v[1].map(function (x) { return '<span class="cbc">' + dlink(x[0], esc(x[0])) + '<b class="num">' + mg(x) + '</b></span>'; }).join('<span class="cbp">＋</span>') + '</li>';
+    }).join('') + '</ul><p class="swsub">配合錠1錠＝それぞれの単剤を1錠ずつ。量は1回分</p></section>';
+    var inc = CBIN[d.n] || [];
+    if (inc.length) o += '<section class="sect swsec"><h2><i></i>配合剤にまとめるなら</h2><ul class="cbl">' + inc.map(function (c) {
+      var cd = DB.drugs.find(function (x) { return x.n === c.n; });
+      var partner = c.v[0][1].filter(function (x) { return x[0] !== d.n; }).map(function (x) { return x[0]; }).join('＋');
+      return '<li class="cbm"><div class="cbhd">＋ <b>' + esc(partner) + '</b> なら</div><a class="cbto" href="' + (cd ? '#/sw/' + esc(cd.id) : '#/sw') + '">' + esc(cd ? cd.b.join('・') : c.n) + '</a>' +
+        '<div class="cbvs">' + c.v.map(function (v) { return '<span><em>' + esc(v[0]) + '</em>' + v[1].map(function (x) { return esc(x[0]) + mg(x); }).join('＋') + '</span>'; }).join('') + '</div></li>';
+    }).join('') + '</ul><p class="swsub">' + esc(CB.note) + '</p></section>';
     var gs = SWBY[d.n] || [];
     gs.forEach(function (gi) {
       var g = gi[0], me = g.items[gi[1]];
@@ -622,6 +635,7 @@
   });
 
   fetch('data/switch.json').then(function (r) { return r.json(); }).then(function (j) { SW = j; j.groups.forEach(function (g) { g.items.forEach(function (it, i) { (SWBY[it[1]] = SWBY[it[1]] || []).push([g, i]); }); }); if (DB) route(); }).catch(function () {});
+  fetch('data/combo.json').then(function (r) { return r.json(); }).then(function (j) { CB = j; j.list.forEach(function (c) { CBBY[c.n] = c; c.v.forEach(function (v) { v[1].forEach(function (x) { (CBIN[x[0]] = CBIN[x[0]] || []).indexOf(c) < 0 && CBIN[x[0]].push(c); }); }); }); if (DB) route(); }).catch(function () {});
   fetch('data/infect.json').then(function (r) { return r.json(); }).then(function (j) { INF = j; if (DB) route(); }).catch(function () {});
   fetch('data/kampo.json').then(function (r) { return r.json(); }).then(function (j) { KP = j; j.groups.forEach(function (g) { g[1].forEach(function (sy) { sy[1].forEach(function (x) { (KPBY[x[0]] = KPBY[x[0]] || []).push([sy[0], x[1]]); }); }); }); if (DB) route(); }).catch(function () {});
   var SP = null, SPBY = {};
