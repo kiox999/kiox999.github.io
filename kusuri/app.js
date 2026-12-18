@@ -180,7 +180,7 @@
     var h = '<div class="hello"><h1>くすりをさがす</h1><p class="num">' + DB.drugs.length.toLocaleString() + '剤。商品名でも一般名でも</p></div>';
     h += '<div class="tools"><a class="tool" href="#/kids" style="background:var(--kid2)">' + '<span class="ico" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><span>小児量<small>体重からまとめて</small></span></a>' +
       '<a class="tool tint" href="#/aiu" style="--c:#0f5c55"><span class="ico" style="--c:#0f5c55"><b style="font-size:17px">あ</b></span><span>五十音<small>全部の薬を順に</small></span></a>' +
-      '<a class="tool tint wide" href="#/abx" style="--c:#2f6fd8">' + ico('abxiv') + '<span>抗菌薬の効く菌<small>細菌・真菌ごとに、効く薬を一覧で</small></span></a>' +
+      '<a class="tool tint wide" href="#/abx" style="--c:#2f6fd8">' + ico('abxiv') + '<span>抗菌薬・抗真菌薬の効く菌<small>菌ごとに、効く薬を一覧で</small></span></a>' +
       '<a class="tool tint wide" href="#/kampo" style="--c:#65a30d">' + ico('kampo') + '<span>漢方の使い分け<small>症状から選ぶ</small></span></a></div>';
     if (rec.length) h += '<h2 class="sec">最近見た<a href="#/fav">すべて</a></h2><ul class="scroller">' + rec.map(chip).join('') + '</ul>';
     if (fav.length) h += '<h2 class="sec">お気に入り<a href="#/fav">すべて</a></h2><ul class="scroller">' + fav.map(chip).join('') + '</ul>';
