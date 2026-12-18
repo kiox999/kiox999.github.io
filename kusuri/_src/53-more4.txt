@@ -235,14 +235,15 @@ i 特になし
 m 打撲・凍瘡に
 
 @ グリチルレチン酸 | glycyrrhetinic acid | デルマクリン | 非ステロイド抗炎症外用薬
-f 軟膏・クリーム1%
+f 軟膏・クリーム1%／クリーム2%（ハイデルマート）
 d 1日数回、患部に
 r 関係なし
 p 小児も使える
-x 本剤過敏
+x 禁忌の項なし
 a まれ
 i 特になし
-m 軽い湿疹に
+m 湿疹・皮膚掻痒症に
+v 2026-12-18 | デルマクリンA軟膏1%・クリーム1% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055107
 
 @ ビタミンD3（カルシポトリオール） | calcipotriol | ドボネックス | 活性型ビタミンD3外用
 f 軟膏50μg/g
@@ -253,18 +254,20 @@ x 本剤過敏
 a 高カルシウム、刺激感
 i カルシウム製剤
 m 顔は避ける
+v 2026-12-18 | ドボネックス軟膏50μg/g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057294
 
 @ エリスロマイシン・コリスチン眼軟膏 | erythromycin/colistin eye ointment | エコリシン眼軟膏 | 抗菌眼軟膏
 f 眼軟膏
 d 1日数回、適量を
 r 関係なし
-p 小児も使える
-x 本剤過敏
+p 4歳未満の臨床試験はない
+x エリスロマイシン・コリスチン過敏
 a 刺激感
 i 特になし
 m 眼瞼炎・結膜炎に
+v 2026-12-18 | エコリシン眼軟膏 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00004465
 
-@ 人工涙液 | artificial tears | ソフトサンティア, マイティア | 人工涙液
+@ 人工涙液 | artificial tears | マイティア | 人工涙液
 f 点眼液
 d 1回1〜2滴を1日5〜6回
 r 関係なし
@@ -272,10 +275,11 @@ p 小児も使える
 x 特になし
 a まれ
 i 特になし
-m 防腐剤なしならコンタクトの上から
+m ソフトコンタクト装着中は使わない（レンズに吸着）。ほかの点眼とは5分あける
 
 
 # vaccine | x | x
+v 2026-12-18 | 人工涙液マイティア点眼液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052599
 
 @ 乾燥弱毒生麻しんワクチン | live attenuated measles vaccine | はしか生ワクチン | 生ワクチン
 f 皮下注0.5mL
@@ -396,7 +400,6 @@ m アンピシリンの吸収をよくした薬
 
 
 # antiinf | x | x
-pc 小児 ; 15-40 mg/kg/日 分3-4 ; 経口
 v 2026-12-18 | ペングッド錠250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059385
 
 @ ホスラブコナゾール | fosravuconazole | ネイリン | アゾール系抗真菌薬（爪白癬）

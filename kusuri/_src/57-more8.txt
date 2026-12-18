@@ -3,13 +3,14 @@
 
 @ イプラトロピウム | ipratropium | アトロベント | 短時間作用型抗コリン薬（SAMA）
 f エロゾル20μg
-d 1回1〜2吸入を1日3〜4回
+d 1回1〜2噴射（20〜40μg）を1日3〜4回吸入
 r 調整不要
 p 小児の用量は決まっていない
-x 閉塞隅角緑内障、前立腺肥大による排尿障害
+x アトロピン系薬への過敏、閉塞隅角緑内障、前立腺肥大症
 a 口渇、排尿障害
 i ほかの抗コリン薬
 m 発作時にSABAへ足して使うこともある
+v 2026-12-18 | アトロベントエロゾル20μg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049150
 
 @ アクリジニウム | aclidinium | エクリラ | LAMA
 f ジェヌエア400μg
@@ -20,6 +21,7 @@ x 閉塞隅角緑内障、前立腺肥大による排尿障害
 a 口渇、頭痛
 i ほかの抗コリン薬
 m 1日2回のLAMA
+v 2026-12-18 | エクリラ400μgジェヌエア | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066296
 
 @ ホルモテロール | formoterol | オーキシス | LABA
 f タービュヘイラー9μg
@@ -30,6 +32,7 @@ x 本剤過敏
 a 動悸、振戦、低カリウム血症
 i β遮断薬
 m COPD用。喘息に単独では使わない
+v 2026-12-18 | オーキシス9μgタービュヘイラー | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062047
 
 @ インダカテロール | indacaterol | オンブレス | LABA
 f 吸入用カプセル150μg
@@ -40,16 +43,18 @@ x 本剤過敏
 a 咳、動悸
 i β遮断薬
 m 1日1回のLABA（COPD）
+v 2026-12-18 | オンブレス吸入用カプセル150μg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059747
 
 @ フルチカゾンフランカルボン酸（吸入） | fluticasone furoate | アニュイティ | 吸入ステロイド
 f エリプタ100・200μg
-d 1日1回1吸入
+d 1日1回100μgを1吸入。症状により200μgを1日1回
 r 調整不要
 p 小児の用量は決まっていない
 x 有効な抗菌薬のない感染症、深在性真菌症
 a 嗄声、口腔カンジダ
 i CYP3A4阻害薬
 m 1日1回のICS単剤。吸入後うがい
+v 2026-12-18 | アニュイティエリプタ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066856
 
 @ dl-メチルエフェドリン | dl-methylephedrine | メチエフ | β刺激系鎮咳薬
 f 散10%、錠25mg

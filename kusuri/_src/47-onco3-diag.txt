@@ -524,7 +524,7 @@ x 本剤またはガドリニウム造影剤の過敏の既往
 a 過敏反応、NSF（重い腎障害で）
 i 特になし
 m 脳への沈着が少ないマクロ環型
-pc MRI造影 ; 0.1 mmol/kg/回 ; 静注 ; ; 1mmol/mL ガドビスト
+pc MRI造影 ; 0.1 mmol/kg/回 ; 静注 ;  ; 1mmol/mL ガドビスト
 v 2026-12-18 | ガドビスト静注1.0mol/L | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065438
 
 @ ガドテル酸メグルミン | meglumine gadoterate | マグネスコープ | ガドリニウム造影剤（マクロ環型）
