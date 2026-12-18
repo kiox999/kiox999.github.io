@@ -180,12 +180,12 @@ main{padding-top:4px;outline:none}
 .splegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 4px;font-size:12.5px;color:var(--mut)}
 .splegend span{display:inline-flex;align-items:center;gap:4px}
 .splegend b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--mb);color:var(--m)}
-.spwrap{overflow-x:auto;margin:6px calc(-1 * var(--gut)) 0;padding:0 var(--gut) 6px;-webkit-overflow-scrolling:touch}
+.spwrap{overflow:auto;max-height:calc(100dvh - 210px - env(safe-area-inset-bottom));overscroll-behavior:contain;margin:6px calc(-1 * var(--gut)) 0;padding:0 var(--gut) 6px;-webkit-overflow-scrolling:touch}
 table.sp{border-collapse:separate;border-spacing:0;font-size:14px;min-width:100%}
 table.sp th,table.sp td{padding:0}
-table.sp thead th{position:sticky;top:0;background:var(--bg);font-size:11.5px;font-weight:700;color:var(--mut);vertical-align:bottom;padding:4px 2px 6px}
+table.sp thead th{position:sticky;top:0;z-index:2;background:var(--bg);font-size:11.5px;font-weight:700;color:var(--mut);vertical-align:bottom;padding:4px 2px 6px}
 table.sp thead th span{display:block;writing-mode:vertical-rl;text-orientation:upright;margin:0 auto;max-height:8.5em;letter-spacing:-.02em}
-table.sp thead th:first-child{writing-mode:horizontal-tb;text-align:left;padding-left:8px}
+table.sp thead th:first-child{left:0;z-index:3;writing-mode:horizontal-tb;text-align:left;padding-left:8px}
 table.sp thead th.on{color:var(--ink)}
 table.sp tbody th{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;padding:7px 10px;min-width:9.5em;max-width:11em;border-bottom:1px solid var(--line);font-weight:700;line-height:1.3}
 table.sp tbody th a{color:var(--ink);text-decoration:none;font-size:13.5px}
