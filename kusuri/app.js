@@ -181,7 +181,7 @@
     var h = '<div class="hello"><h1>くすりをさがす</h1><p class="num">' + DB.drugs.length.toLocaleString() + '剤。商品名でも一般名でも</p></div>';
     h += '<div class="tools"><a class="tool" href="#/kids" style="background:var(--kid2)">' + '<span class="ico" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><span>小児量<small>体重からまとめて</small></span></a>' +
       '<a class="tool tint" href="#/aiu" style="--c:#0f5c55"><span class="ico" style="--c:#0f5c55"><b style="font-size:17px">あ</b></span><span>五十音<small>全部の薬を順に</small></span></a>' +
-      '<a class="tool tint wide" href="#/abx" style="--c:#2f6fd8">' + ico('abxiv') + '<span>抗菌薬・抗真菌薬の効く菌<small>菌ごとに、効く薬を一覧で</small></span></a>' +
+      '<a class="tool tint wide" href="#/inf" style="--c:#2f6fd8">' + ico('abxiv') + '<span>感染症と抗菌薬<small>病名から処方を、菌から効く薬を</small></span></a>' +
       '<a class="tool tint wide" href="#/kampo" style="--c:#65a30d">' + ico('kampo') + '<span>漢方の使い分け<small>症状から選ぶ</small></span></a></div>';
     if (rec.length) h += '<h2 class="sec">最近見た<a href="#/fav">すべて</a></h2><ul class="scroller">' + rec.map(chip).join('') + '</ul>';
     if (fav.length) h += '<h2 class="sec">お気に入り<a href="#/fav">すべて</a></h2><ul class="scroller">' + fav.map(chip).join('') + '</ul>';
@@ -266,7 +266,7 @@
     if (idx >= 0) { var ord = '◎○△×'; rows.sort(function (a, b) { return ord.indexOf(a[2][idx]) - ord.indexOf(b[2][idx]); }); }
     var link = function (name) { var x = DB.drugs.find(function (o) { return o.n === name; }) || DB.drugs.find(function (o) { return o.n === name + '（注射）'; }); return x ? '#/d/' + x.id : null; };
     var h = '<div class="pagehead" style="--c:#2f6fd8">' + ico(fg ? 'antiinf' : 'abxiv', 'lg') + '<div><h1>' + (fg ? '抗真菌薬の効く菌' : '抗菌薬の効く菌') + '</h1><p>菌を選ぶと、効くものから並びます</p></div></div>' +
-      '<div class="spseg"><a href="#/abx" aria-current="' + !fg + '">細菌</a><a href="#/afx" aria-current="' + !!fg + '">真菌</a></div>' +
+      segInf(fg ? 'afx' : 'abx') +
       '<div class="fchips">' + S.cols.map(function (c) { return '<button type="button" data-o="' + c[0] + '" aria-pressed="' + (spSel === c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>' +
       '<div class="splegend">' + Object.keys(MARK).map(function (k) { return '<span class="' + MARK[k][0] + '"><b>' + k + '</b>' + MARK[k][1] + '</span>'; }).join('') + '</div>' +
       '<div class="spwrap"><table class="sp"><thead><tr><th scope="col">薬</th>' + S.cols.map(function (c, i) { return '<th scope="col" class="' + (i === idx ? 'on' : '') + '" title="' + esc(c[2]) + '"><span>' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
@@ -335,6 +335,7 @@
     gs.forEach(function (gi) {
       var g = gi[0], me = g.items[gi[1]];
       o += '<section class="sect swsec"><h2><i></i>' + esc(g.name) + 'で同じ効き目の量</h2>' +
+        '<p class="swlv lv-' + esc(g.lv) + '"><b>換算の確かさ：' + esc(g.lv) + '</b>' + esc(g.warn) + '</p>' +
         '<div class="swin"><span>' + esc(me[0]) + '</span><input type="number" inputmode="decimal" step="any" min="0" class="swdose" data-g="' + esc(g.id) + '" data-i="' + gi[1] + '" value="' + me[2] + '"><span>mg/日</span></div>' +
         '<ul class="swlist" id="sw-' + esc(g.id) + '"></ul><p class="swsub">' + esc(g.basis) + '</p></section>';
     });
@@ -353,6 +354,33 @@
       }).join('');
     }
     view.querySelectorAll('.swdose').forEach(function (el) { drawG(el); el.addEventListener('input', function () { drawG(el); }); });
+  }
+
+  /* 感染症ごとの処方 */
+  var INF = null;
+  function segInf(cur) { return '<div class="spseg"><a href="#/inf" aria-current="' + (cur === 'inf') + '">感染症</a><a href="#/abx" aria-current="' + (cur === 'abx') + '">細菌</a><a href="#/afx" aria-current="' + (cur === 'afx') + '">真菌</a></div>'; }
+  function infPage() {
+    setTab('cats');
+    if (!INF) { view.innerHTML = '<p class="empty">読みこみ中…</p>'; return; }
+    var link = function (n) { var x = DB.drugs.find(function (o) { return o.n === n; }) || DB.drugs.find(function (o) { return o.n === n + '（注射）'; }) || DB.drugs.find(function (o) { return o.n === n + '（内服）'; }); return x ? '#/d/' + x.id : null; };
+    var h = '<div class="pagehead" style="--c:#2f6fd8">' + ico('abxiv', 'lg') + '<div><h1>感染症と抗菌薬</h1><p>病名から、薬・量・日数を</p></div></div>' + segInf('inf') +
+      '<div class="kana kpnav">' + INF.groups.map(function (g, i) { return '<a href="#" data-g="' + i + '">' + esc(g[0]) + '</a>'; }).join('') + '</div>';
+    INF.groups.forEach(function (g, gi) {
+      h += '<h2 class="grp" id="ig' + gi + '" style="--c:#2f6fd8">' + esc(g[0]) + '</h2><div class="kpgrid">';
+      g[1].forEach(function (x) {
+        h += '<section class="infcard"><h3>' + esc(x.n) + '</h3>' + (x.p ? '<p class="infp">' + esc(x.p) + '</p>' : '') + x.r.map(function (r) {
+          var u = link(r[1]);
+          return '<div class="infr"><span class="lab">' + esc(r[0]) + '</span><b>' + (u ? '<a href="' + u + '">' + esc(r[1]) + '</a>' : esc(r[1])) + '</b>' +
+            '<dl><dt>成人</dt><dd>' + esc(r[2]) + '</dd>' + (r[3] && r[3] !== '—' ? '<dt>小児</dt><dd>' + esc(r[3]) + '</dd>' : '') + '<dt>期間</dt><dd>' + esc(r[4]) + '</dd></dl></div>';
+        }).join('') + '</section>';
+      });
+      h += '</div>';
+    });
+    h += '<p class="note">' + esc(INF.note) + '。</p>';
+    view.innerHTML = h;
+    view.querySelectorAll('.kpnav a').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); var t = $('ig' + a.dataset.g); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    });
   }
   var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
   var spy = null;
@@ -473,6 +501,7 @@
     else if (h === '/aiu') aiu();
     else if (h === '/abx') { spSel = ''; spectrum(); }
     else if (h === '/kampo') kampoGuide();
+    else if (h === '/inf') infPage();
     else if (h === '/afx') { spSel = ''; spectrum(true); }
     else if ((m = h.match(/^\/c\/(.+)$/))) cat(decodeURIComponent(m[1]));
     else if ((m = h.match(/^\/d\/(.+)$/))) detail(decodeURIComponent(m[1]));
@@ -507,6 +536,7 @@
   });
 
   fetch('data/switch.json').then(function (r) { return r.json(); }).then(function (j) { SW = j; j.groups.forEach(function (g) { g.items.forEach(function (it, i) { (SWBY[it[1]] = SWBY[it[1]] || []).push([g, i]); }); }); if (DB) route(); }).catch(function () {});
+  fetch('data/infect.json').then(function (r) { return r.json(); }).then(function (j) { INF = j; if (DB) route(); }).catch(function () {});
   fetch('data/kampo.json').then(function (r) { return r.json(); }).then(function (j) { KP = j; j.groups.forEach(function (g) { g[1].forEach(function (sy) { sy[1].forEach(function (x) { (KPBY[x[0]] = KPBY[x[0]] || []).push([sy[0], x[1]]); }); }); }); if (DB) route(); }).catch(function () {});
   var SP = null, SPBY = {};
   fetch('data/spectrum.json').then(function (r) { return r.json(); }).then(function (j) { SP = j; j.rows.forEach(function (r) { SPBY[r[0]] = r; }); if (j.fungi) j.fungi.rows.forEach(function (r) { r.f = 1; SPBY[r[0]] = r; }); if (DB) route(); }).catch(function () {});
