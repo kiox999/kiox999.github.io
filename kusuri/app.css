@@ -73,7 +73,7 @@ main{padding-top:4px;outline:none}
 .hello{padding:12px 4px 0}
 .hello h1{font:900 23px/1.35 "KashioreGothic","Zen Kaku Gothic New",sans-serif;margin:0}
 .hello p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
-.scroller{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none;list-style:none}
+.scroller{display:flex;gap:8px;overflow-x:auto;margin:0 calc(-1 * var(--gut));padding:2px var(--gut) 6px;scrollbar-width:none;list-style:none}
 .scroller::-webkit-scrollbar{display:none}
 .chip{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:46px;padding:0 14px 0 5px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 1px 0 var(--line);white-space:nowrap}
 .chip .ico{width:34px;height:34px;border-radius:999px}.chip .ico svg{width:19px;height:19px}
@@ -87,7 +87,7 @@ main{padding-top:4px;outline:none}
 @media (hover:hover){.cats a:hover,.chip:hover,.tool:hover{filter:brightness(.97)}}
 
 /* 五十音 */
-.kana{position:sticky;top:112px;z-index:5;display:flex;gap:4px;overflow-x:auto;margin:0 -14px;padding:6px 14px;background:var(--bg);scrollbar-width:none}
+.kana{position:sticky;top:112px;z-index:5;display:flex;gap:4px;overflow-x:auto;margin:0 calc(-1 * var(--gut));padding:6px var(--gut);background:var(--bg);scrollbar-width:none}
 .kana::-webkit-scrollbar{display:none}
 .kana a{flex:none;display:grid;place-items:center;min-width:40px;height:38px;border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;box-shadow:0 1px 0 var(--line)}
 .grp{margin:16px 8px 6px;font-size:13px;font-weight:700;color:var(--c);scroll-margin-top:170px}
@@ -180,7 +180,7 @@ main{padding-top:4px;outline:none}
 .splegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 4px;font-size:12.5px;color:var(--mut)}
 .splegend span{display:inline-flex;align-items:center;gap:4px}
 .splegend b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--mb);color:var(--m)}
-.spwrap{overflow-x:auto;margin:6px -14px 0;padding:0 14px 6px;-webkit-overflow-scrolling:touch}
+.spwrap{overflow-x:auto;margin:6px calc(-1 * var(--gut)) 0;padding:0 var(--gut) 6px;-webkit-overflow-scrolling:touch}
 table.sp{border-collapse:separate;border-spacing:0;font-size:14px;min-width:100%}
 table.sp th,table.sp td{padding:0}
 table.sp thead th{position:sticky;top:0;background:var(--bg);font-size:11.5px;font-weight:700;color:var(--mut);vertical-align:bottom;padding:4px 2px 6px}
@@ -204,4 +204,8 @@ table.sp td.s0{font-weight:500}
 .dpage>.sect:not(.dose){grid-column:auto}
 .dpage>.pair{display:contents}
 .dpage>.pair>.sect{margin-top:8px}
+}
+@media (hover:hover) and (pointer:fine){
+.fchips,.toc{flex-wrap:wrap;overflow-x:visible}
+.scroller,.kana{scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:10px}
 }

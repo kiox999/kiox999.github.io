@@ -418,4 +418,12 @@
 
   try { if (window.Koubou) window.Koubou.track('kusuri'); } catch (e) {}
   if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+
+  document.addEventListener('wheel', function (e) {
+    var el = e.target.closest && e.target.closest('.scroller,.kana');
+    if (!el || el.scrollWidth <= el.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var max = el.scrollWidth - el.clientWidth;
+    if ((e.deltaY < 0 && el.scrollLeft <= 0) || (e.deltaY > 0 && el.scrollLeft >= max - 1)) return;
+    el.scrollLeft += e.deltaY; e.preventDefault();
+  }, { passive: false });
 })();
