@@ -164,16 +164,6 @@ i ほかの内服薬（吸着、時間をずらす）
 m ほかの薬と一緒に飲まない
 v 2026-12-18 | アドソルビン原末 | https://www.pmda.go.jp/PmdaSearch/bookSearch/01/04987274129964
 
-@ ベルベリン | berberine | キョウベリン | 止痢薬
-f 錠100mg
-d 1日150〜300mgを3回に分けて
-r 減量不要
-p 年齢に応じて
-x 出血性大腸炎
-a 便秘
-i 特になし
-m 古くからある止痢薬
-
 @ 耐性乳酸菌 | antibiotic-resistant lactic acid bacteria | ビオフェルミンR, ラックビーR | 整腸剤
 f 散／錠（ビオフェルミンR）
 d 1日3g（散）または3錠を3回に分けて

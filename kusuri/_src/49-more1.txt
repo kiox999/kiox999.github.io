@@ -79,17 +79,6 @@ m ドキシ・ミノが主
 pc 小児 ; 30 mg/kg/日 分4 ; 内服
 v 2026-12-18 | アクロマイシンVカプセル50mg・250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00026229
 
-@ ジョサマイシン | josamycin | ジョサマイ | マクロライド系
-f 錠50・200mg／ドライシロップ
-d 1日800〜1200mgを3〜4回に分けて
-r 減量不要
-p 1日30mg/kgを3〜4回に分けて
-x 本剤過敏
-a 胃腸症状
-i CYP3A4（弱い）
-m 16員環マクロライド
-
-
 # antiinf | x | x
 
 @ アミカシン（吸入） | amikacin liposome inhalation | アリケイス | アミノグリコシド系（吸入）
@@ -974,17 +963,6 @@ a 注射部位反応
 i 特になし
 m 北海道・欧州・ロシアで流行
 v 2026-12-18 | タイコバック水性懸濁筋注0.5mL | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071372
-
-@ 4種混合ワクチン | DPT-IPV | テトラビック, クアトロバック | 不活化ワクチン
-f 皮下注0.5mL
-d 0.5mLを皮下注
-r 関係なし
-p 5種混合導入前に始めた子の残りの接種に
-x 明らかな発熱、重い急性疾患
-a 注射部位反応
-i 特になし
-m 2024年度から5種混合が基本
-
 
 # fluid | x | x
 

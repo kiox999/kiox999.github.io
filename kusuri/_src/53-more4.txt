@@ -224,16 +224,6 @@ i 特になし
 m 二次感染のある湿疹に
 v 2026-12-18 | ベトネベートN軟膏・クリーム | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00000382
 
-@ ヘパリンナトリウム外用 | heparin sodium topical | ヘパリンZ, ペセタ | 血行促進外用薬
-f 軟膏・ローション
-d 1日数回、患部に
-r 関係なし
-p 小児も使える
-x 出血性血液疾患
-a 刺激感
-i 特になし
-m 打撲・凍瘡に
-
 @ グリチルレチン酸 | glycyrrhetinic acid | デルマクリン | 非ステロイド抗炎症外用薬
 f 軟膏・クリーム1%／クリーム2%（ハイデルマート）
 d 1日数回、患部に
@@ -321,17 +311,6 @@ m 鼻に噴霧。治療中は非ホルモン性の避妊を
 # gi | x | x
 v 2026-12-18 | ナサニール点鼻液0.2% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056626
 
-@ L-グルタミン | L-glutamine | グルミン | アミノ酸（粘膜保護）
-f 顆粒
-d 1日2〜3gを分割
-r 関係なし
-p 小児の用量は決まっていない
-x 本剤過敏
-a まれ
-i 特になし
-m 胃炎に
-
-
 # anticoag | x | x
 
 @ トラピジル | trapidil | ロコルナール | 冠血管拡張薬
@@ -347,17 +326,6 @@ m 狭心症に
 
 # htn | x | x
 v 2026-12-18 | ロコルナール錠50mg/100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070817
-
-@ ニプラジロール | nipradilol | ハイパジール | αβ遮断薬
-f 錠3・6mg
-d 1回3〜6mgを1日2回
-r 減量不要
-p 小児の用量は決まっていない
-x 気管支喘息、高度の徐脈、心原性ショック
-a 徐脈、めまい
-i ベラパミル
-m 硝酸基をもつβ遮断薬
-
 
 # psy | x | x
 

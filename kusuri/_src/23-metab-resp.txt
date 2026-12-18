@@ -346,16 +346,6 @@ i CYP3A4阻害薬（イトラコナゾール、リトナビルなど）
 m 肺で活性化するため口の副作用が少ない
 v 2026-12-18 | オルベスコ100μgインヘラー | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059259
 
-@ モメタゾン（吸入） | mometasone furoate | アズマネックス | 吸入ステロイド
-f ツイストヘラー100・200
-d 1回100μgを1日2回（1日800μgまで）
-r 関係なし
-p 小児の用量は決まっていない
-x 深在性真菌症
-a 口腔カンジダ、嗄声
-i CYP3A4阻害薬
-m 1日1回でも使える
-
 @ ブデソニド・グリコピロニウム・ホルモテロール | budesonide/glycopyrronium/formoterol | ビレーズトリ | ICS＋LAMA＋LABA
 f 7.2エアロスフィア（COPD用）・14.4エアロスフィア（喘息用）
 d COPD：7.2を1回2吸入、1日2回
