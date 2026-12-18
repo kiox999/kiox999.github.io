@@ -78,22 +78,27 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .list .s{grid-column:3;font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .list mark{background:light-dark(#ffe58a,#6b5a12);color:inherit;border-radius:3px;padding:0 1px}
 @media(max-width:620px){.list a{grid-template-columns:auto minmax(0,1fr)}.list .t,.list .s{grid-column:1/-1}}
-.dayg{border-bottom:1px solid var(--line)}
-.dayg summary{display:flex;align-items:center;gap:14px;padding:12px 4px;cursor:pointer;list-style:none}
-.dayg summary::-webkit-details-marker{display:none}
-.dayg summary::after{content:'';margin-left:auto;flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s}
-.dayg details[open] summary::after{transform:rotate(-135deg)}
-.dayg summary:hover{background:var(--panel)}
-.dd{flex:none;width:4.2em;font:700 17px "Zen Maru Gothic",sans-serif;font-variant-numeric:tabular-nums}
-.dd small{font-size:12px;color:var(--mut);margin-left:4px}
-.dc{display:flex;flex-wrap:wrap;gap:5px}
-.dc i{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:1px 9px}
-.dc i.cs{background:light-dark(#1d2130,#3a4058)}
-.dayg .list{margin:0 0 8px;padding-left:4px}
-.dayg .list li:last-child{border-bottom:0}
-.dayg .list time{display:none}
-.dayg .list a{grid-template-columns:6em minmax(0,1fr)}
-@media(max-width:620px){.dayg .list a{grid-template-columns:auto minmax(0,1fr)}.dayg .list .t{grid-column:auto}}
+.cal{margin:4px 0 0;max-width:560px}
+.cm{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cm b{font:700 18px "Zen Maru Gothic",sans-serif}
+.cm .nav{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.cm .nav:disabled{opacity:.25;cursor:default}
+.cw,.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cw span{text-align:center;font-size:12px;font-weight:700;color:var(--mut);padding:2px 0}
+.cw .su{color:#d4381b}.cw .sa{color:#2f6fdd}
+.cd{display:grid;align-content:start;justify-items:center;gap:4px;min-height:54px;padding:6px 2px;border-radius:12px;border:0;background:transparent;color:var(--mut);font:inherit}
+.cd b{font:700 15px "Zen Maru Gothic",sans-serif;font-variant-numeric:tabular-nums}
+.cd.has{background:var(--panel);color:var(--ink);cursor:pointer}
+.cd.has:hover{background:var(--tint)}
+.cd.has.sel,.cd.has.sel:hover{background:var(--ink);color:var(--bg)}
+.list.day time{display:none}
+.list.day a{grid-template-columns:6em minmax(0,1fr)}
+@media(max-width:620px){.list.day a{grid-template-columns:auto minmax(0,1fr)}.list.day .t{grid-column:auto}}
+.cd.tdy b{text-decoration:underline;text-underline-offset:3px}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:34px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.dots i.cs{background:light-dark(#1d2130,#c9cde0)}
+.cd.sel .dots i.cs{background:var(--bg)}
 .none{padding:22px 4px;color:var(--mut)}
 .more{margin:14px 0 0;min-height:44px;padding:4px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
 .how{margin:40px 0 60px;padding:14px 18px;border-radius:14px;background:var(--panel);font-size:13px;color:var(--mut)}
@@ -116,6 +121,7 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
       <input id="q" type="text" placeholder="病名・薬・キーワード" autocomplete="off" enterkeyhint="search"><button id="qx" type="button" aria-label="消す" hidden>×</button></label>
     <div class="tabs" id="tabs" role="group" aria-label="科で絞る"></div>
   </div>
+  <div class="cal" id="cal" hidden></div>
   <p class="cnt" id="cnt"></p>
   <ul class="list" id="list"></ul>
   <button class="more" id="more" type="button" hidden>もっと見る</button>
@@ -131,7 +137,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const W='日月火水木金土';
 const jst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 const md=d=>{const [y,m,dd]=d.split('-').map(Number);return {m,d:dd,w:W[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]}};
-let L=[],C=[],cur='all',q='',shown=30,done={};
+let L=[],C=[],cur='all',q='',shown=30,done={},calM=null,calSel=null;
 try{cur=sessionStorage.getItem('kogi-tab')||'all'}catch(e){}
 try{done=JSON.parse(localStorage.getItem('shorei-done')||'{}')}catch(e){}
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
@@ -162,13 +168,26 @@ function list(){
   pool.sort((a,b)=>b.date.localeCompare(a.date)||(a.kind===b.kind?(ORDER[a.dept]??9)-(ORDER[b.dept]??9):a.kind==='l'?-1:1));
   const raw=q.trim().split(/\s+/).filter(Boolean);
   const row=x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}</a></li>`;
+  const calEl=document.getElementById('cal');calEl.hidden=true;document.getElementById('list').classList.remove('day');
   if(!terms.length&&cur==='all'){
-    const top=L.length?L[0].date:'',days=[];
-    pool.forEach(x=>{if(x.date===top)return;const d=days[days.length-1];if(d&&d.date===x.date)d.items.push(x);else days.push({date:x.date,items:[x]})});
-    const DAYS=Math.ceil(shown/30*10);
-    document.getElementById('cnt').textContent=days.length?`これまで ${days.length}日分`:'';
-    document.getElementById('list').innerHTML=days.slice(0,DAYS).map(d=>{const x=md(d.date);return `<li class="dayg"><details><summary><span class="dd">${x.m}/${x.d}<small>${x.w}</small></span><span class="dc">${d.items.map(i=>`<i data-dept="${esc(i.dept)}" class="${i.kind==='c'?'cs':''}">${i.kind==='c'?'症例':esc(i.deptName)}</i>`).join('')}</span></summary><ul class="list">${d.items.map(row).join('')}</ul></details></li>`}).join('')||'<li class="none">これまでの講義は、まだありません。</li>';
-    document.getElementById('more').hidden=days.length<=DAYS;return;
+    const by={};pool.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
+    const dates=Object.keys(by).sort();
+    if(!dates.length){document.getElementById('cnt').textContent='';document.getElementById('list').innerHTML='<li class="none">まだありません。</li>';document.getElementById('more').hidden=true;return}
+    const last=dates[dates.length-1],first=dates[0];
+    if(!calM)calM=last.slice(0,7);
+    if(!calSel||!by[calSel])calSel=null;
+    const [Y,M]=calM.split('-').map(Number),start=new Date(Date.UTC(Y,M-1,1)).getUTCDay(),nd=new Date(Date.UTC(Y,M,0)).getUTCDate();
+    const prev=new Date(Date.UTC(Y,M-2,1)).toISOString().slice(0,7),next=new Date(Date.UTC(Y,M,1)).toISOString().slice(0,7);
+    const td=jst();let cells='';
+    for(let i=0;i<start;i++)cells+='<span class="cd emp"></span>';
+    for(let d=1;d<=nd;d++){const ds=`${calM}-${String(d).padStart(2,'0')}`,it=by[ds];
+      cells+=it?`<button type="button" class="cd has${ds===calSel?' sel':''}${ds===td?' tdy':''}" data-d="${ds}"><b>${d}</b><span class="dots">${it.map(x=>`<i class="${x.kind==='c'?'cs':''}" data-dept="${esc(x.dept)}"></i>`).join('')}</span></button>`:`<span class="cd${ds===td?' tdy':''}"><b>${d}</b></span>`}
+    calEl.innerHTML=`<div class="cm"><button type="button" class="nav" data-m="${prev}" ${prev<first.slice(0,7)?'disabled':''} aria-label="前の月">‹</button><b>${Y}年${M}月</b><button type="button" class="nav" data-m="${next}" ${next>last.slice(0,7)?'disabled':''} aria-label="次の月">›</button></div><div class="cw">${[...W].map((w,i)=>`<span class="${i===0?'su':i===6?'sa':''}">${w}</span>`).join('')}</div><div class="cg">${cells}</div>`;
+    calEl.hidden=false;
+    const it=calSel?by[calSel]:null;
+    if(it){const x=md(calSel);document.getElementById('cnt').textContent=`${x.m}月${x.d}日（${x.w}）`;document.getElementById('list').innerHTML=it.map(row).join('');document.getElementById('list').classList.add('day')}
+    else{document.getElementById('cnt').textContent='日付を選ぶと、その日の講義が出ます。';document.getElementById('list').innerHTML=''}
+    document.getElementById('more').hidden=true;return;
   }
   document.getElementById('cnt').textContent=terms.length?`「${q.trim()}」${pool.length}件`:`${pool.length}件`;
   document.getElementById('list').innerHTML=pool.slice(0,shown).map(row).join('')||'<li class="none">見つかりませんでした。</li>';
@@ -179,6 +198,7 @@ let tm;qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{q=qi
 qx.onclick=()=>{qi.value='';q='';qx.hidden=true;list();qi.focus()};
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;shown=30;try{sessionStorage.setItem('kogi-tab',cur)}catch(err){}list()});
 document.getElementById('more').addEventListener('click',()=>{shown+=30;list()});
+document.getElementById('cal').addEventListener('click',e=>{const n=e.target.closest('.nav');if(n&&!n.disabled){calM=n.dataset.m;calSel=null;list();return}const c=e.target.closest('.cd.has');if(c){calSel=calSel===c.dataset.d?null:c.dataset.d;list()}});
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.json()).then(d=>d.items||[]).catch(()=>[]);
 Promise.all([get('data/index.json'),get('shorei/data/index.json')]).then(([a,b])=>{
   L=a.sort((x,y)=>y.date.localeCompare(x.date)||(ORDER[x.dept]??9)-(ORDER[y.dept]??9));
