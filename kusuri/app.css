@@ -167,3 +167,31 @@ main{padding-top:4px;outline:none}
 .foot{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin:0 4px 20px}
 @media (min-width:760px){body{font-size:17px}}
 @media (prefers-color-scheme:dark){.ico,.dhead .cls,.grp,.sect li b,.sect.dose h2{color:color-mix(in srgb,var(--c) 55%,#fff)}}
+
+/* 抗菌薬の効く菌 */
+.tool.wide{grid-column:1/-1;min-height:62px}
+.s2{--m:#0f7a3d;--mb:light-dark(#d6f2e1,#143524)}.s1{--m:#3f8f5c;--mb:light-dark(#eaf7ef,#1a2b21)}.s3{--m:#a15c00;--mb:light-dark(#fff1d6,#33270f)}.s0{--m:light-dark(#8a8f8d,#7d8582);--mb:light-dark(#f1f1ee,#202424)}
+@media (prefers-color-scheme:dark){.s2{--m:#6fe0a0}.s1{--m:#9fd8b4}.s3{--m:#ffc266}}
+.spchips{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:4px 0 0;padding:0}
+.spchips li{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:3px 10px 3px 6px;border-radius:999px;background:var(--mb);color:var(--m)}
+.spchips li b{font-size:14px}
+.spchips li.s0{font-weight:500;opacity:.8}
+.spmore{margin:10px 0 0!important;font-size:14px;font-weight:700}
+.splegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 4px;font-size:12.5px;color:var(--mut)}
+.splegend span{display:inline-flex;align-items:center;gap:4px}
+.splegend b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--mb);color:var(--m)}
+.spwrap{overflow-x:auto;margin:6px -14px 0;padding:0 14px 6px;-webkit-overflow-scrolling:touch}
+table.sp{border-collapse:separate;border-spacing:0;font-size:14px;min-width:100%}
+table.sp th,table.sp td{padding:0}
+table.sp thead th{position:sticky;top:0;background:var(--bg);font-size:11.5px;font-weight:700;color:var(--mut);vertical-align:bottom;padding:4px 2px 6px}
+table.sp thead th span{display:block;writing-mode:vertical-rl;text-orientation:upright;margin:0 auto;max-height:8.5em;letter-spacing:-.02em}
+table.sp thead th:first-child{writing-mode:horizontal-tb;text-align:left;padding-left:8px}
+table.sp thead th.on{color:var(--ink)}
+table.sp tbody th{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;padding:7px 10px;min-width:9.5em;max-width:11em;border-bottom:1px solid var(--line);font-weight:700;line-height:1.3}
+table.sp tbody th a{color:var(--ink);text-decoration:none;font-size:13.5px}
+table.sp tbody th small{display:block;font-weight:500;font-size:10.5px;color:var(--mut)}
+table.sp td{text-align:center;min-width:30px;height:44px;font-weight:900;color:var(--m);background:var(--mb);border-bottom:1px solid var(--card);border-left:1px solid var(--card)}
+table.sp td.on{outline:2px solid var(--ink);outline-offset:-2px}
+table.sp td.s0{font-weight:500}
+.sect .spchips li b{display:inline;color:inherit;font-size:14px}
+.sect .spchips li{padding:3px 10px 3px 7px}
