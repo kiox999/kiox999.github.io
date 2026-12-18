@@ -36,9 +36,9 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .tt li{border-bottom:1px solid var(--line)}
 .tt a,.tt .wait{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:16px 6px;color:var(--ink);text-decoration:none;border-radius:12px;transition:background .15s}
 .tt a:hover{background:var(--tint)}
-.per{display:grid;justify-items:center;gap:6px;align-self:start;padding-top:2px}
+.per{display:flex;align-items:baseline;justify-content:center;gap:1px;align-self:start;padding-top:2px;white-space:nowrap}
 .per b{font:900 26px/1 "KashioreGothic",sans-serif;color:var(--acc)}
-.per small{font-size:11px;font-weight:700;color:var(--mut)}
+.per small{font-size:13px;font-weight:700;color:var(--mut)}
 .tt .kchip{font-size:12px;padding:1px 10px}
 .tt h3{font-size:clamp(18px,2.4vw,21px);line-height:1.4;margin:6px 0 4px}
 .tt p{margin:0;font-size:15px;color:var(--mut);line-height:1.6}
@@ -87,7 +87,7 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .cw,.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cw span{text-align:center;font-size:12px;font-weight:700;color:var(--mut);padding:2px 0}
 .cw .su{color:#d4381b}.cw .sa{color:#2f6fdd}
-.cd{display:grid;align-content:start;justify-items:center;gap:4px;min-height:54px;padding:6px 2px;border-radius:12px;border:0;background:transparent;color:var(--mut);font:inherit}
+.cd{display:grid;place-items:center;min-height:46px;padding:4px 2px;border-radius:12px;border:0;background:transparent;color:var(--mut);font:inherit}
 .cd b{font:700 15px "Zen Maru Gothic",sans-serif;font-variant-numeric:tabular-nums}
 .cd.has{background:var(--panel);color:var(--ink);cursor:pointer}
 .cd.has:hover{background:var(--tint)}
@@ -183,12 +183,12 @@ function list(){
     const td=jst();let cells='';
     for(let i=0;i<start;i++)cells+='<span class="cd emp"></span>';
     for(let d=1;d<=nd;d++){const ds=`${calM}-${String(d).padStart(2,'0')}`,it=by[ds];
-      cells+=it?`<button type="button" class="cd has${ds===calSel?' sel':''}${ds===td?' tdy':''}" data-d="${ds}"><b>${d}</b><span class="dots">${it.map(x=>`<i class="${x.kind==='c'?'cs':''}" data-dept="${esc(x.dept)}"></i>`).join('')}</span></button>`:`<span class="cd${ds===td?' tdy':''}"><b>${d}</b></span>`}
+      cells+=it?`<button type="button" class="cd has${ds===calSel?' sel':''}${ds===td?' tdy':''}" data-d="${ds}"><b>${d}</b></button>`:`<span class="cd${ds===td?' tdy':''}"><b>${d}</b></span>`}
     calEl.innerHTML=`<div class="cm"><button type="button" class="nav" data-m="${prev}" ${prev<first.slice(0,7)?'disabled':''} aria-label="前の月">‹</button><b>${Y}年${M}月</b><button type="button" class="nav" data-m="${next}" ${next>last.slice(0,7)?'disabled':''} aria-label="次の月">›</button></div><div class="cw">${[...W].map((w,i)=>`<span class="${i===0?'su':i===6?'sa':''}">${w}</span>`).join('')}</div><div class="cg">${cells}</div>`;
     calEl.hidden=false;
     const it=calSel?by[calSel]:null;
     if(it){const x=md(calSel);document.getElementById('cnt').textContent=`${x.m}月${x.d}日（${x.w}）`;document.getElementById('list').innerHTML=it.map(row).join('');document.getElementById('list').classList.add('day')}
-    else{document.getElementById('cnt').textContent='日付を選ぶと、その日の講義が出ます。';document.getElementById('list').innerHTML=''}
+    else{document.getElementById('cnt').textContent='';document.getElementById('list').innerHTML=''}
     document.getElementById('more').hidden=true;return;
   }
   document.getElementById('cnt').textContent=terms.length?`「${q.trim()}」${pool.length}件`:`${pool.length}件`;
