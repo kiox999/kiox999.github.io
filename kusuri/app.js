@@ -88,9 +88,9 @@
     return 'あ';
   }
   function prep(d) {
-    d._n = norm(d.n); d._b = d.b.map(norm); d._ab = (d.ab || []).map(norm); d._e = norm(d.e); d._c = norm(d.c);
+    d._n = norm(d.n); d._y = d.y ? norm(d.y) : ''; d._b = d.b.map(norm); d._ab = (d.ab || []).map(norm); d._e = norm(d.e); d._c = norm(d.c);
     d._cat = CATBY[d.cat] ? norm(CATBY[d.cat].name) : '';
-    d._row = kanaRow(d.n);
+    d._row = kanaRow(d.y || d.n);
   }
   function search(str) {
     var t = norm(str); if (!t) return [];
@@ -98,7 +98,7 @@
     DB.drugs.forEach(function (d) {
       var s = 0, hit = -1;
       if (d._ab.indexOf(t) >= 0) s = 95;
-      else if (d._n.indexOf(t) === 0) s = 100;
+      else if (d._n.indexOf(t) === 0 || (d._y && d._y.indexOf(t) === 0)) s = 100;
       else if ((hit = d._b.findIndex(function (b) { return b.indexOf(t) === 0; })) >= 0) s = 90;
       else if (d._e.indexOf(t) === 0) s = 85;
       else if (t.length >= 2 && d._ab.some(function (a) { return a.indexOf(t) === 0; })) s = 80;
@@ -119,10 +119,11 @@
     var sub;
     if (bi != null && bi >= 0) sub = hl(d.b[bi], t) + (d.b.length > 1 ? '・' + esc(d.b.filter(function (_, i) { return i !== bi; }).join('・')) : '');
     else sub = esc(d.b.length ? d.b.join('・') : d.c);
-    return '<li><a class="row" href="#/d/' + esc(d.id) + '">' + ico(d.cat) + '<span class="t"><b>' + (t ? hl(d.n, t) : esc(d.n)) + '</b><small>' + sub + '</small></span>' + (tags ? '<span class="tag">' + tags + '</span>' : '') + '</a></li>';
+    return '<li><a class="row" href="#/d/' + esc(d.id) + '">' + ico(d.cat) + '<span class="t"><b>' + rb(d, t ? hl(d.n, t) : esc(d.n)) + '</b><small>' + sub + '</small></span>' + (tags ? '<span class="tag">' + tags + '</span>' : '') + '</a></li>';
   }
   function list(arr) { return arr.length ? '<ul class="list">' + arr.map(function (d) { return row(d); }).join('') + '</ul>' : '<p class="empty">見つかりませんでした</p>'; }
-  function byKana(a, b) { return a._n.localeCompare(b._n, 'ja'); }
+  function byKana(a, b) { return (a._y || a._n).localeCompare(b._y || b._n, 'ja'); }
+  function rb(d, inner) { return d.y ? '<ruby>' + inner + '<rt>' + esc(d.y) + '</rt></ruby>' : inner; }
   function count(cat) { return DB.drugs.filter(function (d) { return d.cat === cat; }).length; }
 
   /* 小児量の計算 */
@@ -245,7 +246,7 @@
   function sibRow(o, lab) {
     var cl = o.c === lab ? '' : (o.c.indexOf(lab) === 0 ? o.c.slice(lab.length).replace(/^（(.*)）$/, '$1') : o.c);
     var sub = cl + (o.b.length ? (cl ? '・' : '') + o.b.join('・') : '');
-    return '<li><a class="row" href="#/d/' + esc(o.id) + '">' + ico(o.cat) + '<span class="t"><b>' + esc(o.n) + '</b><small>' + esc(sub) + '</small></span></a></li>';
+    return '<li><a class="row" href="#/d/' + esc(o.id) + '">' + ico(o.cat) + '<span class="t"><b>' + rb(o, esc(o.n)) + '</b><small>' + esc(sub) + '</small></span></a></li>';
   }
   /* 抗菌薬スペクトル */
   var MARK = { '◎': ['s2', 'よく効く'], '○': ['s1', '効く'], '△': ['s3', '株による・耐性あり'], '×': ['s0', '効かない'] };
@@ -289,7 +290,7 @@
       g[1].forEach(function (sy) {
         h += '<section class="kpcard"><h3>' + esc(sy[0]) + '</h3><ul>' + sy[1].map(function (x) {
           var d = byName(x[0]);
-          return '<li><a href="' + (d ? '#/d/' + esc(d.id) : '#/kampo') + '"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></a></li>';
+          return '<li><a href="' + (d ? '#/d/' + esc(d.id) : '#/kampo') + '"><b>' + (d ? rb(d, esc(x[0])) : esc(x[0])) + '</b><span>' + esc(x[1]) + '</span></a></li>';
         }).join('') + '</ul></section>';
       });
       h += '</div>';
@@ -314,7 +315,7 @@
     var h = '<div class="dpage" style="' + cvar(d.cat) + '"><div class="dhead">' + ico(d.cat, 'lg') + '<a class="cls" href="#/c/' + esc(d.cat) + '">' + esc(d.c) + '</a>' +
       '<div class="dacts"><button class="btn ic" id="fav" type="button" aria-pressed="' + faved + '" aria-label="お気に入り">' + STAR + '</button>' +
       '<a class="btn ic" href="https://www.kegg.jp/medicus-bin/search_drug?display=med&search_keyword=' + encodeURIComponent(kw) + '" target="_blank" rel="noopener" aria-label="添付文書をさがす"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>添付文書</a></div>' +
-      '<h1>' + esc(d.n) + '</h1><div class="en">' + esc(d.e) + (d.ab ? '<span class="ab">' + d.ab.map(esc).join('・') + '</span>' : '') + '</div></div>' +
+      '<h1>' + rb(d, esc(d.n)) + '</h1><div class="en">' + esc(d.e) + (d.ab ? '<span class="ab">' + d.ab.map(esc).join('・') + '</span>' : '') + '</div></div>' +
       (d.b.length ? '<ul class="brands">' + d.b.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
       (d.m ? '<p class="lead tint">' + esc(d.m) + '</p>' : '') +
       (d.hi ? '<p class="hiwarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>ハイリスク薬。投与前にダブルチェックを</p>' : '') +
