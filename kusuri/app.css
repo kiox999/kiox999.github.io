@@ -218,3 +218,18 @@ table.sp td.s0{font-weight:500}
 .spseg{display:inline-flex;margin:2px 0 8px;padding:3px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 var(--line)}
 .spseg a{min-height:34px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mut);text-decoration:none}
 .spseg a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.kpgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.kpcard{background:var(--card);border-radius:18px;padding:12px 6px 6px;box-shadow:0 1px 0 var(--line)}
+.kpcard h3{margin:0 10px 6px;font-size:16px;font-weight:900}
+.kpcard ul{list-style:none;margin:0;padding:0}
+.kpcard li a{display:block;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.kpcard li a:hover{background:var(--bg)}
+.kpcard li+li a{border-top:1px solid var(--line)}
+.kpcard b{display:block;font-size:15px;color:#4d7c0f}
+.kpcard span{display:block;font-size:13.5px;color:var(--mut);line-height:1.5;margin-top:1px}
+.kpuse{list-style:none;margin:0;padding:0}
+.kpuse li{padding:6px 0;line-height:1.55}
+.kpuse li+li{border-top:1px dashed var(--line)}
+.kpuse b{display:block;font-size:13px;color:var(--c)}
+@media (prefers-color-scheme:dark){.kpcard b{color:#a3d95b}}
+.kpnav a{width:auto!important;min-width:0!important;padding:0 14px!important;white-space:nowrap;flex:none;font-size:13.5px}
