@@ -60,8 +60,10 @@ def main():
             if not line.strip():
                 continue
             if line.startswith('# '):
-                cid, cname = [x.strip() for x in line[2:].split('|')]
-                cat = cid; cats.append({'id': cid, 'name': cname})
+                parts = [x.strip() for x in line[2:].split('|')]
+                cat = parts[0]
+                if not any(c['id'] == cat for c in cats):
+                    cats.append({'id': parts[0], 'name': parts[1], 'sub': parts[2] if len(parts) > 2 else ''})
                 continue
             if line.startswith('@ '):
                 f = [x.strip() for x in line[2:].split('|')]
