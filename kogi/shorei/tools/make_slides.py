@@ -96,6 +96,9 @@ def main(spec_path):
     kdate = re.search(r'class="kdate">(.*?)</span>', page).group(1)
     meta = re.search(r'class="kmeta">(.*?)</p>', page).group(1)
     dept = re.search(r'data-dept="(\w+)"', page).group(1)
+    lv = re.search(r'class="klevel">(.*?)</span>', page)
+    if lv:
+        meta = lv.group(1) + '　・　' + meta
     acc, tint = DEPT.get(dept, DEPT['other'])
 
     slides = [('', '<div class="title"><p class="chip">%s</p><p class="kicker">夕方の症例　%s</p><h1>%s</h1><p class="meta">%s</p><p class="brand">カシオレ工房　きょうの講義</p></div>'

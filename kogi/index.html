@@ -171,7 +171,7 @@ function today(){
   }).join('');
   const c=C[0],tt=document.getElementById('tt');
   if(c&&(c.date===latest||!live)){const r=done[c.date];
-    tt.insertAdjacentHTML('beforeend',`<li class="ev"><a href="shorei/${esc(c.url)}"><div class="per"><b>6</b><small>限</small></div><div><span class="tag">夕方の症例・${esc(c.area)}</span><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div><div class="go"><b>${r?'✓ '+esc(r):'解く →'}</b><span>設問${esc(c.qs)}つ</span></div></a></li>`)}
+    tt.insertAdjacentHTML('beforeend',`<li class="ev"><a href="shorei/${esc(c.url)}"><div class="per"><b>6</b><small>限</small></div><div><span class="tag">夕方の症例・${esc(c.area)}・${esc(c.level||'研修医')}向け</span><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div><div class="go"><b>${r?'✓ '+esc(r):'解く →'}</b><span>設問${esc(c.qs)}つ</span></div></a></li>`)}
   else if(live)tt.insertAdjacentHTML('beforeend',`<li><div class="wait"><div class="per"><b>6</b><small>限</small></div><div><span class="kchip" style="background:#1d2130">症例</span><h3>夕方に公開</h3></div></div></li>`);
 }
 function all(){return [...L.map(it=>({...it,kind:'l',href:it.url})),...C.map(it=>({...it,kind:'c',dept:it.dept,deptName:it.area,href:'shorei/'+it.url}))]}

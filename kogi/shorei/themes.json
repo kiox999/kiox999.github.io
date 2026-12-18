@@ -1,6 +1,10 @@
 {
  "start": "2026-12-17",
- "rule": "N = 日本時間の今日 - start の日数。cases[N % len] が今日の題材。",
+ "rule": "N = 日本時間の今日 - start の日数。cases[N % len] が今日の題材、levels[N % 2] が今日の難易度。cases の数は奇数に保つ（周回ごとに同じ題材の難易度が入れ替わる）。題材を足すときは cases の最後に足す。",
+ "levels": [
+  "専攻医",
+  "研修医"
+ ],
  "cases": [
   {
    "area": "救急",
@@ -361,6 +365,261 @@
    "area": "外科救急",
    "dept": "geka",
    "theme": "外傷性気胸・血胸"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "心房細動の急性期（レートコントロールと抗凝固）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "wide QRS 頻拍"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "QT 延長と torsades de pointes"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "感染性心内膜炎"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "急性心筋炎"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "脳出血（降圧と抗凝固薬の中和）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "一過性脳虚血発作（TIA）の帰宅判断"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "急な脱力（Guillain-Barré 症候群・重症筋無力症）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "腰痛の red flag（硬膜外膿瘍・馬尾症候群）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "急な視力低下（網膜中心動脈閉塞）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "鼻出血（抗凝固薬内服中）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "血管性浮腫（ACE 阻害薬）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "発熱性好中球減少症"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "高カルシウム血症"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "高浸透圧高血糖状態"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "アセトアミノフェン中毒"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "悪性症候群とセロトニン症候群"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "β遮断薬・Ca 拮抗薬中毒"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "透析患者の急変"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "尿閉と肉眼的血尿"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "溺水"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "電撃傷"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "マムシ咬傷・ハチ刺傷"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "成人の窒息・気道異物"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "骨盤骨折"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "腹部外傷と FAST"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "小児の頭部外傷"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "コンパートメント症候群"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "開放骨折"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "肩関節脱臼"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "顔面外傷"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "細気管支炎"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "川崎病"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "小児の尿路感染症"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "小児の跛行（化膿性股関節炎）"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "虐待を見逃さない（乳幼児の外傷）"
+  },
+  {
+   "area": "小児救急",
+   "dept": "shoni",
+   "theme": "新生児の哺乳不良・活気低下"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "妊娠高血圧症候群と子癇"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "常位胎盤早期剥離"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "卵巣捻転・骨盤内炎症性疾患"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "消化管穿孔"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "術後の縫合不全"
+  },
+  {
+   "area": "外科救急",
+   "dept": "geka",
+   "theme": "肛門周囲膿瘍"
+  },
+  {
+   "area": "病棟急変",
+   "dept": "naika",
+   "theme": "入院中の意識障害"
+  },
+  {
+   "area": "病棟急変",
+   "dept": "naika",
+   "theme": "術後の頻脈"
+  },
+  {
+   "area": "病棟急変",
+   "dept": "naika",
+   "theme": "抗凝固療法中の出血"
+  },
+  {
+   "area": "病棟急変",
+   "dept": "naika",
+   "theme": "入院中の胸痛"
+  },
+  {
+   "area": "病棟急変",
+   "dept": "naika",
+   "theme": "急変時の DNAR と家族への説明"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "自殺企図後の評価"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "興奮・暴力への対応（鎮静）"
+  },
+  {
+   "area": "救急",
+   "dept": "kyukyu",
+   "theme": "高齢者の「なんとなく元気がない」"
   }
  ]
 }

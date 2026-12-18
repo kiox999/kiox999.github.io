@@ -1,5 +1,6 @@
 /* 夕方の症例：症例ページと一覧の見た目（kogi.css の上に重ねる） */
 :root{--ok:#1f9a55;--ng:#d4381b}
+.klevel{display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:var(--acc);border:1.5px solid var(--acc);border-radius:999px;padding:0 10px;margin-inline-start:8px;vertical-align:1px}
 .vit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px;margin:12px 0}
 .vit div{padding:8px 12px;border-radius:12px;background:var(--panel);line-height:1.35}
 .vit small{display:block;font-size:12px;color:var(--mut);font-weight:700}
