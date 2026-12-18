@@ -252,7 +252,7 @@
   }
   /* 抗菌薬スペクトル */
   var MARK = { '◎': ['s2', 'よく効く'], '○': ['s1', '効く'], '△': ['s3', '株による・耐性あり'], '×': ['s0', '効かない'] };
-  function spRow(d) { return SP ? SPBY[d.n.replace('（注射）', '').replace('（内服）', '')] : null; }
+  function spRow(d) { return SP ? (SPBY[d.n] || SPBY[d.n.replace('（注射）', '').replace('（内服）', '')]) : null; }
   function spChips(r) {
     var cols = r.f ? SP.fungi.cols : SP.cols;
     return '<ul class="spchips">' + cols.map(function (c, i) { var m = r[2][i]; return '<li class="' + MARK[m][0] + '"><b>' + m + '</b>' + esc(c[1]) + '</li>'; }).join('') + '</ul>';
