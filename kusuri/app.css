@@ -333,3 +333,21 @@ details.kpcard>ul{padding:0 6px 6px}
 .spwrap{padding-left:0}
 table.sp tbody th,table.sp thead th:first-child{padding-left:calc(var(--gut) + 6px)}
 table.sp tbody th{box-shadow:6px 0 8px -6px rgba(0,0,0,.18)}
+.spfs{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 8px;margin:4px 0 8px}
+.spfs>span{font-size:12px;font-weight:700;color:var(--mut)}
+.spf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.spf::-webkit-scrollbar{display:none}
+.spf button{flex:none;min-height:34px;padding:0 12px;border-radius:999px;border:0;background:var(--card);box-shadow:0 1px 0 var(--line);font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.spf button[aria-pressed=true]{background:#2f6fd8;color:#fff}
+@media (max-width:600px){
+table.sp tbody th small{display:none}
+table.sp tbody th{min-width:7.2em;max-width:8.5em;padding-top:6px;padding-bottom:6px}
+table.sp tbody th a{font-size:13px}
+}
+@media (hover:hover) and (pointer:fine){.spf{flex-wrap:wrap}}
+table.sp .spab{display:none}
+@media (max-width:600px){
+table.sp .spab{display:block;font-size:14px;font-weight:900;letter-spacing:.02em}
+table.sp .spn.has{display:block;font-size:10px;font-weight:500;color:var(--mut);line-height:1.3}
+table.sp tbody th{min-width:6.6em;max-width:7.6em}
+}

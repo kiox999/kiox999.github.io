@@ -257,25 +257,46 @@
     var cols = r.f ? SP.fungi.cols : SP.cols;
     return '<ul class="spchips">' + cols.map(function (c, i) { var m = r[2][i]; return '<li class="' + MARK[m][0] + '"><b>' + m + '</b>' + esc(c[1]) + '</li>'; }).join('') + '</ul>';
   }
-  var spSel = '';
+  var spSel = '', spCG = 'all', spRG = 'all';
+  var SPCG = [['all', 'すべて'], ['gp', '陽性菌', 'strep pneumo prsp mssa mrsa efc vre'], ['gn', '陰性菌', 'ecoli esbl ampc cre pae acine steno hflu blnar mcat'], ['res', '耐性菌', 'prsp mrsa vre esbl ampc cre acine steno blnar'], ['etc', '嫌気・その他', 'oral bfrag cdi atyp']];
+  var SPRG = [['all', 'すべて'], ['pc', 'ペニシリン'], ['ceph', 'セフェム'], ['carb', 'カルバペネム'], ['mrsa', '抗MRSA'], ['fq', 'キノロン'], ['etc', 'その他']];
+  function rowGroup(r) {
+    var c = r[1];
+    if (/カルバペネム/.test(c)) return 'carb';
+    if (/セフェム|セファマイシン|モノバクタム/.test(c)) return 'ceph';
+    if (/ペニシリン/.test(c) || (/βラクタマーゼ阻害薬配合/.test(c) && !/セフ/.test(r[0]))) return 'pc';
+    if (/グリコペプチド|リポペプチド|オキサゾリジノン/.test(c) && !/内服/.test(r[0])) return 'mrsa';
+    if (/キノロン/.test(c)) return 'fq';
+    return 'etc';
+  }
   function spectrum(fg) {
     var S = fg ? (SP && SP.fungi) : SP;
     setTab('cats');
     if (!S) { view.innerHTML = '<p class="empty">読みこみ中…</p>'; return; }
+    var cg = fg ? null : SPCG.find(function (g) { return g[0] === spCG; });
+    var vis = S.cols.map(function (c, i) { return i; }).filter(function (i) { return !cg || !cg[2] || cg[2].split(' ').indexOf(S.cols[i][0]) >= 0; });
     var idx = S.cols.findIndex(function (c) { return c[0] === spSel; });
-    var rows = S.rows.slice();
+    if (vis.indexOf(idx) < 0) idx = -1;
+    var rows = S.rows.filter(function (r) { return fg || spRG === 'all' || rowGroup(r) === spRG; });
     if (idx >= 0) { var ord = '◎○△×'; rows.sort(function (a, b) { return ord.indexOf(a[2][idx]) - ord.indexOf(b[2][idx]); }); }
     var link = function (name) { var x = DB.drugs.find(function (o) { return o.n === name; }) || DB.drugs.find(function (o) { return o.n === name + '（注射）'; }); return x ? '#/d/' + x.id : null; };
+    var seg = function (list, cur, key) { return '<div class="spf" data-k="' + key + '">' + list.map(function (g) { return '<button type="button" data-v="' + g[0] + '" aria-pressed="' + (g[0] === cur) + '">' + esc(g[1]) + '</button>'; }).join('') + '</div>'; };
     var h = '<div class="pagehead" style="--c:#2f6fd8">' + ico(fg ? 'antiinf' : 'abxiv', 'lg') + '<div><h1>' + (fg ? '抗真菌薬のスペクトル' : '抗菌薬のスペクトル') + '</h1><p>菌を選ぶと、効くものから並びます</p></div></div>' +
       segInf(fg ? 'afx' : 'abx') +
-      '<div class="fchips">' + S.cols.map(function (c) { return '<button type="button" data-o="' + c[0] + '" aria-pressed="' + (spSel === c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>' +
+      (fg ? '' : '<div class="spfs"><span>菌</span>' + seg(SPCG, spCG, 'c') + '<span>薬</span>' + seg(SPRG, spRG, 'r') + '</div>') +
+      '<div class="fchips">' + vis.map(function (i) { var c = S.cols[i]; return '<button type="button" data-o="' + c[0] + '" aria-pressed="' + (spSel === c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>' +
       '<div class="splegend">' + Object.keys(MARK).map(function (k) { return '<span class="' + MARK[k][0] + '"><b>' + k + '</b>' + MARK[k][1] + '</span>'; }).join('') + '</div>' +
-      '<div class="spwrap"><table class="sp"><thead><tr><th scope="col">薬</th>' + S.cols.map(function (c, i) { return '<th scope="col" class="' + (i === idx ? 'on' : '') + '" title="' + esc(c[2]) + '"><span>' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
-      rows.map(function (r) { var u = link(r[0]); return '<tr><th scope="row">' + (u ? '<a href="' + u + '">' + esc(r[0]) + '</a>' : esc(r[0])) + '<small>' + esc(r[1]) + '</small></th>' + r[2].split('').map(function (m, i) { return '<td class="' + MARK[m][0] + (i === idx ? ' on' : '') + '">' + m + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
+      '<div class="spwrap"><table class="sp"><thead><tr><th scope="col">薬</th>' + vis.map(function (i) { var c = S.cols[i]; return '<th scope="col" class="' + (i === idx ? 'on' : '') + '" title="' + esc(c[2]) + '"><span>' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) { var u = link(r[0]), dd = u ? BYID[u.slice(4)] : null, ab = dd && dd.ab ? dd.ab.filter(function (x) { return /^[A-Za-z0-9/\-]+$/.test(x); })[0] : '';
+        var nm = (ab ? '<b class="spab">' + esc(ab) + '</b>' : '') + '<span class="spn' + (ab ? ' has' : '') + '">' + esc(r[0]) + '</span>';
+        return '<tr><th scope="row">' + (u ? '<a href="' + u + '">' + nm + '</a>' : nm) + '<small>' + esc(r[1]) + '</small></th>' + vis.map(function (i) { var m = r[2][i]; return '<td class="' + MARK[m][0] + (i === idx ? ' on' : '') + '">' + m + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
       '<p class="note">' + esc(S.note) + '。◎は第一選択になりうるもの、△は耐性が多い・株によるもの。</p>';
     view.innerHTML = h;
     view.querySelectorAll('.fchips button').forEach(function (b) {
       b.addEventListener('click', function () { spSel = spSel === b.dataset.o ? '' : b.dataset.o; spectrum(fg); });
+    });
+    view.querySelectorAll('.spf button').forEach(function (b) {
+      b.addEventListener('click', function () { if (b.parentNode.dataset.k === 'c') spCG = b.dataset.v; else spRG = b.dataset.v; spectrum(fg); });
     });
   }
 
