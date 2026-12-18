@@ -20,6 +20,12 @@ for p in sorted(glob.glob(os.path.join(SRC, '*.txt'))):
         m = re.match(r'^(.*?)\s*分(\d)〜(\d)$', dose)
         if m:
             dose = m.group(1); how = f'1日{m.group(2)}〜{m.group(3)}回に分けて、' + how
+        m = re.match(r'^(.*?/kg/(?:回|日))\s+(1日\d+回)$', dose)
+        if m: dose = m.group(1); how = m.group(2) + '、' + how
+        m = re.match(r'^(.*?/kg)$', dose)
+        if m and DOSE_RE.match(dose + '/回'): dose = dose + '/回'
+        m = re.match(r'^(.*?)\s*分(\d)-(\d)$', dose)
+        if m: dose = m.group(1); how = f'1日{m.group(2)}〜{m.group(3)}回に分けて、' + how
         if not DOSE_RE.match(dose):
             fixed.append(f'{os.path.basename(p)}:{i+1} 削除 {l}'); continue
         dm = DOSE_RE.match(dose)
