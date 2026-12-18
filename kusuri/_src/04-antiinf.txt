@@ -100,7 +100,7 @@ pc 静注（小児） ; 5-20 mg/kg/回 ; 8時間ごと、1時間以上かけて
 pc 静注（新生児ヘルペス） ; 10-20 mg/kg/回 ; 8時間ごと、1時間以上かけて・10日間
 v 2026-12-18 | ゾビラックス点滴静注用250・顆粒40% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051720
 os FDA添付文書（内服） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266c8441-f178-61f8-e063-6394a90a89c3／／FDA添付文書（静注） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ae921e4e-b8ae-4a45-acc1-32e5e719812b／／CDC 性感染症治療ガイドライン（性器ヘルペス） | https://www.cdc.gov/std/treatment-guidelines/herpes.htm
-ab ACV
+ab ACV, アシクロ
 
 @ バラシクロビル | valaciclovir | バルトレックス | 抗ヘルペスウイルス薬
 f 錠500mg／顆粒50%
@@ -121,7 +121,7 @@ pc 水痘・帯状疱疹 ; 25 mg/kg/回 ; 1日3回 ; 上限 1000mg/回 ; 500mg/g
 pc 単純疱疹 ; 25 mg/kg/回 ; 10kg未満は1日3回、10kg以上は1日2回 ; 上限 500mg/回 ; 500mg/g 顆粒50%
 v 2026-12-18 | バルトレックス顆粒50% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048779
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e59f15d0-c32a-4848-bdd5-fc2542e561c0／／CDC 性感染症治療ガイドライン（性器ヘルペス） | https://www.cdc.gov/std/treatment-guidelines/herpes.htm
-ab VACV
+ab VACV, バラシクロ
 
 @ ファムシクロビル | famciclovir | ファムビル | 抗ヘルペスウイルス薬
 f 錠250mg
@@ -270,7 +270,7 @@ pc カンジダ症 ; 3 mg/kg/日 分1 ; 1日1回 ; 上限 400mg/日
 pc クリプトコックス症 ; 3-6 mg/kg/日 分1 ; 1日1回（重症は12mg/kgまで） ; 上限 400mg/日
 v 2026-12-18 | ジフルカンカプセル50mg・100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00001295
 os FDA添付文書（Diflucan） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204／／IDSA カンジダ症ガイドライン2016 | https://academic.oup.com/cid/article/62/4/e1/2462830／／IDSA クリプトコックス症ガイドライン2010 | https://academic.oup.com/cid/article/50/3/291/392099
-ab FLCZ
+ab FLCZ, フルコナ
 
 @ ボリコナゾール | voriconazole | ブイフェンド | アゾール系抗真菌薬
 f 錠50・200mg／静注200mg
@@ -293,7 +293,7 @@ pc 静注（2日目以降） ; 8 mg/kg/回 ; 1日2回 ;  ; 10mg/mL ブイフェ�
 pc 内服（注射の後） ; 9 mg/kg/回 ; 1日2回、食間 ; 上限 350mg/回
 v 2026-12-18 | ブイフェンド静注用・錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00050557
 os FDA添付文書（Vfend） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce3ef5cf-3087-4d92-9d94-9eb8287228db／／IDSA アスペルギルス症ガイドライン2016 | https://academic.oup.com/cid/article/63/4/e1/2595039／／IDSA カンジダ症ガイドライン2016 | https://academic.oup.com/cid/article/62/4/e1/2462830
-ab VRCZ
+ab VRCZ, ボリコナ
 
 @ イトラコナゾール | itraconazole | イトリゾール | アゾール系抗真菌薬
 f カプセル50mg／内用液1%（後発品のみ）
@@ -334,7 +334,7 @@ pc カンジダ症 ; 1 mg/kg/日 分1 ; 1日1回 1時間以上かけて（重症
 pc アスペルギルス症 ; 1-3 mg/kg/日 分1 ; 1日1回 1時間以上かけて（重症は6mg/kgまで） ; 上限 300mg/日
 v 2026-12-18 | ファンガード点滴用25mg・50mg・75mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051442
 os FDA添付文書（micafungin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a95f901e-0ac4-4ec0-9720-9c6a066cd06c／／IDSA カンジダ症ガイドライン2016 | https://academic.oup.com/cid/article/62/4/e1/2462830／／IDSA アスペルギルス症ガイドライン2016 | https://academic.oup.com/cid/article/63/4/e1/2595039
-ab MCFG
+ab MCFG, ミカファン
 
 @ カスポファンギン | caspofungin | カンサイダス | キャンディン系抗真菌薬
 f 点滴静注50・70mg

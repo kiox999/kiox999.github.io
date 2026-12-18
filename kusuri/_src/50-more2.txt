@@ -74,6 +74,7 @@ a 皮膚・粘膜の刺激、塩素ガス（酸と混ぜる）
 i 酸性洗剤（塩素ガス）
 m ノロウイルスの嘔吐物処理などに。酸と混ぜない
 v 2026-12-18 | 次亜塩1%液「ヨシダ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052511
+ab ジア
 
 @ ジフェンヒドラミン（外用） | diphenhydramine cream | レスタミンコーワクリーム | 抗ヒスタミン外用薬
 f クリーム1%

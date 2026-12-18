@@ -434,7 +434,7 @@ a 投与時反応（初回）、B型肝炎の再活性化、感染症、PML（�
 i 生ワクチン
 m 開始前にHBs抗原・HBc抗体を必ず確認。初回はゆっくり
 v 2026-12-18 | リツキサン点滴静注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067383
-ab RTX
+ab RTX, リツキシ
 
 @ トラスツズマブ | trastuzumab | ハーセプチン | 抗HER2抗体
 f 注射用60・150mg

@@ -249,7 +249,7 @@ a 偽アルドステロン症（低カリウム・高血圧）
 i 利尿薬・甘草含有漢方（低カリウム）
 m カリウムを定期的に
 v 2026-12-18 | 強力ネオミノファーゲンシー静注20mL | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00072063
-ab SNMC
+ab SNMC, 強ミノ
 
 @ 分岐鎖アミノ酸 | branched-chain amino acids | リーバクト, アミノレバンEN | 肝不全用アミノ酸製剤
 f 顆粒（リーバクト）／配合散（アミノレバンEN）／注（アミノレバン）

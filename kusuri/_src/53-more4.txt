@@ -55,6 +55,7 @@ m 小児の検査前の鎮静に
 # neuro | x | x
 pc 検査前・就寝前 ; 20-80 mg/kg/回 ; 1回 ; 上限 2000mg/回 ; 100mg/mL トリクロリールシロップ10%
 v 2026-12-18 | トリクロリールシロップ10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054087
+ab トリクロ
 
 @ テトラコサクチド | tetracosactide | コートロシンZ, コートロシン | 副腎皮質刺激ホルモン（持続性）
 f 筋注0.5mg
@@ -99,6 +100,7 @@ m 内視鏡前の咽頭麻酔に。麻酔後1時間は飲食しない
 
 # fluid | x | x
 v 2026-12-18 | キシロカインビスカス2% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051593
+ab ビスカス
 
 @ 低分子デキストラン | low molecular weight dextran | 低分子デキストランL | 代用血漿剤
 f 注500mL

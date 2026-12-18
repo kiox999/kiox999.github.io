@@ -316,6 +316,7 @@ a 頭痛、胃腸障害、腎障害
 i トリアムテレン（禁忌）、リチウム
 m 実際は痛風発作にもよく使う。インダシンは未熟児動脈管開存症用の静注薬で別物
 v 2026-12-18 | インテバン坐剤25/50 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00006660
+ab インドメ
 
 @ ロルノキシカム | lornoxicam | ロルカム | NSAIDs
 f 錠2・4mg

@@ -12,7 +12,7 @@ i アミノグリコシド・ループ利尿薬（腎・耳毒性）、パクリ
 m 高度催吐性。NK1拮抗薬・5-HT3拮抗薬・デキサメタゾン（＋オランザピン）で予防
 ! hi
 v 2026-12-18 | ランダ注10mg/20mL・50mg/100mL | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00072053
-ab CDDP
+ab CDDP, シスプラ
 
 @ カルボプラチン | carboplatin | パラプラチン | 白金製剤
 f 注50・150・450mg
@@ -40,7 +40,7 @@ i 他の抗がん剤・放射線（骨髄抑制）
 m 冷たい物に触れる・飲むと手足やのどがしびれる。生食で溶かさない（5%ブドウ糖）
 ! hi
 v 2026-12-18 | エルプラット点滴静注液50・100・200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061271
-ab L-OHP
+ab L-OHP, オキサリ
 
 @ フルオロウラシル | fluorouracil | 5-FU | 代謝拮抗薬（ピリミジン）
 f 注250・1000mg
@@ -179,7 +179,7 @@ i ジスルフィラム・シアナミド・プロカルバジン（アルコー
 m 専用のフィルター付きラインで
 ! hi
 v 2026-12-18 | タキソール注射液30mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051602
-ab PTX
+ab PTX, パクリ
 
 @ パクリタキセル（アルブミン懸濁型） | nab-paclitaxel | アブラキサン | タキサン系
 f 注100mg
@@ -210,7 +210,7 @@ i CYP3A4阻害薬
 m 浮腫予防にデキサメタゾン。発熱時はすぐ連絡を
 ! hi
 v 2026-12-18 | タキソテール点滴静注用80mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057463
-ab DTX, DOC
+ab DTX, DOC, ドセ
 
 @ エリブリン | eribulin | ハラヴェン | 微小管阻害薬
 f 注1mg
@@ -239,7 +239,7 @@ m 髄注は絶対にしない（致死的）。ラベルと経路を二重確認
 ! hi
 pc 白血病・小児腫瘍 ; 0.05-0.1 mg/kg/回 ; 週1回静注 ; 上限 2mg/回
 v 2026-12-18 | オンコビン注射用1mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047968
-ab VCR
+ab VCR, ビンクリ
 
 @ ビノレルビン | vinorelbine | ナベルビン, ロゼウス | ビンカアルカロイド
 f 注10・40mg
@@ -320,7 +320,7 @@ i トラスツズマブ（心毒性増強）
 m 心エコーで心機能をみる。漏出はデクスラゾキサン
 ! hi
 v 2026-12-18 | アドリアシン注用10 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059024
-ab DXR, ADM
+ab DXR, ADM, ドキソ
 
 @ エピルビシン | epirubicin | ファルモルビシン | アントラサイクリン系
 f 注10・50mg

@@ -17,7 +17,7 @@ i ワルファリン、アロプリノール（皮疹）
 m 溶連菌咽頭炎は10日間。経口ペニシリンの基本薬
 v 2026-12-18 | サワシリン・ワイドシリン細粒20% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059434
 os FDA添付文書（アモキシシリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230
-ab AMPC
+ab AMPC, アモキシ
 
 @ アモキシシリン・クラブラン酸 | amoxicillin/clavulanate | オーグメンチン, クラバモックス | βラクタマーゼ阻害薬配合ペニシリン
 f オーグメンチン配合錠250RS（AMPC 250mg＋CVA 125mg）／クラバモックス小児用配合ドライシロップ（AMPC:CVA＝14:1、1.01g中AMPC 600mg）
@@ -163,7 +163,7 @@ i QT延長薬、ワルファリン
 m 3日間で1週間ほど効く。マイコプラズマ・クラミジア・百日咳に
 v 2026-12-18 | ジスロマック錠250mg・細粒小児用10%・錠600mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00046011
 os FDA添付文書（Zithromax） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45／／CDC 性感染症治療ガイドライン（クラミジア） | https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm
-ab AZM
+ab AZM, アジスロ
 
 @ エリスロマイシン | erythromycin | エリスロシン | マクロライド系
 f 錠100・200mg／ドライシロップ10%・W20%
@@ -196,7 +196,7 @@ i カルシウム・マグネシウム・鉄・制酸剤（吸収低下、2〜3�
 m リケッチア・マイコプラズマ・クラミジア・梅毒（ペニシリン過敏）に
 v 2026-12-18 | ビブラマイシン錠50mg・100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054327
 os FDA添付文書（ドキシサイクリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a569ba80-ffea-40b2-9fbe-a42810b1fccb／／CDC 性感染症治療ガイドライン（クラミジア） | https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm／／CDC ロッキー山紅斑熱（臨床） | https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/clinical-care/index.html
-ab DOXY
+ab DOXY, ドキシ
 
 @ ミノサイクリン | minocycline | ミノマイシン | テトラサイクリン系
 f 錠50mg／カプセル50・100mg／顆粒2%
@@ -211,7 +211,7 @@ m めまいが出やすい。ざ瘡やリケッチアに
 pc 小児（顆粒） ; 2-4 mg/kg/日 分2 ; 12時間ごと（24時間ごとも可） ;  ; 20mg/g ミノマイシン顆粒2%
 v 2026-12-18 | ミノマイシン錠50mg・カプセル・顆粒2% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067451
 os FDA添付文書（ミノサイクリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a5fc4d50-50b2-46e0-b722-4c6b2ec47d06
-ab MINO
+ab MINO, ミノマイ
 
 @ レボフロキサシン | levofloxacin | クラビット | ニューキノロン系
 f 錠250・500mg／細粒10%／注500mg
@@ -230,7 +230,7 @@ i 制酸剤・鉄・カルシウム・マグネシウム（吸収低下、2時�
 m 肺炎球菌にも効くレスピラトリーキノロン。結核を見落とさない（培養前の安易な使用はしない）
 v 2026-12-18 | クラビット錠250mg・500mg・細粒10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056893
 os FDA添付文書（レボフロキサシン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5c6c117c-9d91-48f4-9aaa-ee70b99218c2
-ab LVFX
+ab LVFX, レボフロ
 
 @ シプロフロキサシン | ciprofloxacin | シプロキサン | ニューキノロン系
 f 錠100・200mg
@@ -247,7 +247,7 @@ i チザニジン（禁忌）、テオフィリン（濃度上昇）、制酸剤
 m 緑膿菌に使える経口薬。肺炎球菌には弱い
 v 2026-12-18 | シプロキサン錠100mg・200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049279
 os FDA添付文書（シプロフロキサシン錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68
-ab CPFX
+ab CPFX, シプロ
 
 @ モキシフロキサシン | moxifloxacin | アベロックス | ニューキノロン系
 f 錠400mg
@@ -320,7 +320,7 @@ i アルコール（ジスルフィラム様作用、終了後3日も控える�
 m 嫌気性菌・CDI・原虫に。飲酒をやめるよう必ず伝える
 v 2026-12-18 | フラジール内服錠250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054871
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26aaf15d-33b6-5aa1-e063-6394a90aab58／／CDC 性感染症治療ガイドライン（トリコモナス） | https://www.cdc.gov/std/treatment-guidelines/trichomoniasis.htm／／CDC 性感染症治療ガイドライン（細菌性腟症） | https://www.cdc.gov/std/treatment-guidelines/bv.htm／／IDSA/SHEA CDIガイドライン2017 | https://academic.oup.com/cid/article/66/7/e1/4855916
-ab MNZ
+ab MNZ, メトロ
 
 @ クリンダマイシン | clindamycin | ダラシン | リンコマイシン系
 f カプセル75・150mg
@@ -337,7 +337,7 @@ i エリスロマイシン（併用禁忌・効果が出ない）、筋弛緩薬
 m 皮膚軟部組織感染・歯性感染・βラクタム過敏時の代わりに
 v 2026-12-18 | ダラシンカプセル75mg・150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054323
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26b91118-5250-8fc5-e063-6394a90a99bd／／CDC 性感染症治療ガイドライン（細菌性腟症） | https://www.cdc.gov/std/treatment-guidelines/bv.htm
-ab CLDM
+ab CLDM, クリンダ
 
 @ ホスホマイシン | fosfomycin | ホスミシン | ホスホマイシン系
 f 錠250・500mg／ドライシロップ200・400（200・400mg/g）
@@ -400,7 +400,7 @@ m 全身感染には効かない（吸収されない）。散を水に溶かし
 v 2026-12-18 | 塩酸バンコマイシン散0.5g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069570
 pc CDI（ガイドライン） ; 10 mg/kg/回 ; 1日4回 ; 上限 125mg/回
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=127d95d1-8070-41ac-8343-3168b0cf1312／／IDSA/SHEA CDIガイドライン2021 | https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/／／IDSA/SHEA CDIガイドライン2017 | https://academic.oup.com/cid/article/66/7/e1/4855916
-ab VCM
+ab VCM, バンコ
 
 @ フィダキソマイシン | fidaxomicin | ダフクリア | マクロライド系（CDI用）
 f 錠200mg

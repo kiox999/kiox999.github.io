@@ -41,7 +41,7 @@ m 胆道感染で使われる。出血傾向に注意
 pc 通常 ; 40-80 mg/kg/日 分2 ; 2〜4回に分けて静注 ; 上限 4000mg/日
 pc 重症 ; 160 mg/kg/日 分4 ; 2〜4回に分けて静注 ; 上限 4000mg/日
 v 2026-12-18 | スルペラゾン静注用0.5g・1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071142
-ab SBT/CPZ, CPZ/SBT
+ab SBT/CPZ, CPZ/SBT, スルペラ
 
 @ セフォゾプラン | cefozopran | ファーストシン | 第4世代セフェム
 f 注0.5g・1g

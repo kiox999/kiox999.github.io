@@ -372,7 +372,7 @@ a 静脈炎、高血糖
 i 特になし
 m 隔壁を開通させてから。これだけでは必要カロリーに届かないので短期間に
 v 2026-12-18 | ビーフリード輸液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055514
-ab PPN
+ab PPN, ビーフリ
 
 @ 総合アミノ酸液 | amino acid solution | アミパレン, プロテアミン, アミゼットB, モリプロンF | アミノ酸輸液
 f 200・300・400mL
@@ -435,6 +435,7 @@ i エプレレノン・エサキセレノン（禁忌）、カリウム保持性
 m 塩化カリウムより胃にやさしい
 ! hi
 v 2026-12-18 | アスパラカリウム錠300mg・散50%／注10mEq | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053665
+ab アスパラK
 
 @ リン酸二カリウム | dipotassium phosphate | リン酸2カリウム注20mEqキット | リン・カリウム補充薬
 f 注20mL（K 20mEq・リン10mmol）

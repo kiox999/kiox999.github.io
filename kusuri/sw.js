@@ -1,5 +1,5 @@
 /* くすり帳：オフライン用。SHELL を変えたら版を上げる */
-var V = 'kusuri-v26';
+var V = 'kusuri-v27';
 var SHELL = ['./', 'index.html', 'app.js', 'app.css', 'manifest.webmanifest', 'data/drugs.json', 'data/spectrum.json', 'icons/icon-192.png', '/common/koubou.js', '/common/kashiore-gothic.css'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));

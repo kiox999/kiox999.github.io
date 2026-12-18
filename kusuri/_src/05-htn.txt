@@ -11,6 +11,7 @@ a 浮腫（足のむくみ）、歯肉増殖、頭痛、ほてり
 i シンバスタチン（濃度上昇）、CYP3A4阻害薬
 m 降圧の基本薬。半減期が長く飲み忘れに強い
 v 2026-12-18 | ノルバスク錠/OD錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058792
+ab アムロ
 
 @ ニフェジピン | nifedipine | アダラートCR, セパミット, セパミット-R, ニフェジピンL錠 | カルシウム拮抗薬（ジヒドロピリジン系）
 f CR錠10・20・40mg（1日1回）／L錠10・20mg（1日2回）／カプセル5・10mg
@@ -62,6 +63,7 @@ i 降圧薬
 m 脳卒中・大動脈解離などの降圧に。末梢ラインは静脈炎に注意し、濃度を薄めに
 ! hi
 v 2026-12-18 | ペルジピン注射液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00045616
+ab ニカ, ペルジ
 
 @ カンデサルタン | candesartan | ブロプレス | ARB
 f 錠2・4・8・12mg
@@ -342,6 +344,7 @@ i ACE阻害薬・ARB・カリウム製剤（高カリウム）、タクロリム
 m 心不全の予後改善。開始後はカリウムをこまめに
 v 2026-12-18 | アルダクトンA錠25mg・50mg・細粒10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053638
 pc 一般（ガイドライン） ; 1-3 mg/kg/日 分2 ; 1日2回 ; 上限 100mg/日
+ab アルダク
 
 @ エプレレノン | eplerenone | セララ | MR拮抗薬（選択的）
 f 錠25・50・100mg
