@@ -215,3 +215,6 @@ table.sp td.s0{font-weight:500}
 .osrc{margin:4px 0 0!important;font-size:12px;color:var(--mut)}
 .osrc a{color:inherit}
 .dhead .en .ab{margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 var(--line);color:var(--ink);font-weight:700;font-size:12px;letter-spacing:.03em}
+.spseg{display:inline-flex;margin:2px 0 8px;padding:3px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.spseg a{min-height:34px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mut);text-decoration:none}
+.spseg a[aria-current=true]{background:var(--ink);color:var(--bg)}
