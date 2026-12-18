@@ -305,3 +305,13 @@ rt{font-size:.5em;font-weight:500;color:var(--mut);letter-spacing:.02em}h1 rt{fo
 .settot{margin-top:4px;font-size:13.5px;font-weight:700}
 .setreset{text-align:center;margin:0 0 20px}
 .setreset button{border:0;background:none;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer}
+details.infcard,details.kpcard{padding:0;align-self:start}
+details.infcard>summary,details.kpcard>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px;cursor:pointer;min-height:56px}
+details.infcard>summary::-webkit-details-marker,details.kpcard>summary::-webkit-details-marker{display:none}
+details.infcard>summary b,details.kpcard>summary b{display:block;font-size:16.5px;font-weight:900;color:var(--ink)}
+details.infcard>summary small,details.kpcard>summary small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.45}
+details.infcard>summary::after,details.kpcard>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .15s}
+details[open].infcard>summary::after,details[open].kpcard>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.infcard>:not(summary){margin-left:14px;margin-right:14px}
+details.infcard>.infr:last-child{padding-bottom:12px}
+details.kpcard>ul{padding:0 6px 6px}
