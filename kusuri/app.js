@@ -287,8 +287,9 @@
       segInf(fg ? 'afx' : 'abx') +
       (fg ? '' : '<div class="spfs"><span>菌</span>' + seg(SPCG, spCG, 'c') + '<span>薬</span>' + seg(SPRG, spRG, 'r') + '</div>') +
       '<div class="fchips">' + vis.map(function (i) { var c = S.cols[i]; return '<button type="button" data-o="' + c[0] + '" aria-pressed="' + (spSel === c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>' +
+      (idx >= 0 && S.cols[idx][2] ? '<p class="spinfo"><b>' + esc(S.cols[idx][1]) + '</b>' + esc(S.cols[idx][2]) + '</p>' : '') +
       '<div class="splegend">' + Object.keys(MARK).map(function (k) { return '<span class="' + MARK[k][0] + '"><b>' + k + '</b>' + MARK[k][1] + '</span>'; }).join('') + '</div>' +
-      '<div class="spwrap"><table class="sp"><thead><tr><th scope="col">薬</th>' + vis.map(function (i) { var c = S.cols[i]; return '<th scope="col" class="' + (i === idx ? 'on' : '') + '" title="' + esc(c[2]) + '"><span>' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
+      '<div class="spwrap"><table class="sp"><thead><tr><th scope="col">薬</th>' + vis.map(function (i) { var c = S.cols[i]; return '<th scope="col" data-o="' + c[0] + '" class="' + (i === idx ? 'on' : '') + '" title="' + esc(c[2]) + '"><span>' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) { var u = link(r[0]), dd = u ? BYID[u.slice(4)] : null, ab = dd && dd.ab ? dd.ab.filter(function (x) { return /^[A-Za-z0-9/\-]+$/.test(x); })[0] : '';
         var nm = (ab ? '<b class="spab">' + esc(ab) + '</b>' : '') + '<span class="spn' + (ab ? ' has' : '') + '">' + esc(r[0]) + '</span>';
         var gm = r[1].match(/第\d世代|セファマイシン|モノバクタム|内服/), gen = gm ? '<em class="spgen">' + esc(gm[0]) + '</em>' : '';
@@ -297,6 +298,9 @@
     view.innerHTML = h;
     view.querySelectorAll('.fchips button').forEach(function (b) {
       b.addEventListener('click', function () { spSel = spSel === b.dataset.o ? '' : b.dataset.o; spectrum(fg); });
+    });
+    view.querySelectorAll('table.sp thead th[data-o]').forEach(function (th) {
+      th.addEventListener('click', function () { spSel = spSel === th.dataset.o ? '' : th.dataset.o; spectrum(fg); });
     });
     view.querySelectorAll('.spf button').forEach(function (b) {
       b.addEventListener('click', function () { if (b.parentNode.dataset.k === 'c') spCG = b.dataset.v; else spRG = b.dataset.v; spectrum(fg); });

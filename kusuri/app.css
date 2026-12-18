@@ -353,3 +353,6 @@ table.sp tbody th{min-width:6.6em;max-width:7.6em}
 }
 table.sp .spgen{display:none}
 @media (max-width:600px){table.sp .spgen{display:inline-block;margin-top:2px;padding:0 6px;border-radius:999px;font-style:normal;font-size:10px;font-weight:700;background:color-mix(in srgb,#2f6fd8 13%,transparent);color:#2f6fd8}}
+.spinfo{margin:2px 0 8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#2f6fd8 10%,var(--card));font-size:13px;line-height:1.6}
+.spinfo b{margin-right:8px;font-size:14px}
+table.sp thead th[data-o]{cursor:pointer}
