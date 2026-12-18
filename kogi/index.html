@@ -78,6 +78,22 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .list .s{grid-column:3;font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .list mark{background:light-dark(#ffe58a,#6b5a12);color:inherit;border-radius:3px;padding:0 1px}
 @media(max-width:620px){.list a{grid-template-columns:auto minmax(0,1fr)}.list .t,.list .s{grid-column:1/-1}}
+.dayg{border-bottom:1px solid var(--line)}
+.dayg summary{display:flex;align-items:center;gap:14px;padding:12px 4px;cursor:pointer;list-style:none}
+.dayg summary::-webkit-details-marker{display:none}
+.dayg summary::after{content:'';margin-left:auto;flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s}
+.dayg details[open] summary::after{transform:rotate(-135deg)}
+.dayg summary:hover{background:var(--panel)}
+.dd{flex:none;width:4.2em;font:700 17px "Zen Maru Gothic",sans-serif;font-variant-numeric:tabular-nums}
+.dd small{font-size:12px;color:var(--mut);margin-left:4px}
+.dc{display:flex;flex-wrap:wrap;gap:5px}
+.dc i{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:1px 9px}
+.dc i.cs{background:light-dark(#1d2130,#3a4058)}
+.dayg .list{margin:0 0 8px;padding-left:4px}
+.dayg .list li:last-child{border-bottom:0}
+.dayg .list time{display:none}
+.dayg .list a{grid-template-columns:6em minmax(0,1fr)}
+@media(max-width:620px){.dayg .list a{grid-template-columns:auto minmax(0,1fr)}.dayg .list .t{grid-column:auto}}
 .none{padding:22px 4px;color:var(--mut)}
 .more{margin:14px 0 0;min-height:44px;padding:4px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
 .how{margin:40px 0 60px;padding:14px 18px;border-radius:14px;background:var(--panel);font-size:13px;color:var(--mut)}
@@ -145,8 +161,17 @@ function list(){
   if(terms.length)pool=pool.filter(x=>{const hay=norm([x.title,x.summary,x.deptName,x.date].join(' '));return terms.every(t=>hay.includes(t))});
   pool.sort((a,b)=>b.date.localeCompare(a.date)||(a.kind===b.kind?(ORDER[a.dept]??9)-(ORDER[b.dept]??9):a.kind==='l'?-1:1));
   const raw=q.trim().split(/\s+/).filter(Boolean);
+  const row=x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}</a></li>`;
+  if(!terms.length&&cur==='all'){
+    const top=L.length?L[0].date:'',days=[];
+    pool.forEach(x=>{if(x.date===top)return;const d=days[days.length-1];if(d&&d.date===x.date)d.items.push(x);else days.push({date:x.date,items:[x]})});
+    const DAYS=Math.ceil(shown/30*10);
+    document.getElementById('cnt').textContent=days.length?`これまで ${days.length}日分`:'';
+    document.getElementById('list').innerHTML=days.slice(0,DAYS).map(d=>{const x=md(d.date);return `<li class="dayg"><details><summary><span class="dd">${x.m}/${x.d}<small>${x.w}</small></span><span class="dc">${d.items.map(i=>`<i data-dept="${esc(i.dept)}" class="${i.kind==='c'?'cs':''}">${i.kind==='c'?'症例':esc(i.deptName)}</i>`).join('')}</span></summary><ul class="list">${d.items.map(row).join('')}</ul></details></li>`}).join('')||'<li class="none">これまでの講義は、まだありません。</li>';
+    document.getElementById('more').hidden=days.length<=DAYS;return;
+  }
   document.getElementById('cnt').textContent=terms.length?`「${q.trim()}」${pool.length}件`:`${pool.length}件`;
-  document.getElementById('list').innerHTML=pool.slice(0,shown).map(x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}</a></li>`).join('')||'<li class="none">見つかりませんでした。</li>';
+  document.getElementById('list').innerHTML=pool.slice(0,shown).map(row).join('')||'<li class="none">見つかりませんでした。</li>';
   document.getElementById('more').hidden=pool.length<=shown;
 }
 const qi=document.getElementById('q'),qx=document.getElementById('qx');
