@@ -47,3 +47,12 @@
 .discuss{padding:20px 0 0}
 .discuss h2{color:var(--acc);font-size:clamp(21px,3vw,25px);margin:6px 0 10px}
 .discuss h3{font-size:18px;margin:20px 0 6px}
+/* 広い画面：左に症例（画面に残る）、右に設問 */
+@media(min-width:1180px){
+ body:has(.kbody>.pres) main.wrap,body:has(.kbody>.pres) .kbar .wrap{max-width:1560px}
+ .kbody:has(>.pres){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 52px;align-items:start}
+ .kbody>.pres{grid-column:1;grid-row:1/span 3;position:sticky;top:62px;max-height:calc(100vh - 70px);overflow-y:auto;scrollbar-width:thin;padding-right:12px}
+ .kbody>#steps,.kbody>#end{grid-column:2}
+ .kbody>#steps>.step:first-child{margin-top:6px}
+}
+@media print{.kbody:has(>.pres){display:block!important}.kbody>.pres{position:static!important;max-height:none!important;overflow:visible!important}}

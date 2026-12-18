@@ -50,6 +50,13 @@
 @media(max-width:600px){.list a{grid-template-columns:auto minmax(0,1fr) auto}.list span.t{grid-column:1/-1;order:3}}
 .more{margin:14px 0 0;min-height:44px;padding:4px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
 .how{margin:34px 0 60px;padding:16px 18px;border-radius:14px;background:var(--panel);font-size:14px;color:var(--mut)}
+/* 広い画面：左に今日の症例、右にこれまでの症例 */
+@media(min-width:1180px){
+ .wrap,.kbar .wrap{max-width:1440px}
+ main.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 56px;align-items:start}
+ main.wrap>.hero,main.wrap>.how{grid-column:1/-1}
+ main.wrap>.today{position:sticky;top:64px}
+}
 </style>
 </head>
 <body data-dept="kyukyu">
