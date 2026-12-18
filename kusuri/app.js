@@ -9,6 +9,7 @@
 
   /* 薬効ごとの色とマーク */
   var P = {
+    swap: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
     pill: '<path d="M10.5 3.5l-7 7a4.95 4.95 0 0 0 7 7l7-7a4.95 4.95 0 0 0-7-7zM7 7l7 7"/>',
     tab: '<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>',
     bug: '<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
@@ -53,8 +54,8 @@
 
   /* 保存 */
   function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') return { fav: o.fav || [], recent: o.recent || [], wt: o.wt || '' }; } catch (e) {}
-    return { fav: [], recent: [], wt: '' };
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') return { fav: o.fav || [], recent: o.recent || [], wt: o.wt || '', adopt: o.adopt || [] }; } catch (e) {}
+    return { fav: [], recent: [], wt: '', adopt: [] };
   }
   var S = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -115,7 +116,7 @@
 
   /* 行 */
   function row(d, t, bi) {
-    var tags = (d.hi ? '<span class="pill hi">注意</span>' : '') + (d.pc ? '<span class="pill kid">小児量</span>' : '');
+    var tags = (S.adopt.indexOf(d.id) >= 0 ? '<span class="pill adp">採用</span>' : '') + (d.hi ? '<span class="pill hi">注意</span>' : '') + (d.pc ? '<span class="pill kid">小児量</span>' : '');
     var sub;
     if (bi != null && bi >= 0) sub = hl(d.b[bi], t) + (d.b.length > 1 ? '・' + esc(d.b.filter(function (_, i) { return i !== bi; }).join('・')) : '');
     else sub = esc(d.b.length ? d.b.join('・') : d.c);
@@ -301,6 +302,58 @@
       a.addEventListener('click', function (e) { e.preventDefault(); var t = $('kg' + a.dataset.g); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     });
   }
+
+  /* 持参薬の切り替え */
+  var SW = null, SWBY = {};
+  function adopted(d) { return S.adopt.indexOf(d.id) >= 0; }
+  function adoptTag(d) { return adopted(d) ? '<span class="pill adp">採用</span>' : ''; }
+  function fmt(x) { return x >= 10 ? String(Math.round(x * 10) / 10) : String(Math.round(x * 100) / 100); }
+  function swPage(id) {
+    setTab('sw');
+    if (!SW) { view.innerHTML = '<p class="empty">読みこみ中…</p>'; return; }
+    var d = id ? BYID[id] : null;
+    var h = '<div class="pagehead" style="--c:#7c3aed"><span class="ico lg" style="--c:#7c3aed">' + svg('swap') + '</span><div><h1>持参薬の切り替え</h1><p>同じ成分・同じ効き目の薬をさがす</p></div></div>' +
+      '<label class="q swq"><input id="swq" type="search" autocomplete="off" placeholder="持参薬の名前（商品名でも）" value="' + (d ? esc(d.n) : '') + '"></label><ul class="list" id="swres" hidden></ul><div id="swout"></div>';
+    view.innerHTML = h;
+    var inp = $('swq'), res = $('swres');
+    inp.addEventListener('input', function () {
+      var t = inp.value.trim(); if (!t) { res.hidden = true; return; }
+      var r = search(t).slice(0, 8);
+      res.innerHTML = r.map(function (x) { return '<li><a class="row" href="#/sw/' + esc(x.d.id) + '">' + ico(x.d.cat) + '<span class="t"><b>' + rb(x.d, esc(x.d.n)) + '</b><small>' + esc(x.d.b.join('・') || x.d.c) + '</small></span>' + adoptTag(x.d) + '</a></li>'; }).join('');
+      res.hidden = !r.length;
+    });
+    if (!d) {
+      var ad = S.adopt.map(function (x) { return BYID[x]; }).filter(Boolean).sort(byKana);
+      $('swout').innerHTML = '<p class="swhint">持参薬を入れると、同じ成分の別の名前と、同じ効き目になる量を出します。院内の採用薬は、薬のページの「採用」で登録しておくと、ここで目立って表示されます。</p>' +
+        '<h2 class="sec">登録した採用薬 <span class="num">' + ad.length + '</span></h2>' + (ad.length ? list(ad) : '<p class="empty">まだありません</p>');
+      return;
+    }
+    var o = '<section class="sect swsec"><h2><i></i>同じ成分</h2><p class="swnm"><a href="#/d/' + esc(d.id) + '"><b>' + rb(d, esc(d.n)) + '</b></a>' + adoptTag(d) + '</p>' +
+      (d.b.length ? '<p class="swbr">' + d.b.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>' : '') +
+      '<p class="swsub">名前が違っても中身は同じ。後発品（〇〇「会社名」）もここに入ります</p></section>';
+    var gs = SWBY[d.n] || [];
+    gs.forEach(function (gi) {
+      var g = gi[0], me = g.items[gi[1]];
+      o += '<section class="sect swsec"><h2><i></i>' + esc(g.name) + 'で同じ効き目の量</h2>' +
+        '<div class="swin"><span>' + esc(me[0]) + '</span><input type="number" inputmode="decimal" step="any" min="0" class="swdose" data-g="' + esc(g.id) + '" data-i="' + gi[1] + '" value="' + me[2] + '"><span>mg/日</span></div>' +
+        '<ul class="swlist" id="sw-' + esc(g.id) + '"></ul><p class="swsub">' + esc(g.basis) + '</p></section>';
+    });
+    var sib = gs.length ? null : siblings(d);
+    if (sib) o += '<section class="sect swsec"><h2><i></i>同じ系統（' + esc(sib.lab) + '）</h2><ul class="list">' + sib.list.slice().sort(function (a, b) { return adopted(b) - adopted(a); }).map(function (x) { return row(x); }).join('') + '</ul></section>';
+    o += '<p class="note">' + esc(SW.note) + '。換算は目安で、添付文書の用量の範囲で決める。</p>';
+    $('swout').innerHTML = o;
+    function drawG(inpEl) {
+      var g = SW.groups.find(function (x) { return x.id === inpEl.dataset.g; }), me = g.items[+inpEl.dataset.i];
+      var v = parseFloat(inpEl.value), ratio = v > 0 ? v / me[2] : 0;
+      $('sw-' + g.id).innerHTML = g.items.map(function (it, i) {
+        if (i === +inpEl.dataset.i) return '';
+        var dd = DB.drugs.find(function (x) { return x.n === it[1]; });
+        var val = ratio ? it[2] * ratio : 0, over = it[3] && val > it[3] + 1e-9;
+        return '<li class="' + (dd && adopted(dd) ? 'on' : '') + '"><a href="' + (dd ? '#/d/' + esc(dd.id) : '#/sw') + '"><span class="n">' + esc(it[0]) + (dd && adopted(dd) ? '<span class="pill adp">採用</span>' : '') + '<small>' + esc(dd ? dd.b.slice(0, 2).join('・') : '') + '</small></span><span class="v num">' + (ratio ? fmt(val) + '<small> mg/日</small>' : '—') + '</span></a>' + (over ? '<p class="swover">添付文書の上限 ' + fmt(it[3]) + 'mg/日 を超える</p>' : '') + '</li>';
+      }).join('');
+    }
+    view.querySelectorAll('.swdose').forEach(function (el) { drawG(el); el.addEventListener('input', function () { drawG(el); }); });
+  }
   var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
   var spy = null;
   function detail(id) {
@@ -314,10 +367,12 @@
       .filter(function (t) { return t[0] !== 's-i' || d.i; });
     var h = '<div class="dpage" style="' + cvar(d.cat) + '"><div class="dhead">' + ico(d.cat, 'lg') + '<a class="cls" href="#/c/' + esc(d.cat) + '">' + esc(d.c) + '</a>' +
       '<div class="dacts"><button class="btn ic" id="fav" type="button" aria-pressed="' + faved + '" aria-label="お気に入り">' + STAR + '</button>' +
+      '<button class="btn adp" id="adp" type="button" aria-pressed="' + (S.adopt.indexOf(id) >= 0) + '">採用</button>' +
       '<a class="btn ic" href="https://www.kegg.jp/medicus-bin/search_drug?display=med&search_keyword=' + encodeURIComponent(kw) + '" target="_blank" rel="noopener" aria-label="添付文書をさがす"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>添付文書</a></div>' +
       '<h1>' + rb(d, esc(d.n)) + '</h1><div class="en">' + esc(d.e) + (d.ab ? '<span class="ab">' + d.ab.map(esc).join('・') + '</span>' : '') + '</div></div>' +
       (d.b.length ? '<ul class="brands">' + d.b.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
       (d.m ? '<p class="lead tint">' + esc(d.m) + '</p>' : '') +
+      '<a class="swlink" href="#/sw/' + esc(d.id) + '">' + (SWBY[d.n] ? '持参薬なら：同じ効き目の量に切り替え →' : '持参薬なら：切り替え先をさがす →') + '</a>' +
       (d.hi ? '<p class="hiwarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>ハイリスク薬。投与前にダブルチェックを</p>' : '') +
       '<nav class="toc" aria-label="目次">' + toc.map(function (t) { return '<a href="#' + t[0] + '" data-s="' + t[0] + '" class="' + t[2] + '">' + t[1] + '</a>'; }).join('') + '</nav>';
     h += sect('s-d', 'dose', '用量（成人）', '<ul>' + d.d.map(doseItem).join('') + '</ul>' + (d.o ? '<div class="ovs"><h3>海外の標準量</h3><ul>' + d.o.map(doseItem).join('') + '</ul>' + (d.os ? '<p class="osrc">' + d.os.map(function (x) { return x[1] ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0]); }).join('・') + '</p>' : '') + '</div>' : ''));
@@ -338,6 +393,11 @@
       save();
       var on = S.fav.indexOf(id) >= 0, b = $('fav');
       b.setAttribute('aria-pressed', String(on));
+    });
+    $('adp').addEventListener('click', function () {
+      var i = S.adopt.indexOf(id);
+      if (i >= 0) S.adopt.splice(i, 1); else S.adopt.push(id);
+      save(); $('adp').setAttribute('aria-pressed', String(S.adopt.indexOf(id) >= 0));
     });
     bindW('w1', function () { $('calc1').innerHTML = calcHTML(d, getW()); });
     var links = view.querySelectorAll('.toc a');
@@ -418,6 +478,8 @@
     else if ((m = h.match(/^\/d\/(.+)$/))) detail(decodeURIComponent(m[1]));
     else if (h === '/kids') kids();
     else if (h === '/fav') fav();
+    else if (h === '/sw') swPage('');
+    else if ((m = h.match(/^\/sw\/(.+)$/))) swPage(decodeURIComponent(m[1]));
     else if (h.charAt(0) !== '/') return;
     else home();
     window.scrollTo(0, 0);
@@ -444,6 +506,7 @@
     });
   });
 
+  fetch('data/switch.json').then(function (r) { return r.json(); }).then(function (j) { SW = j; j.groups.forEach(function (g) { g.items.forEach(function (it, i) { (SWBY[it[1]] = SWBY[it[1]] || []).push([g, i]); }); }); if (DB) route(); }).catch(function () {});
   fetch('data/kampo.json').then(function (r) { return r.json(); }).then(function (j) { KP = j; j.groups.forEach(function (g) { g[1].forEach(function (sy) { sy[1].forEach(function (x) { (KPBY[x[0]] = KPBY[x[0]] || []).push([sy[0], x[1]]); }); }); }); if (DB) route(); }).catch(function () {});
   var SP = null, SPBY = {};
   fetch('data/spectrum.json').then(function (r) { return r.json(); }).then(function (j) { SP = j; j.rows.forEach(function (r) { SPBY[r[0]] = r; }); if (j.fungi) j.fungi.rows.forEach(function (r) { r.f = 1; SPBY[r[0]] = r; }); if (DB) route(); }).catch(function () {});

@@ -35,9 +35,9 @@ button,input{font:inherit;color:inherit}
 .q button{flex:none;width:38px;height:38px;border:0;border-radius:10px;background:var(--panel);color:var(--mut);font-size:19px;cursor:pointer}
 
 /* 下のタブ */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs a{display:grid;justify-items:center;gap:1px;padding:8px 0 6px;font-size:11px;font-weight:700;color:var(--mut);text-decoration:none;min-height:58px}
-.tabs svg{width:24px;height:24px;padding:2px 14px;box-sizing:content-box;margin:-2px 0;border-radius:999px}
+.tabs svg{width:24px;height:24px;padding:2px 12px;box-sizing:content-box;margin:-2px 0;border-radius:999px}
 .tabs a[aria-current=page]{color:var(--acc)}
 .tabs a[aria-current=page] svg{background:color-mix(in srgb,var(--acc) 16%,transparent)}
 
@@ -234,3 +234,31 @@ table.sp td.s0{font-weight:500}
 @media (prefers-color-scheme:dark){.kpcard b{color:#a3d95b}}
 .kpnav a{width:auto!important;min-width:0!important;padding:0 14px!important;white-space:nowrap;flex:none;font-size:13.5px}
 rt{font-size:.5em;font-weight:500;color:var(--mut);letter-spacing:.02em}h1 rt{font-size:.38em}
+.btn.adp{min-height:36px;padding:0 12px;font-size:13px;font-weight:700}
+.btn.adp[aria-pressed=true]{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.pill.adp{background:#ede9fe;color:#6d28d9;margin-left:6px;vertical-align:2px}
+@media (prefers-color-scheme:dark){.pill.adp{background:#3b2a63;color:#d8c8ff}}
+.swlink{display:inline-block;margin:10px 4px 0;font-size:14px;font-weight:700;color:#7c3aed;text-decoration:none}
+.swq{margin:6px 0 4px}
+.swq input{width:100%}
+.swhint{font-size:14px;line-height:1.7;color:var(--mut);margin:12px 4px}
+.swsec{--c:#7c3aed}
+.swnm{margin:2px 0 0;font-size:18px}
+.swnm a{color:var(--ink);text-decoration:none}
+.swsub{font-size:12.5px;color:var(--mut);margin:8px 0 0;line-height:1.6}
+.swin{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px;font-weight:700}
+.swin input{width:90px;min-height:40px;font-size:17px;font-weight:700;text-align:right;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.swlist{list-style:none;margin:0;padding:0}
+.swlist li a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
+.swlist li.on a{background:color-mix(in srgb,#7c3aed 9%,transparent);border-radius:10px}
+.swlist .n{font-weight:700;font-size:15px}
+.swlist .n small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.swlist .v{font-weight:900;font-size:18px;white-space:nowrap}
+.swlist .v small{font-size:11px;font-weight:700;color:var(--mut)}
+.swover{margin:0 4px 6px;font-size:12px;color:var(--x,#c2410c);font-weight:700}
+.swsec .list a{color:var(--ink)}
+.swsec .list{box-shadow:none;padding:0;background:transparent}
+.swlist li{border:0!important;padding:0!important;margin:0}
+.swbr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.swbr span{font-size:13.5px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.swsec .row b{color:var(--ink);font-size:15.5px}.swsec .row small{font-size:12.5px}
