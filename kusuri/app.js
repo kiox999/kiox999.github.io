@@ -54,8 +54,8 @@
 
   /* 保存 */
   function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') return { fav: o.fav || [], recent: o.recent || [], wt: o.wt || '', adopt: o.adopt || [] }; } catch (e) {}
-    return { fav: [], recent: [], wt: '', adopt: [] };
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') return { fav: o.fav || [], recent: o.recent || [], wt: o.wt || '', adopt: o.adopt || [], sets: o.sets || null, days: o.days || '5' }; } catch (e) {}
+    return { fav: [], recent: [], wt: '', adopt: [], sets: null, days: '5' };
   }
   var S = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -382,6 +382,88 @@
       a.addEventListener('click', function (e) { e.preventDefault(); var t = $('ig' + a.dataset.g); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     });
   }
+
+  /* 小児のセット */
+  var PRESET = [
+    ['かぜ（咳・痰）', [['carbocisteine', 0], ['ambroxol', 0], ['tipepidine', 0], ['acetaminophen', 0]]],
+    ['発熱', [['acetaminophen', 0]]],
+    ['胃腸炎（嘔吐）', [['domperidone', 0], ['bifidobacterium', 0], ['acetaminophen', 0]]],
+    ['中耳炎', [['amoxicillin', 1], ['acetaminophen', 0], ['carbocisteine', 0]]],
+    ['溶連菌', [['amoxicillin', 0], ['acetaminophen', 0]]],
+    ['マイコプラズマ', [['azithromycin-2', 0], ['clarithromycin', 0], ['tosufloxacin', 0]]],
+    ['インフルエンザ', [['oseltamivir', 0], ['acetaminophen', 0]]],
+    ['喘息・ゼーゼー', [['procaterol', 0], ['tulobuterol', 0], ['carbocisteine', 0], ['ambroxol', 0]]],
+    ['アレルギー性鼻炎', [['ketotifen', 0], ['levocetirizine', 0], ['montelukast', 0]]]
+  ];
+  function getSets() {
+    if (!S.sets) S.sets = PRESET.map(function (x) { return { n: x[0], items: x[1].filter(function (it) { return BYID[it[0]]; }) }; });
+    return S.sets;
+  }
+  var setSel = 0, setEdit = false;
+  function timesPerDay(pc) { if (pc.per === '日') return pc.div || 1; var m = (pc.n || '').match(/1日(\d)/); return m ? +m[1] : 0; }
+  function setItemHTML(it, w, days, si, ii) {
+    var d = BYID[it[0]]; if (!d) return '';
+    var pc = d.pc && d.pc[it[1]] ? d.pc[it[1]] : null;
+    var h = '<li class="setit"><div class="sethd"><a href="#/d/' + esc(d.id) + '">' + ico(d.cat) + '<span><b>' + esc(d.n) + '</b><small>' + esc(d.b.slice(0, 2).join('・')) + '</small></span></a>' +
+      (setEdit ? '<button type="button" class="setdel" data-i="' + ii + '" aria-label="外す">×</button>' : '') + '</div>';
+    if (d.pc && d.pc.length > 1) h += '<div class="setvar">' + d.pc.map(function (p, k) { return '<button type="button" data-i="' + ii + '" data-k="' + k + '" aria-pressed="' + (k === it[1]) + '">' + esc(p.l) + '</button>'; }).join('') + '</div>';
+    if (pc && w) {
+      var r = calc(pc, w), t = timesPerDay(pc);
+      h += '<div class="setres"><div class="res">' + esc(r.main) + '</div>' + (r.capped ? '<div class="sub cap">上限で止めています</div>' : '') + '<div class="sub">' + esc(r.sub.concat([pc.n || '']).filter(Boolean).join('／')) + '</div>';
+      if (pc.c && t && days > 0) {
+        var lo = Math.min(pc.lo * w, pc.max && pc.maxper === pc.per ? pc.max : 1e9), hi = Math.min(pc.hi * w, pc.max && pc.maxper === pc.per ? pc.max : 1e9);
+        var perDay = pc.per === '日' ? 1 : t;
+        h += '<div class="settot">' + days + '日分：' + esc((pc.cn ? pc.cn + ' ' : '') + rng(lo * perDay / pc.c * days, hi * perDay / pc.c * days, pc.cu)) + '</div>';
+      }
+      h += '</div>';
+    } else if (pc) h += '<div class="setres"><div class="sub">' + esc(pc.lo === pc.hi ? pc.lo : pc.lo + '〜' + pc.hi) + esc(pc.u) + '/kg/' + esc(pc.per) + '（体重を入れると量が出ます）</div></div>';
+    else h += '<div class="setres"><div class="sub">' + esc(d.p || '小児量の記載なし') + '</div></div>';
+    return h + '</li>';
+  }
+  function kidSets() {
+    setTab('kids');
+    var sets = getSets(); if (setSel >= sets.length) setSel = 0;
+    var cur = sets[setSel];
+    var h = '<div class="pagehead" style="--c:var(--kid)"><span class="ico lg" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><div><h1>小児量</h1><p>セットで、まとめて量を出す</p></div></div>' +
+      '<div class="spseg"><a href="#/kids" aria-current="true">セット</a><a href="#/kids/all" aria-current="false">一覧</a></div>' +
+      '<div class="kidtop">' + wtInput('w3') + '<div class="wt"><label for="days">日数</label><span class="in"><input id="days" type="number" inputmode="numeric" min="1" max="30" value="' + esc(S.days) + '"><span>日</span></span></div>' +
+      '<div class="fchips setchips">' + sets.map(function (x, i) { return '<button type="button" data-s="' + i + '" aria-pressed="' + (i === setSel) + '">' + esc(x.n) + '</button>'; }).join('') + '<button type="button" id="setnew">＋ 新しいセット</button></div></div>';
+    if (cur) {
+      h += '<div class="sethead"><h2>' + esc(cur.n) + '</h2><button type="button" class="btn" id="setedit">' + (setEdit ? '終わる' : '編集') + '</button></div>';
+      if (setEdit) h += '<div class="setedit"><input id="setname" value="' + esc(cur.n) + '" aria-label="セットの名前"><label class="q"><input id="setadd" type="search" autocomplete="off" placeholder="薬を足す（名前で検索）"></label><ul class="list" id="setaddres" hidden></ul><button type="button" class="btn danger" id="setrm">このセットを消す</button></div>';
+      h += '<ul class="setlist" id="setlist"></ul>';
+    }
+    h += '<p class="note">セットはこの端末に保存されます。量は添付文書・ガイドラインの体重あたりの量から計算した目安で、年齢で決まる薬はその記載を出しています。処方前に必ず確かめてください。</p>' + '<p class="setreset"><button type="button" id="setreset">セットを最初の状態に戻す</button></p>';
+    view.innerHTML = h;
+    function draw() {
+      var w = getW(), days = parseInt(S.days, 10) || 0;
+      var el = $('setlist'); if (!el || !cur) return;
+      el.innerHTML = cur.items.length ? cur.items.map(function (it, ii) { return setItemHTML(it, w, days, setSel, ii); }).join('') : '<li class="empty">「編集」から薬を足してください</li>';
+      el.querySelectorAll('.setdel').forEach(function (b) { b.addEventListener('click', function () { cur.items.splice(+b.dataset.i, 1); save(); draw(); }); });
+      el.querySelectorAll('.setvar button').forEach(function (b) { b.addEventListener('click', function () { cur.items[+b.dataset.i][1] = +b.dataset.k; save(); draw(); }); });
+    }
+    draw();
+    bindW('w3', draw);
+    $('days').addEventListener('input', function () { S.days = $('days').value; save(); draw(); });
+    view.querySelectorAll('.setchips [data-s]').forEach(function (b) { b.addEventListener('click', function () { setSel = +b.dataset.s; setEdit = false; kidSets(); }); });
+    $('setnew').addEventListener('click', function () { sets.push({ n: '新しいセット', items: [] }); setSel = sets.length - 1; setEdit = true; save(); kidSets(); });
+    $('setreset').addEventListener('click', function () { if (confirm('自分で作ったセットも消えます。戻しますか？')) { S.sets = null; setSel = 0; save(); kidSets(); } });
+    if (!cur) return;
+    $('setedit').addEventListener('click', function () { setEdit = !setEdit; kidSets(); });
+    if (setEdit) {
+      $('setname').addEventListener('input', function () { cur.n = $('setname').value || '無題'; save(); });
+      $('setname').addEventListener('change', function () { kidSets(); });
+      $('setrm').addEventListener('click', function () { if (confirm('「' + cur.n + '」を消しますか？')) { sets.splice(setSel, 1); setSel = 0; setEdit = false; save(); kidSets(); } });
+      var inp = $('setadd'), res = $('setaddres');
+      inp.addEventListener('input', function () {
+        var t = inp.value.trim(); if (!t) { res.hidden = true; return; }
+        var r = search(t).slice(0, 8);
+        res.innerHTML = r.map(function (x) { return '<li><a class="row" href="#" data-id="' + esc(x.d.id) + '">' + ico(x.d.cat) + '<span class="t"><b>' + esc(x.d.n) + '</b><small>' + esc(x.d.b.join('・') || x.d.c) + '</small></span>' + (x.d.pc ? '<span class="tag"><span class="pill kid">小児量</span></span>' : '') + '</a></li>'; }).join('');
+        res.hidden = !r.length;
+        res.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); cur.items.push([a.dataset.id, 0]); save(); inp.value = ''; res.hidden = true; draw(); }); });
+      });
+    }
+  }
   var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
   var spy = null;
   function detail(id) {
@@ -452,6 +534,7 @@
     var all = DB.drugs.filter(function (d) { return d.pc; });
     var cs = CATS.filter(function (c) { return all.some(function (d) { return d.cat === c.id; }); });
     view.innerHTML = '<div class="pagehead" style="--c:var(--kid)"><span class="ico lg" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><div><h1>小児量</h1><p class="num">' + all.length + ' 剤。体重を入れると量を出します</p></div></div>' +
+      '<div class="spseg"><a href="#/kids" aria-current="false">セット</a><a href="#/kids/all" aria-current="true">一覧</a></div>' +
       '<div class="kidtop">' + wtInput('w2') + '<div class="fchips"><button type="button" data-k="" aria-pressed="' + (!kidCat) + '">すべて</button>' +
       cs.map(function (c) { return '<button type="button" data-k="' + esc(c.id) + '" aria-pressed="' + (kidCat === c.id) + '">' + esc(c.name.split('・')[0]) + '</button>'; }).join('') + '</div></div><ul class="kidlist" id="klist"></ul>' + NOTE;
     function draw() {
@@ -505,7 +588,8 @@
     else if (h === '/afx') { spSel = ''; spectrum(true); }
     else if ((m = h.match(/^\/c\/(.+)$/))) cat(decodeURIComponent(m[1]));
     else if ((m = h.match(/^\/d\/(.+)$/))) detail(decodeURIComponent(m[1]));
-    else if (h === '/kids') kids();
+    else if (h === '/kids') kidSets();
+    else if (h === '/kids/all') kids();
     else if (h === '/fav') fav();
     else if (h === '/sw') swPage('');
     else if ((m = h.match(/^\/sw\/(.+)$/))) swPage(decodeURIComponent(m[1]));

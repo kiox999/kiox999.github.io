@@ -278,3 +278,30 @@ rt{font-size:.5em;font-weight:500;color:var(--mut);letter-spacing:.02em}h1 rt{fo
 .infr dt{color:var(--mut);font-size:12px;font-weight:700;padding-top:2px}
 .infr dd{margin:0}
 @media (prefers-color-scheme:dark){.infr .lab{color:#8fb4ff}}
+.kidtop .wt{display:inline-flex;margin-right:14px}
+#days{width:2.6em}
+.setchips button#setnew{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mut)}
+.sethead{display:flex;align-items:center;justify-content:space-between;margin:14px 4px 6px}
+.sethead h2{margin:0;font-size:19px;font-weight:900}
+.sethead .btn{min-height:36px}
+.setedit{display:grid;gap:8px;margin:0 0 10px}
+.setedit>input{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;font-weight:700;color:var(--ink)}
+.setedit .q{min-height:44px}
+.btn.danger{color:#b91c1c;justify-self:start;min-height:36px;font-size:13px}
+.setlist{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.setit{background:var(--card);border-radius:18px;padding:10px 12px;box-shadow:0 1px 0 var(--line)}
+.sethd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sethd a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
+.sethd b{display:block;font-size:16px}
+.sethd small{display:block;font-size:12px;color:var(--mut)}
+.setdel{width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);font-size:18px;color:var(--mut);cursor:pointer;flex:none}
+.setvar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.setvar button{min-height:32px;padding:0 10px;border-radius:999px;border:0;background:var(--bg);font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.setvar button[aria-pressed=true]{background:var(--kid);color:#fff}
+.setres{margin-top:8px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--kid) 9%,transparent)}
+.setres .res{font-size:20px;font-weight:900;line-height:1.35;font-variant-numeric:tabular-nums}
+.setres .sub{font-size:12.5px;color:var(--mut);line-height:1.55}
+.setres .cap{color:var(--warn);font-weight:700}
+.settot{margin-top:4px;font-size:13.5px;font-weight:700}
+.setreset{text-align:center;margin:0 0 20px}
+.setreset button{border:0;background:none;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer}
