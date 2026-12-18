@@ -92,6 +92,9 @@ def main():
                 if key in cur:
                     raise SystemExit(f'{where}: {key} が2回ある')
                 cur[key] = body
+            elif key == 'v':
+                dt, nm, url = [t.strip() for t in body.split('|')]
+                cur['v'] = [dt, nm, url]
             elif key == '!':
                 cur['hi'] = 1
             else:

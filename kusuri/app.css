@@ -67,6 +67,8 @@ main{padding-top:4px;outline:none}
 .pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;border-radius:999px;padding:0 7px;white-space:nowrap;line-height:1.7}
 .pill.hi{background:var(--warn2);color:var(--warn)}
 .pill.kid{background:var(--kid2);color:var(--kid)}
+.pill.ok{background:color-mix(in srgb,#1f9d5a 14%,transparent);color:#1f7a4d}
+@media (prefers-color-scheme:dark){.pill.ok,.vrf{color:#6fd39b}}
 .more{display:block;width:100%;margin-top:10px;min-height:46px;border:0;border-radius:14px;background:var(--card);font-weight:700;color:var(--acc);cursor:pointer}
 
 /* ホーム */
@@ -195,3 +197,7 @@ table.sp td.on{outline:2px solid var(--ink);outline-offset:-2px}
 table.sp td.s0{font-weight:500}
 .sect .spchips li b{display:inline;color:inherit;font-size:14px}
 .sect .spchips li{padding:3px 10px 3px 7px}
+
+.vrf{display:flex;gap:6px;align-items:flex-start;margin:10px 0 0;font-size:13px;color:var(--ok,#1f7a4d);line-height:1.5}
+.vrf svg{width:16px;height:16px;flex:none;margin-top:2px}
+.vrf a{color:inherit}
