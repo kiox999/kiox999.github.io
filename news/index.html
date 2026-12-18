@@ -249,6 +249,64 @@ body.a-pub .body p{line-height:1.9}
 .toast button{border:0;background:var(--seal);color:#fff;border-radius:999px;height:32px;padding:0 12px;font-weight:700;font-size:13px}
 @media (prefers-color-scheme:dark){.art{filter:brightness(.8) saturate(.9)}}
 @media (min-width:700px){.row{grid-template-columns:minmax(0,1fr) 120px}.row .art{width:120px;height:80px}}
+/* ===== タブレット・PC ===== */
+.home{display:grid;grid-template-columns:minmax(0,1fr)}
+.h-widget .widget{margin-top:0}
+.home .h-widget{margin-bottom:6px}
+.aside .sec{margin-top:24px}
+@media (hover:hover){
+  .row:hover h3{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+  .hero,.next{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+  .hero:hover,.next:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--line),0 16px 34px -18px rgba(30,20,10,.45)}
+  .tab:hover:not([aria-selected=true]){color:var(--ink);background:var(--sunk)}
+  .nav a:hover{color:var(--ink)}
+}
+@media (min-width:760px){
+  .wrap{max-width:1180px;padding:0 28px}
+  .tabs{max-width:1180px;padding:2px 24px 10px}
+  .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .rows li+li .row{border-top:0}
+  .rows .row{border-bottom:1px solid var(--line)}
+  .aside .rows{display:block}.aside .rows li+li .row{border-top:0}
+  .narrow{max-width:720px;margin:0 auto}
+  .h{font-size:26px}
+  .home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;grid-template-areas:"mast mast" "digest widget" "hero hero" "secs secs" "note note"}
+  .h-mast{grid-area:mast}.h-hero{grid-area:hero}.h-digest{grid-area:digest;margin-bottom:18px}.h-widget{grid-area:widget;margin-bottom:18px}.h-secs{grid-area:secs}.h-note{grid-area:note}
+  .home .h-widget .widget{height:100%;margin:0}
+  .home.nowidget .h-digest,.home:not(:has(.h-widget)) .h-digest{grid-column:1/-1}
+}
+@media (min-width:960px){
+  .home{grid-template-columns:minmax(0,1fr) 340px;column-gap:28px;grid-template-areas:"mast mast" "hero digest" "hero widget" "secs secs" "note note"}
+  .home:not(:has(.h-widget)) .h-digest{grid-column:auto}
+  .home .h-widget .widget{height:auto}
+  .h-mast{grid-area:mast}.h-hero{grid-area:hero;align-self:start}.h-digest{grid-area:digest;margin-bottom:16px}.h-widget{grid-area:widget}.h-secs{grid-area:secs}.h-note{grid-area:note}
+  .hero{margin-bottom:0}
+  .hero .art{aspect-ratio:2/1}
+  .hero .in{padding:20px 24px 24px}
+  .hero h2{font-size:calc(var(--fs) * 1.8)}
+  .mast{margin-top:18px}
+  .meter{max-width:520px}
+  .agrid{display:grid;grid-template-columns:minmax(0,720px) 320px;gap:56px;justify-content:center;align-items:start}
+  .aside{position:sticky;top:120px;padding-top:6px}
+  .aside .row{grid-template-columns:minmax(0,1fr) 76px}.aside .row .art{width:76px;height:76px}
+  .aside .row h3{font-size:calc(var(--fs) - 2px)}
+  .article h1{font-size:calc(var(--fs) * 1.9)}
+}
+@media (min-width:1560px){
+  .wrap,.tabs{max-width:1480px}
+  .rows{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .aside .rows{display:block}
+}
+/* PC：下のナビを左のレールに */
+@media (min-width:1100px){
+  body{padding-bottom:0;padding-left:92px}
+  .nav{top:0;right:auto;width:92px;border-top:0;border-right:1px solid var(--line);padding:calc(var(--top) + 76px) 0 0}
+  .nav .wrap{grid-template-columns:1fr;grid-auto-rows:78px;padding:0}
+  .nav a{height:auto;font-size:11.5px;gap:4px;border-radius:16px;margin:2px 10px}
+  .nav a[aria-current=page]{background:var(--sunk)}
+  .nav .dot{top:12px;left:calc(50% + 6px)}
+  .toast{bottom:28px;left:calc(50% + 46px)}
+}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -418,21 +476,20 @@ function viewHome(){
   const d=dates[0],day=days[d],its=day.items;
   const head=(st.aud==='doc'&&its.find(x=>x.id===day.headline))||byRank(its)[0],rest=byRank(its.filter(x=>x!==head));
   const nread=its.filter(x=>st.read[x.id]).length,[y,m,dd]=ymd(d);
-  let h=`<div class="mast"><div><div class="d">${m}.${dd}<small>${W[new Date(y,m-1,dd).getDay()]}曜日</small></div><div class="sub">朝刊　${its.length}本</div></div><a class="past" href="#/days">過去の号</a></div>
-    <div class="meter"><i><b style="width:${Math.round(nread/its.length*100)}%"></b></i>${nread===its.length?'ぜんぶ読みました':`${nread} / ${its.length} 読了`}</div>`;
-  h+=installBanner();
+  let h=`<div class="home"><div class="h-mast"><div class="mast"><div><div class="d">${m}.${dd}<small>${W[new Date(y,m-1,dd).getDay()]}曜日</small></div><div class="sub">朝刊　${its.length}本</div></div><a class="past" href="#/days">過去の号</a></div>
+    <div class="meter"><i><b style="width:${Math.round(nread/its.length*100)}%"></b></i>${nread===its.length?'ぜんぶ読みました':`${nread} / ${its.length} 読了`}</div>${installBanner()}</div>`;
   const dg=pick(day.digest);
-  if(dg&&dg.length)h+=`<section class="card digest"><span class="eyebrow">3行でけさの医療</span><ol>${dg.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol></section>`;
-  h+=`<a class="card hero" href="${href(head)}">${art(head.art,1,head)}<div class="in">${kick(head)}<h2 class="serif">${esc(T(head))}</h2><p>${esc(pick(head.lead))}</p></div></a>`;
+  if(dg&&dg.length)h+=`<section class="card digest h-digest"><span class="eyebrow">3行でけさの医療</span><ol>${dg.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol></section>`;
+  h+=`<a class="card hero h-hero" href="${href(head)}">${art(head.art,1,head)}<div class="in">${kick(head)}<h2 class="serif">${esc(T(head))}</h2><p>${esc(pick(head.lead))}</p></div></a>`;
   const grp=[['国内','国内のニュース'],['論文',st.aud==='pub'?'研究のニュース':'論文'],['海外','海外のニュース']];
-  const flu=day.widgets&&day.widgets.flu;let shown=false;
+  const flu=day.widgets&&day.widgets.flu;
+  if(flu)h+=`<div class="h-widget">${fluChart(flu)}</div>`;
+  h+='<div class="h-secs">';
   grp.forEach(([k,label])=>{const g=rest.filter(x=>x.kind===k);if(!g.length)return;
-    h+=`<div class="sec"><h2>${label}</h2><span>${g.length}本</span></div><ul class="rows">${g.map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`;
-    if(!shown&&flu){h+=fluChart(flu);shown=true}});
+    h+=`<div class="sec"><h2>${label}</h2><span>${g.length}本</span></div><ul class="rows">${g.map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`});
   const other=rest.filter(x=>!grp.some(g=>g[0]===x.kind));
   if(other.length)h+=`<div class="sec"><h2>そのほか</h2></div><ul class="rows">${other.map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`;
-  if(!shown&&flu)h+=fluChart(flu);
-  h+=`<p class="note">毎朝6時ごろ更新。元の記事や論文をもとに、読む人に合わせて書き直しています。診療の判断は、元の論文・ガイドライン・添付文書で確かめてください。</p>`;
+  h+=`</div><p class="note h-note">毎朝6時ごろ更新。元の記事や論文をもとに、読む人に合わせて書き直しています。診療の判断は、元の論文・ガイドライン・添付文書で確かめてください。</p></div>`;
   view(h);bindBanner();
   if(st.seen!==d){st.seen=d;save()}$('newdot').hidden=true;
 }
@@ -454,7 +511,7 @@ function viewArticle(id){
   $('bar').innerHTML=`<button type="button" class="ib" id="backbtn" aria-label="もどる">${I.back}</button><div class="bartitle" id="bt">${esc(T(it))}</div><button type="button" class="ib" id="sharebtn" aria-label="共有">${I.share}</button><button type="button" class="ib${saved?' on':''}" id="savebtn" aria-label="あとで読む" aria-pressed="${saved}">${saved?I.marked:I.mark}</button>`;
   $('backbtn').onclick=goBack;
   const body=pick(it.body),paras=Array.isArray(body)?body:(body?[body]:[]);
-  let h=`<article class="article">${art(it.art,1,it)}<div style="margin-top:16px">${kick(it)}</div>
+  let h=`<div class="agrid"><article class="article">${art(it.art,1,it)}<div style="margin-top:16px">${kick(it)}</div>
     <h1 class="serif">${esc(T(it))}</h1>
     <div class="byline"><span>${esc(it.source)}</span>${it.published?`<span>${jp(it.published)}</span>`:''}<span>${mins(it)}分で読めます</span></div>
     <p class="lead">${esc(pick(it.lead))}</p>`;
@@ -474,9 +531,11 @@ function viewArticle(id){
   if(Q(it))h+=`<section class="card quiz" id="quiz"></section>`;
   h+=`${it._photo&&it._photo.credit?`<p class="credit">写真：${it._photo.url?`<a href="${esc(it._photo.url)}" target="_blank" rel="noopener">${esc(it._photo.credit)}</a>`:esc(it._photo.credit)}</p>`:''}<div class="card src"><div><b>${esc(it.source)}</b>元の記事・論文</div><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">ひらく ${I.ext}</a></div></article>`;
   const same=(days[it._d]||{items:[]}).items,ix=same.findIndex(x=>x.id===it.id),nx=same[ix+1];
+  h+='<aside class="aside">';
   if(nx)h+=`<a class="card next" href="${href(nx)}"><span class="eyebrow">つぎの記事</span><b class="serif">${esc(T(nx))}</b></a>`;
   const rel=items().filter(x=>x.id!==it.id&&(!nx||x.id!==nx.id)&&x.tags.some(t=>it.tags.includes(t))).slice(0,3);
   if(rel.length)h+=`<div class="sec"><h2>関連ニュース</h2></div><ul class="rows">${rel.map(row).join('')}</ul>`;
+  h+='</aside></div>';
   view(h,true);window.scrollTo(0,0);
   if(Q(it))drawQuiz(it,null);
   $('savebtn').onclick=()=>{const i=st.saved.indexOf(it.id);if(i<0)st.saved.unshift(it.id);else st.saved.splice(i,1);save();const on=st.saved.includes(it.id),b=$('savebtn');b.classList.toggle('on',on);b.innerHTML=on?I.marked:I.mark;b.setAttribute('aria-pressed',on);toast(on?'あとで読むに入れました':'あとで読むから外しました')};
@@ -545,7 +604,7 @@ function viewSettings(focus){
   else if(deferredPrompt)app=`<div class="line"><span>ホーム画面に追加<small>アプリとして毎朝すぐ開けます</small></span><button type="button" class="pill" id="inst">追加</button></div>`;
   else if(IOS)app=`<div class="howto"><b>iPhone・iPad</b><br>Safari の共有ボタン（□に↑）→「ホーム画面に追加」→「追加」</div>`;
   else app=`<div class="howto"><b>Android（Chrome）</b><br>右上の ︙ →「ホーム画面に追加」または「アプリをインストール」<br><b>iPhone（Safari）</b><br>共有ボタン →「ホーム画面に追加」</div>`;
-  const h=`<h2 class="h">設定</h2>
+  const h=`<div class="narrow"><h2 class="h">設定</h2>
   <div class="group"><b>読む人</b><div class="seg">${AUD.map(([k,l])=>`<button type="button" data-aud="${k}" aria-pressed="${st.aud===k}">${l}</button>`).join('')}</div></div>
   <div class="group"><b>文字の大きさ</b><div class="seg">${FS.map(([k,l])=>`<button type="button" data-fs="${k}" aria-pressed="${st.fs===k}">${l}</button>`).join('')}</div></div>
   <div class="group" id="g-tabs"><b>タブ　<span style="font-weight:400">右のつまみをドラッグで並べ替え</span></b><div class="card"><ul class="tl" id="tl">${on.length?on.map((t,i)=>`<li data-i="${i}"><button type="button" class="rm" data-rm="${esc(t)}" aria-label="${esc(t)}を外す">−</button><span>${esc(t)}</span><span class="grip" data-grip="${i}" role="button" tabindex="0" aria-label="${esc(t)}を並べ替え（上下キーでも動かせます）">${I.grip}</span></li>`).join(''):'<li><span style="color:var(--mut);font-weight:400">トップだけ表示中</span></li>'}</ul>
@@ -555,7 +614,7 @@ function viewSettings(focus){
     <a class="line" href="#/days"><span>過去の号</span><span aria-hidden="true">›</span></a>
     <button type="button" class="line" id="reload" style="width:100%;border:0;background:none;padding:0;text-align:left"><span>最新の号を読み込む</span><span aria-hidden="true">↻</span></button>
     <a class="line" href="/"><span>カシオレ工房へ<small>ほかの作品も無料で遊べます</small></span><span aria-hidden="true">›</span></a></div></div>
-  <p class="note">要約は元の記事・論文をもとに AI（Claude）が書いています。誤りに気づいたら、工房のお問い合わせからお知らせください。</p>`;
+  <p class="note">要約は元の記事・論文をもとに AI（Claude）が書いています。誤りに気づいたら、工房のお問い合わせからお知らせください。</p></div>`;
   view(h);
   if(focus){const el=$(focus);if(el)el.scrollIntoView({block:'start'})}
   const inst=$('inst');if(inst)inst.onclick=doInstall;
@@ -591,6 +650,13 @@ $('main').addEventListener('click',e=>{
     if(e.key==='ArrowUp'&&i>0)j=i-1;if(e.key==='ArrowDown'&&i<st.tabs.length-1)j=i+1;if(j==null)return;e.preventDefault();
     [st.tabs[i],st.tabs[j]]=[st.tabs[j],st.tabs[i]];save();const y=scrollY;viewSettings();window.scrollTo(0,y);const n=document.querySelector(`[data-grip="${j}"]`);if(n)n.focus({preventScroll:true})});
 })();
+
+/* ---------- キー操作（PC） ---------- */
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key==='/'){e.preventDefault();location.hash='#/search';setTimeout(()=>{const q=$('q');if(q)q.focus()},30)}
+  else if(e.key==='Escape'&&location.hash.startsWith('#/a/'))goBack();
+});
 
 /* ---------- スクロール（バーの影・読んだ量） ---------- */
 addEventListener('scroll',()=>{
