@@ -88,6 +88,8 @@ def main():
                 cur['d'].append(body)
             elif key == 'pc':
                 cur['pc'].append(parse_pc(body, where))
+            elif key == 'ab':
+                cur['ab'] = [t.strip() for t in body.split(',') if t.strip()]
             elif key == 'o':
                 cur.setdefault('o', []).append(body)
             elif key == 'os':

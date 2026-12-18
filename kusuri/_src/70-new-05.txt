@@ -187,6 +187,7 @@ m 体内でシタラビンに変わるプロドラッグ（日本で開発）。
 v 2026-12-18 | サンラビン点滴静注用150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058234
 
 # onco | x | x
+ab BH-AC
 @ アクラルビシン | aclarubicin | アクラシノン | アントラサイクリン系
 ! hi
 f 注射用20mg
@@ -200,6 +201,7 @@ m ドキソルビシンと同じアントラサイクリンで、心毒性と骨
 v 2026-12-18 | アクラシノン注射用20mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053424
 
 # onco | x | x
+ab ACR
 @ ソブゾキサン | sobuzoxane | ペラゾリン | トポイソメラーゼII阻害薬
 ! hi
 f 細粒400mg・800mg（分包）

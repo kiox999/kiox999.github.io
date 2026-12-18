@@ -27,6 +27,7 @@ i アタザナビル（禁忌）、CYP3A4・UGT1A1
 m 通常のイリノテカンと量が違うので取り違えに注意
 ! hi
 v 2026-12-18 | オニバイド点滴静注43mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068749
+ab nal-IRI
 
 @ ノギテカン | nogitecan | ハイカムチン | トポイソメラーゼI阻害薬
 f 注射用1.1mg／点滴静注液1mg/1mL
@@ -54,6 +55,7 @@ i 特になし
 m 国内で開発
 ! hi
 v 2026-12-18 | カルセド注射用20mg/50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049228
+ab AMR
 
 @ ミトキサントロン | mitoxantrone | ノバントロン | 抗腫瘍性抗生物質
 f 注10・20mg
@@ -69,6 +71,7 @@ i 特になし
 m 尿が青くなると伝える
 ! hi
 v 2026-12-18 | ノバントロン注10mg/20mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048378
+ab MIT
 
 @ フルダラビン | fludarabine | フルダラ | 代謝拮抗薬（プリン）
 f 注50mg／錠10mg
@@ -97,6 +100,7 @@ i 特になし
 m 1コースで長期寛解が得られる
 ! hi
 v 2026-12-18 | ロイスタチン注8mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048599
+ab 2-CdA
 
 @ ネララビン | nelarabine | アラノンジー | 代謝拮抗薬（プリン）
 f 注250mg
@@ -124,6 +128,7 @@ m 小児がんで使う
 pc 分割投与 ; 15 μg/kg/回 ; 1日1回 5日間 静注 ; 上限 500μg/回
 pc 1回投与（30kg未満） ; 0.045 mg/kg/回 ; 1回 静注
 v 2026-12-18 | コスメゲン静注用0.5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054773
+ab ACT-D
 
 @ ニムスチン | nimustine | ニドラン | アルキル化薬（ニトロソウレア）
 f 注25・50mg
@@ -138,6 +143,7 @@ i 特になし
 m 骨髄抑制は4〜6週後に
 ! hi
 v 2026-12-18 | ニドラン注射用25mg/50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043575
+ab ACNU
 
 @ ラニムスチン | ranimustine | サイメリン | アルキル化薬（ニトロソウレア）
 f 注50・100mg
@@ -150,6 +156,7 @@ i 特になし
 m 国内で開発
 ! hi
 v 2026-12-18 | 注射用サイメリン50mg/100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00003679
+ab MCNU
 
 @ プロカルバジン | procarbazine | 塩酸プロカルバジン | アルキル化薬
 f カプセル50mg
@@ -163,6 +170,7 @@ i MAO阻害作用（チラミン・SSRI）、アルコール
 m 食品・薬の相互作用に注意
 ! hi
 v 2026-12-18 | 塩酸プロカルバジンカプセル50mg「TYP」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067901
+ab PCZ
 
 @ ネダプラチン | nedaplatin | アクプラ | 白金製剤
 f 注10・50・100mg
@@ -176,6 +184,7 @@ i 腎毒性のある薬
 m 国内で開発。頭頸部・子宮頸がんに
 ! hi
 v 2026-12-18 | アクプラ静注用10/50/100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00024597
+ab CDGP
 
 @ エストラムスチン | estramustine | エストラサイト | アルキル化薬・エストロゲン
 f カプセル156.7mg
@@ -213,6 +222,7 @@ a 末梢神経障害、好中球減少、PML（まれ）
 i 強いCYP3A4阻害薬
 m ホジキンリンパ腫・ALCLに
 v 2026-12-18 | アドセトリス点滴静注用50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062654
+ab BV
 
 @ ポラツズマブ ベドチン | polatuzumab vedotin | ポライビー | 抗体薬物複合体（CD79b）
 f 点滴静注30・140mg
@@ -224,6 +234,7 @@ a 末梢神経障害、骨髄抑制
 i CYP3A4
 m びまん性大細胞型B細胞リンパ腫の初回治療に
 v 2026-12-18 | ポライビー点滴静注用30mg・140mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069362
+ab Pola
 
 @ イノツズマブ オゾガマイシン | inotuzumab ozogamicin | ベスポンサ | 抗体薬物複合体（CD22）
 f 点滴静注1mg
@@ -235,6 +246,7 @@ a 肝中心静脈閉塞症、骨髄抑制
 i QT延長薬
 m 移植予定なら肝VODに注意
 v 2026-12-18 | ベスポンサ点滴静注用1mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067282
+ab InO
 
 @ ゲムツズマブ オゾガマイシン | gemtuzumab ozogamicin | マイロターグ | 抗体薬物複合体（CD33）
 f 点滴静注5mg
@@ -246,6 +258,7 @@ a 投与時反応、骨髄抑制、肝VOD
 i 特になし
 m 1時間前に抗ヒスタミン薬と解熱鎮痛薬を前投与。高尿酸血症の予防も
 v 2026-12-18 | マイロターグ点滴静注用5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055283
+ab GO
 
 @ エロツズマブ | elotuzumab | エムプリシティ | 抗SLAMF7抗体
 f 点滴静注300・400mg
@@ -538,6 +551,7 @@ a 過敏反応、悪心
 i 特になし
 m 肝細胞相で腫瘍を見つけやすい
 v 2026-12-18 | EOB・プリモビスト注シリンジ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053760
+ab Gd-EOB-DTPA, EOB
 
 @ 硫酸バリウム | barium sulfate | バリトゲンHD, バリトップHD, エネマスター注腸散, バリブライト, バリコンクMX, バリテスターA, ネオバルギンEHD, コロンフォート | 消化管造影剤
 f 散・懸濁液
@@ -577,6 +591,7 @@ a ショック（まれ）
 i 特になし
 m ヨウ素を含む
 v 2026-12-18 | ジアグノグリーン注射用25mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055405
+ab ICG
 
 @ フルオレセイン | fluorescein | フルオレサイト | 蛍光眼底造影剤
 f 静注500mg
@@ -599,6 +614,7 @@ a 局所の水疱・壊死（強陽性）
 i 生ワクチン（麻しんなど）接種後1か月以内は反応が弱まる、ステロイド（反応が出にくい）
 m BCG接種の影響を受ける。成人はIGRAが主
 v 2026-12-18 | 一般診断用精製ツベルクリン（PPD）1人用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00005882
+ab PPD
 
 @ コシントロピン | cosyntropin | コートロシン | 副腎皮質刺激ホルモン（診断用）
 f 注0.25mg

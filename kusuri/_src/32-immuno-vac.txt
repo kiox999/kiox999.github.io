@@ -16,6 +16,7 @@ pc ネフローゼ（頻回再発） ; 2.5 mg/kg/日 分2 ; 内服、トラフ�
 pc ネフローゼ（ステロイド抵抗性） ; 5 mg/kg/日 分2 ; 内服、トラフ濃度で調整 ;  ; 100mg/mL ネオーラル内用液10%
 pc 川崎病（急性期） ; 5 mg/kg/日 分2 ; 内服、原則5日間 ;  ; 100mg/mL ネオーラル内用液10%
 v 2026-12-18 | ネオーラル内用液10%・カプセル | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057440
+ab CyA
 
 @ ミコフェノール酸モフェチル | mycophenolate mofetil | セルセプト | 代謝拮抗系免疫抑制薬
 f カプセル250mg／懸濁用散
@@ -28,6 +29,7 @@ a 下痢、骨髄抑制、感染症
 i 制酸剤・コレスチラミン（吸収低下）、アシクロビル
 m 妊娠可能な人は避妊が必要
 v 2026-12-18 | セルセプトカプセル250・懸濁用散31.8% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065980
+ab MMF
 
 @ アザチオプリン | azathioprine | イムラン, アザニン | 代謝拮抗系免疫抑制薬
 f 錠50mg
@@ -41,6 +43,7 @@ i アロプリノール（大きく減量）、フェブキソスタット（禁
 m 開始前にNUDT15遺伝子を調べる
 pc IBD・自己免疫性疾患 ; 1-2 mg/kg/日 ; 内服（リウマチ性疾患は3mg/kg/日まで）
 v 2026-12-18 | イムラン錠50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054447
+ab AZA, AZP
 
 @ ミゾリビン | mizoribine | ブレディニン | 代謝拮抗系免疫抑制薬
 f 錠25・50mg／OD錠25・50
@@ -53,6 +56,7 @@ a 高尿酸、骨髄抑制
 i 特になし
 m 副作用が比較的少ない
 v 2026-12-18 | ブレディニン錠25/50 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00000175
+ab MZR
 
 @ ブシラミン | bucillamine | リマチル | 抗リウマチ薬（csDMARD）
 f 錠50・100mg
@@ -86,6 +90,7 @@ a 肝障害、間質性肺炎、下痢、高血圧
 i ワルファリン
 m 半減期が非常に長く、中止時はコレスチラミンで除去
 v 2026-12-18 | アラバ錠10/20/100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049738
+ab LEF
 
 @ トファシチニブ | tofacitinib | ゼルヤンツ | JAK阻害薬
 f 錠5mg
@@ -149,6 +154,7 @@ m 開始前に結核（IGRA）・HBVを確認
 pc 川崎病（急性期） ; 5 mg/kg/回 ; 単回点滴
 pc クローン病・潰瘍性大腸炎 ; 5 mg/kg/回 ; 0・2・6週、以後8週ごと点滴
 v 2026-12-18 | レミケード点滴静注用100 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048579
+ab IFX
 
 @ アダリムマブ | adalimumab | ヒュミラ | 抗TNF-α抗体
 f 皮下注20・40・80mg（ペン・シリンジ）
@@ -162,6 +168,7 @@ a 注射部位反応、感染症、結核
 i 生ワクチン
 m バイオシミラーがある
 v 2026-12-18 | ヒュミラ皮下注20/40/80mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068024
+ab ADA
 
 @ エタネルセプト | etanercept | エンブレル | TNF受容体融合タンパク
 f 皮下注10・25・50mg
@@ -174,6 +181,7 @@ i 生ワクチン
 m 半減期が短く、感染時に止めやすい
 pc 若年性特発性関節炎 ; 0.2-0.4 mg/kg/回 ; 週2回 皮下注 ; 上限 25mg/回
 v 2026-12-18 | エンブレル皮下注用10mg・25mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056972
+ab ETN
 
 @ ゴリムマブ | golimumab | シンポニー | 抗TNF-α抗体
 f 皮下注50mg
@@ -187,6 +195,7 @@ a 感染症、注射部位反応
 i 生ワクチン
 m 月1回
 v 2026-12-18 | シンポニー皮下注50mgシリンジ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067997
+ab GLM
 
 @ セルトリズマブ ペゴル | certolizumab pegol | シムジア | 抗TNF-α抗体（Fabペグ化）
 f 皮下注200mg
@@ -199,6 +208,7 @@ a 感染症、注射部位反応
 i 生ワクチン
 m 胎盤移行が少なく妊娠中にも使われる
 v 2026-12-18 | シムジア皮下注200mgシリンジ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067749
+ab CZP
 
 @ トシリズマブ | tocilizumab | アクテムラ | 抗IL-6受容体抗体
 f 点滴静注80・200・400mg／皮下注162mg
@@ -217,6 +227,7 @@ pc 多関節型JIA ; 8 mg/kg/回 ; 4週ごと 点滴静注
 pc 全身型JIA ; 8 mg/kg/回 ; 2週ごと 点滴静注（1週まで短縮可）
 pc CRS（30kg未満） ; 12 mg/kg/回 ; 点滴静注
 v 2026-12-18 | アクテムラ点滴静注用・皮下注162mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054586
+ab TCZ
 
 @ サリルマブ | sarilumab | ケブザラ | 抗IL-6受容体抗体
 f 皮下注150・200mg
@@ -241,6 +252,7 @@ i 生ワクチン。抗TNF製剤と併用しない
 m 感染症が比較的少ない
 pc 多関節型JIA ; 10 mg/kg/回 ; 0・2・4週、以後4週ごと 点滴静注（75kg以上は成人量）
 v 2026-12-18 | オレンシア点滴静注用250mg・皮下注125mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058784
+ab ABT
 
 @ ウステキヌマブ | ustekinumab | ステラーラ | 抗IL-12/23 p40抗体
 f 皮下注45mg／点滴静注130mg
@@ -253,6 +265,7 @@ a 感染症、注射部位反応
 i 生ワクチン
 m 間隔が長い
 v 2026-12-18 | ステラーラ皮下注45mg・点滴静注130mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00072186
+ab UST
 
 @ セクキヌマブ | secukinumab | コセンティクス | 抗IL-17A抗体
 f 皮下注75mgシリンジ・150mgペン・300mgペン
@@ -314,6 +327,7 @@ a 上気道炎、投与時反応
 i 生ワクチン
 m 腸に選択的で全身の免疫抑制が少ない
 v 2026-12-18 | エンタイビオ点滴静注用300mg・皮下注108mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067620
+ab VDZ
 
 @ デュピルマブ | dupilumab | デュピクセント | 抗IL-4受容体α抗体
 f 皮下注200・300mg
@@ -399,6 +413,7 @@ a 投与時反応・アナフィラキシー、血清病、血球減少
 i 生ワクチン（併用禁忌）
 m 事前に試験投与（2.5mgを1時間以上）。本投与は6時間以上かけて。前投薬（ステロイド・抗ヒスタミン）は実際に広く行う
 v 2026-12-18 | サイモグロブリン点滴静注用25mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055997
+ab ATG
 
 @ バシリキシマブ | basiliximab | シムレクト | 抗CD25抗体
 f 静注用20mg／小児用静注用10mg
@@ -425,6 +440,7 @@ a 注射部位の腫れ・痛み（再接種で強い）、発熱
 i 免疫抑制薬（効果減弱）
 m 結合型ワクチン（PCV）と組み合わせることも
 v 2026-12-18 | ニューモバックスNPシリンジ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069058
+ab PPSV23
 
 @ 肺炎球菌ワクチン（結合型） | pneumococcal conjugate vaccine | プレベナー20, バクニュバンス | 不活化ワクチン
 f 注0.5mL
@@ -437,6 +453,7 @@ a 発熱、注射部位反応
 i 免疫抑制薬
 m 小児・65歳とも定期接種
 v 2026-12-18 | プレベナー20水性懸濁注・バクニュバンス水性懸濁注シリンジ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071371
+ab PCV
 
 @ インフルエンザHAワクチン | influenza HA vaccine | インフルエンザHAワクチン | 不活化ワクチン
 f 注0.5mL
@@ -460,6 +477,7 @@ a 鼻水、鼻閉
 i 抗インフルエンザ薬（効果減弱）、アスピリンなどサリチル酸系・ジクロフェナク・メフェナム酸（ライ症候群）
 m 注射が苦手な子どもに。ゼラチン過敏は要注意
 v 2026-12-18 | フルミスト点鼻液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071428
+ab LAIV
 
 @ 乾燥組換え帯状疱疹ワクチン | recombinant zoster vaccine | シングリックス | 不活化ワクチン
 f 筋注用0.5mL
@@ -472,6 +490,7 @@ a 注射部位の痛み・腫れ（強い）、発熱、筋肉痛
 i 特になし
 m 免疫抑制中でも打てる。2025年から65歳の定期接種に
 v 2026-12-18 | シングリックス筋注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068049
+ab RZV
 
 @ 乾燥弱毒生水痘ワクチン | live attenuated varicella vaccine | 乾燥弱毒生水痘ワクチン「ビケン」 | 生ワクチン
 f 皮下注0.5mL
@@ -495,6 +514,7 @@ a 発熱、発疹
 i 免疫抑制薬（併用禁忌）。輸血・グロブリン（3か月以上、大量療法200mg/kg以上は6か月以上あける）
 m 接種前1か月と接種後2か月は避妊を
 v 2026-12-18 | ミールビック | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071609
+ab MR
 
 @ おたふくかぜワクチン | live attenuated mumps vaccine | おたふくかぜ生ワクチン | 生ワクチン
 f 皮下注0.5mL
@@ -517,6 +537,7 @@ a 接種部位の化膿、腋窩リンパ節腫脹、コッホ現象（結核感
 i 免疫抑制薬（併用禁忌）
 m 接種後10日以内の強い反応（コッホ現象）は結核感染を疑う
 v 2026-12-18 | 乾燥BCGワクチン（経皮用・1人用） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00025422
+ab BCG
 
 @ B型肝炎ワクチン | hepatitis B vaccine | ヘプタバックス-II, ビームゲン | 不活化ワクチン
 f 注0.25・0.5mL
@@ -540,6 +561,7 @@ a 注射部位の腫れ、発熱
 i 特になし
 m 2024年4月から4種混合＋Hibの代わりに
 v 2026-12-18 | ゴービック水性懸濁注シリンジ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070807
+ab DPT-IPV-Hib
 
 @ Hibワクチン | Haemophilus influenzae type b vaccine | アクトヒブ | 不活化ワクチン
 f 皮下注0.5mL
@@ -551,6 +573,7 @@ a 注射部位反応
 i 特になし
 m 5種混合でまとめて打つことが多い
 v 2026-12-18 | アクトヒブ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056042
+ab Hib
 
 @ ロタウイルスワクチン | rotavirus vaccine | ロタリックス, ロタテック | 生ワクチン（経口）
 f 内用液
@@ -574,6 +597,7 @@ a 注射部位の痛み、失神（接種直後、座らせて30分観察）
 i 特になし
 m 男性も任意で接種できる
 v 2026-12-18 | シルガード9水性懸濁筋注シリンジ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068902
+ab 9vHPV
 
 @ 日本脳炎ワクチン | Japanese encephalitis vaccine | ジェービックV, エンセバック | 不活化ワクチン
 f 皮下注0.5mL
@@ -657,6 +681,7 @@ a 注射部位の腫れ
 i 特になし
 m 成人の追加免疫にも使える（妊婦への接種は海外の推奨）
 v 2026-12-18 | トリビック | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067231
+ab Tdap
 
 @ 抗HBs人免疫グロブリン | hepatitis B immunoglobulin | ヘブスブリン, 抗HBs人免疫グロブリン | 免疫グロブリン
 f 筋注1000単位／静注
@@ -669,3 +694,4 @@ i 生ワクチン
 m ワクチン未接種・抗体陰性の曝露者に
 pc HBs汚染事故後・新生児の追加 ; 32-48 単位/kg/回 ; 筋注 ;  ; 200単位/mL 抗HBs人免疫グロブリン筋注「JB」
 v 2026-12-18 | ヘブスブリン筋注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057315
+ab HBIG

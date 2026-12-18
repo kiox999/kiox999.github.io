@@ -12,6 +12,7 @@ i 特になし
 m 嫌気性菌もカバー。腹部手術の予防に
 pc 小児 ; 60-80 mg/kg/日 分3 ; 静注・点滴（分3〜4）。重症は150mg/kg/日まで ; 上限 4000mg/日
 v 2026-12-18 | フルマリン静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047379
+ab FMOX
 
 @ ビアペネム | biapenem | オメガシン | カルバペネム系
 f 注0.3g
@@ -23,6 +24,7 @@ a 下痢、肝障害
 i バルプロ酸（禁忌）
 m 国内で開発
 v 2026-12-18 | オメガシン点滴用0.3g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048596
+ab BIPM
 
 @ パニペネム・ベタミプロン | panipenem/betamipron | カルベニン | カルバペネム系
 f 注0.25・0.5g
@@ -35,6 +37,7 @@ i バルプロ酸（禁忌）
 m 小児で使われてきた
 pc 小児 ; 30-60 mg/kg/日 分3 ; 30分以上で点滴。重症は100mg/kg/日まで ; 上限 2000mg/日
 v 2026-12-18 | カルベニン点滴用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00002670
+ab PAPM/BP
 
 @ リンコマイシン | lincomycin | リンコシン | リンコマイシン系
 f 注300・600mg、1・1.5g／カプセル250mg
@@ -57,6 +60,7 @@ pc 小児 筋注 ; 10-15 mg/kg/回 ; 1日2〜3回筋注
 pc 小児 内服 ; 20-30 mg/kg/日 分3 ; 分3〜4
 v 2026-12-18 | リンコシン注射液／カプセル250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054325
 os FDA添付文書（リンコマイシン注） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61f4851d-d919-400d-912a-05eb9dca11d4
+ab LCM
 
 @ オフロキサシン | ofloxacin | タリビッド | ニューキノロン系
 f 錠100mg
@@ -75,6 +79,7 @@ i 制酸剤・鉄（吸収低下）
 m 古いキノロン。点眼・点耳でよく使う
 v 2026-12-18 | タリビッド錠100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055118
 os FDA添付文書（オフロキサシン錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=93ed9f70-b44f-496b-bdfc-c1bd5f1c260b
+ab OFLX
 
 @ テトラサイクリン | tetracycline | アクロマイシンV | テトラサイクリン系
 f カプセル50・250mg
@@ -94,6 +99,7 @@ v 2026-12-18 | アクロマイシンVカプセル50mg・250mg | https://www.kegg
 
 # antiinf | x | x
 os FDA添付文書（テトラサイクリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=32a409a0-fea6-411a-8218-c1c7df46d664／／CDC マラリア治療表（2026年8月） | https://www.cdc.gov/malaria/media/pdfs/2026/06/Malaria-Treatment-Tables-8-11-26.pdf
+ab TC
 
 @ アミカシン（吸入） | amikacin liposome inhalation | アリケイス | アミノグリコシド系（吸入）
 f 吸入液590mg
@@ -107,6 +113,7 @@ i 特になし
 m 多剤併用に上乗せ。12か月で培養陰性化しなければ見直す
 v 2026-12-18 | アリケイス吸入液590mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069358
 os FDA添付文書（Arikayce） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=499ab990-2b21-474f-aaba-d86388965f40
+ab ALIS
 
 @ ベダキリン | bedaquiline | サチュロ | 抗結核薬（多剤耐性）
 f 錠100mg
@@ -145,6 +152,7 @@ a 胃腸症状
 i 特になし
 m 白血病治療時の腸管殺菌に
 v 2026-12-18 | ポリミキシンB硫酸塩錠100万単位「ファイザー」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071082
+ab PL-B
 
 @ カナマイシン（内服） | kanamycin (oral) | カナマイシンカプセル250mg「明治」 | アミノグリコシド系（腸管非吸収）
 f カプセル250mg
@@ -160,6 +168,7 @@ m 適応は感染性腸炎。肝性脳症の腸管殺菌は適応外
 # cardio | x | x
 pc 小児 ; 50-100 mg/kg/日 分4 ; 内服
 v 2026-12-18 | カナマイシンカプセル250mg「明治」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056455
+ab KM
 
 @ イソプレナリン | isoprenaline | プロタノールL | β作動薬
 f 注0.2mg／1mg
@@ -219,6 +228,7 @@ a 胃部不快、食欲低下、吐き気、下痢、発疹
 i 特になし
 m 効果は限定的
 v 2026-12-18 | ノイキノン錠10mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070126
+ab CoQ10
 
 @ イソソルビド硝酸（注射） | isosorbide dinitrate inj | ニトロール注 | 硝酸薬（注射）
 f 注5mg/10mL
@@ -235,6 +245,7 @@ m 冠動脈造影時の冠攣縮にも
 
 # resp | x | x
 v 2026-12-18 | ニトロール注5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00008698
+ab ISDN
 
 @ アミノフィリン | aminophylline | ネオフィリン, アプニション | キサンチン誘導体（注射）
 f 注250mg
@@ -536,6 +547,7 @@ a 潮紅、下痢、リンパ球減少、PML（まれ）
 i 特になし
 m 最初の潮紅は食事と一緒に飲むと減る
 v 2026-12-18 | テクフィデラカプセル120・240mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066589
+ab DMF
 
 @ ナタリズマブ | natalizumab | タイサブリ | 抗α4インテグリン抗体
 f 点滴静注300mg
@@ -663,6 +675,7 @@ a 刺激感、グラム陰性菌毛嚢炎、偽膜性大腸炎（まれ）
 i 特になし
 m 単独より過酸化ベンゾイルと組む
 v 2026-12-18 | ダラシンTゲル1%/ローション1% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059132
+ab CLDM
 
 @ オゼノキサシン | ozenoxacin | ゼビアックス | 抗菌外用薬（キノロン）
 f ローション・油性クリーム2%
@@ -708,6 +721,7 @@ a 刺激感
 i ワルファリン（作用増強の報告）
 m 白癬・カンジダ症・癜風に
 v 2026-12-18 | フロリードDクリーム1% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052412
+ab MCZ
 
 @ クロトリマゾール | clotrimazole | エンペシド | 抗真菌外用薬（イミダゾール）
 f クリーム1%／腟錠100mg（後発品）
@@ -882,6 +896,7 @@ a 刺激感
 i 特になし
 m 結膜炎・麦粒腫に
 v 2026-12-18 | タリビッド点眼液0.3% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052556
+ab OFLX
 
 @ ジクロフェナク点眼 | diclofenac eye drops | ジクロード | NSAIDs点眼
 f 点眼液0.1%
@@ -948,6 +963,7 @@ a 注射部位反応
 i 特になし
 m 小学校入学前の追加接種が勧められる
 v 2026-12-18 | イモバックスポリオ皮下注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060666
+ab IPV
 
 @ 沈降ジフテリア破傷風混合トキソイド | DT toxoid | DTビック | 不活化ワクチン
 f 皮下注0.5mL
@@ -961,6 +977,7 @@ a 注射部位の腫れ
 i 特になし
 m 2期の追加接種
 v 2026-12-18 | DTビック | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052421
+ab DT
 
 @ 黄熱ワクチン | yellow fever vaccine | 黄熱ワクチン | 生ワクチン
 f 皮下注0.5mL

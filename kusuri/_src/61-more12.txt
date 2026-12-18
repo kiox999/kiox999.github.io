@@ -17,6 +17,7 @@ i UGT1A1誘導薬（併用禁忌）、Mg・Ca・Al制酸薬（2時間前か4時�
 m 持効性注射に移る前に忍容性を確かめる
 v 2026-12-18 | ボカブリア錠30mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070466
 os FDA添付文書（Vocabria） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66d450fb-cca4-476c-b0c7-c0730e3e4cf3
+ab CAB
 
 @ ネビラピン | nevirapine | ビラミューン | 抗HIV薬（NNRTI）
 f 錠200mg
@@ -32,6 +33,7 @@ i CYP3A誘導（多くの薬の濃度低下）
 m 最初の数週で皮疹・肝障害が出やすい
 v 2026-12-18 | ビラミューン錠200 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00044630
 os FDA添付文書（nevirapine錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6e93829-7024-48f6-8023-da6ff27dfc0a／／FDA添付文書（nevirapine徐放錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=690da74b-2481-47fc-93ae-8340e0caf0a4
+ab NVP
 
 @ ペグインターフェロン アルファ-2a | peginterferon alfa-2a | ペガシス | 抗HBV薬（インターフェロン）
 f 皮下注90・180μg
@@ -49,6 +51,7 @@ v 2026-12-18 | ペガシス皮下注90μg/180μg | https://www.kegg.jp/medicus-b
 
 # resp | x | x
 os FDA添付文書（Pegasys） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d9290e5b-6d40-2318-e053-2995a90a9916
+ab PEG-IFN
 
 @ デキサメタゾン シペシル酸エステル（点鼻） | dexamethasone cipecilate | エリザス | ステロイド点鼻薬
 f 点鼻粉末200μg
@@ -308,6 +311,7 @@ a ジスキネジア、チューブ関連合併症
 i —
 m 進行期パーキンソン病の日内変動に
 v 2026-12-18 | デュオドーパ配合経腸用液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066384
+ab LCIG
 
 @ アンベノニウム | ambenonium | マイテラーゼ | コリンエステラーゼ阻害薬
 f 錠10mg
@@ -381,6 +385,7 @@ m 飲めない小児のけいれん予防に
 # psy | x | x
 pc けいれん予防・鎮静 ; 4-7 mg/kg/日 ; 直腸内（標準量）
 v 2026-12-18 | ルピアール坐剤25/50/100 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00004835
+ab PB
 
 @ バルベナジン | valbenazine | ジスバル | VMAT2阻害薬
 f カプセル20・40mg
@@ -511,6 +516,7 @@ a 不正出血、脱出、骨盤内感染
 i —
 m 避妊・過多月経・月経困難症に
 v 2026-12-18 | ミレーナ52mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052815
+ab LNG-IUS
 
 @ セトロレリクス | cetrorelix | セトロタイド | GnRHアンタゴニスト
 f 注射用0.25mg
@@ -715,6 +721,7 @@ i フェブキソスタット・トピロキソスタット（禁忌）、アロ
 m NUDT15遺伝子多型で副作用が強く出ることがある
 ! hi
 v 2026-12-18 | ロイケリン散10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056053
+ab 6-MP
 
 @ ロペグインターフェロン アルファ-2b | ropeginterferon alfa-2b | ベスレミ | インターフェロン（長時間作用）
 f 皮下注250・500μgシリンジ
@@ -765,6 +772,7 @@ a 注射部位の痛み、失神
 i 免疫抑制薬・ステロイドなど（抗体産生低下）
 m 尖圭コンジローマの原因型にも効く
 v 2026-12-18 | ガーダシル水性懸濁筋注シリンジ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059715
+ab 4vHPV
 
 @ HPVワクチン（2価） | HPV vaccine (2-valent) | サーバリックス | 不活化ワクチン（組換え）
 f 筋注0.5mL
@@ -779,6 +787,7 @@ m 16・18型を予防
 
 # diag | x | x
 v 2026-12-18 | サーバリックス | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071882
+ab 2vHPV
 
 @ ガドテリドール | gadoteridol | プロハンス | ガドリニウム造影剤（マクロ環型）
 f 静注
@@ -861,6 +870,7 @@ a 悪心、顔面紅潮、尿意
 i —
 m 下垂体機能検査に。下垂体腺腫で下垂体卒中に注意
 v 2026-12-18 | TRH注0.5mg「ニプロ」、ヒルトニン0.5mg注射液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070893 , https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048088
+ab TRH
 
 @ プラルモレリン | pralmorelin | GHRP科研 | GH分泌促進因子（診断用）
 f 静注100μg
@@ -885,6 +895,7 @@ i —
 m クッシング症候群の鑑別などに
 pc CRH試験 ; 1.5 μg/kg/回 ; 早朝空腹時に30秒で静注 ; 上限 100μg/回
 v 2026-12-18 | ヒトCRH静注用100μg「ニプロ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070895
+ab CRH
 
 @ ゴナドレリン | gonadorelin | LH-RH注, ヒポクライン | 視床下部ホルモン（診断用）
 f 注0.1mg
@@ -896,6 +907,7 @@ a 頭痛、悪心
 i —
 m 下垂体LH分泌機能検査に
 v 2026-12-18 | LH-RH注0.1mg「ニプロ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070896
+ab LH-RH
 
 @ L-アルギニン（検査） | L-arginine | アルギニン点滴静注30g「AY」 | GH分泌刺激（診断用）
 f 点滴30g（10%、300mL）
@@ -933,6 +945,7 @@ a 光線過敏、肝障害、血圧低下
 i 光線過敏を起こす薬（テトラサイクリン、ニューキノロン、セイヨウオトギリソウなど）、チオペンタール（肝障害）
 m 膀胱癌・悪性神経膠腫を術中に光らせる。投与後48時間は強い光を避ける
 v 2026-12-18 | アラグリオ内用剤1.5g、アラベル内用剤1.5g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070669 , https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061982
+ab 5-ALA
 
 @ フルデオキシグルコース（18F） | fludeoxyglucose F-18 | FDGスキャン | 放射性医薬品（PET）
 f 静注
@@ -947,6 +960,7 @@ m 投与前4時間以上絶食（心サルコイドーシスは12時間以上）
 
 # pain | x | x
 v 2026-12-18 | FDGスキャン注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051049
+ab FDG
 
 @ ジブカイン・サリチル酸配合（注射） | dibucaine/sodium salicylate | ネオビタカイン | 局所麻酔薬配合鎮痛薬
 f 注2・5mL

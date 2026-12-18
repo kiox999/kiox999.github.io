@@ -123,6 +123,7 @@ i ニューキノロン・テトラサイクリン・ビスホスホネート・
 m 高齢者・腎障害で漫然と続けない。定期的にマグネシウムを測る
 pc 便秘（1歳以上） ; 20-80 mg/kg/日 分2 ; 食後に内服（開始は40mg/kg/日）
 v 2026-12-18 | マグミット錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071810
+ab MgO
 
 @ センノシド | sennoside | プルゼニド | 刺激性下剤
 f 錠12mg
@@ -228,6 +229,7 @@ i 特になし
 m 立った姿勢で入れない（直腸穿孔のおそれ）。左側臥位で
 v 2026-12-18 | グリセリン浣腸「オヲタ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00003310
 pc 一般（ガイドライン） ; 1-2 mL/kg/回 ; 1回 ; 上限 30mL/回
+ab GE
 
 @ ビサコジル | bisacodyl | テレミンソフト | 刺激性下剤（坐剤）
 f 坐剤2・10mg
@@ -404,6 +406,7 @@ pc ペンタサ（クローン病） ; 40-60 mg/kg/日 分3 ; 1日3回 食後
 pc リアルダ活動期（23kg超） ; 80 mg/kg/日 分1 ; 1日1回 食後 ; 上限 4800mg/日
 pc リアルダ寛解期（23kg超） ; 40 mg/kg/日 分1 ; 1日1回 食後 ; 上限 2400mg/日
 v 2026-12-18 | ペンタサ錠250mg・500mg／アサコール錠400mg／リアルダ錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057106
+ab 5-ASA
 
 @ ウルソデオキシコール酸 | ursodeoxycholic acid | ウルソ | 利胆薬
 f 錠50・100mg／顆粒5%
@@ -417,6 +420,7 @@ a 下痢、かゆみ
 i 陰イオン交換樹脂・アルミニウム制酸剤（吸収低下）
 m 原発性胆汁性胆管炎の第一選択
 v 2026-12-18 | ウルソ錠50mg・100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00050265
+ab UDCA
 
 @ リファキシミン | rifaximin | リフキシマ | リファマイシン系（腸管非吸収）
 f 錠200mg

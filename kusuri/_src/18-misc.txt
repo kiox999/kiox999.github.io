@@ -12,6 +12,7 @@ i NSAIDs・ST合剤・PPI（濃度上昇）、葉酸（効果に影響するが�
 m 毎日飲むと重い骨髄抑制（死亡例あり）。「週1回」の指示を必ず確認
 ! hi
 v 2026-12-18 | リウマトレックスカプセル2mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00045664
+ab MTX
 
 @ ヒドロキシクロロキン | hydroxychloroquine | プラケニル | 抗マラリア薬（SLEなど）
 f 錠200mg
@@ -24,6 +25,7 @@ a 網膜症（累積量で）、皮疹、低血糖、QT延長
 i QT延長薬、インスリン・血糖降下薬（低血糖）
 m 開始前と年1回の眼科検査
 v 2026-12-18 | プラケニル錠200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065746
+ab HCQ
 
 @ タクロリムス（内服） | tacrolimus | プログラフ, グラセプター | カルシニューリン阻害薬
 f カプセル0.5・1・5mg（プログラフ、1日2回）／徐放カプセル（グラセプター、1日1回）／注5mg
@@ -40,6 +42,7 @@ i CYP3A4阻害薬（マクロライド・アゾール系・グレープフルー
 m 相互作用が多い。抗菌薬を追加するときは必ず確認
 ! hi
 v 2026-12-18 | プログラフカプセル0.5mg/1mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00044346
+ab TAC, FK506
 
 @ 免疫グロブリン | immunoglobulin (IVIG) | 献血ヴェノグロブリンIH, 献血グロベニン-I, 献血ベニロン-I, ピリヴィジェン, ガンマガード | 血漿分画製剤
 f 静注2.5・5・10g（5%・10%製剤）
@@ -57,4 +60,5 @@ m 最初の1時間は0.01mL/kg/分、問題なければ上げてよい（0.06mL/
 pc 川崎病 ; 2 g/kg/回 ; 6時間以上かけて1回
 pc ITP ; 0.4 g/kg/日 分1 ; 1日1回・5日まで
 v 2026-12-18 | 献血ヴェノグロブリンIH10%静注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067459
+ab IVIG
 

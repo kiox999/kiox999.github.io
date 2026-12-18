@@ -144,6 +144,7 @@ a 刺激感、乾燥
 i アルコール（ジスルフィラム様反応、飲酒は避ける）、ジスルフィラム、ワルファリン、リチウム、5-FU、ブスルファン、シクロスポリン
 m 酒さの赤み・丘疹に。がん性皮膚潰瘍のにおい対策にも
 v 2026-12-18 | ロゼックスゲル0.75% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065137
+ab MNZ
 
 @ ソフピロニウム | sofpironium | エクロックゲル | 抗コリン外用薬（多汗症）
 f ゲル5%
@@ -179,6 +180,7 @@ a 局所刺激
 i —
 m 中耳炎・外耳炎・副鼻腔炎に
 v 2026-12-18 | ベストロン耳鼻科用1% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053928
+ab CMX
 
 @ ロメフロキサシン（点耳） | lomefloxacin | ロメフロン耳科用 | 抗菌点耳薬
 f 耳科用液0.3%
@@ -193,6 +195,7 @@ m 外耳炎・中耳炎に
 
 # eye | x | x
 v 2026-12-18 | ロメフロン耳科用液0.3% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053863
+ab LFLX
 
 @ ベタキソロール点眼 | betaxolol | ベタキソロール点眼液0.5%「SW」 | β遮断点眼薬（緑内障）
 f 点眼0.5%
@@ -358,6 +361,7 @@ a しみる
 i —
 m 結膜炎・麦粒腫などに
 v 2026-12-18 | オゼックス点眼液0.3% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051405
+ab TFLX
 
 @ ノルフロキサシン点眼 | norfloxacin | ノフロ | 抗菌点眼薬（ニューキノロン）
 f 点眼0.3%
@@ -369,6 +373,7 @@ a しみる
 i —
 m 古くからあるキノロン点眼
 v 2026-12-18 | ノフロ点眼液0.3% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052936
+ab NFLX
 
 @ ロメフロキサシン点眼 | lomefloxacin | ロメフロン | 抗菌点眼薬（ニューキノロン）
 f 点眼0.3%、ミニムス
@@ -380,6 +385,7 @@ a しみる
 i —
 m 眼軟膏もある
 v 2026-12-18 | ロメフロン点眼液0.3% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053919
+ab LFLX
 
 @ ピマリシン点眼 | pimaricin | ピマリシン | 抗真菌点眼薬
 f 点眼5%、眼軟膏1%
@@ -501,6 +507,7 @@ i —
 m インヒビターのある血友病、後天性血友病、第VII因子欠乏症、グランツマン病の出血に
 ! hi
 v 2026-12-18 | ノボセブンHI静注用シリンジ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070289
+ab rFVIIa
 
 @ 血液凝固第VIII因子製剤 | factor VIII | アドベイト, アディノベイト, エイフスチラ, イロクテイト, コバールトリイ, ノボエイト, ジビイ, クロスエイトMC, コンファクトF, エイフスチラなど | 血漿分画製剤（凝固因子）
 f 静注用
@@ -512,6 +519,7 @@ a インヒビター発生、アレルギー
 i —
 m 目安として1単位/kgで第VIII因子活性が約2%上がる
 v 2026-12-18 | アドベイト静注用キット | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068273
+ab FVIII
 
 @ 血液凝固第IX因子製剤 | factor IX | ベネフィクス, オルプロリクス, イデルビオン, ノバクトM, オルプロリクスなど | 血漿分画製剤（凝固因子）
 f 静注用
@@ -523,6 +531,7 @@ a インヒビター発生、アレルギー、血栓症
 i —
 m 目安として1単位/kgで約1%上がる。ベネフィクスは日本人で約0.5〜0.7%と低め
 v 2026-12-18 | ベネフィクス静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062058
+ab FIX
 
 @ 乾燥人血液凝固第XIII因子 | factor XIII | フィブロガミンP | 血漿分画製剤（凝固因子）
 f 静注240単位
@@ -537,6 +546,7 @@ a アレルギー
 i —
 m 第XIII因子欠乏、縫合不全・瘻孔、IgA血管炎の腹痛・関節痛に
 v 2026-12-18 | フィブロガミンP静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056637
+ab FXIII
 
 @ カプラシズマブ | caplacizumab | カブリビ | 抗vWF抗体
 f 注10mg
@@ -831,6 +841,7 @@ a アレルギー、血栓
 i —
 m 遺伝性血管性浮腫の発作、処置前の予防に
 v 2026-12-18 | ベリナートP静注用500・ベリナート皮下注用2000 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056636
+ab C1-INH
 
 @ イカチバント | icatibant | フィラジル | ブラジキニンB2受容体拮抗薬
 f 皮下注30mg

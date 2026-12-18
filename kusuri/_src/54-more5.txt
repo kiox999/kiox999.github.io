@@ -13,6 +13,7 @@ a 錐体外路症状、高プロラクチン
 i アドレナリン・クロザピン（併用禁忌）、CYP2D6阻害薬、CYP3A4誘導・阻害薬、QT延長薬
 m 2週ごとの注射
 v 2026-12-18 | リスパダールコンスタ筋注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056941
+ab RLAI
 
 @ アリピプラゾール（持効性注射） | aripiprazole long-acting | エビリファイ持続性水懸筋注 | 非定型抗精神病薬（持効性注射）
 f 筋注300・400mg
@@ -24,6 +25,7 @@ a アカシジア、注射部位の痛み、高血糖
 i アドレナリン・クロザピン（併用禁忌）。CYP2D6・3A4阻害薬で減量（片方で400→300mg、両方で400→200mg）
 m 月1回の注射
 v 2026-12-18 | エビリファイ持続性水懸筋注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065428
+ab AOM
 
 @ ハロペリドールデカン酸エステル | haloperidol decanoate | ハロマンス | 定型抗精神病薬（持効性注射）
 f 筋注50・100mg

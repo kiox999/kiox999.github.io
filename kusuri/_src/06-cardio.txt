@@ -86,6 +86,7 @@ a 一過性の胸部不快・顔面紅潮・数秒の心停止、気管支攣縮
 i ジピリダモール（アデノシンが増えて作用増強）、テオフィリン（効果減弱）
 m 心電図をつけて、腕の太い静脈から一気に入れる。数秒の心静止を患者に予告
 v 2026-12-18 | アデホス-Lコーワ注10・20・40mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00050726
+ab ATP
 
 @ プロカインアミド | procainamide | アミサリン | 抗不整脈薬（Ia群）
 f 錠125・250mg／注100mg・200mg
@@ -163,6 +164,7 @@ i MAO阻害薬・三環系（作用増強）
 m 中心静脈からが基本。末梢なら太い静脈を選び漏れに注意
 ! hi
 v 2026-12-18 | ノルアドリナリン注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054875
+ab NAd, NA
 
 @ ドパミン | dopamine | イノバン, カタボン | カテコラミン
 f 注100mg/5mL・200mg/10mL／プレフィルド（0.1%・0.3%・0.6%）
@@ -175,6 +177,7 @@ i MAO阻害薬
 m 敗血症性ショックではノルアドレナリンより不整脈が多い。徐脈の一時的な対応にも
 ! hi
 v 2026-12-18 | イノバン注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070853
+ab DOA
 
 @ ドブタミン | dobutamine | ドブトレックス, ドブポン | カテコラミン（β1作動）
 f 注100mg／プレフィルド（0.1%・0.3%・0.6%）
@@ -188,6 +191,7 @@ i β遮断薬（効果減弱）
 m 低心拍出の急性心不全・心原性ショックに。血圧が低いときはノルアドレナリンと組む
 ! hi
 v 2026-12-18 | ドブトレックス注射液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00001217
+ab DOB
 
 @ バソプレシン | vasopressin | ピトレシン | 下垂体後葉ホルモン
 f 注20単位/1mL
@@ -204,6 +208,7 @@ i 特になし
 m ノルアドレナリンの量を減らす目的で併用。漸増はせず一定量で
 ! hi
 v 2026-12-18 | ピトレシン注射液20 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055860
+ab AVP
 
 @ ミルリノン | milrinone | ミルリーラ | PDE3阻害薬
 f 注10mg/10mL／プレフィルド
@@ -229,6 +234,7 @@ a 頭痛、低血圧、反射性頻脈、耐性（長時間持続で）
 i PDE5阻害薬（シルデナフィル・タダラフィルなど、重い低血圧・禁忌）
 m 急性心不全の前負荷・後負荷を下げる。注射はポリ塩化ビニルに吸着するので専用ラインで
 v 2026-12-18 | ミリスロール注・ニトロペン舌下錠0.3mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071097 , https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052507
+ab NTG
 
 @ 硝酸イソソルビド | isosorbide dinitrate | ニトロール, ニトロールR, フランドル | 硝酸薬
 f 錠5mg／徐放カプセル20mg（ニトロールR）／テープ40mg／スプレー1.25mg/1噴霧／注5mg/10mL／点滴静注50mg・100mgバッグ
@@ -243,6 +249,7 @@ a 頭痛、低血圧、耐性
 i PDE5阻害薬・リオシグアト（禁忌）
 m 休薬時間を作って耐性を防ぐ
 v 2026-12-18 | ニトロール錠5mg・Rカプセル・スプレー・点滴静注バッグ、フランドルテープ40mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053078 , https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055030
+ab ISDN
 
 @ ニコランジル | nicorandil | シグマート | 冠血管拡張薬（K-ATPチャネル開口）
 f 錠2.5・5mg／注2mg・12mg・48mg
@@ -267,6 +274,7 @@ a 低血圧、徐脈、腎機能悪化
 i 降圧薬・PDE5阻害薬
 m 低血圧が出やすく、少量から始めるのが一般的
 v 2026-12-18 | ハンプ注射用1000 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00008757
+ab hANP
 
 @ サクビトリルバルサルタン | sacubitril/valsartan | エンレスト | ARNI
 f 錠50・100・200mg／小児用粒状錠12.5・31.25mg

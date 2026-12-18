@@ -61,6 +61,7 @@ a インフルエンザ様症状、うつ、肝障害
 i 小柴胡湯（禁忌）
 m 多発性硬化症の再発予防の基本薬
 v 2026-12-18 | アボネックス筋注30μgペン | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062740
+ab IFN-β1a
 
 @ インターフェロン ベータ-1b | interferon beta-1b | ベタフェロン | 多発性硬化症治療薬
 f 皮下注960万単位
@@ -72,6 +73,7 @@ a 注射部位反応、インフルエンザ様症状
 i 小柴胡湯（禁忌）
 m 隔日の自己注射
 v 2026-12-18 | ベタフェロン皮下注用960万国際単位 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057562
+ab IFN-β1b
 
 @ グラチラマー | glatiramer | コパキソン | 多発性硬化症治療薬
 f 皮下注20mg
@@ -366,6 +368,7 @@ i —
 m プルトニウム・アメリシウム・キュリウムの体内汚染に。亜鉛を排泄するので長期なら亜鉛製剤（Zn-DTPA）へ。妊婦は避けたい
 pc 体内汚染 ; 17 mg/kg/回 ; 1日1回点滴静注か緩徐静注 ; 上限 1000mg/回
 v 2026-12-18 | ジトリペンタートカル静注1000mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059784
+ab DTPA
 
 @ ハブ抗毒素 | habu antivenom | 乾燥はぶウマ抗毒素 | 抗毒素血清
 f 注射用6,000単位（溶解後約20mL）
@@ -486,6 +489,7 @@ a 膀胱刺激症状、にんにく臭
 i —
 m 間質性膀胱炎（ハンナ型）に
 v 2026-12-18 | ジムソ膀胱内注入液50% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069227
+ab DMSO
 
 @ イソコナゾール（腟錠） | isoconazole | アデスタン腟錠 | 抗真菌外用薬（イミダゾール）
 f 腟錠300mg

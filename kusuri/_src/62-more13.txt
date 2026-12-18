@@ -11,6 +11,7 @@ a 腎障害、聴覚障害（第8脳神経障害）
 i ループ利尿薬、バンコマイシン、白金製剤
 m アミカシンに近い
 v 2026-12-18 | エクサシン注射液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051271
+ab ISP
 
 @ ジベカシン | dibekacin | パニマイシン | アミノグリコシド系
 f 注50・100mg
@@ -24,6 +25,7 @@ i ループ利尿薬、バンコマイシン、白金製剤
 m 緑膿菌にも効く
 pc 筋注 ; 1-2 mg/kg/日 分2 ; 1日1〜2回に分けて筋注（点滴は不可）
 v 2026-12-18 | パニマイシン注射液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053488
+ab DKB
 
 @ パズフロキサシン | pazufloxacin | パシル, パズクロス | ニューキノロン系（注射）
 f 点滴300・500・1000mg
@@ -39,6 +41,7 @@ m 注射専用のニューキノロン。原則14日以内
 
 # abxpo | x | x
 v 2026-12-18 | パズクロス点滴静注液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058861
+ab PZFX
 
 @ デメクロサイクリン | demeclocycline | レダマイシン | テトラサイクリン系
 f カプセル150mg
@@ -55,6 +58,7 @@ m 腎性尿崩症を起こす作用でSIADHに使われることがある
 # antiinf | x | x
 v 2026-12-18 | レダマイシンカプセル150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058329
 os FDA添付文書（demeclocycline錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=539add06-e0a0-401a-b4f6-20776084aa9c
+ab DMCTC
 
 @ スピラマイシン | spiramycin | スピラマイシン錠150万単位「サノフィ」 | マクロライド系
 f 錠150万単位
@@ -71,6 +75,7 @@ m 妊婦のトキソプラズマ初感染で胎児への感染を防ぐ
 # pain | x | x
 v 2026-12-18 | スピラマイシン錠150万単位「サノフィ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067625
 os 米国HIV日和見感染症ガイドライン（トキソプラズマ） | https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/toxoplasma-gondii
+ab SPM
 
 @ インドメタシン ファルネシル | indometacin farnesil | インフリー | NSAIDs
 f カプセル100・200mg
@@ -108,6 +113,7 @@ a メトヘモグロビン血症、急な中止で肺高血圧のリバウンド
 i —
 m 中止は1ppmまで漸減してから。専用の投与装置を使う
 v 2026-12-18 | アイノフロー吸入用800ppm | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00072025
+ab NO, iNO
 
 @ 酸素 | oxygen | 医療用酸素 | 医療用ガス
 f ガス
@@ -119,6 +125,7 @@ a CO2ナルコーシス、酸素中毒、未熟児網膜症（新生児）
 i —
 m ガイドラインではCOPDなどのSpO2目標は88〜92%。火気厳禁
 v 2026-12-18 | 医療用酸素（日本ガスコム） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069851
+ab O2
 
 @ オキシメテバノール | oxymethebanol | メテバニール | 鎮咳薬（麻薬性）
 f 錠2mg
@@ -817,6 +824,7 @@ m 在宅で自己注射できる
 # topical | x | x
 pc 無ガンマグロブリン血症 ; 50-200 mg/kg/回 ; 週1回皮下（2週ごとなら倍量） ;  ; 200mg/mL ハイゼントラ
 v 2026-12-18 | ハイゼントラ20%皮下注・キュービトル20%皮下注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00072090
+ab SCIG
 
 @ ベタメタゾン吉草酸・ゲンタマイシン | betamethasone valerate/gentamicin | リンデロンVG | ステロイド・抗菌薬配合外用
 f 軟膏、クリーム、ローション
@@ -900,6 +908,7 @@ m 尋常性白斑のPUVA療法に。PUVAで皮膚癌の報告あり
 
 # eye | x | x
 v 2026-12-18 | オクソラレン錠10mg・ローション | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053037
+ab 8-MOP
 
 @ デキサメタゾン点眼 | dexamethasone | サンテゾーン, ビジュアリン | ステロイド点眼薬（強め）
 f 点眼0.02・0.1%、眼軟膏
@@ -911,6 +920,7 @@ a 眼圧上昇、感染症の悪化
 i —
 m 角膜上皮剥離・角膜潰瘍、ウイルス・真菌・結核・化膿性の眼疾患には原則使わない。連用で眼圧上昇
 v 2026-12-18 | サンテゾーン点眼液0.02%・0.1% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070791
+ab DEX
 
 @ ベタメタゾン・フラジオマイシン点眼 | betamethasone/fradiomycin | リンデロンA | ステロイド・抗菌薬配合点眼
 f 点眼・点鼻液、眼・耳科用軟膏
@@ -951,6 +961,7 @@ m 緑膿菌にも効く。眼瞼炎・涙嚢炎・麦粒腫・結膜炎・角膜
 v 2026-12-18 | ゲンタマイシン点眼液0.3%「日点」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067845
 
 # onco | x | x
+ab GM
 
 @ ストレプトゾシン | streptozocin | ザノサー | アルキル化薬（ニトロソウレア）
 f 点滴1g
@@ -979,6 +990,7 @@ i —
 m 血管肉腫・腎がん、神経芽腫のジヌツキシマブ療法に
 ! hi
 v 2026-12-18 | イムネース注35 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00006048
+ab IL-2
 
 @ BCG（膀胱内注入） | BCG intravesical | イムノブラダー | 膀胱内注入療法
 f 膀胱内用40・80mg
@@ -1005,6 +1017,7 @@ i —
 m 膀胱がん術後の単回膀胱内注入によく使う
 ! hi
 v 2026-12-18 | ピノルビン注射用10/20/30mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067192
+ab THP
 
 @ チオテパ | thiotepa | リサイオ | アルキル化薬
 f 点滴静注液100mg
@@ -1035,6 +1048,7 @@ m 髄腔内には絶対に入れない
 # kampo | x | x
 pc 白血病・リンパ腫 ; 0.07-0.1 mg/kg/回 ; 週1回静注
 v 2026-12-18 | 注射用フィルデシン1mg/3mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00014354
+ab VDS
 
 @ 炙甘草湯 | shakanzoto | ツムラ炙甘草湯 | 漢方薬
 f エキス顆粒

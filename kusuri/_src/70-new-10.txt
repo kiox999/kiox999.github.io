@@ -98,6 +98,7 @@ m いまの主な出番はカテ室での冠攣縮誘発試験。バックアッ
 v 2026-12-18 | オビソート注射用0.1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055178
 
 # uro | x | x
+ab ACh
 @ ピペリドレート | piperidolate | ダクチル | 抗コリン薬（鎮痙）
 f 錠50mg
 d 1日150〜200mgを3〜4回に分けて
@@ -123,6 +124,7 @@ m 1本で目にも耳にも鼻にも使えるデキサメタゾン液。目に�
 v 2026-12-18 | オルガドロン点眼・点耳・点鼻液0.1% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052375
 
 # eye | x | x
+ab DEX
 @ ヘレニエン | helenien | アダプチノール | 網膜色素変性症治療薬
 f 錠5mg
 d 網膜色素変性症の視野・暗順応の一時的改善：1回5mgを1日2〜4回

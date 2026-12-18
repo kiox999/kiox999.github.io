@@ -76,6 +76,7 @@ a ほとんどない
 i 特になし
 m 最も弱いランク
 v 2026-12-18 | プレドニゾロン軟膏0.5%「VTRS」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070310
+ab PSL
 
 @ ベタメタゾン・カルシポトリオール | calcipotriol/betamethasone | ドボベット | 活性型ビタミンD3＋ステロイド外用
 f 軟膏・ゲル・フォーム
@@ -155,6 +156,7 @@ a 刺激感
 i 特になし
 m 脂漏性皮膚炎にも
 v 2026-12-18 | ニゾラールクリーム/ローション2% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053029
+ab KCZ
 
 @ テルビナフィン（外用） | terbinafine | ラミシールクリーム | 抗真菌外用薬（アリルアミン）
 f クリーム・外用液1%
@@ -166,6 +168,7 @@ a 刺激感
 i 特になし
 m 白癬に。乳児寄生菌性紅斑には液剤（アルコール）の刺激に注意
 v 2026-12-18 | ラミシールクリーム1%/外用液1% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053481
+ab TBF
 
 @ エフィナコナゾール | efinaconazole | クレナフィン | 爪白癬外用薬
 f 爪外用液10%
@@ -233,6 +236,7 @@ a 皮膚刺激、甲状腺機能異常（広範囲・長期）
 i 特になし
 m 乾いてから効く
 v 2026-12-18 | イソジン液10％／イソジンガーグル液7％ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055060
+ab PVP-I
 
 @ 白糖・ポビドンヨード | sucrose/povidone-iodine | ユーパスタ | 褥瘡・皮膚潰瘍治療薬
 f 軟膏

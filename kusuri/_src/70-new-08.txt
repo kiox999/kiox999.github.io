@@ -52,6 +52,7 @@ v 2026-12-18 | トロビシン筋注用2g | https://www.kegg.jp/medicus-bin/japi
 
 # abxpo | x | x
 os WHO 淋菌・クラミジア・梅毒治療の推奨 2024 | https://hivpreventioncoalition.unaids.org/sites/default/files/attachments/updated_sti_recommendations_who.pdf
+ab SPCM
 @ セフロキサジン | cefroxadine | オラスポア | 第1世代セフェム
 f 小児用ドライシロップ10%（100mg/g）
 d 小児用製剤のみ（成人用の剤形はない）
@@ -64,6 +65,7 @@ m セファレキシンと同じ経口の第1世代セフェム（ブドウ球�
 v 2026-12-18 | オラスポア小児用ドライシロップ10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054093
 
 # abxiv | x | x
+ab CXD
 @ セフミノクス | cefminox | メイセリン | セファマイシン系
 f 静注用1g
 d 1日2gを2回に分けて静注または点滴（1〜2時間）
@@ -78,6 +80,7 @@ m セフメタゾールと同じセファマイシン系（嫌気性菌のバク
 v 2026-12-18 | メイセリン静注用1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055063
 
 # abxiv | x | x
+ab CMNX
 @ ラタモキセフ | latamoxef | シオマリン | オキサセフェム系
 f 静注用1g
 d 1日1〜2gを2回に分けて静注または点滴
@@ -92,6 +95,7 @@ m フロモキセフと同じオキサセフェム系（セフェムの骨格の
 v 2026-12-18 | シオマリン静注用1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049977
 
 # abxiv | x | x
+ab LMOX
 @ ドリペネム | doripenem | フィニバックス | カルバペネム系
 f 点滴静注用0.25・0.5g、キット0.25g
 d 1回0.25gを1日2〜3回、30分以上かけて点滴
@@ -107,6 +111,7 @@ m メロペネムと同じカルバペネム系（緑膿菌・嫌気性菌まで
 v 2026-12-18 | フィニバックス点滴静注用0.25g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059816
 
 # abxiv | x | x
+ab DRPM
 @ セフタジジム・アビバクタム | ceftazidime/avibactam | ザビセフタ | βラクタマーゼ阻害薬配合セフェム
 f 配合点滴静注用（1瓶 アビバクタム0.5g／セフタジジム2g）
 d 1回2.5gを1日3回、2時間かけて点滴
@@ -122,6 +127,7 @@ v 2026-12-18 | ザビセフタ配合点滴静注用 | https://www.kegg.jp/medicu
 
 # antiinf | x | x
 os FDA添付文書（Avycaz） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d9c2803f-dc9c-4b19-b4a3-8303bc8c15fd
+ab CAZ/AVI
 @ レナカパビル | lenacapavir | シュンレンカ | 抗HIV薬（長時間作用注射）
 ! hi
 f 錠300mg／皮下注463.5mg（1回2本で927mg）
@@ -142,6 +148,7 @@ v 2026-12-18 | シュンレンカ錠300mg、シュンレンカ皮下注463.5mg |
 
 # antiinf | x | x
 os FDA添付文書（Sunlenca） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5652804-29c4-40d7-aeb2-0142ed2a7b5b
+ab LEN
 @ マリバビル | maribavir | リブテンシティ | 抗CMV薬（UL97キナーゼ阻害）
 f 錠200mg
 d 適応：移植後（造血幹細胞移植を含む）の既存治療に難治性のCMV感染症

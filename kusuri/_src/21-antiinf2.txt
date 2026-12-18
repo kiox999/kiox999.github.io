@@ -14,6 +14,7 @@ i 強いCYP3A・P-gp誘導薬（禁忌）、多価陽イオン（鉄・マグネ
 m HIVの初回治療で最もよく使われる1日1錠の薬。HBV合併例は中止で肝炎が再燃する（警告）
 v 2026-12-18 | ビクタルビ配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068004
 os FDA添付文書（Biktarvy） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=664cb8f0-1f65-441b-b0d9-ba3d798be309
+ab BIC/FTC/TAF
 
 @ ドルテグラビル | dolutegravir | テビケイ | 抗HIV薬（インテグラーゼ阻害）
 f 錠50mg
@@ -31,6 +32,7 @@ i 多価陽イオン（吸収低下）、メトホルミン（濃度上昇）、
 m 耐性ができにくい
 v 2026-12-18 | テビケイ錠50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062687
 os FDA添付文書（Tivicay） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63df5af3-b8ac-4e76-9830-2dbb340af922
+ab DTG
 
 @ エムトリシタビン・テノホビル アラフェナミド | emtricitabine/tenofovir alafenamide | デシコビ | 抗HIV薬（NRTI配合）
 f 配合錠LT（FTC 200mg/TAF 10mg）・HT（FTC 200mg/TAF 25mg）
@@ -45,6 +47,7 @@ i リファンピシン（濃度低下）
 m HIV治療の骨格薬。HBV合併例は中止で肝炎が再燃する（警告）
 v 2026-12-18 | デシコビ配合錠LT・HT | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066579
 os FDA添付文書（Descovy） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06f66e98-e6ee-4538-9506-6c1282cc14c1／／CDC PrEP 臨床ガイダンス | https://www.cdc.gov/hivnexus/hcp/prep/
+ab FTC/TAF
 
 @ エムトリシタビン・テノホビル ジソプロキシル | emtricitabine/tenofovir disoproxil | ツルバダ | 抗HIV薬（NRTI配合）・PrEP
 f 配合錠
@@ -61,6 +64,7 @@ i 腎毒性のある薬
 m 2024年にPrEPの適応が国内で承認。HBV合併例は中止で肝炎が再燃する（警告）
 v 2026-12-18 | ツルバダ配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057386
 os FDA添付文書（Truvada） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=54e82b13-a037-49ed-b4b3-030b37c0ecdd／／CDC PrEP 臨床ガイダンス | https://www.cdc.gov/hivnexus/hcp/prep/
+ab FTC/TDF
 
 @ ラルテグラビル | raltegravir | アイセントレス | 抗HIV薬（インテグラーゼ阻害）
 f 錠400・600mg
@@ -77,6 +81,7 @@ i リファンピシンなどUGT1A1誘導薬（濃度低下）、マグネシウ
 m 相互作用が少ない。ガイドラインでは妊婦や曝露後予防にも使われる
 v 2026-12-18 | アイセントレス錠400mg・600mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055287
 os FDA添付文書（ISENTRESS） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89a5ec53-d956-4329-8004-0f40f51c88a3
+ab RAL
 
 @ ダルナビル・コビシスタット | darunavir/cobicistat | プレジコビックス | 抗HIV薬（プロテアーゼ阻害）
 f 配合錠（ダルナビル800mg/コビシスタット150mg）
@@ -90,6 +95,7 @@ i 強いCYP3A阻害（多数の薬と相互作用）
 m 耐性に強い。併用薬を必ず確認
 v 2026-12-18 | プレジコビックス配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066568
 os FDA添付文書（PREZCOBIX） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9c38fdb6-d0ba-4f16-a0e3-85d9ec334d9f
+ab DRV/c
 
 @ エンテカビル | entecavir | バラクルード | 抗HBV薬（核酸アナログ）
 f 錠0.5mg
@@ -106,6 +112,7 @@ i 特になし
 m 中止後に肝炎が急に悪化することがある（警告）。やめた後も数か月は経過をみる。免疫抑制治療前のHBV再活性化予防にも
 v 2026-12-18 | バラクルード錠0.5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052162
 os FDA添付文書（BARACLUDE） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20
+ab ETV
 
 @ テノホビル アラフェナミド | tenofovir alafenamide | ベムリディ | 抗HBV薬（核酸アナログ）
 f 錠25mg
@@ -119,6 +126,7 @@ i リファンピシン（禁忌）、カルバマゼピンなどP-gp誘導薬�
 m 腎・骨への影響がTDFより少ない。中止後に肝炎が重く再燃することがある（警告）。HIV合併では単独で使わない
 v 2026-12-18 | ベムリディ錠25mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066590
 os FDA添付文書（VEMLIDY） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72e6b33c-0351-4070-9172-eeaa186c01d2
+ab TAF
 
 @ グレカプレビル・ピブレンタスビル | glecaprevir/pibrentasvir | マヴィレット | 抗HCV薬（DAA）
 f 配合錠（G100mg/P40mg）／配合顆粒小児用（1包 G50mg/P20mg）
@@ -136,6 +144,7 @@ i スタチン（アトルバスタチンは禁忌）・ダビガトラン（濃
 m 全ジェノタイプに。HBV再活性化に注意
 v 2026-12-18 | マヴィレット配合錠・配合顆粒小児用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067158
 os FDA添付文書（MAVYRET） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7bf99777-0401-9095-8645-16c6e907fcc0
+ab GLE/PIB
 
 @ ソホスブビル・ベルパタスビル | sofosbuvir/velpatasvir | エプクルーサ | 抗HCV薬（DAA）
 f 配合錠
@@ -153,6 +162,7 @@ i アミオダロン（重い徐脈）、PPI・H2遮断薬（吸収低下）
 m 非代償性肝硬変でも使えるDAA。HBV再活性化に注意
 v 2026-12-18 | エプクルーサ配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067888
 os FDA添付文書（EPCLUSA） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f30631a-ee3b-4cfe-866b-964df3f0a44f
+ab SOF/VEL
 
 @ ソホスブビル・レジパスビル | sofosbuvir/ledipasvir | ハーボニー | 抗HCV薬（DAA）
 f 配合錠（レジパスビル90mg/ソホスブビル400mg）
@@ -170,6 +180,7 @@ i アミオダロン（重い徐脈）、制酸剤・PPI（吸収低下）
 m ジェノタイプ1・2の慢性肝炎・代償性肝硬変に。HBV再活性化に注意
 v 2026-12-18 | ハーボニー配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065737
 os FDA添付文書（HARVONI） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4ec77e4-bae8-4db0-b3d5-bde09c5fa075
+ab LDV/SOF
 
 @ レテルモビル | letermovir | プレバイミス | 抗CMV薬（ターミナーゼ阻害）
 f 錠240mg／顆粒分包20・120mg／注240mg
@@ -205,6 +216,7 @@ m ガンシクロビル耐性・骨髄抑制時に。輸液負荷をかけなが
 ! hi
 v 2026-12-18 | 点滴静注用ホスカビル注24mg/mL | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051601
 os FDA添付文書（FOSCAVIR） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=90e3da4e-3b1f-428b-99ca-e4bed1c80028
+ab PFA
 
 @ パリビズマブ | palivizumab | シナジス | 抗RSウイルスヒト化モノクローナル抗体
 f 筋注50mg・100mg
@@ -249,6 +261,7 @@ a 肝障害、QT延長
 i フルコナゾールと同じ
 m 少ない液量で高用量を入れられる。28日を超える投与は検討されていない
 v 2026-12-18 | プロジフ静注液100・200・400 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049849
+ab F-FLCZ
 
 @ ポサコナゾール | posaconazole | ノクサフィル | アゾール系抗真菌薬
 f 錠100mg／注300mg
@@ -265,6 +278,7 @@ i 強いCYP3A4阻害（タクロリムス・シクロスポリンなど）
 m 造血器腫瘍の真菌症予防・ムーコル症に
 v 2026-12-18 | ノクサフィル錠100mg・点滴静注300mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068469
 os FDA添付文書（NOXAFIL） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b073b082-7b57-4423-8c06-4fd4263d6f84
+ab PSCZ
 
 @ イサブコナゾール | isavuconazole | クレセンバ | アゾール系抗真菌薬
 f カプセル40・100mg／注200mg
@@ -293,6 +307,7 @@ i S-1（禁忌）
 m クリプトコックス髄膜炎の導入療法に
 v 2026-12-18 | アンコチル錠500mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052364
 os FDA添付文書（flucytosine） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01d874f9-e073-4092-94ad-da361551d4bf／／IDSA クリプトコックス症ガイドライン（2010、AAFP要約） | https://www.aafp.org/afp/2010/0915/p711
+ab 5-FC
 
 @ アムホテリシンB（内服） | amphotericin B (oral) | ファンギゾンシロップ | ポリエン系抗真菌薬
 f シロップ100mg/mL
@@ -304,6 +319,7 @@ a 悪心、下痢
 i 特になし
 m 口の中に含んでから飲み込む。口腔カンジダにも
 v 2026-12-18 | ファンギゾンシロップ100mg/mL | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052579
+ab AMPH-B
 
 @ ミコナゾール（口腔用） | miconazole oral gel | フロリードゲル, オラビ | アゾール系抗真菌薬
 f 経口用ゲル2%／付着錠50mg（オラビ）
@@ -321,6 +337,7 @@ i ワルファリン（作用が大きく増強・禁忌）
 m ワルファリン内服中は禁忌
 v 2026-12-18 | フロリードゲル経口用2%／オラビ錠口腔用50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059753
 os FDA添付文書（ORAVIG） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dc2427ff-e566-4b48-b289-9e51c011250a／／英国SmPC（Daktarin Oral Gel） | https://www.medicines.org.uk/emc/product/14746/smpc
+ab MCZ
 
 @ アルベンダゾール | albendazole | エスカゾール | 駆虫薬
 f 錠200mg
@@ -499,6 +516,7 @@ i ST合剤（濃度上昇）
 m HBVでは耐性が出やすく、いまはエンテカビル・TAFが主
 v 2026-12-18 | ゼフィックス錠100／エピビル錠150・300 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00046338
 os FDA添付文書（Epivir） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89226149-47fa-4f7d-bb1f-1aa7034486b8／／FDA添付文書（Epivir-HBV） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=83009c27-f54b-47df-b8b2-e2e4e0b8f4e8
+ab 3TC
 
 @ メベンダゾール | mebendazole | メベンダゾール | 駆虫薬
 f 錠100mg

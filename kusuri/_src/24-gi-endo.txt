@@ -236,6 +236,7 @@ a 皮疹・DRESS、無顆粒球症、肝障害、精子減少（可逆）、尿�
 i ジゴキシン・葉酸（吸収低下）
 m 開始3か月は2週ごと、次の3か月は4週ごとに血算・肝機能を
 v 2026-12-18 | サラゾピリン錠500mg・坐剤500mg / アザルフィジンEN錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056356
+ab SASP
 
 @ グリチルリチン酸 | glycyrrhizin | 強力ネオミノファーゲンシー, ネオファーゲン | 肝機能改善薬
 f 静注20・40mL
@@ -248,6 +249,7 @@ a 偽アルドステロン症（低カリウム・高血圧）
 i 利尿薬・甘草含有漢方（低カリウム）
 m カリウムを定期的に
 v 2026-12-18 | 強力ネオミノファーゲンシー静注20mL | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00072063
+ab SNMC
 
 @ 分岐鎖アミノ酸 | branched-chain amino acids | リーバクト, アミノレバンEN | 肝不全用アミノ酸製剤
 f 顆粒（リーバクト）／配合散（アミノレバンEN）／注（アミノレバン）
@@ -261,6 +263,7 @@ a 腹部膨満、下痢
 i 特になし
 m 肝硬変の低アルブミン・肝性脳症に
 v 2026-12-18 | リーバクト配合顆粒 / アミノレバンEN配合散 / アミノレバン点滴静注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057255
+ab BCAA
 
 @ レボカルニチン | levocarnitine | エルカルチン, エルカルチンFF | カルニチン補充薬
 f 錠100・250mg／内用液10%／静注1000mg
@@ -643,6 +646,7 @@ a 甲状腺機能低下、発疹
 i 抗甲状腺薬
 m クリーゼではガイドライン上、抗甲状腺薬の1時間以上あとに使う。131I療法の1週間前に中止
 v 2026-12-18 | ヨウ化カリウム丸50mg「日医工」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058452
+ab KI
 
 @ リオチロニン | liothyronine | チロナミン | 甲状腺ホルモン（T3）
 f 錠5・25μg
@@ -654,6 +658,7 @@ a 動悸、狭心症
 i ワルファリン
 m 作用が速く短い。副腎不全があれば先にステロイドを補う
 v 2026-12-18 | チロナミン錠5μg/25μg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071755
+ab LT3, L-T3
 
 @ ソマトロピン | somatropin | ジェノトロピン, ノルディトロピン, グロウジェクト | 成長ホルモン
 f 皮下注（ペン）
@@ -708,6 +713,7 @@ a 注射部位の皮膚萎縮、感染、血糖上昇
 i デスモプレシン（夜間頻尿用、禁忌）
 m 静注・眼内には使わない
 v 2026-12-18 | ケナコルト-A筋注用関節腔内用水懸注40mg/1mL | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052574
+ab TA
 
 @ ジアゾキシド | diazoxide | ジアゾキシド | 高インスリン性低血糖治療薬
 f カプセル25mg

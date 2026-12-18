@@ -84,6 +84,7 @@ m 発作には効かない（舌下・スプレーを）。休薬時間を作っ
 
 # topical | x | x
 v 2026-12-18 | ニトロダームTTS25mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057082
+ab NTG
 
 @ リドカイン（口腔・咽頭用） | lidocaine viscous | キシロカインビスカス2% | 局所麻酔薬（表面麻酔）
 f 粘稠液2%
@@ -374,6 +375,7 @@ m アンピシリンの吸収をよくした薬
 
 # antiinf | x | x
 v 2026-12-18 | ペングッド錠250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059385
+ab BAPC
 
 @ ホスラブコナゾール | fosravuconazole | ネイリン | アゾール系抗真菌薬（爪白癬）
 f カプセル100mg

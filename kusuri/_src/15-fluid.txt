@@ -12,6 +12,7 @@ i 特になし
 m 大量なら乳酸・酢酸リンゲルのほうがアシドーシスになりにくい。頭部外傷・低ナトリウムでは生食が選ばれる
 v 2026-12-18 | 大塚生食注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00072196
 pc 初期輸液（ボーラス）（ガイドライン） ; 10-20 mL/kg/回 ; 5〜20分で、反応をみて ; 上限 1000mL/回
+ab NS
 
 @ 乳酸リンゲル液 | lactated Ringer's | ラクテック, ソルラクト, ハルトマン, ラクトリンゲル | 等張輸液（細胞外液）
 f 250・500・1000mL（Na 130、K 4、Ca 3、Cl 109、乳酸 28mEq/L）
@@ -24,6 +25,7 @@ i カルシウムを含むのでセフトリアキソン・輸血と同じライ
 m 細胞外液補充の基本。ブドウ糖入り（ラクテックD）もある
 v 2026-12-18 | ラクテック注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060336
 pc 初期輸液（ボーラス）（ガイドライン） ; 10-20 mL/kg/回 ; 5〜20分で、反応をみて ; 上限 1000mL/回
+ab LR
 
 @ 酢酸リンゲル液 | acetated Ringer's | ヴィーンF, ソリューゲンF, ソルアセトF, リナセートF | 等張輸液（細胞外液）
 f 500mL（Na 130、K 4、Ca 3、Cl 109、酢酸 28mEq/L）
@@ -87,6 +89,7 @@ i カリウム保持性利尿薬・ACE阻害薬・ARB・ST合剤（高カリウ�
 m 原液を静注すると心停止（絶対にしない）。キット製剤でも必ず輸液に混ぜてよく振る
 ! hi
 v 2026-12-18 | KCL注10mEqキット「テルモ」・K.C.L.点滴液15%・塩化カリウム徐放錠600mg「St」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051010
+ab KCl
 
 @ リン酸ナトリウム | sodium phosphate | リン酸Na補正液0.5mmol/mL | リン補充薬
 f 補正液20mL（リン0.5mmol/mL、Na 0.75mEq/mL）
@@ -131,6 +134,7 @@ i 筋弛緩薬（作用増強）、カルシウム拮抗薬
 m 子癇では腱反射・呼吸数・尿量をみる。中毒にはグルコン酸カルシウム
 ! hi
 v 2026-12-18 | 静注用マグネゾール・マグセント注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051444
+ab MgSO4
 
 @ 炭酸水素ナトリウム | sodium bicarbonate | メイロン | アルカリ化剤
 f 静注7%（0.83mEq/mL）・8.4%（1mEq/mL）20・250mL
@@ -145,6 +149,7 @@ i カルシウム製剤（沈殿）、カテコラミン（失活、混ぜない
 m 心停止のルーチンには使わない。めまいは適応にあるが根拠は弱い
 v 2026-12-18 | メイロン静注8.4%・7% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055503
 pc 中毒・重いアシドーシス（ガイドライン） ; 1-2 mEq/kg/回 ; 薄めてゆっくり静注 ;  ; 1mEq/mL メイロン8.4%
+ab NaHCO3
 
 @ ポリスチレンスルホン酸カルシウム | calcium polystyrene sulfonate | カリメート, アーガメイト | カリウム吸着薬
 f 散・ドライシロップ／経口液／ゼリー（アーガメイト20%）
@@ -183,6 +188,7 @@ a 心不全・肺水腫（循環過負荷。25%50mLで循環血漿量が約250mL
 i 特になし
 m 低アルブミンを数字だけで補正しない。特定生物由来製品（使用記録の保存が必要）
 v 2026-12-18 | アルブミナー5%・25%静注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056633 / https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056634
+ab Alb
 
 @ 高張食塩液（3%） | hypertonic saline 3% | 10%塩化ナトリウム注から作る | 高張電解質輸液
 f 10%塩化ナトリウム注20mLなどを生食で薄めて作る（例：生食400mL＋10%NaCl 120mL で約3%）
@@ -236,6 +242,7 @@ i 特になし
 m 嘔吐があっても少量頻回なら飲めることが多い。スポーツ飲料はナトリウムが少ない
 v 2026-12-18 | ソリタ-T配合顆粒2号・3号 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057248
 pc 脱水の補正（ガイドライン） ; 50-100 mL/kg/回 ; 3〜4時間かけて少量頻回
+ab ORS
 
 @ チアミン | thiamine | ビタメジン, メタボリン, アリナミン | ビタミンB1
 f 注10・20・50mg（メタボリンG・メタボリン）
@@ -339,3 +346,4 @@ m 外傷は早いほど効き、3時間を過ぎたら始めない
 v 2026-12-18 | トランサミン錠・シロップ5%・注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048970
 pc 内服（ガイドライン） ; 30-50 mg/kg/日 分3 ; 1日3〜4回 ; 上限 2000mg/日 ; 50mg/mL シロップ5%
 pc 外傷（初回静注）（ガイドライン） ; 15 mg/kg/回 ; 10分で ; 上限 1000mg/回
+ab TXA

@@ -49,6 +49,7 @@ v 2026-12-18 | デポ・メドロール水懸注20mg | https://www.kegg.jp/medic
 ! hi
 
 # uro | x | x
+ab mPSL
 @ エストラジオール吉草酸エステル | estradiol valerate | プロギノン・デポー, ペラニンデポー | 卵胞ホルモン
 f 筋注10mg
 d 適応：無月経・月経周期異常・月経量異常・月経困難症・機能性子宮出血・子宮発育不全症・卵巣欠落症状・更年期障害・不妊症　1回5〜10mgを1〜4週ごとに筋注
@@ -73,3 +74,4 @@ i hCGなどの排卵誘発薬と併用でOHSSが起こりやすい
 m 閉経後女性の尿から取ったFSHとLHの混合製剤。フォリトロピン（FSH単独）と同じく卵胞を育てる薬で、育ったらhCG（ゴナトロピン）で排卵させる流れも同じ。PCOSではOHSSを起こしやすい
 v 2026-12-18 | HMG注射用75単位「F」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070259
 ! hi
+ab hMG

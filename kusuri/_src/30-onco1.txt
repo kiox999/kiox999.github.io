@@ -12,6 +12,7 @@ i アミノグリコシド・ループ利尿薬（腎・耳毒性）、パクリ
 m 高度催吐性。NK1拮抗薬・5-HT3拮抗薬・デキサメタゾン（＋オランザピン）で予防
 ! hi
 v 2026-12-18 | ランダ注10mg/20mL・50mg/100mL | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00072053
+ab CDDP
 
 @ カルボプラチン | carboplatin | パラプラチン | 白金製剤
 f 注50・150・450mg
@@ -25,6 +26,7 @@ i 腎・聴器毒性のある薬（アミノグリコシドなど）、胸部放
 m シスプラチンより腎毒性・悪心が少ない
 ! hi
 v 2026-12-18 | パラプラチン注射液50・150・450mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052576
+ab CBDCA
 
 @ オキサリプラチン | oxaliplatin | エルプラット | 白金製剤
 f 注50・100・200mg
@@ -38,6 +40,7 @@ i 他の抗がん剤・放射線（骨髄抑制）
 m 冷たい物に触れる・飲むと手足やのどがしびれる。生食で溶かさない（5%ブドウ糖）
 ! hi
 v 2026-12-18 | エルプラット点滴静注液50・100・200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061271
+ab L-OHP
 
 @ フルオロウラシル | fluorouracil | 5-FU | 代謝拮抗薬（ピリミジン）
 f 注250・1000mg
@@ -51,6 +54,7 @@ i ワルファリン（作用増強）、S-1（禁忌）
 m DPD欠損で重い毒性。レボホリナートで効果を強める
 ! hi
 v 2026-12-18 | 5-FU注250mg・1000mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061617
+ab 5-FU
 
 @ カペシタビン | capecitabine | ゼローダ | 代謝拮抗薬（5-FUプロドラッグ）
 f 錠300mg
@@ -64,6 +68,7 @@ i ワルファリン（INR上昇、中止後1か月まで）、フェニトイ�
 m 手足の保湿と、症状が出たら早めの休薬
 ! hi
 v 2026-12-18 | ゼローダ錠300 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049412
+ab Cape
 
 @ テガフール・ギメラシル・オテラシル | tegafur/gimeracil/oteracil | ティーエスワン | 代謝拮抗薬（5-FU系配合）
 f 配合カプセル・OD錠・顆粒T20・T25
@@ -76,6 +81,7 @@ i 5-FU・カペシタビン（中止後7日あける）、ワルファリン、�
 m 胃がん術後補助などで広く使われる。空腹時は効果が落ちるので食後に。休薬は短くしても7日以上
 ! hi
 v 2026-12-18 | ティーエスワン配合カプセル・OD錠・顆粒 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057369
+ab S-1
 
 @ ゲムシタビン | gemcitabine | ジェムザール | 代謝拮抗薬（ピリミジン）
 f 注200・1000mg
@@ -89,6 +95,7 @@ i 胸部放射線（重い食道炎・肺炎）
 m 30分より長く点滴すると毒性が増える
 ! hi
 v 2026-12-18 | ゲムシタビン点滴静注用200mg・1g「NK」（後発品、先発ジェムザールはKEGGに見当たらず） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058966
+ab GEM
 
 @ シタラビン | cytarabine | キロサイド, キロサイドN | 代謝拮抗薬（ピリミジン）
 f 注20・40・60・100・200・400・1000mg
@@ -103,6 +110,7 @@ i 特になし
 m 大量療法ではステロイド点眼で結膜炎を予防
 ! hi
 v 2026-12-18 | キロサイド注・キロサイドN注400mg・1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058298
+ab Ara-C
 
 @ メトトレキサート（抗がん剤） | methotrexate | メソトレキセート | 代謝拮抗薬（葉酸）
 f 注5・50・200・1000mg／錠2.5mg
@@ -117,6 +125,7 @@ i NSAIDs・ST合剤・スルホンアミド・ペニシリン・プロベネシ�
 m 血中濃度でロイコボリンの量と期間を決める
 ! hi
 v 2026-12-18 | メソトレキセート注射液・点滴静注液200mg/1000mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00072181
+ab MTX
 
 @ ペメトレキセド | pemetrexed | アリムタ | 代謝拮抗薬（葉酸）
 f 注100・500・800mg
@@ -129,6 +138,7 @@ i NSAIDs（腎障害で排泄低下）
 m 葉酸・B12の前投与が必須。デキサメタゾンで皮疹予防
 ! hi
 v 2026-12-18 | アリムタ注射用100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057214
+ab PEM
 
 @ トリフルリジン・チピラシル | trifluridine/tipiracil | ロンサーフ | 代謝拮抗薬
 f 配合錠15・20
@@ -140,6 +150,7 @@ a 骨髄抑制（好中球減少）、悪心、下痢
 i 特になし
 m 大腸がん・胃がんの後方ラインで。大腸がんではベバシズマブと組む
 v 2026-12-18 | ロンサーフ配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062722
+ab FTD/TPI, TAS-102
 
 @ アザシチジン | azacitidine | ビダーザ | DNAメチル化阻害薬
 f 注100mg
@@ -152,6 +163,7 @@ i 特になし
 m 骨髄異形成症候群・急性骨髄性白血病に。原則は皮下注
 ! hi
 v 2026-12-18 | ビダーザ注射用100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059340
+ab AZA
 
 @ パクリタキセル | paclitaxel | タキソール | タキサン系
 f 注30・100mg
@@ -167,6 +179,7 @@ i ジスルフィラム・シアナミド・プロカルバジン（アルコー
 m 専用のフィルター付きラインで
 ! hi
 v 2026-12-18 | タキソール注射液30mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051602
+ab PTX
 
 @ パクリタキセル（アルブミン懸濁型） | nab-paclitaxel | アブラキサン | タキサン系
 f 注100mg
@@ -181,6 +194,7 @@ a 末梢神経障害、骨髄抑制、脱毛
 i CYP2C8・3A4
 m 前投薬なしで使える
 v 2026-12-18 | アブラキサン点滴静注用100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058810
+ab nab-PTX
 
 @ ドセタキセル | docetaxel | タキソテール, ワンタキソテール | タキサン系
 f 注20・80mg
@@ -196,6 +210,7 @@ i CYP3A4阻害薬
 m 浮腫予防にデキサメタゾン。発熱時はすぐ連絡を
 ! hi
 v 2026-12-18 | タキソテール点滴静注用80mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057463
+ab DTX, DOC
 
 @ エリブリン | eribulin | ハラヴェン | 微小管阻害薬
 f 注1mg
@@ -224,6 +239,7 @@ m 髄注は絶対にしない（致死的）。ラベルと経路を二重確認
 ! hi
 pc 白血病・小児腫瘍 ; 0.05-0.1 mg/kg/回 ; 週1回静注 ; 上限 2mg/回
 v 2026-12-18 | オンコビン注射用1mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047968
+ab VCR
 
 @ ビノレルビン | vinorelbine | ナベルビン, ロゼウス | ビンカアルカロイド
 f 注10・40mg
@@ -238,6 +254,7 @@ i CYP3A4阻害薬
 m 静脈炎が強い。点滴後に生食でフラッシュ
 ! hi
 v 2026-12-18 | ロゼウス静注液10mg（ナベルビンはKEGGに見当たらず） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057976
+ab VNR
 
 @ ビンブラスチン | vinblastine | エクザール | ビンカアルカロイド
 f 注10mg
@@ -254,6 +271,7 @@ i CYP3A4阻害薬
 m ホジキンリンパ腫（ABVD）、LCHに。分割して連日投与しない（けいれん・中枢障害で死亡例）
 ! hi
 v 2026-12-18 | エクザール注射用10mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047966
+ab VBL, VLB
 
 @ イリノテカン | irinotecan | カンプト, トポテシン | トポイソメラーゼI阻害薬
 f 注40・100mg
@@ -270,6 +288,7 @@ i CYP3A4、アタザナビル（禁忌）
 m 早発性下痢（コリン作動）はアトロピン、遅発性はロペラミド大量で
 ! hi
 v 2026-12-18 | トポテシン点滴静注40mg（カンプトはKEGGに見当たらず） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057231
+ab CPT-11
 
 @ エトポシド | etoposide | ベプシド, ラステット, ラステットS | トポイソメラーゼII阻害薬
 f 注100mg／カプセル25・50mg
@@ -284,6 +303,7 @@ i 特になし
 m 100mgあたり250mL以上に薄める（析出）
 ! hi
 v 2026-12-18 | ベプシド注100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052575
+ab VP-16, ETP
 
 @ ドキソルビシン | doxorubicin | アドリアシン | アントラサイクリン系
 f 注10・50mg
@@ -300,6 +320,7 @@ i トラスツズマブ（心毒性増強）
 m 心エコーで心機能をみる。漏出はデクスラゾキサン
 ! hi
 v 2026-12-18 | アドリアシン注用10 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059024
+ab DXR, ADM
 
 @ エピルビシン | epirubicin | ファルモルビシン | アントラサイクリン系
 f 注10・50mg
@@ -316,6 +337,7 @@ i トラスツズマブ
 m 乳がんで使われる
 ! hi
 v 2026-12-18 | エピルビシン塩酸塩注射液10mg「NK」（ファルモルビシンはKEGGに見当たらず） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056784
+ab EPI
 
 @ ドキソルビシン（リポソーム） | pegylated liposomal doxorubicin | ドキシル | アントラサイクリン系（リポソーム）
 f 注20mg
@@ -329,6 +351,7 @@ i 特になし
 m 通常のドキソルビシンと取り違えない
 ! hi
 v 2026-12-18 | ドキシル注20mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052658
+ab PLD
 
 @ ダウノルビシン | daunorubicin | ダウノマイシン | アントラサイクリン系
 f 注20mg
@@ -344,6 +367,7 @@ m 急性白血病の寛解導入に
 ! hi
 pc 急性白血病（単剤） ; 1 mg/kg/回 ; 連日か隔日に3〜5回静注
 v 2026-12-18 | ダウノマイシン静注用20mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053487
+ab DNR
 
 @ イダルビシン | idarubicin | イダマイシン | アントラサイクリン系
 f 注5mg
@@ -356,6 +380,7 @@ i 特になし
 m AMLの7+3療法に
 ! hi
 v 2026-12-18 | イダマイシン静注用5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056355
+ab IDR
 
 @ ブレオマイシン | bleomycin | ブレオ | 抗腫瘍性抗生物質
 f 注5・15・30mg
@@ -371,6 +396,7 @@ i 胸部放射線照射（禁忌）、高濃度酸素（肺障害）
 m 術中の高濃度酸素に注意
 ! hi
 v 2026-12-18 | ブレオ注射用5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060307
+ab BLM
 
 @ マイトマイシンC | mitomycin C | マイトマイシン | 抗腫瘍性抗生物質
 f 注2・10mg
@@ -386,6 +412,7 @@ i 特になし
 m 膀胱がんの膀胱内注入は添付文書の用法にない（実際は再発予防に使われる）
 ! hi
 v 2026-12-18 | マイトマイシン注用10mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049689
+ab MMC
 
 @ シクロホスファミド | cyclophosphamide | エンドキサン | アルキル化薬
 f 注100・500mg／錠50mg
@@ -403,6 +430,7 @@ i ペントスタチン（心毒性・禁忌）
 m 大量では補液と頻回排尿・メスナで膀胱を守る
 ! hi
 v 2026-12-18 | 注射用エンドキサン100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047776
+ab CPA, CY
 
 @ イホスファミド | ifosfamide | イホマイド | アルキル化薬
 f 注1g
@@ -419,6 +447,7 @@ i ペントスタチン（禁忌）
 m 脳症にはメチレンブルーが使われることがある
 ! hi
 v 2026-12-18 | 注射用イホマイド1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00001427
+ab IFM
 
 @ ベンダムスチン | bendamustine | トレアキシン | アルキル化薬
 f 注25・100mg／液剤
@@ -447,6 +476,7 @@ i 特になし
 m 自家移植の前処置に
 ! hi
 v 2026-12-18 | アルケラン静注用50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047598
+ab L-PAM, MEL
 
 @ ブスルファン | busulfan | ブスルフェクス, マブリン | アルキル化薬
 f 注60mg／散1%
@@ -461,6 +491,7 @@ i アゾール系（濃度上昇）
 m けいれん予防に抗てんかん薬を併用
 ! hi
 v 2026-12-18 | ブスルフェクス点滴静注用60mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058372
+ab BU
 
 @ テモゾロミド | temozolomide | テモダール | アルキル化薬
 f カプセル20・100mg／注100mg
@@ -476,6 +507,7 @@ i バルプロ酸（クリアランス低下）
 m 放射線併用中はPCP予防を
 ! hi
 v 2026-12-18 | テモダールカプセル100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052141
+ab TMZ
 
 @ ダカルバジン | dacarbazine | ダカルバジン | アルキル化薬
 f 注100mg
@@ -490,6 +522,7 @@ i 特になし
 m 遮光して点滴（血管痛を減らす）
 ! hi
 v 2026-12-18 | ダカルバジン注用100 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051549
+ab DTIC
 
 @ L-アスパラギナーゼ | L-asparaginase | ロイナーゼ | 酵素製剤
 f 注5000・10000K単位
@@ -504,6 +537,7 @@ m フィブリノゲン・アンチトロンビン・血糖を定期的に
 ! hi
 pc 急性白血病（静注） ; 50-200 単位/kg/回 ; 連日か隔日に点滴静注（K単位）
 v 2026-12-18 | ロイナーゼ注用5000 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051238
+ab L-ASP
 
 @ ヒドロキシカルバミド | hydroxycarbamide | ハイドレア | 代謝拮抗薬
 f カプセル500mg
@@ -515,6 +549,7 @@ a 骨髄抑制、皮膚潰瘍、口内炎
 i 特になし
 m 血小板・白血球を下げる目的で外来でも使う
 v 2026-12-18 | ハイドレアカプセル500mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00001092
+ab HU
 
 @ タモキシフェン | tamoxifen | ノルバデックス | 抗エストロゲン薬（SERM）
 f 錠10・20mg
@@ -526,6 +561,7 @@ a ほてり、子宮内膜がん、静脈血栓症、白内障
 i CYP2D6強阻害薬（パロキセチン：効果低下）、ワルファリン
 m 閉経前でも使える
 v 2026-12-18 | ノルバデックス錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051598
+ab TAM
 
 @ レトロゾール | letrozole | フェマーラ | アロマターゼ阻害薬
 f 錠2.5mg
@@ -667,3 +703,4 @@ a 血栓症、体重増加、高血糖
 i ホルモン剤（黄体・卵胞・副腎皮質ホルモン）は併用禁忌（血栓症）
 m 警告：重い動・静脈血栓症で死亡例あり
 v 2026-12-18 | ヒスロンH錠200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056271
+ab MPA

@@ -109,6 +109,7 @@ a 口腔カンジダ、嗄声
 i CYP3A4阻害薬
 m ネブライザーで使える数少ない吸入ステロイド。乳幼児の喘息に
 v 2026-12-18 | パルミコート吸入液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052196
+ab BUD
 
 @ モンテルカスト | montelukast | シングレア, キプレス | ロイコトリエン受容体拮抗薬
 f 錠5・10mg／チュアブル錠5mg／細粒4mg

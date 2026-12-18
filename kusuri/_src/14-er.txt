@@ -16,6 +16,7 @@ i β遮断薬（効きにくい→グルカゴン）、抗精神病薬（α遮�
 m アナフィラキシーは筋注が先。静注のボーラスはショックで心停止寸前のときだけ。濃度の取り違えに注意
 ! hi
 v 2026-12-18 | ボスミン注1mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057227
+ab Ad
 
 @ アトロピン | atropine | 硫酸アトロピン, アトロピン注シリンジ | 抗コリン薬
 f 注0.5mg/1mL／シリンジ0.5mg/1mL
@@ -132,6 +133,7 @@ m 効き始めが最も速い筋弛緩薬。実際は高カリウム・神経筋
 pc 挿管（静注） ; 1 mg/kg/回 ; 静注 ;  ; 20mg/mL スキサメトニウム注
 pc 挿管（筋注） ; 2-3 mg/kg/回 ; 静注できないとき筋注 ;  ; 20mg/mL スキサメトニウム注
 v 2026-12-18 | スキサメトニウム注40/100「マルイシ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068042
+ab SCh
 
 @ スガマデクス | sugammadex | ブリディオン | 筋弛緩回復剤
 f 静注200mg/2mL・500mg/5mL
@@ -186,6 +188,7 @@ a 悪心・嘔吐（においが強い）
 i 活性炭（吸収低下、時間をずらす）
 m 8時間以内に始めるのが望ましい（24時間以内でも効果あり）。ジュースなどで薄めて。1時間以内に吐いたら同じ量をもう一度
 v 2026-12-18 | アセチルシステイン内用液17.6%「あゆみ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066031
+ab NAC
 
 @ 活性炭 | activated charcoal | 薬用炭 | 吸着剤
 f 薬用炭（末）
@@ -249,6 +252,7 @@ a 血栓塞栓症
 i 特になし
 m 新鮮凍結血漿より速く、量が少なくて済む
 v 2026-12-18 | ケイセントラ静注用500・1000 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066866
+ab PCC, 4F-PCC
 
 @ ヒドロキソコバラミン | hydroxocobalamin | シアノキット | シアン中毒解毒薬
 f 注射用5g
@@ -273,6 +277,7 @@ i 特になし
 m アトロピンが主役。早めに使うほど効く（エージング前）
 v 2026-12-18 | パム静注500mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052443
 pc 有機リン中毒（ガイドライン） ; 20-40 mg/kg/回 ; ゆっくり静注 ; 上限 1000mg/回
+ab PAM
 
 @ メチルチオニニウム | methylthioninium | メチレンブルー | メトヘモグロビン血症治療薬
 f 静注50mg/10mL
@@ -312,3 +317,4 @@ a 発熱、過敏症
 i 生ワクチン（効果を弱める、3か月あける）
 m トキソイドとは別の部位に
 v 2026-12-18 | テタノブリンIH静注／テタノブリン筋注用／テタガムP筋注シリンジ250 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057328 / https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056016
+ab TIG

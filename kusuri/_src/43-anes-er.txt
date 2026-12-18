@@ -33,6 +33,7 @@ a 悪心、ビタミンB12不活化による造血障害・神経障害（長時
 i 特になし
 m 閉鎖腔を膨らませる
 v 2026-12-18 | 小池笑気 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00006361
+ab N2O
 
 @ チオペンタール | thiopental | ラボナール | バルビツール酸系静脈麻酔薬
 f 注300・500mg
@@ -185,6 +186,7 @@ i 鉄剤（毒性のある複合体）
 m 落花生油を含む（ピーナッツアレルギー）
 pc 中毒 ; 2.5 mg/kg/回 ; 筋注、最初は4〜6時間ごと
 v 2026-12-18 | バル筋注100mg「AFP」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067980
+ab BAL
 
 @ エデト酸カルシウム二ナトリウム | calcium disodium edetate | ブライアン | キレート剤（鉛）
 f 点滴静注1g
@@ -197,6 +199,7 @@ i 特になし
 m カルシウム塩でない製剤と取り違えない
 pc 鉛中毒 ; 33 mg/kg/回 ; 1日2回点滴（15kgあたり0.5g/回以下） ; 上限 1000mg/回 ; 200mg/mL ブライアン点滴静注1g
 v 2026-12-18 | ブライアン点滴静注1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056564
+ab CaNa2EDTA
 
 @ デフェロキサミン | deferoxamine | デスフェラール | キレート剤（鉄）
 f 注500mg
@@ -210,6 +213,7 @@ a 低血圧（急速投与）、尿の赤ワイン色、エルシニア感染、
 i ビタミンC（1日500mg以上）で心機能低下／プロクロルペラジンで一過性意識障害
 m 尿の色が変われば効いている目安
 v 2026-12-18 | デスフェラール注射用500mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053483
+ab DFO
 
 @ チオ硫酸ナトリウム | sodium thiosulfate | デトキソール | シアン中毒解毒薬
 f 静注2g/20mL

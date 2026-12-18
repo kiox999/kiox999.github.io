@@ -124,6 +124,7 @@ a 急性期反応（発熱・筋肉痛）、低カルシウム、顎骨壊死、
 i アミノグリコシド・ループ利尿薬（低カルシウム）
 m 悪性腫瘍の高カルシウム血症にもよく効く
 v 2026-12-18 | リクラスト点滴静注液5mg・ゾメタ点滴静注4mg/100mL | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071673 , https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061273
+ab ZOL
 
 @ イバンドロン酸 | ibandronate | ボンビバ | ビスホスホネート
 f 錠100mg（月1回）／静注1mgシリンジ（月1回）
@@ -323,6 +324,7 @@ a 口腔カンジダ、嗄声
 i リトナビル（全身作用）
 m 吸入後はうがい
 v 2026-12-18 | フルタイド50・100・200ディスカス | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048409
+ab FP
 
 @ ベクロメタゾン（吸入） | beclometasone dipropionate | キュバール | 吸入ステロイド
 f エアゾール50・100
@@ -334,6 +336,7 @@ a 口腔カンジダ、嗄声
 i 特になし
 m 粒子が細かく、スペーサーで小児にも
 v 2026-12-18 | キュバール100エアゾール | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048603
+ab BDP
 
 @ シクレソニド | ciclesonide | オルベスコ | 吸入ステロイド
 f インヘラー50・100・200
@@ -345,6 +348,7 @@ a 口腔カンジダ（少ない）
 i CYP3A4阻害薬（イトラコナゾール、リトナビルなど）
 m 肺で活性化するため口の副作用が少ない
 v 2026-12-18 | オルベスコ100μgインヘラー | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059259
+ab CIC
 
 @ ブデソニド・グリコピロニウム・ホルモテロール | budesonide/glycopyrronium/formoterol | ビレーズトリ | ICS＋LAMA＋LABA
 f 7.2エアロスフィア（COPD用）・14.4エアロスフィア（喘息用）

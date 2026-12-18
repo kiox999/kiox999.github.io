@@ -280,6 +280,7 @@ m 先天性プロテインC欠乏症の電撃性紫斑病などに
 
 # metab | x | x
 v 2026-12-18 | 注射用アナクトC2,500単位 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047381
+ab APC
 
 @ ロミタピド | lomitapide | ジャクスタピッド | MTP阻害薬
 f カプセル5・10・20mg、小児用2mg

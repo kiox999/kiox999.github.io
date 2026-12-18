@@ -166,6 +166,7 @@ a 不正出血、乳房痛、血栓症
 i 肝酵素誘導薬
 m 子宮がある人にエストロゲン単独は子宮体がんのリスク
 v 2026-12-18 | ジュリナ錠0.5mg／エストラーナテープ／ディビゲル1mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054621
+ab E2
 
 @ ジドロゲステロン | dydrogesterone | デュファストン | 黄体ホルモン
 f 錠5mg
@@ -191,6 +192,7 @@ a 不正出血、むくみ
 i 特になし
 m 高用量製剤（ヒスロンH）と取り違えない
 v 2026-12-18 | プロベラ錠2.5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057415
+ab MPA
 
 @ ドロスピレノン・エチニルエストラジオール | drospirenone/ethinylestradiol | ヤーズ, ヤーズフレックス, ドロエチ | 低用量EP配合薬（月経困難症）
 f 配合錠
@@ -262,6 +264,7 @@ i オキシトシン・ジノプロスト・PGE2錠（併用禁忌。取り出�
 m 取り出せるのが利点
 ! hi
 v 2026-12-18 | プロウペス腟用剤10mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068467
+ab PGE2
 
 @ ジノプロスト | dinoprost | プロスタルモン・F | プロスタグランジンF2α製剤
 f 注1000μg/1mL
@@ -276,6 +279,7 @@ i オキシトシン・ジノプロストン（併用禁忌）
 m 喘息には使わない
 ! hi
 v 2026-12-18 | プロスタルモン・F注射液1000 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071478
+ab PGF2α
 
 @ ミソプロストール | misoprostol | サイトテック | プロスタグランジンE1製剤
 f 錠100・200μg

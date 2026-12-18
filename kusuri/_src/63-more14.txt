@@ -49,6 +49,7 @@ a 血栓症、女性化乳房
 i —
 m 前立腺がんのホルモン療法に
 v 2026-12-18 | プロセキソール錠0.5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056417
+ab EE
 
 @ ヒドロキシプロゲステロン | hydroxyprogesterone caproate | プロゲデポー | 黄体ホルモン製剤
 f 筋注125mg
@@ -60,6 +61,7 @@ a 注射部位の痛み、血栓症
 i —
 m 切迫流早産・無月経などに
 v 2026-12-18 | プロゲデポー筋注125mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054199
+ab 17-OHPC
 
 @ メチルテストステロン | methyltestosterone | メチルテストステロン錠 | 男性ホルモン
 f 錠25mg
@@ -229,6 +231,7 @@ m 乳児の難治てんかんでいまも使われる
 v 2026-12-18 | 臭化カリウム「ヤマゼン」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00006482
 
 # psy | x | x
+ab KBr
 
 @ クロカプラミン | clocapramine | クロフェクトン | 定型抗精神病薬
 f 錠10・25・50mg
@@ -408,6 +411,7 @@ m 開始前にHLA-B*5701を確認。過敏症のあと再投与しない
 pc HIV（3か月以上・30kg未満） ; 8 mg/kg/回 ; 1日2回 ; 上限 300mg/回
 v 2026-12-18 | ザイアジェン錠300mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052970
 os FDA添付文書（Ziagen） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ca73b519-015a-436d-aa3c-af53492825a1
+ab ABC
 
 @ アバカビル・ラミブジン | abacavir/lamivudine | エプジコム | 抗HIV薬（NRTI配合）
 f 配合錠
@@ -421,6 +425,7 @@ i —
 m バックボーンの2剤配合
 v 2026-12-18 | エプジコム配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057658
 os FDA添付文書（abacavir/lamivudine） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=deda1a24-2f51-4601-9881-347f47270940
+ab ABC/3TC
 
 @ ロピナビル・リトナビル | lopinavir/ritonavir | カレトラ | 抗HIV薬（プロテアーゼ阻害）
 f 配合錠（LPV200mg/RTV50mg）、内用液（LPV80mg/RTV20mg/mL）
@@ -439,6 +444,7 @@ pc HIV（7〜15kg） ; 12 mg/kg/回 ; 1日2回食後（ロピナビル量） ; �
 pc HIV（15〜40kg） ; 10 mg/kg/回 ; 1日2回食後（ロピナビル量） ; 上限 400mg/回 ; 80mg/mL カレトラ内用液
 v 2026-12-18 | カレトラ配合錠／配合内用液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057452
 os FDA添付文書（Kaletra） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8290add3-4449-4e58-6c97-8fe1eec972e3
+ab LPV/r
 
 @ イノシン プラノベクス | inosine pranobex | イソプリノシン | 免疫賦活薬（抗ウイルス）
 f 錠400mg
@@ -470,6 +476,7 @@ m 腎がん・多発性骨髄腫・C型肝炎などに
 
 # pain | x | x
 v 2026-12-18 | スミフェロン注DS300万IU／600万IU | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068657
+ab IFN-α
 
 @ ポリスチレンスルホン酸ナトリウム | sodium polystyrene sulfonate | ケイキサレート | カリウム吸着薬
 f 散／ドライシロップ76%

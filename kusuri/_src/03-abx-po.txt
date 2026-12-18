@@ -17,6 +17,7 @@ i ワルファリン、アロプリノール（皮疹）
 m 溶連菌咽頭炎は10日間。経口ペニシリンの基本薬
 v 2026-12-18 | サワシリン・ワイドシリン細粒20% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059434
 os FDA添付文書（アモキシシリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230
+ab AMPC
 
 @ アモキシシリン・クラブラン酸 | amoxicillin/clavulanate | オーグメンチン, クラバモックス | βラクタマーゼ阻害薬配合ペニシリン
 f オーグメンチン配合錠250RS（AMPC 250mg＋CVA 125mg）／クラバモックス小児用配合ドライシロップ（AMPC:CVA＝14:1、1.01g中AMPC 600mg）
@@ -32,6 +33,7 @@ i ワルファリン（INR上昇）、プロベネシド、メトトレキサー
 m 動物咬傷・誤嚥性肺炎・中耳炎（再発例）・副鼻腔炎に。オーグメンチン単独はクラブラン酸の比率が高く下痢しやすい
 v 2026-12-18 | オーグメンチン配合錠250RS／クラバモックス小児用配合DS | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057363
 os FDA添付文書（Augmentin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=174cc098-fe49-4f1a-87e2-601c7573f0db／／FDA添付文書（Augmentin XR） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=046da5ed-06d5-46fc-b734-de5c2978d261
+ab AMPC/CVA, CVA/AMPC
 
 @ スルタミシリン | sultamicillin | ユナシン | βラクタマーゼ阻害薬配合ペニシリン
 f 錠375mg／細粒10%（小児用）
@@ -44,6 +46,7 @@ a 下痢、皮疹
 i ワルファリン、アロプリノール
 m アンピシリン・スルバクタムの内服版。量が少なめなのが難点
 v 2026-12-18 | ユナシン錠375mg・細粒小児用10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057420
+ab SBTPC
 
 @ セファレキシン | cefalexin | ケフレックス, L-ケフレックス, ラリキシン | 第1世代セフェム
 f カプセル250mg／シロップ用細粒100・200／L-ケフレックス顆粒・小児用顆粒
@@ -61,6 +64,7 @@ pc 重症 ; 50-100 mg/kg/日 分4 ; 6時間ごと ; 上限 2000mg/日
 pc L-ケフレックス小児用顆粒 ; 25-50 mg/kg/日 分2 ; 朝夕食後
 v 2026-12-18 | ケフレックスカプセル250mg・シロップ用細粒・L-ケフレックス小児用顆粒 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052950
 os FDA添付文書（Keflex） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68fba58a-7748-4581-8432-f5286c46d90a
+ab CEX
 
 @ セファクロル | cefaclor | ケフラール, L-ケフラール | 第1世代セフェム
 f カプセル250mg／細粒小児用10%（100mg/g）／徐放顆粒
@@ -76,6 +80,7 @@ i 特になし
 m 血清病様反応が他のセフェムより多い
 v 2026-12-18 | ケフラールカプセル250mg・細粒小児用100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00044326
 os FDA添付文書（セファクロル） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f61354e-bcb0-41aa-955f-51eabc11387b
+ab CCL
 
 @ セフジニル | cefdinir | セフゾン | 第3世代セフェム（経口）
 f カプセル50・100mg／細粒小児用10%
@@ -91,6 +96,7 @@ i 鉄剤（吸収が約1/10に。本剤の3時間以上後に）、Al・Mg制酸
 m 経口第3世代セフェムは吸収が悪い。安易に出さない
 v 2026-12-18 | セフゾンカプセル・細粒小児用10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00004393
 os FDA添付文書（セフジニル） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cb7366ce-1778-451f-aba5-65cf73c9b87a
+ab CFDN
 
 @ セフカペンピボキシル | cefcapene pivoxil | フロモックス | 第3世代セフェム（経口）
 f 錠75・100mg／細粒小児用10%
@@ -103,6 +109,7 @@ a 低カルニチン血症による低血糖（乳幼児・長期）、下痢
 i 特になし
 m ピボキシル基をもつ薬は小児で低血糖のおそれ。長く使わない
 v 2026-12-18 | フロモックス錠・小児用細粒100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043158
+ab CFPN-PI
 
 @ セフジトレンピボキシル | cefditoren pivoxil | メイアクトMS | 第3世代セフェム（経口）
 f 錠100mg／細粒小児用10%
@@ -118,6 +125,7 @@ i 鉄剤・制酸剤
 m 中耳炎で高用量（1回6mg/kg）を使うことがある
 v 2026-12-18 | メイアクトMS錠100mg・小児用細粒10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056315
 os FDA添付文書（Spectracef） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c90b649-5536-417c-82cb-89663137f14f
+ab CDTR-PI
 
 @ クラリスロマイシン | clarithromycin | クラリス, クラリシッド | マクロライド系
 f 錠50・200mg／ドライシロップ10%（100mg/g）
@@ -136,6 +144,7 @@ i CYP3A4で多数（スタチン・カルシウム拮抗薬・DOAC・タクロ�
 m 相互作用が非常に多い。処方前に併用薬を必ず確認
 v 2026-12-18 | クラリス錠200・錠50小児用・DS10%小児用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00016704
 os FDA添付文書（Biaxin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2e899f4a-a2e9-445c-a0ed-6ad811e997e6
+ab CAM
 
 @ アジスロマイシン | azithromycin | ジスロマック | マクロライド系
 f 錠250・600mg／カプセル小児用100mg／細粒小児用10%（100mg/g）／点滴静注用500mg
@@ -154,6 +163,7 @@ i QT延長薬、ワルファリン
 m 3日間で1週間ほど効く。マイコプラズマ・クラミジア・百日咳に
 v 2026-12-18 | ジスロマック錠250mg・細粒小児用10%・錠600mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00046011
 os FDA添付文書（Zithromax） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45／／CDC 性感染症治療ガイドライン（クラミジア） | https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm
+ab AZM
 
 @ エリスロマイシン | erythromycin | エリスロシン | マクロライド系
 f 錠100・200mg／ドライシロップ10%・W20%
@@ -169,6 +179,7 @@ i CYP3A4で多数（クラリスロマイシンと同様）、クリンダマイ
 m 百日咳や新生児で使われてきた。いまはクラリス・ジスロマックが主流
 v 2026-12-18 | エリスロシン錠・ドライシロップ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049486
 os FDA添付文書（Ery-Tab） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fda44eb6-7901-4b80-ba0b-216f6cacf3fd
+ab EM
 
 @ ドキシサイクリン | doxycycline | ビブラマイシン | テトラサイクリン系
 f 錠50・100mg
@@ -185,6 +196,7 @@ i カルシウム・マグネシウム・鉄・制酸剤（吸収低下、2〜3�
 m リケッチア・マイコプラズマ・クラミジア・梅毒（ペニシリン過敏）に
 v 2026-12-18 | ビブラマイシン錠50mg・100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054327
 os FDA添付文書（ドキシサイクリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a569ba80-ffea-40b2-9fbe-a42810b1fccb／／CDC 性感染症治療ガイドライン（クラミジア） | https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm／／CDC ロッキー山紅斑熱（臨床） | https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/clinical-care/index.html
+ab DOXY
 
 @ ミノサイクリン | minocycline | ミノマイシン | テトラサイクリン系
 f 錠50mg／カプセル50・100mg／顆粒2%
@@ -199,6 +211,7 @@ m めまいが出やすい。ざ瘡やリケッチアに
 pc 小児（顆粒） ; 2-4 mg/kg/日 分2 ; 12時間ごと（24時間ごとも可） ;  ; 20mg/g ミノマイシン顆粒2%
 v 2026-12-18 | ミノマイシン錠50mg・カプセル・顆粒2% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067451
 os FDA添付文書（ミノサイクリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a5fc4d50-50b2-46e0-b722-4c6b2ec47d06
+ab MINO
 
 @ レボフロキサシン | levofloxacin | クラビット | ニューキノロン系
 f 錠250・500mg／細粒10%／注500mg
@@ -217,6 +230,7 @@ i 制酸剤・鉄・カルシウム・マグネシウム（吸収低下、2時�
 m 肺炎球菌にも効くレスピラトリーキノロン。結核を見落とさない（培養前の安易な使用はしない）
 v 2026-12-18 | クラビット錠250mg・500mg・細粒10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056893
 os FDA添付文書（レボフロキサシン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5c6c117c-9d91-48f4-9aaa-ee70b99218c2
+ab LVFX
 
 @ シプロフロキサシン | ciprofloxacin | シプロキサン | ニューキノロン系
 f 錠100・200mg
@@ -233,6 +247,7 @@ i チザニジン（禁忌）、テオフィリン（濃度上昇）、制酸剤
 m 緑膿菌に使える経口薬。肺炎球菌には弱い
 v 2026-12-18 | シプロキサン錠100mg・200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049279
 os FDA添付文書（シプロフロキサシン錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68
+ab CPFX
 
 @ モキシフロキサシン | moxifloxacin | アベロックス | ニューキノロン系
 f 錠400mg
@@ -247,6 +262,7 @@ i QT延長薬、制酸剤・鉄（吸収低下）
 m 嫌気性菌にもある程度効く。尿中濃度が低く尿路感染には不向き
 v 2026-12-18 | アベロックス錠400mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051087
 os FDA添付文書（モキシフロキサシン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=656f582c-ecba-4ec8-9420-9562114d889b
+ab MFLX
 
 @ トスフロキサシン | tosufloxacin | オゼックス | ニューキノロン系（小児用あり）
 f 錠75・150mg／小児用錠60mg／細粒小児用15%（150mg/g）
@@ -261,6 +277,7 @@ a 下痢、けいれん、関節痛、低血糖（小児）
 i 制酸剤・鉄（吸収低下）、NSAIDs、テオフィリン
 m 小児に使える唯一のキノロン。難治性中耳炎・肺炎に限って使う
 v 2026-12-18 | オゼックス錠75・150、細粒小児用15%・錠小児用60mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00002357
+ab TFLX
 
 @ スルファメトキサゾール・トリメトプリム | sulfamethoxazole/trimethoprim | バクタ, バクトラミン, ダイフェン | ST合剤
 f 配合錠（SMX 400mg＋TMP 80mg）／ミニ配合錠（SMX 100mg＋TMP 20mg）／配合顆粒（1g中 SMX 400mg＋TMP 80mg）
@@ -281,6 +298,7 @@ pc PCP治療（TMPとして） ; 15-20 mg/kg/日 分3 ; 内服 ;  ; 80mg/g バ�
 pc PCP予防（TMPとして） ; 4-8 mg/kg/日 分2 ; 内服（毎日または週3日） ;  ; 80mg/g バクタ配合顆粒
 v 2026-12-18 | バクタ配合錠/ミニ配合錠/配合顆粒 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070053
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266e9076-7235-f8d6-e063-6394a90a4a7f
+ab ST合剤, SMX/TMP
 
 @ メトロニダゾール | metronidazole | フラジール | ニトロイミダゾール系
 f 錠250mg／腟錠250mg
@@ -302,6 +320,7 @@ i アルコール（ジスルフィラム様作用、終了後3日も控える�
 m 嫌気性菌・CDI・原虫に。飲酒をやめるよう必ず伝える
 v 2026-12-18 | フラジール内服錠250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054871
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26aaf15d-33b6-5aa1-e063-6394a90aab58／／CDC 性感染症治療ガイドライン（トリコモナス） | https://www.cdc.gov/std/treatment-guidelines/trichomoniasis.htm／／CDC 性感染症治療ガイドライン（細菌性腟症） | https://www.cdc.gov/std/treatment-guidelines/bv.htm／／IDSA/SHEA CDIガイドライン2017 | https://academic.oup.com/cid/article/66/7/e1/4855916
+ab MNZ
 
 @ クリンダマイシン | clindamycin | ダラシン | リンコマイシン系
 f カプセル75・150mg
@@ -318,6 +337,7 @@ i エリスロマイシン（併用禁忌・効果が出ない）、筋弛緩薬
 m 皮膚軟部組織感染・歯性感染・βラクタム過敏時の代わりに
 v 2026-12-18 | ダラシンカプセル75mg・150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054323
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26b91118-5250-8fc5-e063-6394a90a99bd／／CDC 性感染症治療ガイドライン（細菌性腟症） | https://www.cdc.gov/std/treatment-guidelines/bv.htm
+ab CLDM
 
 @ ホスホマイシン | fosfomycin | ホスミシン | ホスホマイシン系
 f 錠250・500mg／ドライシロップ200・400（200・400mg/g）
@@ -332,6 +352,7 @@ i 特になし
 m 腸管出血性大腸菌（O157など）で使われることがある（効果は議論あり）。膀胱炎にも
 v 2026-12-18 | ホスミシン錠・ドライシロップ400 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00000233
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36bca22f-49ea-42ce-926b-035c42eb6038
+ab FOM
 
 @ ファロペネム | faropenem | ファロム | ペネム系
 f 錠150・200mg／ドライシロップ小児用10%
@@ -345,6 +366,7 @@ a 下痢（多い）、皮疹
 i イミペネム・シラスタチン（本剤濃度上昇）、フロセミド（腎毒性）、バルプロ酸（濃度低下）
 m 広域。安易に使わない
 v 2026-12-18 | ファロム錠・ドライシロップ小児用10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043162
+ab FRPM
 
 @ テビペネムピボキシル | tebipenem pivoxil | オラペネム | カルバペネム系（経口・小児用）
 f 細粒小児用10%（100mg/g）
@@ -359,6 +381,7 @@ i バルプロ酸（併用禁忌・濃度低下で発作再発）
 m 唯一の経口カルバペネム。難治性中耳炎・副鼻腔炎・肺炎に限る
 v 2026-12-18 | オラペネム小児用細粒10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056939
 os FDA添付文書（UTEBZI） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0511453-5f6f-4e3a-b7d0-a5cfde985656
+ab TBPM-PI
 
 @ バンコマイシン（内服） | vancomycin (oral) | 塩酸バンコマイシン散 | グリコペプチド系
 f 散0.5g
@@ -377,6 +400,7 @@ m 全身感染には効かない（吸収されない）。散を水に溶かし
 v 2026-12-18 | 塩酸バンコマイシン散0.5g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069570
 pc CDI（ガイドライン） ; 10 mg/kg/回 ; 1日4回 ; 上限 125mg/回
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=127d95d1-8070-41ac-8343-3168b0cf1312／／IDSA/SHEA CDIガイドライン2021 | https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/／／IDSA/SHEA CDIガイドライン2017 | https://academic.oup.com/cid/article/66/7/e1/4855916
+ab VCM
 
 @ フィダキソマイシン | fidaxomicin | ダフクリア | マクロライド系（CDI用）
 f 錠200mg
@@ -391,6 +415,7 @@ i P糖タンパク阻害薬（シクロスポリンなど）
 m CDIの再発を減らす。初発・再発どちらにも
 v 2026-12-18 | ダフクリア錠200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067626
 os FDA添付文書（DIFICID） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dd966338-c820-4270-b704-09ef75fa3ceb／／IDSA/SHEA CDIガイドライン2021 | https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/
+ab FDX
 
 @ リファンピシン | rifampicin | リファジン | 抗結核薬
 f カプセル150mg
@@ -409,6 +434,7 @@ m 相互作用が最も多い薬のひとつ。始める前に全処方を見直
 v 2026-12-18 | リファジンカプセル150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058152
 pc 結核（ガイドライン） ; 10-20 mg/kg/日 分1 ; 1日1回 朝食前 ; 上限 600mg/日
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c／／CDC 潜在性結核の治療 | https://www.cdc.gov/tb/hcp/treatment/latent-tuberculosis-infection.html
+ab RFP
 
 @ イソニアジド | isoniazid | イスコチン | 抗結核薬
 f 錠100mg／原末
@@ -426,6 +452,7 @@ m ピリドキシン（ビタミンB6）を併用。肝機能を定期的に
 pc 結核（ガイドライン） ; 10 mg/kg/日 分1 ; 1日1回 ; 上限 300mg/日
 v 2026-12-18 | イスコチン錠100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054956
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=312cd403-b211-64ef-e063-6394a90aab88／／CDC 潜在性結核の治療 | https://www.cdc.gov/tb/hcp/treatment/latent-tuberculosis-infection.html／／ATS/CDC/IDSA 結核治療ガイドライン2016 | https://academic.oup.com/cid/article/63/7/e147/2196792
+ab INH
 
 @ エタンブトール | ethambutol | エサンブトール, エブトール | 抗結核薬
 f 錠125・250mg
@@ -442,6 +469,7 @@ i 制酸剤（吸収低下）
 m 開始前と月1回の視力・色覚検査を
 v 2026-12-18 | エサンブトール錠125mg/250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048190
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c732b415-e1f9-478f-896d-1dc8b6362da4／／ATS/CDC/IDSA 結核治療ガイドライン2016 | https://academic.oup.com/cid/article/63/7/e147/2196792
+ab EB
 
 @ ピラジナミド | pyrazinamide | ピラマイド | 抗結核薬
 f 原末
@@ -456,3 +484,4 @@ i 特になし
 m 4剤併用の最初の2か月だけ使う
 v 2026-12-18 | ピラマイド原末 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054958
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=262d8829-728c-48db-b89b-88d13b87e684／／ATS/CDC/IDSA 結核治療ガイドライン2016 | https://academic.oup.com/cid/article/63/7/e147/2196792
+ab PZA

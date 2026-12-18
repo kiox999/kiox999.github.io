@@ -13,6 +13,7 @@ i 抗血小板薬・DOAC・ワルファリン（出血）
 m プロタミンで中和できる（ヘパリン100単位に対しプロタミン1mg）。血小板を定期的に
 ! hi
 v 2026-12-18 | ヘパリンNa注「モチダ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00063581
+ab UFH
 
 @ フォンダパリヌクス | fondaparinux | アリクストラ | 抗凝固薬（Xa阻害・注射）
 f 皮下注1.5・2.5・5・7.5mg
@@ -121,6 +122,7 @@ a 消化管出血・潰瘍、出血、喘息発作、ライ症候群（小児の
 i 抗凝固薬・他の抗血小板薬（出血）、イブプロフェン（抗血小板作用を妨げる）、メトトレキサート
 m 抗血小板には少量で十分。小児のかぜの解熱には使わない
 v 2026-12-18 | バイアスピリン錠100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047330
+ab ASA
 
 @ クロピドグレル | clopidogrel | プラビックス | 抗血小板薬（P2Y12阻害）
 f 錠25・75mg
@@ -199,3 +201,4 @@ i 抗凝固薬・抗血小板薬（投与後24時間は使わない）
 m 日本の量（0.6mg/kg）は海外（0.9mg/kg）より少ない。投与後24時間は血圧180/105未満を保つ
 ! hi
 v 2026-12-18 | グルトパ注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00014050
+ab rt-PA, tPA

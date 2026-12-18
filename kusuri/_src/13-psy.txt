@@ -92,6 +92,7 @@ i オピオイド・中枢抑制薬（呼吸抑制）、バルプロ酸（濃度
 m 肝障害でも使いやすい。ロラピタは冷所保存
 ! hi
 v 2026-12-18 | ワイパックス錠0.5/1.0・ロラピタ静注2mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067769
+ab LZP
 
 @ アルプラゾラム | alprazolam | ソラナックス, コンスタン | ベンゾジアゼピン系抗不安薬
 f 錠0.4・0.8mg
@@ -134,6 +135,7 @@ m 注射は他剤・輸液と混ぜると白濁する（原液でゆっくり）
 pc けいれん（静注、ガイドライン） ; 0.3-0.5 mg/kg/回 ; 2分以上かけて静注 ; 上限 10mg/回 ; 5mg/mL セルシン注
 pc 熱性けいれん予防（坐剤） ; 0.4-0.5 mg/kg/回 ; 37.5℃を目安に、1日1〜2回（1日1mg/kgまで）
 v 2026-12-18 | ホリゾン注射液10mg・ダイアップ坐剤 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00001943
+ab DZP
 
 @ クロナゼパム | clonazepam | リボトリール, ランドセン | ベンゾジアゼピン系抗てんかん薬
 f 錠0.5・1・2mg／細粒0.1%・0.5%
@@ -147,6 +149,7 @@ m ミオクロニー発作・レム睡眠行動障害などに
 pc 乳幼児 開始 ; 0.025 mg/kg/日 分3 ; 経口 ;  ; 1mg/g リボトリール細粒0.1%
 pc 乳幼児 維持 ; 0.1 mg/kg/日 分3 ; 経口 ;  ; 1mg/g リボトリール細粒0.1%
 v 2026-12-18 | リボトリール錠・細粒 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051573
+ab CZP
 
 @ セルトラリン | sertraline | ジェイゾロフト | SSRI
 f 錠・OD錠25・50・100mg
@@ -235,6 +238,7 @@ a 高血糖・糖尿病性ケトアシドーシス、眠気、起立性低血圧
 i CYP3A4阻害薬、中枢抑制薬
 m 錐体外路症状が少なく、パーキンソン病やレビー小体型のせん妄に。糖尿病は禁忌
 v 2026-12-18 | セロクエル錠・細粒／ビプレッソ徐放錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058102 / https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066992
+ab QTP
 
 @ リスペリドン | risperidone | リスパダール | 非定型抗精神病薬（SDA）
 f 錠・OD錠0.5・1・2・3mg／細粒1%／内用液1mg/mL
@@ -247,6 +251,7 @@ a 錐体外路症状、高プロラクチン、起立性低血圧、眠気
 i 中枢抑制薬、CYP2D6阻害薬
 m 内用液はお茶やコーラと混ぜない
 v 2026-12-18 | リスパダール錠・細粒・OD錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049728
+ab RIS
 
 @ オランザピン | olanzapine | ジプレキサ | 非定型抗精神病薬（MARTA）
 f 錠・OD錠2.5・5・10mg／細粒1%／筋注10mg
@@ -261,6 +266,7 @@ a 高血糖・DKA、体重増加、眠気
 i 喫煙（濃度低下）、フルボキサミン（濃度上昇）
 m 統合失調症・双極性障害では糖尿病は禁忌（制吐目的では原則使わない）。抗がん剤の吐き気によく効く
 v 2026-12-18 | ジプレキサ錠／筋注用10mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047589 / https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060776
+ab OLZ
 
 @ アリピプラゾール | aripiprazole | エビリファイ | 非定型抗精神病薬（ドパミン部分作動）
 f 錠1・3・6・12・24mg／OD錠／散1%／内用液0.1%
@@ -288,6 +294,7 @@ a 錐体外路症状、QT延長・TdP（静注）、悪性症候群
 i QT延長薬、レボドパ（打ち消し合う）
 m 静注するときは心電図でQTをみる。パーキンソン病には禁忌
 v 2026-12-18 | セレネース錠・注5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049483 / https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049484
+ab HPD
 
 @ 炭酸リチウム | lithium carbonate | リーマス | 気分安定薬
 f 錠100・200mg
@@ -301,3 +308,4 @@ i NSAIDs・ACE阻害薬・ARB・利尿薬（濃度上昇・中毒）
 m 脱水・NSAIDsの追加で中毒になる。濃度は次の服用の直前（トラフ）に測る。始めや増量時は週1回、維持中は2〜3か月に1回
 ! hi
 v 2026-12-18 | リーマス錠100/200 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048293
+ab Li

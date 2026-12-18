@@ -16,6 +16,7 @@ a アナフィラキシー、皮膚炎
 i 特になし
 m 粘膜にはショックの報告。耳は難聴の恐れ
 v 2026-12-18 | ヒビテン・グルコネート液20% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053945
+ab CHG
 
 @ 消毒用エタノール | ethanol for disinfection | 消毒用エタノール | 殺菌消毒薬
 f 液76.9〜81.4%
@@ -132,6 +133,7 @@ m 単純疱疹の初期に。7日で良くならなければ切り替え
 
 # fluid | x | x
 v 2026-12-18 | ゾビラックス軟膏5% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00005829
+ab ACV
 
 @ パンテチン | pantethine | パントシン | ビタミンB5（パントテン酸）
 f 錠・散・注
@@ -155,6 +157,7 @@ a 腹部膨満、浮腫
 i ヘキサミン（禁忌）、大量の牛乳・カルシウム製剤（ミルクアルカリ症候群）、ほかの薬の吸収・排泄
 m CKDのアシドーシス補正に
 v 2026-12-18 | 炭酸水素ナトリウム「東海」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070942
+ab NaHCO3
 
 @ 球形吸着炭 | spherical carbon adsorbent | クレメジン | 尿毒症毒素吸着薬
 f 細粒2g分包／カプセル200mg／速崩錠500mg
@@ -235,6 +238,7 @@ i SU薬
 m よく振って混ぜる。ステロイド使用時の日中の高血糖に
 ! hi
 v 2026-12-18 | ヒューマリンN注カート・ミリオペン | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061348
+ab NPH
 
 @ エストリオール | estriol | エストリール, ホーリン | 卵胞ホルモン（弱い）
 f 錠0.1・0.5・1mg／腟錠0.5mg
@@ -248,6 +252,7 @@ a 不正出血、乳房痛
 i 血糖降下薬（効果減弱）
 m 作用が弱いエストロゲン
 v 2026-12-18 | エストリール錠100γ/0.5mg/1mg、腟錠0.5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00005087
+ab E3
 
 @ ヒト絨毛性性腺刺激ホルモン | hCG | ゴナトロピン | 性腺刺激ホルモン
 f 注1000・3000・5000単位
@@ -264,6 +269,7 @@ m 不妊治療で
 v 2026-12-18 | ゴナトロピン注用5000単位 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070611
 
 # psy | x | x
+ab hCG
 
 @ マプロチリン | maprotiline | ルジオミール | 四環系抗うつ薬
 f 錠10・25mg
@@ -320,6 +326,7 @@ i 強いCYP3A4・UGT誘導薬
 m 投与予定日の前後7日以内に。遅れるときは経口剤でつなぐ
 v 2026-12-18 | ボカブリア水懸筋注400mg/600mg、リカムビス水懸筋注600mg/900mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070467
 os FDA添付文書（Cabenuva） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1698baf3-f895-4c42-a1b1-e9ee3f20da36
+ab CAB/RPV
 
 @ テノホビル ジソプロキシル | tenofovir disoproxil | ビリアード, テノゼット | 抗HBV薬（核酸アナログ）
 f 錠300mg
@@ -333,6 +340,7 @@ i 腎毒性のある薬
 m 中止後に肝炎が急に悪化することあり。HIV重複感染では単剤で使わない。ガイドラインでは妊娠中の母子感染予防にも
 v 2026-12-18 | テノゼット錠300mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062717
 os FDA添付文書（Viread） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33fd6418-fbdc-42ca-a50d-ce2a476a5418
+ab TDF
 
 @ アバカビル・ドルテグラビル・ラミブジン | abacavir/dolutegravir/lamivudine | トリーメク | 抗HIV薬（配合）
 f 配合錠
@@ -349,6 +357,7 @@ i 多価陽イオン、カルバマゼピン・リファンピシン・フェニ
 m アバカビル過敏症に注意（多くは6週以内）。HLA-B*5701はガイドラインで開始前検査が勧められる（日本人では稀）
 v 2026-12-18 | トリーメク配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065400
 os FDA添付文書（Triumeq） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2997739a-aa91-42aa-a206-a70e2db7b84f
+ab ABC/DTG/3TC
 
 @ ドルテグラビル・ラミブジン | dolutegravir/lamivudine | ドウベイト | 抗HIV薬（2剤配合）
 f 配合錠
@@ -367,6 +376,7 @@ m 2剤で治療できる
 # onco | x | x
 v 2026-12-18 | ドウベイト配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068453
 os FDA添付文書（Dovato） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68e45422-43ed-4cfb-9356-fae88d14a53a
+ab DTG/3TC
 
 @ テガフール・ウラシル | tegafur/uracil | ユーエフティ, ユーエフティE | 代謝拮抗薬（5-FU系）
 f 配合カプセルT100／E配合顆粒T100・T150・T200
@@ -380,6 +390,7 @@ i S-1（禁忌、中止後7日以内も）、ワルファリン、フェニト�
 m 肺がん・大腸がんの術後補助に
 ! hi
 v 2026-12-18 | ユーエフティ配合カプセルT100 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057368
+ab UFT
 
 @ ホリナート（内服） | calcium folinate (oral) | ユーゼル, ロイコボリン | 活性型葉酸（UFTの増強）
 f 錠25mg
@@ -391,6 +402,7 @@ a 重い下痢、劇症肝炎、骨髄抑制
 i TS-1（禁忌）、UFT
 m UFT/LV療法に
 v 2026-12-18 | ユーゼル錠25mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049739
+ab LV
 
 @ トレミフェン | toremifene | フェアストン | 抗エストロゲン薬
 f 錠40mg
@@ -441,6 +453,7 @@ i NSAIDs・ST合剤・ペニシリン・PPI（濃度上昇）
 m 内服で胃腸症状がある人に。週1回を守る
 ! hi
 v 2026-12-18 | メトジェクト皮下注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071287
+ab MTX
 
 @ イネビリズマブ | inebilizumab | ユプリズナ | 抗CD19抗体
 f 点滴静注100mg

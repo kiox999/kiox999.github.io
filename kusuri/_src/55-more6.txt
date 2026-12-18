@@ -47,6 +47,7 @@ m 骨髄抑制のため今は最後の手段
 pc 内服 ; 30-50 mg/kg/日 分3 ; 1日3〜4回
 pc 静注 ; 15-25 mg/kg/回 ; 1日2回
 v 2026-12-18 | クロロマイセチン錠250・サクシネート静注用1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057037
+ab CP
 
 @ サイクロセリン | cycloserine | サイクロセリン | 抗結核薬
 f カプセル250mg
@@ -58,6 +59,7 @@ a 精神症状、けいれん
 i アルコール、イソニアジド
 m 多剤耐性結核の二次薬
 v 2026-12-18 | サイクロセリンカプセル250mg「明治」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056459
+ab CS
 
 @ エチオナミド | ethionamide | ツベルミン | 抗結核薬
 f 錠100mg
@@ -69,6 +71,7 @@ a 胃腸障害、肝障害、甲状腺機能低下
 i サイクロセリン
 m 二次抗結核薬。胃腸症状が出やすい
 v 2026-12-18 | ツベルミン錠100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056461
+ab TH
 
 @ パラアミノサリチル酸 | p-aminosalicylic acid | ニッパスカルシウム | 抗結核薬
 f 顆粒100%
@@ -80,6 +83,7 @@ a 胃腸障害、甲状腺腫
 i リファンピシン
 m 二次抗結核薬。量が多く飲みにくい
 v 2026-12-18 | ニッパスカルシウム顆粒100% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068072
+ab PAS
 
 @ クロファジミン | clofazimine | ランプレン | 抗ハンセン病薬
 f カプセル50mg
@@ -95,6 +99,7 @@ m ハンセン病の多剤併用療法の一つ
 
 # antiinf | x | x
 v 2026-12-18 | ランプレンカプセル50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00026174
+ab CFZ
 
 @ リバビリン | ribavirin | レベトール | 抗ウイルス薬（核酸アナログ）
 f カプセル200mg
@@ -109,6 +114,7 @@ i ジダノシン
 m C型肝炎のDAA併用など。男女とも避妊が必要
 v 2026-12-18 | レベトールカプセル200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048359
 os FDA添付文書（ribavirin錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee304d0-c2ea-44f4-97d9-92a414d31b6c／／AASLD-IDSA HCVガイダンス 非代償性肝硬変 | https://www.hcvguidelines.org/unique-populations/decompensated-cirrhosis
+ab RBV
 
 @ リルピビリン | rilpivirine | エジュラント | 抗HIV薬（NNRTI）
 f 錠25mg
@@ -123,6 +129,7 @@ i PPI（禁忌）、H2拮抗薬・制酸剤は時間をずらす
 m 食事と一緒に飲まないと吸収が落ちる
 v 2026-12-18 | エジュラント錠25mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060371
 os FDA添付文書（Edurant） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03880372-2c68-45c6-a53a-f420c49541d6
+ab RPV
 
 @ ドラビリン | doravirine | ピフェルトロ | 抗HIV薬（NNRTI）
 f 錠100mg
@@ -137,6 +144,7 @@ i CYP3A誘導薬
 m 食事の影響を受けず脂質への影響が少ない
 v 2026-12-18 | ピフェルトロ錠100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068454
 os FDA添付文書（Pifeltro） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76ce1f00-28c0-4314-bd2c-d473fe3d0970
+ab DOR
 
 @ エルビテグラビル・コビシスタット・エムトリシタビン・テノホビル アラフェナミド | EVG/c/FTC/TAF | ゲンボイヤ | 抗HIV薬（INSTI配合）
 f 配合錠
@@ -151,6 +159,7 @@ i CYP3A基質（コビシスタットで血中濃度上昇）
 m コビシスタットのため相互作用が多い
 v 2026-12-18 | ゲンボイヤ配合錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066363
 os FDA添付文書（Genvoya） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34784acf-15ed-4715-b504-eb30430518e9
+ab EVG/c/FTC/TAF
 
 @ ダルナビル | darunavir | プリジスタ | 抗HIV薬（プロテアーゼ阻害）
 f 錠600mg
@@ -165,6 +174,7 @@ i CYP3A基質・阻害薬多数
 m 単独では使わず必ずブースター併用
 v 2026-12-18 | プリジスタ錠600mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071532
 os FDA添付文書（Prezista） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=814301f9-c990-46a5-b481-2879a521a16f
+ab DRV
 
 @ リトナビル | ritonavir | ノービア | 抗HIV薬（プロテアーゼ阻害）
 f 錠100mg
@@ -180,6 +190,7 @@ i CYP3A基質多数（併用禁忌多い）
 m 主にほかのプロテアーゼ阻害薬の血中濃度を上げるために使う
 v 2026-12-18 | ノービア錠100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059362
 os FDA添付文書（Norvir） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2849298e-de6e-47bb-8194-56e075b33fc3
+ab RTV
 
 @ ジドブジン | zidovudine | レトロビル | 抗HIV薬（NRTI）
 f カプセル100mg
@@ -195,6 +206,7 @@ i ガンシクロビル、骨髄抑制薬
 m 母子感染予防の新生児投与でいまも使う
 v 2026-12-18 | レトロビルカプセル100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052969
 os FDA添付文書（Retrovir） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6df09f15-b102-431c-adde-d7aeef6f5d84
+ab AZT, ZDV
 
 @ マラビロク | maraviroc | シーエルセントリ | 抗HIV薬（CCR5阻害）
 f 錠150mg
@@ -210,6 +222,7 @@ i CYP3A阻害薬・誘導薬で用量調整
 m CCR5指向性ウイルスにだけ効くので検査が必要
 v 2026-12-18 | シーエルセントリ錠150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056411
 os FDA添付文書（Selzentry） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46f30ac5-c96b-429e-976d-8c5ee1c0761b
+ab MVC
 
 @ パロモマイシン | paromomycin | アメパロモ | アミノグリコシド系（腸管非吸収）
 f カプセル250mg

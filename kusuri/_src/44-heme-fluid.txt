@@ -14,6 +14,7 @@ m 開始後5分はそばで観察し、15分後にもう一度。ベッドサイ
 ! hi
 pc 小児（指針） ; 10-15 mL/kg/回 ; 2〜4時間かけて
 v 2026-12-18 | 照射赤血球液-LR「日赤」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00063086
+ab RBC, RCC
 
 @ 濃厚血小板 | platelet concentrate | 照射濃厚血小板-LR「日赤」 | 輸血用血液製剤
 f 1・2・5・10・15・20単位（10単位 約200mL、血小板2.0×10^11個以上）
@@ -27,6 +28,7 @@ i 特になし
 m 振とうしながら室温保存。TTP・HITでは原則避ける
 ! hi
 v 2026-12-18 | 照射濃厚血小板-LR「日赤」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058310
+ab PC
 
 @ 新鮮凍結血漿 | fresh frozen plasma | 新鮮凍結血漿-LR「日赤」 | 輸血用血液製剤
 f 120・240・480mL
@@ -42,6 +44,7 @@ m 融解後はすぐ使う。使えないときは2〜6℃で24時間以内（�
 ! hi
 pc 一般（指針） ; 8-12 mL/kg/回 ; 解凍後すぐに
 v 2026-12-18 | 新鮮凍結血漿-LR「日赤」120・240 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061954
+ab FFP
 
 @ 乾燥人フィブリノゲン | fibrinogen concentrate | フィブリノゲンHT | 血漿分画製剤
 f 静注1g
@@ -70,6 +73,7 @@ m 添付文書の目標はHb10g/dL前後。ガイドラインでは透析でHb10
 pc 未熟児貧血 ; 200 単位/kg/回 ; 週2回
 pc 小児腎性貧血（初期） ; 50-100 単位/kg/回 ; 週1回皮下注
 v 2026-12-18 | エポジン注シリンジ（エポエチン ベータ） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067266
+ab EPO
 
 @ ダルベポエチン アルファ | darbepoetin alfa | ネスプ | 赤血球造血刺激因子（ESA、長時間）
 f 注5〜180μg
@@ -100,6 +104,7 @@ a 高血圧、血栓症
 i 特になし
 m 月1回で済む
 v 2026-12-18 | ミルセラ注シリンジ | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067427
+ab CERA
 
 @ ダプロデュスタット | daprodustat | ダーブロック | HIF-PH阻害薬
 f 錠1・2・4・6mg
@@ -226,6 +231,7 @@ i Al含有制酸剤／テオフィリン・レパグリニド（濃度上昇）�
 m 【警告】肝障害・腎障害・胃腸出血。中等度肝障害（Child-Pugh B）は開始量を約半量に
 pc 鉄過剰症 ; 12 mg/kg/日 分1 ; 1日1回、最大18mg/kg/日
 v 2026-12-18 | ジャドニュ顆粒分包 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066986
+ab DFX
 
 @ カルバゾクロムスルホン酸 | carbazochrome sodium sulfonate | アドナ | 血管強化薬（止血補助）
 f 錠10・30mg／散10%／注10mg（皮下・筋注）／静注用25・50・100mg
@@ -354,6 +360,7 @@ a 高血糖、リフィーディング症候群、カテーテル感染、肝障
 i ワルファリン（ビタミンKで効果減弱）、ジギタリス（Caで中毒）、レボドパ（B6で効果減弱）
 m 隔壁と小室を全部開通させてから。開始時は血糖・リン・カリウムを頻回に。尿量500mL/日以上が望ましい
 v 2026-12-18 | エルネオパNF1号/2号輸液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066385
+ab TPN
 
 @ アミノ酸・糖・電解質液（末梢） | peripheral parenteral nutrition | ビーフリード, パレセーフ, パレプラス | 末梢静脈栄養輸液
 f 500・1000mL（アミノ酸3%・ブドウ糖7.5%、ビタミンB1入り）
@@ -365,6 +372,7 @@ a 静脈炎、高血糖
 i 特になし
 m 隔壁を開通させてから。これだけでは必要カロリーに届かないので短期間に
 v 2026-12-18 | ビーフリード輸液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055514
+ab PPN
 
 @ 総合アミノ酸液 | amino acid solution | アミパレン, プロテアミン, アミゼットB, モリプロンF | アミノ酸輸液
 f 200・300・400mL
@@ -388,6 +396,7 @@ a 急性腎障害、凝固異常・出血、アナフィラキシー、かゆみ
 i 特になし
 m 重症患者では有益性が上回るときだけ（警告）。最初の10〜20mLはゆっくり
 v 2026-12-18 | ボルベン輸液6% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067575
+ab HES
 
 @ 塩化ナトリウム注（10%） | sodium chloride 10% | 塩化ナトリウム注10% | 電解質補正液
 f 注20mL（Na 1.7mEq/mL）
@@ -412,6 +421,7 @@ a 急速静注で徐脈・血圧変動・熱感、血管外漏出で壊死
 i ジギタリス（併用は原則避ける、心停止も）、活性型ビタミンD
 m 国内の2%製剤は8.5%グルコン酸カルシウムとmEq/mLがほぼ同じ。末梢なら太い静脈から
 v 2026-12-18 | 大塚塩カル注2% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049904
+ab CaCl2
 
 @ L-アスパラギン酸カリウム | potassium L-aspartate | アスパラカリウム | カリウム補充薬
 f 錠300mg（1.8mEq）／散50%／注10mEq
@@ -510,3 +520,4 @@ m 濃度と速度を少しずつ上げると下痢が少ない。脂肪がほぼ
 pc エレンタールP 維持（1歳未満） ; 20-30 g/kg/日 ; 3〜10g/kg/日から3〜10日で増量。維持期の濃度18〜20%
 pc エレンタールP 維持（1〜2歳） ; 15-25 g/kg/日 ; 3〜10g/kg/日から3〜10日で増量。維持期の濃度18〜20%
 v 2026-12-18 | エレンタール配合内用剤／エレンタールP乳幼児用配合内用剤 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057258
+ab ED

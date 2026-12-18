@@ -12,6 +12,7 @@ i S-1（禁忌）、ワルファリン
 m 腫瘍内で5-FUに変わる。販売中止が検討されている（2025年）
 ! hi
 v 2026-12-18 | フルツロンカプセル200 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070532
+ab 5'-DFUR
 
 @ トラベクテジン | trabectedin | ヨンデリス | アルキル化薬（海洋由来）
 f 点滴0.25・1mg
@@ -180,6 +181,7 @@ a サイトカイン放出症候群、神経毒性、長引く血球減少、感
 i —
 m CD19標的。専門施設で行う
 ! hi
+ab tisa-cel
 
 @ アキシカブタゲン シロルユーセル | axicabtagene ciloleucel | イエスカルタ | CAR-T細胞療法
 f 点滴静注用
@@ -191,6 +193,7 @@ a サイトカイン放出症候群、神経毒性、長引く血球減少、感
 i —
 m CD19標的。大細胞型B細胞リンパ腫に
 ! hi
+ab axi-cel
 
 @ リソカブタゲン マラルユーセル | lisocabtagene maraleucel | ブレヤンジ | CAR-T細胞療法
 f 点滴静注用
@@ -202,6 +205,7 @@ a サイトカイン放出症候群、神経毒性、長引く血球減少、感
 i —
 m CD19標的。大細胞型B細胞リンパ腫などに
 ! hi
+ab liso-cel
 
 @ イデカブタゲン ビクルユーセル | idecabtagene vicleucel | アベクマ | CAR-T細胞療法
 f 点滴静注用
@@ -213,6 +217,7 @@ a サイトカイン放出症候群、神経毒性、長引く血球減少、感
 i —
 m BCMA標的。多発性骨髄腫に
 ! hi
+ab ide-cel
 
 @ シルタカブタゲン オートルユーセル | ciltacabtagene autoleucel | カービクティ | CAR-T細胞療法
 f 点滴静注用
@@ -224,6 +229,7 @@ a サイトカイン放出症候群、神経毒性、長引く血球減少、感
 i —
 m BCMA標的。多発性骨髄腫に
 ! hi
+ab cilta-cel
 
 @ ザヌブルチニブ | zanubrutinib | ブルキンザ | BTK阻害薬
 f カプセル80mg
@@ -316,6 +322,7 @@ i ビタミンA製剤（禁忌）、CYP3A4阻害薬・誘導薬、抗線溶薬�
 m 再発・難治の急性前骨髄球性白血病に
 ! hi
 v 2026-12-18 | アムノレイク錠2mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00050609
+ab Am80
 
 @ トレチノイン | tretinoin | ベサノイド | レチノイド（分化誘導）
 f カプセル10mg
@@ -329,6 +336,7 @@ i ビタミンA製剤（禁忌）、アゾール系抗真菌薬、フェニト�
 m 急性前骨髄球性白血病の分化誘導療法に
 ! hi
 v 2026-12-18 | ベサノイドカプセル10mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053020
+ab ATRA
 
 @ 三酸化ヒ素 | arsenic trioxide | トリセノックス | 分化誘導・アポトーシス誘導薬
 f 点滴12mg
@@ -343,6 +351,7 @@ i QT延長薬、電解質異常を起こす薬（利尿薬、アムホテリシ�
 m 再発・難治の急性前骨髄球性白血病に。心電図と電解質をこまめに
 ! hi
 v 2026-12-18 | トリセノックス点滴静注12mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070261
+ab ATO
 
 @ ラジウム-223 | radium-223 | ゾーフィゴ | 放射性医薬品（α線）
 f 静注
@@ -355,6 +364,7 @@ i アビラテロン＋プレドニゾロン併用は推奨されない（化学
 m 骨転移のある去勢抵抗性前立腺がんに
 ! hi
 v 2026-12-18 | ゾーフィゴ静注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066287
+ab Ra-223
 
 @ ルテチウム オキソドトレオチド | lutetium oxodotreotide | ルタテラ | 放射性医薬品（ペプチド受容体）
 f 静注
@@ -369,4 +379,5 @@ i ソマトスタチンアナログ（長時間作用型は6週前から、短�
 m ソマトスタチン受容体陽性の神経内分泌腫瘍に
 ! hi
 v 2026-12-18 | ルタテラ静注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069671
+ab 177Lu-DOTATATE
 

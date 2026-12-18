@@ -13,6 +13,7 @@ m 内服・点鼻は尿崩症や夜尿症向けで、こちらは止血用。蓄
 v 2026-12-18 | デスモプレシン静注4μg「フェリング」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070168
 
 # eye | x | x
+ab DDAVP
 @ バンコマイシン眼軟膏 | vancomycin eye ointment | バンコマイシン眼軟膏 | 抗菌眼軟膏（グリコペプチド）
 f 眼軟膏1%
 d 適応：MRSA・MRSEによる結膜炎・眼瞼炎・瞼板腺炎・涙嚢炎（既存治療で効かないとき）：1日4回塗布
@@ -25,6 +26,7 @@ m 注射・内服と同じバンコマイシンで、MRSAの眼感染だけに�
 v 2026-12-18 | バンコマイシン眼軟膏1% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00058251
 
 # gi | x | x
+ab VCM
 @ フェノール（痔核注射） | phenol (sclerotherapy) | パオスクレー | 痔核硬化療法剤
 f 内痔核内注射用250mg/5mL（5%フェノール・アーモンド油）
 d 適応：内痔核：1回5mLを歯状線より上の粘膜下に注射。1か所あたり1〜3mL
@@ -48,6 +50,7 @@ m 注射の5-FUと同じ代謝拮抗薬を皮膚に塗って腫瘍を削る。�
 v 2026-12-18 | 5-FU軟膏5%協和 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053989
 
 # eye | x | x
+ab 5-FU
 @ ブナゾシン点眼 | bunazosin ophthalmic | デタントール点眼液 | α1遮断点眼薬（緑内障）
 f 点眼液0.01%
 d 適応：緑内障・高眼圧症（他の緑内障薬で効果不十分・使えないとき）：1回1滴、1日2回
@@ -73,6 +76,7 @@ m 注射のブレオと同じ薬で、肺毒性の注意も同じ。5-FU軟膏�
 v 2026-12-18 | ブレオS軟膏5mg/g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053054
 
 # anes | x | x
+ab BLM
 @ ブロマゼパム（坐剤） | bromazepam suppository | ブロマゼパム坐剤 | ベンゾジアゼピン系抗不安薬
 f 坐剤3mg
 d 適応：麻酔前投薬：1回3mgを手術前夜か麻酔前に直腸内投与
@@ -94,4 +98,5 @@ x 細菌・真菌・ウイルスなどの皮膚感染症、本剤過敏、鼓膜
 a 皮膚感染症、酒さ様皮膚炎、皮膚萎縮・毛細血管拡張、長期大量で副腎抑制・白内障・緑内障
 m 注射・内服のデキサメタゾンと同じ成分だが、外用ではプレドニゾロン軟膏と同じweakクラス。強めのメサデルム（プロピオン酸エステル）とは別物。眼のまわりには使わない
 v 2026-12-18 | オイラゾンクリーム0.05%・0.1% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052687
+ab DEX
 

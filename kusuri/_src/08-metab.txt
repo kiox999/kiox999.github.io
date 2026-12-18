@@ -90,6 +90,7 @@ a 出血、胃腸症状、心房細動（大量で）
 i 抗凝固薬・抗血小板薬（出血）
 m 中性脂肪を下げ、心血管イベントを減らすとされる
 v 2026-12-18 | エパデールS300/S600/S900 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00050107
+ab EPA
 
 @ エボロクマブ | evolocumab | レパーサ | PCSK9阻害薬
 f 皮下注140mg（ペン）

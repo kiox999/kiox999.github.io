@@ -434,6 +434,7 @@ a 投与時反応（初回）、B型肝炎の再活性化、感染症、PML（�
 i 生ワクチン
 m 開始前にHBs抗原・HBc抗体を必ず確認。初回はゆっくり
 v 2026-12-18 | リツキサン点滴静注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067383
+ab RTX
 
 @ トラスツズマブ | trastuzumab | ハーセプチン | 抗HER2抗体
 f 注射用60・150mg
@@ -445,6 +446,7 @@ a 心機能低下、投与時反応
 i アントラサイクリン（心毒性）
 m 3か月ごとに心エコー
 v 2026-12-18 | ハーセプチン注射用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070705
+ab Tmab
 
 @ ペルツズマブ | pertuzumab | パージェタ | 抗HER2抗体
 f 点滴静注420mg
@@ -468,6 +470,7 @@ a 間質性肺炎（重要）、悪心、骨髄抑制、脱毛
 i 特になし
 m 間質性肺炎を見逃さない。トラスツズマブ エムタンシンと取り違えない
 v 2026-12-18 | エンハーツ点滴静注用100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068695
+ab T-DXd
 
 @ トラスツズマブ エムタンシン | trastuzumab emtansine | カドサイラ | 抗体薬物複合体（HER2）
 f 点滴静注100・160mg
@@ -479,6 +482,7 @@ a 血小板減少、肝障害、末梢神経障害
 i 特になし
 m 術後に残存病変がある乳がんにも
 v 2026-12-18 | カドサイラ点滴静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062677
+ab T-DM1
 
 @ ベバシズマブ | bevacizumab | アバスチン | 抗VEGF抗体
 f 点滴静注100・400mg
@@ -492,6 +496,7 @@ a 高血圧、蛋白尿、出血、消化管穿孔、創傷治癒遅延、血栓
 i 特になし
 m 手術前後は4〜6週あける
 v 2026-12-18 | アバスチン点滴静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052871
+ab BEV
 
 @ ラムシルマブ | ramucirumab | サイラムザ | 抗VEGFR-2抗体
 f 点滴静注液100・500mg
@@ -504,6 +509,7 @@ a 高血圧、蛋白尿、出血、消化管穿孔
 i 特になし
 m 胃がんの二次治療で
 v 2026-12-18 | サイラムザ点滴静注液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065439
+ab RAM
 
 @ セツキシマブ | cetuximab | アービタックス | 抗EGFR抗体
 f 注射液100・500mg
@@ -515,6 +521,7 @@ a ざ瘡様皮疹、低マグネシウム、投与時反応、爪囲炎
 i 特になし
 m RAS野生型の大腸がん・頭頸部がんに
 v 2026-12-18 | アービタックス注射液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071157
+ab Cmab
 
 @ パニツムマブ | panitumumab | ベクティビックス | 抗EGFR抗体
 f 点滴静注100・400mg
@@ -553,6 +560,7 @@ i 特になし
 m irAEはいつでも起こりうる。ステロイドで治療
 pc 小児ホジキンリンパ腫 ; 3 mg/kg/回 ; 2週ごとに点滴静注 ;  ; 10mg/mL オプジーボ
 v 2026-12-18 | オプジーボ点滴静注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069048
+ab Nivo
 
 @ ペムブロリズマブ | pembrolizumab | キイトルーダ | 抗PD-1抗体
 f 点滴静注100mg
@@ -564,6 +572,7 @@ a 免疫関連有害事象
 i 特になし
 m 多くのがん種で使われる
 v 2026-12-18 | キイトルーダ点滴静注100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068708
+ab Pembro
 
 @ アテゾリズマブ | atezolizumab | テセントリク | 抗PD-L1抗体
 f 点滴静注840・1200mg
@@ -614,6 +623,7 @@ a 皮膚障害（SJS/TENを含む）、高血糖、末梢神経障害、角膜�
 i 特になし
 m 尿路上皮がんに（ペムブロリズマブとの併用も）
 v 2026-12-18 | パドセブ点滴静注用20mg/30mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070751
+ab EV
 
 @ サシツズマブ ゴビテカン | sacituzumab govitecan | トロデルビ | 抗体薬物複合体（Trop-2）
 f 点滴静注用200mg
@@ -662,6 +672,7 @@ a 発疹（まれ）
 i 5-FU（毒性も増強）
 m メトトレキサートの濃度が下がるまで続ける
 v 2026-12-18 | ロイコボリン注3mg・錠5mg・錠25mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00050602
+ab LV
 
 @ レボホリナート | levofolinate | アイソボリン | 活性型葉酸（5-FU増強）
 f 注25・100mg
@@ -674,6 +685,7 @@ a 5-FUの毒性増強（下痢・口内炎）
 i 5-FU
 m 単独では使わない
 v 2026-12-18 | アイソボリン点滴静注用25mg/100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062429
+ab l-LV
 
 @ メスナ | mesna | ウロミテキサン | 出血性膀胱炎予防薬
 f 注100・400mg

@@ -16,6 +16,7 @@ m ノルアドレナリンのトランスポーターで取り込まれる131I�
 v 2026-12-18 | ライアットMIBG-I131静注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070107
 
 # onco | x | x
+ab 131I-MIBG
 @ ダリナパルシン | darinaparsin | ダルビアス | 分化誘導・アポトーシス誘導薬
 f 点滴静注用135mg
 d 適応：再発・難治性の末梢性T細胞リンパ腫
@@ -60,6 +61,7 @@ pc 体表面積0.6m²未満 ; 82.5 単位/kg/回 ; 2週ごとに1〜2時間で�
 v 2026-12-18 | オンキャスパー点滴静注用3750 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070923
 
 # onco | x | x
+ab PEG-ASP
 @ アミバンタマブ | amivantamab | ライブリバント | 二重特異性抗体（EGFR/MET）
 f 点滴静注350mg/7mL（皮下注の配合剤リブロファズもある）
 d 適応：EGFR変異（エクソン20挿入を含む）陽性の切除不能・再発非小細胞肺癌
@@ -152,6 +154,7 @@ m PSMAに結合する177Lu標識薬。ルタテラ（ソマトスタチン受容
 v 2026-12-18 | プルヴィクト静注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071833
 
 # onco | x | x
+ab 177Lu-PSMA-617
 @ タグラキソフスプ | tagraxofusp | エルゾンリス | CD123標的毒素融合タンパク
 f 点滴静注1000μg
 d 適応：芽球性形質細胞様樹状細胞腫瘍（BPDCN）

@@ -13,6 +13,7 @@ m 緑膿菌に。βラクタマーゼ産生菌にはタゾバクタム配合（�
 pc 通常 ; 50-125 mg/kg/日 分3 ; 2〜4回に分けて静注 ; 上限 16000mg/日
 pc 重症 ; 300 mg/kg/日 分3 ; 3回に分けて静注 ; 上限 4000mg/回
 v 2026-12-18 | ペントシリン注射用1g・2g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049981
+ab PIPC
 
 @ セフォチアム | cefotiam | パンスポリン | 第2世代セフェム
 f 注0.25・0.5・1g
@@ -26,6 +27,7 @@ m 腸内細菌の一部・ブドウ球菌に。手術予防でも使われる
 pc 通常 ; 40-80 mg/kg/日 分3 ; 3〜4回に分けて静注 ; 上限 4000mg/日
 pc 重症 ; 160 mg/kg/日 分4 ; 3〜4回に分けて静注 ; 上限 4000mg/日
 v 2026-12-18 | パンスポリン静注用1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00050577
+ab CTM
 
 @ セフォペラゾン・スルバクタム | cefoperazone/sulbactam | スルペラゾン, セフォセフ, ワイスタール | βラクタマーゼ阻害薬配合セフェム
 f 注0.5g・1g
@@ -39,6 +41,7 @@ m 胆道感染で使われる。出血傾向に注意
 pc 通常 ; 40-80 mg/kg/日 分2 ; 2〜4回に分けて静注 ; 上限 4000mg/日
 pc 重症 ; 160 mg/kg/日 分4 ; 2〜4回に分けて静注 ; 上限 4000mg/日
 v 2026-12-18 | スルペラゾン静注用0.5g・1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071142
+ab SBT/CPZ, CPZ/SBT
 
 @ セフォゾプラン | cefozopran | ファーストシン | 第4世代セフェム
 f 注0.5g・1g
@@ -55,6 +58,7 @@ pc 重症 ; 160 mg/kg/日 分4 ; 3〜4回に分けて静注 ; 上限 4000mg/日
 pc 髄膜炎 ; 200 mg/kg/日 分4 ; 3〜4回に分けて静注 ; 上限 4000mg/日
 pc 新生児 ; 20 mg/kg/回 ; 日齢で1日1〜4回（上限 40mg/kg/回）
 v 2026-12-18 | ファーストシン静注用0.5g・1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071694
+ab CZOP
 
 @ セフィデロコル | cefiderocol | フェトロージャ | シデロフォアセフェム
 f 注1g
@@ -69,6 +73,7 @@ i 特になし
 m カルバペネム耐性グラム陰性菌に。グラム陽性菌・嫌気性菌には効かない。感染症科と相談して使う
 v 2026-12-18 | フェトロージャ点滴静注用1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071137
 os FDA添付文書（Fetroja） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=75c0c785-38e0-4049-a6fb-b77581f5b35c
+ab CFDC
 
 @ イミペネム・シラスタチン・レレバクタム | imipenem/cilastatin/relebactam | レカルブリオ | βラクタマーゼ阻害薬配合カルバペネム
 f 注（イミペネム500mg・シラスタチン500mg・レレバクタム250mg）
@@ -82,6 +87,7 @@ i バルプロ酸（禁忌）
 m 一部のカルバペネム耐性菌に。特殊な場面で使う
 v 2026-12-18 | レカルブリオ配合点滴静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069666
 os FDA添付文書（Recarbrio） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be32f468-738b-40df-a425-591e12f65159
+ab REL/IPM/CS
 
 @ トブラマイシン | tobramycin | トブラシン | アミノグリコシド系
 f 注60・90mg／小児用10mg／吸入液300mg（トービイ）
@@ -103,6 +109,7 @@ m 緑膿菌に対してゲンタマイシンより強い
 pc 通常 ; 3 mg/kg/日 分3 ; 筋注か30分〜2時間で点滴
 v 2026-12-18 | トブラシン注60mg/90mg/小児用10mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048522
 os FDA添付文書（tobramycin injection） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6dd9460-b030-479a-b3e3-03606e6fcad1／／FDA添付文書（TOBI） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6a3c3871-1d3a-44d6-8be3-526b30123ef7
+ab TOB
 
 @ アルベカシン | arbekacin | ハベカシン | アミノグリコシド系（抗MRSA）
 f 注25・75・100・200mg
@@ -117,6 +124,7 @@ m 国内で開発された抗MRSA薬。ピーク・トラフを測る
 ! hi
 pc 通常 ; 4-6 mg/kg/日 分1 ; 30分以上かけて点滴 ; 上限 200mg/日
 v 2026-12-18 | ハベカシン注射液25/75/100/200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054512
+ab ABK
 
 @ ストレプトマイシン | streptomycin | 硫酸ストレプトマイシン | アミノグリコシド系（抗結核）
 f 注1g
@@ -136,6 +144,7 @@ m 結核の二次薬。総量に注意（第8脳神経障害）
 ! hi
 v 2026-12-18 | ストレプトマイシン硫酸塩注射用1g「明治」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071158
 os FDA添付文書（streptomycin for injection） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abd1f64e-4283-4370-aae8-3666316aa36e
+ab SM
 
 @ コリスチン | colistin | オルドレブ | ポリペプチド系
 f 注150mg（コリスチンとして）
@@ -152,6 +161,7 @@ m 多剤耐性グラム陰性菌の最後の手段
 ! hi
 v 2026-12-18 | オルドレブ点滴静注用150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00065435
 os FDA添付文書（Coly-Mycin M） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d6e13e2-dc33-4b7b-84d0-66146a57c552／／ポリミキシン国際コンセンサスガイドライン 2019 | https://pmc.ncbi.nlm.nih.gov/articles/PMC7437259
+ab CL
 
 @ チゲサイクリン | tigecycline | タイガシル | グリシルサイクリン系
 f 注50mg
@@ -167,6 +177,7 @@ i ワルファリン
 m 他に手段がない耐性菌に。緑膿菌には効かない。血中濃度が低く菌血症には向かない
 v 2026-12-18 | タイガシル点滴静注用50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060783
 os FDA添付文書（Tygacil） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ccdb48e-c14a-4eeb-348c-4920ccfd7465／／IDSA 薬剤耐性グラム陰性菌ガイダンス | https://www.idsociety.org/practice-guideline/amr-guidance/
+ab TGC
 
 @ テジゾリド | tedizolid | シベクトロ | オキサゾリジノン系
 f 錠・注200mg
@@ -180,6 +191,7 @@ i MAO阻害作用（弱い）
 m リネゾリドより短期間で、骨髄抑制が少ない
 v 2026-12-18 | シベクトロ錠・点滴静注用200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067585
 os FDA添付文書（Sivextro） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=75672079-589f-451a-bdbf-eaebcfcc80a9
+ab TZD
 
 @ エリスロマイシン（注射） | erythromycin lactobionate | エリスロシン点滴静注用 | マクロライド系
 f 注500mg
@@ -195,6 +207,7 @@ i CYP3A4で多数
 m 胃の運動促進（内視鏡前など）にも少量で使われる
 v 2026-12-18 | エリスロシン点滴静注用500mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057097
 os FDA添付文書（Erythrocin Lactobionate-IV） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a96c405f-bd70-4bb4-719e-ac6a79dcc213／／ACG 上部消化管・潰瘍出血ガイドライン 2021 | https://docs.bvsalud.org/biblioref/2021/07/1281327/acg_clinical_guideline__upper_gastrointestinal_and14.pdf
+ab EM
 
 @ ベンジルペニシリンベンザチン | benzathine benzylpenicillin | ステルイズ | 持続性ペニシリン（筋注）
 f 水性懸濁筋注60万・240万単位
@@ -232,6 +245,7 @@ pc 一般 ; 3 mg/kg/回 ; 1日2〜3回 ;  ; 50mg/g ドライシロップ5%
 pc 重症 ; 4.5 mg/kg/回 ; 1日3回 ;  ; 50mg/g ドライシロップ5%
 v 2026-12-18 | バナン錠100mg・ドライシロップ5% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00056131
 os FDA添付文書（cefpodoxime proxetil） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8519a9d8-7106-4545-bc58-859ee9a6708e
+ab CPDX-PR
 
 @ セフィキシム | cefixime | セフスパン | 第3世代セフェム（経口）
 f カプセル50・100mg／細粒5%
@@ -248,6 +262,7 @@ pc 通常 ; 1.5-3 mg/kg/回 ; 1日2回 ;  ; 50mg/g 細粒5%
 pc 重症 ; 6 mg/kg/回 ; 1日2回 ;  ; 50mg/g 細粒5%
 v 2026-12-18 | セフスパン細粒50mg・カプセル50mg・100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00004392
 os FDA添付文書（cefixime） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec／／CDC 性感染症治療ガイドライン（淋菌） | https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm
+ab CFIX
 
 @ セフテラムピボキシル | cefteram pivoxil | トミロン | 第3世代セフェム（経口）
 f 錠50・100mg／細粒小児用20%
@@ -261,6 +276,7 @@ i 特になし
 m ピボキシル基あり。小児の長期使用は避ける
 pc 通常 ; 9-18 mg/kg/日 分3 ; 1日3回 ;  ; 200mg/g 細粒小児用20%
 v 2026-12-18 | トミロン錠50・100／細粒小児用20% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00000954
+ab CFTM-PI
 
 @ セフロキシム アキセチル | cefuroxime axetil | オラセフ | 第2世代セフェム（経口）
 f 錠250mg
@@ -277,6 +293,7 @@ i 経口避妊薬（効果減弱）
 m 内服の第2世代セフェム
 v 2026-12-18 | オラセフ錠250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053595
 os FDA添付文書（cefuroxime axetil） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=85cdd8d9-557e-4d15-855a-027e7809cf64
+ab CXM-AX
 
 @ ロキシスロマイシン | roxithromycin | ルリッド | マクロライド系
 f 錠150mg
@@ -292,6 +309,7 @@ i エルゴタミン（禁忌）、テオフィリン・ワルファリン（作
 m 実際は慢性副鼻腔炎の少量長期投与でも使われる
 v 2026-12-18 | ルリッド錠150 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00002069
 os ニュージーランド医薬品庁 製品情報（Arrow-Roxithromycin） | https://www.medsafe.govt.nz/Profs/datasheet/a/ArrowRoxithromycintab.pdf
+ab RXM
 
 @ シタフロキサシン | sitafloxacin | グレースビット | ニューキノロン系
 f 錠50mg／細粒10%
@@ -303,6 +321,7 @@ a 下痢、低血糖、QT延長
 i 制酸剤・鉄・カルシウム（本剤の2時間以上あとに）、NSAIDs（けいれん）、ステロイド（腱障害）
 m 抗菌力が強いキノロン。ピロリ三次除菌にも使われる（適応外）
 v 2026-12-18 | グレースビット錠50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054489
+ab STFX
 
 @ ラスクフロキサシン | lascufloxacin | ラスビック | ニューキノロン系
 f 錠75mg／注150mg
@@ -315,6 +334,7 @@ a 下痢、QT延長
 i 制酸剤・鉄、IA・III群抗不整脈薬（注は禁忌）、CYP3A4阻害薬
 m 肺への移行がよい。腎機能を問わない
 v 2026-12-18 | ラスビック錠75mg・点滴静注キット150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068277
+ab LSFX
 
 @ ガレノキサシン | garenoxacin | ジェニナック | ニューキノロン系
 f 錠200mg
@@ -326,6 +346,7 @@ a 下痢、QT延長、低血糖
 i 制酸剤・鉄
 m 呼吸器感染用のキノロン
 v 2026-12-18 | ジェニナック錠200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00053674
+ab GRNX
 
 @ プルリフロキサシン | prulifloxacin | スオード | ニューキノロン系
 f 錠100（活性本体ウリフロキサシンとして100mg）
@@ -341,6 +362,7 @@ i フルルビプロフェン（禁忌・けいれん）、他のNSAIDs、制酸
 m 尿路・腸管感染に
 v 2026-12-18 | スオード錠100 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049105
 os イタリア製品概要（Unidrox 600mg） | https://www.torrinomedica.it/schede-farmaci/unidrox/
+ab PUFX
 
 @ ノルフロキサシン | norfloxacin | バクシダール | ニューキノロン系
 f 錠100・200mg／小児用錠50mg
@@ -359,6 +381,7 @@ pc 通常 ; 6-12 mg/kg/日 分3 ; 経口
 pc 腸チフス・パラチフス ; 15-18 mg/kg/日 分3 ; 経口
 v 2026-12-18 | バクシダール錠100mg・小児用バクシダール錠50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00002697
 os オランダ製品概要（Norfloxacine CF 400mg） | https://www.geneesmiddeleninformatiebank.nl/smpc/h24265_smpc.pdf
+ab NFLX
 
 @ チニダゾール | tinidazole | チニダゾール「F」 | ニトロイミダゾール系
 f 錠200・500mg／腟錠200mg
@@ -392,6 +415,7 @@ i CYP3A4誘導（リファンピシンより弱い）
 m リファンピシンが使いにくいとき（HIV治療中など）に。他の抗酸菌薬と必ず併用
 v 2026-12-18 | ミコブティンカプセル150mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055823
 os FDA添付文書（rifabutin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c2026b67-4755-4236-96b6-a6b5e7399707／／ATS/CDC/IDSA 薬剤感受性結核ガイドライン 2016 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6366011/table/CIW566TB3／／米国 HIV日和見感染症ガイドライン（結核） | https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/mycobacterium-0
+ab RBT
 
 @ ダプソン | dapsone | レクチゾール | スルホン剤
 f 錠25mg
@@ -411,3 +435,4 @@ m ST合剤が使えない人のPCP予防に（適応外）。G6PDを確認。HbA
 pc PCP予防（ガイドライン） ; 2 mg/kg/日 分1 ; 経口 ; 上限 100mg/日
 v 2026-12-18 | レクチゾール錠25mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00006242
 os 米国 HIV日和見感染症ガイドライン（ニューモシスチス） | https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/pneumocystis-0／／FDA添付文書（dapsone） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839d7440-ba0e-4c56-b648-d374b155cf03
+ab DDS

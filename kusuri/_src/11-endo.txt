@@ -221,6 +221,7 @@ m 6〜8週ごとにTSHで調整。副腎不全があるときはステロイド�
 pc 乳幼児 ; 10 μg/kg/日 分1 ; 1日1回 ;  ; 100μg/g 散0.01%
 pc 未熟児（開始） ; 5 μg/kg/日 分1 ; 1日1回、8日目から10μg/kg ;  ; 100μg/g 散0.01%
 v 2026-12-18 | チラーヂンS錠・散0.01% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060631
+ab LT4, L-T4
 
 @ チアマゾール | thiamazole | メルカゾール | 抗甲状腺薬
 f 錠2.5・5mg／注10mg
@@ -235,6 +236,7 @@ i ワルファリン（作用が変わる）
 m 投与開始2か月は原則2週ごとに血算（白血球分画）。発熱・のどの痛みですぐ受診、と必ず伝える。妊娠初期はプロピルチオウラシルへ
 v 2026-12-18 | メルカゾール錠2.5mg・5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069326
 pc 一般（ガイドライン） ; 0.2-0.5 mg/kg/日 分1 ; 1日1〜2回 ; 上限 30mg/日
+ab MMI
 
 @ プロピルチオウラシル | propylthiouracil | プロパジール, チウラジール | 抗甲状腺薬
 f 錠50mg
@@ -247,6 +249,7 @@ a 重い肝障害、無顆粒球症、ANCA関連血管炎
 i ワルファリン
 m 妊娠初期や甲状腺クリーゼで選ばれる
 v 2026-12-18 | プロパジール錠50mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052464
+ab PTU
 
 @ プレドニゾロン | prednisolone | プレドニン, プレドニゾロン, 水溶性プレドニン | 副腎皮質ステロイド（中間型）
 f 錠1・5mg／散1%／注10・20・50mg
@@ -263,6 +266,7 @@ m 3週以上使ったら急にやめない（副腎不全）。長期なら骨�
 pc 川崎病（重症） ; 2 mg/kg/日 分3 ; 1日3回 ; 上限 60mg/日 ; 10mg/g 散1%
 pc 喘息発作（ガイドライン） ; 1-2 mg/kg/日 分2 ; 1日1〜3回 ; 上限 60mg/日 ; 10mg/g 散1%
 v 2026-12-18 | プレドニン錠5mg・水溶性プレドニン | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00010794
+ab PSL
 
 @ メチルプレドニゾロン | methylprednisolone | ソル・メドロール, メドロール, デポ・メドロール | 副腎皮質ステロイド（中間型）
 f 注40・125・500・1000mg（ソル・メドロール）／錠2・4mg（メドロール）
@@ -280,6 +284,7 @@ m 250mgを超えるときは30分以上かけて。Cr>2mg/dLの敗血症で大�
 pc 喘息発作 ; 1-1.5 mg/kg/回 ; 4〜6時間ごと
 pc パルス・川崎病 ; 30 mg/kg/日 分1 ; 1日1回 ; 上限 1000mg/日
 v 2026-12-18 | ソル・メドロール静注用・メドロール錠 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055581
+ab mPSL
 
 @ デキサメタゾン | dexamethasone | デカドロン, デキサート, レナデックス, オルガドロン | 副腎皮質ステロイド（長時間型）
 f 錠0.5・4mg／エリキシル0.01%（0.1mg/mL）／注1.65・3.3・6.6mg
@@ -297,6 +302,7 @@ m 鉱質コルチコイド作用がほぼない。プレドニゾロン5mg＝デ
 v 2026-12-18 | デカドロン錠・デカドロン注射液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057154
 pc クループ（ガイドライン） ; 0.15-0.6 mg/kg/回 ; 1回 ; 上限 10mg/回 ; 0.1mg/mL エリキシル0.01%
 pc 細菌性髄膜炎（ガイドライン） ; 0.15 mg/kg/回 ; 6時間ごと・2〜4日 ; 上限 10mg/回
+ab DEX
 
 @ ヒドロコルチゾン | hydrocortisone | ソル・コーテフ, コートリル, 水溶性ハイドロコートン | 副腎皮質ステロイド（短時間型）
 f 注100・500mg（ソル・コーテフ）／錠10mg（コートリル）
@@ -315,6 +321,7 @@ pc 喘息発作（2歳以上） ; 5-7 mg/kg/回 ; 6時間ごと
 pc 喘息発作（2歳未満） ; 5 mg/kg/回 ; 6〜8時間ごと
 pc 副腎クリーゼ（ガイドライン） ; 2 mg/kg/回 ; 静注 ; 上限 100mg/回
 v 2026-12-18 | ソル・コーテフ注射用100mg・コートリル錠10mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055578
+ab HC
 
 @ ベタメタゾン | betamethasone | リンデロン, リノロサール | 副腎皮質ステロイド（長時間型）
 f 錠0.5mg／散0.1%／シロップ0.01%／注2・4・20mg
@@ -353,6 +360,7 @@ a 低ナトリウム血症（水中毒、けいれん）、頭痛
 i NSAIDs・SSRI・三環系（低ナトリウム）
 m 飲んだら就寝前後の水分を控える（夕食後から翌朝まで）
 v 2026-12-18 | ミニリンメルトOD錠60・120・240μg／25・50μg／デスモプレシン点鼻スプレー2.5μg「フェリング」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061175 , https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068217 , https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070167
+ab DDAVP
 
 @ グルカゴン | glucagon | グルカゴンGノボ, バクスミー | 血糖上昇ホルモン
 f 注1mg／点鼻粉末3mg（バクスミー）

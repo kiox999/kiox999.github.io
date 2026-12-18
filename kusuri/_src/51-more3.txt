@@ -59,6 +59,7 @@ m ブドウ球菌もカバーするペニシリン
 pc 小児（筋注） ; 50-100 mg/kg/日 分4 ; 筋注、1日3〜4回に分ける
 pc 新生児・乳児（筋注） ; 100 mg/kg/日 分4 ; 6〜8時間ごとに筋注
 v 2026-12-18 | 注射用ビクシリンS500/1000/100 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043843
+ab ABPC/MCIPC
 
 @ センナ | senna | アローゼン, センナ | 刺激性下剤
 f 顆粒
@@ -107,6 +108,7 @@ m メニエール病・めまいでよく出る
 
 # fluid | x | x
 v 2026-12-18 | アデホスコーワ顆粒10%／腸溶錠20・60 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062546
+ab ATP
 
 @ フルスルチアミン | fursultiamine | アリナミンF | ビタミンB1誘導体
 f 糖衣錠5・25・50mg／注5・10・25・50・100mg

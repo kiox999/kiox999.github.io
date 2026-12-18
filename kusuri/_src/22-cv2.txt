@@ -223,6 +223,7 @@ a 低ナトリウム、低カリウム、高尿酸、光線過敏、皮膚がん
 i リチウム、ジゴキシン
 m 配合剤（プレミネント・コディオ・エカードなど）の成分
 v 2026-12-18 | ヒドロクロロチアジド錠「トーワ」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062378
+ab HCTZ
 
 @ ブメタニド | bumetanide | ルネトロン | ループ利尿薬
 f 錠1mg
@@ -468,6 +469,7 @@ i 抗凝固薬
 m 重症肺高血圧に。ポンプが止まると命にかかわる
 ! hi
 v 2026-12-18 | 静注用フローラン0.5mg・1.5mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068743
+ab PGI2
 
 @ 一硝酸イソソルビド | isosorbide mononitrate | アイトロール | 硝酸薬
 f 錠10・20mg
@@ -479,6 +481,7 @@ a 頭痛、低血圧
 i PDE5阻害薬・リオシグアト（禁忌）
 m 狭心症の予防に。発作時には使わない
 v 2026-12-18 | アイトロール錠10mg/20mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00003650
+ab ISMN
 
 @ ジピリダモール | dipyridamole | ペルサンチン | 抗血小板・冠血管拡張薬
 f 錠12.5・25・100mg
@@ -516,6 +519,7 @@ a 高血圧、頭痛、悪心
 i ハロゲン含有吸入麻酔薬・カテコールアミン製剤（禁忌）、MAO阻害薬
 m パーキンソン病のすくみ足にも
 v 2026-12-18 | ドプスOD錠100mg/200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00072087
+ab L-DOPS
 
 @ アメジニウム | amezinium | リズミック | 昇圧薬
 f 錠10mg
@@ -642,6 +646,7 @@ a 過敏症、出血（ヘパリン併用）
 i ヘパリン（作用増強）
 m ATを測ってから。2日以上使って効果判定
 v 2026-12-18 | ノイアート静注用500/1500単位・アコアラン静注用600/1800 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057317
+ab AT
 
 @ トロンボモデュリン アルファ | thrombomodulin alfa | リコモジュリン | 抗凝固薬（DIC）
 f 点滴静注12800単位
@@ -653,6 +658,7 @@ a 出血
 i 抗凝固薬
 m 敗血症のDICで使われる
 v 2026-12-18 | リコモジュリン点滴静注用12800 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054575
+ab rTM
 
 @ ウロキナーゼ | urokinase | ウロナーゼ | 血栓溶解薬
 f 静注用6万単位／冠動注用12万単位
@@ -665,6 +671,7 @@ a 出血
 i 抗凝固薬
 m カテーテル閉塞の溶解は適応外（実際は施設の手順で）
 v 2026-12-18 | ウロナーゼ静注用6万単位 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054201
+ab UK
 
 @ チクロピジン | ticlopidine | パナルジン | 抗血小板薬（チエノピリジン）
 f 錠100mg／細粒10%
@@ -726,3 +733,4 @@ a 血管痛、無呼吸（新生児）、発熱
 i 抗凝固薬
 m 新生児では無呼吸に備えて
 v 2026-12-18 | パルクス注5μg/10μg・プロスタンディン注射用20μg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047999
+ab PGE1

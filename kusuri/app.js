@@ -88,7 +88,7 @@
     return 'あ';
   }
   function prep(d) {
-    d._n = norm(d.n); d._b = d.b.map(norm); d._e = norm(d.e); d._c = norm(d.c);
+    d._n = norm(d.n); d._b = d.b.map(norm); d._ab = (d.ab || []).map(norm); d._e = norm(d.e); d._c = norm(d.c);
     d._cat = CATBY[d.cat] ? norm(CATBY[d.cat].name) : '';
     d._row = kanaRow(d.n);
   }
@@ -97,9 +97,11 @@
     var out = [];
     DB.drugs.forEach(function (d) {
       var s = 0, hit = -1;
-      if (d._n.indexOf(t) === 0) s = 100;
+      if (d._ab.indexOf(t) >= 0) s = 95;
+      else if (d._n.indexOf(t) === 0) s = 100;
       else if ((hit = d._b.findIndex(function (b) { return b.indexOf(t) === 0; })) >= 0) s = 90;
       else if (d._e.indexOf(t) === 0) s = 85;
+      else if (t.length >= 2 && d._ab.some(function (a) { return a.indexOf(t) === 0; })) s = 80;
       else if (d._n.indexOf(t) > 0) s = 60;
       else if ((hit = d._b.findIndex(function (b) { return b.indexOf(t) > 0; })) >= 0) s = 50;
       else if (d._e.indexOf(t) > 0) s = 40;

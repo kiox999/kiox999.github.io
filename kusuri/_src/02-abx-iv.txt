@@ -18,6 +18,7 @@ i プロベネシド（濃度上昇）
 m 溶連菌・肺炎球菌（感性）・梅毒の第一選択。100万単位あたりカリウム約1.5mEqを含む
 v 2026-12-18 | 注射用ペニシリンGカリウム20万単位・100万単位 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00060242
 os FDA添付文書（Pfizerpen） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efef4846-9497-41af-8dd6-518f86eca7f2／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080／／CDC 性感染症治療ガイドライン（神経梅毒） | https://www.cdc.gov/std/treatment-guidelines/neurosyphilis.htm／／IDSA 皮膚軟部組織感染ガイドライン（2014） | https://academic.oup.com/cid/article/59/2/e10/2895845
+ab PCG
 
 @ アンピシリン | ampicillin | ビクシリン | ペニシリン系
 f 注0.25・0.5・1・2g
@@ -34,6 +35,7 @@ i アロプリノール（皮疹）、ワルファリン
 m 腸球菌（E. faecalis）・リステリアに。新生児の髄膜炎のエンピリックにも入る
 v 2026-12-18 | ビクシリン注射用0.25g・0.5g・1g・2g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057343
 os FDA添付文書（ampicillin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a194f310-a669-4d8f-8c04-ee9ca01939b1／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
+ab ABPC
 
 @ アンピシリン・スルバクタム | ampicillin/sulbactam | ユナシン-S, スルバシリン, ピシリバクタ | βラクタマーゼ阻害薬配合ペニシリン
 f 注0.75g・1.5g・3g（ABPC:SBT＝2:1）
@@ -51,6 +53,7 @@ i アロプリノール、ワルファリン
 m 誤嚥性肺炎・腹腔内・皮膚軟部組織感染に。緑膿菌は狙えない
 v 2026-12-18 | ユナシン-Sキット静注用1.5g・3g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052370
 os FDA添付文書（ampicillin and sulbactam） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a67ae347-487d-4751-a841-b321e81db26f／／IDSA 皮膚軟部組織感染ガイドライン（2014） | https://academic.oup.com/cid/article/59/2/e10/2895845／／ASHP/IDSA/SIS/SHEA 手術予防ガイドライン（2013） | https://www.unmc.edu/intmed/_documents/id/asp/surgical-ashp-surgical-prophylaxis-guidelines.pdf
+ab ABPC/SBT, SBT/ABPC
 
 @ タゾバクタム・ピペラシリン | piperacillin/tazobactam | ゾシン | βラクタマーゼ阻害薬配合ペニシリン
 f 注2.25g・4.5g
@@ -69,6 +72,7 @@ pc 一般 ; 112.5 mg/kg/回 ; 8時間ごと（腎盂腎炎は12時間ごと） ;
 pc 発熱性好中球減少症 ; 90 mg/kg/回 ; 6時間ごと ; 上限 4500mg/回
 v 2026-12-18 | ゾシン静注用2.25・4.5 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055816
 os FDA添付文書（Zosyn） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8db6bd91-2106-4bfd-8cc8-38aaf1e18d17
+ab TAZ/PIPC
 
 @ セファゾリン | cefazolin | セファメジンα | 第1世代セフェム
 f 注0.25・0.5・1・2g
@@ -88,6 +92,7 @@ pc 一般 ; 50 mg/kg/日 分3 ; 8時間ごと ; 上限 3000mg/日
 pc 重症 ; 100 mg/kg/日 分3 ; 8時間ごと ; 上限 5000mg/日
 v 2026-12-18 | セファメジンα注射用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051899
 os FDA添付文書（cefazolin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1999084a-124c-45f9-801f-416a1b942c96／／IDSA 皮膚軟部組織感染ガイドライン（2014） | https://academic.oup.com/cid/article/59/2/e10/2895845／／ASHP/IDSA/SIS/SHEA 手術予防ガイドライン（2013） | https://www.unmc.edu/intmed/_documents/id/asp/surgical-ashp-surgical-prophylaxis-guidelines.pdf
+ab CEZ
 
 @ セフメタゾール | cefmetazole | セフメタゾン | セファマイシン系
 f 注0.25・0.5・1・2g
@@ -100,6 +105,7 @@ a 過敏症、ビタミンK欠乏による出血、ジスルフィラム様作�
 i アルコール（顔面紅潮・悪心）
 m 嫌気性菌もカバーし、ESBL産生菌にも効くことが多い。腹腔内感染・下部消化管手術の予防に
 v 2026-12-18 | セフメタゾン静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067982
+ab CMZ
 
 @ セフォタキシム | cefotaxime | クラフォラン, セフォタックス | 第3世代セフェム
 f 注0.5・1g
@@ -117,6 +123,7 @@ i 特になし
 m セフトリアキソンが使いにくい新生児で選ばれる
 v 2026-12-18 | クラフォラン注射用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052381
 os FDA添付文書（cefotaxime） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ed23b6bc-32c7-4c50-a53d-313ae78e5623／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
+ab CTX
 
 @ セフトリアキソン | ceftriaxone | ロセフィン | 第3世代セフェム
 f 注0.5・1g
@@ -137,6 +144,7 @@ i カルシウム含有の注射剤・輸液（同時投与しない・配合不
 m 1日1回で済み、外来でも使える。肺炎・腎盂腎炎・髄膜炎・淋菌に
 v 2026-12-18 | ロセフィン静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049429
 os FDA添付文書（ceftriaxone） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96f3fc1e-84f4-4e9b-91ac-19a1692f227a／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080／／CDC 性感染症治療ガイドライン（淋菌） | https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm
+ab CTRX
 
 @ セフタジジム | ceftazidime | モダシン | 第3世代セフェム（抗緑膿菌）
 f 注0.5・1g
@@ -152,6 +160,7 @@ i 特になし
 m 緑膿菌に。グラム陽性菌には弱い
 v 2026-12-18 | セフタジジム静注用「サワイ」（モダシンはKEGGに無し） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059519
 os FDA添付文書（Tazicef） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=40d48c5d-650e-461b-a67b-7e65772d1b92／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
+ab CAZ
 
 @ セフェピム | cefepime | マキシピーム | 第4世代セフェム
 f 注0.5・1g
@@ -170,6 +179,7 @@ i 特になし
 m 緑膿菌とグラム陽性菌の両方に。発熱性好中球減少の初期治療に
 v 2026-12-18 | セフェピム塩酸塩静注用「サンド」（先発マキシピームはKEGGに掲載なし） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057883
 os FDA添付文書（cefepime） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f64c181e-28c5-48ab-aa67-5ca0e3fd079c／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
+ab CFPM
 
 @ セフトロザン・タゾバクタム | ceftolozane/tazobactam | ザバクサ | βラクタマーゼ阻害薬配合セフェム
 f 注1.5g
@@ -185,6 +195,7 @@ i 特になし
 m 耐性緑膿菌・ESBL産生菌に。感染症科と相談して使う薬
 v 2026-12-18 | ザバクサ配合点滴静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067880
 os FDA添付文書（Zerbaxa） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70ac1d90-eff3-4f0b-9f46-5846c571b32f
+ab CTLZ/TAZ
 
 @ メロペネム | meropenem | メロペン | カルバペネム系
 f 注0.25・0.5・1g
@@ -205,6 +216,7 @@ pc 重症・発熱性好中球減少 ; 120 mg/kg/日 分3 ; 8時間ごと ; 上�
 pc 髄膜炎 ; 120 mg/kg/日 分3 ; 8時間ごと ; 上限 6000mg/日
 v 2026-12-18 | メロペン点滴用バイアル | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054716
 os FDA添付文書（meropenem） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12714f80-d6e5-4453-b66c-62f57c16ddfc／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
+ab MEPM
 
 @ イミペネム・シラスタチン | imipenem/cilastatin | チエナム, チエクール | カルバペネム系
 f 点滴静注用0.5g
@@ -221,6 +233,7 @@ m 髄膜炎・中枢病変には使わない（けいれんが多い）
 pc 小児 ; 30-80 mg/kg/日 分3 ; 30分以上かけて点滴（重症は1日100mg/kgまで）
 v 2026-12-18 | チエナム点滴静注用0.5g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071920
 os FDA添付文書（Primaxin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f41d8abd-7792-4918-1b93-bd83ea01955e
+ab IPM/CS
 
 @ アズトレオナム | aztreonam | アザクタム | モノバクタム系
 f 注0.5・1g
@@ -240,6 +253,7 @@ pc 小児 ; 40-80 mg/kg/日 分3 ; 静注・点滴（重症は1日150mg/kgまで
 pc 新生児 ; 20 mg/kg/回 ; 生後3日まで1日2回、4日以降1日2〜3回
 v 2026-12-18 | アザクタム注射用0.5g・1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00003050
 os FDA添付文書（Azactam） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a105eaf-ee77-4016-beeb-d425a5565db2／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
+ab AZT
 
 @ バンコマイシン | vancomycin | 塩酸バンコマイシン | グリコペプチド系
 f 注0.5g・1g
@@ -261,6 +275,7 @@ pc 小児・乳児 ; 40 mg/kg/日 分4 ; 2〜4回に分けて各60分以上 ; �
 pc 新生児 ; 10-15 mg/kg/回 ; 生後1週まで12時間ごと、1か月まで8時間ごと
 v 2026-12-18 | 塩酸バンコマイシン点滴静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00069571
 os ASHP/IDSA/PIDS/SIDP バンコマイシンTDMガイドライン（2020） | https://academic.oup.com/ajhp/article/77/11/835/5810200／／IDSA MRSA ガイドライン（2011） | https://academic.oup.com/cid/article/52/3/e18/306145／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
+ab VCM
 
 @ テイコプラニン | teicoplanin | タゴシッド | グリコペプチド系
 f 注200mg
@@ -280,6 +295,7 @@ pc 小児 維持 ; 6-10 mg/kg/回 ; 24時間ごと
 pc 新生児 ; 8 mg/kg/回 ; 初回のみ16mg/kg、以後24時間ごと
 v 2026-12-18 | 注射用タゴシッド200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052365
 os EMA Targocid 製品概要 | https://www.ema.europa.eu/documents/referral/targocid-article-30-referral-annex-iii_cs-0.pdf
+ab TEIC
 
 @ ダプトマイシン | daptomycin | キュビシン | 環状リポペプチド系
 f 注350mg
@@ -304,6 +320,7 @@ pc 皮膚感染 2-6歳 ; 9 mg/kg/回 ; 1日1回 60分で点滴
 pc 皮膚感染 1歳 ; 10 mg/kg/回 ; 1日1回 60分で点滴
 v 2026-12-18 | キュビシン静注用350mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059760
 os FDA添付文書（daptomycin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4a0ad110-e55e-4d3b-84f8-dd0b924fe2f6／／IDSA MRSA ガイドライン（2011） | https://academic.oup.com/cid/article/52/3/e18/306145
+ab DAP
 
 @ リネゾリド | linezolid | ザイボックス | オキサゾリジノン系
 f 注600mg/300mL／錠600mg
@@ -319,6 +336,7 @@ i SSRI・セロトニン作動薬（セロトニン症候群）、MAO阻害作�
 m 内服でも点滴と同じ効き。MRSA・VREに。2週を超えたら血算を毎週
 v 2026-12-18 | ザイボックス注射液600mg・錠600mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00047838
 os FDA添付文書（Zyvox） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e5e9975-6f36-42e4-ab46-0e75dda83592／／IDSA MRSA ガイドライン（2011） | https://academic.oup.com/cid/article/52/3/e18/306145
+ab LZD
 
 @ ゲンタマイシン | gentamicin | ゲンタシン | アミノグリコシド系
 f 注10・40・60mg
@@ -338,6 +356,7 @@ m 腎障害・難聴に注意し、短期間で。尿路感染では単剤でも
 pc 添付文書 ; 2-2.5 mg/kg/回 ; 1日2〜3回、30分〜2時間で点滴か筋注
 v 2026-12-18 | ゲンタシン注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00051220
 os FDA添付文書（gentamicin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=977180b3-a222-4282-d485-4a3217674305／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080／／ASHP/IDSA/SIS/SHEA 手術予防ガイドライン（2013） | https://www.unmc.edu/intmed/_documents/id/asp/surgical-ashp-surgical-prophylaxis-guidelines.pdf
+ab GM
 
 @ アミカシン | amikacin | アミカシン硫酸塩 | アミノグリコシド系
 f 注100・200mg
@@ -358,6 +377,7 @@ pc 添付文書（新生児） ; 6 mg/kg/回 ; 1日2回
 pc ガイドラインの1日1回法 ; 15-20 mg/kg/日 分1 ; 1日1回（TDMで調整） ; 上限 1500mg/日
 v 2026-12-18 | アミカシン硫酸塩注射液「明治」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068075
 os FDA添付文書（amikacin） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b56f6df-a05d-4520-8bf0-d7cefe20f6ad／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
+ab AMK
 
 @ クリンダマイシン（注射） | clindamycin | ダラシンS | リンコマイシン系
 f 注300mg・600mg
@@ -375,6 +395,7 @@ pc 一般 ; 15-25 mg/kg/日 分3 ; 8時間ごと ; 上限 1200mg/日
 pc 重症 ; 40 mg/kg/日 分3 ; 8時間ごと ; 上限 2400mg/日
 v 2026-12-18 | ダラシンS注射液 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054326
 os FDA添付文書（Cleocin Phosphate） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05a75685-0af5-407c-ac57-e380c882b49d／／IDSA 皮膚軟部組織感染ガイドライン（2014） | https://academic.oup.com/cid/article/59/2/e10/2895845
+ab CLDM
 
 @ メトロニダゾール（注射） | metronidazole | アネメトロ | ニトロイミダゾール系
 f 注500mg/100mL
@@ -393,6 +414,7 @@ pc 嫌気性菌・腸炎 ; 7.5 mg/kg/回 ; 1日3回、20分以上かけて点滴
 pc アメーバ赤痢 ; 10 mg/kg/回 ; 1日3回（重症は15mg/kg） ; 上限 500mg/回 ; 5mg/mL アネメトロ
 v 2026-12-18 | アネメトロ点滴静注液500mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00063136
 os FDA添付文書（metronidazole） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49360d6f-c8b3-420e-af75-154cf7b05255／／IDSA 皮膚軟部組織感染ガイドライン（2014） | https://academic.oup.com/cid/article/59/2/e10/2895845／／IDSA/SHEA CDIガイドライン（2017） | https://academic.oup.com/cid/article/66/7/e1/4855916
+ab MNZ
 
 @ ミノサイクリン（注射） | minocycline | ミノマイシン | テトラサイクリン系
 f 注100mg
@@ -407,6 +429,7 @@ i カルシウム・マグネシウム・鉄（内服時の吸収低下）、ワ
 m リケッチア（つつが虫病・日本紅斑熱）・マイコプラズマ・MRSAの一部に
 v 2026-12-18 | ミノサイクリン塩酸塩点滴静注用100mg「サワイ」（先発ミノマイシン点滴はKEGGに掲載なし） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062409
 os FDA添付文書（Minocin注） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e415c323-8219-464b-9e3e-72c5a796cdaa
+ab MINO
 
 @ アジスロマイシン（注射） | azithromycin | ジスロマック | マクロライド系
 f 注500mg
@@ -422,6 +445,7 @@ i QT延長薬
 m 市中肺炎で非定型菌をカバーするときにβラクタムと併用
 v 2026-12-18 | ジスロマック点滴静注用500mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059735
 os FDA添付文書（Zithromax注） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d24bacb-feff-4c6a-b8df-625e1435387a
+ab AZM
 
 @ スルファメトキサゾール・トリメトプリム（注射） | sulfamethoxazole/trimethoprim | バクトラミン | ST合剤
 f 注（1A：SMX 400mg・TMP 80mg）
@@ -439,6 +463,7 @@ m 内服できない重症PCPに。カリウムを週2回は測る
 pc PCP（トリメトプリムとして） ; 15-20 mg/kg/日 分3 ; 1〜2時間かけて点滴
 v 2026-12-18 | バクトラミン注 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00003098
 os FDA添付文書（SMX-TMP注） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b89b5502-ce87-45a6-a43c-9891da3cfca4
+ab ST合剤, SMX/TMP
 
 @ ホスホマイシン（注射） | fosfomycin | ホスミシンS | ホスホマイシン系
 f 注1g・2g
@@ -454,6 +479,7 @@ m ESBL産生大腸菌の尿路感染などで使われることがある
 pc 小児 ; 100-200 mg/kg/日 分2 ; 点滴1〜2時間（静注なら分2〜4）
 v 2026-12-18 | ホスミシンS静注用0.5g・1g・2g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00052068
 os FDA添付文書（Contepo） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=855574f2-39f8-43bc-a3d2-79dbb578cb94
+ab FOM
 
 @ シプロフロキサシン（注射） | ciprofloxacin | シプロキサン | ニューキノロン系（注射）
 f 注200mg・400mg（バッグ）
@@ -472,3 +498,4 @@ pc 嚢胞性線維症 ; 10 mg/kg/回 ; 1日3回 ; 上限 400mg/回
 pc 炭疽 ; 10 mg/kg/回 ; 1日2回 ; 上限 400mg/回
 v 2026-12-18 | シプロキサン注200mg・400mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00066050
 os FDA添付文書（シプロフロキサシン注） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f406e796-17d9-4465-b8a7-00d966a4ba74
+ab CPFX
