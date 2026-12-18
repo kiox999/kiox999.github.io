@@ -89,3 +89,25 @@
   };
   draw();acts.appendChild(b);
 })();
+
+/* 広い画面で使う目次（本文の見出しから作る。表示するかどうかは kogi.css が決める） */
+(function(){
+  'use strict';
+  var main=document.querySelector('main.wrap'),body=document.querySelector('.kbody');
+  if(!main||!body)return;
+  var hs=[].slice.call(body.querySelectorAll('section > h2'));
+  if(hs.length<3)return;
+  var nav=document.createElement('nav');nav.className='ktoc';nav.setAttribute('aria-label','目次');
+  var ol=document.createElement('ol'),links=[];
+  hs.forEach(function(h,i){var sec=h.parentNode;if(!sec.id)sec.id='ksec'+(i+1);
+    var li=document.createElement('li'),a=document.createElement('a');a.href='#'+sec.id;a.textContent=h.textContent.trim();
+    li.appendChild(a);ol.appendChild(li);links.push({a:a,sec:sec})});
+  var b=document.createElement('b');b.textContent='目次';nav.appendChild(b);nav.appendChild(ol);
+  main.insertBefore(nav,main.firstChild);document.body.classList.add('k-toc');
+  var cur=null;
+  function mark(){var y=90,on=links[0];links.forEach(function(l){if(l.sec.getBoundingClientRect().top<=y)on=l});
+    if(links[0].sec.getBoundingClientRect().top>y)on=null;
+    if(on===cur)return;cur=on;links.forEach(function(l){l.a.classList.toggle('on',l===on)})}
+  var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;mark()})},{passive:true});
+  mark();
+})();

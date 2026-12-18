@@ -86,7 +86,22 @@ details.k-script summary{cursor:pointer;font-weight:700}
 .kplay .x{background:transparent}
 @media(max-width:560px){.kplay{border-radius:18px;flex-wrap:wrap}.kplay .now{flex:1 1 100%;order:-1;padding:0 6px}}
 
+/* 広い画面：左に目次、本文は右いっぱいまで */
+.ktoc{display:none}
+@media(min-width:1180px){
+ body.k-toc main.wrap,body.k-toc .kbar .wrap{max-width:1560px}
+ body.k-toc main.wrap{display:grid;grid-template-columns:232px minmax(0,1fr);gap:0 52px;align-items:start}
+ body.k-toc main.wrap>*{grid-column:2}
+ body.k-toc main.wrap>.ktoc{display:block;grid-column:1;grid-row:1/span 40;position:sticky;top:70px;max-height:calc(100vh - 86px);overflow-y:auto;scrollbar-width:thin;padding:28px 0 16px}
+ .ktoc b{display:block;font:700 13px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-spacing:.08em;margin:0 0 8px 10px}
+ .ktoc ol{list-style:none;margin:0;padding:0}
+ .ktoc a{display:block;padding:7px 10px;border-radius:10px;font-size:14px;line-height:1.45;color:var(--mut);text-decoration:none}
+ .ktoc a:hover{background:var(--panel);color:var(--ink)}
+ .ktoc a.on{background:var(--tint);color:var(--acc);font-weight:700}
+ body.k-toc .kbody section{scroll-margin-top:70px}
+}
 @media print{
+  .ktoc{display:none!important}body.k-toc main.wrap{display:block!important}
   @page{size:A4;margin:14mm 13mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   :root{color-scheme:light}

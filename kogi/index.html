@@ -103,6 +103,15 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .none{padding:22px 4px;color:var(--mut)}
 .more{margin:14px 0 0;min-height:44px;padding:4px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
 .how{margin:40px 0 60px;padding:14px 18px;border-radius:14px;background:var(--panel);font-size:13px;color:var(--mut)}
+/* 広い画面：時間割の右に「講義をさがす」を並べる */
+@media(min-width:1180px){
+ .wrap,.kbar .wrap{max-width:1440px}
+ .cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(380px,1fr);gap:0 56px;align-items:start}
+ .colB{position:sticky;top:64px;max-height:calc(100vh - 76px);overflow-y:auto;scrollbar-width:thin;padding:0 4px 12px 0}
+ .colB .cal{max-width:none}
+ .colB .list a{grid-template-columns:auto minmax(0,1fr)}.colB .list .t,.colB .list .s{grid-column:1/-1}
+ .colB .list.byday a{grid-template-columns:auto minmax(0,1fr)}.colB .list.byday .t{grid-column:auto}
+}
 </style>
 </head>
 <body>
@@ -113,9 +122,13 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
     <div class="day" id="day"></div>
   </section>
 
+  <div class="cols">
+  <div class="colA">
   <h2 class="sec" id="ttH">今日の時間割</h2>
   <ul class="tt" id="tt"><li class="none">読み込み中…</li></ul>
 
+  </div>
+  <aside class="colB">
   <h2 class="sec">講義をさがす</h2>
   <div class="find">
     <label class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -126,6 +139,8 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
   <p class="cnt" id="cnt"></p>
   <ul class="list" id="list"></ul>
   <button class="more" id="more" type="button" hidden>もっと見る</button>
+  </aside>
+  </div>
 
   <p class="how">講義と症例は AI（Claude）が作成し、自動で公開しています。カシオレ工房の医師が毎回の内容を確かめているわけではありません。診療に使うときは、必ず最新のガイドラインや添付文書で確かめてください。</p>
 </main>
