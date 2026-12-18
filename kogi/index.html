@@ -92,9 +92,9 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .cd.has{background:var(--panel);color:var(--ink);cursor:pointer}
 .cd.has:hover{background:var(--tint)}
 .cd.has.sel,.cd.has.sel:hover{background:var(--ink);color:var(--bg)}
-.list.day time{display:none}
-.list.day a{grid-template-columns:6em minmax(0,1fr)}
-@media(max-width:620px){.list.day a{grid-template-columns:auto minmax(0,1fr)}.list.day .t{grid-column:auto}}
+.list.byday time{display:none}
+.list.byday a{grid-template-columns:6em minmax(0,1fr)}
+@media(max-width:620px){.list.byday a{grid-template-columns:auto minmax(0,1fr)}.list.byday .t{grid-column:auto}}
 .cd.tdy b{text-decoration:underline;text-underline-offset:3px}
 .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:34px}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
@@ -170,7 +170,7 @@ function list(){
   if(cur!=='fav')pool.sort((a,b)=>b.date.localeCompare(a.date)||(a.kind===b.kind?(ORDER[a.dept]??9)-(ORDER[b.dept]??9):a.kind==='l'?-1:1));
   const raw=q.trim().split(/\s+/).filter(Boolean);
   const row=x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}</a></li>`;
-  const calEl=document.getElementById('cal');calEl.hidden=true;document.getElementById('list').classList.remove('day');
+  const calEl=document.getElementById('cal');calEl.hidden=true;document.getElementById('list').classList.remove('byday');
   if(!terms.length&&cur==='all'){
     const by={};pool.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
     const dates=Object.keys(by).sort();
@@ -187,7 +187,7 @@ function list(){
     calEl.innerHTML=`<div class="cm"><button type="button" class="nav" data-m="${prev}" ${prev<first.slice(0,7)?'disabled':''} aria-label="前の月">‹</button><b>${Y}年${M}月</b><button type="button" class="nav" data-m="${next}" ${next>last.slice(0,7)?'disabled':''} aria-label="次の月">›</button></div><div class="cw">${[...W].map((w,i)=>`<span class="${i===0?'su':i===6?'sa':''}">${w}</span>`).join('')}</div><div class="cg">${cells}</div>`;
     calEl.hidden=false;
     const it=calSel?by[calSel]:null;
-    if(it){const x=md(calSel);document.getElementById('cnt').textContent=`${x.m}月${x.d}日（${x.w}）`;document.getElementById('list').innerHTML=it.map(row).join('');document.getElementById('list').classList.add('day')}
+    if(it){const x=md(calSel);document.getElementById('cnt').textContent=`${x.m}月${x.d}日（${x.w}）`;document.getElementById('list').innerHTML=it.map(row).join('');document.getElementById('list').classList.add('byday')}
     else{document.getElementById('cnt').textContent='';document.getElementById('list').innerHTML=''}
     document.getElementById('more').hidden=true;return;
   }
