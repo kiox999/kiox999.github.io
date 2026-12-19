@@ -7,7 +7,10 @@
 <meta name="description" content="研修医・専攻医のための、毎日の医学講義と症例問題。内科・救急・外科・小児科ほか。無料・登録不要。">
 <link rel="canonical" href="https://kiox999.github.io/kogi/">
 <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="カシオレ工房">
 <meta property="og:title" content="きょうの講義 ─ 毎日の医学講義">
@@ -112,10 +115,12 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
  .colB .list a{grid-template-columns:auto minmax(0,1fr)}.colB .list .t,.colB .list .s{grid-column:1/-1}
  .colB .list.byday a{grid-template-columns:auto minmax(0,1fr)}.colB .list.byday .t{grid-column:auto}
 }
+.kinst{margin-left:auto;min-height:36px;padding:2px 14px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;white-space:nowrap}
+@media (display-mode:standalone){.kinst{display:none}}
 </style>
 </head>
 <body>
-<header class="kbar"><div class="wrap"><a class="kback" href="/">← カシオレ工房</a><b>きょうの講義</b></div></header>
+<header class="kbar"><div class="wrap"><a class="kback" href="/">← カシオレ工房</a><b>きょうの講義</b><button type="button" class="kinst" id="inst" hidden>アプリに追加</button></div></header>
 <main class="wrap">
   <section class="mast">
     <div><h1>きょうの講義</h1><p>研修医・専攻医のための、毎日の講義です。</p></div>
@@ -220,10 +225,16 @@ const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.json()).then(d=>d.items||[]).
 Promise.all([get('data/index.json'),get('shorei/data/index.json')]).then(([a,b])=>{
   L=a.sort((x,y)=>y.date.localeCompare(x.date)||(ORDER[x.dept]??9)-(ORDER[y.dept]??9));
   C=b.sort((x,y)=>y.date.localeCompare(x.date));
+  if(location.hash==='#fav'){cur='fav'}
   const p=new URLSearchParams(location.search).get('q');if(p){qi.value=p;q=p;qx.hidden=false}
   today();list();
 });
 }
+{let dp=null;const ib=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false});
+addEventListener('appinstalled',()=>{dp=null;ib.hidden=true});
+ib.onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;ib.hidden=true};
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
 </html>

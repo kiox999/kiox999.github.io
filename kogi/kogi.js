@@ -111,3 +111,6 @@
   var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;mark()})},{passive:true});
   mark();
 })();
+
+/* アプリ（オフラインで読み返す）用 */
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/kogi/sw.js',{scope:'/kogi/'}).catch(function(){})});

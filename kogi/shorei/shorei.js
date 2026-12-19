@@ -98,3 +98,6 @@
   };
   draw();acts.appendChild(b);
 })();
+
+/* アプリ（オフラインで読み返す）用 */
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/kogi/sw.js',{scope:'/kogi/'}).catch(function(){})});
