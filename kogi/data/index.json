@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "date": "2026-12-20",
+   "dept": "naika",
+   "deptName": "内科",
+   "title": "高Ca血症：イオン化Caで確かめ、PTHで二分し、輸液とゾレドロン酸で下げる",
+   "summary": "補正Caの落とし穴とPTHで分ける鑑別、国内で多い活性型ビタミンD製剤による高Ca血症とAKI、ゾレドロン酸・エルカトニンの使い方。",
+   "mins": 9,
+   "url": "l/2026-12-20-naika.html",
+   "pdf": "pdf/2026-12-20-naika.pdf"
+  },
+  {
    "date": "2026-12-19",
    "dept": "shoni",
    "deptName": "小児科",
