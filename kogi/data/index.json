@@ -2,6 +2,16 @@
  "items": [
   {
    "date": "2026-12-20",
+   "dept": "other",
+   "deptName": "麻酔科",
+   "title": "気道評価と困難気道：予測は外れる前提で、撤退の順番を先に決めておく",
+   "summary": "気道評価の感度の低さ、マスク換気不能とMACOCHAのリスク因子、JSAのゾーンとDASのPlan A〜D、CICOでの輪状甲状膜切開まで整理します。",
+   "mins": 9,
+   "url": "l/2026-12-20-other.html",
+   "pdf": "pdf/2026-12-20-other.pdf"
+  },
+  {
+   "date": "2026-12-20",
    "dept": "geka",
    "deptName": "外科",
    "title": "乳癌の診断と治療の流れ：針生検からサブタイプ、そして手術と薬の順番まで",
