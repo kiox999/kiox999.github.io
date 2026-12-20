@@ -2,6 +2,16 @@
  "items": [
   {
    "date": "2026-12-21",
+   "dept": "geka",
+   "deptName": "外科",
+   "title": "甲状腺結節の評価：TSH・超音波・細胞診で「刺すべき結節」を選ぶ",
+   "summary": "TSHと超音波所見から穿刺する結節を選び、Bethesda分類で次の一手を決める。低リスク微小癌の積極的経過観察まで。",
+   "mins": 9,
+   "url": "l/2026-12-21-geka.html",
+   "pdf": "pdf/2026-12-21-geka.pdf"
+  },
+  {
+   "date": "2026-12-21",
    "dept": "naika",
    "deptName": "内科",
    "title": "低K血症と低Mg血症：安全に補い、Mgも測り、尿Kで原因を分ける",
