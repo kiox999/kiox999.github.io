@@ -356,3 +356,56 @@ table.sp .spgen{display:none}
 .spinfo{margin:2px 0 8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#2f6fd8 10%,var(--card));font-size:13px;line-height:1.6}
 .spinfo b{margin-right:8px;font-size:14px}
 table.sp thead th[data-o]{cursor:pointer}
+.tcard{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 1px 0 var(--line);margin:0 0 10px}
+.tcard h2{margin:0 0 8px;font-size:17px;font-weight:900}
+.tgrid{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.tgrid.two{margin-top:10px}
+.tin{display:flex;flex-direction:column;gap:4px}
+.tin>span:first-child{font-size:12.5px;font-weight:700;color:var(--mut)}
+.tin .in{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 10px;min-height:46px}
+.tin .in:focus-within{border-color:var(--ink)}
+.tin input{width:5.2em;border:0;background:transparent;font-size:20px;font-weight:800;text-align:right;outline:none;color:var(--ink);font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.tin input::-webkit-inner-spin-button,.tin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.tin em{font-style:normal;color:var(--mut);font-weight:700;font-size:13px;margin-left:4px;white-space:nowrap}
+.tarr{font-size:22px;color:var(--mut);padding-bottom:10px}
+.tconc{margin:8px 0 0;font-size:13px;color:var(--mut);font-weight:700}
+.ttab{width:100%;margin-top:12px;border-collapse:collapse;font-size:15px}
+.ttab th{text-align:left;font-size:12px;color:var(--mut);padding:4px 6px;border-bottom:1px solid var(--line)}
+.ttab td{padding:7px 6px;border-bottom:1px solid var(--line)}
+.ttab td.num{font-weight:900;font-variant-numeric:tabular-nums}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}
+.plist li:first-child{border-top:0}
+.plist b{font-size:15px}
+.plist .v{font-size:17px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.plist small{grid-column:1/-1;font-size:12px;color:var(--mut);line-height:1.5}
+.sexs{display:flex;gap:6px}
+.sexs button{min-height:46px;min-width:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:15px;color:var(--ink);cursor:pointer}
+.sexs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rbig{display:flex;gap:10px;margin-top:12px}
+.rbig>div{flex:1;background:var(--bg);border-radius:14px;padding:10px 12px}
+.rbig small{display:block;font-size:11.5px;color:var(--mut);font-weight:700}
+.rbig b{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+.rbig em{font-style:normal;font-size:12px;color:var(--mut);margin-left:4px}
+.rstage{margin:10px 0 0;font-size:14px;font-weight:700}
+.rbox{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#0d9488 10%,transparent);font-size:13px}
+.rbox b{font-size:17px;font-weight:900}
+.rbox span{color:var(--mut)}
+.rbox a{margin-left:auto;font-weight:700;color:#0d9488}
+.rbox.empty2{background:transparent;padding:0}
+.rbox.empty2 a{margin:0;font-size:13px}
+.ixchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.ixchips>span{display:inline-flex;align-items:center;gap:2px;padding:3px 4px 3px 12px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 var(--line);font-weight:700;font-size:14px}
+.ixchips>span button{width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:15px;cursor:pointer}
+.ixclr{border:0;background:none;color:var(--mut);text-decoration:underline;font-size:12.5px;cursor:pointer}
+.ixlist{list-style:none;margin:0;padding:0}
+.ixlist li{padding:10px 0;border-top:1px solid var(--line)}
+.ixlist li:first-child{border-top:0}
+.ixp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:800}
+.ixp a{color:var(--ink)}
+.ixp span{color:var(--mut)}
+.ixp em{font-style:normal;font-size:11.5px;padding:1px 8px;border-radius:999px;background:#fff1e6;color:#9a3412}
+.ixlist li.bad em{background:#fdecea;color:#b91c1c}
+.ixlist p{margin:4px 0 0;font-size:13.5px;line-height:1.6;color:var(--mut)}
+.sect.memo textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px;font:inherit;font-size:15px;resize:vertical}
+@media (prefers-color-scheme:dark){.ixp em{background:#3a2412;color:#fdba74}.ixlist li.bad em{background:#3d1d1d;color:#fca5a5}}

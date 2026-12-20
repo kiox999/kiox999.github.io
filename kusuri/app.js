@@ -9,6 +9,10 @@
 
   /* 薬効ごとの色とマーク */
   var P = {
+    drop: '<path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11h2l1-2 1.5 4 1-2h1.5"/>',
+    kidney: '<path d="M10 4C6 4 4 8 4 12s2 8 6 8c2 0 2.5-2 2.5-4s-1.5-2.5-1.5-4 1.5-2 1.5-4S12 4 10 4z"/><path d="M15 9c2 0 3 1.5 3 3s-1 3-3 3"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     swap: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
     pill: '<path d="M10.5 3.5l-7 7a4.95 4.95 0 0 0 7 7l7-7a4.95 4.95 0 0 0-7-7zM7 7l7 7"/>',
     tab: '<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>',
@@ -54,8 +58,8 @@
 
   /* 保存 */
   function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') return { fav: o.fav || [], recent: o.recent || [], wt: o.wt || '', adopt: o.adopt || [], sets: o.sets || null, days: o.days || '5' }; } catch (e) {}
-    return { fav: [], recent: [], wt: '', adopt: [], sets: null, days: '5' };
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') return { fav: o.fav || [], recent: o.recent || [], wt: o.wt || '', adopt: o.adopt || [], sets: o.sets || null, days: o.days || '5', age: o.age || '', renal: o.renal || {}, ix: o.ix || [], notes: o.notes || {} }; } catch (e) {}
+    return { fav: [], recent: [], wt: '', adopt: [], sets: null, days: '5', age: '', renal: {}, ix: [], notes: {} };
   }
   var S = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -183,7 +187,11 @@
       '<a class="tool tint" href="#/aiu" style="--c:#0f5c55"><span class="ico" style="--c:#0f5c55"><b style="font-size:17px">あ</b></span><span>五十音<small>全部の薬を順に</small></span></a>' +
       '<a class="tool tint" href="#/inf" style="--c:#2f6fd8">' + ico('abxiv') + '<span>感染症の処方<small>病名から薬・量・日数</small></span></a>' +
       '<a class="tool tint" href="#/abx" style="--c:#2f6fd8">' + ico('antiinf') + '<span>抗菌・抗真菌スペクトル<small>菌ごとに効く薬を比べる</small></span></a>' +
-      '<a class="tool tint wide" href="#/kampo" style="--c:#65a30d">' + ico('kampo') + '<span>漢方の使い分け<small>症状から選ぶ</small></span></a></div>';
+      '<a class="tool tint wide" href="#/kampo" style="--c:#65a30d">' + ico('kampo') + '<span>漢方の使い分け<small>症状から選ぶ</small></span></a>' +
+      '<a class="tool tint" href="#/gamma" style="--c:#dc2626"><span class="ico" style="--c:#dc2626">' + svg('drop') + '</span><span>γ計算<small>持続静注の流量</small></span></a>' +
+      '<a class="tool tint" href="#/pals" style="--c:#e11d48"><span class="ico" style="--c:#e11d48">' + svg('heart') + '</span><span>小児救急<small>体重で蘇生の量</small></span></a>' +
+      '<a class="tool tint" href="#/renal" style="--c:#0d9488"><span class="ico" style="--c:#0d9488">' + svg('kidney') + '</span><span>腎機能<small>Ccr・eGFR</small></span></a>' +
+      '<a class="tool tint" href="#/ix" style="--c:#ea580c"><span class="ico" style="--c:#ea580c">' + svg('link') + '</span><span>飲み合わせ<small>禁忌・相互作用を拾う</small></span></a></div>';
     if (rec.length) h += '<h2 class="sec">最近見た<a href="#/fav">すべて</a></h2><ul class="scroller">' + rec.map(chip).join('') + '</ul>';
     if (fav.length) h += '<h2 class="sec">お気に入り<a href="#/fav">すべて</a></h2><ul class="scroller">' + fav.map(chip).join('') + '</ul>';
     h += '<h2 class="sec">薬効</h2>' + catGrid();
@@ -509,6 +517,186 @@
       });
     }
   }
+
+  /* ===== ツール ===== */
+  function numIn(id, label, val, unit, step) {
+    return '<label class="tin"><span>' + label + '</span><span class="in"><input id="' + id + '" type="number" inputmode="decimal" step="' + (step || 'any') + '" value="' + esc(val == null ? '' : val) + '"><em>' + unit + '</em></span></label>';
+  }
+  function nv(id) { var el = $(id); var v = el ? parseFloat(el.value) : NaN; return isFinite(v) ? v : 0; }
+  function r2(x) { return x >= 100 ? String(Math.round(x)) : x >= 10 ? String(Math.round(x * 10) / 10) : String(Math.round(x * 100) / 100); }
+  function toolHead(t, sub, c, icon) { return '<div class="pagehead" style="--c:' + c + '"><span class="ico lg" style="--c:' + c + '">' + svg(icon) + '</span><div><h1>' + t + '</h1><p>' + sub + '</p></div></div>'; }
+
+  /* γ計算 */
+  var GAM = [
+    ['ノルアドレナリン', 'mg', 3, 50, 'μg/kg/分', 0.03, [0.03, 0.05, 0.1, 0.2, 0.3]],
+    ['アドレナリン', 'mg', 3, 50, 'μg/kg/分', 0.02, [0.01, 0.02, 0.05, 0.1, 0.2]],
+    ['ドパミン', 'mg', 150, 50, 'μg/kg/分', 3, [1, 3, 5, 10, 15]],
+    ['ドブタミン', 'mg', 150, 50, 'μg/kg/分', 3, [1, 3, 5, 10, 15]],
+    ['ニカルジピン', 'mg', 50, 50, 'μg/kg/分', 0.5, [0.5, 1, 2, 4, 6]],
+    ['ニトログリセリン', 'mg', 25, 50, 'μg/kg/分', 0.5, [0.1, 0.5, 1, 2, 5]],
+    ['ランジオロール', 'mg', 150, 50, 'μg/kg/分', 1, [1, 2, 5, 10]],
+    ['ミルリノン', 'mg', 10, 50, 'μg/kg/分', 0.25, [0.125, 0.25, 0.5, 0.75]],
+    ['ジルチアゼム', 'mg', 50, 50, 'μg/kg/分', 1, [1, 3, 5, 10]],
+    ['ミダゾラム', 'mg', 50, 50, 'mg/kg/時', 0.05, [0.03, 0.05, 0.1, 0.2]],
+    ['プロポフォール（1%原液）', 'mg', 500, 50, 'mg/kg/時', 1, [0.5, 1, 2, 3]],
+    ['デクスメデトミジン', 'μg', 200, 50, 'μg/kg/時', 0.4, [0.2, 0.4, 0.7]],
+    ['フェンタニル', 'μg', 500, 50, 'μg/kg/時', 1, [0.5, 1, 2]],
+    ['ヘパリン', '単位', 10000, 50, '単位/時', 500, [400, 600, 800, 1000, 1200]],
+    ['インスリン（速効型）', '単位', 50, 50, '単位/時', 1, [0.5, 1, 2, 3, 5]],
+    ['バソプレシン', '単位', 20, 20, '単位/時', 1.8, [1.2, 1.8, 2.4]]
+  ];
+  var gSel = 0;
+  function gamma() {
+    setTab('home');
+    var g = GAM[gSel];
+    view.innerHTML = toolHead('γ計算', '持続静注の量と流量（mL/時）', '#dc2626', 'drop') +
+      '<div class="fchips">' + GAM.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === gSel) + '">' + esc(x[0]) + '</button>'; }).join('') + '</div>' +
+      '<section class="tcard"><h2>' + esc(g[0]) + '</h2><div class="tgrid">' +
+      (/kg/.test(g[4]) ? numIn('gw', '体重', S.wt || '', 'kg') : '') +
+      numIn('ga', '薬の量', g[2], g[1]) + numIn('gv', '全量', g[3], 'mL') + '</div>' +
+      '<p class="tconc" id="gc"></p>' +
+      '<div class="tgrid two">' + numIn('gd', '量', g[5], g[4]) + '<span class="tarr">⇄</span>' + numIn('gr', '流量', '', 'mL/時') + '</div>' +
+      '<table class="ttab"><thead><tr><th>' + esc(g[4]) + '</th><th>mL/時</th></tr></thead><tbody id="gt"></tbody></table></section>' +
+      '<p class="note">組成は施設ごとに違うので、薬の量と全量を実際の組成に合わせて入れる。量の範囲は一般的な目安で、添付文書と施設の基準で確かめる。</p>';
+    var perKg = /kg/.test(g[4]), perMin = /分/.test(g[4]);
+    function conc() { return nv('gv') > 0 ? nv('ga') / nv('gv') : 0; } // 単位/mL（薬の単位）
+    function f(dose) { // dose → mL/h
+      var c = conc(); if (!c) return 0;
+      var w = perKg ? nv('gw') : 1; if (perKg && !w) return 0;
+      var u = g[1] === 'mg' && /μg/.test(g[4]) ? 1000 : g[1] === 'μg' && /mg/.test(g[4]) ? 0.001 : 1;
+      return dose * w * (perMin ? 60 : 1) / (c * u);
+    }
+    function draw(src) {
+      var c = conc();
+      $('gc').textContent = c ? '濃度：' + r2(c) + ' ' + g[1] + '/mL' + (g[1] === 'mg' && /μg/.test(g[4]) ? '（' + r2(c * 1000) + ' μg/mL）' : '') : '';
+      var one = f(1);
+      if (src !== 'r') $('gr').value = one ? r2(nv('gd') * one) : '';
+      else $('gd').value = one ? r2(nv('gr') / one) : '';
+      $('gt').innerHTML = one ? g[6].map(function (x) { return '<tr><td>' + x + '</td><td class="num">' + r2(x * one) + '</td></tr>'; }).join('') : '<tr><td colspan="2">' + (perKg ? '体重を入れてください' : '') + '</td></tr>';
+    }
+    ['gw', 'ga', 'gv', 'gd'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', function () { if (id === 'gw') { S.wt = el.value; save(); } draw('d'); }); });
+    $('gr').addEventListener('input', function () { draw('r'); });
+    view.querySelectorAll('.fchips button').forEach(function (b) { b.addEventListener('click', function () { gSel = +b.dataset.i; gamma(); }); });
+    draw('d');
+  }
+
+  /* 小児救急（PALS） */
+  function palsPage() {
+    setTab('kids');
+    view.innerHTML = toolHead('小児救急', '体重から蘇生・救急の量をまとめて', '#e11d48', 'heart') +
+      '<section class="tcard"><div class="tgrid">' + numIn('pw', '体重', S.wt || '', 'kg') + numIn('pa', '年齢', S.age || '', '歳') + '</div><p class="tconc" id="pest"></p></section><div id="pout"></div>' +
+      '<p class="note">AHA PALS 2020 などの一般的な量の目安。施設のプロトコルと製剤の濃度を必ず確かめる。</p>';
+    function draw() {
+      var w = nv('pw'), a = $('pa').value === '' ? -1 : nv('pa');
+      var est = a >= 1 && a <= 10 ? a * 2 + 8 : a >= 0 && a < 1 ? Math.round((a * 12 + 9) / 2 * 10) / 10 : 0;
+      $('pest').textContent = est ? '年齢からの推定体重：' + est + ' kg' + (w ? '' : '（体重が空欄ならこれで計算）') : '';
+      if (!w) w = est;
+      if (!w) { $('pout').innerHTML = '<p class="empty">体重か年齢を入れてください</p>'; return; }
+      var L = function (n, v, s) { return '<li><b>' + n + '</b><span class="v">' + v + '</span>' + (s ? '<small>' + s + '</small>' : '') + '</li>'; };
+      var cap = function (x, m) { return Math.min(x, m); };
+      var h = '<section class="tcard"><h2>心停止</h2><ul class="plist">' +
+        L('アドレナリン', r2(cap(0.01 * w, 1)) + ' mg（' + r2(cap(0.1 * w, 10)) + ' mL）', '0.01mg/kg 静注・骨髄内（1回1mgまで）。ボスミン1mg＋生食9mL＝0.1mg/mL を0.1mL/kg。3〜5分ごと') +
+        L('除細動', r2(2 * w) + ' J → ' + r2(4 * w) + ' J', '初回2J/kg、2回目4J/kg、以後4〜10J/kg（成人量まで）') +
+        L('アミオダロン', r2(cap(5 * w, 300)) + ' mg', '5mg/kg（1回300mgまで）、VF・無脈性VTで。3回まで') +
+        L('リドカイン', r2(cap(1 * w, 100)) + ' mg', '1mg/kg（アミオダロンの代わり）') + '</ul></section>';
+      h += '<section class="tcard"><h2>不整脈・徐脈</h2><ul class="plist">' +
+        L('アデノシン', r2(cap(0.1 * w, 6)) + ' mg → ' + r2(cap(0.2 * w, 12)) + ' mg', '初回0.1mg/kg（6mgまで）、2回目0.2mg/kg（12mgまで）。急速静注＋生食で後押し') +
+        L('同期カルディオバージョン', r2(0.5 * w) + '〜' + r2(1 * w) + ' J → ' + r2(2 * w) + ' J', '0.5〜1J/kg、効かなければ2J/kg') +
+        L('アトロピン', r2(cap(0.02 * w, 0.5)) + ' mg', '0.02mg/kg（1回0.5mgまで）。迷走神経による徐脈に') + '</ul></section>';
+      h += '<section class="tcard"><h2>ショック・代謝</h2><ul class="plist">' +
+        L('輸液ボーラス', r2(10 * w) + '〜' + r2(20 * w) + ' mL', '10〜20mL/kg を5〜20分で。毎回評価') +
+        L('ブドウ糖', r2(0.5 * w) + '〜' + r2(1 * w) + ' g（10%液 ' + r2(5 * w) + '〜' + r2(10 * w) + ' mL）', '0.5〜1g/kg') +
+        L('グルコン酸カルシウム（8.5%）', r2(cap(0.7 * w, 23)) + ' mL', '60mg/kg（2gまで）。高K・低Ca・Ca拮抗薬中毒') +
+        L('炭酸水素ナトリウム（8.4%）', r2(1 * w) + ' mL（' + r2(w) + ' mEq）', '1mEq/kg。ルーチンには使わない') + '</ul></section>';
+      h += '<section class="tcard"><h2>けいれん・その他</h2><ul class="plist">' +
+        L('ミダゾラム 静注', r2(cap(0.15 * w, 10)) + ' mg', '0.15mg/kg（ミダフレッサ）。追加は0.1〜0.3mg/kg') +
+        L('ジアゼパム 静注', r2(cap(0.3 * w, 10)) + '〜' + r2(cap(0.5 * w, 10)) + ' mg', '0.3〜0.5mg/kg（1回10mgまで）') +
+        L('ナロキソン', r2(cap(0.1 * w, 2)) + ' mg', '0.1mg/kg（2mgまで）。呼吸抑制が軽ければ少量から') +
+        L('アドレナリン 筋注（アナフィラキシー）', r2(cap(0.01 * w, 0.5)) + ' mg', '0.01mg/kg（0.5mgまで）大腿外側に') + '</ul></section>';
+      var ett = a >= 2 ? '<li><b>挿管チューブ</b><span class="v">カフあり ' + r2(a / 4 + 3.5) + ' / カフなし ' + r2(a / 4 + 4) + ' mm</span><small>深さ（口角）≒ 内径×3 ＝ ' + r2((a / 4 + 3.5) * 3) + ' cm</small></li>' :
+        a >= 0 ? '<li><b>挿管チューブ</b><span class="v">' + (a < 1 ? 'カフあり 3.0〜3.5 mm' : 'カフあり 3.5〜4.0 mm') + '</span><small>深さ（口角）≒ 内径×3</small></li>' : '<li><b>挿管チューブ</b><span class="v">年齢を入れると出ます</span></li>';
+      h += '<section class="tcard"><h2>気道</h2><ul class="plist">' + ett + '</ul></section>';
+      $('pout').innerHTML = h;
+    }
+    $('pw').addEventListener('input', function () { S.wt = $('pw').value; save(); draw(); });
+    $('pa').addEventListener('input', function () { S.age = $('pa').value; save(); draw(); });
+    draw();
+  }
+
+  /* 腎機能 */
+  function ccrCalc() {
+    var R = S.renal || {}, age = parseFloat(R.age), w = parseFloat(R.w), cr = parseFloat(R.cr), f = R.sex === 'f';
+    if (!(age > 0 && w > 0 && cr > 0)) return null;
+    var ccr = (140 - age) * w / (72 * cr) * (f ? 0.85 : 1);
+    var egfr = 194 * Math.pow(cr, -1.094) * Math.pow(age, -0.287) * (f ? 0.739 : 1);
+    return { ccr: ccr, egfr: egfr };
+  }
+  function renalBox(compact) {
+    var c = ccrCalc();
+    if (!c) return compact ? '<p class="rbox empty2"><a href="#/renal">年齢・体重・Crを入れると、ここに Ccr が出ます →</a></p>' : '';
+    return '<p class="rbox"><b>Ccr ' + Math.round(c.ccr) + '</b> mL/分<span>eGFR ' + Math.round(c.egfr) + '</span><a href="#/renal">変える</a></p>';
+  }
+  function renalPage() {
+    setTab('home');
+    var R = S.renal || (S.renal = {});
+    view.innerHTML = toolHead('腎機能', 'Ccr と eGFR を計算して、薬の量に使う', '#0d9488', 'kidney') +
+      '<section class="tcard"><div class="tgrid">' + numIn('ra', '年齢', R.age || '', '歳') + numIn('rw', '体重', R.w || '', 'kg') + numIn('rc', '血清Cr', R.cr || '', 'mg/dL') +
+      '<label class="tin"><span>性別</span><span class="sexs"><button type="button" data-s="m" aria-pressed="' + (R.sex !== 'f') + '">男</button><button type="button" data-s="f" aria-pressed="' + (R.sex === 'f') + '">女</button></span></label></div>' +
+      '<div id="rres"></div></section>' +
+      '<p class="note">Ccr は Cockcroft-Gault 式、eGFR は日本腎臓学会の式。入れた値はこの端末に残り、薬のページの「腎機能」の欄にも出ます。やせ・高齢・急性腎障害では実際より高く出やすい。</p>';
+    function draw() {
+      var c = ccrCalc();
+      $('rres').innerHTML = c ? '<div class="rbig"><div><small>Ccr（Cockcroft-Gault）</small><b>' + Math.round(c.ccr) + '</b><em>mL/分</em></div><div><small>eGFR</small><b>' + Math.round(c.egfr) + '</b><em>mL/分/1.73m²</em></div></div>' +
+        '<p class="rstage">' + (c.ccr >= 50 ? '多くの薬で減量は不要' : c.ccr >= 30 ? '腎排泄の薬は減量を考える（30〜50）' : c.ccr >= 10 ? '多くの腎排泄の薬で減量が要る（10〜30）' : '高度低下（10未満）。透析中の量を確かめる') + '</p>' : '<p class="empty">年齢・体重・Crを入れてください</p>';
+    }
+    [['ra', 'age'], ['rw', 'w'], ['rc', 'cr']].forEach(function (x) { $(x[0]).addEventListener('input', function () { R[x[1]] = $(x[0]).value; save(); draw(); }); });
+    view.querySelectorAll('.sexs button').forEach(function (b) { b.addEventListener('click', function () { R.sex = b.dataset.s; save(); view.querySelectorAll('.sexs button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); }); });
+    draw();
+  }
+
+  /* 飲み合わせ */
+  function ixNames(d) {
+    var n = [d.n.replace(/（.*?）/g, '')].concat(d.b).filter(function (x) { return x && x.length >= 3; });
+    if (d.n.indexOf('・') > 0) n = n.concat(d.n.replace(/（.*?）/g, '').split('・').filter(function (x) { return x.length >= 3; }));
+    return n;
+  }
+  function ixHits(a, b) {
+    var out = [], names = ixNames(b);
+    [['x', '禁忌'], ['i', '相互作用']].forEach(function (k) {
+      var t = a[k[0]] || ''; if (!t) return;
+      t.split(/[。；\n]/).forEach(function (seg) {
+        var hit = names.find(function (n) { return seg.indexOf(n) >= 0; });
+        if (hit && /併用|一緒|同時|投与中|服用中|と併|との/.test(seg + (k[0] === 'i' ? '併用' : ''))) out.push([k[1], seg.trim()]);
+      });
+    });
+    return out;
+  }
+  function ixPage() {
+    setTab('sw');
+    var L = (S.ix || (S.ix = [])).map(function (id) { return BYID[id]; }).filter(Boolean);
+    var h = toolHead('飲み合わせ', '薬を入れると、互いの禁忌・相互作用を拾う', '#ea580c', 'link') +
+      '<label class="q swq"><input id="ixq" type="search" autocomplete="off" placeholder="薬を足す（商品名でも）"></label><ul class="list" id="ixres" hidden></ul>' +
+      (L.length ? '<div class="ixchips">' + L.map(function (d) { return '<span>' + esc(d.n) + '<button type="button" data-id="' + esc(d.id) + '" aria-label="外す">×</button></span>'; }).join('') + '<button type="button" id="ixclr" class="ixclr">全部消す</button></div>' : '');
+    var found = [];
+    for (var i = 0; i < L.length; i++) for (var j = 0; j < L.length; j++) if (i !== j) {
+      ixHits(L[i], L[j]).forEach(function (x) { found.push([L[i], L[j], x[0], x[1]]); });
+    }
+    if (L.length >= 2) h += found.length ? '<section class="tcard"><h2>見つかったもの ' + found.length + '件</h2><ul class="ixlist">' + found.map(function (f) {
+      return '<li class="' + (f[2] === '禁忌' ? 'bad' : '') + '"><div class="ixp"><a href="#/d/' + esc(f[0].id) + '">' + esc(f[0].n) + '</a><span>×</span><a href="#/d/' + esc(f[1].id) + '">' + esc(f[1].n) + '</a><em>' + f[2] + '</em></div><p>' + esc(f[3]) + '</p></li>';
+    }).join('') + '</ul></section>' : '<p class="empty">収載している記載の中では、組み合わせの指摘は見つかりませんでした</p>';
+    h += '<p class="note">各薬の「禁忌」「相互作用」の欄に、相手の薬の名前が書かれているものを拾っています。「CYP3A阻害薬」のような分類でしか書かれていない相互作用は拾えないので、最後は添付文書で確かめる。</p>';
+    view.innerHTML = h;
+    var inp = $('ixq'), res = $('ixres');
+    inp.addEventListener('input', function () {
+      var t = inp.value.trim(); if (!t) { res.hidden = true; return; }
+      var r = search(t).slice(0, 8);
+      res.innerHTML = r.map(function (x) { return '<li><a class="row" href="#" data-id="' + esc(x.d.id) + '">' + ico(x.d.cat) + '<span class="t"><b>' + esc(x.d.n) + '</b><small>' + esc(x.d.b.join('・') || x.d.c) + '</small></span></a></li>'; }).join('');
+      res.hidden = !r.length;
+      res.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); if (S.ix.indexOf(a.dataset.id) < 0) S.ix.push(a.dataset.id); save(); ixPage(); var q = $('ixq'); if (q) q.focus(); }); });
+    });
+    view.querySelectorAll('.ixchips [data-id]').forEach(function (b) { b.addEventListener('click', function () { S.ix = S.ix.filter(function (x) { return x !== b.dataset.id; }); save(); ixPage(); }); });
+    var c = $('ixclr'); if (c) c.addEventListener('click', function () { S.ix = []; save(); ixPage(); });
+  }
   var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
   var spy = null;
   function detail(id) {
@@ -533,11 +721,12 @@
     h += sect('s-d', 'dose', '用量（成人）', '<ul>' + d.d.map(doseItem).join('') + '</ul>' + (d.o ? '<div class="ovs"><h3>海外の標準量</h3><ul>' + d.o.map(doseItem).join('') + '</ul>' + (d.os ? '<p class="osrc">' + d.os.map(function (x) { return x[1] ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0]); }).join('・') + '</p>' : '') + '</div>' : ''));
     if (KPBY[d.n]) h += sect('s-k', '', 'こんな症状に', '<ul class="kpuse">' + KPBY[d.n].map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('') + '</ul><p class="spmore"><a href="#/kampo">漢方の使い分け →</a></p>');
     if (spr) h += sect('s-s', '', '効く菌（目安）', spChips(spr) + '<p class="spmore"><a href="' + (spr.f ? '#/afx' : '#/abx') + '">' + (spr.f ? '抗真菌薬' : '抗菌薬') + 'どうしで比べる →</a></p>');
-    h += sect('s-r', '', '腎機能', para(d.r));
+    h += sect('s-r', '', '腎機能', renalBox(true) + para(d.r));
     h += sect('s-p', 'kid', '小児', para(d.p) + (d.pc ? wtInput('w1') + '<div id="calc1">' + calcHTML(d, getW()) + '</div>' : ''));
     h += sect('s-x', 'x', '禁忌', para(d.x));
     h += '<div class="pair">' + sect('s-a', '', '主な副作用', para(d.a)) + sect('s-i', '', '相互作用', para(d.i)) + '</div>';
     h += sect('s-f', '', '剤形・規格', para(d.f));
+    h += '<section class="sect memo" id="s-m"><h2><i></i>自分用メモ</h2><textarea id="memo" rows="3" placeholder="採用規格・院内の決まり・覚えておきたいこと（この端末だけに保存）">' + esc(S.notes[id] || '') + '</textarea></section>';
     var sib = siblings(d);
     if (sib) h += '<h2 class="sec">同じ系統の薬</h2><p class="sibnote">どれも<b>' + esc(sib.lab) + '</b></p><ul class="list">' + sib.list.map(function (o) { return sibRow(o, sib.lab); }).join('') + '</ul>';
     h += NOTE + '</div>';
@@ -554,6 +743,7 @@
       if (i >= 0) S.adopt.splice(i, 1); else S.adopt.push(id);
       save(); $('adp').setAttribute('aria-pressed', String(S.adopt.indexOf(id) >= 0));
     });
+    $('memo').addEventListener('input', function () { var v = $('memo').value; if (v.trim()) S.notes[id] = v; else delete S.notes[id]; save(); });
     bindW('w1', function () { $('calc1').innerHTML = calcHTML(d, getW()); });
     var links = view.querySelectorAll('.toc a');
     links.forEach(function (a) {
@@ -605,6 +795,7 @@
     var r = S.recent.map(function (id) { return BYID[id]; }).filter(Boolean);
     view.innerHTML = '<div class="pagehead"><h1>お気に入り</h1></div>' +
       (f.length ? list(f) : '<p class="empty">薬の画面の ☆ で、ここに並びます</p>') +
+      (Object.keys(S.notes).length ? '<h2 class="sec">メモした薬</h2><ul class="list memolist">' + Object.keys(S.notes).map(function (k) { var d = BYID[k]; return d ? '<li><a class="row" href="#/d/' + esc(d.id) + '">' + ico(d.cat) + '<span class="t"><b>' + esc(d.n) + '</b><small>' + esc(S.notes[k].slice(0, 60)) + '</small></span></a></li>' : ''; }).join('') + '</ul>' : '') +
       (r.length ? '<h2 class="sec">最近見た<button id="clr" type="button">消す</button></h2>' + list(r) : '');
     var c = $('clr'); if (c) c.addEventListener('click', function () { S.recent = []; save(); fav(); });
   }
@@ -629,6 +820,10 @@
     else if (h === '/aiu') aiu();
     else if (h === '/abx') { spSel = ''; spectrum(); }
     else if (h === '/kampo') kampoGuide();
+    else if (h === '/gamma') gamma();
+    else if (h === '/pals') palsPage();
+    else if (h === '/renal') renalPage();
+    else if (h === '/ix') ixPage();
     else if (h === '/inf') infPage();
     else if (h === '/afx') { spSel = ''; spectrum(true); }
     else if ((m = h.match(/^\/c\/(.+)$/))) cat(decodeURIComponent(m[1]));
