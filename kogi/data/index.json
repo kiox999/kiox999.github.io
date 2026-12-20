@@ -2,6 +2,16 @@
  "items": [
   {
    "date": "2026-12-20",
+   "dept": "shoni",
+   "deptName": "小児科",
+   "title": "熱だけの乳児で尿をとる：小児の尿路感染症とVUR",
+   "summary": "熱源不明の乳児はカテーテル尿で培養。多くは経口で治せる。初回後のVCUGと予防投与はルーチンにせず、RIVUR・PREDICTの数字で考える。",
+   "mins": 10,
+   "url": "l/2026-12-20-shoni.html",
+   "pdf": "pdf/2026-12-20-shoni.pdf"
+  },
+  {
+   "date": "2026-12-20",
    "dept": "kyukyu",
    "deptName": "救急",
    "title": "虫垂炎と腹痛の画像戦略：スコアでふるい、エコーで拾い、CTで決める",
