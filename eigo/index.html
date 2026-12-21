@@ -580,7 +580,7 @@ button.kcv:active{background:var(--hl)}.kcv.ed{color:var(--seal)}.kcv s{display:
 .trcd{position:relative;display:grid;place-items:center;align-content:center;gap:3px;padding:6px 6px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 var(--ink);text-align:center;animation:trcd .25s;opacity:.6}
 .trcd b{font-size:15px;line-height:1.15;word-break:normal;overflow-wrap:anywhere}.trcd span{font-size:13px;font-weight:800;color:var(--mut)}
 .trcd i{position:absolute;top:4px;left:8px;font-style:normal;font-weight:900}
-.trcd.ans{opacity:1;background:var(--mon);border-color:var(--mond);color:#fff}.trcd.ans span{color:#eafff3}
+.trcd.hit{opacity:1;background:var(--mon);border-color:var(--mond);color:#fff}.trcd.hit span{color:#eafff3}
 .trcd.ng{opacity:1;background:var(--ngbg);border-color:var(--seal);color:var(--seal)}.trcd.ng span{color:var(--seal)}
 @keyframes trcd{from{transform:translateY(6px);opacity:0}}
 </style>
@@ -2737,7 +2737,7 @@ function trMix(a, b, k){ var A = trHex(a), B = trHex(b); return 'rgb('+A.map(fun
 function trStart(){
   trStop();
   TR = {th:0, thFrom:0, thT:0, stars:Array.from({length:70}, function(){ return [Math.random(), Math.random() * 0.95, Math.random()]; }), n:0, used:{}, v:TR_V0, camZ:-4, cz:0, camX:0, raf:0, last:performance.now(), run:false, mode:'go', tCrash:0, hist:[], shake:0, clack:0, beep:0, parts:[]};
-  TR.seg = {bx:0, z0:-60, zf:TR_L * 0.75, cz0:0, q:trQuiz(0)};
+  TR.seg = {bx:0, z0:-60, zf:TR_L * 0.75, cz0:0, q:trQuiz(0)}; TR.nq = trQuiz(1); TR.trees = []; TR.tz = -18;
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-trx="1" aria-label="やめる">×</button><span class="trn" id="trN">0 駅</span><span style="flex:1"></span><span class="trsp" id="trV"></span></div>'
     + '<div class="tr"><div class="trq"><small id="trL"></small><b id="trQ"></b><button class="trear" type="button" data-trsay="1" id="trEar" hidden>'+I.spk+'</button></div>'
     + '<div class="trsky"><canvas id="trCv"></canvas><div class="trcnt" id="trCd"><i id="trCdI"></i><span>分かれ道まで</span><b id="trCdN"></b></div><div class="trban" id="trB"></div></div>'
@@ -2761,6 +2761,20 @@ function trPick(i){
 }
 function trSS(t){ t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
 /* 今いる線路の横位置。分かれ道を過ぎたら、選んだ方へなめらかに */
+/* 木を置くための、z における線路の左右のはば（まだ選んでいない分かれ道は、ありうる線路をぜんぶ含める）。
+   正解の線路しか先へ続かないので、次の問題まで先に決めておけば、先の景色も途中で動かない */
+function trSpread(z){
+  var s = TR.seg; if(z < s.z0){ var v = trX(z); return [v, v]; }
+  var nx = {bx:s.bx + s.q.offs[s.q.ans] * TR_W, z0:s.zf + TR_S, zf:s.zf + TR_S + TR_L, q:TR.nq}, g = z >= nx.z0 ? nx : s;
+  if(z <= g.zf) return [g.bx, g.bx];
+  var t = trSS((z - g.zf) / TR_S), xs = g.q.offs.map(function(o){ return g.bx + o * TR_W * t; });
+  return [Math.min.apply(null, xs), Math.max.apply(null, xs)];
+}
+function trTrees(){
+  while(TR.tz < TR.camZ + 132){ TR.tz += 9; var sp = trSpread(TR.tz), j = (TR.tz * 7) % 5;
+    TR.trees.push({z:TR.tz, x:sp[0] - 7 - j}, {z:TR.tz, x:sp[1] + 7 + j}); }
+  while(TR.trees.length && TR.trees[0].z < TR.camZ - 2) TR.trees.shift();
+}
 function trX(z){
   var s = TR.seg, q = s.q;
   if(z < s.z0 && TR.hist.length){ var h = TR.hist[TR.hist.length - 1]; return h.bx + h.off * TR_W * trSS((z - h.zf) / TR_S); }
@@ -2780,7 +2794,7 @@ function trFrame(now){
     if(TR.mode === 'go' && TR.cz >= s.zf + TR_S){
       TR.hist.push({bx:s.bx, off:q.offs[q.sel], zf:s.zf}); if(TR.hist.length > 2) TR.hist.shift();
       TR.v = Math.min(27, TR_V0 * Math.pow(1.045, TR.n));
-      TR.seg = {bx:s.bx + q.offs[q.sel] * TR_W, z0:s.zf + TR_S, zf:s.zf + TR_S + TR_L, cz0:TR.cz, q:trQuiz(TR.n)};
+      TR.seg = {bx:s.bx + q.offs[q.sel] * TR_W, z0:s.zf + TR_S, zf:s.zf + TR_S + TR_L, cz0:TR.cz, q:TR.nq}; TR.nq = trQuiz(TR.n + 1);
       trShowQ();
     }
   }
@@ -2820,7 +2834,7 @@ function trLog(ok){
   /* 通った分かれ道の選択肢を、ボタンの形で答え合わせ（正解は緑、選んでまちがえたものは赤） */
   var q = TR.seg.q, el = $('trInfo'); if(!el) return;
   el.innerHTML = '<div class="trcards" style="grid-template-columns:repeat('+q.opts.length+',1fr)">'+q.opts.map(function(o, i){
-    var cls = i === q.ans ? 'ans' : i === q.sel ? 'ng' : '';
+    var cls = i === q.ans ? 'hit' : i === q.sel ? 'ng' : '';
     return '<div class="trcd '+cls+'"><i>'+(i === q.ans ? '✓' : i === q.sel ? '✗' : '')+'</i><b class="en">'+esc(o.en)+'</b><span>'+esc(o.ja)+'</span></div>'; }).join('')+'</div>';
 }
 function trReveal(){
@@ -2866,15 +2880,15 @@ function trDraw(now, dt){
     if(T.kind === 'snow'){ x.strokeStyle = '#9fb3c2'; x.lineWidth = 1.5; x.stroke(); } }
   var gg = x.createLinearGradient(0, HY, 0, H); gg.addColorStop(0, C('gnd', 0)); gg.addColorStop(1, C('gnd', 1)); x.fillStyle = gg; x.fillRect(-20, HY, W + 40, H - HY + 20);
   /* 道ばたの木（速さが分かるように）。景色ごとに形を変える */
-  var z0 = Math.floor((TR.camZ + 1) / 9) * 9;
-  for(z = z0 + 120; z >= z0; z -= 9){ [-1, 1].forEach(function(sd){ var bx = trX(Math.min(z, s.zf)) + sd * (7 + ((z * 7) % 5)), p = P(bx, z); if(!p) return; var hgt = 3.2 * p[2], wd = 1.3 * p[2], c2 = C('tree', Math.floor(z / 9) % 2), kd = T.kind;
+  trTrees();
+  for(var ti = TR.trees.length - 1; ti >= 0; ti--){ (function(tr){ var z = tr.z, p = tr.z > TR.camZ + 122 ? null : P(tr.x, z); if(!p) return; var hgt = 3.2 * p[2], wd = 1.3 * p[2], c2 = C('tree', Math.floor(z / 9) % 2), kd = T.kind;
     if(kd === 'cactus'){ x.fillStyle = c2; x.fillRect(p[0] - wd * 0.14, p[1] - hgt * 0.8, wd * 0.28, hgt * 0.8); x.fillRect(p[0] - wd * 0.55, p[1] - hgt * 0.55, wd * 0.2, hgt * 0.3); x.fillRect(p[0] - wd * 0.55, p[1] - hgt * 0.35, wd * 0.45, wd * 0.16); x.fillRect(p[0] + wd * 0.35, p[1] - hgt * 0.65, wd * 0.2, hgt * 0.3); x.fillRect(p[0] + wd * 0.1, p[1] - hgt * 0.45, wd * 0.45, wd * 0.16); return; }
     if(kd === 'space'){ x.fillStyle = c2; x.globalAlpha = 0.85; x.beginPath(); x.moveTo(p[0], p[1] - hgt * 0.9); x.lineTo(p[0] + wd * 0.35, p[1] - hgt * 0.2); x.lineTo(p[0], p[1]); x.lineTo(p[0] - wd * 0.35, p[1] - hgt * 0.2); x.fill(); x.globalAlpha = 1; return; }
     if(kd === 'city' && Math.floor(z / 9) % 3 === 0){ x.fillStyle = '#3a3f48'; x.fillRect(p[0] - wd * 0.05, p[1] - hgt, wd * 0.1, hgt); x.fillStyle = 'rgba(255,230,150,'+Math.max(.3, night)+')'; x.beginPath(); x.arc(p[0], p[1] - hgt, wd * 0.22, 0, 7); x.fill(); return; }
     x.fillStyle = C('trunk'); x.fillRect(p[0] - wd * 0.12, p[1] - hgt * 0.35, wd * 0.24, hgt * 0.35); x.fillStyle = c2;
     if(kd === 'round'){ x.beginPath(); x.arc(p[0], p[1] - hgt * 0.62, wd * 0.75, 0, 7); x.fill(); return; }
     x.beginPath(); x.moveTo(p[0], p[1] - hgt); x.lineTo(p[0] - wd, p[1] - hgt * 0.3); x.lineTo(p[0] + wd, p[1] - hgt * 0.3); x.fill();
-    if(kd === 'snow'){ x.fillStyle = '#fff'; x.beginPath(); x.moveTo(p[0], p[1] - hgt); x.lineTo(p[0] - wd * 0.45, p[1] - hgt * 0.68); x.lineTo(p[0] + wd * 0.45, p[1] - hgt * 0.68); x.fill(); } }); }
+    if(kd === 'snow'){ x.fillStyle = '#fff'; x.beginPath(); x.moveTo(p[0], p[1] - hgt); x.lineTo(p[0] - wd * 0.45, p[1] - hgt * 0.68); x.lineTo(p[0] + wd * 0.45, p[1] - hgt * 0.68); x.fill(); } })(TR.trees[ti]); }
   if(T.kind === 'snow'){ x.fillStyle = 'rgba(255,255,255,.9)'; for(i = 0; i < 40; i++){ var sx = ((i * 97.7 + now * 0.02 * (1 + i % 3)) % W), sy = ((i * 53.3 + now * 0.06 * (1 + i % 2)) % H); x.fillRect(sx, sy, 2, 2); } }
   /* 線路を描く。fx(z) が線路の真ん中 */
   function rail(fx, za, zb, sel, broken){
