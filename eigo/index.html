@@ -3683,5 +3683,6 @@ if(!S.placed && !Object.keys(S.done).length) welcome();
 try{ if(window.Koubou) window.Koubou.track('eigo'); }catch(e){}
 })();
 </script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 </body>
 </html>
