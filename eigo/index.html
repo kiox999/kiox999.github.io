@@ -447,6 +447,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 @keyframes mrgain{0%{box-shadow:0 0 0 0 var(--mon);transform:scaleY(1)}35%{box-shadow:0 0 0 5px color-mix(in srgb,var(--mon) 45%,transparent);transform:scaleY(1.5)}100%{box-shadow:0 0 0 0 transparent;transform:scaleY(1)}}
 .mrsky{position:relative;height:clamp(120px,28vh,250px);margin:8px 12px 0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#96d7f0}
 .mrsky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (min-width:600px) and (min-height:900px){.mrsky{height:clamp(250px,38vh,460px)}.mrja{font-size:26px}.mrbox i{width:32px;height:44px;font-size:28px}}
 .mrd{position:absolute;left:10px;top:8px;display:flex;align-items:baseline;gap:4px;color:#fff;text-shadow:0 1px 3px #0008}.mrd b{font:800 32px/1 Inter,sans-serif}.mrd small{font:800 13px Inter,sans-serif}
 .mrd span{margin-left:8px;font-size:13px;font-weight:900;background:#1b1b1f;color:#fff;border-radius:7px;padding:1px 9px;text-shadow:none}.mrd span.pop{animation:mrpop .5s}
 @keyframes mrpop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
@@ -464,13 +465,13 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .mrtools{display:flex;gap:8px}.mrtools .chip{display:flex;align-items:center;gap:5px}.mrtools svg{width:17px;height:17px}
 .mrkb{padding:6px 4px calc(10px + env(safe-area-inset-bottom));display:grid;gap:6px;touch-action:manipulation}
 .mrkb div{display:flex;justify-content:center;gap:4px}
-.mrfk{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:330px;width:100%;margin:0 auto;padding:6px 10px calc(12px + env(safe-area-inset-bottom));touch-action:none}
-.mrfk button{position:relative;height:clamp(50px,8.2vh,62px);padding:0;border:2px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 var(--ink);display:flex;align-items:baseline;justify-content:center;gap:5px;touch-action:none;-webkit-user-select:none;user-select:none}
+.mrfk{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:clamp(330px,60vw,440px);width:100%;margin:0 auto;padding:6px 10px calc(12px + env(safe-area-inset-bottom));touch-action:none}
+.mrfk button{position:relative;height:clamp(50px,8.2vh,72px);padding:0;border:2px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 var(--ink);display:flex;align-items:baseline;justify-content:center;gap:5px;touch-action:none;-webkit-user-select:none;user-select:none}
 .mrfk button b{font:800 23px/2.3 Inter,sans-serif}.mrfk button span{font:700 14px Inter,sans-serif;color:var(--mut);letter-spacing:.12em}
 .mrfk button.dn{background:var(--hl);transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}.mrfk button.ng{background:var(--ngbg);border-color:var(--seal)}
 .mrfk button i{display:none;position:absolute;left:50%;top:-46px;width:46px;height:46px;margin-left:-23px;border-radius:12px;background:var(--ink);color:var(--paper);font:800 24px/46px Inter,sans-serif;font-style:normal;text-align:center;pointer-events:none;z-index:3}
 .mrfk button.dn i{display:block}.mrfk button i.d1{transform:translateX(-30px)}.mrfk button i.d3{transform:translateX(30px)}.mrfk button i.d2{transform:translateY(-14px)}
-.mrkb button{flex:1;max-width:46px;height:clamp(44px,7vh,54px);touch-action:manipulation;padding:0;border:2px solid var(--ink);border-radius:8px;background:var(--paper);font:800 18px Inter,sans-serif;box-shadow:0 2px 0 var(--ink)}
+.mrkb button{flex:1;max-width:72px;height:clamp(44px,6.8vh,62px);touch-action:manipulation;padding:0;border:2px solid var(--ink);border-radius:8px;background:var(--paper);font:800 clamp(18px,2.9vw,24px) Inter,sans-serif;box-shadow:0 2px 0 var(--ink)}
 .mrkb button:active{transform:translateY(2px);box-shadow:none;background:var(--hl)}.mrkb button.ng{background:var(--ngbg);border-color:var(--seal)}
 .mrres{margin:2px 0 8px}.mrres b{font:800 48px/1 Inter,sans-serif}.mrres b i{font-style:normal}.mrres b small{font-size:18px}
 .mrtrk{display:flex;width:100%;margin:2px 0 14px}.mrtrk div{flex:1;display:grid;justify-items:center;gap:4px;position:relative;font-size:11px;color:var(--mut)}
