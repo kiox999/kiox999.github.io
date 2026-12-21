@@ -48,18 +48,22 @@
 .discuss{padding:20px 0 0}
 .discuss h2{color:var(--acc);font-size:clamp(21px,3vw,25px);margin:6px 0 10px}
 .discuss h3{font-size:18px;margin:20px 0 6px}
-/* 広い画面：左に症例の控え（小さめの文字・画面に残る）、右に設問 */
+/* 広い画面：左に症例の控え（画面に残る）、右に設問 */
 @media(min-width:1180px){
+ /* 右の設問・解説は1行40字前後に収める（横に広げすぎると読みにくい）。全体は中央に寄せる */
  body:has(.kbody>.pres) main.wrap,body:has(.kbody>.pres) .kbar .wrap{max-width:1500px}
- .kbody:has(>.pres){display:grid;grid-template-columns:minmax(340px,400px) minmax(0,1fr);gap:0 44px;align-items:start}
- .kbody>.pres{grid-column:1;grid-row:1/span 3;position:sticky;top:66px;max-height:calc(100vh - 78px);overflow-y:auto;scrollbar-width:thin;margin-top:22px;padding:14px 16px 16px;border-radius:16px;background:var(--panel);font-size:14.5px;line-height:1.7}
- .kbody>.pres h2{font-size:17px;margin:0 0 8px}
- .kbody>.pres h3{font-size:13.5px;margin:12px 0 2px}
+ .kbody:has(>.pres){display:grid;grid-template-columns:minmax(420px,520px) minmax(0,760px);justify-content:center;gap:0 56px;align-items:start}
+ body:has(.kbody>.pres) .khead{max-width:1336px;margin-inline:auto}
+ .kbody>.pres{grid-column:1;grid-row:1/span 3;position:sticky;top:66px;max-height:calc(100vh - 78px);overflow-y:auto;scrollbar-width:thin;margin-top:22px;padding:18px 22px 20px;border-radius:16px;background:var(--panel);font-size:16px;line-height:1.8}
+ .kbody>.pres h2{font-size:18px;margin:0 0 10px}
+ .kbody>.pres h3{font-size:14px;margin:16px 0 2px}
  .kbody>.pres p,.kbody>.pres ul{margin:4px 0}
- .kbody>.pres .set{padding:0;background:none;color:var(--mut)}
- .kbody>.pres .vit{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .kbody>.pres ul{padding-inline-start:1.2em}
+ .kbody>.pres .set{padding:10px 14px;background:var(--bg);border-radius:12px;color:var(--ink);margin:0 0 6px}
+ .kbody>.pres .vit{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  .kbody>.pres .vit div{background:var(--bg);padding:6px 10px}
- .kbody>.pres .vit b{font-size:15.5px}
+ .kbody>.pres .vit b{font-size:16px}
+ .kbody>#steps .cinfo,.kbody>#end .discuss{line-height:1.85}
  .kbody>#steps,.kbody>#end{grid-column:2}
 }
 @media print{.kbody:has(>.pres){display:block!important}.kbody>.pres{position:static!important;max-height:none!important;overflow:visible!important}}
