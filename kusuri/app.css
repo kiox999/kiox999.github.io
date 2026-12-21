@@ -412,3 +412,10 @@ table.sp thead th[data-o]{cursor:pointer}
 .ixp em.lv0{background:var(--bg);color:var(--mut)}
 .ixp em.lv2{background:#fdecea;color:#b91c1c}
 .ixlist p.ixhit{color:var(--ink);font-weight:700}
+.ixp em.lv1{background:#fff7e6;color:#8a5200}
+.gline{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.gl{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:12px;background:var(--bg);font-size:14.5px;font-weight:700}
+.gl b{font-size:12px;color:var(--mut)}
+.gl1{background:#fff7e6;color:#8a5200}.gl2{background:#fdecea;color:#b91c1c}
+.gq{margin:6px 2px 0;font-size:13px;color:var(--mut)}
+@media (prefers-color-scheme:dark){.ixp em.lv1,.gl1{background:#3a2d12;color:#f5d48b}.gl2{background:#3d1d1d;color:#fca5a5}}

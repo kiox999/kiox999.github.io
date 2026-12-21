@@ -107,6 +107,9 @@ def main():
                 cur['hi'] = 1
             else:
                 raise SystemExit(f'{where}: 知らない記号 {key!r}')
+    import json as _j
+    _pf = OUT.parent.parent / '_src' / 'preg.json'
+    PREG = _j.loads(_pf.read_text(encoding='utf-8')) if _pf.exists() else {}
     # 点検
     need = ('f', 'r', 'p', 'x', 'a', 'm')
     for d in drugs:
@@ -118,6 +121,8 @@ def main():
         if not d['pc']:
             del d['pc']
         d['k'] = kata2hira(d['n'] + ' ' + ' '.join(d['b']))
+        if d['n'] in PREG:
+            d['g'] = PREG[d['n']]
     OUT.write_text(json.dumps({'v': 1, 'cats': cats, 'drugs': drugs}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'{len(drugs)}剤 / {len(cats)}分類 / pc {sum(len(d.get("pc", [])) for d in drugs)} / {OUT.stat().st_size//1024}KB')
     for c in cats:
