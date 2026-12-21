@@ -714,7 +714,7 @@
     else if (L.length >= 2) h += found.length ? '<section class="tcard"><h2>見つかったもの ' + found.length + '件</h2><ul class="ixlist">' + found.map(function (f) {
       return '<li class="' + (f[2] === '禁忌' ? 'bad' : '') + '"><div class="ixp"><a href="#/d/' + esc(f[0].id) + '">' + esc(f[0].n) + '</a><span>×</span><a href="#/d/' + esc(f[1].id) + '">' + esc(f[1].n) + '</a><em>' + f[2] + '</em></div><p>' + esc(f[3]) + '</p></li>';
     }).join('') + '</ul></section>' : '<p class="empty">当たる組み合わせは見つかりませんでした</p>';
-    h += ixMode === 'ix' ? '<p class="note">拾えない組み合わせもあります。大事な処方は添付文書でも確かめてください。</p>' : '<p class="note">' + (ixMode === 'kid' ? '添付文書の禁忌と小児の欄を見ています。' : '添付文書の「妊婦」「授乳婦」の欄から分けています。') + '「記載なし」は安全という意味ではありません。</p>';
+    h += ixMode === 'ix' ? '<p class="note">拾えない組み合わせもあります。大事な処方は添付文書でも確かめてください。</p>' : '<p class="note">' + (ixMode === 'kid' ? '添付文書の禁忌と小児の欄を見ています。' : '添付文書の「妊婦」「授乳婦」の欄から分けています。') + '「記載なし」は、必ずしも安全という意味ではありません。</p>';
     view.innerHTML = h;
     var inp = $('ixq'), res = $('ixres');
     inp.addEventListener('input', function () {
