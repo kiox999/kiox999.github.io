@@ -9,6 +9,7 @@
 
   /* 薬効ごとの色とマーク */
   var P = {
+    bag: '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v5M9.5 14.5h5"/>',
     drop: '<path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"/>',
     heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11h2l1-2 1.5 4 1-2h1.5"/>',
     kidney: '<path d="M10 4C6 4 4 8 4 12s2 8 6 8c2 0 2.5-2 2.5-4s-1.5-2.5-1.5-4 1.5-2 1.5-4S12 4 10 4z"/><path d="M15 9c2 0 3 1.5 3 3s-1 3-3 3"/>',
@@ -48,7 +49,7 @@
     resp: ['#0891b2', 'lung'], gi: ['#b7791f', 'gut'], endo: ['#0d9488', 'cube'], neuro: ['#6d28d9', 'brain'],
     psy: ['#4f46e5', 'moon'], er: ['#e11d48', 'bolt'], fluid: ['#0284c7', 'bag'], uro: ['#9333ea', 'kid'],
     topical: ['#db2777', 'band'], misc: ['#57534e', 'grid'], onco: ['#be123c', 'target'], immuno: ['#15803d', 'shield'],
-    vaccine: ['#16a34a', 'syr'], eye: ['#0e7490', 'eye'], kampo: ['#65a30d', 'leaf'], heme: ['#991b1b', 'blood'],
+    vaccine: ['#16a34a', 'syr'], eye: ['#0e7490', 'eye'], kampo: ['#65a30d', 'leaf'], otc: ['#0891b2', 'bag'], heme: ['#991b1b', 'blood'],
     ob: ['#c026d3', 'ob'], anes: ['#475569', 'mask'], diag: ['#64748b', 'flask']
   };
   function sty(cat) { return STY[cat] || ['#0f5c55', 'pill']; }
