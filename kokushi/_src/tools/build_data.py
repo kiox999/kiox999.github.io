@@ -191,6 +191,16 @@ if os.path.exists(efn):
             if e['n'] in al: e['sk'] = al[e['n']]
         miss = [k for k in al if not k.startswith('_') and k not in {e['n'] for e in encyc}]
         assert not miss, ('encyc_alias.json に事典にない項目名', miss)
+    # 本文がまったく同じ項目（「睡眠時無呼吸症候群」と「睡眠時無呼吸症候群（高血圧）」など）は1つにまとめ、
+    # 消した側の名前は検索用の別名に入れる
+    first, keep = {}, []
+    for e in encyc:
+        f = first.get(e['b'])
+        if f is None:
+            first[e['b']] = e; keep.append(e); continue
+        f['sk'] = ' '.join(x for x in [f.get('sk', ''), e['n'], e.get('sk', '')] if x)
+        if e.get('lv') and (not f.get('lv') or e['lv'] < f['lv']): f['lv'] = e['lv']
+    encyc[:] = keep
     txt = {}
     for q in qs:
         t = ' '.join([re.sub(r'<[^>]+>', '', q.get('stem') or ''), ' '.join(q.get('choices') or []), q.get('explanation') or '', q.get('exl') or ''] + list((q.get('notes') or {}).values()))

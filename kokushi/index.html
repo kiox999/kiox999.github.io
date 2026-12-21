@@ -2191,8 +2191,8 @@ function kakoBold(html, ent){
   if(!re) return html;
   return html.replace(/(^|>)([^<]*)/g, function(_, a, t){ return a + t.replace(re, function(m){ return '<b class="kako">' + m + '</b>'; }); });
 }
-function mark(s){ return String(s).replace(/\{\{([^{}]{1,120})\}\}/g, '$1'); }
-function stripMark(s){ return String(s).replace(/\{\{([^{}]{1,120})\}\}/g, '$1'); }
+function mark(s){ return String(s).replace(/\{\{|\}\}/g, ''); }
+function stripMark(s){ return String(s).replace(/\{\{|\}\}/g, ''); }
 function renderContentWithTable(content){
   return renderBlocks(content, function(t){ return mark(esc(t)); });
 }
@@ -3992,6 +3992,8 @@ function studyList(){
     var sc = function(e){ var n = nzk(e.n.toLowerCase()), b = n.replace(/[（(].*$/, ''); return (n === q || b === q || b.split('・').indexOf(q) >= 0) ? 0 : n.indexOf(q) >= 0 ? 1 : 3; };
     out = out.map(function(e, i){ return [sc(e), i, e]; }).sort(function(a, b){ return a[0] - b[0] || (a[0] === 1 ? a[2].n.length - b[2].n.length : 0) || a[1] - b[1]; }).map(function(x){ return x[2]; });
   }
+  /* 名前がそのまま一致する項目を先頭に出す（「川崎病」で「不全型川崎病」より先に） */
+  if(q) out.sort(function(a, b){ return (b.n.toLowerCase() === q) - (a.n.toLowerCase() === q); });
   return q ? out.concat(rest) : out;
 }
 /* マウス／トラックパッドでも横に動かせるようにする */
@@ -4115,7 +4117,7 @@ function encBodyHtml(e, noQuiz){
   if(!noQuiz && e.kind !== 'drug' && ENCYC.indexOf(e) >= 0) h += encSaveBtn(e.n);
   if(e.rel && e.rel.length){
     var rl = e.rel.map(findDisease).filter(function(x, i, a){ return x && a.indexOf(x) === i; });
-    if(rl.length) h += '<div class="enlabel">関連する疾患</div><div class="relrow">'
+    if(rl.length) h += '<div class="enlabel">関連項目</div><div class="relrow">'
        + rl.map(function(x){ return '<button type="button" class="tl relchip" data-tl="dis" data-tn="'+esc(x.n)+'">'+esc(x.n)+'</button>'; }).join('') + '</div>';
   }
   if(e.kind==='drug'){
@@ -4451,6 +4453,8 @@ document.addEventListener('click', function(ev){
   /* マーカーを引いた所は、マーカーの操作（色替え・消す・リンクを開く）を先に出す */
   if(ev.target.closest('mark.uhl')) return;
   ev.preventDefault(); ev.stopPropagation();
+  /* 事典の画面の「関連項目」は、カードを重ねずにその項目へ移る */
+  if(t.classList.contains('relchip') && view === 'study' && !t.closest('#refSheet')){ openEncInStudy(t.dataset.tn); return; }
   tlOpen(t.dataset.tl, t.dataset.tn, !!t.closest('#refSheet'));
 }, true);
 document.addEventListener('keydown', function(ev){
@@ -6464,7 +6468,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "bd0ae95812aa";
+<script>window.BOARD_BUILD = "7edc045bb93d";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
@@ -6737,7 +6741,7 @@ function xSecs(body){
   }
   return out.filter(function(x){ return x.text; });
 }
-function xPlain(t){ return String(t).replace(/\{\{([^{}]{1,120})\}\}/g, '$1'); }
+function xPlain(t){ return String(t).replace(/\{\{|\}\}/g, ''); }
 function xContent(c){
   return renderBlocks(c, function(t){ return esc(xPlain(t)); });
 }
