@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "date": "2026-12-22",
+   "dept": "naika",
+   "deptName": "内科",
+   "title": "肝機能検査の読み方：R比で型を分け、桁で原因を絞り、FIB-4で線維化を拾う",
+   "summary": "R比と上昇の桁で肝障害を読む。ALT 1000超とALT/LD比、ALPの測定法変更、Gilbert症候群、Hy's law、奈良宣言のALT 30とFIB-4まで。",
+   "mins": 10,
+   "url": "l/2026-12-22-naika.html",
+   "pdf": "pdf/2026-12-22-naika.pdf"
+  },
+  {
    "date": "2026-12-21",
    "dept": "shoni",
    "deptName": "小児科",
