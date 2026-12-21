@@ -409,3 +409,6 @@ table.sp thead th[data-o]{cursor:pointer}
 .ixlist p{margin:4px 0 0;font-size:13.5px;line-height:1.6;color:var(--mut)}
 .sect.memo textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px;font:inherit;font-size:15px;resize:vertical}
 @media (prefers-color-scheme:dark){.ixp em{background:#3a2412;color:#fdba74}.ixlist li.bad em{background:#3d1d1d;color:#fca5a5}}
+.ixp em.lv0{background:var(--bg);color:var(--mut)}
+.ixp em.lv2{background:#fdecea;color:#b91c1c}
+.ixlist p.ixhit{color:var(--ink);font-weight:700}

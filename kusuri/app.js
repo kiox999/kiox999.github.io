@@ -191,7 +191,8 @@
       '<a class="tool tint" href="#/gamma" style="--c:#dc2626"><span class="ico" style="--c:#dc2626">' + svg('drop') + '</span><span>γ計算<small>持続静注の流量</small></span></a>' +
       '<a class="tool tint" href="#/pals" style="--c:#e11d48"><span class="ico" style="--c:#e11d48">' + svg('heart') + '</span><span>小児救急<small>体重で蘇生の量</small></span></a>' +
       '<a class="tool tint" href="#/renal" style="--c:#0d9488"><span class="ico" style="--c:#0d9488">' + svg('kidney') + '</span><span>腎機能<small>Ccr・eGFR</small></span></a>' +
-      '<a class="tool tint" href="#/ix" style="--c:#ea580c"><span class="ico" style="--c:#ea580c">' + svg('link') + '</span><span>飲み合わせ<small>禁忌・相互作用を拾う</small></span></a></div>';
+      '<a class="tool tint" href="#/ix" style="--c:#ea580c"><span class="ico" style="--c:#ea580c">' + svg('link') + '</span><span>飲み合わせ<small>禁忌・相互作用</small></span></a>' +
+      '<a class="tool tint wide" href="#/ix/preg" style="--c:#ea580c"><span class="ico" style="--c:#ea580c">' + svg('link') + '</span><span>妊婦・小児の禁忌<small>処方をまとめてチェック</small></span></a></div>';
     if (rec.length) h += '<h2 class="sec">最近見た<a href="#/fav">すべて</a></h2><ul class="scroller">' + rec.map(chip).join('') + '</ul>';
     if (fav.length) h += '<h2 class="sec">お気に入り<a href="#/fav">すべて</a></h2><ul class="scroller">' + fav.map(chip).join('') + '</ul>';
     h += '<h2 class="sec">薬効</h2>' + catGrid();
@@ -671,20 +672,39 @@
     });
     return out;
   }
-  function ixPage() {
+  var ixMode = 'ix';
+  var IXRE = { preg: /妊婦|妊娠|妊娠する可能性/, kid: /小児|新生児|乳児|幼児|低出生体重|歳未満|歳以下|か月未満/ };
+  function ixClause(t, re) { return (t || '').split(/[、。；\n]/).filter(function (x) { return re.test(x); }).map(function (x) { return x.trim(); }); }
+  function ixSpecial(L, mode) {
+    var re = IXRE[mode];
+    var rows = L.map(function (d) {
+      var hit = ixClause(d.x, re), sub = mode === 'kid' ? (d.p || '') : '';
+      var warn = !hit.length && mode === 'kid' && /禁忌|使わない|避け|確立していない|のみ/.test(sub);
+      return { d: d, hit: hit, sub: sub, lv: hit.length ? 2 : warn ? 1 : 0 };
+    }).sort(function (a, b) { return b.lv - a.lv; });
+    return '<section class="tcard"><ul class="ixlist">' + rows.map(function (r) {
+      return '<li class="' + (r.lv === 2 ? 'bad' : '') + '"><div class="ixp"><a href="#/d/' + esc(r.d.id) + '">' + esc(r.d.n) + '</a><em class="lv' + r.lv + '">' + (r.lv === 2 ? '禁忌' : r.lv === 1 ? '注意' : '禁忌の記載なし') + '</em></div>' +
+        (r.hit.length ? '<p class="ixhit">' + esc(r.hit.join('、')) + '</p>' : '') + (r.sub ? '<p>' + esc(r.sub) + '</p>' : '') + '</li>';
+    }).join('') + '</ul></section>';
+  }
+  function ixPage(mode) {
     setTab('sw');
+    if (mode) ixMode = mode;
     var L = (S.ix || (S.ix = [])).map(function (id) { return BYID[id]; }).filter(Boolean);
-    var h = toolHead('飲み合わせ', '薬を入れると、禁忌と相互作用を探します', '#ea580c', 'link') +
+    var T = { ix: ['飲み合わせ', '薬を入れると、禁忌と相互作用を探します'], preg: ['妊婦の禁忌', '薬を入れると、妊婦に禁忌のものを探します'], kid: ['小児の禁忌', '薬を入れると、小児に禁忌のものを探します'] }[ixMode];
+    var h = toolHead(T[0], T[1], '#ea580c', 'link') +
+      '<div class="spseg"><a href="#/ix" aria-current="' + (ixMode === 'ix') + '">飲み合わせ</a><a href="#/ix/preg" aria-current="' + (ixMode === 'preg') + '">妊婦</a><a href="#/ix/kid" aria-current="' + (ixMode === 'kid') + '">小児</a></div>' +
       '<label class="q swq"><input id="ixq" type="search" autocomplete="off" placeholder="薬を足す（商品名でも）"></label><ul class="list" id="ixres" hidden></ul>' +
       (L.length ? '<div class="ixchips">' + L.map(function (d) { return '<span>' + esc(d.n) + '<button type="button" data-id="' + esc(d.id) + '" aria-label="外す">×</button></span>'; }).join('') + '<button type="button" id="ixclr" class="ixclr">全部消す</button></div>' : '');
     var found = [];
     for (var i = 0; i < L.length; i++) for (var j = 0; j < L.length; j++) if (i !== j) {
       ixHits(L[i], L[j]).forEach(function (x) { found.push([L[i], L[j], x[0], x[1]]); });
     }
-    if (L.length >= 2) h += found.length ? '<section class="tcard"><h2>見つかったもの ' + found.length + '件</h2><ul class="ixlist">' + found.map(function (f) {
+    if (ixMode !== 'ix') { if (L.length) h += ixSpecial(L, ixMode); }
+    else if (L.length >= 2) h += found.length ? '<section class="tcard"><h2>見つかったもの ' + found.length + '件</h2><ul class="ixlist">' + found.map(function (f) {
       return '<li class="' + (f[2] === '禁忌' ? 'bad' : '') + '"><div class="ixp"><a href="#/d/' + esc(f[0].id) + '">' + esc(f[0].n) + '</a><span>×</span><a href="#/d/' + esc(f[1].id) + '">' + esc(f[1].n) + '</a><em>' + f[2] + '</em></div><p>' + esc(f[3]) + '</p></li>';
     }).join('') + '</ul></section>' : '<p class="empty">当たる組み合わせは見つかりませんでした</p>';
-    h += '<p class="note">拾えない組み合わせもあります。大事な処方は添付文書でも確かめてください。</p>';
+    h += ixMode === 'ix' ? '<p class="note">拾えない組み合わせもあります。大事な処方は添付文書でも確かめてください。</p>' : '<p class="note">添付文書の禁忌だけを見ています。「記載なし」は安全という意味ではありません。</p>';
     view.innerHTML = h;
     var inp = $('ixq'), res = $('ixres');
     inp.addEventListener('input', function () {
@@ -823,7 +843,9 @@
     else if (h === '/gamma') gamma();
     else if (h === '/pals') palsPage();
     else if (h === '/renal') renalPage();
-    else if (h === '/ix') ixPage();
+    else if (h === '/ix') ixPage('ix');
+    else if (h === '/ix/preg') ixPage('preg');
+    else if (h === '/ix/kid') ixPage('kid');
     else if (h === '/inf') infPage();
     else if (h === '/afx') { spSel = ''; spectrum(true); }
     else if ((m = h.match(/^\/c\/(.+)$/))) cat(decodeURIComponent(m[1]));
