@@ -66,12 +66,20 @@
 
   /* 検索用に文字をそろえる（元の位置も覚えておく） */
   var DROP = /[\s・･\-‐－/／（）()「」、,.]/;
+  var SMALL = { 'ぁ': 'あ', 'ぃ': 'い', 'ぅ': 'う', 'ぇ': 'え', 'ぉ': 'お', 'っ': 'つ', 'ゃ': 'や', 'ゅ': 'ゆ', 'ょ': 'よ', 'ゎ': 'わ' };
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) { var q = [i], mn = i; for (j = 1; j <= b.length; j++) { q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (q[j] < mn) mn = q[j]; } if (mn > max) return max + 1; p = q; }
+    return p[b.length];
+  }
   function normMap(s) {
     var out = '', map = [];
     for (var i = 0; i < s.length; i++) {
       var c = s[i].normalize('NFKC').toLowerCase();
       if (DROP.test(c)) continue;
       c = c.replace(/[\u30a1-\u30f6]/g, function (x) { return String.fromCharCode(x.charCodeAt(0) - 0x60); });
+      c = c.replace(/ー/g, '').replace(/[ぁぃぅぇぉっゃゅょゎ]/g, function (x) { return SMALL[x]; }).replace(/ゔ/g, 'ぶ').replace(/[ぢ]/g, 'じ').replace(/[づ]/g, 'ず');
       for (var j = 0; j < c.length; j++) { out += c[j]; map.push(i); }
     }
     return { s: out, m: map };
@@ -98,7 +106,7 @@
     d._row = kanaRow(d.y || d.n);
   }
   function search(str) {
-    var t = norm(str); if (!t) return [];
+    var t = norm(String(str || '').normalize('NFKC')); if (!t) return [];
     var out = [];
     DB.drugs.forEach(function (d) {
       var s = 0, hit = -1;
@@ -114,6 +122,15 @@
       else if (d._cat.indexOf(t) >= 0) s = 20;
       if (s) out.push({ s: s, d: d, b: hit });
     });
+    if (out.length < 5 && t.length >= 3) {
+      var mx = t.length >= 7 ? 2 : 1, seen = {}; out.forEach(function (o) { seen[o.d.id] = 1; });
+      DB.drugs.forEach(function (d) {
+        if (seen[d.id]) return;
+        var cands = [d._n, d._y].concat(d._b).filter(Boolean), best = 9, bi = -1;
+        cands.forEach(function (c, k) { var v = Math.min(lev(t, c.slice(0, t.length), mx), lev(t, c, mx)); if (v < best) { best = v; bi = k; } });
+        if (best <= mx) out.push({ s: 10 - best, d: d, b: bi >= 2 ? bi - 2 : -1, fz: 1 });
+      });
+    }
     out.sort(function (a, b) { return b.s - a.s || a.d._n.localeCompare(b.d._n, 'ja'); });
     return out;
   }
@@ -124,8 +141,9 @@
     var sub;
     if (bi != null && bi >= 0) sub = hl(d.b[bi], t) + (d.b.length > 1 ? '・' + esc(d.b.filter(function (_, i) { return i !== bi; }).join('・')) : '');
     else sub = esc(d.b.length ? d.b.join('・') : d.c);
-    return '<li><a class="row" href="#/d/' + esc(d.id) + '">' + ico(d.cat) + '<span class="t"><b>' + rb(d, t ? hl(d.n, t) : esc(d.n)) + '</b><small>' + sub + '</small></span>' + (tags ? '<span class="tag">' + tags + '</span>' : '') + '</a></li>';
+    return '<li><a class="row" href="#/d/' + esc(d.id) + '" style="' + cvar(d.cat) + '">' + ico(d.cat) + '<span class="t"><b>' + rb(d, t ? hl(d.n, t) : esc(d.n)) + '</b><small>' + sub + '</small>' + (ROWCLS && d.cat !== 'kampo' ? '<i class="rc">' + esc(d.c) + '</i>' : '') + '</span>' + (tags ? '<span class="tag">' + tags + '</span>' : '') + '</a></li>';
   }
+  var ROWCLS = true;
   function list(arr) { return arr.length ? '<ul class="list">' + arr.map(function (d) { return row(d); }).join('') + '</ul>' : '<p class="empty">見つかりませんでした</p>'; }
   function byKana(a, b) { return (a._y || a._n).localeCompare(b._y || b._n, 'ja'); }
   function rb(d, inner) { return d.y ? '<ruby>' + inner + '<rt>' + esc(d.y) + '</rt></ruby>' : inner; }
@@ -218,10 +236,12 @@
     if (id === 'abxiv' || id === 'abxpo') h += '<a class="tool tint wide" href="#/abx" style="--c:#2f6fd8;margin:4px 0 6px">' + ico('abxiv') + '<span>抗菌薬の効く菌<small>菌ごとに比べる表</small></span></a>';
     if (id === 'kampo') h += '<a class="tool tint wide" href="#/kampo" style="--c:#65a30d;margin:4px 0 6px">' + ico('kampo') + '<span>漢方の使い分け<small>症状から選ぶ</small></span></a>';
     if (id === 'antiinf') h += '<a class="tool tint wide" href="#/afx" style="--c:#2f6fd8;margin:4px 0 6px">' + ico('antiinf') + '<span>抗真菌薬の効く菌<small>カンジダ・アスペルギルスなどで比べる表</small></span></a>';
+    ROWCLS = false;
     if (order.length > 1) {
       h += '<div class="kana">' + order.map(function (k, i) { return '<a href="#g' + i + '" data-g="' + i + '" style="min-width:auto;padding:0 12px;font-size:13px">' + esc(k) + '</a>'; }).join('') + '</div>';
       order.forEach(function (k, i) { h += '<h2 class="grp" id="g' + i + '" style="' + cvar(id) + '">' + esc(k) + '</h2>' + list(groups[k].sort(byKana)); });
     } else h += list(ds.sort(byKana));
+    ROWCLS = true;
     view.innerHTML = h;
     jumpLinks();
   }
@@ -907,6 +927,8 @@
   }).catch(function () { view.innerHTML = '<p class="empty">読みこめませんでした。通信を確かめて、もう一度開いてください。</p>'; });
 
   try { if (window.Koubou) window.Koubou.track('kusuri'); } catch (e) {}
+  function netMark() { var el = document.querySelector('.offline'); if (navigator.onLine) { if (el) el.remove(); } else if (!el) { el = document.createElement('div'); el.className = 'offline'; el.textContent = 'オフラインで表示中'; document.body.appendChild(el); } }
+  window.addEventListener('online', netMark); window.addEventListener('offline', netMark); netMark();
   if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 
   document.addEventListener('wheel', function (e) {
