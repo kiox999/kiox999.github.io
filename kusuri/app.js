@@ -184,15 +184,15 @@
     var chip = function (d) { return '<li><a class="chip" href="#/d/' + esc(d.id) + '">' + ico(d.cat) + esc(d.n) + '</a></li>'; };
     var h = '<div class="hello"><h1>くすりをさがす</h1><p class="num">' + DB.drugs.length.toLocaleString() + '剤。商品名でも一般名でも</p></div>';
     h += '<div class="tools"><a class="tool" href="#/kids" style="background:var(--kid2)">' + '<span class="ico" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><span>小児量<small>体重からまとめて</small></span></a>' +
-      '<a class="tool tint" href="#/aiu" style="--c:#0f5c55"><span class="ico" style="--c:#0f5c55"><b style="font-size:17px">あ</b></span><span>五十音<small>全部の薬を順に</small></span></a>' +
-      '<a class="tool tint" href="#/inf" style="--c:#2f6fd8">' + ico('abxiv') + '<span>感染症の処方<small>病名から薬・量・日数</small></span></a>' +
-      '<a class="tool tint" href="#/abx" style="--c:#2f6fd8">' + ico('antiinf') + '<span>抗菌・抗真菌スペクトル<small>菌ごとに効く薬を比べる</small></span></a>' +
-      '<a class="tool tint wide" href="#/kampo" style="--c:#65a30d">' + ico('kampo') + '<span>漢方の使い分け<small>症状から選ぶ</small></span></a>' +
-      '<a class="tool tint" href="#/gamma" style="--c:#dc2626"><span class="ico" style="--c:#dc2626">' + svg('drop') + '</span><span>γ計算<small>持続静注の流量</small></span></a>' +
       '<a class="tool tint" href="#/pals" style="--c:#e11d48"><span class="ico" style="--c:#e11d48">' + svg('heart') + '</span><span>小児救急<small>体重で蘇生の量</small></span></a>' +
+      '<a class="tool tint" href="#/inf" style="--c:#2f6fd8">' + ico('abxiv') + '<span>感染症の処方<small>病名から</small></span></a>' +
+      '<a class="tool tint" href="#/abx" style="--c:#2f6fd8">' + ico('antiinf') + '<span>スペクトル<small>菌ごとに効く薬</small></span></a>' +
+      '<a class="tool tint" href="#/gamma" style="--c:#dc2626"><span class="ico" style="--c:#dc2626">' + svg('drop') + '</span><span>γ計算<small>持続静注の流量</small></span></a>' +
       '<a class="tool tint" href="#/renal" style="--c:#0d9488"><span class="ico" style="--c:#0d9488">' + svg('kidney') + '</span><span>腎機能<small>Ccr・eGFR</small></span></a>' +
       '<a class="tool tint" href="#/ix" style="--c:#ea580c"><span class="ico" style="--c:#ea580c">' + svg('link') + '</span><span>飲み合わせ<small>禁忌・相互作用</small></span></a>' +
-      '<a class="tool tint wide" href="#/ix/preg" style="--c:#ea580c"><span class="ico" style="--c:#ea580c">' + svg('link') + '</span><span>妊婦・授乳・小児<small>禁忌と、避けたい薬をチェック</small></span></a></div>';
+      '<a class="tool tint" href="#/ix/preg" style="--c:#ea580c"><span class="ico" style="--c:#ea580c">' + svg('link') + '</span><span>妊婦・授乳<small>禁忌をチェック</small></span></a>' +
+      '<a class="tool tint" href="#/kampo" style="--c:#65a30d">' + ico('kampo') + '<span>漢方<small>症状から選ぶ</small></span></a>' +
+      '<a class="tool tint" href="#/aiu" style="--c:#0f5c55"><span class="ico" style="--c:#0f5c55"><b style="font-size:17px">あ</b></span><span>五十音<small>全部の薬を順に</small></span></a></div>';
     if (rec.length) h += '<h2 class="sec">最近見た<a href="#/fav">すべて</a></h2><ul class="scroller">' + rec.map(chip).join('') + '</ul>';
     if (fav.length) h += '<h2 class="sec">お気に入り<a href="#/fav">すべて</a></h2><ul class="scroller">' + fav.map(chip).join('') + '</ul>';
     h += '<h2 class="sec">薬効</h2>' + catGrid();
