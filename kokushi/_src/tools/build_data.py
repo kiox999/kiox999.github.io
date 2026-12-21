@@ -15,6 +15,58 @@ HISSHU = {'B', 'E'}  # 第116回以降、必修はBとEブロック
 SUB = str.maketrans('0123456789+-－＋=()', '₀₁₂₃₄₅₆₇₈₉₊₋₋₊₌₍₎')
 SUP = str.maketrans('0123456789+-－＋=()', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁺⁼⁽⁾')
 _MEC = {}
+def add_related(encyc):
+    """事典の「関連項目」を作る（最大12件、この順）：
+    親・子・同じ親の項目 → 同じまとめ語（別名の「脳梗塞」「不整脈」など）を持つ項目 → 名前どうしが含み合う項目 → 本文に名前が出てくる項目 → 本文にこの項目の名前を出している項目
+    → 同じ過去問によく一緒に出てくる項目（2問以上、かつ両方の出題の和の25%以上）"""
+    import re as _re
+    byn = {e['n']: e for e in encyc}
+    def base(n): return _re.sub(r'[（(].*$', '', n).strip()
+    names = [(e['n'], base(e['n'])) for e in encyc]
+    qset = {e['n']: set(e.get('q', [])) for e in encyc}
+    umb = {}
+    for e in encyc:
+        for w in (e.get('sk') or '').split():
+            if len(w) >= 3 and not _re.match(r'^[A-Za-z0-9.\-]+$', w): umb.setdefault(w, []).append(e['n'])
+    for e in encyc:
+        n = e['n']; out = []
+        def put(x):
+            if x and x != n and x in byn and x not in out: out.append(x)
+        put(e.get('p'))
+        for o in encyc:
+            if o.get('p') == n: put(o['n'])
+        if e.get('p'):
+            for o in encyc:
+                if o.get('p') == e['p']: put(o['n'])
+        for w in (e.get('sk') or '').split():
+            for x in umb.get(w, [])[:8]: put(x)
+        # 名前どうしが含み合う項目（「睡眠時無呼吸症候群」と「小児の閉塞性睡眠時無呼吸症候群」など）
+        bn = base(n)
+        if len(bn) >= 3:
+            for on, ob in names:
+                if on != n and (bn in on or (len(ob) >= 3 and ob in bn)): put(on)
+        body = _re.sub(r'\{\{|\}\}', '', e['b'])
+        hits = []
+        for on, ob in names:
+            if on == n: continue
+            for t in (on, ob):
+                if (len(t) >= 3 if t == on else len(t) >= 4) and t in body: hits.append((body.index(t), on)); break
+        for _, x in sorted(hits)[:6]: put(x)
+        # 本文にこの項目の名前を出している項目（逆向き）
+        rev = []
+        for o in encyc:
+            if o['n'] != n and len(bn) >= 3 and bn in o['b']: rev.append((len(o['n']), o['n']))
+        for _, x in sorted(rev)[:4]: put(x)
+        mine = qset[n]
+        if len(mine) >= 2:
+            co = []
+            for on, _b in names:
+                if on == n: continue
+                k = len(mine & qset[on])
+                if k >= 2 and k >= 0.25 * len(mine | qset[on]): co.append((-k, on))
+            for _, x in sorted(co)[:5]: put(x)
+        if out: e['rel'] = out[:12]
+
 def mec_diff(cdir, kai, qid):
     """本番の正答率（content/<回>/rates.json）があれば難易度をそれで決める。92%以上=easy、70%未満=hard"""
     if kai not in _MEC:
@@ -209,8 +261,14 @@ if os.path.exists(efn):
         # 出題基準でAランクの疾患（くも膜下出血・ネフローゼ症候群・Basedow病など）は、親の項目の中に隠さず独立させる
         if e.get('p') and e.get('lv') == 'a': e.pop('p')
         keys = e.pop('_keys', [e['n']])
-        e['q'] = [q['id'] for q in qs if any(k in txt[q['id']] for k in keys)]
-    print('encyc', len(encyc), 'linked', sum(1 for e in encyc if e['q']))
+        # 英字の短い略語（AIS・ALL など）は別の意味でも使われるので、ほかに名前があるときは結びつけに使わない。
+        # 略語しかないときも、単語として大文字小文字まで一致したときだけ
+        if any(not re.fullmatch(r'[A-Za-z0-9\-]{1,5}', k) for k in keys):
+            keys = [k for k in keys if not re.fullmatch(r'[A-Za-z0-9\-]{1,5}', k)]
+        pats = [re.compile(r'(?<![A-Za-z])' + re.escape(k) + r'(?![A-Za-z])') if re.fullmatch(r'[A-Za-z0-9\-]{1,5}', k) else None for k in keys]
+        e['q'] = [q['id'] for q in qs if any((p.search(txt[q['id']]) if p else k in txt[q['id']]) for k, p in zip(keys, pats))]
+    add_related(encyc)
+    print('encyc', len(encyc), 'linked', sum(1 for e in encyc if e['q']), 'rel', sum(len(e.get('rel', [])) for e in encyc))
 data = {'raw': {'questions': qs, 'images': {}, 'encyc': encyc}, 'quickqa': qa_all}
 with open(os.path.join(APP, 'data', 'kokushi.js'), 'w', encoding='utf8') as f:
     f.write('window.BOARD_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
