@@ -94,7 +94,7 @@ pulse|脈|` },
 palpitations|動悸|患者は My heart is racing. と言う
 chest tightness|胸の締め付け感|
 syncope|失神|患者は faint / pass out と言う
-seizure|けいれん発作|
+seizure|発作（てんかん発作など）|けいれんを伴わず、動作が止まって一点を見つめることもある。convulsion はけいれん
 wheezing|喘鳴|
 hemoptysis|喀血|患者は coughing up blood と言う
 hematemesis|吐血|患者は vomiting blood と言う
@@ -169,10 +169,10 @@ tummy|お腹|子どもや患者が使う言い方。医学用語は abdomen
 pee|おしっこ|医学用語は urine / urinate
 poop|うんち|医学用語は stool。イギリスでは poo
 throw up|吐く|医学用語は vomit
-pass out|気を失う|医学用語は syncope / lose consciousness
+pass out|気を失う|患者が意識を失ったと表現するときに使う。原因が失神（syncope）かは問診で確認する
 the runs|下痢|くだけた言い方。医学用語は diarrhea
 water pill|利尿薬|医学用語は diuretic
-blood thinner|抗凝固薬・抗血小板薬|医学用語は anticoagulant など
+blood thinner|抗凝固薬・抗血小板薬|抗凝固薬は anticoagulant、抗血小板薬は antiplatelet drug。薬剤名も確認する
 pins and needles|ピリピリするしびれ|医学用語は paresthesia
 period|月経（生理）|医学用語は menstruation
 water broke|破水した|My water broke.

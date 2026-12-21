@@ -1,5 +1,5 @@
 /* eigo：オフラインでも遊べるように。PRE は最初にまとめて保存し、ほかは開いたときに保存する */
-var N = 'eigo', V = N + '-portraits01';
+var N = 'eigo', V = N + '-neuro-cassis-20261222';
 var PRE = ["./", "portraits.webp", "course.js", "data.js", "data2.js", "data3.js", "data4.js", "data5.js", "data6.js", "data7.js", "drama.js", "drama2.js", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/icon.svg", "index.html", "manifest.webmanifest", "ward.js", "yomi.js", "/common/koubou.js", "/common/ksync.js"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
