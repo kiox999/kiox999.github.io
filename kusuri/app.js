@@ -724,6 +724,39 @@
     });
     return out;
   }
+  // 電子添文 2・10.1。薬効群名だけの記載も、収載製剤のIDで照合する。
+  function ixContra(a, b) {
+    var donors = ['nitroglycerin', 'nitroglycerin-patch', 'isosorbide-dinitrate',
+      'isosorbide-dinitrate-inj', 'isosorbide-mononitrate', 'nicorandil', 'nitroprusside', 'amyl-nitrite'];
+    var pde5 = ['sildenafil', 'sildenafil-2', 'vardenafil', 'tadalafil', 'tadalafil-2',
+      'tadalafil-3', 'macitentan-tadalafil'];
+    function group(id) {
+      if (donors.includes(id)) return '硝酸薬・NO供与薬';
+      if (pde5.includes(id)) return 'PDE5阻害薬';
+      if (id === 'riociguat') return 'リオシグアト';
+      return '';
+    }
+    var x = group(a), y = group(b);
+    if (x && y && x !== y) {
+      var scope = [a, b].includes('amyl-nitrite') ? '亜硝酸アミルを狭心症に用いる場合は' : '';
+      return scope + '併用禁忌。' + x + 'と' + y + 'の併用で血圧が過度に低下するおそれがあります。';
+    }
+    if ((a === 'riociguat' && b === 'vericiguat') || (b === 'riociguat' && a === 'vericiguat'))
+      return '併用禁忌。ともにsGC刺激薬で、血圧が過度に低下するおそれがあります。';
+    return '';
+  }
+  function ixPairs(L) {
+    var found = [];
+    function scan(a, b) {
+      ixHits(a, b).forEach(function (x) { found.push([a, b, x[0], x[1]]); });
+    }
+    for (var i = 0; i < L.length; i++) for (var j = i + 1; j < L.length; j++) {
+      var a = L[i], b = L[j], warning = ixContra(a.id, b.id);
+      if (warning) found.push([a, b, '禁忌', warning]);
+      else { scan(a, b); scan(b, a); }
+    }
+    return found.sort(function (a, b) { return Number(b[2] === '禁忌') - Number(a[2] === '禁忌'); });
+  }
   var ixMode = 'ix';
   var IXRE = { preg: /妊婦|妊娠|妊娠する可能性/, kid: /小児|新生児|乳児|幼児|低出生体重|歳未満|歳以下|か月未満/ };
   function ixClause(t, re) { return (t || '').split(/[、。；\n]/).filter(function (x) { return re.test(x); }).map(function (x) { return x.trim(); }); }
@@ -758,15 +791,12 @@
       '<div class="spseg"><a href="#/ix" aria-current="' + (ixMode === 'ix') + '">飲み合わせ</a><a href="#/ix/preg" aria-current="' + (ixMode === 'preg') + '">妊婦</a><a href="#/ix/lact" aria-current="' + (ixMode === 'lact') + '">授乳</a><a href="#/ix/kid" aria-current="' + (ixMode === 'kid') + '">小児</a></div>' +
       '<label class="q swq"><input id="ixq" type="search" autocomplete="off" placeholder="薬を足す（商品名でも）"></label><ul class="list" id="ixres" hidden></ul>' +
       (L.length ? '<div class="ixchips">' + L.map(function (d) { return '<span>' + esc(d.n) + '<button type="button" data-id="' + esc(d.id) + '" aria-label="外す">×</button></span>'; }).join('') + '<button type="button" id="ixclr" class="ixclr">全部消す</button></div>' : '');
-    var found = [];
-    for (var i = 0; i < L.length; i++) for (var j = 0; j < L.length; j++) if (i !== j) {
-      ixHits(L[i], L[j]).forEach(function (x) { found.push([L[i], L[j], x[0], x[1]]); });
-    }
+    var found = ixMode === 'ix' ? ixPairs(L) : [];
     if (ixMode !== 'ix') { if (L.length) h += ixSpecial(L, ixMode); }
     else if (L.length >= 2) h += found.length ? '<section class="tcard"><h2>見つかったもの ' + found.length + '件</h2><ul class="ixlist">' + found.map(function (f) {
       return '<li class="' + (f[2] === '禁忌' ? 'bad' : '') + '"><div class="ixp"><a href="#/d/' + esc(f[0].id) + '">' + esc(f[0].n) + '</a><span>×</span><a href="#/d/' + esc(f[1].id) + '">' + esc(f[1].n) + '</a><em>' + f[2] + '</em></div><p>' + esc(f[3]) + '</p></li>';
-    }).join('') + '</ul></section>' : '<p class="empty">当たる組み合わせは見つかりませんでした</p>';
-    h += ixMode === 'ix' ? '<p class="note">拾えない組み合わせもあります。大事な処方は添付文書でも確かめてください。</p>' : '<p class="note">' + (ixMode === 'kid' ? '添付文書の禁忌と小児の欄を見ています。' : '添付文書の「妊婦」「授乳婦」の欄から分けています。') + '「記載なし」は、必ずしも安全という意味ではありません。</p>';
+    }).join('') + '</ul></section>' : '<p class="empty">登録情報では該当なし。併用の安全性は確認できません。</p>';
+    h += ixMode === 'ix' ? '<p class="note">一部の併用禁忌と薬名の一致を表示します。見落としや誤検出があるため、各薬の最新の電子添文で確認してください。</p>' : '<p class="note">' + (ixMode === 'kid' ? '添付文書の禁忌と小児の欄を見ています。' : '添付文書の「妊婦」「授乳婦」の欄から分けています。') + '「記載なし」は、必ずしも安全という意味ではありません。</p>';
     view.innerHTML = h;
     var inp = $('ixq'), res = $('ixres');
     inp.addEventListener('input', function () {
