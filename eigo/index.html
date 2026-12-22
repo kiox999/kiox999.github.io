@@ -2744,7 +2744,7 @@ function trIntro(alt){
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-trx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>'+(alt ? 'つづりボート' : 'ことばトロッコ')+'</h2><p class="note">'+(alt ? '水門をくぐって、正しいつづりと意味の水路へ。' : '分かれ道で、正しい答えの線路へ。')+'</p></div></div>'
     + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+(alt ? ' 門（' : ' 駅（')+trCls(m.best, alt)[1]+'）' : 'まだなし')+'</dd></dl></div>'
-    + '<p class="note">'+(alt ? '水門の看板をタップして進路を選ぼう。正解すると水門が開き、まちがえると扉に激突！進むほど速くなります。' : '分かれ道の標識をタップして線路を切りかえよう。まちがえたら脱線。進むほど速くなります。')+'</p>'
+    + '<p class="note">'+(alt ? '水門の看板をタップして進路を選ぼう。分かれ道で正解の水門だけが開きます。まちがえると扉に激突！進むほど速くなります。' : '分かれ道の標識をタップして線路を切りかえよう。まちがえたら脱線。進むほど速くなります。')+'</p>'
     + '<div class="opt2"><b>BGM</b><div class="chips"><button class="chip" type="button" data-trbgm="1" aria-pressed="'+S.tbgm+'">オン</button><button class="chip" type="button" data-trbgm="0" aria-pressed="'+(!S.tbgm)+'">オフ</button></div></div>'
     + '<button class="pb" type="button" data-trgo="1">出発</button></div></div>';
 }
@@ -2893,10 +2893,13 @@ function trFrame(now){
   var approach = TR.mode === 'doom';
   var dt = Math.min(0.05, (now - TR.last) / 1000); TR.last = now;
   var s = TR.seg, q = s.q;
+  // 判定後は全レーンを見せたまま正解の門を上げ、進路へ寄せる。
+  var travel = TR.alt && s.locked && now - s.gateAt < 420 ? 0 : TR.v * dt;
   if(TR.mode === 'go'){
-    TR.cz += TR.v * dt;
-    TR.clack -= TR.v * dt; if(TR.clack <= 0 && TR.alt){ TR.clack += 9; bsfx('lap'); } else if(TR.clack <= 0){ TR.clack += 6; var cg = q.mode === 'ear' ? 0.4 : 1; tone([[110,0,.03,'triangle',.05 * cg],[95,.06,.03,'triangle',.04 * cg]]); }
+    TR.cz += travel;
+    TR.clack -= travel; if(TR.clack <= 0 && TR.alt){ TR.clack += 9; bsfx('lap'); } else if(TR.clack <= 0){ TR.clack += 6; var cg = q.mode === 'ear' ? 0.4 : 1; tone([[110,0,.03,'triangle',.05 * cg],[95,.06,.03,'triangle',.04 * cg]]); }
     if(TR.cz >= s.zf && !s.locked){ s.locked = true;
+      if(TR.alt){ s.gateAt = now; TR.cz = s.zf; }
       if(q.sel !== q.ans){ TR.mode = 'doom'; TR.endZ = TR.alt ? s.zf + TR_S - 1.2 : s.zf + (q.sel < 0 ? 3 : TR_S + 4); TR.wrong = q.sel; if(window.speechSynthesis) window.speechSynthesis.cancel();
         if(TR.alt) bsfx('shut'); }
       else { trLog(true); TR.n++; if(TR.alt) bsfx('ok'); else SND.ok(); $('trN').textContent = TR.n+' '+trU(); TR.ok = 1; var ni = trThIdx(TR.n); if(ni !== TR.th){ TR.thFrom = TR.th; TR.th = ni; TR.thT = now; trBan(TR_CLS[TR_CLS.length - 1 - ni][1]+'ランク　'+trThs()[ni].name+'へ', '#ffe27a'); if(TR.alt) bsfx('rank'); else { SND.combo(); tone([[660,0,.1,'sine',.1],[880,.1,.1,'sine',.1],[1320,.2,.25,'sine',.1]]); } } else if(TR.n % 10 === 0){ trBan(TR.n+' '+trU()+' 通過！', '#ffe27a'); if(TR.alt) bsfx('rank'); else SND.combo(); } } }
@@ -2911,7 +2914,7 @@ function trFrame(now){
   if(TR.mode === 'doom'){
     /* 線路が切れた先はがけ。そのまま飛び出して落ちる */
     var stopZ = TR.endZ - 0.6;
-    TR.cz = Math.min(stopZ, TR.cz + (approach ? TR.v * dt : 0));
+    TR.cz = Math.min(stopZ, TR.cz + (approach ? travel : 0));
     if(TR.cz >= stopZ){ TR.mode = 'crash'; TR.tCrash = now; TR.hit = false; TR.shake = 6;
       if(TR.alt) { } else { tone([[2400,0,.25,'sawtooth',.03]]);
       for(var i = 0; i < 26; i++) tone([[900 - i * 26, 0.15 + i * 0.04, 0.05, 'sine', 0.07]]); } }
@@ -2982,7 +2985,7 @@ function trBoard(x,q,width,height){
 }
 function trLockView(x,W,H,now){
   var s=TR.seg,q=s.q,n=q.opts.length,cell=W/n,miss=TR.mode!=='go';
-  var p=Math.max(0,Math.min(1,(TR.cz-s.zf)/TR_S)), aim=q.sel<0?Math.floor(n/2):q.sel;
+  var p=Math.max(0,Math.min(1,(TR.cz-s.zf)/TR_S)), aim=q.sel<0?(q.ans+1)%n:q.sel;
   var rush=trSS((p-.14)/.86), pan=trSS(p/.76);
   var zoom=miss?1+(n+.35)*trSS(p/.81)*trSS(p/.81):1+4*rush*rush;
   var rise=trSS((TR.cz-s.cz0)/Math.max(1,s.zf-s.cz0));
@@ -3017,9 +3020,9 @@ function trLockView(x,W,H,now){
     for(k=0;k<5;k++)rect(a+Math.sin(now/250+k)*3,base+4+k*5,post,2,'rgba(14,56,77,.42)');
   }
   q.opts.forEach(function(o,i){
-    var cx=(i+.5)*cell,l=cx-signW/2,on=i===q.sel,closed=miss&&(q.sel<0||on);
-    var light=closed?'#ff674c':on?'#6bffbc':'#ffce64';
-    var open=closed?.24*(1-trSS(p/.55)):.24+.76*trSS(p/.46);
+    var cx=(i+.5)*cell,l=cx-signW/2,on=i===q.sel,correct=s.locked && i===q.ans,closed=s.locked && !correct;
+    var light=closed?'#ff674c':correct?'#6bffbc':on?'#79dcff':'#ffce64';
+    var open=correct ? trSS((now-s.gateAt)/320) : 0;
     var floor=base-gap*open,shutter=floor-top;
     rect(l-2,top,signW+4,gap,'rgba(7,43,63,.13)');
     if(shutter>0){
@@ -3052,7 +3055,7 @@ function trLockView(x,W,H,now){
       x.strokeStyle='#112e4099';x.lineWidth=3;x.beginPath();
       x.moveTo(l+9,top+2);x.lineTo(cx,floor-7);x.lineTo(l+signW-9,top+2);x.stroke();
     }
-    if(on&&!miss){
+    if(correct){
       for(k=0;k<9;k++){
         var t=(now/760+k*.347)%1;
         rect(cx+((k%2?1:-1)*(.19+.19*t)-.05)*signW,base+gap*t*.68,signW*.1,1.7,'#baffef');
@@ -3063,19 +3066,19 @@ function trLockView(x,W,H,now){
       dot(l+signW*(k+.5)/20,base-32*wave*(1-wave),1+2*(1-wave),'#dcfaff');
     }
     if(closed){
-      var r=Math.min(gap*.2,signW*.14)*trSS(p/.5);
+      var r=Math.min(gap*.2,signW*.14)*trSS((now-s.gateAt)/220);
       dot(cx,pivot,r,'#ffe1cc');dot(cx,pivot,r*.87,'#b42c2a');
       rect(cx-r*.61,pivot-r*.15,r*1.22,r*.30,'#fff');
     }
-    rect(l-2,roof-3,signW+4,head+5,on?light:'#102c40');
-    rect(l,roof,signW,head,closed?'#752c32':on?'#064849':'#153647');
+    rect(l-2,roof-3,signW+4,head+5,(on||correct)?light:'#102c40');
+    rect(l,roof,signW,head,closed?'#752c32':correct?'#064849':on?'#164b70':'#153647');
     rect(l,roof,signW,3,light);
     dot(cx,roof-8,6,'#142b3a');dot(cx,roof-8,3.7,light);
     if(p>=.48)return;
     x.save();x.globalAlpha*=1-trSS((p-.28)/.20);
     if(!q.board||q.board.width!==signW-6||q.board.height!==head)q.board=trBoard(x,q,signW-6,head);
     var rows=q.board.rows[i];
-    x.textAlign='center';x.textBaseline='middle';x.font=q.board.font;x.fillStyle=on?light:'#fff';
+    x.textAlign='center';x.textBaseline='middle';x.font=q.board.font;x.fillStyle=correct?'#6bffbc':'#fff';
     rows.forEach(function(row,r){x.fillText(row,cx,roof+head*.54+(r-(rows.length-1)/2)*q.board.fs*1.1,q.board.width);});
     x.restore();
   });
@@ -3108,7 +3111,7 @@ function trFall(x,W,H,t,dir){
   for(var side=0;side<2;side++){
     x.save();if(side){x.translate(W,0);x.scale(-1,1);}
     var edge=side?W*.18:W*.32, y0=(side?H*.6:H*.295)-cam;
-    for(i=0;i<24;i++){
+    for(var i=0;i<24;i++){
       var y=y0+i*H*.115,w=edge*(.87+.11*Math.cos(i*3+side)-.024*i);
       poly(i%2?'#663e36':'#573437',[-5,y,w,y,w+size*.14,y+H*.088,w*.82,y+H*.13,-5,y+H*.13]);
       poly('#a86141',[w*.74,y,w,y,w+size*.14,y+H*.088,w*.9,y+H*.07]);
