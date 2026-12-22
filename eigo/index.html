@@ -2685,6 +2685,9 @@ function tgNext(){
   var qe = $('tgQ'); if(qe){ qe.className = 'tgq'; void qe.offsetWidth; qe.className = 'tgq mv'; qe.innerHTML = '<small>待合室</small>'+TG.fq.slice(0, 5).map(function(f){ return '<div class="face">'+face(f, 'oh')+'</div>'; }).join(''); }
   /* だれの言葉か：本人・付き添い・看護師のメモ（バイタルつき） */
   var who = /\b(BP|SpO2|HR) \d/.test(c[1]) ? 'note' : /^(My|Our) (diabetic )?(father|mother|mom|dad|baby|husband|wife|son|daughter|child|kid|friend|sister|brother|grandmother|grandfather)\b/.test(c[1]) ? 'fam' : 'pt';
+  /* 顔は言葉に合う人に：妊娠・生理の話や「夫が」は女性、「妻が」は男性 */
+  var pool = /pregnan|my period|^My husband/i.test(c[1]) ? [1,4,5,8] : /^My wife/.test(c[1]) ? [0,2,6,3] : null;
+  if(pool && pool.indexOf(fc) < 0) fc = pool[Math.floor(Math.random() * pool.length)];
   var whoL = who === 'note' ? '看護師のメモ' : who === 'fam' ? '付き添いの人' : '患者さん本人';
   var pic = who === 'note' ? '<svg viewBox="0 0 24 24" style="width:100%"><rect x="5" y="3" width="14" height="18" rx="2" fill="#fff" stroke="#2a3440" stroke-width="1.6"/><path d="M9 3h6v3H9zM8.5 10h7M8.5 13.5h7M8.5 17h4" fill="none" stroke="#2a3440" stroke-width="1.6" stroke-linecap="round"/></svg>' : face(fc, 'oh');
   el.innerHTML = '<div class="tgno">受付票 No.'+(TG.n + 1)+'　<span style="color:var(--ink)">'+whoL+'</span></div><div class="tgwho"><div class="face">'+pic+'</div><div class="tgsay en">'+esc(c[1])+'</div></div><div class="tgres" id="tgR"></div>';
