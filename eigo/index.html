@@ -2856,6 +2856,8 @@ function bsfx(kind){
     else if(kind === 'cd'){ sine(1568, 0, 0, 0.6, 0.06); sine(3136, 0, 0, 0.2, 0.012); }
     else if(kind === 'lap'){ noise(0, 0.32, 0.035, 'lowpass', 700, 300); }
     else if(kind === 'fall'){ noise(0, 1.4, 0.09, 'bandpass', 500, 2200); sine(900, 300, 0.1, 1.2, 0.04, 1.1); }
+    else if(kind === 'shut'){ sine(180, 90, 0, 0.35, 0.12, 0.3); noise(0, 0.25, 0.08, 'lowpass', 900, 200); sine(620, 0, 0.18, 0.5, 0.05); sine(930, 0, 0.18, 0.4, 0.03); }
+    else if(kind === 'crash'){ noise(0, 0.5, 0.3, 'lowpass', 2500, 200); sine(110, 45, 0, 0.6, 0.22, 0.5); [523, 784, 1175].forEach(function(f, i){ sine(f, 0, 0.01, 1.1 - i * 0.2, 0.06); }); noise(0.05, 0.9, 0.12, 'highpass', 1500, 4000); }
     else if(kind === 'splash'){ noise(0, 1.1, 0.22, 'lowpass', 3000, 250); sine(140, 50, 0, 0.5, 0.18); [0.15, 0.3, 0.42].forEach(function(st){ sine(800 + Math.random() * 900, 2000, st, 0.12, 0.04, 0.05); }); }
   }catch(e){}
 }
@@ -2889,7 +2891,8 @@ function trFrame(now){
     TR.cz += TR.v * dt;
     TR.clack -= TR.v * dt; if(TR.clack <= 0 && TR.alt){ TR.clack += 9; bsfx('lap'); } else if(TR.clack <= 0){ TR.clack += 6; var cg = q.mode === 'ear' ? 0.4 : 1; tone([[110,0,.03,'triangle',.05 * cg],[95,.06,.03,'triangle',.04 * cg]]); }
     if(TR.cz >= s.zf && !s.locked){ s.locked = true;
-      if(q.sel !== q.ans){ TR.mode = 'doom'; TR.endZ = s.zf + (q.sel < 0 ? 3 : TR_S + 4); TR.wrong = q.sel; speechSynthesis.cancel(); }
+      if(q.sel !== q.ans){ TR.mode = 'doom'; TR.endZ = TR.alt ? s.zf + TR_S - 1.5 - 3.4 : s.zf + (q.sel < 0 ? 3 : TR_S + 4); TR.wrong = q.sel; speechSynthesis.cancel();
+        if(TR.alt){ TR.shut = {}; q.opts.forEach(function(o, k){ if(q.sel < 0 || k === q.sel) TR.shut[k] = 1; }); bsfx('shut'); } }
       else { trLog(true); TR.n++; if(TR.alt) bsfx('ok'); else SND.ok(); $('trN').textContent = TR.n+' '+trU(); TR.ok = 1; var ni = trThIdx(TR.n); if(ni !== TR.th){ TR.thFrom = TR.th; TR.th = ni; TR.thT = now; trBan(TR_CLS[TR_CLS.length - 1 - ni][1]+'ランク　'+trThs()[ni].name+'へ', '#ffe27a'); if(TR.alt) bsfx('rank'); else { SND.combo(); tone([[660,0,.1,'sine',.1],[880,.1,.1,'sine',.1],[1320,.2,.25,'sine',.1]]); } } else if(TR.n % 10 === 0){ trBan(TR.n+' '+trU()+' 通過！', '#ffe27a'); if(TR.alt) bsfx('rank'); else SND.combo(); } } }
     if(TR.mode === 'go' && TR.cz >= s.zf + TR_S){
       TR.hist.push({bx:s.bx, off:q.offs[q.sel], zf:s.zf}); if(TR.hist.length > 2) TR.hist.shift();
@@ -2904,18 +2907,18 @@ function trFrame(now){
     var stopZ = TR.endZ - 0.6;
     TR.cz = Math.min(stopZ, TR.cz + TR.v * dt);
     if(TR.cz >= stopZ){ TR.mode = 'crash'; TR.tCrash = now; TR.hit = false; TR.shake = 6;
-      if(TR.alt) bsfx('fall'); else { tone([[2400,0,.25,'sawtooth',.03]]);
+      if(TR.alt) { } else { tone([[2400,0,.25,'sawtooth',.03]]);
       for(var i = 0; i < 26; i++) tone([[900 - i * 26, 0.15 + i * 0.04, 0.05, 'sine', 0.07]]); } }
   } else if(TR.mode === 'crash'){
     var tcr = (now - TR.tCrash) / 1000;
-    if(tcr > 1.35 && !TR.hit){ TR.hit = true; TR.shake = 24; TR.flash = 1; if(TR.alt) bsfx('splash'); else { SND.ng(); tone([[70,0,.6,'sawtooth',.16],[45,.05,.8,'square',.1],[120,0,.15,'triangle',.12]]); }
+    if(tcr > (TR.alt ? 0 : 1.35) && !TR.hit){ TR.hit = true; TR.shake = 24; TR.flash = 1; if(TR.alt) bsfx('crash'); else { SND.ng(); tone([[70,0,.6,'sawtooth',.16],[45,.05,.8,'square',.1],[120,0,.15,'triangle',.12]]); }
       for(var i2 = 0; i2 < 40; i2++){ var a2 = Math.random() * Math.PI; TR.parts.push({x:(Math.random() - 0.5) * 120, y:0, vx:Math.cos(a2) * (120 + Math.random() * 300), vy:-Math.sin(a2) * (150 + Math.random() * 350), age:0, life:0.8 + Math.random() * 0.7, c:TR.alt ? (Math.random() < 0.5 ? 'rgba(255,255,255,.9)' : 'rgba(170,215,240,.9)') : Math.random() < 0.5 ? '#8a5a2b' : '#b9a58a'}); }
       trReveal(); }
   }
   TR.camZ = TR.cz - 1.2; TR.camX = trX(TR.cz + 1.5);   /* 自分がトロッコに乗っている目線 */
   $('trV').textContent = Math.round(TR.v * 6)+' km/h';
   trDraw(now, dt);
-  if(TR.mode === 'crash' && now - TR.tCrash > 3300){ trEnd(); return; }
+  if(TR.mode === 'crash' && now - TR.tCrash > (TR.alt ? 2300 : 3300)){ trEnd(); return; }
   TR.raf = requestAnimationFrame(trFrame);
 }
 /* 分かれ道までの秒読み。時間ではなく距離で数えるので、速くなるほど数字の進みも速くなる（残り2から赤） */
@@ -2939,7 +2942,7 @@ function trLog(ok){
 }
 function trReveal(){
   var q = TR.seg.q; if(TTS) speak(q.w.en);
-  trLog(false); trBan(TR.alt ? '転覆！' : '脱線！', '#ff8a70');
+  trLog(false); trBan(TR.alt ? '激突！' : '脱線！', '#ff8a70');
 }
 function trDraw(now, dt){
   var cv = $('trCv'); if(!cv) return;
@@ -2948,7 +2951,7 @@ function trDraw(now, dt){
   var x = cv.getContext('2d'), F = H * 0.9, HY = H * 0.42, EYE = 1.7, s = TR.seg, q = s.q, i, z;
   x.setTransform(dpr, 0, 0, dpr, 0, 0);
   TR.shake = Math.max(0, TR.shake - dt * 20);
-  var roll = (trX(TR.cz + 7) - trX(TR.cz + 1)) * 0.035, bob = TR.mode === 'go' ? Math.sin(now / 55) * Math.min(2.5, TR.v / 10) : 0, tc = TR.mode === 'crash' ? (now - TR.tCrash) / 1000 : 0;
+  var roll = (trX(TR.cz + 7) - trX(TR.cz + 1)) * 0.035, bob = TR.mode === 'go' ? Math.sin(now / 55) * Math.min(2.5, TR.v / 10) : 0, tc = TR.mode === 'crash' && !TR.alt ? (now - TR.tCrash) / 1000 : 0, tcA = TR.mode === 'crash' && TR.alt ? (now - TR.tCrash) / 1000 : 0;
   var dir = TR.wrong < 0 || TR.wrong == null ? 1 : (q.offs[TR.wrong] || 1);
   /* 落ちていく谷（がけから飛び出したあとに見える景色） */
   if(tc){ var cg2 = x.createLinearGradient(0, 0, 0, H); cg2.addColorStop(0, TR.alt ? '#9cc3d8' : '#4a3a2e'); cg2.addColorStop(1, TR.alt ? '#183447' : '#0d0907'); x.fillStyle = cg2; x.fillRect(0, 0, W, H);
@@ -3034,11 +3037,8 @@ function trDraw(now, dt){
       zs.forEach(function(z){ var a = SP(z, o1), b = SP(z, o2); if(a && b){ L.push(a); R.push(b); } });
       if(L.length < 2) return; x.fillStyle = col; x.beginPath(); x.moveTo(L[0][0], L[0][1]); L.forEach(function(p){ x.lineTo(p[0], p[1]); }); for(var j = R.length - 1; j >= 0; j--) x.lineTo(R[j][0], R[j][1]); x.closePath(); x.fill(); }
     if(TR.alt){
-      /* 水路：少し明るい水の帯と、両側に浮かぶ目印（左は赤、右は緑） */
+      /* 水路：少し明るい水の帯だけ（目印は水門があるので置かない） */
       var dk = T.kind === 'city' || T.kind === 'space'; band(-1.7, 1.7, 0.6, dk ? (sel ? 'rgba(110,160,255,.13)' : 'rgba(110,160,255,.06)') : (sel ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.07)'));
-      for(var zq = Math.ceil(za / 4) * 4; zq <= zb; zq += 4){ [-1.9, 1.9].forEach(function(o){ var m1 = SP(zq, o); if(!m1) return; var r1 = Math.max(1.2, m1[2] * 0.16);
-        x.fillStyle = o < 0 ? '#d63a24' : '#2f9a5a'; x.beginPath(); x.moveTo(m1[0] - r1, m1[1]); x.lineTo(m1[0], m1[1] - r1 * 2.6); x.lineTo(m1[0] + r1, m1[1]); x.fill();
-        x.fillStyle = 'rgba(255,255,255,.4)'; x.fillRect(m1[0] - r1 * 1.4, m1[1], r1 * 2.8, Math.max(1, r1 * 0.3)); }); }
       if(broken){ var rk = SP(zb, 0); if(rk){ x.fillStyle = '#5a5550'; x.beginPath(); x.ellipse(rk[0], rk[1], rk[2] * 2.2, rk[2] * 0.9, 0, Math.PI, 0); x.fill(); x.fillStyle = 'rgba(255,255,255,.6)'; x.fillRect(rk[0] - rk[2] * 2.4, rk[1], rk[2] * 4.8, Math.max(1, rk[2] * 0.15)); } }
       return;
     }
@@ -3064,34 +3064,57 @@ function trDraw(now, dt){
     rail(function(zz){ return s.bx + off * TR_W * trSS((zz - s.zf) / TR_S); }, s.zf, Math.min(far, zEnd), chosen, isEnd);
   });
   /* がけ：線路の切れ目から先の地面がなく、谷底が見える */
-  if(TR.mode !== 'go' && TR.endZ){ var ed = TR.endZ - TR.camZ; if(ed > 0.6){ var ye = HY + EYE * F / ed, yf = HY + EYE * F / (ed + 30);
+  if(TR.mode !== 'go' && TR.endZ && !TR.alt){ var ed = TR.endZ - TR.camZ; if(ed > 0.6){ var ye = HY + EYE * F / ed, yf = HY + EYE * F / (ed + 30);
     var cg = x.createLinearGradient(0, yf, 0, ye); if(TR.alt){ cg.addColorStop(0, '#cfe3ee'); cg.addColorStop(0.4, '#8fb4c8'); cg.addColorStop(1, '#2a4a5c'); } else { cg.addColorStop(0, '#6b7f8f'); cg.addColorStop(0.35, '#3a2f2a'); cg.addColorStop(1, '#120c09'); } x.fillStyle = cg; x.fillRect(-W, yf, W * 3, ye - yf);
     x.fillStyle = TR.alt ? 'rgba(255,255,255,.9)' : '#5e4a38'; x.beginPath(); x.moveTo(-W, ye); for(i = -10; i <= 20; i++) x.lineTo(W * i / 10, ye - (i % 2 ? 4 : 0) * Math.min(3, F / ed / 20)); x.lineTo(W * 2, ye + 6); x.lineTo(-W, ye + 6); x.fill(); } }
   /* 分かれ道の手前に立つ大きな標識（門形）。遠くても読めるよう、小さくなりすぎない */
-  if(TR.cz < s.zf - 1.5){ var zg = s.zf - 1, dg = zg - TR.camZ, B0 = P(s.bx, zg);
-    if(B0 && dg > 1.5){ var nO = q.opts.length, sc = Math.max(B0[2], W * 0.058), half = (nO === 2 ? 4.6 : 6.4), bx0 = B0[0], by0 = B0[1];
-      var op = Math.min(1, (190 - dg) / 40) * Math.max(0, Math.min(1, (TR.cz - s.z0 + 1) / 7)) * Math.max(0, Math.min(1, (dg - 5) / 7));   /* 真上を通る前に消す（近すぎると画面のすみに板の切れはしが残る） */ if(op <= 0.01){ op = 0; } x.globalAlpha = Math.max(0, op);   /* カーブを曲がり切るまでは出さない */
+  /* ボートの水門は分かれた水路の入り口（分かれ道の先）に立ち、くぐり抜ける */
+  var zgA = s.zf + TR_S - 1.5;
+  if(TR.alt ? TR.cz < zgA - 0.7 : TR.cz < s.zf - 1.5){ var zg = TR.alt ? zgA : s.zf - 1, dg = zg - TR.camZ, B0 = P(s.bx, zg);
+    if(B0 && dg > (TR.alt ? 0.7 : 1.5)){ var nO = q.opts.length, sc = Math.max(B0[2], W * 0.058), half = (nO === 2 ? 4.6 : 6.4), bx0 = B0[0], by0 = B0[1];
+      var op = Math.min(1, (190 - dg) / 40) * Math.max(0, Math.min(1, (TR.cz - s.z0 + 1) / 7)) * (TR.alt ? 1 : Math.max(0, Math.min(1, (dg - 5) / 7)));   /* 真上を通る前に消す（近すぎると画面のすみに板の切れはしが残る） */ if(op <= 0.01){ op = 0; } x.globalAlpha = Math.max(0, op);   /* カーブを曲がり切るまでは出さない */
       var postH = 5.6, beamT = 0.5, X0 = function(wx){ return bx0 + wx * sc; }, Y0 = function(wy){ return by0 - wy * sc; };
       if(TR.alt){
-        /* ボートは門形の標識ではなく、水に浮かぶいかだの立て札。1枚ずつ離れて浮かび、ゆらゆら揺れる */
-        var pw = (half * 2 - 0.4) / nO, FL = ['#e2482e', '#2c5e9e', '#2f9a5a'];
+        /* 水門：水路ごとに門があり、行き先を書いた鉄の扉を引き上げてある。まちがえた門は扉が閉まり、そこへぶつかる */
+        var spr = TR_W * trSS((zg - s.zf) / TR_S), bayW = 3.4, deckY = 2.5, dY = 0.5, towerY = 7.0, pier = 0.5;
+        var cs = function(v){ return v * sc; }, R = function(l, t, w, h, f){ x.fillStyle = f; x.fillRect(X0(l), Y0(t), cs(w), cs(h)); };
+        var bays = q.offs.map(function(o){ return o * spr; }), hw = Math.max.apply(null, bays.map(Math.abs)) + bayW / 2 + 1.0;
+        TR.gate = TR.gate || {};
+        /* 下の壁（門の口だけあけて） */
+        var edges = [-hw]; bays.forEach(function(c){ edges.push(c - bayW / 2, c + bayW / 2); }); edges.push(hw);
+        for(var e2 = 0; e2 < edges.length; e2 += 2){ R(edges[e2], deckY + dY, edges[e2 + 1] - edges[e2], deckY + dY, '#bdb8ac'); R(edges[e2], deckY + dY, 0.18, deckY + dY, 'rgba(255,255,255,.25)'); }
+        bays.forEach(function(c){ R(c - bayW / 2, deckY, bayW, deckY, 'rgba(18,34,46,.6)');
+          x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = Math.max(1, sc * 0.04); x.beginPath(); for(var fl = 0; fl < 4; fl++){ var fy0 = deckY * (0.2 + fl * 0.2), ph2 = (now / 300 + fl) % 1; x.moveTo(X0(c - bayW / 2 + bayW * (0.15 + ph2 * 0.5)), Y0(fy0)); x.lineTo(X0(c - bayW / 2 + bayW * (0.35 + ph2 * 0.5)), Y0(fy0)); } x.stroke(); });
+        R(-hw - 0.1, 0.3, hw * 2 + 0.2, 0.3, '#8f8a7e');
+        /* 柱（塔） */
+        bays.forEach(function(c){ [c - bayW / 2 - pier / 2, c + bayW / 2 - pier / 2].forEach(function(pl0){ R(pl0, towerY, pier, towerY - deckY - dY, '#b0ab9f'); R(pl0, towerY, pier * 0.3, towerY - deckY - dY, 'rgba(255,255,255,.22)'); }); });
+        /* 通路と手すり */
+        R(-hw, deckY + dY, hw * 2, dY, '#a7a295'); R(-hw, deckY + dY, hw * 2, 0.12, 'rgba(255,255,255,.35)');
+        x.strokeStyle = '#5b6069'; x.lineWidth = Math.max(1, sc * 0.05); x.beginPath(); x.moveTo(X0(-hw), Y0(deckY + dY + 0.55)); x.lineTo(X0(hw), Y0(deckY + dY + 0.55));
+        for(var rl = -hw; rl <= hw + 0.01; rl += 0.7){ x.moveTo(X0(rl), Y0(deckY + dY)); x.lineTo(X0(rl), Y0(deckY + dY + 0.55)); } x.stroke();
         q.opts.forEach(function(o, k){
-          var on = k === q.sel, t = q.mode === 'ja' || q.mode === 'sp' ? o.en : o.ja, w2 = pw - 0.7, cxw = -half + 0.2 + k * pw + pw / 2, sway = Math.sin(now / 520 + k * 2.1) * 0.05, bobw = Math.sin(now / 430 + k) * 0.08;
-          x.save(); x.translate(X0(cxw), Y0(bobw)); x.rotate(sway); var Xs = function(v){ return v * sc; }, Ys = function(v){ return -v * sc; };
-          x.fillStyle = 'rgba(255,255,255,.45)'; x.beginPath(); x.ellipse(0, Ys(-0.05), Xs(w2 * 0.62), Xs(0.22), 0, 0, 7); x.fill();
-          x.fillStyle = '#8a5a32'; x.fillRect(Xs(-w2 * 0.5), Ys(0.35), Xs(w2), Xs(0.38));                                   /* いかだ */
-          x.fillStyle = 'rgba(0,0,0,.18)'; for(var lg = 1; lg < 4; lg++) x.fillRect(Xs(-w2 * 0.5 + w2 * lg / 4) - 1, Ys(0.35), 2, Xs(0.38));
-          x.fillStyle = '#6b4424'; x.fillRect(Xs(-0.08), Ys(2.9), Xs(0.16), Xs(2.6));                                     /* 柱 */
-          var bw = w2, bh = 1.75, by = 2.75;
-          x.fillStyle = on ? '#fff0b8' : '#d9b07a'; x.strokeStyle = on ? '#e8a316' : '#6b4424'; x.lineWidth = Math.max(1.5, sc * (on ? 0.12 : 0.07));
-          x.beginPath(); x.moveTo(Xs(-bw / 2) + 6, Ys(by)); x.lineTo(Xs(bw / 2) - 6, Ys(by)); x.quadraticCurveTo(Xs(bw / 2), Ys(by), Xs(bw / 2), Ys(by) + 6); x.lineTo(Xs(bw / 2), Ys(by - bh) - 6); x.quadraticCurveTo(Xs(bw / 2), Ys(by - bh), Xs(bw / 2) - 6, Ys(by - bh));
-          x.lineTo(Xs(-bw / 2) + 6, Ys(by - bh)); x.quadraticCurveTo(Xs(-bw / 2), Ys(by - bh), Xs(-bw / 2), Ys(by - bh) - 6); x.lineTo(Xs(-bw / 2), Ys(by) + 6); x.quadraticCurveTo(Xs(-bw / 2), Ys(by), Xs(-bw / 2) + 6, Ys(by)); x.fill(); x.stroke();
-          if(!on){ x.strokeStyle = 'rgba(107,68,36,.25)'; x.lineWidth = 1; for(var gl = 1; gl < 3; gl++){ x.beginPath(); x.moveTo(Xs(-bw / 2) + 4, Ys(by - bh * gl / 3)); x.lineTo(Xs(bw / 2) - 4, Ys(by - bh * gl / 3)); x.stroke(); } }
-          x.fillStyle = FL[(k + (nO === 2 ? 0 : 0)) % 3]; x.beginPath(); x.moveTo(0, Ys(by + 0.95)); x.lineTo(Xs(0.75), Ys(by + 0.68)); x.lineTo(0, Ys(by + 0.42)); x.fill(); x.fillStyle = '#6b4424'; x.fillRect(Xs(-0.04), Ys(by + 1.0), Xs(0.08), Xs(1.0));   /* 小旗 */
-          x.fillStyle = '#3a2414'; x.textAlign = 'center'; x.textBaseline = 'middle';
-          var fs = 0.66 * sc; x.font = '800 '+fs+'px Inter,"Zen Kaku Gothic New",sans-serif'; var tw = x.measureText(t).width; if(tw > bw * sc * 0.88){ fs *= bw * sc * 0.88 / tw; x.font = '800 '+fs+'px Inter,"Zen Kaku Gothic New",sans-serif'; }
-          x.fillText(t, 0, Ys(by - bh / 2));
-          x.restore();
+          var on = k === q.sel, t = q.mode === 'ja' || q.mode === 'sp' ? o.en : o.ja, c = bays[k], l1 = c - bayW / 2 + pier / 2, w1 = bayW - pier;
+          var shut = TR.mode !== 'go' && TR.shut && TR.shut[k], key = s.zf + '_' + k, tg = shut ? -1 : on ? 1 : 0, g = TR.gate[key] == null ? 0 : TR.gate[key];
+          g += (tg - g) * Math.min(1, dt * (shut ? 14 : 8)); TR.gate[key] = g;
+          /* 巻き上げ機の小屋とランプ */
+          R(l1 - 0.25, towerY + 0.8, w1 + 0.5, 0.8, '#6f7a84'); R(l1 - 0.35, towerY + 0.9, w1 + 0.7, 0.14, '#4f5860');
+          x.fillStyle = shut ? '#ff4a3a' : on ? '#5dff9a' : '#ffd36a'; x.beginPath(); x.arc(X0(l1 + w1 - 0.2), Y0(towerY + 0.4), cs(0.17), 0, 7); x.fill();
+          x.fillStyle = 'rgba(255,255,255,.85)'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '900 '+(0.42 * sc)+'px Inter,sans-serif'; x.fillText(String(k + 1), X0(l1 + 0.2), Y0(towerY + 0.4));
+          /* 扉：ふだんは通路より上に引き上げ、選ぶともう少し上がる。閉まると水面まで下りる */
+          var dH = deckY, openB = deckY + dY + 0.9, dB = g >= 0 ? openB + g * 0.4 : openB * (1 + g);
+          x.strokeStyle = '#4b555e'; x.lineWidth = Math.max(1, sc * 0.05); x.beginPath(); [0.3, 0.7].forEach(function(r){ x.moveTo(X0(l1 + w1 * r), Y0(towerY)); x.lineTo(X0(l1 + w1 * r), Y0(dB + dH)); }); x.stroke();
+          R(l1 + 0.02, dB + dH, w1 - 0.04, dH, shut ? '#5a4a4a' : on ? '#3d7f9c' : '#4c6378'); for(var rb = 1; rb < 4; rb++) R(l1 + 0.02, dB + dH * rb / 4 + 0.04, w1 - 0.04, 0.08, 'rgba(0,0,0,.18)');
+          if(shut){ x.fillStyle = 'rgba(255,210,0,.85)'; for(var hz = 0; hz < 5; hz++){ x.beginPath(); var hx = l1 + 0.1 + hz * (w1 - 0.2) / 5; x.moveTo(X0(hx), Y0(dB + 0.35)); x.lineTo(X0(hx + 0.25), Y0(dB + 0.35)); x.lineTo(X0(hx + 0.45), Y0(dB + 0.05)); x.lineTo(X0(hx + 0.2), Y0(dB + 0.05)); x.fill(); } }
+          /* 行き先の札 */
+          var pl = l1 + 0.2, pwd = w1 - 0.4, pt = dB + dH - 0.35, ph3 = dH - 0.85;
+          x.fillStyle = on ? '#fff6c8' : '#f4f6f7'; x.strokeStyle = on ? '#e8a316' : '#2a3440'; x.lineWidth = Math.max(1.2, sc * (on ? 0.1 : 0.05));
+          x.beginPath(); x.rect(X0(pl), Y0(pt), cs(pwd), cs(ph3)); x.fill(); x.stroke();
+          /* 長い行き先は2行に分けて、字を小さくしすぎない */
+          x.fillStyle = '#1d2630'; var FNT = function(f){ x.font = '800 '+f+'px Inter,"Zen Kaku Gothic New",sans-serif'; }, fs = 0.64 * sc, mw = pwd * sc * 0.9; FNT(fs);
+          var lines = [t]; if(x.measureText(t).width > mw && (t.indexOf(' ') > 0 || t.length >= 7)){ var sp3 = t.indexOf(' ') > 0 ? (function(){ var best = -1; for(var ci = 0; ci < t.length; ci++) if(t[ci] === ' ' && (best < 0 || Math.abs(ci - t.length / 2) < Math.abs(best - t.length / 2))) best = ci; return best; })() : -1;
+            lines = sp3 > 0 ? [t.slice(0, sp3), t.slice(sp3 + 1)] : [t.slice(0, Math.ceil(t.length / 2)), t.slice(Math.ceil(t.length / 2))]; fs = 0.56 * sc; FNT(fs); }
+          var lw = Math.max.apply(null, lines.map(function(ln){ return x.measureText(ln).width; })); if(lw > mw){ fs *= mw / lw; FNT(fs); }
+          lines.forEach(function(ln, li){ x.fillText(ln, X0(pl + pwd / 2), Y0(pt - ph3 / 2) + (li - (lines.length - 1) / 2) * fs * 1.12); });
         });
         x.globalAlpha = 1;
       } else {
@@ -3122,6 +3145,7 @@ function trDraw(now, dt){
   x.restore();
   /* 手前：自分が乗っているトロッコのへり */
   var hitT = tc > 1.35 ? tc - 1.35 : 0;
+  if(tcA){ hitT = 0; bob = -Math.sin(tcA * 26) * 14 * Math.exp(-tcA * 3); }
   x.save(); var fy = H * 0.86 + bob * 0.6 + (tc && tc < 1.35 ? -Math.sin(tc * 30) * 4 - tip * 30 : 0) + (hitT ? Math.min(H * 0.5, hitT * hitT * H * 0.6) : 0);
   x.translate(W / 2, fy); x.rotate(-roll * 0.6 + (tc && tc < 1.35 ? Math.sin(tc * 23) * 0.05 : 0) + (hitT ? dir * hitT * 0.6 : 0));
   var fw = W * 0.62;
@@ -3146,6 +3170,7 @@ function trDraw(now, dt){
     TR.parts = TR.parts.filter(function(p){ p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; if(p.age > p.life) return false; x.globalAlpha = 1 - p.age / p.life; x.fillStyle = p.c; x.fillRect(cx + p.x, cy + p.y, 7, 5); return true; }); x.globalAlpha = 1; }
   if(TR.flash){ x.fillStyle = 'rgba(255,255,255,'+TR.flash+')'; x.fillRect(0, 0, W, H); TR.flash = Math.max(0, TR.flash - dt * 4); }
   if(hitT > 0.3){ x.fillStyle = 'rgba(10,8,8,'+Math.min(0.8, (hitT - 0.3) * 0.6)+')'; x.fillRect(0, 0, W, H); }
+  if(tcA > 0.7){ x.fillStyle = 'rgba(8,14,22,'+Math.min(0.75, (tcA - 0.7) * 0.6)+')'; x.fillRect(0, 0, W, H); }
 }
 function trStop(){ if(TR){ cancelAnimationFrame(TR.raf); TR.run = false; } TR = null; try{ speechSynthesis.cancel(); }catch(e){} wakeOff(); TB.duck = false; tbStop(); }
 function trEnd(){
