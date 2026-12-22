@@ -1,6 +1,6 @@
 /* eigo：オフラインでも遊べるように。PRE は最初にまとめて保存し、ほかは開いたときに保存する */
-var N = 'eigo', V = N + '-neuro-cassis-20261222';
-var PRE = ["./", "portraits.webp", "course.js", "data.js", "data2.js", "data3.js", "data4.js", "data5.js", "data6.js", "data7.js", "drama.js", "drama2.js", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/icon.svg", "index.html", "manifest.webmanifest", "ward.js", "yomi.js", "/common/koubou.js", "/common/ksync.js"];
+var N = 'eigo', V = N + '-neuro-cassis-icons-v2';
+var PRE = ["./", "portraits.webp", "course.js", "data.js", "data2.js", "data3.js", "data4.js", "data5.js", "data6.js", "data7.js", "drama.js", "drama2.js", "icons/cassis-v2-apple-touch-icon.png", "icons/cassis-v2-favicon-32.png", "icons/cassis-v2-icon-192.png", "icons/cassis-v2-icon-512.png", "icons/cassis-v2-icon-maskable-512.png", "icons/cassis-v2-icon.svg", "index.html", "manifest.webmanifest", "manifest.webmanifest?v=cassis2", "ward.js", "yomi.js", "/common/koubou.js", "/common/ksync.js"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
     return Promise.all(PRE.map(function (u) { return c.add(new Request(u, { cache: 'reload' })).catch(function () {}); }));
@@ -27,6 +27,16 @@ self.addEventListener('fetch', function (e) {
   if (u.origin !== location.origin) return;
   if (/\.(m4a|mp3|ogg|wav|mp4)$/i.test(u.pathname)) return;
   
+  // ホーム画面への追加時に旧アイコンの情報を返さない
+  if (u.pathname === '/eigo/manifest.webmanifest') {
+    e.respondWith(fetch(req, {cache: 'no-cache'}).then(function (r) {
+      if (!r.ok) throw new Error('manifest ' + r.status);
+      return put(V, req, r);
+    }).catch(function () {
+      return caches.open(V).then(function (c) { return c.match(req, {ignoreSearch: true}); });
+    }));
+    return;
+  }
   /* 画面：通信できれば最新、だめなら保存分 */
   if (req.mode === 'navigate') {
     var key = u.pathname;
