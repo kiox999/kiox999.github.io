@@ -2830,7 +2830,34 @@ function trShowQ(){
 }
 function trPick(i){
   if(!TR || TR.mode !== 'go') return; var q = TR.seg.q; if(TR.cz >= TR.seg.zf) return;
-  q.sel = i; tone([[320,0,.05,'square',.07],[180,.04,.06,'square',.06],[900,.08,.03,'square',.04]]); try{ navigator.vibrate && navigator.vibrate(15); }catch(e){}
+  q.sel = i; if(TR.alt) bsfx('sel'); else tone([[320,0,.05,'square',.07],[180,.04,.06,'square',.06],[900,.08,.03,'square',.04]]); try{ navigator.vibrate && navigator.vibrate(15); }catch(e){}
+}
+/* つづりボートの効果音：水滴・ガラスの鐘・水しぶき。うすい残響をかけて透明感を出す */
+var BSX = null;
+function bsfx(kind){
+  if(!S.snd) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume();
+    if(!BSX){ var dl = AC.createDelay(1), fb = AC.createGain(), lp = AC.createBiquadFilter(), wet = AC.createGain();
+      dl.delayTime.value = 0.19; fb.gain.value = 0.38; lp.type = 'lowpass'; lp.frequency.value = 3200; wet.gain.value = 0.32;
+      dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(AC.destination); BSX = {inp:dl, nz:null}; }
+    var t = AC.currentTime;
+    function out(node){ node.connect(AC.destination); node.connect(BSX.inp); }
+    function sine(f0, f1, st, dur, vol, sweep){ var o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f0, t + st); if(f1) o.frequency.exponentialRampToValueAtTime(f1, t + st + (sweep || dur * 0.5));
+      g.gain.setValueAtTime(0.0001, t + st); g.gain.exponentialRampToValueAtTime(vol, t + st + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + st + dur); o.connect(g); out(g); o.start(t + st); o.stop(t + st + dur + 0.05); }
+    function noise(st, dur, vol, type, f0, f1){ if(!BSX.nz){ var b = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate), d = b.getChannelData(0); for(var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; BSX.nz = b; }
+      var src = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = BSX.nz; fl.type = type; fl.frequency.setValueAtTime(f0, t + st); if(f1) fl.frequency.exponentialRampToValueAtTime(f1, t + st + dur); fl.Q.value = 0.8;
+      g.gain.setValueAtTime(0.0001, t + st); g.gain.exponentialRampToValueAtTime(vol, t + st + Math.min(0.05, dur * 0.2)); g.gain.exponentialRampToValueAtTime(0.0001, t + st + dur);
+      src.connect(fl); fl.connect(g); out(g); src.start(t + st, Math.random()); src.stop(t + st + dur + 0.05); }
+    if(kind === 'sel'){ sine(520, 1500, 0, 0.16, 0.13, 0.07); sine(2640, 0, 0.03, 0.12, 0.03); }
+    else if(kind === 'ok'){ [1318.5, 1975.5, 2637].forEach(function(f, i){ sine(f, 0, i * 0.06, 0.9, 0.06); }); }
+    else if(kind === 'rank'){ [1318.5, 1661, 1975.5, 2637, 3322].forEach(function(f, i){ sine(f, 0, i * 0.07, 1.1, 0.06); }); }
+    else if(kind === 'cd1'){ sine(2093, 0, 0, 0.7, 0.07); sine(4186, 0, 0, 0.25, 0.015); }
+    else if(kind === 'cd'){ sine(1568, 0, 0, 0.6, 0.06); sine(3136, 0, 0, 0.2, 0.012); }
+    else if(kind === 'lap'){ noise(0, 0.32, 0.035, 'lowpass', 700, 300); }
+    else if(kind === 'fall'){ noise(0, 1.4, 0.09, 'bandpass', 500, 2200); sine(900, 300, 0.1, 1.2, 0.04, 1.1); }
+    else if(kind === 'splash'){ noise(0, 1.1, 0.22, 'lowpass', 3000, 250); sine(140, 50, 0, 0.5, 0.18); [0.15, 0.3, 0.42].forEach(function(st){ sine(800 + Math.random() * 900, 2000, st, 0.12, 0.04, 0.05); }); }
+  }catch(e){}
 }
 function trSS(t){ t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
 /* 今いる線路の横位置。分かれ道を過ぎたら、選んだ方へなめらかに */
@@ -2860,10 +2887,10 @@ function trFrame(now){
   var s = TR.seg, q = s.q;
   if(TR.mode === 'go'){
     TR.cz += TR.v * dt;
-    TR.clack -= TR.v * dt; if(TR.clack <= 0 && TR.alt){ TR.clack += 6; } else if(TR.clack <= 0){ TR.clack += 6; var cg = q.mode === 'ear' ? 0.4 : 1; tone([[110,0,.03,'triangle',.05 * cg],[95,.06,.03,'triangle',.04 * cg]]); }
+    TR.clack -= TR.v * dt; if(TR.clack <= 0 && TR.alt){ TR.clack += 9; bsfx('lap'); } else if(TR.clack <= 0){ TR.clack += 6; var cg = q.mode === 'ear' ? 0.4 : 1; tone([[110,0,.03,'triangle',.05 * cg],[95,.06,.03,'triangle',.04 * cg]]); }
     if(TR.cz >= s.zf && !s.locked){ s.locked = true;
       if(q.sel !== q.ans){ TR.mode = 'doom'; TR.endZ = s.zf + (q.sel < 0 ? 3 : TR_S + 4); TR.wrong = q.sel; speechSynthesis.cancel(); }
-      else { trLog(true); TR.n++; SND.ok(); $('trN').textContent = TR.n+' '+trU(); TR.ok = 1; var ni = trThIdx(TR.n); if(ni !== TR.th){ TR.thFrom = TR.th; TR.th = ni; TR.thT = now; trBan(TR_CLS[TR_CLS.length - 1 - ni][1]+'ランク　'+trThs()[ni].name+'へ', '#ffe27a'); SND.combo(); tone([[660,0,.1,'sine',.1],[880,.1,.1,'sine',.1],[1320,.2,.25,'sine',.1]]); } else if(TR.n % 10 === 0){ trBan(TR.n+' '+trU()+' 通過！', '#ffe27a'); SND.combo(); } } }
+      else { trLog(true); TR.n++; if(TR.alt) bsfx('ok'); else SND.ok(); $('trN').textContent = TR.n+' '+trU(); TR.ok = 1; var ni = trThIdx(TR.n); if(ni !== TR.th){ TR.thFrom = TR.th; TR.th = ni; TR.thT = now; trBan(TR_CLS[TR_CLS.length - 1 - ni][1]+'ランク　'+trThs()[ni].name+'へ', '#ffe27a'); if(TR.alt) bsfx('rank'); else { SND.combo(); tone([[660,0,.1,'sine',.1],[880,.1,.1,'sine',.1],[1320,.2,.25,'sine',.1]]); } } else if(TR.n % 10 === 0){ trBan(TR.n+' '+trU()+' 通過！', '#ffe27a'); if(TR.alt) bsfx('rank'); else SND.combo(); } } }
     if(TR.mode === 'go' && TR.cz >= s.zf + TR_S){
       TR.hist.push({bx:s.bx, off:q.offs[q.sel], zf:s.zf}); if(TR.hist.length > 2) TR.hist.shift();
       TR.v = Math.min(27, TR_V0 * Math.pow(1.045, TR.n));
@@ -2877,12 +2904,12 @@ function trFrame(now){
     var stopZ = TR.endZ - 0.6;
     TR.cz = Math.min(stopZ, TR.cz + TR.v * dt);
     if(TR.cz >= stopZ){ TR.mode = 'crash'; TR.tCrash = now; TR.hit = false; TR.shake = 6;
-      tone([[2400,0,.25,'sawtooth',.03]]);
-      for(var i = 0; i < 26; i++) tone([[900 - i * 26, 0.15 + i * 0.04, 0.05, 'sine', 0.07]]); }
+      if(TR.alt) bsfx('fall'); else { tone([[2400,0,.25,'sawtooth',.03]]);
+      for(var i = 0; i < 26; i++) tone([[900 - i * 26, 0.15 + i * 0.04, 0.05, 'sine', 0.07]]); } }
   } else if(TR.mode === 'crash'){
     var tcr = (now - TR.tCrash) / 1000;
-    if(tcr > 1.35 && !TR.hit){ TR.hit = true; TR.shake = 24; TR.flash = 1; SND.ng(); tone([[70,0,.6,'sawtooth',.16],[45,.05,.8,'square',.1],[120,0,.15,'triangle',.12]]);
-      for(var i2 = 0; i2 < 40; i2++){ var a2 = Math.random() * Math.PI; TR.parts.push({x:(Math.random() - 0.5) * 120, y:0, vx:Math.cos(a2) * (120 + Math.random() * 300), vy:-Math.sin(a2) * (150 + Math.random() * 350), age:0, life:0.8 + Math.random() * 0.7, c:Math.random() < 0.5 ? '#8a5a2b' : '#b9a58a'}); }
+    if(tcr > 1.35 && !TR.hit){ TR.hit = true; TR.shake = 24; TR.flash = 1; if(TR.alt) bsfx('splash'); else { SND.ng(); tone([[70,0,.6,'sawtooth',.16],[45,.05,.8,'square',.1],[120,0,.15,'triangle',.12]]); }
+      for(var i2 = 0; i2 < 40; i2++){ var a2 = Math.random() * Math.PI; TR.parts.push({x:(Math.random() - 0.5) * 120, y:0, vx:Math.cos(a2) * (120 + Math.random() * 300), vy:-Math.sin(a2) * (150 + Math.random() * 350), age:0, life:0.8 + Math.random() * 0.7, c:TR.alt ? (Math.random() < 0.5 ? 'rgba(255,255,255,.9)' : 'rgba(170,215,240,.9)') : Math.random() < 0.5 ? '#8a5a2b' : '#b9a58a'}); }
       trReveal(); }
   }
   TR.camZ = TR.cz - 1.2; TR.camX = trX(TR.cz + 1.5);   /* 自分がトロッコに乗っている目線 */
@@ -2899,7 +2926,7 @@ function trCd(){
   $('trCdI').style.width = (fr * 100)+'%';
   var nb = $('trCdN'); if(nb.textContent != n){ nb.textContent = n; el.classList.toggle('low', n <= 2); el.classList.remove('beat'); void el.offsetWidth; el.classList.add('beat');
     /* 秒読みの音（選んだときの「カチッ」とは別の、やわらかい鐘の音）。残り3秒から */
-    if(n <= 3 && n > 0){ var f = n === 1 ? 1568 : 1175; tone([[f,0,.18,'sine',.09],[f * 2,0,.08,'sine',.025]]); } }
+    if(n <= 3 && n > 0 && TR.alt) bsfx(n === 1 ? 'cd1' : 'cd'); else if(n <= 3 && n > 0){ var f = n === 1 ? 1568 : 1175; tone([[f,0,.18,'sine',.09],[f * 2,0,.08,'sine',.025]]); } }
 }
 function trBan(t, col){ var b = $('trB'); if(!b) return; b.textContent = t; b.style.color = col || '#fff'; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
 /* 下に、通った分かれ道の単語と意味を出していく */
