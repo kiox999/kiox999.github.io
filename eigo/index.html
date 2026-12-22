@@ -2818,7 +2818,7 @@ function trStart(){
   TR.seg = {bx:0, z0:-60, zf:TR_L * 0.75, cz0:0, q:trQuiz(0)}; TR.nq = trQuiz(1); TR.trees = []; TR.tz = -18;
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-trx="1" aria-label="やめる">×</button><span class="trn" id="trN">0 '+trU()+'</span><span style="flex:1"></span><span class="trsp" id="trV"></span></div>'
     + '<div class="tr"><div class="trq"><small id="trL"></small><b id="trQ"></b><button class="trear" type="button" data-trsay="1" id="trEar" hidden>'+I.spk+'</button></div>'
-    + '<div class="trsky"><canvas id="trCv"></canvas><div class="trcnt" id="trCd"><i id="trCdI"></i><span>分かれ道まで</span><b id="trCdN"></b></div><div class="trban" id="trB"></div></div>'
+    + '<div class="trsky"><canvas id="trCv"></canvas><div class="trcnt" id="trCd"><i id="trCdI"></i><span>'+(TR.alt ? '水門まで' : '分かれ道まで')+'</span><b id="trCdN"></b></div><div class="trban" id="trB"></div></div>'
     + '<div class="trinfo" id="trInfo"><p class="tip">'+(TR.alt ? '看板をタップして、正しい水路へ' : '標識をタップして、正しい線路へ')+'</p></div></div>';
   wakeOn(); tbStart(); if(!TR.alt) warmEn(); trShowQ(); TR.run = true;
   TR.raf = requestAnimationFrame(trFrame);
