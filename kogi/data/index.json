@@ -2,6 +2,16 @@
  "items": [
   {
    "date": "2026-12-23",
+   "dept": "other",
+   "deptName": "皮膚科",
+   "title": "薬疹とSJS・TEN：粘膜と水疱を見たら、まず「止める薬」を決める",
+   "summary": "重症薬疹のサイン、SJS・TENの10%の境目とSCORTEN、原因薬の絞り込み方、日本の治療、DIHSとの違い、HLAとラモトリギンの用量まで。",
+   "mins": 9,
+   "url": "l/2026-12-23-other.html",
+   "pdf": "pdf/2026-12-23-other.pdf"
+  },
+  {
+   "date": "2026-12-23",
    "dept": "geka",
    "deptName": "外科",
    "title": "胸部外傷と胸腔ドレーン：緊張性気胸は画像を待たず、血胸は量より循環で開胸を決める",
