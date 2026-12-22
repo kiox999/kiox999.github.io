@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-22",
+ "slides": [
+  {
+   "label": "症例",
+   "cls": "tight",
+   "html": "<p class=\"set\">12月の火曜、夕方6時半。地域の中核病院の救急外来で、救急科指導医のあなたと2年目の研修医の2人で当直中。神経内科はオンコール（20分で来院）、血栓溶解療法はここでできる。血栓回収は30分の脳卒中センターへ転院。MRI は24時間撮れる。</p><h3>患者・主訴</h3><p>60歳代の男性。「目がぐるぐる回って、吐き気がする」</p><h3>現病歴</h3><ul><li>16時ごろ、テレビを見ていて急に「部屋がぐるぐる回り出した」。15時50分までは妻と普通に会話</li><li>目を閉じても回り続ける。3回嘔吐。じっとしていると少しまし、頭を動かすと悪化</li><li>2時間たっても治まらず、「まっすぐ歩けない」。18時30分救急車で搬入（ストレッチャーのまま）</li><li>頭痛なし。首は「少し肩がこっている程度」。難聴・耳鳴り・複視・構音障害・嚥下障害・しびれ・脱力なし</li></ul>"
+  },
+  {
+   "label": "症例",
+   "html": "<div class=\"two\"><div><h3>既往歴</h3><p>高血圧・2型糖尿病（10年ほど前から）、脂質異常症</p><h3>内服薬</h3><p>アムロジピン、メトホルミン、アトルバスタチン（抗血栓薬なし）</p><h3>アレルギー・生活</h3><p>アレルギーなし。喫煙 20本/日×40年、ビール 350 mL 毎晩。事務職、妻と2人暮らし、ADL 自立</p></div><div><h3>バイタルサイン</h3><div class=\"vit\"><div><small>気道</small><b>開通<small>会話できる</small></b></div><div><small>呼吸数</small><b>18/分</b></div><div><small>SpO2</small><b>97%（室内気）</b></div><div><small>血圧</small><b>178/96 mmHg<small>左右差なし</small></b></div><div><small>脈拍</small><b>78/分・整</b></div><div><small>意識</small><b>GCS 15<small>E4 V5 M6</small></b></div><div><small>瞳孔</small><b>3 mm 同大・対光反射あり</b></div><div><small>体温</small><b>36.4℃</b></div></div></div></div>"
+  },
+  {
+   "label": "症例",
+   "cls": "big",
+   "html": "<h3>身体所見</h3><ul><li>全身：顔色不良、冷汗。目を閉じて横になり、頭を動かすのを嫌がる</li><li>頭頸部：外傷なし、項部硬直なし、鼓膜正常。胸部・腹部・四肢：異常なし</li><li>神経：話し方明瞭、顔面の左右差なし、眼瞼下垂なし。筋力・触覚に左右差なし</li><li>臥位の指鼻試験・膝踵試験で測定障害なし</li><li>正面視で細かい水平性の眼振（詳しい観察はまだ）。<b>立位・歩行はまだ見ていない</b></li></ul><p class=\"note\">検査結果はまだ出ていない。</p>"
+  },
+  {
+   "label": "設問 1",
+   "cls": "qslide",
+   "html": "<p class=\"say\">研修医「頭を動かすと悪化するので BPPV だと思います。Dix-Hallpike 試験をして、陽性なら Epley 法で治しましょうか」</p><div class=\"q\"><span class=\"qn\">設問 1 / 4</span><p class=\"qt\">このめまいは、時間経過ときっかけから見てどの型ですか。危険なものから鑑別を挙げ、次に何を診察しますか。</p></div><p class=\"think\">考えてから次へ</p>"
+  },
+  {
+   "label": "設問 1　考え方",
+   "html": "<div class=\"two\"><div><h3>型を決める</h3><ul><li>急に始まり2時間以上<b>ずっと続く</b>＋眼振・嘔吐・頭を動かすと悪化・歩けない＝<b>急性前庭症候群（AVS）</b></li><li>「頭を動かすと悪化」は<b>きっかけではなく悪化要因</b>。AVS は原因を問わずそうなる</li><li>BPPV は頭位変換で起きて<b>1分以内に治まる</b>反復性。Dix-Hallpike は AVS には使わない</li></ul></div><div><h3>鑑別（危険な順）</h3><ul><li><b>後方循環の脳梗塞</b>：危険因子がそろう。麻痺がなくても否定できない</li><li><b>小脳出血</b>：CT で除外</li><li><b>椎骨動脈解離</b>：首・後頭部痛をもう一度聞く</li><li><b>前庭神経炎</b>：最多だが、ほかを否定してから</li><li>迷路炎・AICA 梗塞（難聴）、低血糖・薬剤・Wernicke</li></ul></div></div>"
+  },
+  {
+   "label": "設問 1　次にする診察",
+   "cls": "big",
+   "html": "<ol class=\"num\"><li><b>HINTS</b>：頭部インパルス試験、眼振の向き（左右注視で変わるか）、斜偏倚（交互遮閉試験）。あわせて聞こえ（指こすり）</li><li><b>座らせる・立たせる・歩かせる</b>：ストレッチャーの上では体幹失調はわからない</li><li>脳神経：Horner 徴候、顔面・体幹の温痛覚、嚥下、嗄声</li><li>簡易血糖、12誘導心電図、モニター、静脈路と採血</li><li><b>最終健常時刻を記録</b>（15時50分）。血栓溶解療法の時間の枠が動きを決める</li></ol>"
+  },
+  {
+   "label": "そのあと",
+   "cls": "tight",
+   "html": "<p><b>18時50分　あなたが一緒に診察</b></p><ul><li><b>頭部インパルス試験</b>：左右とも、目は標的を見たまま。キャッチアップサッカードなし</li><li><b>眼振</b>：正面視でごく弱い水平性。右注視で右向き、左注視で左向き</li><li><b>交互遮閉試験</b>：上下のずれ直しなし。<b>聞こえ</b>：左右差なし</li><li><b>座位・立位</b>：支えなしで座れるが、足を開いて立つとすぐ右へ倒れかけ、<b>支えなしでは立てない</b></li><li>Horner 徴候・温痛覚の左右差なし。簡易血糖 148 mg/dL。心電図：洞調律 76/分、ST-T 変化なし</li></ul><p class=\"say\">妻「3週間くらい前にも、お風呂上がりに10分くらい目が回って座りこんだことがありました」</p>"
+  },
+  {
+   "label": "設問 2",
+   "cls": "qslide",
+   "html": "<div class=\"q\"><span class=\"qn\">設問 2 / 4</span><p class=\"qt\">この診察所見を、末梢性（内耳・前庭神経）と中枢性（脳）のどちらと考えますか。所見ごとに根拠を説明してください。</p></div><p class=\"think\">考えてから次へ</p>"
+  },
+  {
+   "label": "設問 2　考え方",
+   "html": "<table><thead><tr><th>所見</th><th>この患者</th><th>読み方</th></tr></thead><tbody><tr><th>頭部インパルス試験</th><td>左右とも正常</td><td>AVS で<b>正常は危険</b>。前庭神経炎なら障害側でキャッチアップサッカード</td></tr><tr><th>眼振</th><td>注視方向で向きが変わる</td><td>中枢性。前庭神経炎は一方向</td></tr><tr><th>斜偏倚</th><td>なし</td><td>あれば中枢性。なくても否定できない</td></tr><tr><th>聞こえ</th><td>左右差なし</td><td>新しい難聴は AICA 梗塞のこともある</td></tr><tr><th>体幹失調</th><td>支えなしで立てない</td><td>立てないほどの失調は脳卒中を強く疑う</td></tr></tbody></table><p class=\"note\">HINTS は1つでも中枢性の所見があれば中枢性（INFARCT：Impulse Normal, Fast-phase Alternating, Refixation on Cover Test）。この患者は2項目＋立てない → <b>脳梗塞として動く</b></p>"
+  },
+  {
+   "label": "設問 2　あわせて考えること",
+   "cls": "big",
+   "html": "<ul><li>HINTS は<b>持続するめまいで、いま眼振がある患者</b>だけに使う。眼振のない人の頭部インパルス試験は正常なので「中枢性」と誤読する</li><li>慣れないうちは精度が落ちる。迷ったら<b>歩けるか</b>と危険因子で、中枢性として扱う</li><li>3週間前の「10分のめまい」は <b>TIA だった可能性</b></li><li>最終健常時刻から3時間。<b>神経内科への連絡と画像の手配を同時に始める</b></li></ul>"
+  },
+  {
+   "label": "そのあと",
+   "cls": "big",
+   "html": "<p><b>19時10分</b></p><ul><li><b>頭部 CT（単純）</b>：出血なし。小脳・脳幹に明らかな低吸収域なし。第四脳室の変形なし</li><li>採血：血算・電解質・腎機能・肝機能・凝固に異常なし。HbA1c 7.4%</li><li>メトクロプラミドの点滴で吐き気は少し軽快。血圧 172/94 mmHg</li></ul><p class=\"say\">研修医「CT はきれいでした。前庭神経炎として、めまい止めを処方して帰宅、明日の耳鼻科外来ではどうでしょうか」</p>"
+  },
+  {
+   "label": "設問 3",
+   "cls": "qslide",
+   "html": "<div class=\"q\"><span class=\"qn\">設問 3 / 4</span><p class=\"qt\">この時点の方針として、最も適切なものを1つ選んでください。</p><ol class=\"ch\"><li class=\"\"><span>A</span>CT で出血も梗塞もないので、研修医の案どおり帰宅とし、翌日の耳鼻咽喉科外来を予約する</li><li class=\"\"><span>B</span>前庭神経炎として耳鼻咽喉科に入院を依頼し、ステロイドを開始する</li><li class=\"\"><span>C</span>神経内科オンコールに最終健常時刻と所見を伝えて来院を依頼し、並行して頭部 MRI（拡散強調像・MRA）をすぐに撮る</li><li class=\"\"><span>D</span>梗塞が CT に出てくるのを待つため、6時間後に頭部 CT を撮り直す</li><li class=\"\"><span>E</span>念のため Dix-Hallpike 試験を行い、陽性なら Epley 法をしてから帰宅を判断する</li></ol></div>"
+  },
+  {
+   "label": "設問 3　正解は C",
+   "cls": "ans",
+   "html": "<ol class=\"ch\"><li class=\"\"><span>A</span>CT で出血も梗塞もないので、研修医の案どおり帰宅とし、翌日の耳鼻咽喉科外来を予約する</li><li class=\"\"><span>B</span>前庭神経炎として耳鼻咽喉科に入院を依頼し、ステロイドを開始する</li><li class=\"ok\"><span>C</span>神経内科オンコールに最終健常時刻と所見を伝えて来院を依頼し、並行して頭部 MRI（拡散強調像・MRA）をすぐに撮る</li><li class=\"\"><span>D</span>梗塞が CT に出てくるのを待つため、6時間後に頭部 CT を撮り直す</li><li class=\"\"><span>E</span>念のため Dix-Hallpike 試験を行い、陽性なら Epley 法をしてから帰宅を判断する</li></ol><ul><li><b>A</b>：CT は出血を見る検査。急性脳卒中への感度は CT 26%・MRI 83%。発症3時間以内の90人で急性脳梗塞を検出できたのは CT 7%・MRI 46%（Chalela ら）</li><li><b>B</b>：前庭神経炎の所見（インパルス試験の異常・一方向の眼振・立てる）がない。<b>D</b>：待つあいだに時間の枠が過ぎる。<b>E</b>：AVS に Dix-Hallpike は使わない</li><li>MRI も万能ではない：48時間以内の拡散強調像は1割強を見逃す。中枢性なら MRI 正常でも帰さない</li></ul>"
+  },
+  {
+   "label": "そのあと",
+   "cls": "big",
+   "html": "<p><b>19時35分（最終健常時刻から3時間45分）</b></p><ul><li><b>MRI</b>：拡散強調像で右小脳半球の下面に約 15 mm の高信号（後下小脳動脈〔PICA〕内側枝の領域）。FLAIR で明らかな高信号なし。出血なし</li><li><b>MRA</b>：右 PICA の描出不良。両側椎骨動脈・脳底動脈は開存</li><li>NIHSS 0 点。血圧 170/92 mmHg</li></ul><p class=\"say\">研修医「NIHSS 0 点なら軽症ですよね。明日の朝に神経内科へ。吐き気が落ち着いたので、アスピリンを水で飲んでもらおうと思います」</p>"
+  },
+  {
+   "label": "設問 4",
+   "cls": "qslide",
+   "html": "<div class=\"q\"><span class=\"qn\">設問 4 / 4</span><p class=\"qt\">この時点ですることとして、適切なものを2つ選んでください。</p><ol class=\"ch\"><li class=\"\"><span>A</span>発症4.5時間以内なので、すぐ神経内科に MRI の結果を伝え、血栓溶解療法の適応を判断してもらう</li><li class=\"\"><span>B</span>NIHSS 0 点で軽症なので、今夜は救急外来で点滴を続け、明朝の神経内科外来に回す</li><li class=\"\"><span>C</span>吐き気が落ち着いたので、アスピリンをいますぐ水で内服させる</li><li class=\"\"><span>D</span>小脳の梗塞は数日のうちに腫れて悪化することがあるので、意識・瞳孔・呼吸を頻回に観察できる病棟（脳卒中ケアユニットなど）に入院とする</li><li class=\"\"><span>E</span>めまいを抑えるためにジアゼパムを静注し、眠らせて朝まで経過をみる</li></ol></div>"
+  },
+  {
+   "label": "設問 4　正解は A・D",
+   "cls": "ans",
+   "html": "<ol class=\"ch\"><li class=\"ok\"><span>A</span>発症4.5時間以内なので、すぐ神経内科に MRI の結果を伝え、血栓溶解療法の適応を判断してもらう</li><li class=\"\"><span>B</span>NIHSS 0 点で軽症なので、今夜は救急外来で点滴を続け、明朝の神経内科外来に回す</li><li class=\"\"><span>C</span>吐き気が落ち着いたので、アスピリンをいますぐ水で内服させる</li><li class=\"ok\"><span>D</span>小脳の梗塞は数日のうちに腫れて悪化することがあるので、意識・瞳孔・呼吸を頻回に観察できる病棟（脳卒中ケアユニットなど）に入院とする</li><li class=\"\"><span>E</span>めまいを抑えるためにジアゼパムを静注し、眠らせて朝まで経過をみる</li></ol><ul><li><b>A</b>：日本のアルテプラーゼ静注は発症4.5時間以内（0.6 mg/kg、10%急速静注・残り1時間）。降圧しても 185/110 mmHg 以上なら投与しない。時間・血圧・画像・「立てない」をすぐ渡す</li><li><b>B</b>：NIHSS は体幹失調・歩行障害・めまいを点にしない。<b>C</b>：嚥下評価の前に口から入れない。血栓溶解の判断前に抗血小板薬を飲ませない</li><li><b>D</b>：腫れて脳幹圧迫・水頭症になりうる。<b>E</b>：鎮静で意識の変化が見えなくなる</li></ul>"
+  },
+  {
+   "label": "解説　1. 時間経過ときっかけで分ける",
+   "html": "<div class=\"two\"><div><ul><li>「回転性か浮動性か」は当てにならない。患者の言葉はあいまいで、聞き方で変わる</li><li><b>時間経過（timing）ときっかけ（triggers）</b>で3つに分け、型ごとの診察をする（TiTrATE）</li><li>GRACE-3（SAEM 2023）もこの分け方で推奨をまとめた</li><li>今回のつまずき：「頭を動かすと悪化」を「頭位で誘発」と取り違えた。<b>じっとしていても続くか</b>を聞く</li></ul></div><div class=\"fig\"><svg style=\"max-height:480px\" viewBox=\"0 0 420 376\" role=\"img\" aria-label=\"めまいを時間経過ときっかけで3つの型に分け、それぞれに行う診察を示した図\"><g font-family=\"sans-serif\" fill=\"var(--ink, #1b1b1f)\"><text x=\"210\" y=\"26\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\">急なめまい：続き方ときっかけで分ける</text><rect x=\"2\" y=\"44\" width=\"416\" height=\"100\" rx=\"12\" fill=\"none\" stroke=\"#e0401c\" stroke-width=\"3\"/><text x=\"16\" y=\"88\" font-size=\"17\" font-weight=\"700\" fill=\"#e0401c\">持続する</text><text x=\"16\" y=\"112\" font-size=\"17\" font-weight=\"700\" fill=\"#e0401c\">（AVS）</text><line x1=\"132\" y1=\"58\" x2=\"132\" y2=\"130\" stroke=\"var(--line, #c9c9d1)\" stroke-width=\"1.5\"/><text x=\"146\" y=\"74\" font-size=\"16\">数日続く・いま眼振がある</text><text x=\"146\" y=\"98\" font-size=\"16\">前庭神経炎 か 脳梗塞</text><text x=\"146\" y=\"122\" font-size=\"16\" font-weight=\"700\">→ HINTS＋聞こえ・立位と歩行</text><rect x=\"2\" y=\"154\" width=\"416\" height=\"100\" rx=\"12\" fill=\"none\" stroke=\"var(--line, #c9c9d1)\" stroke-width=\"2\"/><text x=\"16\" y=\"198\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">頭位で</text><text x=\"16\" y=\"222\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">誘発・反復</text><line x1=\"132\" y1=\"168\" x2=\"132\" y2=\"240\" stroke=\"var(--line, #c9c9d1)\" stroke-width=\"1.5\"/><text x=\"146\" y=\"184\" font-size=\"16\">頭の位置で起き1分以内に治まる</text><text x=\"146\" y=\"208\" font-size=\"16\">BPPV が多い</text><text x=\"146\" y=\"232\" font-size=\"16\" font-weight=\"700\">→ Dix-Hallpike など・Epley 法</text><rect x=\"2\" y=\"264\" width=\"416\" height=\"100\" rx=\"12\" fill=\"none\" stroke=\"var(--line, #c9c9d1)\" stroke-width=\"2\"/><text x=\"16\" y=\"308\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">自然に起きて</text><text x=\"16\" y=\"332\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">反復</text><line x1=\"132\" y1=\"278\" x2=\"132\" y2=\"350\" stroke=\"var(--line, #c9c9d1)\" stroke-width=\"1.5\"/><text x=\"146\" y=\"294\" font-size=\"16\">数分〜数時間で治まる</text><text x=\"146\" y=\"318\" font-size=\"16\">前庭性片頭痛・TIA など</text><text x=\"146\" y=\"342\" font-size=\"16\" font-weight=\"700\">→ 脳虚血の症状・血管の画像</text></g></svg></div></div>"
+  },
+  {
+   "label": "解説　2. 急性前庭症候群の鑑別",
+   "html": "<table><thead><tr><th>鑑別</th><th>手がかり</th></tr></thead><tbody><tr><th>後方循環の脳梗塞</th><td>危険因子、先行する短いめまい、立てないほどの失調。麻痺がないことも多い</td></tr><tr><th>小脳出血</th><td>高血圧、頭痛、嘔吐、意識低下 → CT・脳外科へ早めに</td></tr><tr><th>椎骨動脈解離</th><td>首・後頭部痛、首をひねった → CTA・MRA</td></tr><tr><th>前庭神経炎</th><td>インパルス試験が片側で異常、一方向の眼振、斜偏倚なし、立てる</td></tr><tr><th>迷路炎・AICA 梗塞</th><td>新しい片側の難聴。危険因子があれば梗塞を考える</td></tr></tbody></table><p class=\"note\">めまいで受診した45歳以上の 3.2% が脳卒中・TIA、めまいだけなら 0.7%。imbalance の訴えは脳卒中・TIA と関連（Kerber ら）</p>"
+  },
+  {
+   "label": "解説　3. HINTS の読み方と落とし穴",
+   "html": "<div class=\"two\"><div><div class=\"stat\"><b>100%</b><span>感度（特異度 96%）</span></div><p class=\"cap\">危険因子のある AVS 101人。初回 MRI は 12% で偽陰性（Kattah ら 2009）</p><div class=\"stat\"><b>96.5%</b><span>感度（特異度 84.4%）</span></div><p class=\"cap\">190人の続報。ABCD2 ≥4 の感度は 61.1%（Newman-Toker ら 2013）</p></div><div><ul><li>頭部インパルス試験は<b>「正常」が危ない</b>（小脳梗塞では反射の経路が保たれる）</li><li><b>いま眼振がある持続性のめまい</b>だけに使う</li><li>研究は訓練を受けた専門医によるもの。GRACE-3 は訓練なしの日常診療では不正確と明記</li><li>AICA 梗塞はインパルス試験が異常になりうる → 難聴を加えた HINTS plus</li></ul></div></div>"
+  },
+  {
+   "label": "解説　4. 必ず立たせ、歩かせる",
+   "html": "<div class=\"two\"><div><table><tbody><tr><th>1度</th><td>ふらつくが一人で歩ける</td></tr><tr><th>2度</th><td>立てるが支えなしでは歩けない</td></tr><tr><th>3度</th><td>立っていられない → 脳卒中の患者だけ</td></tr></tbody></table><div class=\"stat\"><b>92.9%</b><span>2〜3度の失調の感度（特異度 61.1%）</span></div><p class=\"cap\">AVS 114人、PICA・AICA 領域の脳卒中に対して（Carmona ら）</p></div><div><ul><li>臥位の指鼻・膝踵試験が正常でも、小脳虫部・PICA 内側枝の梗塞は体幹失調だけのことがある</li><li><b>NIHSS 0 点でも脳卒中はある</b>：後方循環が多く、最多の所見は体幹失調（Martin-Schild ら）</li><li>GRACE-3：眼振のない患者は歩行のふらつきの程度で判断</li></ul></div></div>"
+  },
+  {
+   "label": "解説　5. 画像検査の限界",
+   "cls": "big",
+   "html": "<div class=\"two\"><div><div class=\"stat\"><b>26%</b><span>CT の急性脳卒中への感度（MRI 83%）</span></div><p class=\"cap\">救急で脳卒中が疑われた356人（Chalela ら）</p><div class=\"stat\"><b>53%</b><span>10 mm 以下の梗塞で初回 MRI が偽陰性</span></div><p class=\"cap\">発症6〜48時間。大きな梗塞では 7.8%（Saber Tehrani ら）</p></div><div><ul><li>GRACE-3：AVS で脳卒中を否定する目的で CT を使わない</li><li>MRI は HINTS が中枢性・はっきりしないときの<b>確認の検査</b></li><li><b>診察で中枢性なら、画像が正常でも脳卒中として扱う</b></li></ul></div></div>"
+  },
+  {
+   "label": "解説　6. 後方循環の脳梗塞とわかったら",
+   "html": "<div class=\"three\"><div class=\"card\"><h3>時間の枠</h3><p>アルテプラーゼ 0.6 mg/kg を発症4.5時間以内（10%急速静注、残り1時間）。降圧しても 185/110 mmHg 以上なら投与しない。適応は専門医が判断。脳底動脈閉塞なら血栓回収へ転院を急ぐ</p></div><div class=\"card\"><h3>入院後の悪化</h3><p>梗塞が腫れて脳幹圧迫・水頭症。意識低下、縮瞳、角膜反射の消失に注意。悪化すれば後頭下減圧開頭術（AHA/ASA）。観察できる病棟で、脳外科と共有</p></div><div class=\"card\"><h3>そのほか</h3><p>嚥下評価まで経口摂取しない。心電図モニターで心房細動を探す。椎骨動脈の解離・狭窄を評価</p></div></div><p class=\"note\">危険因子があり、立てない・歩けないめまいは帰さない。</p>"
+  },
+  {
+   "label": "症例の経過",
+   "cls": "big",
+   "html": "<div class=\"dx\"><small>診断</small><b>右後下小脳動脈（PICA）領域の小脳梗塞</b><span>持続するめまいで始まった後方循環の脳梗塞。NIHSS 0 点</span></div><ul><li>19時50分 神経内科医が「歩けないのは生活に響く障害」と判断。20時12分（最終健常から4時間22分）アルテプラーゼ開始</li><li>翌朝には安定して座れる。第3病日に軽い腫れがあったが水頭症なし、脳外科は経過観察</li><li>モニターで発作性心房細動 → 心原性脳塞栓症。出血がないことを確かめて抗凝固療法</li><li>第6病日に歩行器で歩行、第16病日に回復期リハビリ病院へ</li></ul>"
+  }
+ ]
+}
