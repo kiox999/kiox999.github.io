@@ -3830,7 +3830,8 @@ function rhPlan(at, lang, busy, fn, grid){
   clearTimeout(RH.timer);
   RH.timer = setTimeout(function(){
     if(!RH || !RH.playing || tok !== RH.tok) return;
-    if(busy()){ RH.after = function(){ rhWait(grid, fn, false, lang); }; return; }
+    /* 前の言葉が少しだけ長引いたときは、区切りを丸ごと飛ばさず、わずかに遅れて入る */
+    if(busy()){ RH.after = function(){ var now = AC.currentTime + LAT; if(now - at < 0.25) fn(now); else rhWait(grid, fn, false, lang); }; return; }
     fn(at);
   }, Math.max(0, w) * 1000);
 }
@@ -3855,7 +3856,11 @@ function rhItem(target){
   rhSay(t1, first, target, function(){ st.d1 = true; if(S.rh.shadow) rhDraw('gap'); if(RH.after){ var f = RH.after; RH.after = null; f(); } });
   var e1 = target + rhPred(t1, first) + GAP;
   if(S.rh.shadow){ var at2s = rhGridAfter(e1, BAR) + BAR; rhPlan(at2s, second, function(){ return !st.d1; }, two, BAR); }
-  else { var at2 = rhGridAfter(e1, BAR); rhPlan(at2, second, function(){ return !st.d1; }, two, BAR); }   /* 英語も日本語も小節の頭から（4拍＋4拍） */
+  else {
+    /* 英語も日本語も短ければ 2拍＋2拍、そうでなければ小節の頭から（4拍＋4拍） */
+    var half = rhPred(t1, first) + GAP <= BAR / 2 && rhPred(t2txt, second) + GAP <= BAR / 2, gr = half ? BAR / 2 : BAR;
+    var at2 = rhGridAfter(e1, gr); rhPlan(at2, second, function(){ return !st.d1; }, two, gr);
+  }
 }
 function rhythmView(){
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-rhx="1" aria-label="やめる">×</button><span style="flex:1;font:900 16px \'KashioreGothic\',sans-serif">リズムで聞き流し<small style="display:block;font:700 12px \'Zen Kaku Gothic New\',sans-serif;color:var(--mut)">♪ '+esc(curTrack().name)+'</small></span><span class="hr"><span>BPM</span><b>'+BPM+'</b></span></div>'
