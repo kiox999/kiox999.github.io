@@ -1699,6 +1699,7 @@ S.rh = S.rh || {kind:'w', src:'lv', lvs:{1:true}, order:'en', shadow:false, vol:
 /* 読み上げは出だしが遅れる。実際に声が出た時刻をはかって、英語・日本語それぞれの遅れを学習し、そのぶん早めに始める */
 if(typeof S.rh.lat !== 'number' || Math.abs(S.rh.lat) > 0.4) S.rh.lat = 0;   /* 手動の微調整（秒）。+で早く */
 S.rh.auto = S.rh.auto || {en:0.35, ja:0.35};
+S.rh.cps = S.rh.cps || {en:13, ja:7};   /* 読み上げの速さ（1秒あたりの文字数）。実際にはかって学習し、次の言葉の入りを先に決める */
 S.rh.bgm = S.rh.bgm || 'steady';
 /* 日本語の読み上げで音読みされやすい語の読み方（表示は漢字のまま、読み上げだけ置きかえる） */
 var JA_ONE = {'頭':'あたま','首':'くび','喉':'のど','胸':'むね','腰':'こし','肩':'かた','腕':'うで','肘':'ひじ','膝':'ひざ','額':'ひたい','顎':'あご','舌':'した','骨':'ほね','胃':'い','脳':'のう','咳':'せき','脈':'みゃく','痰':'たん','眉':'まゆ','頬':'ほお','唇':'くちびる','腸':'ちょう','膿':'うみ','痔':'じ','腱':'けん','夫':'おっと','妻':'つま','娘':'むすめ','薬':'くすり','楽な':'らくな','気分':'きぶん','足':'あし','脚':'あし','爪':'つめ','腱板':'けんばん'};
@@ -1793,7 +1794,8 @@ function drSay(text, lang, role, done){
     var u = new SpeechSynthesisUtterance(lang === 'en' ? String(text).replace(/\bDr\./g, 'Doctor') : jaRead(text));
     if(lang === 'en'){ var c = DR.vs[role] || DR.vs.D; u.lang = c.v ? c.v.lang : 'en-US'; if(c.v) u.voice = c.v; u.pitch = c.p; u.rate = S.rate * c.r; }
     else { var jv = jaVoice(); u.lang = jv ? jv.lang : 'ja-JP'; if(jv) u.voice = jv; u.rate = 1.1; }
-    u.onend = end; u.onerror = end;
+    u.onend = function(){ if(ts){ var d = AC.currentTime - ts, c = spoken.length / Math.max(0.25, d) / (lang === 'en' ? S.rate : 1); if(d > 0.25 && c > 2 && c < 40){ S.rh.cps[lang] = S.rh.cps[lang] * 0.7 + c * 0.3; } } end(); };
+    u.onerror = end;
     speechSynthesis.speak(u);
   }catch(e){ end(); return; }
   setTimeout(end, ((lang === 'en' ? text.length * 0.085 / S.rate : text.length * 0.2) + 4) * 1000);
@@ -3798,7 +3800,9 @@ function rhSay(text, lang, target, done){
     var u = new SpeechSynthesisUtterance(lang === 'en' ? String(text).replace(/\bDr\./g,'Doctor') : jaRead(text));
     if(lang === 'en'){ u.lang = voice ? voice.lang : 'en-US'; if(voice) u.voice = voice; u.rate = S.rate; }
     else { var jv = jaVoice(); u.lang = jv ? jv.lang : 'ja-JP'; if(jv) u.voice = jv; u.rate = 1.05; }
+    var ts = 0, spoken = lang === 'en' ? String(text) : jaRead(text);
     u.onstart = function(){
+      ts = AC.currentTime;
       /* 実際に声が出た時刻と拍とのずれを、次回の出だしに反映（なめらかに） */
       if(!RH || target == null) return;
       var err = AC.currentTime - target + S.rh.lat;   /* 手動でずらした分は、自動の合わせ込みで打ち消さない */
@@ -3816,20 +3820,42 @@ function rhSay(text, lang, target, done){
 function warmEn(){ if(!TTS) return; try{ var u = new SpeechSynthesisUtterance('ok'); u.lang = voice ? voice.lang : 'en-US'; if(voice) u.voice = voice; u.volume = 0; speechSynthesis.resume(); speechSynthesis.speak(u); }catch(e){} }
 function warmTTS(){ try{ ['en-US','ja-JP'].forEach(function(l){ var u = new SpeechSynthesisUtterance(l === 'en-US' ? 'ok' : 'はい'); u.lang = l; u.volume = 0; if(l === 'en-US' && voice) u.voice = voice; if(l === 'ja-JP'){ var jv = jaVoice(); if(jv) u.voice = jv; } speechSynthesis.speak(u); }); }catch(e){} }
 function duck(on){ if(RH && RH.gain){ var g = RH.gain.gain, t = AC.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(on ? S.rh.vol * 0.35 : S.rh.vol, t, 0.08); } }
+/* 言葉の長さを先に見積もって、次の言葉を「いちばん近い区切り」に入れる。
+   読み終わりを待ってから次の区切りを探すと、読み上げの出だしの遅れぶんだけ区切りを1つ飛ばしてしまい、4拍で入れるところが6拍あく */
+function rhPred(text, lang){ var n = (lang === 'en' ? String(text) : jaRead(text)).length; return n / (S.rh.cps[lang] || (lang === 'en' ? 13 : 7)) / (lang === 'en' ? S.rate : 1); }
+function rhGridAfter(t, grid){ var g0 = RH.g0 || RH.t0; return g0 + Math.ceil((t - g0) / grid - 1e-6) * grid; }
+/* at（拍の区切りの時刻）に声が出るように、出だしの遅れぶん早めに読み上げを始める。前の言葉がまだ続いていたら、終わるのを待って次の区切りへ */
+function rhPlan(at, lang, busy, fn, grid){
+  var tok = RH.tok, LAT = lead(lang), w = at - LAT - AC.currentTime;
+  clearTimeout(RH.timer);
+  RH.timer = setTimeout(function(){
+    if(!RH || !RH.playing || tok !== RH.tok) return;
+    if(busy()){ RH.after = function(){ rhWait(grid, fn, false, lang); }; return; }
+    fn(at);
+  }, Math.max(0, w) * 1000);
+}
 function rhItem(target){
   if(!RH) return;
   if(RH.i >= RH.items.length){ RH.items = shuf(RH.items); RH.i = 0; }
   var it = RH.items[RH.i], first = S.rh.order === 'en' ? 'en' : 'ja', second = first === 'en' ? 'ja' : 'en';
+  var t1 = first === 'en' ? it.en : it.ja, t2txt = second === 'en' ? it.en : it.ja, GAP = 0.15;
   rhDraw(first);
   if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title: it.en, artist: it.ja, album: '医療英語道場'}); }catch(e){} }
-  rhSay(first === 'en' ? it.en : it.ja, first, target, function(){
-    function two(t2){ rhDraw(second); rhSay(second === 'en' ? it.en : it.ja, second, t2, function(){
-      RH.count++; if(RH.count % 5 === 0) addXP(1);
-      RH.i++; rhDraw(''); rhWait(BAR, rhItem, false, first);
-    }); }
-    if(S.rh.shadow){ rhDraw('gap'); rhWait(BAR, function(){ rhWait(BAR, two, false, second); }); }
-    else rhWait(BAR / 2, two, false, second);
-  });
+  var st = {d1:false, d2:false}; RH.after = null;
+  function two(at2){
+    rhDraw(second);
+    rhSay(t2txt, second, at2, function(){
+      st.d2 = true; RH.count++; if(RH.count % 5 === 0) addXP(1); RH.i++; rhDraw('');
+      if(RH.after){ var f = RH.after; RH.after = null; f(); }
+    });
+    /* 次の言葉は、2つめの読み終わり見込みのあとの小節頭 */
+    var at3 = rhGridAfter(at2 + rhPred(t2txt, second) + GAP, BAR);
+    rhPlan(at3, first, function(){ return !st.d2; }, rhItem, BAR);
+  }
+  rhSay(t1, first, target, function(){ st.d1 = true; if(S.rh.shadow) rhDraw('gap'); if(RH.after){ var f = RH.after; RH.after = null; f(); } });
+  var e1 = target + rhPred(t1, first) + GAP;
+  if(S.rh.shadow){ var at2s = rhGridAfter(e1, BAR) + BAR; rhPlan(at2s, second, function(){ return !st.d1; }, two, BAR); }
+  else { var at2 = rhGridAfter(e1, BAR); rhPlan(at2, second, function(){ return !st.d1; }, two, BAR); }   /* 英語も日本語も小節の頭から（4拍＋4拍） */
 }
 function rhythmView(){
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-rhx="1" aria-label="やめる">×</button><span style="flex:1;font:900 16px \'KashioreGothic\',sans-serif">リズムで聞き流し<small style="display:block;font:700 12px \'Zen Kaku Gothic New\',sans-serif;color:var(--mut)">♪ '+esc(curTrack().name)+'</small></span><span class="hr"><span>BPM</span><b>'+BPM+'</b></span></div>'
