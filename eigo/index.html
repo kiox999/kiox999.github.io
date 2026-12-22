@@ -1642,7 +1642,7 @@ function practice(){
     + card('kc', '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'var(--seal)', 'カルテチェック', '会話を聞いて、カルテの誤りを直す', false)
     + card('trolley', '<svg viewBox="0 0 24 24"><path d="M4 9h16l-2 7H6z" fill="#fff"/><circle cx="8" cy="18.5" r="1.8" fill="#fff"/><circle cx="16" cy="18.5" r="1.8" fill="#fff"/><path d="M2 22h20" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>', 'var(--amber)', 'ことばトロッコ', '分かれ道で、正しい答えの線路へ', false)
     + card('triage', '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="5" height="14" rx="1.5" fill="#ff8a7a"/><rect x="9.5" y="5" width="5" height="14" rx="1.5" fill="#ffe27a"/><rect x="16" y="5" width="5" height="14" rx="1.5" fill="#9be3b4"/></svg>', '#3b4a5c', 'トリアージ外来', '英語の訴えを読んで、赤・黄・緑に振り分ける。音なしで遊べる', !window.EIGO_TRIAGE)
-    + card('trolley2', '<svg viewBox="0 0 24 24"><path d="M4 9h16l-2 7H6z" fill="#fff"/><circle cx="8" cy="18.5" r="1.8" fill="#fff"/><circle cx="16" cy="18.5" r="1.8" fill="#fff"/><path d="M2 22h20" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>', 'var(--l4)', 'つづりボート', '正しいつづりと意味の水路へ。音なしで遊べる', false) + '</div>';
+    + card('trolley2', '<svg viewBox="0 0 24 24"><path d="M12 3v11M12 4l6 8h-6z" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M11 6l-5 8h5z" fill="#cfe3f7"/><path d="M3.5 15.5h17l-2.5 3.5H6z" fill="#fff"/><path d="M2 21.5c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1" fill="none" stroke="#cfe3f7" stroke-width="1.6" stroke-linecap="round"/></svg>', 'var(--l4)', 'つづりボート', '正しいつづりと意味の水路へ。音なしで遊べる', false) + '</div>';
 }
 function startPractice(k){
   if(k === 'rhythm') return rhythmSetup();
@@ -3072,6 +3072,29 @@ function trDraw(now, dt){
     if(B0 && dg > 1.5){ var nO = q.opts.length, sc = Math.max(B0[2], W * 0.058), half = (nO === 2 ? 4.6 : 6.4), bx0 = B0[0], by0 = B0[1];
       var op = Math.min(1, (190 - dg) / 40) * Math.max(0, Math.min(1, (TR.cz - s.z0 + 1) / 7)) * Math.max(0, Math.min(1, (dg - 5) / 7));   /* 真上を通る前に消す（近すぎると画面のすみに板の切れはしが残る） */ if(op <= 0.01){ op = 0; } x.globalAlpha = Math.max(0, op);   /* カーブを曲がり切るまでは出さない */
       var postH = 5.6, beamT = 0.5, X0 = function(wx){ return bx0 + wx * sc; }, Y0 = function(wy){ return by0 - wy * sc; };
+      if(TR.alt){
+        /* ボートは門形の標識ではなく、水に浮かぶいかだの立て札。1枚ずつ離れて浮かび、ゆらゆら揺れる */
+        var pw = (half * 2 - 0.4) / nO, FL = ['#e2482e', '#2c5e9e', '#2f9a5a'];
+        q.opts.forEach(function(o, k){
+          var on = k === q.sel, t = q.mode === 'ja' || q.mode === 'sp' ? o.en : o.ja, w2 = pw - 0.7, cxw = -half + 0.2 + k * pw + pw / 2, sway = Math.sin(now / 520 + k * 2.1) * 0.05, bobw = Math.sin(now / 430 + k) * 0.08;
+          x.save(); x.translate(X0(cxw), Y0(bobw)); x.rotate(sway); var Xs = function(v){ return v * sc; }, Ys = function(v){ return -v * sc; };
+          x.fillStyle = 'rgba(255,255,255,.45)'; x.beginPath(); x.ellipse(0, Ys(-0.05), Xs(w2 * 0.62), Xs(0.22), 0, 0, 7); x.fill();
+          x.fillStyle = '#8a5a32'; x.fillRect(Xs(-w2 * 0.5), Ys(0.35), Xs(w2), Xs(0.38));                                   /* いかだ */
+          x.fillStyle = 'rgba(0,0,0,.18)'; for(var lg = 1; lg < 4; lg++) x.fillRect(Xs(-w2 * 0.5 + w2 * lg / 4) - 1, Ys(0.35), 2, Xs(0.38));
+          x.fillStyle = '#6b4424'; x.fillRect(Xs(-0.08), Ys(2.9), Xs(0.16), Xs(2.6));                                     /* 柱 */
+          var bw = w2, bh = 1.75, by = 2.75;
+          x.fillStyle = on ? '#fff0b8' : '#d9b07a'; x.strokeStyle = on ? '#e8a316' : '#6b4424'; x.lineWidth = Math.max(1.5, sc * (on ? 0.12 : 0.07));
+          x.beginPath(); x.moveTo(Xs(-bw / 2) + 6, Ys(by)); x.lineTo(Xs(bw / 2) - 6, Ys(by)); x.quadraticCurveTo(Xs(bw / 2), Ys(by), Xs(bw / 2), Ys(by) + 6); x.lineTo(Xs(bw / 2), Ys(by - bh) - 6); x.quadraticCurveTo(Xs(bw / 2), Ys(by - bh), Xs(bw / 2) - 6, Ys(by - bh));
+          x.lineTo(Xs(-bw / 2) + 6, Ys(by - bh)); x.quadraticCurveTo(Xs(-bw / 2), Ys(by - bh), Xs(-bw / 2), Ys(by - bh) - 6); x.lineTo(Xs(-bw / 2), Ys(by) + 6); x.quadraticCurveTo(Xs(-bw / 2), Ys(by), Xs(-bw / 2) + 6, Ys(by)); x.fill(); x.stroke();
+          if(!on){ x.strokeStyle = 'rgba(107,68,36,.25)'; x.lineWidth = 1; for(var gl = 1; gl < 3; gl++){ x.beginPath(); x.moveTo(Xs(-bw / 2) + 4, Ys(by - bh * gl / 3)); x.lineTo(Xs(bw / 2) - 4, Ys(by - bh * gl / 3)); x.stroke(); } }
+          x.fillStyle = FL[(k + (nO === 2 ? 0 : 0)) % 3]; x.beginPath(); x.moveTo(0, Ys(by + 0.95)); x.lineTo(Xs(0.75), Ys(by + 0.68)); x.lineTo(0, Ys(by + 0.42)); x.fill(); x.fillStyle = '#6b4424'; x.fillRect(Xs(-0.04), Ys(by + 1.0), Xs(0.08), Xs(1.0));   /* 小旗 */
+          x.fillStyle = '#3a2414'; x.textAlign = 'center'; x.textBaseline = 'middle';
+          var fs = 0.66 * sc; x.font = '800 '+fs+'px Inter,"Zen Kaku Gothic New",sans-serif'; var tw = x.measureText(t).width; if(tw > bw * sc * 0.88){ fs *= bw * sc * 0.88 / tw; x.font = '800 '+fs+'px Inter,"Zen Kaku Gothic New",sans-serif'; }
+          x.fillText(t, 0, Ys(by - bh / 2));
+          x.restore();
+        });
+        x.globalAlpha = 1;
+      } else {
       x.fillStyle = TR.alt ? '#7a5a3a' : '#4a4f58'; x.strokeStyle = TR.alt ? '#3a2a18' : '#2a2d33'; x.lineWidth = Math.max(1, sc * 0.05);
       [-half, half].forEach(function(px){ x.fillRect(X0(px) - sc * 0.15, Y0(postH), sc * 0.3, postH * sc); });
       x.fillStyle = TR.alt ? '#8a6a46' : '#5b6069'; x.fillRect(X0(-half - 0.3), Y0(postH), (half * 2 + 0.6) * sc, beamT * sc); x.strokeRect(X0(-half - 0.3), Y0(postH), (half * 2 + 0.6) * sc, beamT * sc);
@@ -3088,7 +3111,7 @@ function trDraw(now, dt){
         var fs = 0.62 * sc; x.font = '800 '+fs+'px Inter,"Zen Kaku Gothic New",sans-serif'; var tw = x.measureText(t).width; if(tw > w2 * sc * 0.9){ fs *= w2 * sc * 0.9 / tw; x.font = '800 '+fs+'px Inter,"Zen Kaku Gothic New",sans-serif'; }
         x.fillText(t, cxp, Y0(top - 1.35));
       });
-      x.globalAlpha = 1; } }
+      x.globalAlpha = 1; } } }
   /* 分かれ道の手前の切りかえ矢印 */
   if(TR.cz < s.zf && q.sel >= 0){ var pa = P(s.bx, s.zf - 1.5); if(pa){ x.fillStyle = '#ffd84a'; x.strokeStyle = '#3a2a18'; x.lineWidth = 2; var dir = q.offs[q.sel], ax = pa[0], ay = pa[1] - pa[2] * 0.6, sz = pa[2] * 0.8;
     x.beginPath(); if(dir === 0){ x.moveTo(ax, ay - sz); x.lineTo(ax + sz * .7, ay); x.lineTo(ax - sz * .7, ay); } else { x.moveTo(ax + dir * sz, ay); x.lineTo(ax, ay - sz * .6); x.lineTo(ax, ay + sz * .6); } x.closePath(); x.fill(); x.stroke(); } }
