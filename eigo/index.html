@@ -979,7 +979,7 @@ $('view').addEventListener('click', function(e){
   if((t = e.target.closest('[data-fold]'))){ OPEN = t.dataset.fold === 'cur' ? null : {lv:{}, room:{}}; SND.tap(); learnKeep(); return; }
   if((t = e.target.closest('[data-node]'))){ SND.tap(); openTicket(t.dataset.node); return; }
   if((t = e.target.closest('[data-start]'))){ startNode(t.dataset.start); return; }
-  if(e.target.closest('[data-rkstart]')){ SND.tap(); sndGate('rank', rankStart); return; }
+  if(e.target.closest('[data-rkstart]')){ SND.tap(); if(rankFirst()) rankStart(); else sndGate('rank', rankStart); return; }
   if((t = e.target.closest('[data-prac]'))){ startPractice(t.dataset.prac); return; }
   if((t = e.target.closest('[data-goal]'))){ S.goal = +t.dataset.goal; save(); SND.tap(); me(); return; }
   if((t = e.target.closest('[data-rate]'))){ S.rate = +t.dataset.rate; save(); me(); speak('Where does it hurt?'); return; }
@@ -1848,6 +1848,7 @@ function rankTab(){
 /* 前回のレベル別の正解率から、出題の配分を決める。できたレベルは確認の2問だけにして、境目のレベルを厚くする */
 /* 前回 S 以上なら、次は上級・専門だけの難しい編成。SS はこの編成でしか出ない */
 function rankHard(){ return rankTier() === 'top'; }
+function rankFirst(){ return !(S.rank && S.rank.hist && S.rank.hist.length); }
 /* 前回の点で3つに分ける：初心者（A未満）・上級者（A〜AAA）・S級以上（S以上） */
 function rankTier(){ var h = S.rank && S.rank.hist, sc = h && h.length ? h[h.length - 1].score : 0; return sc >= 56 ? 'top' : sc >= 38 ? 'adv' : 'beg'; }
 var RK_TIER = {beg:['初心者向け', 3, 0], adv:['上級者向け', 4, 3], top:['S級以上向け', 5, 5]};   /* [名前, 穴うめの数, ディクテーションの数] */
@@ -1870,7 +1871,7 @@ function rankStart(){
     var ws = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'w' && x.ja.length <= 16 && !/^[-〜]|-$/.test(x.en); })), ps = shuf(ALL.filter(function(x){ return x.lv === lv && x.t === 'p' && x.ja.length <= 34; }));
     for(var i = 0; i < plan[lv]; i++){
       var k = KINDS[i % KINDS.length]; if(k === 'phrase' && !ps.length) k = 'ja2en';
-      var it = k === 'phrase' ? ps.pop() : ws.pop(); if(it && k === 'hear' && isAbbr(it)) k = 'en2ja'; if(it) qs.push({it:it, k:k, lv:lv});
+      var it = k === 'phrase' ? ps.pop() : ws.pop(); if(it && k === 'hear' && (isAbbr(it) || rankFirst())) k = 'en2ja';   /* 初めての判定は音なしで受けられるように、聞きとりは出さない */ if(it) qs.push({it:it, k:k, lv:lv});
     }
   });
   /* 選択肢だけだと当てずっぽうでも点が取れるので、書く問題を7問混ぜる。
