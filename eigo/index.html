@@ -594,6 +594,15 @@ button.kcv:active{background:var(--hl)}.kcv.ed{color:var(--seal)}.kcv s{display:
 .trban{position:absolute;left:0;right:0;top:22%;text-align:center;font:400 28px "Dela Gothic One","Zen Kaku Gothic New",sans-serif;text-shadow:0 2px 0 #000,0 0 10px rgba(0,0,0,.5);opacity:0;pointer-events:none}
 .trban.go{animation:trban 1.6s forwards}@keyframes trban{0%{opacity:0;transform:scale(.6)}15%,70%{opacity:1;transform:scale(1)}100%{opacity:0}}
 .trinfo{height:calc(96px + env(safe-area-inset-bottom));overflow:hidden;flex:none;padding:10px 0 calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.trinfo.boatAnswers{height:calc(154px + env(safe-area-inset-bottom));gap:5px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+.boatAnswers button{flex:1;min-height:0;display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);padding:0 10px;touch-action:manipulation}
+.boatAnswers button i{width:24px;font:900 20px sans-serif}
+.boatAnswers button b{flex:1;min-width:0;white-space:nowrap;text-align:left;font:800 var(--boat-size,19px)/1.15 Inter,"Zen Kaku Gothic New",sans-serif}
+.boatAnswers button[aria-pressed=true]{border-color:#1878a1;background:#ddf5ff;color:#0a425e}
+.boatAnswers button:disabled{opacity:1}
+.boatAnswers button.hit{background:#116557;color:white}
+.boatAnswers button.ng{background:#862e36;color:white}
+@media(max-height:620px){.trinfo.boatAnswers{height:calc(116px + env(safe-area-inset-bottom));gap:3px}}
 .trinfo .tip{margin:auto;color:var(--mut);font-size:13px;font-weight:800}
 .trcards{display:grid;gap:8px;height:100%}
 .trcd{position:relative;display:grid;place-items:center;align-content:center;gap:3px;padding:6px 6px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 var(--ink);text-align:center;animation:trcd .25s;opacity:.6}
@@ -1247,6 +1256,7 @@ $('les').addEventListener('click', function(ev){
   if((t = ev.target.closest('[data-mrkb]'))){ S.rkb = t.dataset.mrkb; save(); SND.tap(); mrIntro(); return; }
   if((t = ev.target.closest('[data-mrbgm]'))){ S.rbgm = t.dataset.mrbgm === '1'; save(); SND.tap(); mrIntro(); return; }
   if((t = ev.target.closest('[data-trbgm]'))){ S.tbgm = t.dataset.trbgm === '1'; save(); SND.tap(); trIntro(TR_ALT); return; }
+  if((t=ev.target.closest('[data-water]'))){trPick(+t.dataset.water);return;}
   if(ev.target.closest('[data-trgo]')){ SND.tap(); trStart(); return; }
   if(ev.target.closest('[data-tggo]')){ SND.tap(); tgStart(); return; }
   if(ev.target.closest('[data-tgx]')){ ev.stopPropagation(); tgStop(); quit(); return; }
@@ -2745,7 +2755,7 @@ function trIntro(alt){
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-trx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>'+(alt ? 'つづりボート' : 'ことばトロッコ')+'</h2><p class="note">'+(alt ? '水門をくぐって、正しいつづりと意味の水路へ。' : '分かれ道で、正しい答えの線路へ。')+'</p></div></div>'
     + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+(alt ? ' 門（' : ' 駅（')+trCls(m.best, alt)[1]+'）' : 'まだなし')+'</dd></dl></div>'
-    + '<p class="note">'+(alt ? '水門の看板をタップして進路を選ぼう。分かれ道で、まちがいの水門だけが閉まります。まちがえると扉に激突！進むほど速くなります。' : '分かれ道の標識をタップして線路を切りかえよう。まちがえたら脱線。進むほど速くなります。')+'</p>'
+    + '<p class="note">'+(alt ? '水門の看板か、下の選択肢をタップして進路を選ぼう。分かれ道で、まちがいの水門だけが閉まります。まちがえると扉に激突！進むほど速くなります。' : '分かれ道の標識をタップして線路を切りかえよう。まちがえたら脱線。進むほど速くなります。')+'</p>'
     + '<div class="opt2"><b>BGM</b><div class="chips"><button class="chip" type="button" data-trbgm="1" aria-pressed="'+S.tbgm+'">オン</button><button class="chip" type="button" data-trbgm="0" aria-pressed="'+(!S.tbgm)+'">オフ</button></div></div>'
     + '<button class="pb" type="button" data-trgo="1">出発</button></div></div>';
 }
@@ -2832,11 +2842,34 @@ function trShowQ(){
   $('trEar').hidden = q.mode !== 'ear';
   tbDuck(q.mode === 'ear');
   if(q.mode === 'ear') speak(w.en);
-
+  if(TR.alt){
+    var panel=$('trInfo');
+    panel.classList.add('boatAnswers');
+    panel.innerHTML=q.opts.map(function(o,i){
+      var arrow=q.offs[i]<0?'←':q.offs[i]>0?'→':'↑';
+      return '<button type="button" data-water="'+i+'" aria-pressed="false"><i>'+arrow+'</i><b>'+esc(q.mode==='sp'?o.en:o.ja)+'</b></button>';
+    }).join('');
+    trFitButtons();
+  }
 }
+function trFitButtons(){
+  var panel=$('trInfo');
+  if(!TR||!TR.alt||!panel)return;
+  var labels=panel.querySelectorAll('[data-water] b');
+  if(!labels.length)return;
+  var size=19;
+  do{
+    panel.style.setProperty('--boat-size',size+'px');
+    if(!Array.prototype.some.call(labels,function(b){return b.scrollWidth>b.clientWidth;}))break;
+  }while(--size>=12);
+}
+window.addEventListener('resize',trFitButtons);
 function trPick(i){
   if(!TR || TR.mode !== 'go') return; var q = TR.seg.q; if(TR.cz >= TR.seg.zf) return;
-  q.sel = i; if(TR.alt) bsfx('sel'); else tone([[320,0,.05,'square',.07],[180,.04,.06,'square',.06],[900,.08,.03,'square',.04]]); try{ navigator.vibrate && navigator.vibrate(15); }catch(e){}
+  q.sel = i; if(TR.alt){
+    $('trInfo').querySelectorAll('[data-water]').forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i));});
+    bsfx('sel');
+  } else tone([[320,0,.05,'square',.07],[180,.04,.06,'square',.06],[900,.08,.03,'square',.04]]); try{ navigator.vibrate && navigator.vibrate(15); }catch(e){}
 }
 /* つづりボートの効果音：水滴・ガラスの鐘・水しぶき。うすい残響をかけて透明感を出す */
 var BSX = null;
@@ -2946,6 +2979,16 @@ function trBan(t, col){ var b = $('trB'); if(!b) return; b.textContent = t; b.st
 function trLog(ok){
   /* 通った分かれ道の選択肢を、ボタンの形で答え合わせ（正解は緑、選んでまちがえたものは赤） */
   var q = TR.seg.q, el = $('trInfo'); if(!el) return;
+  if(TR.alt && el.querySelector('[data-water]')){
+    el.querySelectorAll('[data-water]').forEach(function(b,i){
+      b.disabled=true;
+      if(i===q.ans||i===q.sel){
+        b.classList.add(i===q.ans?'hit':'ng');
+        b.querySelector('i').textContent=i===q.ans?'✓':'×';
+      }
+    });
+    return;
+  }
   el.innerHTML = '<div class="trcards" style="grid-template-columns:repeat('+q.opts.length+',1fr)">'+q.opts.map(function(o, i){
     var cls = i === q.ans ? 'hit' : i === q.sel ? 'ng' : '';
     return '<div class="trcd '+cls+'"><i>'+(i === q.ans ? '✓' : i === q.sel ? '✗' : '')+'</i><b class="en">'+esc(o.en)+'</b><span>'+(o.fake ? 'つづりちがい' : esc(o.ja))+'</span></div>'; }).join('')+'</div>';
@@ -2954,35 +2997,15 @@ function trReveal(){
   var q = TR.seg.q; if(TTS) speak(q.w.en);
   trLog(false); trBan(TR.alt ? '激突！' : '脱線！', '#ff8a70');
 }
-/* 文字の中心をタップ領域の中心に固定。分岐後だけ選んだ水路にカメラを寄せる。 */
-/* 同じ問題の候補は同じサイズ・同じ位置で折り返す。改行記号はつづりに加えない。 */
+/* 看板は1行で統一。長い候補は画面下の全幅ボタンでも比較できる。 */
 function trBoard(x,q,width,height){
   var words=q.opts.map(function(o){return q.mode==='sp'?o.en:o.ja;});
-  var max=Math.min(23,Math.floor(height*.41)),best;
-  for(var fs=max;fs>=8;fs--){
-    var font='800 '+fs+'px Inter,"Zen Kaku Gothic New",sans-serif';
-    x.font=font;
-    function measure(t){return x.measureText(t).width;}
-    var longest=Math.max.apply(null,words.map(measure));
-    var rows=words.map(function(w){return [w];});
-    if(longest>width){
-      var len=Math.min.apply(null,words.map(function(w){return w.length;}));
-      var score=Infinity;
-      for(var i=1;i<len;i++){
-        var pairs=words.map(function(w){return [w.slice(0,i).trim(),w.slice(i).trim()];});
-        var wmax=Math.max.apply(null,pairs.map(function(a){return Math.max(measure(a[0]),measure(a[1]));}));
-        var penalty=words.every(function(w){return w[i]===' '||w[i-1]===' ';})?0:fs*.6;
-        if(wmax<=width && wmax+penalty<score){score=wmax+penalty;rows=pairs;}
-      }
-      if(q.mode!=='sp')rows=words.map(function(w){
-        if(measure(w)<=width)return [w];
-        var a=Math.ceil(w.length/2);return [w.slice(0,a),w.slice(a)];
-      });
-    }
-    best={font:font,fs:fs,rows:rows,width:width,height:height};
-    if(rows.every(function(row){return row.every(function(w){return measure(w)<=width;});}))break;
-  }
-  return best;
+  var max=Math.min(23,Math.floor(height*.49));
+  function font(size){return '800 '+size+'px Inter,"Zen Kaku Gothic New",sans-serif';}
+  x.font=font(max);
+  var widest=Math.max.apply(null,words.map(function(w){return x.measureText(w).width;}));
+  var fs=Math.max(10,Math.min(max,Math.floor(max*width/Math.max(widest,1))));
+  return {font:font(fs),words:words,width:width,height:height};
 }
 function trLockView(x,W,H,now){
   var s=TR.seg,q=s.q,n=q.opts.length,cell=W/n,miss=TR.mode!=='go';
@@ -3075,12 +3098,12 @@ function trLockView(x,W,H,now){
     rect(l,roof,signW,head,closed?'#752c32':correct?'#064849':on?'#164b70':'#153647');
     rect(l,roof,signW,3,light);
     dot(cx,roof-8,6,'#142b3a');dot(cx,roof-8,3.7,light);
-    if(p>=.48)return;
-    x.save();x.globalAlpha*=1-trSS((p-.28)/.20);
+    if(p>=.15)return;
+    x.save();x.globalAlpha*=1-trSS(p/.15);
     if(!q.board||q.board.width!==signW-6||q.board.height!==head)q.board=trBoard(x,q,signW-6,head);
-    var rows=q.board.rows[i];
+
     x.textAlign='center';x.textBaseline='middle';x.font=q.board.font;x.fillStyle=correct?'#6bffbc':'#fff';
-    rows.forEach(function(row,r){x.fillText(row,cx,roof+head*.54+(r-(rows.length-1)/2)*q.board.fs*1.1,q.board.width);});
+    x.fillText(q.board.words[i],cx,roof+head*.54,q.board.width);
     x.restore();
   });
   x.restore();
