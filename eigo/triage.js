@@ -1,5 +1,5 @@
-/* トリアージ外来：患者さんの英語を読んで、赤（すぐ）・黄（早めに）・緑（待てる）に振り分ける
-   [色, 英語, 和訳, ひとこと]   r=赤 y=黄 g=緑 */
+/* トリアージ外来：患者さんの英語を読んで、赤（すぐ診る）・緑（待てる）に振り分ける
+   [色, 英語, 和訳, ひとこと]   r=赤 g=緑 */
 window.EIGO_TRIAGE = [
   /* ---------- 赤：すぐ診る ---------- */
   ['r', "I have crushing chest pain, and I'm sweating all over.", '胸がしめつけられるように痛くて、全身汗だくです。', '急性冠症候群を疑う'],
@@ -31,33 +31,6 @@ window.EIGO_TRIAGE = [
   ['r', "My husband is burned on his face, and his voice is getting hoarse.", '夫が顔をやけどして、声がかすれてきています。', '気道熱傷'],
   ['r', "Pain in my lower belly, I'm pale and dizzy, and my period is late.", '下腹が痛くて、顔色が悪くふらふらします。生理も遅れています。', '異所性妊娠の破裂を疑う'],
 
-  /* ---------- 黄：早めに診る ---------- */
-  ['y', "I have a fever of 39 and pain when I pee.", '39度の熱があって、おしっこのときに痛みます。', '腎盂腎炎の可能性'],
-  ['y', "I twisted my ankle. It's swollen, and I can't put weight on it.", '足首をひねりました。腫れていて体重をかけられません。', '骨折の可能性'],
-  ['y', "My right lower belly has been hurting since this morning, and it's getting worse.", '朝から右下腹が痛くて、だんだん強くなっています。', '虫垂炎を疑う'],
-  ['y', "I cut my hand on a knife. It's deep, but the bleeding has stopped with pressure.", '包丁で手を切りました。深いですが、押さえたら血は止まりました。', '縫合が必要そう'],
-  ['y', "I've been vomiting all day and can't keep water down.", '一日中吐いていて、水も飲めません。', '脱水のおそれ'],
-  ['y', "My asthma is acting up. My inhaler helps a little, and I can talk normally.", 'ぜんそくが出ています。吸入薬で少しよくなり、ふつうに話せます。', '中等度の発作'],
-  ['y', "I fell off my bike and my wrist looks bent.", '自転車で転んで、手首が曲がって見えます。', '変形のある骨折'],
-  ['y', "My 2-year-old has had a fever for three days and is drinking less.", '2歳の子が3日熱が続いていて、飲む量が減っています。', '経過と水分を早めに評価'],
-  ['y', "I have a really bad pain in my side that comes in waves. I can't sit still.", 'わき腹に波のようにくる強い痛みがあって、じっとしていられません。', '尿管結石を疑う'],
-  ['y', "I hit my head on a shelf. I didn't pass out, but I have a headache.", '棚に頭をぶつけました。気は失っていませんが、頭痛があります。', '頭部外傷の評価'],
-  ['y', "My blood pressure at home was 190 over 110. I have a mild headache.", '家で測った血圧が190の110でした。軽い頭痛があります。', '高血圧。症状を確認'],
-  ['y', "I've had diarrhea for two days, and now there's some blood in it.", '2日下痢が続いて、少し血が混じってきました。', '血便のある腸炎'],
-  ['y', "My eye is red and painful, and the light hurts.", '目が赤くて痛く、光がまぶしくてつらいです。', '虹彩炎や緑内障発作も考える'],
-  ['y', "My leg is red, hot, and swollen, and I have a fever.", '脚が赤く熱をもって腫れていて、熱もあります。', '蜂窩織炎'],
-  ['y', "I'm 70 and I've been dizzy since I woke up. I can walk, but it's hard.", '70歳です。起きてからめまいがあります。歩けますが大変です。', '高齢者のめまいは中枢性も考える'],
-  ['y', "I burned my arm with boiling water. It's blistering, about the size of my hand.", '熱湯で腕をやけどしました。手のひらくらいの水ぶくれです。', '中等度の熱傷'],
-  ['y', "I feel my heart skipping and racing, but I'm not dizzy.", '脈がとんだり速くなったりしますが、めまいはありません。', '不整脈の確認'],
-  ['y', "My child fell and cut his chin. It's gaping open.", '子どもが転んであごを切りました。ぱっくり開いています。', '縫合が必要'],
-  ['y', "I'm on blood thinners, and I've had a nosebleed for 30 minutes.", '血をさらさらにする薬を飲んでいて、鼻血が30分止まりません。', '抗凝固薬内服中の止まらない出血'],
-  ['y', "I'm pregnant, and I've had a bad headache and swelling in my face since yesterday.", '妊娠中で、昨日からひどい頭痛と顔のむくみがあります。', '妊娠高血圧症候群を疑う'],
-  ['y', "My back suddenly hurt when I lifted a box, and the pain goes down my leg.", '箱を持ち上げたら急に腰が痛くなり、脚まで痛みが走ります。', '神経症状のある腰痛'],
-  ['y', "I've had a cough and fever for five days, and now I get short of breath on the stairs.", '5日前から咳と熱があって、階段で息切れするようになりました。', '肺炎を疑う'],
-  ['y', "My finger got caught in a door. The nail is torn off.", 'ドアに指をはさんで、爪がはがれました。', '爪床の損傷'],
-  ['y', "I was in a minor car accident. My neck hurts when I turn it.", '軽い交通事故にあいました。首を回すと痛みます。', '頸椎の評価'],
-  ['y', "I can't pee at all, and my lower belly is swollen and painful.", 'おしっこがまったく出なくて、下腹が張って痛いです。', '尿閉'],
-  ['y', "Temp 38.6, HR 110. Says she feels weak.", '体温38.6度、脈拍110。だるいと言っています。', '敗血症の入り口かも'],
 
   /* ---------- 緑：待てる ---------- */
   ['g', "I have a runny nose and a sore throat since yesterday.", '昨日から鼻水とのどの痛みがあります。', 'かぜ症状'],
