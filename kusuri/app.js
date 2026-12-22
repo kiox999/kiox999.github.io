@@ -152,42 +152,60 @@
 
   /* 小児量の計算 */
   function rnd(v) {
+    if (v > 0 && v < 0.01) return String(Number(v.toPrecision(3)));
     if (v >= 100) return String(Math.round(v));
     if (v >= 10) return String(Math.round(v * 10) / 10);
     if (v >= 1) return String(Math.round(v * 100) / 100);
     return String(Math.round(v * 1000) / 1000);
   }
   function rng(a, b, u) { return (rnd(a) === rnd(b) ? rnd(a) : rnd(a) + '〜' + rnd(b)) + u; }
+  // 体重はkg。年齢・適応は自動判定しない。表示用の文章から回数を推測しない。
+  function timesPerDay(pc, w) {
+    if (pc.per === '日') return pc.div || 1;
+    return (w < 10 && pc.timesBelow10) || pc.times || 0;
+  }
   function calc(pc, w) {
+    if (!isFinite(w) || w < 0.3 || w > 150) return { error: '体重は0.3〜150kgで入力してください' };
+    if (w < pc.minKg || w <= pc.overKg || w >= pc.underKg || w > pc.throughKg)
+      return { error: '体重' + w + 'kgはこの計算式の対象外です。薬剤の小児欄を確認してください' };
+    var times = timesPerDay(pc, w);
+    var max = (w < 10 && pc.maxBelow10) || pc.max;
+    var limit = max;
+    if (max && pc.maxper !== pc.per) {
+      if (!times) return { error: '投与回数が不明のため上限を計算できません' };
+      limit = pc.per === '日' ? max * times : max / times;
+    }
     var lo = pc.lo * w, hi = pc.hi * w, capped = false, per = pc.per;
-    if (pc.max && pc.maxper === per) { if (hi > pc.max) { hi = pc.max; capped = true; } if (lo > pc.max) lo = pc.max; }
+    if (limit && hi > limit) { hi = limit; lo = Math.min(lo, limit); capped = true; }
     var main, sub = [];
     if (per === '日') {
-      main = (pc.div === 1 ? '1日1回 ' : '1日 ') + rng(lo, hi, pc.u);
-      if (pc.div > 1) sub.push('1回 ' + rng(lo / pc.div, hi / pc.div, pc.u) + ' を1日' + pc.div + '回');
+      main = (pc.div === 1 && !/[0-9]〜[0-9]回/.test(pc.n || '') ? '1日1回 ' : '1日 ') + rng(lo, hi, pc.u);
+      if (pc.div > 1) sub.push('1回 ' + rng(lo / pc.div, hi / pc.div, pc.u) + ' を1日' + pc.div + '回' + (/[0-9]〜[0-9]回/.test(pc.n || '') ? 'の場合' : ''));
     } else main = '1回 ' + rng(lo, hi, pc.u);
     if (pc.c) {
       var one = per === '日' && pc.div ? pc.div : 1;
       sub.push((pc.cn ? pc.cn + 'なら' : '') + (per === '日' && !pc.div ? '1日 ' : '1回 ') + rng(lo / one / pc.c, hi / one / pc.c, pc.cu));
     }
-    if (pc.max && pc.maxper !== per) sub.push('上限 ' + pc.max + pc.u + '/' + pc.maxper);
-    return { main: main, sub: sub, capped: capped };
+    if (max && pc.maxper !== per) sub.push('上限 ' + max + pc.u + '/' + pc.maxper);
+    if (pc.timesBelow10) sub.push('この体重では1日' + times + '回');
+    return { main: main, sub: sub, capped: capped, max: max, lo: lo, hi: hi, times: times };
   }
   function calcHTML(d, w) {
     if (!d.pc) return '';
     return '<ul class="calc">' + d.pc.map(function (pc) {
-      var basis = (pc.lo === pc.hi ? pc.lo : pc.lo + '〜' + pc.hi) + pc.u + '/kg/' + pc.per + (pc.div ? ' 分' + pc.div : '');
-      if (!w) return '<li><div class="lb">' + esc(pc.l) + '</div><div class="sub">' + esc(basis) + (pc.n ? '、' + esc(pc.n) : '') + (pc.max ? '（上限 ' + pc.max + pc.u + '/' + pc.maxper + '）' : '') + '</div></li>';
+      var basis = (pc.lo === pc.hi ? pc.lo : pc.lo + '〜' + pc.hi) + pc.u + '/kg/' + pc.per + (pc.div ? ' 分' + pc.div + (/[0-9]〜[0-9]回/.test(pc.n || '') ? 'の例' : '') : '');
+      if (!w) return '<li><div class="lb">' + esc(pc.l) + '</div><div class="sub">' + esc(basis) + (pc.n ? '、' + esc(pc.n) : '') + (pc.maxBelow10 ? '（上限は体重別）' : pc.max ? '（上限 ' + pc.max + pc.u + '/' + pc.maxper + '）' : '') + '</div></li>';
       var r = calc(pc, w);
+      if (r.error) return '<li><div class="lb">' + esc(pc.l) + '</div><div class="sub cap">' + esc(r.error) + '</div></li>';
       return '<li><div class="lb">' + esc(pc.l) + '</div><div class="res">' + esc(r.main) + '</div>' +
-        (r.capped ? '<div class="sub cap">上限の' + pc.max + pc.u + '/' + pc.maxper + 'で止めています</div>' : '') +
+        (r.capped ? '<div class="sub cap">上限の' + r.max + pc.u + '/' + pc.maxper + 'で止めています</div>' : '') +
         '<div class="sub">' + esc(r.sub.concat([basis + (pc.n ? '、' + pc.n : '')]).join('／')) + '</div></li>';
     }).join('') + '</ul>';
   }
   function wtInput(id) {
     return '<div class="wt"><label for="' + id + '">体重</label><span class="in"><input id="' + id + '" type="number" inputmode="decimal" min="0.3" max="150" step="0.1" value="' + esc(S.wt) + '" placeholder="0"><span>kg</span></span></div>';
   }
-  function getW() { var w = parseFloat(S.wt); return w > 0 && w <= 150 ? w : 0; }
+  function getW() { var w = Number(S.wt); return isFinite(w) ? w : 0; }
   function bindW(id, redraw) { var el = $(id); if (el) el.addEventListener('input', function () { S.wt = el.value; save(); redraw(); }); }
 
   /* 画面 */
@@ -475,7 +493,6 @@
     return S.sets;
   }
   var setSel = 0, setEdit = false;
-  function timesPerDay(pc) { if (pc.per === '日') return pc.div || 1; var m = (pc.n || '').match(/1日(\d)/); return m ? +m[1] : 0; }
   function setItemHTML(it, w, days, si, ii) {
     var d = BYID[it[0]]; if (!d) return '';
     var pc = d.pc && d.pc[it[1]] ? d.pc[it[1]] : null;
@@ -483,10 +500,15 @@
       (setEdit ? '<button type="button" class="setdel" data-i="' + ii + '" aria-label="外す">×</button>' : '') + '</div>';
     if (d.pc && d.pc.length > 1) h += '<div class="setvar">' + d.pc.map(function (p, k) { return '<button type="button" data-i="' + ii + '" data-k="' + k + '" aria-pressed="' + (k === it[1]) + '">' + esc(p.l) + '</button>'; }).join('') + '</div>';
     if (pc && w) {
-      var r = calc(pc, w), t = timesPerDay(pc);
+      var r = calc(pc, w);
+      if (r.error) return h + '<div class="setres"><div class="sub cap">' + esc(pc.l + '：' + r.error) + '</div></div></li>';
+      var t = r.times;
+      if (d.pc.length === 1) h += '<div class="sub">' + esc(pc.l) + '</div>';
       h += '<div class="setres"><div class="res">' + esc(r.main) + '</div>' + (r.capped ? '<div class="sub cap">上限で止めています</div>' : '') + '<div class="sub">' + esc(r.sub.concat([pc.n || '']).filter(Boolean).join('／')) + '</div>';
-      if (pc.c && t && days > 0) {
-        var lo = Math.min(pc.lo * w, pc.max && pc.maxper === pc.per ? pc.max : 1e9), hi = Math.min(pc.hi * w, pc.max && pc.maxper === pc.per ? pc.max : 1e9);
+      if (pc.c && days > 0 && (!t || pc.noTotal || days > pc.maxDays)) {
+        h += '<div class="sub">投与回数・日数を確認してください。この条件では総量を表示しません。</div>';
+      } else if (pc.c && t && days > 0) {
+        var lo = r.lo, hi = r.hi;
         var perDay = pc.per === '日' ? 1 : t;
         h += '<div class="settot">' + days + '日分：' + esc((pc.cn ? pc.cn + ' ' : '') + rng(lo * perDay / pc.c * days, hi * perDay / pc.c * days, pc.cu)) + '</div>';
       }
@@ -502,7 +524,7 @@
     var h = '<div class="pagehead" style="--c:var(--kid)"><span class="ico lg" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><div><h1>小児量</h1><p>セットで、まとめて量を出す</p></div></div>' +
       '<div class="spseg"><a href="#/kids" aria-current="true">セット</a><a href="#/kids/all" aria-current="false">一覧</a></div>' +
       '<div class="kidtop">' + wtInput('w3') + '<div class="wt"><label for="days">日数</label><span class="in"><input id="days" type="number" inputmode="numeric" min="1" max="30" value="' + esc(S.days) + '"><span>日</span></span></div>' +
-      '<div class="fchips setchips">' + sets.map(function (x, i) { return '<button type="button" data-s="' + i + '" aria-pressed="' + (i === setSel) + '">' + esc(x.n) + '</button>'; }).join('') + '<button type="button" id="setnew">＋ 新しいセット</button></div></div>';
+      '<div class="fchips setchips">' + sets.map(function (x, i) { return '<button type="button" data-s="' + i + '" aria-pressed="' + (i === setSel) + '">' + esc(x.n) + '</button>'; }).join('') + '<button type="button" id="setnew">＋ 新しいセット</button></div></div><p class="note">年齢・適応・腎機能は自動判定しません。総量は同じ用量で連日投与する場合の換算です。日数は1〜30の整数で指定してください。</p>';
     if (cur) {
       h += '<div class="sethead"><h2>' + esc(cur.n) + '</h2><button type="button" class="btn" id="setedit">' + (setEdit ? '終わる' : '編集') + '</button></div>';
       if (setEdit) h += '<div class="setedit"><input id="setname" value="' + esc(cur.n) + '" aria-label="セットの名前"><label class="q"><input id="setadd" type="search" autocomplete="off" placeholder="薬を足す（名前で検索）"></label><ul class="list" id="setaddres" hidden></ul><button type="button" class="btn danger" id="setrm">このセットを消す</button></div>';
@@ -511,7 +533,8 @@
     h += '<p class="note">量は目安です。処方の前に確かめてください。セットはこの端末に保存されます。</p>' + '<p class="setreset"><button type="button" id="setreset">セットを最初の状態に戻す</button></p>';
     view.innerHTML = h;
     function draw() {
-      var w = getW(), days = parseInt(S.days, 10) || 0;
+      var w = getW(), days = Number(S.days);
+      if (!Number.isInteger(days) || days < 1 || days > 30) days = 0;
       var el = $('setlist'); if (!el || !cur) return;
       el.innerHTML = cur.items.length ? cur.items.map(function (it, ii) { return setItemHTML(it, w, days, setSel, ii); }).join('') : '<li class="empty">「編集」から薬を足してください</li>';
       el.querySelectorAll('.setdel').forEach(function (b) { b.addEventListener('click', function () { cur.items.splice(+b.dataset.i, 1); save(); draw(); }); });
@@ -607,34 +630,42 @@
     setTab('kids');
     view.innerHTML = toolHead('小児救急', '体重から蘇生・救急の量をまとめて', '#e11d48', 'heart') +
       '<section class="tcard"><div class="tgrid">' + numIn('pw', '体重', S.wt || '', 'kg') + numIn('pa', '年齢', S.age || '', '歳') + '</div><p class="tconc" id="pest"></p></section><div id="pout"></div>' +
-      '<p class="note">PALS 2020 の量です。施設のプロトコルがあれば、そちらを優先してください。</p>';
+      '<p class="note">心停止・徐脈はAHA PALS 2025を参照。出生時の新生児蘇生は対象外です。製剤濃度と施設の手順を確認してください。</p>';
     function draw() {
       var w = nv('pw'), a = $('pa').value === '' ? -1 : nv('pa');
+      if (($('pw').value !== '' && (w < 0.3 || w > 150)) || ($('pa').value !== '' && (a < 0 || a >= 18))) {
+        $('pest').textContent = '';
+        $('pout').innerHTML = '<p class="empty">小児の体重（0.3〜150kg）・年齢（0歳以上18歳未満）を確認してください</p>';
+        return;
+      }
       var est = a >= 1 && a <= 10 ? a * 2 + 8 : a >= 0 && a < 1 ? Math.round((a * 12 + 9) / 2 * 10) / 10 : 0;
       $('pest').textContent = est ? '年齢からの推定体重：' + est + ' kg' + (w ? '' : '（体重が空欄ならこれで計算）') : '';
-      if (!w) w = est;
+      if (!w && est) {
+        w = est;
+        $('pest').textContent = '推定体重 ' + w + ' kg で計算中。実測体重が分かれば入力してください。';
+      }
       if (!w) { $('pout').innerHTML = '<p class="empty">体重か年齢を入れてください</p>'; return; }
       var L = function (n, v, s) { return '<li><b>' + n + '</b><span class="v">' + v + '</span>' + (s ? '<small>' + s + '</small>' : '') + '</li>'; };
       var cap = function (x, m) { return Math.min(x, m); };
       var h = '<section class="tcard"><h2>心停止</h2><ul class="plist">' +
-        L('アドレナリン', r2(cap(0.01 * w, 1)) + ' mg（' + r2(cap(0.1 * w, 10)) + ' mL）', '0.01mg/kg 静注・骨髄内（1回1mgまで）。ボスミン1mg＋生食9mL＝0.1mg/mL を0.1mL/kg。3〜5分ごと') +
-        L('除細動', r2(2 * w) + ' J → ' + r2(4 * w) + ' J', '初回2J/kg、2回目4J/kg、以後4〜10J/kg（成人量まで）') +
-        L('アミオダロン', r2(cap(5 * w, 300)) + ' mg', '5mg/kg（1回300mgまで）、VF・無脈性VTで。3回まで') +
+        L('アドレナリン', rnd(cap(0.01 * w, 1)) + ' mg（' + rnd(cap(0.1 * w, 10)) + ' mL）', '0.01mg/kg 静注・骨髄内（1回1mgまで）。ボスミン注1mg（1mL）＋生食9mL＝0.1mg/mL を0.1mL/kg。3〜5分ごと') +
+        L('除細動', r2(2 * w) + ' J → ' + r2(4 * w) + ' J', '初回2J/kg、2回目4J/kg、以後4〜10J/kg（使用機器の成人量を超えない。表示は体重換算値）') +
+        L('アミオダロン', '初回 ' + r2(cap(5 * w, 300)) + ' mg、追加時は1回 ' + r2(cap(5 * w, 150)) + ' mg', '除細動抵抗性のVF・無脈性VT。5mg/kg、初回最大300mg、追加は1回最大150mg。計3回まで') +
         L('リドカイン', r2(cap(1 * w, 100)) + ' mg', '1mg/kg（アミオダロンの代わり）') + '</ul></section>';
       h += '<section class="tcard"><h2>不整脈・徐脈</h2><ul class="plist">' +
         L('アデノシン', r2(cap(0.1 * w, 6)) + ' mg → ' + r2(cap(0.2 * w, 12)) + ' mg', '初回0.1mg/kg（6mgまで）、2回目0.2mg/kg（12mgまで）。急速静注＋生食で後押し') +
         L('同期カルディオバージョン', r2(0.5 * w) + '〜' + r2(1 * w) + ' J → ' + r2(2 * w) + ' J', '0.5〜1J/kg、効かなければ2J/kg') +
-        L('アトロピン', r2(cap(0.02 * w, 0.5)) + ' mg', '0.02mg/kg（1回0.5mgまで）。迷走神経による徐脈に') + '</ul></section>';
+        L('アトロピン', rnd(Math.max(0.1, cap(0.02 * w, 0.5))) + ' mg', '0.02mg/kg（最小0.1mg、最大0.5mg）。迷走神経緊張・原発性房室ブロックによる徐脈で静注・骨髄内。必要時は1回再投与可') + '</ul></section>';
       h += '<section class="tcard"><h2>ショック・代謝</h2><ul class="plist">' +
         L('輸液ボーラス', r2(10 * w) + '〜' + r2(20 * w) + ' mL', '10〜20mL/kg を5〜20分で。毎回評価') +
         L('ブドウ糖', r2(0.5 * w) + '〜' + r2(1 * w) + ' g（10%液 ' + r2(5 * w) + '〜' + r2(10 * w) + ' mL）', '0.5〜1g/kg') +
         L('グルコン酸カルシウム（8.5%）', r2(cap(0.7 * w, 23)) + ' mL', '60mg/kg（2gまで）。高K・低Ca・Ca拮抗薬中毒') +
         L('炭酸水素ナトリウム（8.4%）', r2(1 * w) + ' mL（' + r2(w) + ' mEq）', '1mEq/kg。ルーチンには使わない') + '</ul></section>';
       h += '<section class="tcard"><h2>けいれん・その他</h2><ul class="plist">' +
-        L('ミダゾラム 静注', r2(cap(0.15 * w, 10)) + ' mg', '0.15mg/kg（ミダフレッサ）。追加は0.1〜0.3mg/kg') +
-        L('ジアゼパム 静注', r2(cap(0.3 * w, 10)) + '〜' + r2(cap(0.5 * w, 10)) + ' mg', '0.3〜0.5mg/kg（1回10mgまで）') +
+        L('ミダゾラム 静注', rnd(cap(0.15 * w, 10)) + ' mg', '0.15mg/kg（ミダフレッサ）。追加は0.1〜0.3mg/kg') +
+        L('ジアゼパム 静注', rnd(cap(0.3 * w, 10)) + '〜' + rnd(cap(0.5 * w, 10)) + ' mg', '0.3〜0.5mg/kg（1回10mgまで）') +
         L('ナロキソン', r2(cap(0.1 * w, 2)) + ' mg', '0.1mg/kg（2mgまで）。呼吸抑制が軽ければ少量から') +
-        L('アドレナリン 筋注（アナフィラキシー）', r2(cap(0.01 * w, 0.5)) + ' mg', '0.01mg/kg（0.5mgまで）大腿外側に') + '</ul></section>';
+        L('アドレナリン 筋注（アナフィラキシー）', rnd(cap(0.01 * w, 0.5)) + ' mg', '1mg/mL製剤で0.01mg/kg（最大0.5mg）。大腿前外側に筋注。心停止の静注用とは濃度が異なります') + '</ul></section>';
       var ett = a >= 2 ? '<li><b>挿管チューブ</b><span class="v">カフあり ' + r2(a / 4 + 3.5) + ' / カフなし ' + r2(a / 4 + 4) + ' mm</span><small>深さ（口角）≒ 内径×3 ＝ ' + r2((a / 4 + 3.5) * 3) + ' cm</small></li>' :
         a >= 0 ? '<li><b>挿管チューブ</b><span class="v">' + (a < 1 ? 'カフあり 3.0〜3.5 mm' : 'カフあり 3.5〜4.0 mm') + '</span><small>深さ（口角）≒ 内径×3</small></li>' : '<li><b>挿管チューブ</b><span class="v">年齢を入れると出ます</span></li>';
       h += '<section class="tcard"><h2>気道</h2><ul class="plist">' + ett + '</ul></section>';
@@ -648,7 +679,7 @@
   /* 腎機能 */
   function ccrCalc() {
     var R = S.renal || {}, age = parseFloat(R.age), w = parseFloat(R.w), cr = parseFloat(R.cr), f = R.sex === 'f';
-    if (!(age > 0 && w > 0 && cr > 0)) return null;
+    if (!(age >= 18 && age < 140 && w > 0 && cr > 0 && isFinite(w) && isFinite(cr))) return null;
     var ccr = (140 - age) * w / (72 * cr) * (f ? 0.85 : 1);
     var egfr = 194 * Math.pow(cr, -1.094) * Math.pow(age, -0.287) * (f ? 0.739 : 1);
     return { ccr: ccr, egfr: egfr };
@@ -656,20 +687,20 @@
   function renalBox(compact) {
     var c = ccrCalc();
     if (!c) return compact ? '<p class="rbox empty2"><a href="#/renal">年齢・体重・Crを入れると、ここに Ccr が出ます →</a></p>' : '';
-    return '<p class="rbox"><b>Ccr ' + Math.round(c.ccr) + '</b> mL/分<span>eGFR ' + Math.round(c.egfr) + '</span><a href="#/renal">変える</a></p>';
+    return '<p class="rbox"><b>Ccr ' + c.ccr.toFixed(2) + '</b> mL/分<span>eGFR ' + c.egfr.toFixed(2) + '</span><a href="#/renal">変える</a></p>';
   }
   function renalPage() {
     setTab('home');
     var R = S.renal || (S.renal = {});
-    view.innerHTML = toolHead('腎機能', 'Ccr と eGFR を出す', '#0d9488', 'kidney') +
+    view.innerHTML = toolHead('腎機能', '成人のCcrとeGFR（18歳以上）', '#0d9488', 'kidney') +
       '<section class="tcard"><div class="tgrid">' + numIn('ra', '年齢', R.age || '', '歳') + numIn('rw', '体重', R.w || '', 'kg') + numIn('rc', '血清Cr', R.cr || '', 'mg/dL') +
       '<label class="tin"><span>性別</span><span class="sexs"><button type="button" data-s="m" aria-pressed="' + (R.sex !== 'f') + '">男</button><button type="button" data-s="f" aria-pressed="' + (R.sex === 'f') + '">女</button></span></label></div>' +
       '<div id="rres"></div></section>' +
-      '<p class="note">入れた値は、薬のページの「腎機能」にも出ます。やせた人や高齢の人では高めに出ます。</p>';
+      '<p class="note">入れた値は、薬のページの「腎機能」にも出ます。筋肉量が少ない場合は過大評価しやすく、急性腎障害などでCrが変動中は推算値が不正確になります。</p>';
     function draw() {
       var c = ccrCalc();
-      $('rres').innerHTML = c ? '<div class="rbig"><div><small>Ccr（Cockcroft-Gault）</small><b>' + Math.round(c.ccr) + '</b><em>mL/分</em></div><div><small>eGFR</small><b>' + Math.round(c.egfr) + '</b><em>mL/分/1.73m²</em></div></div>' +
-        '<p class="rstage">' + (c.ccr >= 50 ? '多くの薬で減量は不要' : c.ccr >= 30 ? '腎排泄の薬は減量を考える（30〜50）' : c.ccr >= 10 ? '多くの腎排泄の薬で減量が要る（10〜30）' : '高度低下（10未満）。透析中の量を確かめる') + '</p>' : '<p class="empty">年齢・体重・Crを入れてください</p>';
+      $('rres').innerHTML = c ? '<div class="rbig"><div><small>Ccr（Cockcroft-Gault）</small><b>' + c.ccr.toFixed(2) + '</b><em>mL/分</em></div><div><small>eGFR</small><b>' + c.egfr.toFixed(2) + '</b><em>mL/分/1.73m²</em></div></div>' +
+        '<p class="rstage">用量調整には薬剤ごとに指定された指標を使います。Ccrと体表面積で補正したeGFRは別の値です。境界付近は丸めに注意してください。</p>' : '<p class="empty">18歳以上の年齢・体重・血清Crを入力してください。小児には成人の式を使用できません。</p>';
     }
     [['ra', 'age'], ['rw', 'w'], ['rc', 'cr']].forEach(function (x) { $(x[0]).addEventListener('input', function () { R[x[1]] = $(x[0]).value; save(); draw(); }); });
     view.querySelectorAll('.sexs button').forEach(function (b) { b.addEventListener('click', function () { R.sex = b.dataset.s; save(); view.querySelectorAll('.sexs button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); }); });
@@ -773,7 +804,7 @@
     if (KPBY[d.n]) h += sect('s-k', '', 'こんな症状に', '<ul class="kpuse">' + KPBY[d.n].map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('') + '</ul><p class="spmore"><a href="#/kampo">漢方の使い分け →</a></p>');
     if (spr) h += sect('s-s', '', '効く菌（目安）', spChips(spr) + '<p class="spmore"><a href="' + (spr.f ? '#/afx' : '#/abx') + '">' + (spr.f ? '抗真菌薬' : '抗菌薬') + 'どうしで比べる →</a></p>');
     h += sect('s-r', '', '腎機能', renalBox(true) + para(d.r));
-    h += sect('s-p', 'kid', '小児', para(d.p) + (d.pc ? wtInput('w1') + '<div id="calc1">' + calcHTML(d, getW()) + '</div>' : ''));
+    h += sect('s-p', 'kid', '小児', para(d.p) + (d.pc ? wtInput('w1') + '<p class="note">年齢・適応・腎機能は自動判定しません。該当する用量欄を確認してください。</p>' + '<div id="calc1">' + calcHTML(d, getW()) + '</div>' : ''));
     h += sect('s-x', 'x', '禁忌', para(d.x));
     h += '<div class="pair">' + sect('s-a', '', '主な副作用', para(d.a)) + sect('s-i', '', '相互作用', para(d.i)) + '</div>';
     if (d.g) h += sect('s-g', '', '妊婦・授乳', '<p class="gline"><span class="gl gl' + d.g[0] + '"><b>妊婦</b>' + esc(gInfo(d, 'preg').lab) + '</span><span class="gl gl' + d.g[2] + '"><b>授乳</b>' + esc(GLAB.lact[d.g[2]]) + '</span></p>' + (d.g[1] ? '<p class="gq">' + esc(d.g[1]) + '</p>' : ''));
@@ -823,7 +854,7 @@
     view.innerHTML = '<div class="pagehead" style="--c:var(--kid)"><span class="ico lg" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><div><h1>小児量</h1><p class="num">' + all.length + ' 剤。体重を入れると量を出します</p></div></div>' +
       '<div class="spseg"><a href="#/kids" aria-current="false">セット</a><a href="#/kids/all" aria-current="true">一覧</a></div>' +
       '<div class="kidtop">' + wtInput('w2') + '<div class="fchips"><button type="button" data-k="" aria-pressed="' + (!kidCat) + '">すべて</button>' +
-      cs.map(function (c) { return '<button type="button" data-k="' + esc(c.id) + '" aria-pressed="' + (kidCat === c.id) + '">' + esc(c.name.split('・')[0]) + '</button>'; }).join('') + '</div></div><ul class="kidlist" id="klist"></ul>' + NOTE;
+      cs.map(function (c) { return '<button type="button" data-k="' + esc(c.id) + '" aria-pressed="' + (kidCat === c.id) + '">' + esc(c.name.split('・')[0]) + '</button>'; }).join('') + '</div></div><p class="note">年齢・適応・腎機能は自動判定しません。対象の用量欄を確認してください。</p><ul class="kidlist" id="klist"></ul>' + NOTE;
     function draw() {
       var w = getW();
       var ds = all.filter(function (d) { return !kidCat || d.cat === kidCat; }).sort(byKana);
