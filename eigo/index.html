@@ -2648,7 +2648,7 @@ function kcEnd(){
 }
 /* ---------- トリアージ外来：英語の訴えを読んで、赤（すぐ診る）・緑（待てる）に振り分ける。3回まちがえたら終わり。だんだん持ち時間が短く ---------- */
 var TG = null, TG_COL = {r:['赤','すぐ診る'], g:['緑','待てる']};
-var TG_CLS = [[40,'S','外来の司令塔'],[28,'A','ベテラン受付ナース'],[18,'B','頼れるトリアージ係'],[10,'C','見習いトリアージ係'],[4,'D','受付デビュー'],[0,'E','はじめての受付']];
+var TG_CLS = [[100,'S','外来の司令塔'],[70,'A','ベテラン受付ナース'],[45,'B','頼れるトリアージ係'],[25,'C','見習いトリアージ係'],[10,'D','受付デビュー'],[0,'E','はじめての受付']];
 function tgCls(n){ for(var i = 0; i < TG_CLS.length; i++) if(n >= TG_CLS[i][0]) return TG_CLS[i]; return TG_CLS[TG_CLS.length-1]; }
 function tgIntro(){
   closeSheet(); L = null; tgStop();
@@ -2679,7 +2679,7 @@ function tgNext(){
   if(!TG) return; TG.lock = false; TG.i++;
   if(TG.i >= TG.deck.length) tgDeal();
   var c = TG.deck[TG.i], el = $('tgC');
-  TG.lim = Math.max(4, 10 - TG.n * 0.2); TG.t0 = performance.now(); TG.c = c;
+  TG.lim = Math.max(2.4, 8 - TG.n * 0.09); TG.t0 = performance.now(); TG.c = c;
   el.className = 'tgcard'; void el.offsetWidth; el.className = 'tgcard in';
   var fc = TG.fq.shift(); TG.fq.push(Math.floor(Math.random() * 9));
   var qe = $('tgQ'); if(qe){ qe.className = 'tgq'; void qe.offsetWidth; qe.className = 'tgq mv'; qe.innerHTML = '<small>待合室</small>'+TG.fq.slice(0, 5).map(function(f){ return '<div class="face">'+face(f, 'oh')+'</div>'; }).join(''); }
@@ -3478,7 +3478,7 @@ var ACH = [
   {id:'rankSS', name:'院内の伝説', how:'英語力ランクで SS を取る', ok:function(){ return !!(S.rank && S.rank.best && S.rank.best.r === 'SS'); }},
   {id:'moon', name:'月面着陸', how:'つづりロケットで月に着く', ok:function(){ return !!(S.roc && S.roc.best >= MR_CLS[0][0]); }},
   {id:'tr40', name:'線路の主', how:'ことばトロッコで40駅', ok:function(){ return !!(S.tr && S.tr.best >= 40); }},
-  {id:'tg40', name:'外来の司令塔', how:'トリアージ外来で40人', ok:function(){ return !!(S.tg && S.tg.best >= 40); }},
+  {id:'tg100', name:'外来の司令塔', how:'トリアージ外来で100人', ok:function(){ return !!(S.tg && S.tg.best >= 100); }},
   {id:'tr240', name:'水路の主', how:'つづりボートで40門', ok:function(){ return !!(S.tr2 && S.tr2.best >= 40); }},
   {id:'kc30', name:'カルテの守護神', how:'カルテチェックで30人正解', ok:function(){ return !!(S.kc && S.kc.best >= 30); }},
   {id:'ward', name:'病棟の名探偵', how:'病室パズルの最終問題を解く', ok:function(){ return !!(S.ward && S.ward.st && S.ward.st[WARD.stages.length - 1]); }}
