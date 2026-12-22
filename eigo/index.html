@@ -202,6 +202,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .drb .who{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:99px;padding:2px 8px;margin-bottom:4px}
 .drb .en{font:700 16.5px/1.45 Inter,sans-serif}.drb .ja{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.5}
 .rkbar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 10px}.rkbar i{display:block;height:100%;width:100%;background:var(--amber);transition:width .1s linear}
+.rktype{display:grid;gap:10px}.rktype input::placeholder{color:#b9b2a4;font-size:16px}.rkfill{margin:14px 0 6px;font-size:21px;font-weight:800;line-height:1.55;text-align:center}.rkfill b{color:var(--seal);letter-spacing:.12em;white-space:nowrap}.rkfja{text-align:center;color:var(--mut);font-weight:700;font-size:14px;margin:0 0 14px}
+.rktype input{width:100%;height:56px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);font:800 22px Inter,sans-serif;color:var(--ink);text-align:center}
+.rktype input.right{border-color:var(--mon);background:#e6f6ec}.rktype input.wrong{border-color:var(--seal);background:#fde9e4}
+.rkfix{margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:12px;text-align:center;display:grid;gap:2px}.rkfix b{font-size:22px}.rkfix span{font-size:14px;color:var(--mut);font-weight:700}.rkfix small{font-size:12px;color:var(--seal);font-weight:800}
 .rkq{display:flex;align-items:center;justify-content:center;gap:8px;min-height:96px;margin:10px 0 16px;font-size:26px;font-weight:900;text-align:center;line-height:1.35}
 .rkstamp{width:150px;height:150px;border-radius:50%;border:7px solid var(--seal);color:var(--seal);display:grid;place-items:center;font:900 54px Inter,sans-serif;letter-spacing:-.04em;transform:rotate(-10deg);margin:6px auto 4px;animation:stampin .35s cubic-bezier(.2,1.6,.4,1)}
 .rkrev{flex:1;min-height:100%;background:#0d1210;color:#eafff3;display:grid;place-items:center;overflow:hidden}
@@ -1832,13 +1836,16 @@ function rankTab(){
     + '<div><div class="dela" style="font-size:19px">'+(lastH ? esc(rankOf(lastH.score)[2]) : 'まだ判定なし')+'</div>'
     + '<p class="note" style="margin:4px 0 0">'+(lastH ? '前回 '+lastH.score+'点'+(b ? '・最高 '+b.r+'（'+b.score+'点）' : '') : 'いまの英語力を、'+(rkSS() ? 'SS〜Fの10段階' : 'S〜Fの9段階')+'で判定します。1日1回。結果がよければ、外来を飛び級できます。')+'</p></div></div>'
     + '<button class="pb" type="button" data-rkstart="1"'+(done || !TTS && false ? ' disabled' : '')+' style="margin-top:14px">'+(done ? '今日は受験済み。また明日！' : '今日の判定を受ける')+'</button>'
-    + '<p class="note" style="text-align:center">20問、1問'+RK_SEC+'秒。速く正しく答えるほど高得点です。</p>'
+    + '<p class="note" style="text-align:center">'+(done ? '' : '<b style="color:var(--ink)">'+RK_TIER[rankTier()][0]+'</b>　')+'20問。選ぶ問題のほか、書いて答える問題も出ます。速く正しく答えるほど高得点。</p>'
     + (hist.length ? '<div class="h2" style="margin-top:22px">これまでの判定</div><div class="rkhist" style="height:120px;margin-top:22px">'+hist.map(function(h){ return '<i style="height:'+Math.max(6, Math.round(h.score / 60 * 100))+'%"><b>'+h.r+'</b></i>'; }).join('')+'</div>' : '')
     + '<div class="h2" style="margin-top:22px">ランク表</div><div class="chart"><dl>'+RANKS.filter(function(r){ return r[1] !== 'SS' || rkSS(); }).map(function(r){ return '<dt>'+r[1]+'</dt><dd>'+r[0]+'点〜　'+esc(r[2])+'</dd>'; }).join('')+'</dl></div>';
 }
 /* 前回のレベル別の正解率から、出題の配分を決める。できたレベルは確認の2問だけにして、境目のレベルを厚くする */
 /* 前回 S 以上なら、次は上級・専門だけの難しい編成。SS はこの編成でしか出ない */
-function rankHard(){ var h = S.rank && S.rank.hist; return !!(h && h.length && h[h.length - 1].score >= 56); }
+function rankHard(){ return rankTier() === 'top'; }
+/* 前回の点で3つに分ける：初心者（A未満）・上級者（A〜AAA）・S級以上（S以上） */
+function rankTier(){ var h = S.rank && S.rank.hist, sc = h && h.length ? h[h.length - 1].score : 0; return sc >= 56 ? 'top' : sc >= 38 ? 'adv' : 'beg'; }
+var RK_TIER = {beg:['初心者向け', 3, 0], adv:['上級者向け', 4, 3], top:['S級以上向け', 5, 5]};   /* [名前, 穴うめの数, ディクテーションの数] */
 function rankPlan(){
   if(rankHard()) return {1:0, 2:0, 3:4, 4:16};
   var last = S.rank && S.rank.last, n = {1:5, 2:5, 3:5, 4:5};
@@ -1861,11 +1868,24 @@ function rankStart(){
       var it = k === 'phrase' ? ps.pop() : ws.pop(); if(it && k === 'hear' && isAbbr(it)) k = 'en2ja'; if(it) qs.push({it:it, k:k, lv:lv});
     }
   });
+  /* 選択肢だけだと当てずっぽうでも点が取れるので、書く問題を7問混ぜる。
+     文の穴うめと、聞いて書くディクテーション（1〜3語、上級者以上）。数は RK_TIER。単語をそのまま書かせる問題は出さない。上のレベルから優先 */
+  var okDict = function(q){ var e = q.it.en; return q.it.t === 'w' && !isAbbr(q.it) && /^[a-z][a-z' -]*[a-z]$/i.test(e) && e.length <= 24 && e.split(/[ -]/).length <= 3; };
+  var tier = RK_TIER[rankTier()], nd = TTS ? tier[2] : 0, nf = tier[1] + (tier[2] - nd), used = {};
+  qs.filter(okDict).sort(function(a, b){ return b.lv - a.lv || Math.random() - 0.5; }).slice(0, nd).forEach(function(q){ q.k = 'dict'; used[qs.indexOf(q)] = 1; });
+  qs.map(function(q, i){ return i; }).filter(function(i){ return !used[i]; }).sort(function(a, b){ return (qs[b].k === 'phrase') - (qs[a].k === 'phrase') || qs[b].lv - qs[a].lv || Math.random() - 0.5; }).slice(0, nf).forEach(function(i){
+    var q = qs[i], it = q.it;
+    if(it.t !== 'p'){ var pp = shuf(ALL.filter(function(x){ return x.lv === q.lv && x.t === 'p' && x.ja.length <= 34 && !qs.some(function(y){ return y.it === x; }); })); if(!pp.length) return; it = q.it = pp[0]; }
+    var bl = dkBlanks(it, 1), wi = bl.idx[0]; if(wi == null) return;
+    q.k = 'fill'; q.toks = bl.toks; q.wi = wi; q.ans = bl.toks[wi].replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, '');
+  });
   RK = {hard:rankHard(), qs:qs, i:0, ok:0, by:{1:[0,0],2:[0,0],3:[0,0],4:[0,0]}, fast:0, lock:false, t0:0, tm:0};
   rankDraw();
 }
+var RK_TSEC = 25;
 function rankDraw(){
   var q = RK.qs[RK.i], it = q.it;
+  if(q.k === 'fill' || q.k === 'dict') return rankDrawType(q);
   q.os = shuf([it].concat(similar(it, 3)));
   var jaOpts = q.k !== 'ja2en';
   var head = q.k === 'hear' ? '<div class="rkq">'+spkBtn(it.en)+'<span style="color:var(--mut);font-size:16px">聞こえた言葉の意味は？</span></div>'
@@ -1881,6 +1901,36 @@ function rankDraw(){
     if(el) el.style.width = Math.max(0, left * 100) + '%';
     if(left <= 0) rankAnswer(-1);
   }, 100);
+}
+/* つづりを打つ問題・ディクテーション */
+function rankDrawType(q){
+  var it = q.it, dict = q.k === 'dict';
+  var head = dict ? '<div class="rkq">'+spkBtn(it.en)+'<span style="color:var(--mut);font-size:16px">聞こえた英語を書こう</span></div>'
+    : '<div class="rkfill en">'+q.toks.map(function(t, i){ if(i !== q.wi) return esc(t); var m = t.match(/^([^A-Za-z']*)([A-Za-z']+)([^A-Za-z']*)$/) || ['', '', t, '']; return esc(m[1])+'<b>'+esc(m[2].charAt(0))+m[2].slice(1).replace(/./g, '_')+'</b>'+esc(m[3]); }).join(' ')+'</div><p class="rkfja">'+esc(it.ja)+'</p>';
+  $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-rk="x" aria-label="やめる">×</button><div class="rkbar"><i id="rkt"></i></div><b style="font:800 14px Inter,sans-serif;min-width:48px;text-align:right">'+(RK.i+1)+'/'+RK.qs.length+'</b></div>'
+    + '<div class="lbody"><div class="in"><span class="newtag" style="background:'+LVC[q.lv][0]+'">'+LVC[q.lv][1]+'</span>'+head
+    + '<form class="rktype" id="rkf" autocomplete="off"><input id="rkin" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="'+(dict ? (it.en.indexOf(' ') > 0 ? it.en.split(' ').length+'語' : '1語') : '空いている1語')+'">'
+    + '<button class="pb" type="submit">答える</button></form><div id="rkans"></div></div></div>';
+  RK.lock = false; RK.t0 = Date.now();
+  var inp = $('rkin'); setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 60);
+  $('rkf').onsubmit = function(e){ e.preventDefault(); rankType(inp.value); };
+  if(dict) setTimeout(function(){ if(RK && RK.qs[RK.i] === q) speak(it.en); }, 300);
+  clearInterval(RK.tm);
+  RK.tm = setInterval(function(){
+    if(!RK) return; var left = 1 - (Date.now() - RK.t0) / (RK_TSEC * 1000), el = $('rkt');
+    if(el) el.style.width = Math.max(0, left * 100) + '%';
+    if(left <= 0) rankType(inp.value, true);
+  }, 100);
+}
+function rkNorm(t){ return String(t || '').toLowerCase().replace(/[’`]/g, "'").replace(/[-‐]/g, ' ').replace(/[^a-z' ]/g, '').replace(/\s+/g, ' ').trim(); }
+function rankType(v, timeUp){
+  if(!RK || RK.lock) return; RK.lock = true; clearInterval(RK.tm);
+  var q = RK.qs[RK.i], nv = rkNorm(v), ok = !!nv && (q.k === 'fill' ? nv === rkNorm(q.ans) : nv === rkNorm(q.it.en)), sec = (Date.now() - RK.t0) / 1000;
+  var inp = $('rkin'); if(inp){ inp.disabled = true; inp.classList.add(ok ? 'right' : 'wrong'); try{ inp.blur(); }catch(e){} }
+  $('rkans').innerHTML = ok ? '' : '<div class="rkfix"><b class="en">'+esc(q.k === 'fill' ? q.ans : q.it.en)+'</b><span>'+esc(q.it.ja)+'</span>'+(timeUp && !rkNorm(v) ? '<small>時間切れ</small>' : '')+'</div>';
+  RK.by[q.lv][1]++;
+  if(ok){ SND.ok(); RK.ok++; RK.by[q.lv][0]++; if(sec < 10) RK.fast++; } else { SND.ng(); seen(q.it, false); }
+  setTimeout(function(){ if(!RK) return; RK.i++; if(RK.i < RK.qs.length) rankDraw(); else rankEnd(); }, ok ? 600 : 1900);
 }
 function rankAnswer(k){
   if(!RK || RK.lock) return; RK.lock = true; clearInterval(RK.tm);
