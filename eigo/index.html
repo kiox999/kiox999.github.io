@@ -3568,8 +3568,8 @@ function rbStop(){
   var src = RB.src, g = RB.gain, t = AC.currentTime; RB.src = null; RB.gain = null;
   try{ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); src.stop(t + 0.7); }catch(e){}
 }
-/* ことばトロッコのBGM */
-var TB = {buf:null, src:null, gain:null, want:false, loading:false, vol:0.12, duck:false};
+/* ことばトロッコ・つづりボートのBGM（ゲームごとに曲がちがう） */
+var TB = {buf:null, bufs:{}, src:null, gain:null, want:false, loading:'', vol:0.12, duck:false, file:''};
 function tbVol(){ return TB.duck ? TB.vol * 0.35 : TB.vol; }
 /* 音声問題のあいだは曲を小さく */
 function tbDuck(on){ TB.duck = !!on; if(TB.gain && !document.hidden){ try{ TB.gain.gain.setTargetAtTime(tbVol(), AC.currentTime, 0.12); }catch(e){} } }
@@ -3578,9 +3578,10 @@ function tbStart(){
   if(!S.tbgm) return; TB.want = true;
   try{
     AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume();
-    if(TB.buf){ tbPlay(); return; }
-    if(TB.loading) return; TB.loading = true;
-    fetch('bgm-trolley.m4a').then(function(r){ return r.arrayBuffer(); }).then(function(b){ AC.decodeAudioData(b, function(buf){ TB.buf = buf; TB.loading = false; tbPlay(); }, function(){ TB.loading = false; }); }).catch(function(){ TB.loading = false; });
+    var f = TR_ALT ? 'bgm-boat.m4a' : 'bgm-trolley.m4a'; TB.file = f;
+    if(TB.bufs[f]){ TB.buf = TB.bufs[f]; tbPlay(); return; }
+    TB.buf = null; if(TB.loading === f) return; TB.loading = f;
+    fetch(f).then(function(r){ return r.arrayBuffer(); }).then(function(b){ AC.decodeAudioData(b, function(buf){ TB.bufs[f] = buf; if(TB.loading === f) TB.loading = ''; if(TB.file === f){ TB.buf = buf; tbPlay(); } }, function(){ TB.loading = ''; }); }).catch(function(){ TB.loading = ''; });
   }catch(e){}
 }
 function tbPlay(){
@@ -3652,7 +3653,7 @@ function staffRoll(ach, demo){
     + '<div class="edsec"><small>急患のみなさん</small><div class="edfaces">'+pts.map(function(k){ return '<div><i>'+face(k.face,'yay')+'</i><span>'+esc(k.who)+'</span></div>'; }).join('')+'</div></div>'
     + sec('外来ドラマ', ['医師　サトウ・タナカ・モリ', '看護師　キムラ・ヤマダ', '受付　ナカムラ　　薬剤師　オガワ', '患者さんとご家族のみなさん'])
     + sec('STAFF', ['企画・制作　カシオレ侍'])
-    + sec('MUSIC', ['「How Are You Feeling Today?」', 'BGM1〜4（リズムで聞き流し）', '「Deep Field Drift」（つづりロケット）', '「Lilting Café Waltz」（病室パズル）', '「Pixel Boss Battle」（ことばトロッコ）', 'Suno で作成'])
+    + sec('MUSIC', ['「How Are You Feeling Today?」', 'BGM1〜4（リズムで聞き流し）', '「Deep Field Drift」（つづりロケット）', '「Lilting Café Waltz」（病室パズル）', '「Cascade Serenade」（つづりボート）', '「Pixel Boss Battle」（ことばトロッコ）', 'Suno で作成'])
     + sec('VOICE', ['お使いの端末の読み上げ音声'])
     + sec('教材', ['単語 '+ALL.filter(function(x){ return x.t === 'w'; }).length.toLocaleString('ja-JP')+'語', 'フレーズ '+ALL.filter(function(x){ return x.t === 'p'; }).length+'文', 'ドラマ '+DRAMA.length+'話'])
     + '<div class="edsec"><small>あなたの記録</small><div class="edrec"><div><b>'+cleared+'</b><span>診た番号</span></div><div><b>'+learned.toLocaleString('ja-JP')+'</b><span>習ったことば</span></div><div><b>'+rk+'</b><span>最高ランク</span></div><div><b>'+Math.floor(g.xpTotal||0).toLocaleString('ja-JP')+'</b><span>累計XP</span></div></div></div>'
