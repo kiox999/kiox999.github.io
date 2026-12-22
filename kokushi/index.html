@@ -3913,7 +3913,7 @@ var DRUGS = (REF.drugs||[]).map(function(d){
            keys:keys, link:keys.filter(function(k){ return nl.indexOf(k) < 0; }),
            q:refQs(keys.filter(function(k){ return nl.indexOf(k) < 0; })) };
 });
-var TERMS = [].map(function(t){
+var TERMS = (REF.terms || []).map(function(t){
   return { n:t.n, c:t.c, k:t.k, b:t.b, kind:'term', y:t.y||'', ab:'', keys:[t.n], q:refQs([t.n]) };
 });
 function studyItems(){ return studyTab==='drug' ? DRUGS : (studyTab==='term' ? TERMS : ENCYC); }
@@ -4054,7 +4054,7 @@ function renderStudy(){
   var items = studyItems();
   h += '<h1 style="margin:8px 0 4px">事典</h1>';
   h += '<div class="sttabs" role="tablist">'
-     + [['dis','疾患',ENCYC.length],['drug','薬剤',DRUGS.length],['term','略語・検査値',TERMS.length]].filter(function(t){ return (t[0] !== 'dis' || ENCYC.length) && t[0] !== 'term'; }).map(function(t){
+     + [['dis','疾患',ENCYC.length],['drug','薬剤',DRUGS.length],['term','略語・検査値',TERMS.length]].filter(function(t){ return (t[0] !== 'dis' || ENCYC.length) && (t[0] !== 'term' || TERMS.length); }).map(function(t){
          return '<button type="button" role="tab" class="sttab'+(studyTab===t[0]?' on':'')+'" data-stab="'+t[0]+'">'+t[1]+'<span>'+t[2]+'</span></button>';
        }).join('') + '</div>';
   if(studyTab==='dis'){
@@ -6479,7 +6479,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "168a691132a8";
+<script>window.BOARD_BUILD = "20261222e501";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
@@ -6771,7 +6771,7 @@ function xLoad(done){
                    br:br, abl:ab, cls:/薬の種類/.test(d.c||''),
                    key:(d.n+' '+br.join(' ')+' '+ab.join(' ')+' '+(d.al||[]).join(' ')).toLowerCase(), plain:xPlain(d.b||'') });
     });
-    [].forEach(function(t){
+    (R.terms || []).forEach(function(t){
       items.push({ s:XREF.term, n:t.n, k:t.k, ab:'', y:t.y||'', c:t.c, p:'', b:t.b||'', nq:0,
                    key:(t.n+' '+(t.y||'')).toLowerCase(), plain:xPlain(t.b||'') });
     });
@@ -6917,7 +6917,7 @@ function xChips(){
   var el = document.getElementById('xchips'); if(!el) return;
   var cnt = {}; XE.items.forEach(function(it){ cnt[it.s.id] = (cnt[it.s.id]||0) + 1; });
   el.innerHTML = '<button class="chip'+(XE.subj?'':' on')+'" data-xs="">すべて '+XE.items.length+'</button>'
-    + SUBJECTS.concat([XREF.drug]).map(function(s){ return '<button class="chip'+(XREF[s.id]?'':' sj-'+s.id)+(XE.subj===s.id?' on':'')+'" data-xs="'+s.id+'">'+esc(s.short)+' '+(cnt[s.id]||0)+'</button>'; }).join('');
+    + SUBJECTS.concat([XREF.drug, XREF.term]).map(function(s){ return '<button class="chip'+(XREF[s.id]?'':' sj-'+s.id)+(XE.subj===s.id?' on':'')+'" data-xs="'+s.id+'">'+esc(s.short)+' '+(cnt[s.id]||0)+'</button>'; }).join('');
 }
 function openXenc(q){
   XE.q = q || XE.q; XE.open = null; XE.limit = 150;
@@ -6925,7 +6925,7 @@ function openXenc(q){
   document.getElementById('hub').classList.add('hide');
   v.classList.remove('hide');
   v.innerHTML = '<div class="xtop"><button class="xback" type="button" id="xback">‹ 戻る</button><h1>全科目の事典検索</h1></div>'
-    + '<div class="xsub">内科・小児科・救急科の疾患事典と、薬剤・略語・検査値をまとめて探せます。略語（AKI、DKAなど）・商品名・本文中の語でも検索できます。</div>'
+    + '<div class="xsub">国試の疾患・薬剤・略語と検査値をまとめて探せます。一般名、計算式の名前、本文中の語でも検索できます。</div>'
     + '<input class="search" id="xq" type="search" lang="ja" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="疾患名・薬剤名・略語（例：敗血症、ボスミン、DKA）" value="'+esc(XE.q)+'">'
     + '<div class="xchips" id="xchips"></div><div id="xres"><div class="xsub2">事典を読み込み中…</div></div>';
   window.scrollTo(0, 0);
