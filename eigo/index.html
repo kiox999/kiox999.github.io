@@ -448,6 +448,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 @keyframes mrgain{0%{box-shadow:0 0 0 0 var(--mon);transform:scaleY(1)}35%{box-shadow:0 0 0 5px color-mix(in srgb,var(--mon) 45%,transparent);transform:scaleY(1.5)}100%{box-shadow:0 0 0 0 transparent;transform:scaleY(1)}}
 .mrsky{position:relative;height:clamp(120px,28vh,250px);margin:8px 12px 0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#96d7f0}
 .mrsky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (max-height:640px){.tg .tgq{display:none}.tg .tgsay{font-size:18px}.tg .tgwho .face{width:54px}}
 @media (min-width:600px) and (min-height:900px){.mrsky{height:clamp(250px,38vh,460px)}.mrja{font-size:26px}.mrbox i{width:32px;height:44px;font-size:28px}}
 .mrd{position:absolute;left:10px;top:8px;display:flex;align-items:baseline;gap:4px;color:#fff;text-shadow:0 1px 3px #0008}.mrd b{font:800 32px/1 Inter,sans-serif}.mrd small{font:800 13px Inter,sans-serif}
 .mrd span{margin-left:8px;font-size:13px;font-weight:900;background:#1b1b1f;color:#fff;border-radius:7px;padding:1px 9px;text-shadow:none}.mrd span.pop{animation:mrpop .5s}
@@ -540,9 +541,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .tg{flex:1;display:flex;flex-direction:column;max-width:660px;width:100%;margin:0 auto;padding:6px 12px calc(12px + env(safe-area-inset-bottom));min-height:0;gap:10px}
 .tghd{display:flex;align-items:center;gap:10px}.tghd .mrbar{height:10px}
 .tglife.hit{animation:shake .4s}.tglife{display:flex;gap:3px;font-size:18px;line-height:1}.tglife i{font-style:normal;color:var(--seal)}.tglife i.off{color:var(--line)}
-.tgwait{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.tgq{display:flex;align-items:flex-end;gap:6px;padding:0 4px;min-height:58px}.tgq small{font-size:11px;font-weight:800;color:var(--mut);margin-right:4px;align-self:center}.tgq .face{width:44px;opacity:.85}.tgq .face:nth-of-type(n+3){width:38px;opacity:.6}.tgq.mv .face{animation:tgq .3s ease-out}@keyframes tgq{from{transform:translateX(50px)}}
-.tgcard{position:relative;min-height:min(46vh,340px);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px;border:2px solid var(--ink);border-radius:16px;background:var(--paper);box-shadow:0 3px 0 var(--ink);overflow:hidden}
+.tgwait{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.tgq{display:flex;align-items:flex-end;gap:6px;padding:0 4px;flex:none}.tgq small{font-size:11px;font-weight:800;color:var(--mut);margin-right:4px;align-self:center}.tgq .face{width:44px;opacity:.85}.tgq .face:nth-of-type(n+3){width:38px;opacity:.6}.tgq.mv .face{animation:tgq .3s ease-out}@keyframes tgq{from{transform:translateX(50px)}}
+.tgcard{position:relative;flex:0 1 min(46vh,340px);min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px;border:2px solid var(--ink);border-radius:16px;background:var(--paper);box-shadow:0 3px 0 var(--ink);overflow:hidden}
 .tgcard.in{animation:tgin .28s ease-out}@keyframes tgin{from{transform:translateX(40px);opacity:0}}
 .tgno{font:800 12px Inter,"Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-spacing:.06em}
 .tgwho{display:flex;gap:14px;align-items:flex-start}.tgwho .face{width:clamp(64px,14vw,96px);flex:none}
@@ -551,7 +552,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .tgres.on{display:flex;animation:tgin .2s}.tgres .st{font:900 26px "Zen Kaku Gothic New",sans-serif}.tgres .ja{font-size:15px;font-weight:700;line-height:1.5}.tgres .why{font-size:13px;color:var(--mut);font-weight:800}
 .tgres .tag{display:inline-block;padding:2px 12px;border-radius:99px;color:#fff;font-weight:900;font-size:14px}
 .tgbtns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;flex:none}
-.tgbtns button{height:clamp(64px,10vh,86px);border:2px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);display:grid;place-items:center;align-content:center;gap:2px;color:#fff;font:900 20px "Zen Kaku Gothic New",sans-serif}
+.tgbtns button{height:clamp(56px,9vh,86px);border:2px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);display:grid;place-items:center;align-content:center;gap:2px;color:#fff;font:900 20px "Zen Kaku Gothic New",sans-serif}
 .tgbtns button small{font-size:12px;font-weight:800;opacity:.9}.tgbtns button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .tgbtns [data-tgp="r"],.tag.r{background:#d63a24}.tgbtns [data-tgp="g"],.tag.g{background:#2f9a5a}
 .kc{flex:1;display:flex;flex-direction:column;max-width:660px;width:100%;margin:0 auto;padding:6px 12px 0;min-height:0;overflow-y:auto}
