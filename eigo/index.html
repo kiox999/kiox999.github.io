@@ -638,7 +638,7 @@ button.kcv:active{background:var(--hl)}.kcv.ed{color:var(--seal)}.kcv s{display:
 <script src="drama2.js"></script>
 <script src="course.js"></script>
 <script src="ward.js?v=3"></script>
-<script src="triage.js?v=2"></script>
+<script src="triage.js?v=3"></script>
 <script>
 (function(){
 'use strict';
@@ -2682,8 +2682,12 @@ function tgNext(){
   TG.lim = Math.max(4, 10 - TG.n * 0.2); TG.t0 = performance.now(); TG.c = c;
   el.className = 'tgcard'; void el.offsetWidth; el.className = 'tgcard in';
   var fc = TG.fq.shift(); TG.fq.push(Math.floor(Math.random() * 9));
-  var qe = $('tgQ'); if(qe){ qe.className = 'tgq'; void qe.offsetWidth; qe.className = 'tgq mv'; qe.innerHTML = '<small>待合室</small>'+TG.fq.slice(0, 5).map(function(f){ return '<div class="face">'+face(f, 'hi')+'</div>'; }).join(''); }
-  el.innerHTML = '<div class="tgno">受付票 No.'+(TG.n + 1)+'</div><div class="tgwho"><div class="face">'+face(fc, 'hi')+'</div><div class="tgsay en">'+esc(c[1])+'</div></div><div class="tgres" id="tgR"></div>';
+  var qe = $('tgQ'); if(qe){ qe.className = 'tgq'; void qe.offsetWidth; qe.className = 'tgq mv'; qe.innerHTML = '<small>待合室</small>'+TG.fq.slice(0, 5).map(function(f){ return '<div class="face">'+face(f, 'oh')+'</div>'; }).join(''); }
+  /* だれの言葉か：本人・付き添い・看護師のメモ（バイタルつき） */
+  var who = /\b(BP|SpO2|HR) \d/.test(c[1]) ? 'note' : /^(My|Our) (diabetic )?(father|mother|mom|dad|baby|husband|wife|son|daughter|child|kid|friend|sister|brother|grandmother|grandfather)\b/.test(c[1]) ? 'fam' : 'pt';
+  var whoL = who === 'note' ? '看護師のメモ' : who === 'fam' ? '付き添いの人' : '患者さん本人';
+  var pic = who === 'note' ? '<svg viewBox="0 0 24 24" style="width:100%"><rect x="5" y="3" width="14" height="18" rx="2" fill="#fff" stroke="#2a3440" stroke-width="1.6"/><path d="M9 3h6v3H9zM8.5 10h7M8.5 13.5h7M8.5 17h4" fill="none" stroke="#2a3440" stroke-width="1.6" stroke-linecap="round"/></svg>' : face(fc, 'oh');
+  el.innerHTML = '<div class="tgno">受付票 No.'+(TG.n + 1)+'　<span style="color:var(--ink)">'+whoL+'</span></div><div class="tgwho"><div class="face">'+pic+'</div><div class="tgsay en">'+esc(c[1])+'</div></div><div class="tgres" id="tgR"></div>';
   cancelAnimationFrame(TG.raf); TG.raf = requestAnimationFrame(tgTick);
 }
 function tgTick(){
