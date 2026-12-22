@@ -2745,7 +2745,7 @@ function trIntro(alt){
   $('les').innerHTML = '<div class="lhead"><button class="x" type="button" data-trx="1" aria-label="とじる">×</button><span style="flex:1"></span></div><div class="rh"><div class="in">'
     + '<div style="display:flex;gap:12px;align-items:center"><div style="width:78px;flex:none">'+mascot('yay')+'</div><div><h2>'+(alt ? 'つづりボート' : 'ことばトロッコ')+'</h2><p class="note">'+(alt ? '水門をくぐって、正しいつづりと意味の水路へ。' : '分かれ道で、正しい答えの線路へ。')+'</p></div></div>'
     + '<div class="chart"><dl><dt>自己ベスト</dt><dd>'+(m.best ? m.best+(alt ? ' 門（' : ' 駅（')+trCls(m.best, alt)[1]+'）' : 'まだなし')+'</dd></dl></div>'
-    + '<p class="note">'+(alt ? '水門の看板をタップして進路を選ぼう。分かれ道で正解の水門だけが開きます。まちがえると扉に激突！進むほど速くなります。' : '分かれ道の標識をタップして線路を切りかえよう。まちがえたら脱線。進むほど速くなります。')+'</p>'
+    + '<p class="note">'+(alt ? '水門の看板をタップして進路を選ぼう。分かれ道で、まちがいの水門だけが閉まります。まちがえると扉に激突！進むほど速くなります。' : '分かれ道の標識をタップして線路を切りかえよう。まちがえたら脱線。進むほど速くなります。')+'</p>'
     + '<div class="opt2"><b>BGM</b><div class="chips"><button class="chip" type="button" data-trbgm="1" aria-pressed="'+S.tbgm+'">オン</button><button class="chip" type="button" data-trbgm="0" aria-pressed="'+(!S.tbgm)+'">オフ</button></div></div>'
     + '<button class="pb" type="button" data-trgo="1">出発</button></div></div>';
 }
@@ -2894,7 +2894,7 @@ function trFrame(now){
   var approach = TR.mode === 'doom';
   var dt = Math.min(0.05, (now - TR.last) / 1000); TR.last = now;
   var s = TR.seg, q = s.q;
-  // 判定後は全レーンを見せたまま正解の門を上げ、進路へ寄せる。
+  // 判定後は全レーンを見せたまま誤答の門を下げ、進路へ寄せる。
   var travel = TR.alt && s.locked && now - s.gateAt < 420 ? 0 : TR.v * dt;
   if(TR.mode === 'go'){
     TR.cz += travel;
@@ -2991,7 +2991,7 @@ function trLockView(x,W,H,now){
   var zoom=miss?1+(n+.35)*trSS(p/.81)*trSS(p/.81):1+4*rush*rush;
   var rise=trSS((TR.cz-s.cz0)/Math.max(1,s.zf-s.cz0));
   var base=H*(.57+.10*rise)+Math.max(0,300-H)*.32, head=Math.min(H*.24,Math.max(48,cell*.36));
-  var gap=Math.min(H*.28,Math.max(H*.18,cell*.62)), top=base-gap;
+  var gap=Math.min(H*.35,Math.max(H*.31,cell*.62)), top=base-gap;
   top=Math.max(top,Math.min(85,H*.31)+head);gap=base-top;
   var pivot=base-gap*.5;
   if(miss) zoom=Math.max(zoom,1+trSS(p/.82)*H/gap);
@@ -3023,11 +3023,11 @@ function trLockView(x,W,H,now){
   q.opts.forEach(function(o,i){
     var cx=(i+.5)*cell,l=cx-signW/2,on=i===q.sel,correct=s.locked && i===q.ans,closed=s.locked && !correct;
     var light=closed?'#ff674c':correct?'#6bffbc':on?'#79dcff':'#ffce64';
-    var open=correct ? trSS((now-s.gateAt)/320) : 0;
+    var open=closed ? 1-trSS((now-s.gateAt)/320) : 1;
     var floor=base-gap*open,shutter=floor-top;
-    rect(l-2,top,signW+4,gap,'rgba(7,43,63,.13)');
-    if(shutter>0){
-      var steel=metal(l,0,signW,closed?'#512735':'#16394d',closed?'#bd5141':'#488198',closed?'#702e31':'#21485a');
+    if(closed)rect(l-2,top,signW+4,gap,'rgba(7,43,63,.08)');
+    if(shutter>.01){
+      var steel=metal(l,0,signW,'#512735','#bd5141','#702e31');
       rect(l-2,top,signW+4,shutter,steel);
       for(var y=floor-10;y>top;y-=11){rect(l,y,signW,2,'#12273888');rect(l,y+2,signW,1,'#ffffff55');}
       rect(l-2,floor-6,signW+4,6,'#142e3e');
@@ -3062,14 +3062,14 @@ function trLockView(x,W,H,now){
         rect(cx+((k%2?1:-1)*(.19+.19*t)-.05)*signW,base+gap*t*.68,signW*.1,1.7,'#baffef');
       }
     }
-    if(closed&&p>.45)for(k=0;k<20;k++){
+    if(closed&&open===0)for(k=0;k<20;k++){
       var wave=(now/490+k*.346)%1;
       dot(l+signW*(k+.5)/20,base-32*wave*(1-wave),1+2*(1-wave),'#dcfaff');
     }
-    if(closed){
-      var r=Math.min(gap*.2,signW*.14)*trSS((now-s.gateAt)/220);
-      dot(cx,pivot,r,'#ffe1cc');dot(cx,pivot,r*.87,'#b42c2a');
-      rect(cx-r*.61,pivot-r*.15,r*1.22,r*.30,'#fff');
+    if(closed && shutter>gap*.6){
+      var r=Math.min(gap*.2,signW*.14), badgeY=floor-gap*.5;
+      dot(cx,badgeY,r,'#ffe1cc');dot(cx,badgeY,r*.87,'#b42c2a');
+      rect(cx-r*.61,badgeY-r*.15,r*1.22,r*.30,'#fff');
     }
     rect(l-2,roof-3,signW+4,head+5,(on||correct)?light:'#102c40');
     rect(l,roof,signW,head,closed?'#752c32':correct?'#064849':on?'#164b70':'#153647');
