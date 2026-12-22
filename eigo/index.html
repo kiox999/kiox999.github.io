@@ -1208,7 +1208,12 @@ $('les').addEventListener('click', function(ev){
     else quit();
     return;
   }
-  if((t = ev.target.closest('[data-wl="sync"]'))){ SND.tap(); t.disabled = true; wlNote('Googleのログイン画面を開いています…'); KSync.login(); return; }
+  if((t = ev.target.closest('[data-wl="sync"]'))){ SND.tap();
+    /* iPad などの Safari は、押したその場で開かないログイン画面を黙って止めてしまう（固まったように見える）。部品の読みこみがまだなら、読みこんでからもう一度押してもらう */
+    if(!KSync.status().ready){ t.disabled = true; wlNote('準備しています…'); KSync.prepare().then(function(){ wlBtn(); wlNote(KSync.status().ready ? '準備できました。もう一度押してください' : '通信できませんでした。電波を確かめて、もう一度押してください'); }); return; }
+    t.disabled = true; wlNote('Googleのログイン画面を開いています…'); KSync.login();
+    clearTimeout(wlWait); wlWait = setTimeout(function(){ if(document.querySelector('.welcome') && !KSync.status().user){ wlBtn(); wlNote('ログイン画面が開かないときは、もう一度押してください'); } }, 12000);
+    return; }
   if((t = ev.target.closest('[data-wl]'))){ var a = t.dataset.wl; S.placed = S.placed || {lv:0, t:Date.now()}; save(); if(a === 'test'){ SND.tap(); rankStart(); } else quit(); return; }
   if((t = ev.target.closest('[data-dr]'))){ if(t.dataset.dr === 'ja') S.dr.ja = t.dataset.v === '1'; else S.dr.sub = t.dataset.v; save(); SND.tap(); dramaSetup(); return; }
   if((t = ev.target.closest('[data-drgo]'))){ SND.tap(); dramaStart(+t.dataset.drgo); return; }
@@ -1460,6 +1465,7 @@ function welcome(){
     + '<p style="font-size:14px">20問、約4分。結果に合わせて、始める場所が決まります。</p>'
     + '<div style="display:grid;gap:10px;width:100%;margin-top:8px"><button class="pb" type="button" data-wl="test">ランク判定を受ける</button><button class="pb ghost" type="button" data-wl="skip">スキップして最初から</button>'+(window.KSync ? '<button class="pb ghost" type="button" data-wl="sync">ほかの端末から引き継ぐ</button><p class="note" id="wlsync" style="margin:0;text-align:center"></p>' : '')+'</div>'
     + '</div></div>';
+  if(window.KSync) KSync.prepare();
 }
 /* ランク判定の結果から、飛び級できるレベルを決める。下のレベルから順に、正解率8割（出題が3問以下なら全問正解）で合格 */
 function rankPlace(by){
@@ -3568,9 +3574,12 @@ if(window.KSync){
       /* はじめての画面から引き継いだら、記録が入った時点で画面を閉じる */
       if(document.querySelector('.welcome')){ if(S.placed || Object.keys(S.done).length){ quit(); go('learn'); toastMsg('記録を引き継ぎました'); } else wlNote('このアカウントには、まだ記録がありません。'); return; }
       if(!L && $('les').classList.contains('hide')) go(tab); else hdr(); },
-    onStatus: function(st){ if(tab === 'me' && !L) drawSync(st); if(document.querySelector('.welcome')){ if(st.error) wlNote('ログインできませんでした（'+st.error+'）。'), wlBtn(); else if(st.user && st.busy) wlNote(st.user.email+' の記録を読みこんでいます…'); } }
+    onStatus: function(st){ if(tab === 'me' && !L) drawSync(st); if(document.querySelector('.welcome')){ if(st.error) wlNote('ログインできませんでした（'+st.error+'）。'), wlBtn(); else if(st.user && st.busy){ clearTimeout(wlWait); wlNote(st.user.email+' の記録を読みこんでいます…'); }
+      /* 読みこみが終わっても画面が変わらないとき（クラウドに記録がない・手もとと同じ）に止まって見えないように */
+      else if(st.user && !st.busy && st.last){ clearTimeout(wlWait); setTimeout(function(){ if(!document.querySelector('.welcome')) return; if(S.placed || Object.keys(S.done).length){ quit(); go('learn'); toastMsg('記録を引き継ぎました'); } else { wlNote('このアカウントには、まだ記録がありません。'); wlBtn(); } }, 300); } } }
   });
 }
+var wlWait = 0;
 function wlNote(t){ var e = $('wlsync'); if(e) e.textContent = t; }
 function wlBtn(){ var b = document.querySelector('[data-wl="sync"]'); if(b) b.disabled = false; }
 function toastMsg(t){ var d = document.createElement('div'); d.className = 'wltoast'; d.textContent = t; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2600); }
