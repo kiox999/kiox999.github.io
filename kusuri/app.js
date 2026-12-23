@@ -63,7 +63,7 @@
     return { fav: [], recent: [], wt: '', adopt: [], sets: null, days: '5', age: '', renal: {}, ix: [], notes: {} };
   }
   var S = load();
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S, function (k, v) { return this === S && ['wt','age','renal','ix'].includes(k) ? undefined : v; })); } catch (e) {} }
   // 患者ごとの数値（体重・年齢・腎機能・飲み合わせ）は開くたびに空にする
   function clearPatient() { S.wt = ''; S.age = ''; S.renal = {}; S.ix = []; save(); }
   clearPatient();
@@ -207,7 +207,7 @@
     }).join('') + '</ul>';
   }
   function wtInput(id) {
-    return '<div class="wt"><label for="' + id + '">体重</label><span class="in"><input id="' + id + '" type="number" inputmode="decimal" min="0.3" max="150" step="0.1" value="' + esc(S.wt) + '" placeholder="0"><span>kg</span></span></div>';
+    return '<div class="wt"><label for="' + id + '">体重</label><span class="in"><input id="' + id + '" type="number" autocomplete="off" inputmode="decimal" min="0.3" max="150" step="0.1" value="' + esc(S.wt) + '" placeholder="0"><span>kg</span></span></div>';
   }
   function getW() { var w = Number(S.wt); return isFinite(w) ? w : 0; }
   function bindW(id, redraw) { var el = $(id); if (el) el.addEventListener('input', function () { S.wt = el.value; save(); redraw(); }); }
@@ -494,7 +494,7 @@
       var g = gi[0], me = g.items[gi[1]];
       o += '<section class="sect swsec"><h2><i></i>' + esc(g.name) + 'で同じ効き目の量</h2>' +
         '<p class="swlv lv-' + esc(g.lv) + '"><b>換算の確かさ：' + esc(g.lv) + '</b>' + esc(g.warn) + '</p>' +
-        '<div class="swin"><span>' + esc(me[0]) + '</span><input type="number" inputmode="decimal" step="any" min="0" class="swdose" data-g="' + esc(g.id) + '" data-i="' + gi[1] + '" value="' + me[2] + '"><span>mg/日</span></div>' +
+        '<div class="swin"><span>' + esc(me[0]) + '</span><input type="number" autocomplete="off" inputmode="decimal" step="any" min="0" class="swdose" data-g="' + esc(g.id) + '" data-i="' + gi[1] + '" value="' + me[2] + '"><span>mg/日</span></div>' +
         '<ul class="swlist" id="sw-' + esc(g.id) + '"></ul><p class="swsub">' + esc(g.basis) + '</p></section>';
     });
     var sib = gs.length ? null : siblings(d);
@@ -596,7 +596,7 @@
     var cur = sets[setSel];
     var h = '<div class="pagehead" style="--c:var(--kid)"><span class="ico lg" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><div><h1>小児量</h1><p>セットで、まとめて量を出す</p></div></div>' +
       '<div class="spseg"><a href="#/kids" aria-current="true">セット</a><a href="#/kids/all" aria-current="false">一覧</a></div>' +
-      '<div class="kidtop">' + wtInput('w3') + '<div class="wt"><label for="days">日数</label><span class="in"><input id="days" type="number" inputmode="numeric" min="1" max="30" value="' + esc(S.days) + '"><span>日</span></span></div>' +
+      '<div class="kidtop">' + wtInput('w3') + '<div class="wt"><label for="days">日数</label><span class="in"><input id="days" type="number" autocomplete="off" inputmode="numeric" min="1" max="30" value="' + esc(S.days) + '"><span>日</span></span></div>' +
       pickSel('ssel', 'セット', sets.map(function (x, i) { return [i, x.n]; }), setSel, '<button type="button" id="setnew" class="selbtn">＋ 新しく</button>') + '</div><p class="note">年齢・適応・腎機能は自動判定しません。総量は同じ用量で連日投与する場合の換算です。日数は1〜30の整数で指定してください。</p>';
     if (cur) {
       h += '<div class="sethead"><h2>' + esc(cur.n) + '</h2><button type="button" class="btn" id="setedit">' + (setEdit ? '終わる' : '編集') + '</button></div>';
@@ -638,7 +638,7 @@
 
   /* ===== ツール ===== */
   function numIn(id, label, val, unit, step) {
-    return '<label class="tin"><span>' + label + '</span><span class="in"><input id="' + id + '" type="number" inputmode="decimal" step="' + (step || 'any') + '" value="' + esc(val == null ? '' : val) + '"><em>' + unit + '</em></span></label>';
+    return '<label class="tin"><span>' + label + '</span><span class="in"><input id="' + id + '" type="number" autocomplete="off" inputmode="decimal" step="' + (step || 'any') + '" value="' + esc(val == null ? '' : val) + '"><em>' + unit + '</em></span></label>';
   }
   function nv(id) { var el = $(id); var v = el ? parseFloat(el.value) : NaN; return isFinite(v) ? v : 0; }
   function r2(x) { return x >= 100 ? String(Math.round(x)) : x >= 10 ? String(Math.round(x * 10) / 10) : String(Math.round(x * 100) / 100); }
@@ -670,17 +670,17 @@
     view.innerHTML = toolHead('γ計算', '持続静注の量と流量（mL/時）', '#dc2626', 'drop') +
       pickSel('gsel', '薬', GAM.map(function (x, i) { return [i, x[0]]; }), gSel) +
       '<section class="tcard"><h2>' + esc(g[0]) + '</h2><div class="tgrid">' +
-      (/kg/.test(g[4]) ? numIn('gw', '体重', S.wt || '', 'kg') : '') +
+      (/kg/.test(g[4]) ? numIn('gw', '体重', '', 'kg') : '') +
       numIn('ga', '薬の量', g[2], g[1]) + numIn('gv', '全量', g[3], 'mL') + '</div>' +
       '<p class="tconc" id="gc"></p>' +
       '<div class="tgrid two">' + numIn('gd', '量', g[5], g[4]) + '<span class="tarr">⇄</span>' + numIn('gr', '流量', '', 'mL/時') + '</div>' +
       '<table class="ttab"><thead><tr><th>' + esc(g[4]) + '</th><th>mL/時</th></tr></thead><tbody id="gt"></tbody></table></section>' +
       '<p class="note">薬の量と全量は、施設の組成に合わせて書き換えてください。</p>';
     var perKg = /kg/.test(g[4]), perMin = /分/.test(g[4]);
-    function conc() { return nv('gv') > 0 ? nv('ga') / nv('gv') : 0; } // 単位/mL（薬の単位）
+    function conc() { return nv('gv') > 0 && nv('ga') > 0 ? nv('ga') / nv('gv') : 0; } // 単位/mL（薬の単位）
     function f(dose) { // dose → mL/h
       var c = conc(); if (!c) return 0;
-      var w = perKg ? nv('gw') : 1; if (perKg && !w) return 0;
+      var w = perKg ? nv('gw') : 1; if (perKg && w <= 0) return 0;
       var u = g[1] === 'mg' && /μg/.test(g[4]) ? 1000 : g[1] === 'μg' && /mg/.test(g[4]) ? 0.001 : 1;
       return dose * w * (perMin ? 60 : 1) / (c * u);
     }
@@ -688,11 +688,11 @@
       var c = conc();
       $('gc').textContent = c ? '濃度：' + r2(c) + ' ' + g[1] + '/mL' + (g[1] === 'mg' && /μg/.test(g[4]) ? '（' + r2(c * 1000) + ' μg/mL）' : '') : '';
       var one = f(1);
-      if (src !== 'r') $('gr').value = one ? r2(nv('gd') * one) : '';
-      else $('gd').value = one ? r2(nv('gr') / one) : '';
+      if (src !== 'r') $('gr').value = one && nv('gd') > 0 ? r2(nv('gd') * one) : '';
+      else $('gd').value = one && nv('gr') > 0 ? r2(nv('gr') / one) : '';
       $('gt').innerHTML = one ? g[6].map(function (x) { return '<tr><td>' + x + '</td><td class="num">' + r2(x * one) + '</td></tr>'; }).join('') : '<tr><td colspan="2">' + (perKg ? '体重を入れてください' : '') + '</td></tr>';
     }
-    ['gw', 'ga', 'gv', 'gd'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', function () { if (id === 'gw') { S.wt = el.value; save(); } draw('d'); }); });
+    ['gw', 'ga', 'gv', 'gd'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', function () { draw('d'); }); });
     $('gr').addEventListener('input', function () { draw('r'); });
     $('gsel').addEventListener('change', function () { gSel = +this.value; gamma(); });
     draw('d');
@@ -702,22 +702,31 @@
   function palsPage() {
     setTab('kids');
     view.innerHTML = toolHead('小児救急', '体重から蘇生・救急の量をまとめて', '#e11d48', 'heart') +
-      '<section class="tcard"><div class="tgrid">' + numIn('pw', '体重', S.wt || '', 'kg') + numIn('pa', '年齢', S.age || '', '歳') + '</div><p class="tconc" id="pest"></p></section><div id="pout"></div>' +
+      '<section class="tcard"><div class="tgrid">' + numIn('pw', '体重', '', 'kg') + numIn('pa', '年齢', '', '歳') + '</div><p class="tconc" id="pest" aria-live="polite"></p><button type="button" id="estimate" hidden style="background:#863412;color:white;padding:12px;border-radius:12px"></button></section><div id="pout"></div>' +
       '<p class="note">心停止・徐脈はAHA PALS 2025を参照。出生時の新生児蘇生は対象外です。製剤濃度と施設の手順を確認してください。</p>';
-    function draw() {
+    var accept = $('estimate');
+    function draw(confirmed) {
+      accept.hidden = true;
+      $('pout').replaceChildren();
       var w = nv('pw'), a = $('pa').value === '' ? -1 : nv('pa');
-      if (($('pw').value !== '' && (w < 0.3 || w > 150)) || ($('pa').value !== '' && (a < 0 || a >= 18))) {
+      if ($('pw').validity.badInput || $('pa').validity.badInput || ($('pw').value !== '' && (w < 0.3 || w > 150)) || ($('pa').value !== '' && (a < 0 || a >= 18))) {
         $('pest').textContent = '';
         $('pout').innerHTML = '<p class="empty">小児の体重（0.3〜150kg）・年齢（0歳以上18歳未満）を確認してください</p>';
         return;
       }
       var est = a >= 1 && a <= 10 ? a * 2 + 8 : a >= 0 && a < 1 ? Math.round((a * 12 + 9) / 2 * 10) / 10 : 0;
-      $('pest').textContent = est ? '年齢からの推定体重：' + est + ' kg' + (w ? '' : '（体重が空欄ならこれで計算）') : '';
+      $('pest').textContent = w ? '入力体重 ' + w + ' kg で計算中' : '';
       if (!w && est) {
+        if (confirmed !== true) {
+          $('pest').textContent = '年齢からの推定値は実測と異なることがあります。実測体重を優先してください。';
+          accept.textContent = '推定体重 ' + est + ' kg で試算する';
+          accept.hidden = false;
+          return;
+        }
         w = est;
-        $('pest').textContent = '推定体重 ' + w + ' kg で計算中。実測体重が分かれば入力してください。';
+        $('pest').textContent = '推定体重 ' + w + ' kg で試算中。実測値ではありません。';
       }
-      if (!w) { $('pout').innerHTML = '<p class="empty">体重か年齢を入れてください</p>'; return; }
+      if (!w) { $('pout').textContent = '体重を入力してください。年齢だけで推定できるのは0〜10歳です。'; return; }
       var L = function (n, v, s) { return '<li><b>' + n + '</b><span class="v">' + v + '</span>' + (s ? '<small>' + s + '</small>' : '') + '</li>'; };
       var cap = function (x, m) { return Math.min(x, m); };
       var h = '<section class="tcard"><h2>心停止</h2><ul class="plist">' +
@@ -743,9 +752,16 @@
         a >= 0 ? '<li><b>挿管チューブ</b><span class="v">' + (a < 1 ? 'カフあり 3.0〜3.5 mm' : 'カフあり 3.5〜4.0 mm') + '</span><small>深さ（口角）≒ 内径×3</small></li>' : '<li><b>挿管チューブ</b><span class="v">年齢を入れると出ます</span></li>';
       h += '<section class="tcard"><h2>気道</h2><ul class="plist">' + ett + '</ul></section>';
       $('pout').innerHTML = h;
+      if (confirmed && !$('pw').value) {
+        $('pout').querySelectorAll('h2').forEach(function (title) {
+          title.textContent += '（推定 ' + w + ' kg）';
+        });
+      }
     }
-    $('pw').addEventListener('input', function () { S.wt = $('pw').value; save(); draw(); });
-    $('pa').addEventListener('input', function () { S.age = $('pa').value; save(); draw(); });
+    accept.addEventListener('click', function () { draw(true); });
+    ['pw', 'pa'].forEach(function (id) {
+      $(id).addEventListener('input', function () { draw(false); });
+    });
     draw();
   }
 
@@ -1085,7 +1101,10 @@
   });
   q.addEventListener('keydown', function (e) { if (e.key === 'Enter') q.blur(); });
   qx.addEventListener('click', function () { q.value = ''; qx.hidden = true; route(); q.focus(); });
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', function () { S.wt = ''; route(); });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) { clearPatient(); route(); }
+  });
   document.querySelectorAll('.tabs a, .brand').forEach(function (a) {
     a.addEventListener('click', function () {
       if (!q.value) return;
