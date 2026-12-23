@@ -102,7 +102,7 @@
     return 'あ';
   }
   function prep(d) {
-    d._n = norm(d.n); d._y = d.y ? norm(d.y) : ''; d._b = d.b.map(norm); d._ab = (d.ab || []).map(norm); d._e = norm(d.e); d._c = norm(d.c);
+    d._n = norm(d.n); d._u = d.u ? norm(d.u) : ''; d._y = d.y ? norm(d.y) : ''; d._b = d.b.map(norm); d._ab = (d.ab || []).map(norm); d._e = norm(d.e); d._c = norm(d.c);
     d._cat = CATBY[d.cat] ? norm(CATBY[d.cat].name) : '';
     d._row = kanaRow(d.y || d.n);
   }
@@ -120,6 +120,7 @@
       else if ((hit = d._b.findIndex(function (b) { return b.indexOf(t) > 0; })) >= 0) s = 50;
       else if (d._e.indexOf(t) > 0) s = 40;
       else if (d._c.indexOf(t) >= 0) s = 30;
+      else if (t.length >= 2 && d._u && d._u.indexOf(t) >= 0) s = 25;
       else if (d._cat.indexOf(t) >= 0) s = 20;
       if (s) out.push({ s: s, d: d, b: hit });
     });
@@ -818,7 +819,7 @@
     var faved = S.fav.indexOf(id) >= 0;
     var kw = d.n.replace(/（.*?）/g, '').split('・')[0];
     var spr = spRow(d);
-    var toc = [['s-d', '用量', '']].concat(spr ? [['s-s', '効く菌', '']] : []).concat([['s-r', '腎機能', ''], ['s-p', '小児', 'k'], ['s-x', '禁忌', 'x'], ['s-a', '副作用', ''], ['s-i', '相互作用', ''], ['s-f', '剤形', '']])
+    var toc = (d.u ? [['s-u', '効能', '']] : []).concat([['s-d', '用量', '']]).concat(spr ? [['s-s', '効く菌', '']] : []).concat([['s-r', '腎機能', ''], ['s-p', '小児', 'k'], ['s-x', '禁忌', 'x'], ['s-a', '副作用', ''], ['s-i', '相互作用', ''], ['s-f', '剤形', '']])
       .filter(function (t) { return t[0] !== 's-i' || d.i; });
     var h = '<div class="dpage" style="' + cvar(d.cat) + '"><div class="dhead">' + ico(d.cat, 'lg') + '<a class="cls" href="#/c/' + esc(d.cat) + '">' + esc(d.c) + '</a>' +
       '<div class="dacts"><button class="btn ic" id="fav" type="button" aria-pressed="' + faved + '" aria-label="お気に入り">' + STAR + '</button>' +
@@ -830,6 +831,10 @@
       '<a class="swlink" href="#/sw/' + esc(d.id) + '">' + (SWBY[d.n] ? '持参薬なら：同じ効き目の量に切り替え →' : '持参薬なら：切り替え先をさがす →') + '</a>' +
       (d.hi ? '<p class="hiwarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>ハイリスク薬。投与前にダブルチェックを</p>' : '') +
       '<nav class="toc" aria-label="目次">' + toc.map(function (t) { return '<a href="#' + t[0] + '" data-s="' + t[0] + '" class="' + t[2] + '">' + t[1] + '</a>'; }).join('') + '</nav>';
+    if (d.u) {
+      var ul = '<ul class="ulist">' + d.u.split('／').map(function (x) { var k = x.indexOf('：'); return '<li>' + (k > 0 && k < 30 ? '<b>' + esc(x.slice(0, k)) + '</b>' + esc(x.slice(k + 1)) : esc(x)) + '</li>'; }).join('') + '</ul>';
+      h += sect('s-u', 'use', '効能・効果', d.u.length > 150 ? '<details class="ufold"><summary><span>' + esc(d.u.replace(/／/g, '　').slice(0, 80)) + '…</span><em>すべて見る</em></summary>' + ul + '</details>' : ul);
+    }
     h += sect('s-d', 'dose', '用量（成人）', '<ul>' + d.d.map(doseItem).join('') + '</ul>' + (d.o ? '<div class="ovs"><h3>海外の標準量</h3><ul>' + d.o.map(doseItem).join('') + '</ul>' + (d.os ? '<p class="osrc">' + d.os.map(function (x) { return x[1] ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0]); }).join('・') + '</p>' : '') + '</div>' : ''));
     if (KPBY[d.n]) h += sect('s-k', '', 'こんな症状に', '<ul class="kpuse">' + KPBY[d.n].map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('') + '</ul><p class="spmore"><a href="#/kampo">漢方の使い分け →</a></p>');
     if (spr) h += sect('s-s', '', '効く菌（目安）', spChips(spr) + '<p class="spmore"><a href="' + (spr.f ? '#/afx' : '#/abx') + '">' + (spr.f ? '抗真菌薬' : '抗菌薬') + 'どうしで比べる →</a></p>');

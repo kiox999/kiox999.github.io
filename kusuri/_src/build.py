@@ -110,6 +110,8 @@ def main():
     import json as _j
     _pf = OUT.parent.parent / '_src' / 'preg.json'
     PREG = _j.loads(_pf.read_text(encoding='utf-8')) if _pf.exists() else {}
+    _if = OUT.parent.parent / '_src' / 'indic.json'
+    IND = _j.loads(_if.read_text(encoding='utf-8')) if _if.exists() else {}
     # 点検
     need = ('f', 'r', 'p', 'x', 'a', 'm')
     for d in drugs:
@@ -123,6 +125,8 @@ def main():
         d['k'] = kata2hira(d['n'] + ' ' + ' '.join(d['b']))
         if d['n'] in PREG:
             d['g'] = PREG[d['n']]
+        if d['n'] in IND:
+            d['u'] = IND[d['n']]
     OUT.write_text(json.dumps({'v': 1, 'cats': cats, 'drugs': drugs}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'{len(drugs)}剤 / {len(cats)}分類 / pc {sum(len(d.get("pc", [])) for d in drugs)} / {OUT.stat().st_size//1024}KB')
     for c in cats:
