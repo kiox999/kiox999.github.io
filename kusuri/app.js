@@ -899,8 +899,14 @@
       (d.hi ? '<p class="hiwarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>ハイリスク薬。投与前にダブルチェックを</p>' : '') +
       '<nav class="toc" aria-label="目次">' + toc.map(function (t) { return '<a href="#' + t[0] + '" data-s="' + t[0] + '" class="' + t[2] + '">' + t[1] + '</a>'; }).join('') + '</nav>';
     if (d.u) {
-      var ul = '<ul class="ulist">' + d.u.split('／').map(function (x) { var k = x.indexOf('：'); return '<li>' + (k > 0 && k < 30 ? '<b>' + esc(x.slice(0, k)) + '</b>' + esc(x.slice(k + 1)) : esc(x)) + '</li>'; }).join('') + '</ul>';
-      h += sect('s-u', 'use', '効能・効果', d.u.length > 150 ? '<details class="ufold"><summary><span>' + esc(d.u.replace(/／/g, '　').slice(0, 80)) + '…</span><em>すべて見る</em></summary>' + ul + '</details>' : ul);
+      var lastH = null, ul = '<ul class="ulist">' + d.u.split('／').map(function (x) {
+        var k = x.indexOf('：'), hd = k > 0 && k < 30 ? x.slice(0, k) : '', body = hd ? x.slice(k + 1) : x, o = '';
+        if (hd && hd !== lastH) o += '<li class="uh">' + esc(hd) + '</li>';
+        lastH = hd || null;
+        return o + '<li' + (hd ? ' class="ui"' : '') + '>' + esc(body) + '</li>';
+      }).join('') + '</ul>';
+      var its = d.u.split('／'), long = its.length > 4 || d.u.length > 180;
+      h += sect('s-u', 'use', '効能・効果', long ? '<div class="ufold shut">' + ul + '<button type="button" class="ubtn"><span class="o">すべて見る' + (its.length > 3 ? '（' + its.length + '）' : '') + '</span><span class="c">たたむ</span></button></div>' : ul);
     }
     h += sect('s-d', 'dose', '用量（成人）', '<ul>' + d.d.map(doseItem).join('') + '</ul>' + (d.rt ? '<div id="rq">' + rtNow(d) + '</div>' : '') + (d.o ? '<div class="ovs"><h3>海外の標準量</h3><ul>' + d.o.map(doseItem).join('') + '</ul>' + (d.os ? '<p class="osrc">' + d.os.map(function (x) { return x[1] ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0]); }).join('・') + '</p>' : '') + '</div>' : ''));
     if (KPBY[d.n]) h += sect('s-k', '', 'こんな症状に', '<ul class="kpuse">' + KPBY[d.n].map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('') + '</ul><p class="spmore"><a href="#/kampo">漢方の使い分け →</a></p>');
@@ -931,6 +937,10 @@
     $('memo').addEventListener('input', function () { var v = $('memo').value; if (v.trim()) S.notes[id] = v; else delete S.notes[id]; save(); });
     bindW('w1', function () { $('calc1').innerHTML = calcHTML(d, getW()); });
     bindRt(d);
+    view.querySelectorAll('.ufold').forEach(function (f) {
+      var tg = function () { var shut = f.classList.toggle('shut'); if (shut && f.getBoundingClientRect().top < 120) f.scrollIntoView({ block: 'center' }); };
+      f.addEventListener('click', function (e) { if (getSelection && String(getSelection()).length) return; tg(); });
+    });
     var links = view.querySelectorAll('.toc a');
     links.forEach(function (a) {
       a.addEventListener('click', function (e) { e.preventDefault(); var t = $(a.dataset.s); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
