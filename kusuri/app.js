@@ -220,7 +220,7 @@
     var rec = S.recent.map(function (id) { return BYID[id]; }).filter(Boolean).slice(0, 12);
     var fav = S.fav.map(function (id) { return BYID[id]; }).filter(Boolean).slice(0, 12);
     var chip = function (d) { return '<li><a class="chip" href="#/d/' + esc(d.id) + '">' + ico(d.cat) + esc(d.n) + '</a></li>'; };
-    var h = '<div class="hello"><h1>くすりをさがす</h1><p class="num">' + DB.drugs.length.toLocaleString() + '剤。商品名でも一般名でも</p></div>';
+    var h = '<div class="hello"><h1>くすりをさがす</h1><p class="num">' + DB.drugs.length.toLocaleString() + '剤。商品名でも一般名でも</p><p class="offst" id="offst"></p></div>';
     h += '<div class="tools"><a class="tool" href="#/kids" style="background:var(--kid2)">' + '<span class="ico" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><span>小児量<small>体重からまとめて</small></span></a>' +
       '<a class="tool tint" href="#/pals" style="--c:#e11d48"><span class="ico" style="--c:#e11d48">' + svg('heart') + '</span><span>小児救急<small>体重で蘇生の量</small></span></a>' +
       '<a class="tool tint" href="#/inf" style="--c:#2f6fd8">' + ico('abxiv') + '<span>感染症の処方<small>病名から</small></span></a>' +
@@ -235,7 +235,7 @@
     if (fav.length) h += '<h2 class="sec">お気に入り<a href="#/fav">すべて</a></h2><ul class="scroller">' + fav.map(chip).join('') + '</ul>';
     h += '<h2 class="sec">薬効</h2>' + catGrid();
     h += NOTE + '<div class="foot"><a href="/">カシオレ工房トップ</a></div>';
-    view.innerHTML = h;
+    view.innerHTML = h; offState();
   }
   function catGrid() {
     return '<ul class="cats">' + CATS.map(function (c) {
@@ -996,7 +996,23 @@
   try { if (window.Koubou) window.Koubou.track('kusuri'); } catch (e) {}
   function netMark() { var el = document.querySelector('.offline'); if (navigator.onLine) { if (el) el.remove(); } else if (!el) { el = document.createElement('div'); el.className = 'offline'; el.textContent = 'オフラインで表示中'; document.body.appendChild(el); } }
   window.addEventListener('online', netMark); window.addEventListener('offline', netMark); netMark();
-  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  var INSTALL = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INSTALL = e; offState(); });
+  function offState() {
+    var el = $('offst'); if (!el) return;
+    if (!('serviceWorker' in navigator) || !window.caches) { el.textContent = ''; return; }
+    caches.keys().then(function (ks) {
+      var k = ks.filter(function (x) { return /^kusuri-v/.test(x); })[0];
+      return k ? caches.open(k).then(function (c) { return c.match('data/drugs.json'); }) : null;
+    }).then(function (hit) {
+      el = $('offst'); if (!el) return;
+      el.innerHTML = (hit ? '<span class="ok">✓ オフラインでも使えます</span>' : '<span>オフラインの準備中…</span>') +
+        (INSTALL ? '<button type="button" id="inst">ホーム画面に追加</button>' : '');
+      var b = $('inst'); if (b) b.addEventListener('click', function () { INSTALL.prompt(); INSTALL.userChoice.then(function () { INSTALL = null; offState(); }); });
+      if (!hit) setTimeout(offState, 2500);
+    });
+  }
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(offState).catch(function () {}); });
 
   document.addEventListener('wheel', function (e) {
     var el = e.target.closest && e.target.closest('.scroller,.kana');
