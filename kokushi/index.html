@@ -1467,7 +1467,7 @@ footer.tabs button{font-size:11px}
     <button class="hubtool" type="button" data-hubact="tut">使い方を見る</button>
   </div>
   <div id="syncMount"></div>
-  <div class="hubnote">画面右上の「トップ」で、いつでもこの画面に戻れます。<br>出典：厚生労働省ホームページ「医師国家試験問題および正答について」（https://www.mhlw.go.jp/）を加工して作成。別冊の画像は、厚生労働省の掲載にあたり一部非公表・加工されています。解説・一問一答は厚生労働省が作成したものではありません。くわしくは <a href="terms.html">利用規約</a>・<a href="privacy.html">プライバシーポリシー</a>。</div>
+  <div class="hubnote">画面右上の「トップ」で、いつでもこの画面に戻れます。<br>出典：厚生労働省ホームページ「医師国家試験問題および正答について」（<a href="terms.html#sources">各回の出典一覧</a>）をカシオレ工房が加工して作成。別冊の画像は、厚生労働省の掲載にあたり一部非公表・加工されています。解説・一問一答は厚生労働省が作成したものではありません。くわしくは <a href="terms.html">利用規約</a>・<a href="privacy.html">プライバシーポリシー</a>。</div>
   <button class="hubcontact" type="button" id="hubContact">✉ お問い合わせ・不具合の報告</button>
   <div class="hublegal"><a href="terms.html">利用規約</a><span>・</span><a href="privacy.html">プライバシーポリシー</a></div>
 </div>
@@ -6287,7 +6287,7 @@ function renderSettings(){
      + '<p><b>個々の患者への適用はできません。</b>収載する問題・解説は試験対策として一般化された内容です。実臨床では、最新のガイドライン、添付文書、および患者ごとの状態にもとづき、資格を有する医療者がご自身の責任で判断してください。</p>'
      + '<p><b>内容の正確性について。</b>作成にあたっては正確を期していますが、内容の完全性・最新性を保証するものではありません。ガイドラインや診療報酬・法制度は改訂されることがあります。誤りに気づいたときは、解説の下にある「誤りを報告する」からお知らせください。</p>'
      + '<p><b>データの取り扱い。</b>学習履歴・成績・メモは、お使いの端末に保存されます。クラウド同期を使う場合は、学習データがログインしたGoogleアカウントにひもづけてクラウド（Google Firebase）にも保存されます（メモの写真は同期されません）。クラウドのデータは「クラウド同期」の画面から削除できます。お問い合わせフォームに入力した内容は作成者に送信されます。アプリの削除や「学習データを消去」を行うと、端末内のデータは失われます。</p>'
-     + '<p><b>免責。</b>本アプリの利用または利用できなかったことにより生じたいかなる損害についても、作成者は責任を負いません。ご利用をもって本内容に同意いただいたものとみなします。</p>'
+     + '<p><b>免責。</b>利用やサービス停止、記録の消失による損害について、法令に基づき作成者が負う責任を免除するものではありません。 <a href="/#policy">工房共通の利用案内・報告窓口</a></p>'
      + '<p><b>出典。</b>問題・正答・画像は、厚生労働省ホームページ「医師国家試験問題および正答について」の公開資料を加工して作成しています（公共データ利用規約 第1.0版に基づく利用。別冊の画像は、厚生労働省の掲載にあたり一部非公表・加工されています）。解説と一問一答はカシオレ侍の作成です。</p>'
      + '<p>詳しくは <a href="terms.html">利用規約</a> と <a href="privacy.html">プライバシーポリシー</a> をご覧ください。</p>'
      + '</div></div></details>';
@@ -6479,7 +6479,7 @@ window.BOARD_BACK = function(){
     <div class="dlgbtns"><button type="button" id="dlgCancel" class="dlgbtn">キャンセル</button><button type="button" id="dlgOk" class="dlgbtn ok">OK</button></div>
   </div>
 </div>
-<script>window.BOARD_BUILD = "20261222e501";
+<script>window.BOARD_BUILD = "20261223policy";
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); var hadSW = !!navigator.serviceWorker.controller, swReloaded = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(hadSW && !swReloaded){ swReloaded = true; location.reload(); } }); }
 </script>
 <script>
