@@ -204,6 +204,8 @@
   }
   function calcHTML(d, w) {
     if (!d.pc) return '';
+    var ref = d.v || [];
+    var src = /^https:\/\//.test(ref[2] || '') ? '<li class="csrc"><div class="sub">参照：<a target="_blank" rel="noopener noreferrer" href="' + esc(ref[2]) + '">' + esc(ref[1] || '登録資料') + '</a></div></li>' : '<li class="csrc"><div class="sub">参照資料は未登録です</div></li>';
     return '<ul class="calc">' + d.pc.map(function (pc) {
       var basis = (pc.lo === pc.hi ? pc.lo : pc.lo + '〜' + pc.hi) + pc.u + '/kg/' + pc.per + (pc.div ? ' 分' + pc.div + (/[0-9]〜[0-9]回/.test(pc.n || '') ? 'の例' : '') : '');
       if (!w) return '<li><div class="lb">' + esc(pc.l) + '</div><div class="sub">' + esc(basis) + (pc.n ? '、' + esc(pc.n) : '') + (pc.maxBelow10 ? '（上限は体重別）' : pc.max ? '（上限 ' + pc.max + pc.u + '/' + pc.maxper + '）' : '') + '</div></li>';
@@ -212,7 +214,7 @@
       return '<li><div class="lb">' + esc(pc.l) + '</div><div class="res">' + esc(r.main) + '</div>' +
         (r.capped ? '<div class="sub cap">上限の' + r.max + pc.u + '/' + pc.maxper + 'で止めています</div>' : '') +
         '<div class="sub">' + esc(r.sub.concat([basis + (pc.n ? '、' + pc.n : '')]).join('／')) + '</div></li>';
-    }).join('') + '</ul>';
+    }).join('') + src + '</ul>';
   }
   function wtInput(id) {
     return '<div class="wt"><label for="' + id + '">体重</label><span class="in"><input id="' + id + '" type="number" autocomplete="off" inputmode="decimal" min="0.3" max="150" step="0.1" value="' + esc(S.wt) + '" placeholder="0"><span>kg</span></span></div>';
@@ -504,10 +506,11 @@
         o += '<section class="sect swsec"><h2>オピオイドの切り替え</h2><p>単純な比例換算は表示しません。貼付剤の含量と吸収量は異なります。製剤別の電子添文で切り替え条件・換算表を確認してください。</p></section>';
         return;
       }
+      if (!g.src) { o += '<section class="sect swsec"><h2><i></i>' + esc(g.name) + 'の換算例</h2><p class="swsub">出典の確認中のため、換算例は出していません。</p></section>'; return; }
       o += '<section class="sect swsec"><h2><i></i>' + esc(g.name) + 'の換算例（学習用）</h2>' +
         '<p class="swlv lv-' + esc(g.lv) + '"><b>用量は目安です。</b>同じ効果は保証されません。適応・腎機能・剤形・相互作用は考慮していません。</p>' +
         '<div class="swin"><span>' + esc(me[0]) + '</span><input type="number" autocomplete="off" inputmode="decimal" step="any" min="0" class="swdose" data-g="' + esc(g.id) + '" data-i="' + gi[1] + '" value="' + me[2] + '"><span>mg/日</span></div>' +
-        '<ul class="swlist" id="sw-' + esc(g.id) + '"></ul><p class="swsub">' + esc(g.basis) + '</p></section>';
+        '<ul class="swlist" id="sw-' + esc(g.id) + '"></ul><p class="swsub">' + esc(g.basis) + '。出典：' + esc(g.src) + '</p></section>';
     });
     var sib = gs.length ? null : siblings(d);
     if (sib) o += '<section class="sect swsec"><h2><i></i>同じ系統（' + esc(sib.lab) + '）</h2><ul class="list">' + sib.list.slice().sort(function (a, b) { return adopted(b) - adopted(a); }).map(function (x) { return row(x); }).join('') + '</ul></section>';
@@ -559,7 +562,7 @@
       });
       h += '</div>';
     });
-    h += '<p class="note">' + esc(INF.note) + '</p>';
+    h += '<p class="note">' + esc(INF.note) + (INF.src ? '<br>出典：' + esc(INF.src) : '<br>出典は未登録です。各学会の指針で確認してください。') + '</p>';
     view.innerHTML = h;
     bindJumpSel();
   }
@@ -687,7 +690,7 @@
       '<section class="tcard"><h2>' + esc(g[0]) + '</h2><div class="tgrid">' +
       (/kg/.test(g[4]) ? numIn('gw', '体重', '', 'kg') : '') +
       numIn('ga', '薬の量', g[2], g[1]) + numIn('gv', '全量', g[3], 'mL') + '</div>' +
-      '<p class="tconc" id="gc"></p>' +
+      '<p class="tconc" id="gc"></p><p class="tconc">流量（mL/時）＝' + esc(g[4]) + '×' + (/kg/.test(g[4]) ? '体重×' : '') + (/分/.test(g[4]) ? '60÷' : '÷') + '濃度' + (/μg/.test(g[4]) && g[1] === 'mg' ? '（μgに直して）' : '') + '</p>' +
       '<div class="tgrid two">' + numIn('gd', '量', g[5], g[4]) + '<span class="tarr">⇄</span>' + numIn('gr', '流量', '', 'mL/時') + '</div>' +
       '<table class="ttab"><thead><tr><th>' + esc(g[4]) + '</th><th>mL/時</th></tr></thead><tbody id="gt"></tbody></table></section>' +
       '<p class="note">薬の量と全量は、施設の組成に合わせて書き換えてください。</p>';
@@ -735,11 +738,12 @@
         if (confirmed !== true) {
           $('pest').textContent = '年齢からの推定値は実測と異なることがあります。実測体重を優先してください。';
           accept.textContent = '推定体重 ' + est + ' kg で試算する';
+          $('pest').textContent += '（APLSの式：1〜10歳は年齢×2＋8、1歳未満は(月齢＋9)÷2）';
           accept.hidden = false;
           return;
         }
         w = est;
-        $('pest').textContent = '推定体重 ' + w + ' kg で試算中。実測値ではありません。';
+        $('pest').textContent = '推定体重 ' + w + ' kg で試算中。実測値ではありません（APLSの式）。';
       }
       if (!w) { $('pout').textContent = '体重を入力してください。年齢だけで推定できるのは0〜10歳です。'; return; }
       var L = function (n, v, s) { return '<li><b>' + n + '</b><span class="v">' + v + '</span>' + (s ? '<small>' + s + '</small>' : '') + '</li>'; };
@@ -831,7 +835,7 @@
     function draw() {
       var c = ccrCalc();
       $('rres').innerHTML = c ? '<div class="rbig"><div><small>Ccr（Cockcroft-Gault）</small><b>' + c.ccr.toFixed(2) + '</b><em>mL/分</em></div><div><small>eGFR</small><b>' + c.egfr.toFixed(2) + '</b><em>mL/分/1.73m²</em></div></div>' +
-        '<p class="rstage">用量調整には薬剤ごとに指定された指標を使います。Ccrと体表面積で補正したeGFRは別の値です。境界付近は丸めに注意してください。</p>' : '<p class="empty">18歳以上の年齢・体重・血清Crを入力してください。小児には成人の式を使用できません。</p>';
+        '<p class="rstage">Ccr＝(140−年齢)×体重÷(72×Cr)、女性は×0.85。eGFR＝194×Cr<sup>−1.094</sup>×年齢<sup>−0.287</sup>、女性は×0.739（日本腎臓学会の推算式）。</p><p class="rstage">用量調整には薬剤ごとに指定された指標を使います。Ccrと体表面積で補正したeGFRは別の値です。境界付近は丸めに注意してください。</p>' : '<p class="empty">18歳以上の年齢・体重・血清Crを入力してください。小児には成人の式を使用できません。</p>';
     }
     [['ra', 'age'], ['rw', 'w'], ['rc', 'cr']].forEach(function (x) { $(x[0]).addEventListener('input', function () { R[x[1]] = $(x[0]).value; save(); draw(); }); });
     view.querySelectorAll('.sexs button').forEach(function (b) { b.addEventListener('click', function () { R.sex = b.dataset.s; save(); view.querySelectorAll('.sexs button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); }); });
