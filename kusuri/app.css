@@ -148,6 +148,8 @@ main{padding-top:4px;outline:none}
 .calc{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
 .calc li{background:var(--card);border-radius:12px;padding:9px 12px}
 .calc .lb{font-size:12.5px;font-weight:700;color:var(--kid)}
+.labtag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;font-size:11px;font-weight:500;color:#7a4a12;background:#fbecd3;vertical-align:1px}
+
 .calc .res{font-size:21px;font-weight:900;line-height:1.35;font-variant-numeric:tabular-nums}
 .calc .sub{font-size:12.5px;color:var(--mut);line-height:1.55}
 .calc .cap{color:var(--warn);font-weight:700}
@@ -524,3 +526,5 @@ table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
 .setlist .danger b{color:#b91c1c}
 .infr .plus{font-style:normal;margin:0 4px;color:var(--mut)}
 .infr .nick{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--line);font-style:normal;font-size:11.5px;font-weight:800;color:var(--mut);vertical-align:2px}
+
+.infsrc{margin:6px 2px 2px;font-size:11.5px;color:#6b6b6b}

@@ -104,10 +104,11 @@
     for (var i = ROWSTART.length - 1; i >= 0; i--) if (c >= ROWSTART[i]) return ROWS[i];
     return 'あ';
   }
+  function refUrls(ref) { return String(ref[2] || '').split(/\s*,\s*/).filter(function (u) { return /^https:\/\//.test(u); }); }
+  function refLinks(us, lab) { return us.map(function (u, i) { return '<a target="_blank" rel="noopener noreferrer" href="' + esc(u) + '">' + esc(lab) + (us.length > 1 ? (i + 1) : '') + '</a>'; }).join('　'); }
   function sourceNote(d) {
-    var ref = d.v || [];
-    var link = /^https:\/\//.test(ref[2] || '') ?
-      '<a target="_blank" rel="noopener noreferrer" href="' + esc(ref[2]) + '">登録資料を開く</a>' :
+    var ref = d.v || [], us = refUrls(ref);
+    var link = us.length ? refLinks(us, '登録資料を開く') :
       '<strong>個別の参照URLは未登録です。</strong>';
     return '<p class="note">' + link + (ref[1] ? '　' + esc(ref[1]) : '') +
       '<br>掲載内容の全項目を照合したものではありません。販売名・規格ごとに<a href="https://www.pmda.go.jp/PmdaSearch/iyakuSearch/" target="_blank" rel="noopener noreferrer">PMDAで最新の電子添文を検索</a>してください。</p>';
@@ -204,14 +205,15 @@
   }
   function calcHTML(d, w) {
     if (!d.pc) return '';
-    var ref = d.v || [];
-    var src = /^https:\/\//.test(ref[2] || '') ? '<li class="csrc"><div class="sub">参照：<a target="_blank" rel="noopener noreferrer" href="' + esc(ref[2]) + '">' + esc(ref[1] || '登録資料') + '</a></div></li>' : '<li class="csrc"><div class="sub">参照資料は未登録です</div></li>';
+    var ref = d.v || [], us = refUrls(ref);
+    var src = us.length ? '<li class="csrc"><div class="sub">参照：' + esc(ref[1] || '') + '　' + refLinks(us, '資料') + '</div></li>' : '<li class="csrc"><div class="sub">参照資料は未登録です</div></li>';
     return '<ul class="calc">' + d.pc.map(function (pc) {
       var basis = (pc.lo === pc.hi ? pc.lo : pc.lo + '〜' + pc.hi) + pc.u + '/kg/' + pc.per + (pc.div ? ' 分' + pc.div + (/[0-9]〜[0-9]回/.test(pc.n || '') ? 'の例' : '') : '');
-      if (!w) return '<li><div class="lb">' + esc(pc.l) + '</div><div class="sub">' + esc(basis) + (pc.n ? '、' + esc(pc.n) : '') + (pc.maxBelow10 ? '（上限は体重別）' : pc.max ? '（上限 ' + pc.max + pc.u + '/' + pc.maxper + '）' : '') + '</div></li>';
+      var tag = pc.lab === 0 ? '<span class="labtag" title="登録資料の用法・用量に同じ数値が見つからなかった式">添文で未確認</span>' : '';
+      if (!w) return '<li><div class="lb">' + esc(pc.l) + tag + '</div><div class="sub">' + esc(basis) + (pc.n ? '、' + esc(pc.n) : '') + (pc.maxBelow10 ? '（上限は体重別）' : pc.max ? '（上限 ' + pc.max + pc.u + '/' + pc.maxper + '）' : '') + '</div></li>';
       var r = calc(pc, w);
-      if (r.error) return '<li><div class="lb">' + esc(pc.l) + '</div><div class="sub cap">' + esc(r.error) + '</div></li>';
-      return '<li><div class="lb">' + esc(pc.l) + '</div><div class="res">' + esc(r.main) + '</div>' +
+      if (r.error) return '<li><div class="lb">' + esc(pc.l) + tag + '</div><div class="sub cap">' + esc(r.error) + '</div></li>';
+      return '<li><div class="lb">' + esc(pc.l) + tag + '</div><div class="res">' + esc(r.main) + '</div>' +
         (r.capped ? '<div class="sub cap">上限の' + r.max + pc.u + '/' + pc.maxper + 'で止めています</div>' : '') +
         '<div class="sub">' + esc(r.sub.concat([basis + (pc.n ? '、' + pc.n : '')]).join('／')) + '</div></li>';
     }).join('') + src + '</ul>';
@@ -274,7 +276,7 @@
     var h = '<div class="hello"><h1>くすりをさがす</h1><p class="num">' + DB.drugs.length.toLocaleString() + '剤。商品名でも一般名でも</p><p class="offst" id="offst"></p></div>';
     h += '<div class="tools"><a class="tool" href="#/kids" style="background:var(--kid2)">' + '<span class="ico" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><span>小児量<small>体重からまとめて</small></span></a>' +
       '<a class="tool tint" href="#/pals" style="--c:#e11d48"><span class="ico" style="--c:#e11d48">' + svg('heart') + '</span><span>小児救急<small>体重で蘇生の量</small></span></a>' +
-      '<a class="tool tint" href="#/inf" style="--c:#2f6fd8">' + ico('abxiv') + '<span>感染症の処方<small>病名から</small></span></a>' +
+      (infOK() ? '<a class="tool tint" href="#/inf" style="--c:#2f6fd8">' + ico('abxiv') + '<span>感染症の処方<small>病名から</small></span></a>' : '') +
       '<a class="tool tint" href="#/abx" style="--c:#2f6fd8">' + ico('antiinf') + '<span>スペクトル<small>菌ごとに効く薬</small></span></a>' +
       '<a class="tool tint" href="#/gamma" style="--c:#dc2626"><span class="ico" style="--c:#dc2626">' + svg('drop') + '</span><span>γ計算<small>持続静注の流量</small></span></a>' +
       '<a class="tool tint" href="#/renal" style="--c:#0d9488"><span class="ico" style="--c:#0d9488">' + svg('kidney') + '</span><span>腎機能<small>Ccr・eGFR</small></span></a>' +
@@ -543,14 +545,17 @@
 
   /* 感染症ごとの処方 */
   var INF = null;
-  function segInf(cur) { return '<div class="spseg"><a href="#/inf" aria-current="' + (cur === 'inf') + '">処方</a><a href="#/abx" aria-current="' + (cur === 'abx') + '">細菌</a><a href="#/afx" aria-current="' + (cur === 'afx') + '">真菌</a></div>'; }
+  function infOK() { return !!INF && INF.groups.some(function (g) { return g[1].some(function (x) { return x.s; }); }); }
+  function segInf(cur) { return '<div class="spseg">' + (infOK() ? '<a href="#/inf" aria-current="' + (cur === 'inf') + '">処方</a>' : '') + '<a href="#/abx" aria-current="' + (cur === 'abx') + '">細菌</a><a href="#/afx" aria-current="' + (cur === 'afx') + '">真菌</a></div>'; }
   function infPage() {
     setTab('cats');
     if (!INF) { view.innerHTML = '<p class="empty">読みこみ中…</p>'; return; }
     var link = function (n) { var x = DB.drugs.find(function (o) { return o.n === n; }) || DB.drugs.find(function (o) { return o.n === n + '（注射）'; }) || DB.drugs.find(function (o) { return o.n === n + '（内服）'; }); return x ? '#/d/' + x.id : null; };
-    var h = '<div class="pagehead" style="--c:#2f6fd8">' + ico('abxiv', 'lg') + '<div><h1>感染症ごとの処方</h1><p>病名から、薬・量・日数を</p></div></div>' + segInf('inf') +
-      jumpSel(INF.groups.map(function (g) { return g[0]; }), 'ig');
-    INF.groups.forEach(function (g, gi) {
+    var groups = INF.groups.map(function (g) { return [g[0], g[1].filter(function (x) { return x.s; })]; }).filter(function (g) { return g[1].length; });
+    var h = '<div class="pagehead" style="--c:#2f6fd8">' + ico('abxiv', 'lg') + '<div><h1>感染症ごとの処方</h1><p>病名から、薬・量・日数を</p></div></div>' + segInf('inf');
+    if (!groups.length) { view.innerHTML = h + '<p class="empty">出典を確かめ直しています。しばらくお待ちください。</p>'; return; }
+    h += jumpSel(groups.map(function (g) { return g[0]; }), 'ig');
+    groups.forEach(function (g, gi) {
       h += '<h2 class="grp" id="ig' + gi + '" style="--c:#2f6fd8">' + esc(g[0]) + '</h2><div class="kpgrid">';
       g[1].forEach(function (x) {
         var pv = x.r.filter(function (r) { return r[1] !== '—'; }).map(function (r) { return r[5] || r[1]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 3).join('・');
@@ -558,11 +563,11 @@
           var nm = r[1].split('＋').map(function (n) { var u = link(n); return u ? '<a href="' + u + '">' + esc(n) + '</a>' : esc(n); }).join('<i class="plus">＋</i>');
           return '<div class="infr"><span class="lab">' + esc(r[0]) + '</span><b>' + nm + (r[5] ? '<em class="nick">' + esc(r[5]) + '</em>' : '') + '</b>' +
             '<dl><dt>成人</dt><dd>' + esc(r[2]) + '</dd>' + (r[3] && r[3] !== '—' ? '<dt>小児</dt><dd>' + esc(r[3]) + '</dd>' : '') + '<dt>期間</dt><dd>' + esc(r[4]) + '</dd></dl></div>';
-        }).join('') + '</details>';
+        }).join('') + '<p class="infsrc">出典：' + esc(x.s) + (x.sd ? '（' + esc(x.sd) + '確認）' : '') + '</p></details>';
       });
       h += '</div>';
     });
-    h += '<p class="note">' + esc(INF.note) + (INF.src ? '<br>出典：' + esc(INF.src) : '<br>出典は未登録です。各学会の指針で確認してください。') + '</p>';
+    h += '<p class="note">' + esc(INF.note) + '' + '</p>';
     view.innerHTML = h;
     bindJumpSel();
   }
