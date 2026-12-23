@@ -10,7 +10,7 @@ ChatGPT が毎日1話描き、Claude が確かめて「けさの医療ニュー�
 {"no":1,"date":"YYYY-MM-DD","title":"当直の夜","file":"YYYY-MM-DD.webp","alt":"4コマ漫画。1コマ目：…（場面とセリフを順に）"}
 ```
 
-- `news/manga/ref/`：絵柄の見本。`style.jpg`（絵柄）、`chara.jpg`（設定画。届いたら置く）
+- `news/manga/ref/`：絵柄の見本。`style.jpg`（絵柄）、`chara.jpg`（設定画）
 - `items` が空のあいだは、ページに何も出ない。
 
 ## 載せる前に見ること
