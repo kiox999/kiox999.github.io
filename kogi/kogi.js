@@ -34,8 +34,8 @@
   loadVoices();synth.onvoiceschanged=loadVoices;
 
   /* 長い段落は文で区切って読む（ブラウザによっては長文が途中で止まるため） */
-  function chunks(t){var out=[],buf='';String(t).split(/(?<=[。！？!?])/).forEach(function(s){if((buf+s).length>110&&buf){out.push(buf);buf=s}else buf+=s});if(buf.trim())out.push(buf);return out}
-  var idx=-1,parts=[],pi=0,paused=false,playing=false,token=0;
+  function chunks(t){var out=[],buf='';String(t).split(/(?<=[。！？!?])/).forEach(function(s){if((buf+s).length>45&&buf){out.push(buf);buf=s}else buf+=s});if(buf.trim())out.push(buf);return out}
+  var idx=-1,parts=[],pi=0,paused=false,playing=false,token=0,pos=0,pend=false;
   function mark(i){
     Array.prototype.forEach.call(document.querySelectorAll('.saying'),function(e){e.classList.remove('saying')});
     if(i<0)return;
@@ -46,8 +46,10 @@
   function speakPart(my){
     if(my!==token)return;
     if(pi>=parts.length){next();return}
-    var u=new SpeechSynthesisUtterance(parts[pi].replace(/～/g,'から'));
+    var u=new SpeechSynthesisUtterance(parts[pi]);pos=0;pend=false;
     u.lang='ja-JP';var v=voices[+vc.value||0];if(v)u.voice=v;u.rate=+sp.value||1;u.pitch=1;
+    /* 速さ・声の変更は、次の語の頭で切り替える。語の位置を返さない端末では次の文から。どちらも前には戻らない */
+    u.onboundary=function(e){if(my!==token||!(e.charIndex>pos))return;pos=e.charIndex;if(pend)again()};
     u.onend=function(){if(my!==token)return;pi++;speakPart(my)};
     u.onerror=function(){if(my!==token)return;pi++;speakPart(my)};
     synth.speak(u);
@@ -55,10 +57,10 @@
   function play(i){
     token++;synth.cancel();bar.classList.add('on');playing=true;paused=false;bMain.textContent='❚❚';bMain.setAttribute('aria-label','一時停止');
     idx=i;if(idx>=lines.length){stop(true);return}
-    mark(idx);parts=chunks(lines[idx].t);pi=0;var my=token;setTimeout(function(){speakPart(my)},60);
+    mark(idx);parts=chunks(lines[idx].t.replace(/～/g,'から'));pi=0;var my=token;setTimeout(function(){speakPart(my)},60);
   }
-  /* いま読んでいる文の頭から読み直す（再開・速さや声の変更） */
-  function again(){token++;synth.cancel();var my=token;setTimeout(function(){speakPart(my)},60)}
+  /* 止まったところ（わからなければその文の頭）から続ける */
+  function again(){token++;synth.cancel();if(pos>0&&parts[pi])parts[pi]=parts[pi].slice(pos);pos=0;var my=token;setTimeout(function(){speakPart(my)},60)}
   function next(){play(idx+1)}
   function stop(done){token++;synth.cancel();playing=false;paused=false;mark(-1);if(done){now.textContent='最後まで読みました';bMain.textContent='▶';idx=-1}}
   btn.addEventListener('click',function(){if(playing&&!paused){return}play(idx>=0?idx:0)});
@@ -69,11 +71,11 @@
   });
   bar.querySelector('.nx').addEventListener('click',function(){play(idx+1)});
   bar.querySelector('.x').addEventListener('click',function(){stop(false);bar.classList.remove('on');idx=-1});
-  function setRate(){drawRate();setPref('kogi-rate',sp.value);if(playing&&!paused)again()}
+  function setRate(){drawRate();setPref('kogi-rate',sp.value);if(playing&&!paused)pend=true}
   sp.addEventListener('input',drawRate);
   sp.addEventListener('change',setRate);
   sv.addEventListener('click',function(){if(+sp.value===1)return;sp.value='1';setRate()});
-  vc.addEventListener('change',function(){var v=voices[+vc.value];if(v)setPref('kogi-voice',v.name);if(playing&&!paused)again()});
+  vc.addEventListener('change',function(){var v=voices[+vc.value];if(v)setPref('kogi-voice',v.name);if(playing&&!paused)pend=true});
   addEventListener('pagehide',function(){synth.cancel()});
 })();
 
