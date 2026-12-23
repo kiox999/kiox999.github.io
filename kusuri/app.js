@@ -59,7 +59,7 @@
 
   /* 保存 */
   function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') return { fav: o.fav || [], recent: o.recent || [], wt: o.wt || '', adopt: o.adopt || [], sets: o.sets || null, days: o.days || '5', age: o.age || '', renal: o.renal || {}, ix: o.ix || [], notes: o.notes || {} }; } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') return { fav: o.fav || [], recent: o.recent || [], wt: o.wt || '', adopt: o.adopt || [], sets: o.sets || null, days: o.days || '5', age: o.age || '', renal: o.renal || {}, ix: o.ix || [], notes: o.notes || {}, tabs: o.tabs || null }; } catch (e) {}
     return { fav: [], recent: [], wt: '', adopt: [], sets: null, days: '5', age: '', renal: {}, ix: [], notes: {} };
   }
   var S = load();
@@ -213,8 +213,46 @@
   function bindW(id, redraw) { var el = $(id); if (el) el.addEventListener('input', function () { S.wt = el.value; save(); redraw(); }); }
 
   /* 画面 */
+  /* 下のタブ（ホーム以外は入れかえ可） */
+  var NAV0 = {}; document.querySelectorAll('.tabs a').forEach(function (a) { NAV0[a.dataset.tab] = a.innerHTML; });
+  function bare(x) { return (x.match(/<svg[\s\S]*<\/svg>/) || [''])[0]; }
+  var TABOPT = [
+    ['cats', '#/cats', '薬効'], ['kids', '#/kids', '小児量'], ['sw', '#/sw', '持参薬'], ['fav', '#/fav', 'お気に入り'],
+    ['pals', '#/pals', '小児救急', svg('heart')], ['inf', '#/inf', '感染症', ''], ['abx', '#/abx', 'スペクトル', ''],
+    ['gamma', '#/gamma', 'γ計算', svg('drop')], ['renal', '#/renal', '腎機能', svg('kidney')], ['ix', '#/ix', '飲み合わせ', svg('link')],
+    ['preg', '#/ix/preg', '妊婦・授乳', svg('link')], ['kampo', '#/kampo', '漢方', ''], ['aiu', '#/aiu', '五十音', '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">あ</text></svg>']
+  ];
+  var TABDEF = ['cats', 'kids', 'sw', 'fav'];
+  function tabOpt(k) { return TABOPT.filter(function (o) { return o[0] === k; })[0]; }
+  function myTabs() { var t = (S.tabs || TABDEF).filter(tabOpt); return t.length === 4 ? t : TABDEF.slice(); }
+  function renderTabs() {
+    var nav = document.querySelector('.tabs'); if (!nav) return;
+    nav.innerHTML = '<a href="#/" data-tab="home">' + NAV0.home + '</a>' + myTabs().map(function (k) {
+      var o = tabOpt(k), ic = NAV0[k] ? NAV0[k] : (o[3] || bare(ico(k === 'inf' ? 'abxiv' : k === 'abx' ? 'antiinf' : k))) + o[2];
+      return '<a href="' + o[1] + '" data-tab="' + k + '">' + ic + '</a>';
+    }).join('');
+  }
+  setTimeout(renderTabs, 0);
   function setTab(t) {
-    document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var h = location.hash || '#/', hit = null;
+    document.querySelectorAll('.tabs a').forEach(function (a) { var r = a.getAttribute('href'); if (r !== '#/' && (h === r || h.indexOf(r + '/') === 0) && (!hit || r.length > hit.getAttribute('href').length)) hit = a; });
+    document.querySelectorAll('.tabs a').forEach(function (a) { if (hit ? a === hit : a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  function tabsPage() {
+    setTab('home');
+    var cur = myTabs();
+    view.innerHTML = '<div class="pagehead"><div><h1>下のタブ</h1><p class="num">ホームのほかに4つ選べます</p></div></div>' +
+      '<section class="tcard tabset">' + [0, 1, 2, 3].map(function (i) {
+        return '<label><span>' + (i + 2) + '番目</span><select data-i="' + i + '">' + TABOPT.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === cur[i] ? ' selected' : '') + '>' + esc(o[2]) + '</option>'; }).join('') + '</select></label>';
+      }).join('') + '<button type="button" class="xall" id="tabdef">元に戻す</button></section>';
+    view.querySelectorAll('.tabset select').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var t = myTabs(), i = +sel.dataset.i, j = t.indexOf(sel.value);
+        if (j >= 0 && j !== i) t[j] = t[i];
+        t[i] = sel.value; S.tabs = t; save(); renderTabs(); tabsPage();
+      });
+    });
+    $('tabdef').addEventListener('click', function () { S.tabs = null; save(); renderTabs(); tabsPage(); });
   }
   var NOTE = '<p class="note">AI（Claude）が添付文書などをもとに書きました。医師が全部を確かめたものではないので、使う前に最新の添付文書を見てください。</p>';
 
@@ -237,7 +275,7 @@
     if (rec.length) h += '<h2 class="sec">最近見た<a href="#/fav">すべて</a></h2><ul class="scroller">' + rec.map(chip).join('') + '</ul>';
     if (fav.length) h += '<h2 class="sec">お気に入り<a href="#/fav">すべて</a></h2><ul class="scroller">' + fav.map(chip).join('') + '</ul>';
     h += '<h2 class="sec">薬効</h2>' + catGrid();
-    h += NOTE + '<div class="resets"><button type="button" id="rsP">入力した数値をリセット</button><button type="button" id="rsA" class="danger">すべて初期化</button></div>' +
+    h += NOTE + '<div class="resets"><button type="button" id="rsP">入力した数値をリセット</button><button type="button" id="rsA" class="danger">すべて初期化</button><a href="#/tabs">下のタブを入れかえ</a></div>' +
       '<p class="rsnote">体重・年齢・腎機能・飲み合わせは、開くたびに空になります</p>' +
       '<div class="foot"><a href="/">カシオレ工房トップ</a></div>';
     view.innerHTML = h; offState();
@@ -1024,6 +1062,7 @@
     else if (h === '/kids') kidSets();
     else if (h === '/kids/all') kids();
     else if (h === '/fav') fav();
+    else if (h === '/tabs') tabsPage();
     else if (h === '/sw') swPage('');
     else if ((m = h.match(/^\/sw\/(.+)$/))) swPage(decodeURIComponent(m[1]));
     else if (h.charAt(0) !== '/') return;
