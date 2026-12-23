@@ -441,3 +441,26 @@ table.sp thead th[data-o]{cursor:pointer}
 .offst button{min-height:30px;padding:0 12px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:12.5px;cursor:pointer}
 @media (prefers-color-scheme:dark){.offst .ok{color:#6fd39b}}
 .offst .dl{color:var(--mut);font-size:12px;text-decoration:underline;text-underline-offset:2px}
+/* 腎機能の用量表 */
+.rin{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:4px 0 10px}
+.rin .tin input{width:3.4em;font-size:18px}
+.rin .tin .in{min-height:42px;padding:0 8px}
+.rnow{display:flex;align-items:baseline;gap:6px;margin:0 0 8px;font-variant-numeric:tabular-nums}
+.rnow span{font-weight:800;color:var(--mut);font-size:13px}
+.rnow b{font-size:26px;font-weight:900}
+.rnow em{font-style:normal;color:var(--mut);font-size:12.5px;font-weight:700}
+.rnow small{margin-left:auto;color:var(--mut);font-size:12px}
+.rnow.off{display:block;font-size:13px;color:var(--mut)}
+.rtt{font-size:13.5px;margin:12px 0 6px}
+.rtab{width:100%;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;background:var(--bg);font-size:14.5px}
+.rtab th{text-align:left;font-size:12px;color:var(--mut);padding:8px 12px;background:var(--soft,rgba(0,0,0,.04))}
+.rtab td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5}
+.rtab td:first-child{white-space:nowrap;font-weight:800;width:6.5em;font-variant-numeric:tabular-nums}
+.rtab tr.on td{background:#ccfbf1;color:#134e4a;font-weight:800}
+.rhd{margin:8px 0 0;font-size:13.5px;line-height:1.6}
+.rhd b{display:inline-block;margin-right:8px;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--line)}
+.rsrc{margin:8px 0 0;font-size:12px;color:var(--mut)}
+.rmemo{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--mut)}
+.rquick{display:flex;flex-direction:column;gap:2px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#ccfbf1;color:#134e4a;font-weight:800;text-decoration:none;font-size:14.5px;line-height:1.5}
+.rquick span{font-size:12px;font-weight:700;opacity:.8}
+@media (prefers-color-scheme:dark){.rtab tr.on td,.rquick{background:#134e4a;color:#ccfbf1}}
