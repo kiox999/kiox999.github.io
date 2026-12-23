@@ -335,8 +335,11 @@
     var seg = function (list, cur, key) { return '<div class="spf" data-k="' + key + '">' + list.map(function (g) { return '<button type="button" data-v="' + g[0] + '" aria-pressed="' + (g[0] === cur) + '">' + esc(g[1]) + '</button>'; }).join('') + '</div>'; };
     var h = '<div class="pagehead" style="--c:#2f6fd8">' + ico(fg ? 'antiinf' : 'abxiv', 'lg') + '<div><h1>' + (fg ? '抗真菌薬のスペクトル' : '抗菌薬のスペクトル') + '</h1><p>菌を選ぶと、効くものから並びます</p></div></div>' +
       segInf(fg ? 'afx' : 'abx') +
-      (fg ? '' : '<div class="spfs"><span>菌</span>' + seg(SPCG, spCG, 'c') + '<span>薬</span>' + seg(SPRG, spRG, 'r') + '</div>') +
-      '<div class="fchips">' + vis.map(function (i) { var c = S.cols[i]; return '<button type="button" data-o="' + c[0] + '" aria-pressed="' + (spSel === c[0]) + '">' + esc(spName(c)) + '</button>'; }).join('') + '</div>' +
+      '<div class="spsel">' +
+      (fg ? '' : '<label><span>菌の種類</span><select id="spc">' + SPCG.map(function (g) { return '<option value="' + g[0] + '"' + (g[0] === spCG ? ' selected' : '') + '>' + esc(g[1]) + '</option>'; }).join('') + '</select></label>') +
+      '<label class="wide"><span>この菌に効く順</span><select id="spo"><option value="">選ばない</option>' + vis.map(function (i) { var c = S.cols[i]; return '<option value="' + c[0] + '"' + (spSel === c[0] ? ' selected' : '') + '>' + esc(spName(c)) + '</option>'; }).join('') + '</select></label>' +
+      (fg ? '' : '<label><span>薬</span><select id="spr">' + SPRG.map(function (g) { return '<option value="' + g[0] + '"' + (g[0] === spRG ? ' selected' : '') + '>' + esc(g[1]) + '</option>'; }).join('') + '</select></label>') +
+      '</div>' +
       (idx >= 0 && S.cols[idx][2] ? '<p class="spinfo"><b>' + esc(spName(S.cols[idx])) + '</b>' + esc(S.cols[idx][2]) + '</p>' : '') +
       '<div class="splegend">' + Object.keys(MARK).map(function (k) { return '<span class="' + MARK[k][0] + '"><b>' + k + '</b>' + MARK[k][1] + '</span>'; }).join('') + '</div>' +
       '<div class="spwrap"><table class="sp"><thead><tr><th scope="col">薬</th>' + vis.map(function (i) { var c = S.cols[i]; return '<th scope="col" data-o="' + c[0] + '" class="' + (i === idx ? 'on' : '') + '" title="' + esc(c[2]) + '"><span>' + esc(c[1]) + (c[3] ? '<small>' + esc(c[3]) + '</small>' : '') + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
@@ -346,9 +349,9 @@
         return '<tr><th scope="row">' + (u ? '<a href="' + u + '">' + nm + '</a>' : nm) + gen + '<small>' + esc(r[1]) + '</small></th>' + vis.map(function (i) { var m = r[2][i]; return '<td class="' + MARK[m][0] + (i === idx ? ' on' : '') + '">' + m + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
       '<p class="note">' + esc(S.note) + '</p>';
     view.innerHTML = h;
-    view.querySelectorAll('.fchips button').forEach(function (b) {
-      b.addEventListener('click', function () { spSel = spSel === b.dataset.o ? '' : b.dataset.o; spectrum(fg); });
-    });
+    $('spo').addEventListener('change', function () { spSel = this.value; spectrum(fg); });
+    if ($('spc')) $('spc').addEventListener('change', function () { spCG = this.value; spectrum(fg); });
+    if ($('spr')) $('spr').addEventListener('change', function () { spRG = this.value; spectrum(fg); });
     view.querySelectorAll('table.sp thead th[data-o]').forEach(function (th) {
       th.addEventListener('click', function () { spSel = spSel === th.dataset.o ? '' : th.dataset.o; spectrum(fg); });
     });
