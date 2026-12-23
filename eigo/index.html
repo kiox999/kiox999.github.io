@@ -30,6 +30,13 @@
   --hl:#fff1a6;--cas:#7b2d8e;--board:#101512;--led:#57f2a0;--amber:#ffb627;
   --l1:#127e8a;--l2:#7b2d8e;--l3:#c7461b;--l4:#2c5e9e}
 @media (prefers-color-scheme:dark){:root{--bg:#141416;--paper:#1e1e22;--ink:#f4f3ef;--mut:#c4c1b9;--line:#3a3a41;--monbg:#14301f;--ngbg:#3a1a14;--hl:#4a4317}}
+/* 着せ替え：アプリの色と背景 */
+html[data-skin=sakura]{--bg:#f8ecef;--paper:#fffafb;--line:#ebd3da;--seal:#d9467a;--seald:#a8305a}
+html[data-skin=mint]{--bg:#e7f3ee;--paper:#fbfffd;--line:#cde3d8;--seal:#12907a;--seald:#0b6656}
+html[data-skin=washi]{--bg:#eee4cf;--paper:#fbf5e8;--line:#dccfb2}
+html[data-skin=washi] body{background-image:radial-gradient(ellipse 40px 3px at 20% 30%,rgba(120,90,40,.07),transparent),radial-gradient(ellipse 60px 2px at 70% 60%,rgba(120,90,40,.06),transparent),radial-gradient(ellipse 30px 2px at 40% 85%,rgba(120,90,40,.07),transparent);background-size:180px 140px}
+@media (prefers-color-scheme:dark){html[data-skin=sakura]{--bg:#1d1418;--paper:#271c22;--line:#46323b;--seal:#f0679a;--seald:#c74a78}html[data-skin=mint]{--bg:#101a17;--paper:#17231f;--line:#2b3d36;--seal:#2fb89c;--seald:#1a8a73}html[data-skin=washi]{--bg:#1b1812;--paper:#25211a;--line:#3d3628}}
+html[data-skin=night]{color-scheme:dark;--bg:#0e1525;--paper:#162036;--ink:#eef2f8;--mut:#a9b4c8;--line:#2a3652;--monbg:#123026;--ngbg:#3a1a20;--hl:#3a3a18;--seal:#ff7a4d;--seald:#d9552c}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:700 16.5px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;word-break:auto-phrase;overflow-x:clip;-webkit-user-select:none;user-select:none}
@@ -550,7 +557,17 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .cald .stp{width:88%;height:88%;transform:rotate(-8deg);opacity:.92}.cald .stp.pon{animation:stpon .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes stpon{0%{transform:scale(2.6) rotate(-20deg);opacity:0}60%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
 .stpick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%;margin-top:10px}.stpick button{position:relative;aspect-ratio:1;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:4px}.stpick .stp{width:100%;height:100%}
+.stpick.c8{grid-template-columns:repeat(8,1fr);gap:4px}.stpick.c8 button{border-radius:10px;padding:3px}.stpick .q{font:900 16px Inter,sans-serif;color:var(--mut)}
 .stpick button.on{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}.stpick button.lock .stp{filter:grayscale(1);opacity:.3}.stpick button small{position:absolute;inset:auto 0 3px;font:800 10px Inter,sans-serif;color:var(--ink)}
+.skrow{display:flex;flex-wrap:wrap;gap:8px}.skc{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border:2px solid var(--line);border-radius:99px;background:var(--paper);font-weight:800;font-size:13px;color:var(--ink)}
+.skc i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}.skc.on{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}.skc.lock{color:var(--mut)}.skc.lock i{filter:grayscale(.6);opacity:.5}.skc small{font:800 10px Inter,sans-serif;color:var(--mut)}
+/* 着せ替え：カレンダーの紙 */
+.calsk-cork .calg{padding:10px;border-radius:12px;background:#c0925f radial-gradient(circle at 30% 40%,rgba(255,255,255,.12) 1px,transparent 2px) 0 0/9px 9px;box-shadow:inset 0 0 0 5px #8a6440}
+.calsk-cork .cald{background:#fffdf4;box-shadow:0 2px 3px rgba(0,0,0,.25)}.calsk-cork .cald::after{content:'';position:absolute;top:-3px;left:50%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#d63a24;box-shadow:0 1px 1px rgba(0,0,0,.4)}.calsk-cork .calw{color:#fff}
+.calsk-chalk .calg{padding:10px;border:7px solid #8a6a46;border-radius:8px;background:#264a3e}.calsk-chalk .cald{background:transparent;border:1px dashed rgba(255,255,255,.35)}.calsk-chalk .cald span,.calsk-chalk .calw{color:#e6efe6}.calsk-chalk .cald .stp{filter:brightness(1.6) saturate(.6)}
+.calsk-washi .calg{padding:10px;border-radius:6px;background:#f4ead4;box-shadow:inset 0 0 0 1px #d8c8a4}.calsk-washi .cald{background:transparent;border-right:1px solid #e0d2b2;border-bottom:1px solid #e0d2b2;border-radius:0}.calsk-washi .cald span{color:#8a7350}
+.calsk-card .calhd{background:#2c5e9e;color:#fff;border-radius:12px 12px 0 0;padding:8px;margin-bottom:0}.calsk-card .calhd .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.calsk-card .calhd b::before{content:'カシオレ記念病院 診察券　';font-size:11px;opacity:.85}
+.calsk-card .calg{padding:10px;border:3px solid #2c5e9e;border-top:0;border-radius:0 0 12px 12px;background:#f7fbff}.calsk-card .cald{background:#fff;border:1px solid #c9dbef;border-radius:4px}
 .cald.can{animation:calcan 1.4s ease-in-out infinite;cursor:pointer}@keyframes calcan{50%{background:color-mix(in srgb,var(--amber,#e0a316) 35%,transparent)}}
 .sgate{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(4px);animation:tgin .2s}
 .sgin{width:100%;max-width:360px;display:grid;gap:12px;justify-items:center;text-align:center;padding:26px 20px;border:2px solid var(--ink);border-radius:18px;background:var(--paper);box-shadow:0 4px 0 var(--ink);color:var(--ink)}
@@ -1001,10 +1018,20 @@ $('view').addEventListener('click', function(e){
   if((t = e.target.closest('[data-stp]')) && $('calbox')){
     var sid = t.dataset.stp, st0 = STAMPS.filter(function(x){ return x.id === sid; })[0];
     if(stOwn(sid)){ STSEL = sid; SND.tap(); stampDraw(); return; }
+    if(!st0){ var c2 = STAMPS2.filter(function(x){ return x.id === sid; })[0]; toastMsg('もらい方：'+c2.how); return; }
     var gx = readG(); if(Math.floor(gx.xp || 0) < st0.xp){ toastMsg('XP が足りません（あと '+(st0.xp - Math.floor(gx.xp || 0))+' XP）'); return; }
     if(!confirm('「'+(st0.t || st0.n)+'」のスタンプを '+st0.xp+' XP と交換しますか？')) return;
     gx = readG(); gx.xp = Math.max(0, Math.floor(gx.xp || 0) - st0.xp); try{ localStorage.setItem(GKEY, JSON.stringify(gx)); }catch(er){}
     S.stOwn[sid] = 1; STSEL = sid; save(); SND.win(); hdr(); stampDraw(); return; }
+  if((t = e.target.closest('[data-sk]'))){
+    var kp = t.dataset.sk.split(':'), kd = kp[0], kid = kp[1], it2 = (kd === 'app' ? APP_SK : CAL_SK).filter(function(x){ return x.id === kid; })[0];
+    if(!skHas(kd, kid)){
+      var g2 = readG(); if(Math.floor(g2.xp || 0) < it2.xp){ toastMsg('XP が足りません（あと '+(it2.xp - Math.floor(g2.xp || 0))+' XP）'); return; }
+      if(!confirm('「'+it2.n+'」を '+it2.xp+' XP と交換しますか？')) return;
+      g2 = readG(); g2.xp = Math.max(0, Math.floor(g2.xp || 0) - it2.xp); try{ localStorage.setItem(GKEY, JSON.stringify(g2)); }catch(er){}
+      S.skOwn[kd + ':' + kid] = 1; SND.win(); hdr();
+    } else SND.tap();
+    skin()[kd] = kid; save(); skApply(); me(); return; }
   if((t = e.target.closest('.cald.today.can')) && $('calbox')){
     S.stamps = S.stamps || {}; S.stamps[dstr()] = STSEL; save();
     tone([[160,0,.09,'triangle',.18],[90,.02,.14,'sine',.14]]);
@@ -1162,7 +1189,7 @@ function quit(){
   themeStop();
   $('les').classList.add('hide'); $('les').innerHTML = ''; document.body.style.overflow = ''; L = null; go(tab);
   /* 大きな実績を達成していたら、スタッフロール */
-  setTimeout(function(){ if(!L && !OP && !RK && !DR && !RH && !MR && !HT && !WD && !KC && !TR && $('les').classList.contains('hide')){ var a = achCheck(); if(a) staffRoll(a); } }, 350);
+  setTimeout(function(){ if(!L && !OP && !RK && !DR && !RH && !MR && !HT && !WD && !KC && !TR && $('les').classList.contains('hide')){ var a = achCheck(); if(a) staffRoll(a); else { var ng = stCheck(); if(ng.length) toastMsg('新しいスタンプ：'+ng.map(function(x){ return x.n; }).join('・')); } } }, 350);
 }
 /* ---------- スタンプカレンダー：遊んだ日に、好きなスタンプを1つ押せる ---------- */
 /* はなまるは最初から。ほかは XP と交換して集める（XP は工房のカシスと同じ財布から減る） */
@@ -1170,23 +1197,50 @@ var STAMPS = [
   {id:'hana', c:'#d63a24', t:'はなまる', xp:0}, {id:'good', c:'#2c5e9e', t:'Good!', xp:30}, {id:'work', c:'#2f8a55', t:'出勤', xp:60},
   {id:'star', c:'#d08a10', t:'', xp:100, n:'星'}, {id:'steth', c:'#3b4a5c', t:'', xp:150, n:'聴診器'}, {id:'glass', c:'#b0306a', t:'', xp:300, n:'カシオレ'}
 ];
+/* 条件を満たすともらえるスタンプ */
+var STAMPS2 = [
+  {id:'s7', c:'#e0401c', t:'7', n:'7日連勤', how:'7日続けて遊ぶ', ok:function(){ return (S.streak && S.streak.n >= 7) || (S.stBest || 0) >= 7; }},
+  {id:'s30', c:'#a82c0f', t:'30', n:'30日連勤', how:'30日続けて遊ぶ', ok:function(){ return (S.streak && S.streak.n >= 30) || (S.stBest || 0) >= 30; }},
+  {id:'rankS', c:'#7b2d8e', t:'S', n:'Sランク', how:'英語力ランクで S 以上', ok:function(){ return !!(S.rank && S.rank.best && /^S/.test(S.rank.best.r)); }},
+  {id:'moon', c:'#c99a1a', t:'', n:'月', how:'つづりロケットで月に着く', ok:function(){ return !!(S.roc && S.roc.best >= MR_CLS[0][0]); }},
+  {id:'train', c:'#5b4a3a', t:'', n:'トロッコ', how:'ことばトロッコで10駅', ok:function(){ return !!(S.tr && S.tr.best >= 10); }},
+  {id:'boat', c:'#2c5e9e', t:'', n:'ボート', how:'つづりボートで10門', ok:function(){ return !!(S.tr2 && S.tr2.best >= 10); }},
+  {id:'triage', c:'#12907a', t:'ER', n:'ER', how:'トリアージ外来で30人', ok:function(){ return !!(S.tg && S.tg.best >= 30); }},
+  {id:'stamp20', c:'#d08a10', t:'20', n:'スタンプ20個', how:'スタンプを20日ぶん押す', ok:function(){ return Object.keys(S.stamps || {}).length >= 20; }}
+];
 var STSEL = 'hana';
+var APP_SK = [{id:'std', n:'いつもの', xp:0, c:'#f3efe6'}, {id:'sakura', n:'桜', xp:200, c:'#f3b6c8'}, {id:'mint', n:'ミント', xp:200, c:'#9fd8c0'}, {id:'washi', n:'和紙', xp:300, c:'#e6d6b0'}, {id:'night', n:'夜勤', xp:400, c:'#162036'}];
+var CAL_SK = [{id:'grid', n:'方眼', xp:0, c:'#e9e3d6'}, {id:'cork', n:'コルク', xp:150, c:'#c0925f'}, {id:'washi', n:'和紙', xp:200, c:'#f4ead4'}, {id:'chalk', n:'黒板', xp:250, c:'#264a3e'}, {id:'card', n:'診察券', xp:300, c:'#2c5e9e'}];
+function skin(){ S.skin = S.skin || {app:'std', cal:'grid'}; S.skOwn = S.skOwn || {}; return S.skin; }
+function skApply(){ var a = skin().app; if(a && a !== 'std') document.documentElement.dataset.skin = a; else delete document.documentElement.dataset.skin; }
+function skHas(kind, id){ return id === 'std' || id === 'grid' || !!(skin(), S.skOwn[kind + ':' + id]); }
+function skRow(kind, list){ var cur = skin()[kind];
+  return '<div class="skrow">'+list.map(function(x){ var own = skHas(kind, x.id); return '<button type="button" class="skc'+(own ? '' : ' lock')+(cur === x.id ? ' on' : '')+'" data-sk="'+kind+':'+x.id+'"><i style="background:'+x.c+'"></i>'+x.n+(own ? '' : '<small>'+x.xp+' XP</small>')+'</button>'; }).join('')+'</div>'; }
+skApply();
 function stOwn(id){ S.stOwn = S.stOwn || {hana:1}; return !!S.stOwn[id]; }
+/* 条件を満たしたスタンプを手もちに加える。新しくもらえたものを返す */
+function stCheck(){ S.stOwn = S.stOwn || {hana:1}; var got = []; if(S.streak) S.stBest = Math.max(S.stBest || 0, S.streak.n || 0);
+  STAMPS2.forEach(function(x){ if(!S.stOwn[x.id] && x.ok()){ S.stOwn[x.id] = 1; got.push(x); } }); if(got.length) save(); return got; }
 function stampTray(){
   var g = readG(), xp = Math.floor(g.xp || 0);
-  return '<div class="stpick">'+STAMPS.map(function(x){ var own = stOwn(x.id);
-      return '<button type="button" class="'+(own ? '' : 'lock')+(own && STSEL === x.id ? ' on' : '')+'" data-stp="'+x.id+'" aria-label="'+(x.t || x.n)+'">'+stampSvg(x.id)+(own ? '' : '<small>'+x.xp+' XP</small>')+'</button>'; }).join('')+'</div>'
+  stCheck();
+  var btn = function(x, lab){ var own = stOwn(x.id); return '<button type="button" class="'+(own ? '' : 'lock')+(own && STSEL === x.id ? ' on' : '')+'" data-stp="'+x.id+'" aria-label="'+(x.t || x.n)+'">'+(own || x.xp != null ? stampSvg(x.id) : '<b class="q">？</b>')+(own ? '' : '<small>'+lab(x)+'</small>')+'</button>'; };
+  return '<div class="stpick">'+STAMPS.map(function(x){ return btn(x, function(y){ return y.xp+' XP'; }); }).join('')+'</div>'
+    + '<div class="stpick c8">'+STAMPS2.map(function(x){ return btn(x, function(){ return ''; }); }).join('')+'</div>'
     + '<p class="note" style="margin:6px 0 0">'+(stampCanToday() ? 'スタンプを選んで、きょうのマスを押そう。' : S.stamps && S.stamps[dstr()] ? 'きょうはもう押しました。' : '遊んだ日に押せます。')+'　手もち '+xp.toLocaleString('ja-JP')+' XP</p>';
 }
-function stampDraw(){ var b = $('calbox'); if(b) b.innerHTML = calHtml(CALY, CALM, {nav:true}) + stampTray(); }
+function stampDraw(){ var b = $('calbox'); if(b){ b.className = 'calsk-' + skin().cal; b.innerHTML = calHtml(CALY, CALM, {nav:true}) + stampTray(); } }
 function stampSvg(id){
-  var st = STAMPS.filter(function(x){ return x.id === id; })[0] || STAMPS[0], c = st.c, body = '';
+  var st = STAMPS.concat(STAMPS2).filter(function(x){ return x.id === id; })[0] || STAMPS[0], c = st.c, body = '';
   if(id === 'hana'){ var pet = ''; for(var i = 0; i < 12; i++){ var a = i / 12 * Math.PI * 2; pet += '<circle cx="'+(50 + Math.cos(a) * 34).toFixed(1)+'" cy="'+(50 + Math.sin(a) * 34).toFixed(1)+'" r="11" fill="none" stroke="'+c+'" stroke-width="4"/>'; }
     body = pet + '<circle cx="50" cy="50" r="22" fill="none" stroke="'+c+'" stroke-width="4"/><path d="M38 52c4-10 14-13 18-6 3 6-5 12-11 8" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>'; }
+  else if(id === 'moon'){ body = '<circle cx="50" cy="50" r="42" fill="none" stroke="'+c+'" stroke-width="5"/><path d="M58 24a27 27 0 1 0 18 40 22 22 0 1 1-18-40z" fill="'+c+'"/><circle cx="30" cy="34" r="2.5" fill="'+c+'"/><circle cx="72" cy="30" r="2" fill="'+c+'"/>'; }
+  else if(id === 'train'){ body = '<circle cx="50" cy="50" r="42" fill="none" stroke="'+c+'" stroke-width="5"/><path d="M28 34h44l-4 22H32z" fill="'+c+'"/><circle cx="38" cy="62" r="6" fill="'+c+'"/><circle cx="62" cy="62" r="6" fill="'+c+'"/><path d="M22 72h56" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>'; }
+  else if(id === 'boat'){ body = '<circle cx="50" cy="50" r="42" fill="none" stroke="'+c+'" stroke-width="5"/><path d="M50 20v36M50 22l18 30H50z" fill="'+c+'" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/><path d="M47 28L33 52h14z" fill="'+c+'" opacity=".6"/><path d="M26 58h48l-8 10H34z" fill="'+c+'"/><path d="M22 76c5 0 5-3 10-3s5 3 10 3 5-3 10-3 5 3 10 3 5-3 10-3" fill="none" stroke="'+c+'" stroke-width="3"/>'; }
   else if(id === 'glass'){ body = '<circle cx="50" cy="50" r="42" fill="none" stroke="'+c+'" stroke-width="5"/><path d="M32 30h36l-6 40H38z" fill="'+c+'" opacity=".85"/><path d="M34 42h32" stroke="#fff" stroke-width="3"/><circle cx="62" cy="28" r="6" fill="none" stroke="'+c+'" stroke-width="4"/>'; }
   else if(id === 'star'){ body = '<circle cx="50" cy="50" r="42" fill="none" stroke="'+c+'" stroke-width="5"/><path d="M50 22l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="'+c+'"/>'; }
   else if(id === 'steth'){ body = '<circle cx="50" cy="50" r="42" fill="none" stroke="'+c+'" stroke-width="5"/><path d="M34 26v16a12 12 0 0 0 24 0V26M46 54v6a12 12 0 0 0 24 0v-6" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="50" r="6" fill="'+c+'"/>'; }
-  else { body = '<circle cx="50" cy="50" r="42" fill="none" stroke="'+c+'" stroke-width="5"/><circle cx="50" cy="50" r="35" fill="none" stroke="'+c+'" stroke-width="2"/><text x="50" y="'+(id === 'good' ? 58 : 60)+'" text-anchor="middle" font-size="'+(id === 'good' ? 22 : 26)+'" font-weight="900" font-family="Inter,\'Zen Kaku Gothic New\',sans-serif" fill="'+c+'" transform="rotate(-12 50 50)">'+st.t+'</text>'; }
+  else { var big = /^(s7|s30|rankS|stamp20|triage)$/.test(id); body = '<circle cx="50" cy="50" r="42" fill="none" stroke="'+c+'" stroke-width="5"/><circle cx="50" cy="50" r="35" fill="none" stroke="'+c+'" stroke-width="2"/><text x="50" y="'+(id === 'good' ? 58 : big ? 64 : 60)+'" text-anchor="middle" font-size="'+(id === 'good' ? 22 : big ? (st.t.length > 1 ? 34 : 42) : 26)+'" font-weight="900" font-family="Inter,\'Zen Kaku Gothic New\',sans-serif" fill="'+c+'" transform="rotate(-12 50 50)">'+st.t+'</text>'; }
   return '<svg viewBox="0 0 100 100" class="stp">'+body+'</svg>';
 }
 function calHtml(y, m, opt){
@@ -4119,7 +4173,8 @@ function me(){
     + '<dt>ノーミス</dt><dd>'+S.perfect+'回</dd>'
     + '<dt>飛び級</dt><dd>'+(S.placed && S.placed.lv ? LVC[Math.min(3,S.placed.lv)][1]+'まで' : '─')+'</dd>'
     + '</dl></div>'
-    + '<div class="set"><b>スタンプカレンダー</b><div id="calbox">'+calHtml(CALY, CALM, {nav:true})+stampTray()+'</div></div>'
+    + '<div class="set"><b>スタンプカレンダー</b><div id="calbox" class="calsk-'+skin().cal+'">'+calHtml(CALY, CALM, {nav:true})+stampTray()+'</div></div>'
+    + '<div class="set"><b>着せ替え</b><p>アプリの色</p>'+skRow('app', APP_SK)+'<p style="margin-top:10px">カレンダーの紙</p>'+skRow('cal', CAL_SK)+'</div>'
     + '<div class="set"><b>Googleで引き継ぎ</b><div id="syncbox"></div></div>'
     + '<div class="set"><b>1日の目標</b><div class="chips">'+[[10,'ゆるく'],[30,'ふつう'],[50,'しっかり'],[80,'激務']].map(function(o){ return '<button class="chip" type="button" data-goal="'+o[0]+'" aria-pressed="'+(S.goal===o[0])+'">'+o[1]+' '+o[0]+'XP</button>'; }).join('')+'</div></div>'
     + '<div class="set"><b>読み上げの速さ</b><div class="chips">'+[[0.7,'ゆっくり'],[0.9,'ふつう'],[1.05,'はやめ']].map(function(o){ return '<button class="chip" type="button" data-rate="'+o[0]+'" aria-pressed="'+(Math.abs(S.rate-o[0])<.01)+'">'+o[1]+'</button>'; }).join('')+'</div>'
@@ -4170,6 +4225,7 @@ function mergeEigo(b, l, c){
   if(ls.ward || cs.ward){ var lw2 = ls.ward || {st:{}}, cw2 = cs.ward || {st:{}}; o.ward = {st:{}, save:lw2.save || null}; [lw2.st||{}, cw2.st||{}].forEach(function(m){ for(var k in m) o.ward.st[k] = Math.max(o.ward.st[k]||0, m[k]); }); }
   if(ls.hunt || cs.hunt){ var bh = bs.hunt || {}, lh = ls.hunt || {}, chh = cs.hunt || {}; o.hunt = {best:Math.max(lh.best||0, chh.best||0), runs:U.add3(bh.runs, lh.runs, chh.runs)}; }
   if(ls.roc || cs.roc){ var bm = bs.roc || {}, lm = ls.roc || {}, cm = cs.roc || {}; o.roc = {best:Math.max(lm.best||0, cm.best||0), time:(lm.time && cm.time) ? Math.min(lm.time, cm.time) : (lm.time || cm.time || 0), runs:U.add3(bm.runs, lm.runs, cm.runs)}; }
+  if(ls.skOwn || cs.skOwn){ o.skOwn = {}; [cs.skOwn||{}, ls.skOwn||{}].forEach(function(m){ for(var k in m) o.skOwn[k] = 1; }); }
   if(ls.stOwn || cs.stOwn){ o.stOwn = {}; [cs.stOwn||{}, ls.stOwn||{}].forEach(function(m){ for(var k in m) o.stOwn[k] = 1; }); }
   if(ls.stamps || cs.stamps){ o.stamps = {}; [cs.stamps||{}, ls.stamps||{}].forEach(function(m){ for(var k in m) o.stamps[k] = m[k]; }); }
   if(ls.roll || cs.roll){ o.roll = {}; [cs.roll||{}, ls.roll||{}].forEach(function(m){ for(var k in m) o.roll[k] = o.roll[k] ? Math.min(o.roll[k], m[k]) : m[k]; }); }
