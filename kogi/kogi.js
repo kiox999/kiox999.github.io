@@ -80,7 +80,7 @@
   if(!acts){acts=document.createElement('div');acts.className='kacts';var h=document.querySelector('.khead');if(!h)return;h.appendChild(acts)}
   var b=document.createElement('button');b.type='button';b.className='kbtn ghost kfav';
   function on(){return get().some(function(x){return x.p===p})}
-  function draw(){var f=on();b.textContent=f?'★ お気に入り':'☆ お気に入り';b.setAttribute('aria-pressed',f)}
+  function draw(){var f=on();b.textContent=f?'★ お気に入り済み':'☆ お気に入りに追加';b.setAttribute('aria-pressed',f)}
   b.onclick=function(){
     var a=get().filter(function(x){return x.p!==p});
     if(!on()){var h1=document.querySelector('.khead h1'),ch=document.querySelector('.khead .kchip'),m=p.match(/(\d{4}-\d{2}-\d{2})/);

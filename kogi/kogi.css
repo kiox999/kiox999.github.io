@@ -115,4 +115,5 @@ details.k-script summary{cursor:pointer;font-weight:700}
   .kfoot{margin-bottom:0}
 }
 
-.kfav[aria-pressed=true]{color:#c98a00;border-color:#e8b93a}
+.kfav[aria-pressed=true]{background:#f6c61c;border-color:#f6c61c;color:#1d1a10}
+.kfav[aria-pressed=true]:hover{background:#eab800;border-color:#eab800}

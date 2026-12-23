@@ -106,6 +106,7 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .none{padding:22px 4px;color:var(--mut)}
 .more{margin:14px 0 0;min-height:44px;padding:4px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
 .how{margin:40px 0 60px;padding:14px 18px;border-radius:14px;background:var(--panel);font-size:13px;color:var(--mut)}
+.fv{color:#e5a900;margin-right:.3em}
 /* 広い画面：時間割の右に「講義をさがす」を並べる */
 @media(min-width:1180px){
  .wrap,.kbar .wrap{max-width:1440px}
@@ -168,15 +169,17 @@ function today(){
   document.getElementById('day').innerHTML=`<b>${x.m}.${String(x.d).padStart(2,'0')}</b><i>${x.w}</i>`;
   document.getElementById('ttH').textContent=latest===jst()||!latest?'今日の時間割':`${x.m}月${x.d}日の時間割`;
   const by={};L.filter(it=>it.date===latest).forEach(it=>by[it.dept]=it);
+  let fv=new Set();try{fv=new Set(JSON.parse(localStorage.getItem('kogi-fav')||'[]').map(f=>f.p))}catch(e){}
+  const st=u=>fv.has(u)?'<span class="fv" role="img" aria-label="お気に入り">★</span>':'';
   const live=latest===jst();
   document.getElementById('tt').innerHTML=!latest?'<li class="none">最初の講義は、まもなく出ます。</li>':PER.map(([k,n],i)=>{
     const it=by[k];
     if(!it)return live?`<li data-dept="${k}"><div class="wait"><div class="per"><b>${i+1}</b><small>限</small></div><div><span class="kchip">${n}</span><h3>準備中</h3></div></div></li>`:'';
-    return `<li data-dept="${esc(k)}"><a href="${esc(it.url)}"><div class="per"><b>${i+1}</b><small>限</small></div><div><span class="kchip">${esc(it.deptName)}</span><h3>${esc(it.title)}</h3><p>${esc(it.summary)}</p></div><div class="go"><b>読む →</b><span>${esc(it.mins||5)}分${it.pdf?'・PDF':''}</span></div></a></li>`;
+    return `<li data-dept="${esc(k)}"><a href="${esc(it.url)}"><div class="per"><b>${i+1}</b><small>限</small></div><div><span class="kchip">${esc(it.deptName)}</span><h3>${st(it.url)}${esc(it.title)}</h3><p>${esc(it.summary)}</p></div><div class="go"><b>読む →</b><span>${esc(it.mins||5)}分${it.pdf?'・PDF':''}</span></div></a></li>`;
   }).join('');
   const c=C[0],tt=document.getElementById('tt');
   if(c&&(c.date===latest||!live)){const r=done[c.date];
-    tt.insertAdjacentHTML('beforeend',`<li class="ev"><a href="shorei/${esc(c.url)}"><div class="per"><b>6</b><small>限</small></div><div><span class="tag">夕方の症例・${esc(c.area)}・${esc(c.level||'研修医')}向け</span><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div><div class="go"><b>${r?'✓ '+esc(r):'解く →'}</b><span>設問${esc(c.qs)}つ</span></div></a></li>`)}
+    tt.insertAdjacentHTML('beforeend',`<li class="ev"><a href="shorei/${esc(c.url)}"><div class="per"><b>6</b><small>限</small></div><div><span class="tag">夕方の症例・${esc(c.area)}・${esc(c.level||'研修医')}向け</span><h3>${st('shorei/'+c.url)}${esc(c.title)}</h3><p>${esc(c.summary)}</p></div><div class="go"><b>${r?'✓ '+esc(r):'解く →'}</b><span>設問${esc(c.qs)}つ</span></div></a></li>`)}
   else if(live)tt.insertAdjacentHTML('beforeend',`<li><div class="wait"><div class="per"><b>6</b><small>限</small></div><div><span class="kchip" style="background:#1d2130">症例</span><h3>夕方に公開</h3></div></div></li>`);
 }
 function all(){return [...L.map(it=>({...it,kind:'l',href:it.url})),...C.map(it=>({...it,kind:'c',dept:it.dept,deptName:it.area,href:'shorei/'+it.url}))]}
@@ -189,7 +192,8 @@ function list(){
   if(terms.length)pool=pool.filter(x=>{const hay=norm([x.title,x.summary,x.deptName,x.date].join(' '));return terms.every(t=>hay.includes(t))});
   if(cur!=='fav')pool.sort((a,b)=>b.date.localeCompare(a.date)||(a.kind===b.kind?(ORDER[a.dept]??9)-(ORDER[b.dept]??9):a.kind==='l'?-1:1));
   const raw=q.trim().split(/\s+/).filter(Boolean);
-  const row=x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}</a></li>`;
+  const fvs=new Set(fav.map(f=>f.p));
+  const row=x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${fvs.has(x.href)?'<span class="fv" role="img" aria-label="お気に入り">★</span>':''}${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}</a></li>`;
   const calEl=document.getElementById('cal');calEl.hidden=true;document.getElementById('list').classList.remove('byday');
   if(!terms.length&&cur==='all'){
     const by={};pool.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
