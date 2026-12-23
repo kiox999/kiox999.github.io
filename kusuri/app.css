@@ -476,3 +476,5 @@ table.sp thead th span small{display:block;font-size:9.5px;font-weight:600;margi
 .jsel{position:sticky;top:112px;z-index:5;margin:0 calc(-1 * var(--gut));padding:6px var(--gut) 8px;background:var(--bg)}
 .jsel select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;padding:0 36px 0 14px;border:2px solid var(--line);border-radius:12px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;color:var(--ink);font:inherit;font-size:15px;font-weight:700}
 .jsel select:focus{outline:none;border-color:var(--ink)}
+table.sp thead th span.lat{text-orientation:sideways;letter-spacing:0}
+table.sp thead th span small.lat{display:block;text-orientation:sideways;font-size:10px;letter-spacing:0;margin:0 0 0 1px}

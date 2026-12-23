@@ -488,6 +488,8 @@ table.sp thead th span small{display:block;font-size:9.5px;font-weight:600;margi
 .jsel{position:sticky;top:112px;z-index:5;margin:0 calc(-1 * var(--gut));padding:6px var(--gut) 8px;background:var(--bg)}
 .jsel select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;padding:0 36px 0 14px;border:2px solid var(--line);border-radius:12px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;color:var(--ink);font:inherit;font-size:15px;font-weight:700}
 .jsel select:focus{outline:none;border-color:var(--ink)}
+table.sp thead th span.lat{text-orientation:sideways;letter-spacing:0}
+table.sp thead th span small.lat{display:block;text-orientation:sideways;font-size:10px;letter-spacing:0;margin:0 0 0 1px}
 </style>
 </head>
 <body>
@@ -872,7 +874,7 @@ table.sp thead th span small{display:block;font-size:9.5px;font-weight:600;margi
       '</div>' +
       (idx >= 0 && S.cols[idx][2] ? '<p class="spinfo"><b>' + esc(spName(S.cols[idx])) + '</b>' + esc(S.cols[idx][2]) + '</p>' : '') +
       '<div class="splegend">' + Object.keys(MARK).map(function (k) { return '<span class="' + MARK[k][0] + '"><b>' + k + '</b>' + MARK[k][1] + '</span>'; }).join('') + '</div>' +
-      '<div class="spwrap"><table class="sp"><thead><tr><th scope="col">薬</th>' + vis.map(function (i) { var c = S.cols[i]; return '<th scope="col" data-o="' + c[0] + '" class="' + (i === idx ? 'on' : '') + '" title="' + esc(c[2]) + '"><span>' + esc(c[1]) + (c[3] ? '<small>' + esc(c[3]) + '</small>' : '') + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
+      '<div class="spwrap"><table class="sp"><thead><tr><th scope="col">薬</th>' + vis.map(function (i) { var c = S.cols[i]; return '<th scope="col" data-o="' + c[0] + '" class="' + (i === idx ? 'on' : '') + '" title="' + esc(c[2]) + '"><span' + (/^[\x20-\x7e]+$/.test(c[1]) ? ' class="lat"' : '') + '>' + esc(c[1]) + (c[3] ? '<small class="lat">' + esc(c[3]) + '</small>' : '') + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) { var u = link(r[0]), dd = u ? BYID[u.slice(4)] : null, ab = dd && dd.ab ? dd.ab.filter(function (x) { return /^[A-Za-z0-9/\-]+$/.test(x); })[0] : '';
         var nm = (ab ? '<b class="spab">' + esc(ab) + '</b>' : '') + '<span class="spn' + (ab ? ' has' : '') + '">' + esc(r[0]) + '</span>';
         var gm = r[1].match(/第\d世代|セファマイシン|モノバクタム|内服/), gen = gm ? '<em class="spgen">' + esc(gm[0]) + '</em>' : '';
