@@ -1044,7 +1044,7 @@ function calClick(e){
   if((t = e.target.closest('[data-stp]')) && $('calbox')){
     var sid = t.dataset.stp, st0 = STAMPS.filter(function(x){ return x.id === sid; })[0];
     if(stOwn(sid)){ STSEL = sid; SND.tap(); stampDraw(); return true; }
-    if(!st0){ var c2 = STAMPS2.filter(function(x){ return x.id === sid; })[0]; toastMsg('もらい方：'+c2.how); return true; }
+    if(!st0){ toastMsg('どうすればもらえるかは、ひみつ。'); return true; }   /* 条件のスタンプは、もらうまで条件を明かさない */
     var gx = readG(); if(Math.floor(gx.xp || 0) < st0.xp){ toastMsg('XP が足りません（あと '+(st0.xp - Math.floor(gx.xp || 0))+' XP）'); return true; }
     if(!confirm('「'+(st0.t || st0.n)+'」のスタンプを '+st0.xp+' XP と交換しますか？')) return true;
     gx = readG(); gx.xp = Math.max(0, Math.floor(gx.xp || 0) - st0.xp); try{ localStorage.setItem(GKEY, JSON.stringify(gx)); }catch(er){}
