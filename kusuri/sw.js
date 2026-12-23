@@ -1,5 +1,5 @@
 /* くすり帳：オフライン用。SHELL を変えたら版を上げる */
-var V = 'kusuri-v78';
+var V = 'kusuri-v80';
 var SHELL = ['./', 'index.html', 'app.js', 'app.css', 'manifest.webmanifest', 'data/drugs.json', 'data/spectrum.json', 'data/kampo.json', 'data/switch.json', 'data/infect.json', 'data/combo.json', 'icons/icon-192.png', 'icons/apple-touch-icon.png', '/icons/logo.svg', '/common/koubou.js', '/common/kashiore-gothic.css'];
 var FONTS = ['Black', 'ExtraBold', 'Regular'].reduce(function (a, w) { return a.concat(['base', 'kanji1', 'kanji2'].map(function (p) { return '/common/fonts/KashioreGothic-' + w + '-' + p + '.woff2'; })); }, []);
 var GF = 'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap';

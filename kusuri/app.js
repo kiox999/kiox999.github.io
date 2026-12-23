@@ -64,6 +64,9 @@
   }
   var S = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  // 患者ごとの数値（体重・年齢・腎機能・飲み合わせ）は開くたびに空にする
+  function clearPatient() { S.wt = ''; S.age = ''; S.renal = {}; S.ix = []; save(); }
+  clearPatient();
 
   /* 検索用に文字をそろえる（元の位置も覚えておく） */
   var DROP = /[\s・･\-‐－/／（）()「」、,.]/;
@@ -234,9 +237,18 @@
     if (rec.length) h += '<h2 class="sec">最近見た<a href="#/fav">すべて</a></h2><ul class="scroller">' + rec.map(chip).join('') + '</ul>';
     if (fav.length) h += '<h2 class="sec">お気に入り<a href="#/fav">すべて</a></h2><ul class="scroller">' + fav.map(chip).join('') + '</ul>';
     h += '<h2 class="sec">薬効</h2>' + catGrid();
-    h += NOTE + '<div class="foot"><a href="/">カシオレ工房トップ</a></div>';
+    h += NOTE + '<div class="resets"><button type="button" id="rsP">入力した数値をリセット</button><button type="button" id="rsA" class="danger">すべて初期化</button></div>' +
+      '<p class="rsnote">体重・年齢・腎機能・飲み合わせは、開くたびに空になります</p>' +
+      '<div class="foot"><a href="/">カシオレ工房トップ</a></div>';
     view.innerHTML = h; offState();
+    $('rsP').addEventListener('click', function () { clearPatient(); toast('入力した数値を消しました'); });
+    $('rsA').addEventListener('click', function () {
+      if (!confirm('お気に入り・採用・最近見た薬・メモ・小児量のセットも消えます。初期化しますか？')) return;
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      S = load(); save(); toast('初期化しました'); home();
+    });
   }
+  function toast(t) { var el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(function () { el.remove(); }, 1800); }
   function catGrid() {
     return '<ul class="cats">' + CATS.map(function (c) {
       return '<li><a href="#/c/' + esc(c.id) + '" style="' + cvar(c.id) + '">' + ico(c.id) + '<span>' + esc(c.name) + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + '</span><span class="num">' + count(c.id) + ' 剤</span></a></li>';
@@ -270,10 +282,13 @@
     var groups = {};
     DB.drugs.slice().sort(byKana).forEach(function (d) { (groups[d._row] = groups[d._row] || []).push(d); });
     var keys = (ROWS + '他').split('').filter(function (k) { return groups[k]; });
-    var h = '<div class="pagehead"><h1>五十音</h1></div><div class="kana">' + keys.map(function (k, i) { return '<a href="#g' + i + '" data-g="' + i + '">' + k + '</a>'; }).join('') + '</div>';
+    var h = '<div class="pagehead"><h1>五十音</h1></div>' + jumpSel(keys.map(function (k) { return k === '他' ? 'その他' : k + '行'; }), 'g');
     keys.forEach(function (k, i) { h += '<h2 class="grp" id="g' + i + '">' + k + '行</h2>' + list(groups[k]); });
     view.innerHTML = h;
-    jumpLinks();
+    bindJumpSel();
+  }
+  function pickSel(id, label, opts, cur, extra) {
+    return '<div class="spsel one"><label class="wide"><span>' + label + '</span><select id="' + id + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(cur) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>' + (extra || '') + '</div>';
   }
   function jumpSel(labels, pre) {
     return '<div class="jsel"><select data-pre="' + pre + '" aria-label="グループへ移動"><option value="">グループへ移動（' + labels.length + '）</option>' + labels.map(function (k, i) { return '<option value="' + i + '">' + esc(k) + '</option>'; }).join('') + '</select></div>';
@@ -515,7 +530,7 @@
     var pc = d.pc && d.pc[it[1]] ? d.pc[it[1]] : null;
     var h = '<li class="setit"><div class="sethd"><a href="#/d/' + esc(d.id) + '">' + ico(d.cat) + '<span><b>' + esc(d.n) + '</b><small>' + esc(d.b.slice(0, 2).join('・')) + '</small></span></a>' +
       (setEdit ? '<button type="button" class="setdel" data-i="' + ii + '" aria-label="外す">×</button>' : '') + '</div>';
-    if (d.pc && d.pc.length > 1) h += '<div class="setvar">' + d.pc.map(function (p, k) { return '<button type="button" data-i="' + ii + '" data-k="' + k + '" aria-pressed="' + (k === it[1]) + '">' + esc(p.l) + '</button>'; }).join('') + '</div>';
+    if (d.pc && d.pc.length > 1) h += '<div class="setvar"><select data-i="' + ii + '" aria-label="用量の種類">' + d.pc.map(function (p, k) { return '<option value="' + k + '"' + (k === it[1] ? ' selected' : '') + '>' + esc(p.l) + '</option>'; }).join('') + '</select></div>';
     if (pc && w) {
       var r = calc(pc, w);
       if (r.error) return h + '<div class="setres"><div class="sub cap">' + esc(pc.l + '：' + r.error) + '</div></div></li>';
@@ -541,7 +556,7 @@
     var h = '<div class="pagehead" style="--c:var(--kid)"><span class="ico lg" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><div><h1>小児量</h1><p>セットで、まとめて量を出す</p></div></div>' +
       '<div class="spseg"><a href="#/kids" aria-current="true">セット</a><a href="#/kids/all" aria-current="false">一覧</a></div>' +
       '<div class="kidtop">' + wtInput('w3') + '<div class="wt"><label for="days">日数</label><span class="in"><input id="days" type="number" inputmode="numeric" min="1" max="30" value="' + esc(S.days) + '"><span>日</span></span></div>' +
-      '<div class="fchips setchips">' + sets.map(function (x, i) { return '<button type="button" data-s="' + i + '" aria-pressed="' + (i === setSel) + '">' + esc(x.n) + '</button>'; }).join('') + '<button type="button" id="setnew">＋ 新しいセット</button></div></div><p class="note">年齢・適応・腎機能は自動判定しません。総量は同じ用量で連日投与する場合の換算です。日数は1〜30の整数で指定してください。</p>';
+      pickSel('ssel', 'セット', sets.map(function (x, i) { return [i, x.n]; }), setSel, '<button type="button" id="setnew" class="selbtn">＋ 新しく</button>') + '</div><p class="note">年齢・適応・腎機能は自動判定しません。総量は同じ用量で連日投与する場合の換算です。日数は1〜30の整数で指定してください。</p>';
     if (cur) {
       h += '<div class="sethead"><h2>' + esc(cur.n) + '</h2><button type="button" class="btn" id="setedit">' + (setEdit ? '終わる' : '編集') + '</button></div>';
       if (setEdit) h += '<div class="setedit"><input id="setname" value="' + esc(cur.n) + '" aria-label="セットの名前"><label class="q"><input id="setadd" type="search" autocomplete="off" placeholder="薬を足す（名前で検索）"></label><ul class="list" id="setaddres" hidden></ul><button type="button" class="btn danger" id="setrm">このセットを消す</button></div>';
@@ -555,12 +570,12 @@
       var el = $('setlist'); if (!el || !cur) return;
       el.innerHTML = cur.items.length ? cur.items.map(function (it, ii) { return setItemHTML(it, w, days, setSel, ii); }).join('') : '<li class="empty">「編集」から薬を足してください</li>';
       el.querySelectorAll('.setdel').forEach(function (b) { b.addEventListener('click', function () { cur.items.splice(+b.dataset.i, 1); save(); draw(); }); });
-      el.querySelectorAll('.setvar button').forEach(function (b) { b.addEventListener('click', function () { cur.items[+b.dataset.i][1] = +b.dataset.k; save(); draw(); }); });
+      el.querySelectorAll('.setvar select').forEach(function (b) { b.addEventListener('change', function () { cur.items[+b.dataset.i][1] = +b.value; save(); draw(); }); });
     }
     draw();
     bindW('w3', draw);
     $('days').addEventListener('input', function () { S.days = $('days').value; save(); draw(); });
-    view.querySelectorAll('.setchips [data-s]').forEach(function (b) { b.addEventListener('click', function () { setSel = +b.dataset.s; setEdit = false; kidSets(); }); });
+    if ($('ssel')) $('ssel').addEventListener('change', function () { setSel = +this.value; setEdit = false; kidSets(); });
     $('setnew').addEventListener('click', function () { sets.push({ n: '新しいセット', items: [] }); setSel = sets.length - 1; setEdit = true; save(); kidSets(); });
     $('setreset').addEventListener('click', function () { if (confirm('自分で作ったセットも消えます。戻しますか？')) { S.sets = null; setSel = 0; save(); kidSets(); } });
     if (!cur) return;
@@ -612,7 +627,7 @@
     setTab('home');
     var g = GAM[gSel];
     view.innerHTML = toolHead('γ計算', '持続静注の量と流量（mL/時）', '#dc2626', 'drop') +
-      '<div class="fchips">' + GAM.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === gSel) + '">' + esc(x[0]) + '</button>'; }).join('') + '</div>' +
+      pickSel('gsel', '薬', GAM.map(function (x, i) { return [i, x[0]]; }), gSel) +
       '<section class="tcard"><h2>' + esc(g[0]) + '</h2><div class="tgrid">' +
       (/kg/.test(g[4]) ? numIn('gw', '体重', S.wt || '', 'kg') : '') +
       numIn('ga', '薬の量', g[2], g[1]) + numIn('gv', '全量', g[3], 'mL') + '</div>' +
@@ -638,7 +653,7 @@
     }
     ['gw', 'ga', 'gv', 'gd'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', function () { if (id === 'gw') { S.wt = el.value; save(); } draw('d'); }); });
     $('gr').addEventListener('input', function () { draw('r'); });
-    view.querySelectorAll('.fchips button').forEach(function (b) { b.addEventListener('click', function () { gSel = +b.dataset.i; gamma(); }); });
+    $('gsel').addEventListener('change', function () { gSel = +this.value; gamma(); });
     draw('d');
   }
 
@@ -941,8 +956,7 @@
     var cs = CATS.filter(function (c) { return all.some(function (d) { return d.cat === c.id; }); });
     view.innerHTML = '<div class="pagehead" style="--c:var(--kid)"><span class="ico lg" style="--c:var(--kid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-7 6-7s6 3 6 7"/></svg></span><div><h1>小児量</h1><p class="num">' + all.length + ' 剤。体重を入れると量を出します</p></div></div>' +
       '<div class="spseg"><a href="#/kids" aria-current="false">セット</a><a href="#/kids/all" aria-current="true">一覧</a></div>' +
-      '<div class="kidtop">' + wtInput('w2') + '<div class="fchips"><button type="button" data-k="" aria-pressed="' + (!kidCat) + '">すべて</button>' +
-      cs.map(function (c) { return '<button type="button" data-k="' + esc(c.id) + '" aria-pressed="' + (kidCat === c.id) + '">' + esc(c.name.split('・')[0]) + '</button>'; }).join('') + '</div></div><p class="note">年齢・適応・腎機能は自動判定しません。対象の用量欄を確認してください。</p><ul class="kidlist" id="klist"></ul>' + NOTE;
+      '<div class="kidtop">' + wtInput('w2') + pickSel('kcat', '薬効', [['', 'すべて']].concat(cs.map(function (c) { return [c.id, c.name]; })), kidCat || '') + '</div><p class="note">年齢・適応・腎機能は自動判定しません。対象の用量欄を確認してください。</p><ul class="kidlist" id="klist"></ul>' + NOTE;
     function draw() {
       var w = getW();
       var ds = all.filter(function (d) { return !kidCat || d.cat === kidCat; }).sort(byKana);
@@ -952,13 +966,7 @@
     }
     draw();
     bindW('w2', draw);
-    view.querySelectorAll('.fchips button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        kidCat = b.dataset.k;
-        view.querySelectorAll('.fchips button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        draw();
-      });
-    });
+    $('kcat').addEventListener('change', function () { kidCat = this.value; draw(); });
   }
   function fav() {
     setTab('fav');
