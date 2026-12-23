@@ -1,5 +1,5 @@
 /* koubou：オフラインでも遊べるように。PRE は最初にまとめて保存し、ほかは開いたときに保存する */
-var N = 'koubou', V = N + '-4ea79296dd';
+var N = 'koubou', V = N + '-4014b63b48' + '-2';
 var PRE = ["./", "common/koubou.js", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/logo.svg", "icons/og.png", "index.html", "manifest.webmanifest"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
@@ -27,6 +27,11 @@ self.addEventListener('fetch', function (e) {
   if (u.origin !== location.origin) return;
   if (/\.(m4a|mp3|ogg|wav|mp4)$/i.test(u.pathname)) return;
   if (!/^\/(index\.html)?$/.test(u.pathname) && u.pathname.indexOf('/common/') !== 0 && u.pathname.indexOf('/icons/') !== 0) return;
+  /* 工房共通の部品（カシスなど）は、つながっていれば必ず最新を使う */
+  if (u.pathname.indexOf('/common/') === 0 && /\.(js|css)$/.test(u.pathname)) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(function (r) { return put(N + '-rt', req, r); }).catch(function () { return caches.match(req, { ignoreSearch: true }); }));
+    return;
+  }
   /* 画面：通信できれば最新、だめなら保存分 */
   if (req.mode === 'navigate') {
     var key = u.pathname;

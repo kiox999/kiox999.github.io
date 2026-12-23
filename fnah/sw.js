@@ -1,5 +1,5 @@
 /* fnah：オフラインでも遊べるように。PRE は最初にまとめて保存し、ほかは開いたときに保存する */
-var N = 'fnah', V = N + '-317aaf91f5';
+var N = 'fnah', V = N + '-c04a57f2ee' + '-2';
 var PRE = ["./", "atmosphere.css", "index.html", "/common/koubou.js"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
@@ -27,6 +27,11 @@ self.addEventListener('fetch', function (e) {
   if (u.origin !== location.origin) return;
   if (/\.(m4a|mp3|ogg|wav|mp4)$/i.test(u.pathname)) return;
   
+  /* 工房共通の部品（カシスなど）は、つながっていれば必ず最新を使う */
+  if (u.pathname.indexOf('/common/') === 0 && /\.(js|css)$/.test(u.pathname)) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(function (r) { return put(N + '-rt', req, r); }).catch(function () { return caches.match(req, { ignoreSearch: true }); }));
+    return;
+  }
   /* 画面：通信できれば最新、だめなら保存分 */
   if (req.mode === 'navigate') {
     var key = u.pathname;
