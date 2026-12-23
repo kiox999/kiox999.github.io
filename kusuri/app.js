@@ -302,9 +302,10 @@
   /* 抗菌薬スペクトル */
   var MARK = { '◎': ['s2', 'よく効く'], '○': ['s1', '効く'], '△': ['s3', '株による・耐性あり'], '×': ['s0', '効かない'] };
   function spRow(d) { return SP ? (SPBY[d.n] || SPBY[d.n.replace('（注射）', '').replace('（内服）', '')]) : null; }
+  function spName(c) { return c[3] ? c[1] + '（' + c[3] + '）' : c[1]; }
   function spChips(r) {
     var cols = r.f ? SP.fungi.cols : SP.cols;
-    return '<ul class="spchips">' + cols.map(function (c, i) { var m = r[2][i]; return '<li class="' + MARK[m][0] + '"><b>' + m + '</b>' + esc(c[1]) + '</li>'; }).join('') + '</ul>';
+    return '<ul class="spchips">' + cols.map(function (c, i) { var m = r[2][i]; return '<li class="' + MARK[m][0] + '"><b>' + m + '</b>' + esc(spName(c)) + '</li>'; }).join('') + '</ul>';
   }
   var spSel = '', spCG = 'all', spRG = 'all';
   var SPCG = [['all', 'すべて'], ['gp', '陽性菌', 'strep pneumo prsp mssa mrsa efs efm vre'], ['gn', '陰性菌', 'ecoli esbl ampc cre pae acine steno hflu blnar mcat'], ['res', '耐性菌', 'prsp mrsa vre esbl ampc cre acine steno blnar'], ['etc', '嫌気・その他', 'oral bfrag cdi atyp']];
@@ -335,10 +336,10 @@
     var h = '<div class="pagehead" style="--c:#2f6fd8">' + ico(fg ? 'antiinf' : 'abxiv', 'lg') + '<div><h1>' + (fg ? '抗真菌薬のスペクトル' : '抗菌薬のスペクトル') + '</h1><p>菌を選ぶと、効くものから並びます</p></div></div>' +
       segInf(fg ? 'afx' : 'abx') +
       (fg ? '' : '<div class="spfs"><span>菌</span>' + seg(SPCG, spCG, 'c') + '<span>薬</span>' + seg(SPRG, spRG, 'r') + '</div>') +
-      '<div class="fchips">' + vis.map(function (i) { var c = S.cols[i]; return '<button type="button" data-o="' + c[0] + '" aria-pressed="' + (spSel === c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>' +
-      (idx >= 0 && S.cols[idx][2] ? '<p class="spinfo"><b>' + esc(S.cols[idx][1]) + '</b>' + esc(S.cols[idx][2]) + '</p>' : '') +
+      '<div class="fchips">' + vis.map(function (i) { var c = S.cols[i]; return '<button type="button" data-o="' + c[0] + '" aria-pressed="' + (spSel === c[0]) + '">' + esc(spName(c)) + '</button>'; }).join('') + '</div>' +
+      (idx >= 0 && S.cols[idx][2] ? '<p class="spinfo"><b>' + esc(spName(S.cols[idx])) + '</b>' + esc(S.cols[idx][2]) + '</p>' : '') +
       '<div class="splegend">' + Object.keys(MARK).map(function (k) { return '<span class="' + MARK[k][0] + '"><b>' + k + '</b>' + MARK[k][1] + '</span>'; }).join('') + '</div>' +
-      '<div class="spwrap"><table class="sp"><thead><tr><th scope="col">薬</th>' + vis.map(function (i) { var c = S.cols[i]; return '<th scope="col" data-o="' + c[0] + '" class="' + (i === idx ? 'on' : '') + '" title="' + esc(c[2]) + '"><span>' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
+      '<div class="spwrap"><table class="sp"><thead><tr><th scope="col">薬</th>' + vis.map(function (i) { var c = S.cols[i]; return '<th scope="col" data-o="' + c[0] + '" class="' + (i === idx ? 'on' : '') + '" title="' + esc(c[2]) + '"><span>' + esc(c[1]) + (c[3] ? '<small>' + esc(c[3]) + '</small>' : '') + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) { var u = link(r[0]), dd = u ? BYID[u.slice(4)] : null, ab = dd && dd.ab ? dd.ab.filter(function (x) { return /^[A-Za-z0-9/\-]+$/.test(x); })[0] : '';
         var nm = (ab ? '<b class="spab">' + esc(ab) + '</b>' : '') + '<span class="spn' + (ab ? ' has' : '') + '">' + esc(r[0]) + '</span>';
         var gm = r[1].match(/第\d世代|セファマイシン|モノバクタム|内服/), gen = gm ? '<em class="spgen">' + esc(gm[0]) + '</em>' : '';
