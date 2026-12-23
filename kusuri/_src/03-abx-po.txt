@@ -448,7 +448,7 @@ p 13歳未満は1日20mg/kgまで増量可。ガイドラインでは1日1回10m
 x 重い肝障害
 a 肝障害、末梢神経障害（ピリドキシンで予防）、皮疹
 i フェニトイン・カルバマゼピン（濃度上昇）、チーズ・マグロ（ヒスタミン中毒）
-m ピリドキシン（ビタミンB6）を併用。肝機能を定期的に
+m ピリドキシン（ビタミンB6）を併用。肝機能を定期的に測る
 pc 結核（ガイドライン） ; 10 mg/kg/日 分1 ; 1日1回 ; 上限 300mg/日
 v 2026-12-18 | イスコチン錠100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054956
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=312cd403-b211-64ef-e063-6394a90aab88／／CDC 潜在性結核の治療 | https://www.cdc.gov/tb/hcp/treatment/latent-tuberculosis-infection.html／／ATS/CDC/IDSA 結核治療ガイドライン2016 | https://academic.oup.com/cid/article/63/7/e147/2196792
@@ -466,7 +466,7 @@ p 乳幼児は原則使わない（視力障害に気づけない）。ガイド
 x 本剤過敏
 a 視神経障害（視力低下・色覚異常）
 i 制酸剤（吸収低下）
-m 開始前と月1回の視力・色覚検査を
+m 開始前と月1回の視力・色覚検査を受ける
 v 2026-12-18 | エサンブトール錠125mg/250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048190
 os FDA添付文書 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c732b415-e1f9-478f-896d-1dc8b6362da4／／ATS/CDC/IDSA 結核治療ガイドライン2016 | https://academic.oup.com/cid/article/63/7/e147/2196792
 ab EB
