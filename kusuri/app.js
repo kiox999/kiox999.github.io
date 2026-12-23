@@ -1006,7 +1006,7 @@
       return k ? caches.open(k).then(function (c) { return c.match('data/drugs.json'); }) : null;
     }).then(function (hit) {
       el = $('offst'); if (!el) return;
-      el.innerHTML = (hit ? '<span class="ok">✓ オフラインでも使えます</span>' : '<span>オフラインの準備中…</span>') +
+      el.innerHTML = (hit ? '<span class="ok">✓ オフラインでも使えます</span>' : '<span>オフラインの準備中…</span>') + '<a class="dl" href="offline/kusuri-offline.html" download>ファイル版を保存</a>' +
         (INSTALL ? '<button type="button" id="inst">ホーム画面に追加</button>' : '');
       var b = $('inst'); if (b) b.addEventListener('click', function () { INSTALL.prompt(); INSTALL.userChoice.then(function () { INSTALL = null; offState(); }); });
       if (!hit) setTimeout(offState, 2500);

@@ -134,3 +134,7 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# オフライン版（1ファイル）も作り直す
+import runpy as _rp, pathlib as _pl
+_rp.run_path(str(_pl.Path(__file__).parent / 'tools' / 'offline.py'))
