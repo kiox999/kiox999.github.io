@@ -104,6 +104,14 @@
     for (var i = ROWSTART.length - 1; i >= 0; i--) if (c >= ROWSTART[i]) return ROWS[i];
     return 'あ';
   }
+  function sourceNote(d) {
+    var ref = d.v || [];
+    var link = /^https:\/\//.test(ref[2] || '') ?
+      '<a target="_blank" rel="noopener noreferrer" href="' + esc(ref[2]) + '">登録資料を開く</a>' :
+      '<strong>個別の参照URLは未登録です。</strong>';
+    return '<p class="note">' + link + (ref[1] ? '　' + esc(ref[1]) : '') +
+      '<br>掲載内容の全項目を照合したものではありません。販売名・規格ごとに<a href="https://www.pmda.go.jp/PmdaSearch/iyakuSearch/" target="_blank" rel="noopener noreferrer">PMDAで最新の電子添文を検索</a>してください。</p>';
+  }
   function prep(d) {
     d._n = norm(d.n); d._u = d.u ? norm(d.u) : ''; d._y = d.y ? norm(d.y) : ''; d._b = d.b.map(norm); d._ab = (d.ab || []).map(norm); d._e = norm(d.e); d._c = norm(d.c);
     d._cat = CATBY[d.cat] ? norm(CATBY[d.cat].name) : '';
@@ -466,7 +474,7 @@
     setTab('sw');
     if (!SW) { view.innerHTML = '<p class="empty">読みこみ中…</p>'; return; }
     var d = id ? BYID[id] : null;
-    var h = '<div class="pagehead" style="--c:#7c3aed"><span class="ico lg" style="--c:#7c3aed">' + svg('swap') + '</span><div><h1>持参薬の切り替え</h1><p>同じ成分・同じ効き目の薬をさがす</p></div></div>' +
+    var h = '<div class="pagehead" style="--c:#7c3aed"><span class="ico lg" style="--c:#7c3aed">' + svg('swap') + '</span><div><h1>持参薬の切り替え</h1><p>成分・規格と換算の考え方を比較</p></div></div>' +
       '<label class="q swq"><input id="swq" type="search" autocomplete="off" placeholder="持参薬の名前（商品名でも）" value="' + (d ? esc(d.n) : '') + '"></label><ul class="list" id="swres" hidden></ul><div id="swout"></div>';
     view.innerHTML = h;
     var inp = $('swq'), res = $('swres');
@@ -478,22 +486,26 @@
     });
     if (!d) {
       var ad = S.adopt.map(function (x) { return BYID[x]; }).filter(Boolean).sort(byKana);
-      $('swout').innerHTML = '<p class="swhint">持参薬の名前を入れてください。同じ成分の薬と、切り替えたときの量が出ます。</p>' +
+      $('swout').innerHTML = '<p class="swhint">持参薬の名前を入れてください。成分や規格を比較します。換算例を処方に使用しないでください。</p>' +
         '<h2 class="sec">登録した採用薬 <span class="num">' + ad.length + '</span></h2>' + (ad.length ? list(ad) : '<p class="empty">まだありません</p>');
       return;
     }
     var o = '<section class="sect swsec"><h2><i></i>同じ成分</h2><p class="swnm"><a href="#/d/' + esc(d.id) + '"><b>' + rb(d, esc(d.n)) + '</b></a>' + adoptTag(d) + '</p>' +
       (d.b.length ? '<p class="swbr">' + d.b.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>' : '') +
-      '<p class="swsub">名前は違っても中身は同じです</p></section>';
+      '<p class="swsub">同じ成分でも剤形・含量・放出特性は異なります。</p></section>';
     var cb = CBBY[d.n];
-    if (cb) o += '<section class="sect swsec"><h2><i></i>別々にするなら</h2><ul class="cbl">' + cb.v.map(function (v) {
+    if (cb) o += '<section class="sect swsec"><h2><i></i>配合剤の成分量</h2><ul class="cbl">' + cb.v.map(function (v) {
       return '<li><span class="cbv">' + esc(v[0]) + '</span>' + v[1].map(function (x) { return '<span class="cbc">' + dlink(x[0], esc(x[0])) + '<b class="num">' + mg(x) + '</b></span>'; }).join('<span class="cbp">＋</span>') + '</li>';
-    }).join('') + '</ul><p class="swsub">配合錠1錠は、単剤1錠ずつと同じです</p></section>';
+    }).join('') + '</ul><p class="swsub">各成分の含量を比較してください。単剤の錠数は規格によって異なります。</p></section>';
     var gs = SWBY[d.n] || [];
     gs.forEach(function (gi) {
       var g = gi[0], me = g.items[gi[1]];
-      o += '<section class="sect swsec"><h2><i></i>' + esc(g.name) + 'で同じ効き目の量</h2>' +
-        '<p class="swlv lv-' + esc(g.lv) + '"><b>換算の確かさ：' + esc(g.lv) + '</b>' + esc(g.warn) + '</p>' +
+      if (g.id === 'opioid') {
+        o += '<section class="sect swsec"><h2>オピオイドの切り替え</h2><p>単純な比例換算は表示しません。貼付剤の含量と吸収量は異なります。製剤別の電子添文で切り替え条件・換算表を確認してください。</p></section>';
+        return;
+      }
+      o += '<section class="sect swsec"><h2><i></i>' + esc(g.name) + 'の換算例（学習用）</h2>' +
+        '<p class="swlv lv-' + esc(g.lv) + '"><b>用量は目安です。</b>同じ効果は保証されません。適応・腎機能・剤形・相互作用は考慮していません。</p>' +
         '<div class="swin"><span>' + esc(me[0]) + '</span><input type="number" autocomplete="off" inputmode="decimal" step="any" min="0" class="swdose" data-g="' + esc(g.id) + '" data-i="' + gi[1] + '" value="' + me[2] + '"><span>mg/日</span></div>' +
         '<ul class="swlist" id="sw-' + esc(g.id) + '"></ul><p class="swsub">' + esc(g.basis) + '</p></section>';
     });
@@ -501,23 +513,26 @@
     if (sib) o += '<section class="sect swsec"><h2><i></i>同じ系統（' + esc(sib.lab) + '）</h2><ul class="list">' + sib.list.slice().sort(function (a, b) { return adopted(b) - adopted(a); }).map(function (x) { return row(x); }).join('') + '</ul></section>';
     var inc = CBIN[d.n] || [];
     var incH = '';
-    if (inc.length) incH = '<section class="sect swsec"><h2><i></i>配合剤にまとめるなら</h2><ul class="cbl">' + inc.map(function (c) {
+    if (inc.length) incH = '<section class="sect swsec"><h2><i></i>関連する配合剤</h2><ul class="cbl">' + inc.map(function (c) {
       var cd = DB.drugs.find(function (x) { return x.n === c.n; });
       var partner = c.v[0][1].filter(function (x) { return x[0] !== d.n; }).map(function (x) { return x[0]; }).join('＋');
       return '<li class="cbm"><div class="cbhd">＋ <b>' + esc(partner) + '</b> なら</div><a class="cbto" href="' + (cd ? '#/sw/' + esc(cd.id) : '#/sw') + '">' + esc(cd ? cd.b.join('・') : c.n) + '</a>' +
         '<div class="cbvs">' + c.v.map(function (v) { return '<span><em>' + esc(v[0]) + '</em>' + v[1].map(function (x) { return esc(x[0]) + mg(x); }).join('＋') + '</span>'; }).join('') + '</div></li>';
     }).join('') + '</ul><p class="swsub">' + esc(CB.note) + '</p></section>';
     o += incH;
-    o += '<p class="note">' + esc(SW.note) + '</p>';
+    o += '<p class="note">' + '個別の処方変更や開始量の決定には使わないでください。' + '</p>';
     $('swout').innerHTML = o;
     function drawG(inpEl) {
       var g = SW.groups.find(function (x) { return x.id === inpEl.dataset.g; }), me = g.items[+inpEl.dataset.i];
-      var v = parseFloat(inpEl.value), ratio = v > 0 ? v / me[2] : 0;
+      var v = parseFloat(inpEl.value), ratio = Number.isFinite(v) && v > 0 && (!me[3] || v <= me[3]) ? v / me[2] : 0;
+      inpEl.setCustomValidity(ratio ? '' : '正の数と薬剤の上限を確認してください');
+      $('sw-' + g.id).setAttribute('aria-live', 'polite');
+      if (!ratio) { $('sw-' + g.id).innerHTML = '<li>入力値と上限を確認してください。</li>'; return; };
       $('sw-' + g.id).innerHTML = g.items.map(function (it, i) {
         if (i === +inpEl.dataset.i) return '';
         var dd = DB.drugs.find(function (x) { return x.n === it[1]; });
         var val = ratio ? it[2] * ratio : 0, over = it[3] && val > it[3] + 1e-9;
-        return '<li class="' + (dd && adopted(dd) ? 'on' : '') + '"><a href="' + (dd ? '#/d/' + esc(dd.id) : '#/sw') + '"><span class="n">' + esc(it[0]) + (dd && adopted(dd) ? '<span class="pill adp">採用</span>' : '') + '<small>' + esc(dd ? dd.b.slice(0, 2).join('・') : '') + '</small></span><span class="v num">' + (ratio ? fmt(val) + '<small> mg/日</small>' : '—') + '</span></a>' + (over ? '<p class="swover">添付文書の上限 ' + fmt(it[3]) + 'mg/日 を超える</p>' : '') + '</li>';
+        return '<li class="' + (dd && adopted(dd) ? 'on' : '') + '"><a href="' + (dd ? '#/d/' + esc(dd.id) : '#/sw') + '"><span class="n">' + esc(it[0]) + (dd && adopted(dd) ? '<span class="pill adp">採用</span>' : '') + '<small>' + esc(dd ? dd.b.slice(0, 2).join('・') : '') + '</small></span><span class="v num">' + (Number.isFinite(val) && !over && val > 0 ? fmt(val) + '<small> mg/日</small>' : '—') + '</span></a>' + (over ? '<p class="swover">登録された上限 ' + fmt(it[3]) + 'mg/日 を超える</p>' : '') + '</li>';
       }).join('');
     }
     view.querySelectorAll('.swdose').forEach(function (el) { drawG(el); el.addEventListener('input', function () { drawG(el); }); });
@@ -744,7 +759,7 @@
         L('グルコン酸カルシウム（8.5%）', r2(cap(0.7 * w, 23)) + ' mL', '60mg/kg（2gまで）。高K・低Ca・Ca拮抗薬中毒') +
         L('炭酸水素ナトリウム（8.4%）', r2(1 * w) + ' mL（' + r2(w) + ' mEq）', '1mEq/kg。ルーチンには使わない') + '</ul></section>';
       h += '<section class="tcard"><h2>けいれん・その他</h2><ul class="plist">' +
-        L('ミダゾラム 静注', rnd(cap(0.15 * w, 10)) + ' mg', '0.15mg/kg（ミダフレッサ）。追加は0.1〜0.3mg/kg') +
+        L('ミダゾラム 静注', rnd(cap(0.15 * w, 10)) + ' mg', '修正在胎45週以上の初回0.15mg/kg（この演習では10mgで表示を制限）。追加分を含め計0.6mg/kgまで。ミダフレッサの電子添文を確認') +
         L('ジアゼパム 静注', rnd(cap(0.3 * w, 10)) + '〜' + rnd(cap(0.5 * w, 10)) + ' mg', '0.3〜0.5mg/kg（1回10mgまで）') +
         L('ナロキソン', r2(cap(0.1 * w, 2)) + ' mg', '0.1mg/kg（2mgまで）。呼吸抑制が軽ければ少量から') +
         L('アドレナリン 筋注（アナフィラキシー）', rnd(cap(0.01 * w, 0.5)) + ' mg', '1mg/mL製剤で0.01mg/kg（最大0.5mg）。大腿前外側に筋注。心停止の静注用とは濃度が異なります') + '</ul></section>';
@@ -771,36 +786,27 @@
     if (!(age >= 18 && age < 140 && w > 0 && cr > 0 && isFinite(w) && isFinite(cr))) return null;
     var ccr = (140 - age) * w / (72 * cr) * (f ? 0.85 : 1);
     var egfr = 194 * Math.pow(cr, -1.094) * Math.pow(age, -0.287) * (f ? 0.739 : 1);
-    return { ccr: ccr, egfr: egfr };
+    return Number.isFinite(ccr) && Number.isFinite(egfr) ? { ccr: ccr, egfr: egfr } : null;
   }
   function renalBox(compact) {
     var c = ccrCalc();
-    if (!c) return compact ? '<p class="rbox empty2"><a href="#/renal">年齢・体重・Crを入れると、ここに Ccr が出ます →</a></p>' : '';
+    if (!c) return compact ? '<p class="rbox empty2"><a href="#/renal">成人のCcr・eGFRの計算 →</a></p>' : '';
     return '<p class="rbox"><b>Ccr ' + c.ccr.toFixed(2) + '</b> mL/分<span>eGFR ' + c.egfr.toFixed(2) + '</span><a href="#/renal">変える</a></p>';
-  }
-  function rtRow(t, v) {
-    return t.rows.filter(function (r) { return (r.lo == null || v >= r.lo) && (r.hi == null || v < r.hi); })[0] || null;
   }
   function rtBody(d) {
     var R = d.rt, c = ccrCalc(), eg = R.by === 'eGFR', v = c ? (eg ? c.egfr : c.ccr) : null, h = '';
     h += c ? '<p class="rnow"><span>' + (eg ? 'eGFR' : 'Ccr') + '</span><b>' + v.toFixed(1) + '</b><em>' + (eg ? 'mL/分/1.73m²' : 'mL/分') + '</em><small>' + (eg ? 'Ccr ' + c.ccr.toFixed(1) : 'eGFR ' + c.egfr.toFixed(1)) + '</small></p>'
-      : '<p class="rnow off">年齢・体重・Crを入れると、合う行に色がつきます</p>';
+      : '<p class="rnow off">用量表の指標と単位を確認してください。個別の用量は選択しません。</p>';
     R.tables.forEach(function (t) {
-      var hit = c ? rtRow(t, v) : null;
+
       h += (t.title ? '<h3 class="rtt">' + esc(t.title) + '</h3>' : '') +
         '<table class="rtab"><thead><tr><th>' + (eg ? 'eGFR' : 'Ccr') + '</th><th>量・間隔</th></tr></thead><tbody>' +
-        t.rows.map(function (r) { return '<tr' + (r === hit ? ' class="on"' : '') + '><td>' + esc(r.lab) + '</td><td>' + esc(r.t) + '</td></tr>'; }).join('') + '</tbody></table>';
+        t.rows.map(function (r) { return '<tr><td>' + esc(r.lab) + '</td><td>' + esc(r.t) + '</td></tr>'; }).join('') + '</tbody></table>';
     });
     if (R.hd) h += '<p class="rhd"><b>透析</b>' + esc(R.hd) + '</p>';
     if (R.note) h += '<p class="rhd">' + esc(R.note) + '</p>';
     h += '<p class="rsrc">出典：' + esc(R.src) + (R.src === '添付文書' ? '' : '（日本の添付文書に数値の記載なし）') + '</p>';
     return h;
-  }
-  function rtNow(d) {
-    var c = ccrCalc(); if (!d.rt || !c) return '';
-    var v = d.rt.by === 'eGFR' ? c.egfr : c.ccr;
-    var hs = d.rt.tables.map(function (t) { var r = rtRow(t, v); return r ? (t.title ? t.title + '：' : '') + r.t : ''; }).filter(Boolean);
-    return hs.length ? '<a class="rquick" href="#s-r"><span>' + (d.rt.by === 'eGFR' ? 'eGFR ' : 'Ccr ') + v.toFixed(0) + 'なら</span>' + esc(hs.join('／')) + '</a>' : '';
   }
   function rtInputs() {
     var R = S.renal || (S.renal = {});
@@ -810,7 +816,7 @@
   function bindRt(d) {
     if (!d.rt || !$('rtb')) return;
     var R = S.renal || (S.renal = {});
-    function draw() { $('rtb').innerHTML = rtBody(d); var q = $('rq'); if (q) q.innerHTML = rtNow(d); }
+    function draw() { $('rtb').innerHTML = rtBody(d); }
     [['qa', 'age'], ['qw', 'w'], ['qc', 'cr']].forEach(function (x) { $(x[0]).addEventListener('input', function () { R[x[1]] = $(x[0]).value; save(); draw(); }); });
     $('s-r').querySelectorAll('.sexs button').forEach(function (b) { b.addEventListener('click', function () { R.sex = b.dataset.s; save(); $('s-r').querySelectorAll('.sexs button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); }); });
   }
@@ -821,7 +827,7 @@
       '<section class="tcard"><div class="tgrid">' + numIn('ra', '年齢', R.age || '', '歳') + numIn('rw', '体重', R.w || '', 'kg') + numIn('rc', '血清Cr', R.cr || '', 'mg/dL') +
       '<label class="tin"><span>性別</span><span class="sexs"><button type="button" data-s="m" aria-pressed="' + (R.sex !== 'f') + '">男</button><button type="button" data-s="f" aria-pressed="' + (R.sex === 'f') + '">女</button></span></label></div>' +
       '<div id="rres"></div></section>' +
-      '<p class="note">入れた値は、薬のページの「腎機能」にも出ます。筋肉量が少ない場合は過大評価しやすく、急性腎障害などでCrが変動中は推算値が不正確になります。</p>';
+      '<p class="note">入力値は画面を切り替えると消えます。筋肉量が少ない場合は過大評価しやすく、急性腎障害などでCrが変動中は推算値が不正確になります。</p>';
     function draw() {
       var c = ccrCalc();
       $('rres').innerHTML = c ? '<div class="rbig"><div><small>Ccr（Cockcroft-Gault）</small><b>' + c.ccr.toFixed(2) + '</b><em>mL/分</em></div><div><small>eGFR</small><b>' + c.egfr.toFixed(2) + '</b><em>mL/分/1.73m²</em></div></div>' +
@@ -951,8 +957,8 @@
       '<a class="btn ic" href="https://www.kegg.jp/medicus-bin/search_drug?display=med&search_keyword=' + encodeURIComponent(kw) + '" target="_blank" rel="noopener" aria-label="添付文書をさがす"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>添付文書</a></div>' +
       '<h1>' + rb(d, esc(d.n)) + '</h1><div class="en">' + esc(d.e) + (d.ab ? '<span class="ab">' + d.ab.map(esc).join('・') + '</span>' : '') + '</div></div>' +
       (d.b.length ? '<ul class="brands">' + d.b.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
-      (d.m ? '<p class="lead tint">' + esc(d.m) + '</p>' : '') +
-      '<a class="swlink" href="#/sw/' + esc(d.id) + '">' + (SWBY[d.n] ? '持参薬なら：同じ効き目の量に切り替え →' : '持参薬なら：切り替え先をさがす →') + '</a>' +
+      sourceNote(d) + (d.m ? '<p class="lead tint">' + esc(d.m) + '</p>' : '') +
+      '<a class="swlink" href="#/sw/' + esc(d.id) + '">' + (SWBY[d.n] ? '持参薬なら：換算の目安を比較 →' : '持参薬なら：同じ成分・系統を調べる →') + '</a>' +
       (d.hi ? '<p class="hiwarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>ハイリスク薬。投与前にダブルチェックを</p>' : '') +
       '<nav class="toc" aria-label="目次">' + toc.map(function (t) { return '<a href="#' + t[0] + '" data-s="' + t[0] + '" class="' + t[2] + '">' + t[1] + '</a>'; }).join('') + '</nav>';
     if (d.u) {
@@ -965,7 +971,7 @@
       var its = d.u.split('／'), long = its.length > 4 || d.u.length > 180;
       h += sect('s-u', 'use', '効能・効果', long ? '<div class="ufold shut">' + ul + '<button type="button" class="ubtn"><span class="o">すべて見る' + (its.length > 3 ? '（' + its.length + '）' : '') + '</span><span class="c">たたむ</span></button></div>' : ul);
     }
-    h += sect('s-d', 'dose', '用量（成人）', '<ul>' + d.d.map(doseItem).join('') + '</ul>' + (d.rt ? '<div id="rq">' + rtNow(d) + '</div>' : '') + (d.o ? '<div class="ovs"><h3>海外の標準量</h3><ul>' + d.o.map(doseItem).join('') + '</ul>' + (d.os ? '<p class="osrc">' + d.os.map(function (x) { return x[1] ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0]); }).join('・') + '</p>' : '') + '</div>' : ''));
+    h += sect('s-d', 'dose', '用量（成人）', '<ul>' + d.d.map(doseItem).join('') + '</ul>' + (d.o ? '<div class="ovs"><h3>海外の標準量</h3><ul>' + d.o.map(doseItem).join('') + '</ul>' + (d.os ? '<p class="osrc">' + d.os.map(function (x) { return x[1] ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0]); }).join('・') + '</p>' : '') + '</div>' : ''));
     if (KPBY[d.n]) h += sect('s-k', '', 'こんな症状に', '<ul class="kpuse">' + KPBY[d.n].map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('') + '</ul><p class="spmore"><a href="#/kampo">漢方の使い分け →</a></p>');
     if (spr) h += sect('s-s', '', '効く菌（目安）', spChips(spr) + '<p class="spmore"><a href="' + (spr.f ? '#/afx/' : '#/abx/') + esc(d.id) + '">' + (spr.f ? '抗真菌薬' : '抗菌薬') + 'どうしで比べる →</a></p>');
     h += d.rt ? sect('s-r', 'ren', '腎機能に合わせた量', rtInputs() + '<div id="rtb">' + rtBody(d) + '</div>' + '<div class="rmemo">' + para(d.r) + '</div>') : sect('s-r', '', '腎機能', renalBox(true) + para(d.r));
@@ -1101,7 +1107,7 @@
   });
   q.addEventListener('keydown', function (e) { if (e.key === 'Enter') q.blur(); });
   qx.addEventListener('click', function () { q.value = ''; qx.hidden = true; route(); q.focus(); });
-  window.addEventListener('hashchange', function () { S.wt = ''; route(); });
+  window.addEventListener('hashchange', function () { S.wt = ''; S.renal = {}; route(); });
   window.addEventListener('pageshow', function (event) {
     if (event.persisted) { clearPatient(); route(); }
   });
