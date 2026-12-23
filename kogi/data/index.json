@@ -2,6 +2,16 @@
  "items": [
   {
    "date": "2026-12-24",
+   "dept": "geka",
+   "deptName": "外科",
+   "title": "熱傷の初期輸液：公式は出発点、舵を切るのは毎時の尿量",
+   "summary": "9の法則と手掌法での面積評価、Parkland と ABLS の公式の違い、尿量での調整、fluid creep と腹部コンパートメント症候群、アルブミンやビタミン C の位置づけ。",
+   "mins": 9,
+   "url": "l/2026-12-24-geka.html",
+   "pdf": "pdf/2026-12-24-geka.pdf"
+  },
+  {
+   "date": "2026-12-24",
    "dept": "naika",
    "deptName": "内科",
    "title": "炎症性腸疾患の基本：UCとCDを見分け、重症UCは3日目に判断し、チオプリンの前にNUDT15",

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>熱傷の初期輸液：公式は出発点、舵を切るのは毎時の尿量｜きょうの講義（外科）｜カシオレ工房</title>
+<meta name="description" content="熱傷面積の測り方、Parkland と ABLS の公式の違い、尿量での調整、fluid creep と腹部コンパートメント症候群、アルブミンやビタミン C の位置づけまで。">
+<link rel="canonical" href="https://kiox999.github.io/kogi/l/2026-12-24-geka.html">
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="カシオレ工房">
+<meta property="og:title" content="熱傷の初期輸液：公式は出発点、舵を切るのは毎時の尿量（外科）">
+<meta property="og:description" content="熱傷面積の測り方、Parkland と ABLS の公式の違い、尿量での調整、fluid creep と腹部コンパートメント症候群、アルブミンやビタミン C の位置づけまで。">
+<meta property="og:image" content="https://kiox999.github.io/kogi/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common/kashiore-gothic.css">
+<link rel="stylesheet" href="../kogi.css">
+</head>
+<body data-dept="geka">
+<header class="kbar"><div class="wrap"><a class="kback" href="../">← きょうの講義</a><b>きょうの講義</b></div></header>
+<main class="wrap">
+  <header class="khead">
+    <span class="kchip">外科</span><span class="kdate">2026年12月24日</span>
+    <h1>熱傷の初期輸液：公式は出発点、舵を切るのは毎時の尿量</h1>
+    <p class="kmeta">対象：初期研修医・専攻医（救急外来、外科・救急 ICU、熱傷の初療）　・　読む目安 9分</p>
+    <div class="kacts">
+      <button class="kbtn" id="k-listen" type="button">▶ 聞く</button>
+      <a class="kbtn ghost" href="../pdf/2026-12-24-geka.pdf">PDF</a>
+    </div>
+  </header>
+
+  <article class="kbody">
+    <section id="s1">
+      <p class="k-lead">55歳男性、体重 70 kg。自宅の火災で受傷し、1時間後に搬入されました。前胸部・腹部・両上肢に水疱と白色の創があり、深達性 II 度と III 度を合わせて <b>40% TBSA</b>。気道熱傷の所見はありません。輸液の公式を当てはめると、最初の8時間の速度は計算法によって<b>2倍近く違います</b>。今日は、面積の測り方、公式の選び方と違い、毎時の尿量での調整、そして輸液が多すぎたときに起きること（fluid creep）を整理し、最後にアルブミンやビタミン C などの議論のある点を見ていきます。</p>
+    </section>
+
+    <section id="s2">
+      <h2>誰に始めるか：面積を正しく測る</h2>
+      <p>輸液量は体重と熱傷面積（%TBSA）で決まるので、まず面積を測ります。成人は <b>9の法則</b>、小範囲や散在する創は<b>手掌法</b>（患者本人の手のひらと指をすべて合わせて 1%）、小児は頭が大きく下肢が小さいので年齢別の Lund &amp; Browder の表か 5の法則を使います。</p>
+      <figure class="k-fig">
+        <svg viewBox="0 0 640 360" role="img" aria-label="成人の9の法則：頭頸部9%、上肢各9%、体幹前面18%、体幹後面18%、下肢各18%、会陰1%。">
+          <g fill="none" stroke="currentColor" stroke-width="2.5" opacity=".55">
+            <circle cx="200" cy="50" r="28"/>
+            <rect x="160" y="84" width="80" height="120" rx="14"/>
+            <path d="M160 92 L118 190 L132 196 L166 120"/>
+            <path d="M240 92 L282 190 L268 196 L234 120"/>
+            <path d="M166 204 L158 330 L190 330 L198 214"/>
+            <path d="M234 204 L242 330 L210 330 L202 214"/>
+          </g>
+          <g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle">
+            <text x="200" y="56">9</text>
+            <text x="200" y="150">前 18</text>
+            <text x="104" y="150">9</text>
+            <text x="296" y="150">9</text>
+            <text x="134" y="290">18</text>
+            <text x="266" y="290">18</text>
+          </g>
+          <g font-size="17" fill="currentColor">
+            <text x="360" y="60">頭頸部 9%</text>
+            <text x="360" y="92">上肢 各 9%</text>
+            <text x="360" y="124">体幹 前面 18%・後面 18%</text>
+            <text x="360" y="156">下肢 各 18%</text>
+            <text x="360" y="188">会陰 1%</text>
+            <text x="360" y="236" font-weight="700">手掌法：手のひら＋指 ＝ 1%</text>
+            <text x="360" y="268">小児は頭 18%、下肢 各 13.5%</text>
+            <text x="360" y="300" font-weight="700">I 度（発赤のみ）は数えない</text>
+          </g>
+        </svg>
+        <figcaption>成人の9の法則。小児は年齢で比率が変わる。</figcaption>
+      </figure>
+      <ul>
+        <li><b>I 度熱傷（表皮のみ、発赤だけ）は面積に入れません</b>。入れると面積が過大になり、輸液が多くなります。</li>
+        <li>日本熱傷学会のガイドライン（改訂第3版、2021）は、初期輸液の対象として「成人 15% TBSA 以上、小児 10% TBSA 以上」「明らかに 20% を超えるなら開始」などの報告を挙げています。ABA の 2023 年のガイドラインは 20% 以上の成人を対象にしています。</li>
+        <li>重症度の目安には Burn Index（BI ＝ II 度面積 × 1/2 ＋ III 度面積）と、BI に年齢を足した予後熱傷指数（PBI）がよく使われます。PBI は欧米ではあまり使われず、日本でよく使われる指標です。冒頭の症例で II 度 25%・III 度 15% なら BI 27.5、PBI 82.5 です。</li>
+        <li>熱傷専門施設への搬送の目安として、II 度 30% 以上を挙げる Artz の基準、II 度 10% 以上を紹介の対象とする ABA/ABLS の基準があります。</li>
+      </ul>
+      <div class="k-point"><b>ここがポイント</b>面積の計算が終わるまで輸液を待たない。ABLS は、面積を出す前の開始速度として乳酸リンゲル液を <b>14歳以上 500 mL/時、6〜13歳 250 mL/時、5歳以下 125 mL/時</b>を示している。</div>
+    </section>
+
+    <section id="s3">
+      <h2>量を出す：Parkland と ABLS は2倍違う</h2>
+      <p>日本熱傷学会のガイドラインは「適切な初期輸液の速度は定まっていない」としたうえで、Parkland（Baxter）の公式、modified Brooke の公式、ABLS の方法が一般に使われていると記載しています。いずれも 24 時間量の<b>半分を最初の 8 時間</b>、残りを次の 16 時間で入れます。最初の 8 時間は<b>受傷した時刻から</b>数えるので、搬入が遅れたらその分を残りの時間で入れる計算になります。</p>
+      <div class="k-scroll"><table class="k-tbl">
+        <thead><tr><th>方法</th><th>24 時間量（乳酸リンゲル液）</th><th>症例（70 kg・40%）最初の 8 時間</th></tr></thead>
+        <tbody>
+          <tr><th>Parkland（Baxter）</th><td>4 mL × 体重 × %TBSA</td><td>11,200 mL の半分 5,600 mL → 700 mL/時</td></tr>
+          <tr><th>modified Brooke ／ ABLS（成人）</th><td>2 mL × 体重 × %TBSA</td><td>5,600 mL の半分 2,800 mL → 350 mL/時</td></tr>
+          <tr><th>Rule of 10（開始速度の簡易法）</th><td>%TBSA × 10 mL/時（40〜80 kg）。80 kg を超えたら 10 kg ごとに 100 mL/時を足す</td><td>40 × 10 → 400 mL/時</td></tr>
+          <tr><th>ABLS 小児（13歳以下）</th><td>3 mL × 体重 × %TBSA ＋ 30 kg 未満は 5% ブドウ糖入りの維持輸液（4-2-1 ルール）</td><td>—</td></tr>
+          <tr><th>ABLS 電撃傷</th><td>4 mL × 体重 × %TBSA</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <p>表の速度は受傷直後から入れた場合です。この症例は搬入まで 1 時間かかっているので、Parkland なら 5,600 mL を残り 7 時間で（800 mL/時）、ABLS なら 2,800 mL を 7 時間で（400 mL/時）と計算します。輸液は日本では乳酸リンゲル液（または酢酸リンゲル液）を使います。小児の維持輸液は、低血糖を防ぐため 5% ブドウ糖を含むものを別に入れ、こちらは尿量で増減しません。</p>
+      <div class="k-point"><b>ここがポイント</b>ABA の 2023 年ガイドラインは、輸液量を減らすために <b>2 mL/kg/%TBSA で始める</b>ことを推奨した。どちらの公式でも、算出した量は「出発点」にすぎない。</div>
+    </section>
+
+    <section id="s4">
+      <h2>舵を切る：毎時の尿量で 1〜2 時間ごとに調整する</h2>
+      <p>公式で出した速度のまま 24 時間入れ続けるのは誤りです。尿道カテーテルを入れ、毎時の尿量を見て速度を変えます。日本熱傷学会のガイドラインは、時間尿量を<b>成人 0.5 mL/kg 以上、小児 1.0 mL/kg 以上</b>を目標とすることが望ましいとしつつ、その適正値に強い根拠はないと付け加えています。</p>
+      <ol class="k-flow">
+        <li><b>① 目標を決める</b>　成人は 0.5 mL/kg/時（ABLS では 30〜50 mL/時）。30 kg 未満の小児は 1 mL/kg/時。症例なら 35 mL/時前後</li>
+        <li><b>② 1 時間ごとに尿量を見る</b>　1 回だけの増減では動かさない。2 時間続けて目標から外れたら速度を変える</li>
+        <li><b>③ 速度を変える</b>　ABLS 2018（ガイドラインの表）では 1/3 ずつ増減。現行の ABLS の章では 20% ずつ変えて 2 時間後に再評価</li>
+        <li><b>④ ボーラスに頼らない</b>　乏尿にボーラスを繰り返すと浮腫が増える。血管内容量が足りていそうなら、乏尿でも増量を止めて原因を考える</li>
+      </ol>
+      <div class="k-scroll"><table class="k-tbl">
+        <thead><tr><th>状況</th><th>輸液と尿量の考え方</th></tr></thead>
+        <tbody>
+          <tr><th>気道熱傷あり</th><td>公式どおりより多くの輸液が要ることが多い（気道熱傷ありで 5.76、なしで 3.98 mL/kg/%TBSA という古い報告）。最初から量を増やすのではなく、尿量で追う</td></tr>
+          <tr><th>高電圧の電撃傷</th><td>4 mL/kg/%TBSA で開始し、尿量の目標を 1 mL/kg/時（ABLS では 75〜100 mL/時）に上げる。体表の面積は深部の損傷を反映しない</td></tr>
+          <tr><th>ミオグロビン尿・ヘモグロビン尿</th><td>急性腎障害を防ぐため、肉眼で色が改善するまでおおよそ 2 倍の尿量を保つ</td></tr>
+          <tr><th>小児</th><td>体重・面積あたりの輸液量は成人より多くなりやすい。維持輸液を別に入れ、血糖を見る</td></tr>
+        </tbody>
+      </table></div>
+      <div class="k-warn"><b>尿量だけで判断しない</b>利尿薬で尿を出しても輸液が足りていることにはならない。血圧、心拍数、意識、乳酸などと合わせて見る。日本のガイドラインも、尿量を単独の指標とすることは適切でないとする報告を紹介している。</div>
+    </section>
+
+    <section id="s5">
+      <h2>入れすぎの害：fluid creep と腹部コンパートメント症候群</h2>
+      <p>現代の熱傷診療では、Parkland の公式で予測される量を大きく超える輸液が入る例が多いと報告され、Saffle はこれを <b>fluid creep</b> と呼びました。原因としては、尿量が少し下がるたびの増量、熱傷のない部位にも進む浮腫、鎮痛のためのオピオイドの増量（opioid creep）などが挙げられています。過剰な輸液は、腹部や四肢のコンパートメント症候群、肺水腫、眼圧上昇などを起こし、予後を悪くします。</p>
+      <ul>
+        <li>ABLS は、最初の 24 時間の輸液が <b>250 mL/kg</b> を超えると腹部や四肢のコンパートメント症候群など重い合併症が増えるとしています。症例（70 kg）なら 17,500 mL です。</li>
+        <li>挿管されていて、最初の 24 時間で 200 mL/kg を超える輸液が入る患者では、<b>膀胱内圧を 4 時間ごとに</b>測ることを ABLS は勧めています。ABA の 2023 年ガイドラインも、腹腔内圧と眼圧の選択的なモニタリングを推奨しています。</li>
+        <li>WSACS の定義では、腹腔内圧 12 mmHg 以上が続けば腹腔内高血圧、20 mmHg を超えて新たな臓器障害を伴えば腹部コンパートメント症候群です。熱傷では、腹部の全周性の焼痂による腹壁の硬さも圧を上げます。</li>
+      </ul>
+      <div class="k-point"><b>ここがポイント</b>輸液の累計を 1 時間ごとに「mL/kg/%TBSA」に直して記録する。ABLS は、24 時間の予測量が 250 mL/kg に近づくときや、膀胱内圧が 20 mmHg を超えるときをコロイド（アルブミンや血漿）を考える目安に挙げている。そうなる前に熱傷専門医と相談する。</div>
+    </section>
+
+    <section id="s6">
+      <h2>議論のある点：アルブミン、ビタミン C、HES、FFP</h2>
+      <p>晶質液だけでは足りないときに何を足すかは、日本と米国のガイドラインで温度差があります。専門医試験でも問われやすいところです。</p>
+      <div class="k-scroll"><table class="k-tbl">
+        <thead><tr><th>項目</th><th>日本熱傷学会（2021）</th><th>ABA（2023）</th></tr></thead>
+        <tbody>
+          <tr><th>開始量</th><td>定まっていない（Parkland、modified Brooke、ABLS が一般的）</td><td>2 mL/kg/%TBSA で開始を推奨</td></tr>
+          <tr><th>アルブミン</th><td>15〜45% の 1〜12 歳で併用を弱く推奨</td><td>特に広範囲熱傷で、輸液量を減らし尿量を増やすため使用を考慮</td></tr>
+          <tr><th>高用量ビタミン C</th><td>併用を弱く推奨（保険適応外）</td><td>推奨を出せない</td></tr>
+          <tr><th>HES</th><td>晶質液の一部を置き換えることを弱く推奨</td><td>（取り上げていない）</td></tr>
+          <tr><th>FFP</th><td>用いないことを弱く推奨</td><td>推奨を出せない</td></tr>
+          <tr><th>経肺熱希釈など</th><td>おおむね 10% 超で指標に使うことを弱く推奨</td><td>指標に使うことは推奨しない</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><b>高用量ビタミン C</b>：根拠は日本の Tanaka ら（2000）の RCT です。受傷 2 時間以内に搬入された 30% TBSA 超の 37 例で、最初の 24 時間にアスコルビン酸 66 mg/kg/時を併用した群は、24 時間の輸液量が 3.0 対 5.5 mL/kg/%TBSA と少なく、人工呼吸の期間も短くなりました。ただし小規模な単施設の研究で、熱傷には保険適応がありません。</li>
+        <li><b>HES</b>：欧州医薬品庁は 2013 年に、腎障害と死亡のリスクから、敗血症・熱傷・重症患者に HES を使わないよう求めました。日本の添付文書では重症の敗血症が禁忌で、重症患者管理での使用に警告があります。ガイドラインの推奨があっても、使うかどうかは施設で慎重に決めるべき薬です。</li>
+      </ul>
+      <div class="k-warn"><b>どれも「上乗せ」の話</b>アルブミンやビタミン C は、尿量を見ながら晶質液を調整するという基本の代わりにはならない。研修医が独断で始めるものではなく、熱傷チームの方針に従う。</div>
+    </section>
+
+    <section id="s7">
+      <h2>確認クイズ</h2>
+      <details class="k-quiz"><summary>Q1. 80 kg、熱傷 30%（うち I 度が 10%）。ABLS で最初の 8 時間の速度は？（受傷直後に開始）</summary><p>A. I 度は数えないので 20%。2 × 80 × 20 ＝ 3,200 mL/24 時間、その半分 1,600 mL を 8 時間で入れるので 200 mL/時です。</p></details>
+      <details class="k-quiz"><summary>Q2. 受傷 3 時間後に搬入、Parkland で 24 時間量 8,000 mL。病院前の輸液はなし。最初の速度は？</summary><p>A. 最初の 8 時間は受傷時刻から数えます。4,000 mL を残り 5 時間で入れるので 800 mL/時。その後は尿量で調整します。</p></details>
+      <details class="k-quiz"><summary>Q3. 70 kg の成人、尿量が 2 時間続けて 15 mL/時。血圧は保たれている。まずすることは？</summary><p>A. カテーテルの閉塞がないか確かめたうえで、輸液速度を上げます（ABLS 2018 なら 1/3、現行の章では 20%）。利尿薬で尿を出すことはしません。</p></details>
+      <details class="k-quiz"><summary>Q4. 挿管中、24 時間で 230 mL/kg 入った。腹部が張り、換気圧が上がり、尿が減ってきた。</summary><p>A. 腹部コンパートメント症候群を疑い、膀胱内圧を測ります。20 mmHg を超えて臓器障害があれば、熱傷・外科チームと減圧（体幹の焼痂切開や開腹を含む）を相談します。</p></details>
+    </section>
+
+    <section id="take" class="k-take">
+      <h2>Take home message</h2>
+      <ol>
+        <li>面積は 9 の法則と手掌法で、I 度は数えない。計算前でも成人は 500 mL/時で輸液を始める。</li>
+        <li>24 時間量は ABLS なら 2 mL、Parkland なら 4 mL × 体重 × %TBSA。半分を受傷から 8 時間で。数字は出発点にすぎない。</li>
+        <li>毎時の尿量（成人 0.5 mL/kg、小児 1 mL/kg）で 1〜2 時間ごとに調整し、入れすぎ（fluid creep）と腹部コンパートメント症候群に目を配る。</li>
+      </ol>
+    </section>
+
+    <section id="src" class="k-src">
+      <h2>参考文献・資料</h2>
+      <ol>
+        <li>日本熱傷学会 熱傷診療ガイドライン〔改訂第3版〕作成委員会. 熱傷診療ガイドライン〔改訂第3版〕. 熱傷. 2021;47(Suppl). http://www.jsbi-burn.org/members/guideline/pdf/guideline3.pdf</li>
+        <li>Minds ガイドラインライブラリ「熱傷診療ガイドライン〔改訂第3版〕」 https://minds.jcqhc.or.jp/summary/c00669/</li>
+        <li>Cartotto R, et al. American Burn Association clinical practice guidelines on burn shock resuscitation. J Burn Care Res. 2024;45:565-589. doi:10.1093/jbcr/irad125</li>
+        <li>Nelson M. Resuscitation of patients with burns: guidelines from the American Burn Association. Am Fam Physician. 2025;112(2):219-220. https://www.aafp.org/afp/2025/0800/practice-guidelines-resuscitation-patients-burns</li>
+        <li>American Burn Association. Advanced Burn Life Support Provider Manual, Acute Resuscitation. https://books.allogy.com/web/tenant/8/books/d6f7fa3a-b0fd-45f7-81d7-15f1f64e2f51/chapter4/index.html</li>
+        <li>StatPearls（NCBI Bookshelf）熱傷の評価と管理. https://www.ncbi.nlm.nih.gov/books/NBK430741/</li>
+        <li>Saffle JI. The phenomenon of "fluid creep" in acute burn resuscitation. J Burn Care Res. 2007;28:382-395. doi:10.1097/BCR.0B013E318053D3A1</li>
+        <li>Tanaka H, et al. Reduction of resuscitation fluid volumes in severely burned patients using ascorbic acid administration: a randomized, prospective study. Arch Surg. 2000;135:326-331. doi:10.1001/archsurg.135.3.326</li>
+        <li>Kirkpatrick AW, et al. Intra-abdominal hypertension and the abdominal compartment syndrome: updated consensus definitions and clinical practice guidelines from the World Society of the Abdominal Compartment Syndrome. Intensive Care Med. 2013;39:1190-1206. doi:10.1007/s00134-013-2906-z</li>
+        <li>European Medicines Agency. Hydroxyethyl-starch solutions (HES) should no longer be used in patients with sepsis or burn injuries or critically ill patients（2013年10月25日） https://www.ema.europa.eu/en/news/hydroxyethyl-starch-solutions-hes-should-no-longer-be-used-patients-sepsis-burn-injuries-critically</li>
+        <li>厚生労働省. 医薬品・医療機器等安全性情報 No.398（2023年2月）ヒドロキシエチルデンプン製剤の使用上の注意の改訂. https://www.mhlw.go.jp/content/11120000/001023540.pdf</li>
+        <li>看護roo!「熱傷指数と熱傷予後指数」 https://www.kango-roo.com/learning/4764/</li>
+      </ol>
+    </section>
+    <details class="k-script" id="k-script"></details>
+  </article>
+
+  <footer class="kfoot">
+    この講義は AI（Claude、ChatGPT）が作成し、自動で公開している学習用の資料です。カシオレ工房の医師が毎回の内容を確かめているわけではありません。診療に使うときは、必ず最新のガイドラインや添付文書で確かめてください。
+  </footer>
+</main>
+
+<script type="application/json" id="k-say">
+[
+ {"at":"s1","t":"本日の外科の講義は、熱傷の初期輸液についてです。五十五歳の男性、体重は七十キログラム。自宅の火事で受傷し、一時間後に運ばれてきました。胸からお腹、両腕に深いやけどがあり、面積は体表の四十パーセントです。輸液の公式に当てはめると、最初の八時間の速度は、どの公式を使うかで二倍近く変わります。今日は、その違いと、実際にどう調整していくかを整理します。"},
+ {"at":"s2","t":"まず面積を正しく測ります。成人は九の法則で、頭が九、片腕が九、体の前と後ろがそれぞれ十八、片脚が十八、会陰が一です。小さな創や散らばった創は、患者さん本人の手のひらと指を合わせて一パーセントと数えます。大事なのは、赤くなっているだけの一度熱傷は数えないことです。入れると面積が大きくなり、輸液も多くなってしまいます。"},
+ {"at":"s2","t":"日本熱傷学会のガイドラインは、初期輸液の対象として、成人で十五パーセント以上、小児で十パーセント以上、という報告などを挙げています。そして、面積の計算が終わるまで輸液を待つ必要はありません。ABLSでは、計算前の速度として、十四歳以上なら一時間に五百ミリリットル、六歳から十三歳は二百五十、五歳以下は百二十五ミリリットルで、乳酸リンゲル液を始めます。"},
+ {"at":"s3","t":"次に量を出します。有名なパークランドの公式は、四ミリリットルかける体重かける熱傷面積で、二十四時間の量を出します。一方、アメリカ熱傷学会のABLSでは二ミリリットルを使います。どちらも、半分を最初の八時間で、残りを次の十六時間で入れます。症例に当てはめると、最初の八時間はパークランドなら一時間に七百ミリリットル、ABLSなら三百五十ミリリットルです。"},
+ {"at":"s3","t":"ここで注意したいのは、最初の八時間は、病院に着いた時刻ではなく、受傷した時刻から数えることです。この症例は一時間遅れて着いたので、残りの七時間で入れる計算になります。また、面積かける十ミリリットルを一時間あたりの開始速度とする、ルールオブテンという簡単な方法もあります。四十パーセントなら一時間に四百ミリリットルです。アメリカ熱傷学会は二〇二三年のガイドラインで、二ミリリットルで始めることを推奨しました。"},
+ {"at":"s4","t":"公式で出した速度は出発点にすぎません。尿道カテーテルを入れて、一時間ごとの尿量を見ながら速度を変えます。目標は成人で一時間に体重一キログラムあたり〇・五ミリリットル、体重三十キログラム未満の小児では一ミリリットルです。一回だけ外れても動かさず、二時間続けて外れたら速度を変えます。ABLSの二〇一八年版では三分の一ずつ、現在の章では二十パーセントずつ変えて、二時間後に見直します。"},
+ {"at":"s4","t":"尿が少ないたびにボーラスを入れるのは避けます。浮腫が増えるだけになりがちです。また、利尿薬で尿を出しても、輸液が足りていることにはなりません。気道熱傷がある人は多くの輸液が必要になりやすく、高電圧の電撃傷では四ミリリットルで始め、尿量の目標も一ミリリットルに上げます。ミオグロビン尿が出たら、色が良くなるまで、おおよそ二倍の尿量を保ちます。"},
+ {"at":"s5","t":"入れすぎにも害があります。現代の熱傷診療では、パークランドの予測を大きく超えて輸液が入る例が多く、これをフルイドクリープと呼びます。尿量が少し減るたびに増やすことや、痛み止めのオピオイドが増えることも原因と考えられています。入れすぎると、お腹や手足のコンパートメント症候群、肺水腫などが起き、予後が悪くなります。"},
+ {"at":"s5","t":"ABLSは、最初の二十四時間で体重一キログラムあたり二百五十ミリリットルを超えると、重い合併症が増えるとしています。挿管中で、二百ミリリットルを超えそうな患者では、四時間ごとに膀胱内圧を測ります。腹腔内圧が二十を超えて、新しい臓器障害があれば、腹部コンパートメント症候群です。累計の輸液量を、一時間ごとに体重と面積あたりに直して記録しておくと、入れすぎに早く気づけます。"},
+ {"at":"s6","t":"ここからは専攻医向けの、議論のある点です。晶質液だけで足りないときに何を足すかは、日本とアメリカで温度差があります。アルブミンは、アメリカでは特に広い熱傷で使用を考慮するとし、日本は一歳から十二歳の一部で弱く推奨しています。新鮮凍結血漿は、日本では使わないことを弱く推奨し、アメリカは推奨を出していません。"},
+ {"at":"s6","t":"高用量ビタミンCは、日本の田中らの小さな無作為化試験が根拠で、輸液量が大きく減りました。日本のガイドラインは弱く推奨していますが、保険の適応はなく、アメリカは推奨を出せないとしています。ヒドロキシエチルデンプン、いわゆるHESは、ヨーロッパでは熱傷に使わないよう求められ、日本の添付文書にも重症患者への警告があります。いずれも基本の調整の代わりにはなりません。"},
+ {"at":"s7","t":"確認クイズです。体重八十キログラム、熱傷三十パーセントで、そのうち十パーセントが一度だった場合、ABLSでの最初の八時間の速度はどうなるでしょう。一度は数えないので二十パーセント、二かける八十かける二十で三千二百ミリリットル、その半分を八時間で入れるので、一時間に二百ミリリットルです。"},
+ {"at":"take","t":"まとめです。一つ目、面積は九の法則と手のひらで測り、一度熱傷は数えない。計算前でも、成人なら一時間五百ミリリットルで始める。二つ目、二十四時間量はABLSなら二、パークランドなら四ミリリットルかける体重かける面積で、半分を受傷から八時間で。三つ目、毎時の尿量で一、二時間ごとに調整し、入れすぎと腹部コンパートメント症候群に目を配る。以上です。"}
+]
+</script>
+<script src="../kogi.js"></script>
+</body>
+</html>
