@@ -1426,7 +1426,7 @@ $('les').addEventListener('click', function(ev){
   if(ev.target.closest('[data-wdreset]') && WD){ S.ward.save = null; save(); wdStart(WD.i); return; }
   if(ev.target.closest('[data-htgo]')){ SND.tap(); htStart(); return; }
   if(ev.target.closest('[data-htx]')){ ev.stopPropagation(); htStop(); quit(); return; }
-  if(ev.target.closest('[data-mrgo]')){ SND.tap(); mrStart(); return; }
+  if(ev.target.closest('[data-mrgo]')){ SND.tap(); sndGate('mr', mrStart); return; }
   if(ev.target.closest('[data-mrx]')){ ev.stopPropagation(); mrStop(); quit(); return; }
   if(ev.target.closest('#dkchk')){ dkCheck(); return; }
   if(ev.target.closest('[data-dkx]')){ ev.stopPropagation(); DK = null; quit(); return; }
