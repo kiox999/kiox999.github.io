@@ -708,7 +708,7 @@ async function load(force){
   const ds=(j.dates||[]).slice().sort().reverse().slice(0,KEEP_DAYS);
   await Promise.all(ds.filter(d=>force||!days[d]).map(d=>fetch(`data/${d}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{if(x)days[d]=x}).catch(()=>{})));
   if(!PHOTOS.length){try{const pj=await fetch('photos/photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);if(pj&&Array.isArray(pj.photos))PHOTOS=pj.photos.filter(p=>p&&p.file&&Array.isArray(p.tags))}catch(e){}}
-  try{const mj=await fetch('manga/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);if(mj&&Array.isArray(mj.items))MANGA=mj.items.filter(x=>x&&x.no&&x.file).sort((a,b)=>b.no-a.no)}catch(e){}
+  try{const mj=await fetch('manga/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);if(mj&&Array.isArray(mj.items)){const td=new Date(Date.now()+324e5).toISOString().slice(0,10);MANGA=mj.items.filter(x=>x&&x.no&&x.file&&x.date<=td).sort((a,b)=>b.no-a.no)}}catch(e){}
   ds.forEach(d=>assignPhotos(days[d]));
   const before=dates[0];dates=ds.filter(d=>days[d]);loaded=true;
   return !!before&&dates[0]!==before;
