@@ -42,3 +42,26 @@ assert.equal(run('zinc-acetate', 10).max, 75);
 assert.equal(run('zinc-acetate', 20).hi, 15);
 assert(run('zinc-acetate', 30).error);
 console.log(tested, 'in-range calculations checked');
+
+// Product-specific checks are separate from the generic arithmetic checks.
+const byId = id => drugs.find(d => d.id === id);
+const iv = byId('acetaminophen').pc.filter(p => p.cn === 'アセリオ');
+assert.equal(iv.length, 2);
+for (const pc of iv) {
+  assert.equal(calc(pc, 100).hi, 500);
+  assert.match(pc.n, /1500mg/);
+}
+assert.match(byId('midazolam').p, /5歳以上10歳未満/);
+assert.match(byId('midazolam').pc[0].n, /0\.6mg\/kg/);
+assert.match(byId('lorazepam').pc[0].l, /生後3か月以上/);
+assert.equal(run('lorazepam', 100).hi, 4);
+for (const d of drugs) {
+  if (d.pc || d.rt) assert.match(d.v?.[2] || '', /^https:\/\//, d.id);
+  for (const t of d.rt?.tables || []) {
+    const rows = [...t.rows].sort((a, b) => (a.lo ?? -Infinity) - (b.lo ?? -Infinity));
+    rows.forEach((r, i) => {
+      assert((r.lo ?? -Infinity) < (r.hi ?? Infinity), d.id);
+      if (i) assert.equal(rows[i-1].hi, r.lo, d.id);
+    });
+  }
+}
