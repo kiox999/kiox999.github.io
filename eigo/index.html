@@ -1134,7 +1134,8 @@ function mkFirst(it){
   return {ty:'pick', it:it, dir:'ja2en', isNew:isNew};
 }
 /* 略語は音で聞いても答えようがないので、聞きとり系の問題には出さない */
-function isAbbr(it){ if(!it || it.t === 'p') return false; if(/略語/.test(it.cat || '')) return true; return it.en.split(/[\s-]+/).some(function(t){ return /^[A-Z][A-Z0-9]+s?$/.test(t) || /^[A-Z][a-z]?[A-Z0-9]/.test(t) || /^[a-z]\.[a-z]\.?/.test(t) || /\//.test(t); }); }
+/* 聞きとりに出さない語：略語と、oto- や -otomy のような接頭語・接尾語（音だけではすぐ分からない） */
+function isAbbr(it){ if(!it || it.t === 'p') return false; if(/略語/.test(it.cat || '') || /^-|-$/.test(String(it.en).trim())) return true; return it.en.split(/[\s-]+/).some(function(t){ return /^[A-Z][A-Z0-9]+s?$/.test(t) || /^[A-Z][a-z]?[A-Z0-9]/.test(t) || /^[a-z]\.[a-z]\.?/.test(t) || /\//.test(t); }); }
 function mkHard(it){
   if(it.t === 'w'){
     var c = ['pick2'];
