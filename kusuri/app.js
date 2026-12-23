@@ -274,9 +274,11 @@
       '<a class="tool tint" href="#/aiu" style="--c:#0f5c55"><span class="ico" style="--c:#0f5c55"><b style="font-size:17px">あ</b></span><span>五十音<small>全部の薬を順に</small></span></a></div>';
     if (rec.length) h += '<h2 class="sec">最近見た<a href="#/fav">すべて</a></h2><ul class="scroller">' + rec.map(chip).join('') + '</ul>';
     if (fav.length) h += '<h2 class="sec">お気に入り<a href="#/fav">すべて</a></h2><ul class="scroller">' + fav.map(chip).join('') + '</ul>';
-    h += '<h2 class="sec">薬効</h2>' + catGrid();
-    h += NOTE + '<div class="resets"><button type="button" id="rsP">入力した数値をリセット</button><button type="button" id="rsA" class="danger">すべて初期化</button><a href="#/tabs">下のタブを入れかえ</a></div>' +
-      '<p class="rsnote">体重・年齢・腎機能・飲み合わせは、開くたびに空になります</p>' +
+    h += '<a class="catlink" href="#/cats"><span><b>薬効から探す</b><small>' + CATS.length + 'の分類（降圧薬、抗菌薬、漢方 など）</small></span><em>›</em></a>';
+    h += '<h2 class="sec">設定</h2><ul class="setlist">' +
+      '<li><a href="#/tabs"><b>下のタブを入れかえ</b><em>›</em></a></li>' +
+      '<li><button type="button" id="rsP"><b>入力した数値をリセット</b><small>体重・年齢・腎機能・飲み合わせ（開くたびにも空になります）</small></button></li>' +
+      '<li><button type="button" id="rsA" class="danger"><b>すべて初期化</b><small>お気に入り・メモ・セットも消えます</small></button></li></ul>' + NOTE +
       '<div class="foot"><a href="/">カシオレ工房トップ</a></div>';
     view.innerHTML = h; offState();
     $('rsP').addEventListener('click', function () { clearPatient(); toast('入力した数値を消しました'); });
