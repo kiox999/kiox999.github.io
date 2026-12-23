@@ -258,12 +258,12 @@
     if (id === 'antiinf') h += '<a class="tool tint wide" href="#/afx" style="--c:#2f6fd8;margin:4px 0 6px">' + ico('antiinf') + '<span>抗真菌薬の効く菌<small>カンジダ・アスペルギルスなどで比べる表</small></span></a>';
     ROWCLS = false;
     if (order.length > 1) {
-      h += '<div class="kana">' + order.map(function (k, i) { return '<a href="#g' + i + '" data-g="' + i + '" style="min-width:auto;padding:0 12px;font-size:13px">' + esc(k) + '</a>'; }).join('') + '</div>';
+      h += jumpSel(order, 'g');
       order.forEach(function (k, i) { h += '<h2 class="grp" id="g' + i + '" style="' + cvar(id) + '">' + esc(k) + '</h2>' + list(groups[k].sort(byKana)); });
     } else h += list(ds.sort(byKana));
     ROWCLS = true;
     view.innerHTML = h;
-    jumpLinks();
+    bindJumpSel();
   }
   function aiu() {
     setTab('cats');
@@ -274,6 +274,21 @@
     keys.forEach(function (k, i) { h += '<h2 class="grp" id="g' + i + '">' + k + '行</h2>' + list(groups[k]); });
     view.innerHTML = h;
     jumpLinks();
+  }
+  function jumpSel(labels, pre) {
+    return '<div class="jsel"><select data-pre="' + pre + '" aria-label="グループへ移動"><option value="">グループへ移動（' + labels.length + '）</option>' + labels.map(function (k, i) { return '<option value="' + i + '">' + esc(k) + '</option>'; }).join('') + '</select></div>';
+  }
+  function bindJumpSel() {
+    view.querySelectorAll('.jsel select').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var t = $(sel.dataset.pre + sel.value); if (t) { var top = t.getBoundingClientRect().top + window.scrollY - sel.parentNode.getBoundingClientRect().height - 120; window.scrollTo({ top: top, behavior: 'smooth' }); }
+        sel.blur();
+      });
+    });
+    var sel = view.querySelector('.jsel select'); if (!sel || !('IntersectionObserver' in window)) return;
+    var hs = view.querySelectorAll('h2[id^="' + sel.dataset.pre + '"]');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) sel.value = e.target.id.slice(sel.dataset.pre.length); }); }, { rootMargin: '-180px 0px -60% 0px' });
+    hs.forEach(function (x) { io.observe(x); });
   }
   function jumpLinks() {
     view.querySelectorAll('a[data-g]').forEach(function (a) {
@@ -367,7 +382,7 @@
     if (!KP) { view.innerHTML = '<p class="empty">読みこみ中…</p>'; return; }
     var byName = function (n) { return DB.drugs.find(function (o) { return o.n === n; }); };
     var h = '<div class="pagehead" style="--c:#65a30d">' + ico('kampo', 'lg') + '<div><h1>漢方の使い分け</h1><p>症状から選ぶ</p></div></div>' +
-      '<div class="kana kpnav">' + KP.groups.map(function (g, i) { return '<a href="#" data-g="' + i + '">' + esc(g[0]) + '</a>'; }).join('') + '</div>';
+      jumpSel(KP.groups.map(function (g) { return g[0]; }), 'kg');
     KP.groups.forEach(function (g, gi) {
       h += '<h2 class="grp" id="kg' + gi + '">' + esc(g[0]) + '</h2><div class="kpgrid">';
       g[1].forEach(function (sy) {
@@ -380,9 +395,7 @@
     });
     h += '<p class="note">' + esc(KP.note) + '</p>';
     view.innerHTML = h;
-    view.querySelectorAll('.kpnav a').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); var t = $('kg' + a.dataset.g); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    });
+    bindJumpSel();
   }
 
   /* 持参薬の切り替え */
@@ -461,7 +474,7 @@
     if (!INF) { view.innerHTML = '<p class="empty">読みこみ中…</p>'; return; }
     var link = function (n) { var x = DB.drugs.find(function (o) { return o.n === n; }) || DB.drugs.find(function (o) { return o.n === n + '（注射）'; }) || DB.drugs.find(function (o) { return o.n === n + '（内服）'; }); return x ? '#/d/' + x.id : null; };
     var h = '<div class="pagehead" style="--c:#2f6fd8">' + ico('abxiv', 'lg') + '<div><h1>感染症ごとの処方</h1><p>病名から、薬・量・日数を</p></div></div>' + segInf('inf') +
-      '<div class="kana kpnav">' + INF.groups.map(function (g, i) { return '<a href="#" data-g="' + i + '">' + esc(g[0]) + '</a>'; }).join('') + '</div>';
+      jumpSel(INF.groups.map(function (g) { return g[0]; }), 'ig');
     INF.groups.forEach(function (g, gi) {
       h += '<h2 class="grp" id="ig' + gi + '" style="--c:#2f6fd8">' + esc(g[0]) + '</h2><div class="kpgrid">';
       g[1].forEach(function (x) {
@@ -476,9 +489,7 @@
     });
     h += '<p class="note">' + esc(INF.note) + '</p>';
     view.innerHTML = h;
-    view.querySelectorAll('.kpnav a').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); var t = $('ig' + a.dataset.g); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    });
+    bindJumpSel();
   }
 
   /* 小児のセット */
