@@ -113,9 +113,14 @@ a{color:inherit}
 <footer class="foot">
   <div class="wrap">
     <section>
-      <h2>このサイトについて</h2>
-      <p>掲載している教材は研修・自習用です。実際の診療では、各施設の手順書や添付文書に従ってください。内容の正確性には努めていますが保証はできず、利用により生じた損害について作成者は責任を負いません。登場する病院・患者・症例は架空です。記録はお使いのブラウザに保存されます。Googleでログインすると、ほかの利用者からは見えない形でクラウド（Google Firebase）にも保存されます。くすり帳に入れた体重・年齢・腎機能などの数値は送りません。</p>
-      <p>出典・ライセンス・利用規約は、それぞれの作品の中に記載しています。</p>
+      <h2 id="policy" style="scroll-margin-top:100px">利用上の注意・個人情報の取り扱い</h2>
+      <p>研修・自習用の教材です。計算結果や解説を個別の診断・処方・機器操作の判断に使わないでください。内容の正確性や最新性は保証できません。最新の電子添文・ガイドラインと施設の手順をご確認ください。利用やサービス停止、記録の消失による損害について、法令に基づき作成者が負う責任を免除するものではありません。</p>
+      <details><summary style="cursor:pointer">保存される情報と削除方法</summary>
+      <p>学習の再開や端末間の引き継ぎのため、進捗・設定・お気に入りなどをブラウザに保存し、Googleログイン時はアカウントに紐づけて対象の記録をFirebaseに同期します。自由記載のメモも同期されることがあります。実在の患者さんの情報は入力しないでください。くすり帳の体重・年齢・腎機能・飲み合わせの入力欄は同期対象外です。</p>
+      <p>端末の記録はブラウザのサイトデータを消すと削除できます。同じサイトの他の作品にも影響し、クラウドの記録は残ります。保存内容の確認や訂正・削除は下の窓口へご連絡ください。作品固有の取り扱いは各作品の案内もご覧ください。</p>
+      <p>配信と外部サービスの案内　<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> ／ <a href="https://firebase.google.com/support/privacy?hl=ja">Firebase</a> ／ <a href="https://web3forms.com/privacy">Web3Forms</a></p></details>
+      <p>教材の誤り・権利侵害・個人情報については、対象のURLと該当箇所、ご希望の対応をお知らせください。患者情報は不要です。</p>
+      <button type="button" id="rights" aria-haspopup="dialog" style="cursor:pointer;padding:10px 14px;border-radius:10px">誤りの報告・権利や削除の相談</button>
     </section>
     <section>
       <h2>更新履歴</h2>
@@ -165,12 +170,14 @@ a{color:inherit}
       <label><input type="radio" name="kind" value="要望"><span>要望</span></label>
       <label><input type="radio" name="kind" value="不具合"><span>不具合</span></label>
       <label><input type="radio" name="kind" value="内容の誤り"><span>内容の誤り</span></label>
+      <label><input type="radio" name="kind" value="権利・削除"><span>権利・削除</span></label>
+      <label><input type="radio" name="kind" value="個人情報"><span>個人情報</span></label>
     </fieldset>
     <label class="ik-f">どれについて<select id="ik-work"><option>工房全体</option></select></label>
     <label class="ik-f">内容<textarea id="ik-msg" maxlength="4000" aria-describedby="ik-err"></textarea></label>
     <label class="ik-f">メールアドレス（返信がほしいときだけ）<input id="ik-mail" type="email" maxlength="200" autocomplete="email" inputmode="email"></label>
     <input class="ik-trap" id="ik-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="ik-note">患者さんの個人情報は書かないでください。医療相談には答えられません。内容とブラウザの種類が、Web3Forms を通じて作者に届きます。</p>
+    <p class="ik-note">患者さんの個人情報は書かないでください。医療相談には答えられません。種類・対象・本文・任意の返信先・ブラウザ情報をWeb3Forms経由で作者にメール送信し、お問い合わせ対応と改善に使います。</p>
     <p class="ik-err" id="ik-err" role="alert"></p>
     <button class="ik-go" type="submit" id="ik-go">送る</button>
   </form>
@@ -185,6 +192,7 @@ const err=t=>{$('ik-err').textContent=t};
 const open=()=>{err('');form.hidden=false;$('ik-done').hidden=true;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 const close=()=>dlg.close();
 $('ikenbtn').addEventListener('click',open);
+$('rights').addEventListener('click',()=>{form.querySelector('[value="権利・削除"]').checked=true;open()});
 $('ik-close').addEventListener('click',close);$('ik-ok').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
 form.addEventListener('submit',async e=>{
