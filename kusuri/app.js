@@ -283,7 +283,8 @@
     view.innerHTML = h; offState();
     $('rsP').addEventListener('click', function () { clearPatient(); toast('入力した数値を消しました'); });
     $('rsA').addEventListener('click', function () {
-      if (!confirm('お気に入り・採用・最近見た薬・メモ・小児量のセットも消えます。初期化しますか？')) return;
+      if (!confirm('お気に入り・採用・最近見た薬・メモ・小児量のセット・タブの並びも消えます。初期化しますか？')) return;
+      if (!confirm('元には戻せません。本当に初期化しますか？')) return;
       try { localStorage.removeItem(KEY); } catch (e) {}
       S = load(); save(); toast('初期化しました'); home();
     });
