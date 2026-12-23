@@ -535,10 +535,10 @@
     INF.groups.forEach(function (g, gi) {
       h += '<h2 class="grp" id="ig' + gi + '" style="--c:#2f6fd8">' + esc(g[0]) + '</h2><div class="kpgrid">';
       g[1].forEach(function (x) {
-        var pv = x.r.filter(function (r) { return r[1] !== '—'; }).map(function (r) { return r[1]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 3).join('・');
+        var pv = x.r.filter(function (r) { return r[1] !== '—'; }).map(function (r) { return r[5] || r[1]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 3).join('・');
         h += '<details class="infcard"><summary><span><b>' + esc(x.n) + '</b><small>' + esc(pv) + '</small></span></summary>' + (x.p ? '<p class="infp">' + esc(x.p) + '</p>' : '') + x.r.map(function (r) {
-          var u = link(r[1]);
-          return '<div class="infr"><span class="lab">' + esc(r[0]) + '</span><b>' + (u ? '<a href="' + u + '">' + esc(r[1]) + '</a>' : esc(r[1])) + '</b>' +
+          var nm = r[1].split('＋').map(function (n) { var u = link(n); return u ? '<a href="' + u + '">' + esc(n) + '</a>' : esc(n); }).join('<i class="plus">＋</i>');
+          return '<div class="infr"><span class="lab">' + esc(r[0]) + '</span><b>' + nm + (r[5] ? '<em class="nick">' + esc(r[5]) + '</em>' : '') + '</b>' +
             '<dl><dt>成人</dt><dd>' + esc(r[2]) + '</dd>' + (r[3] && r[3] !== '—' ? '<dt>小児</dt><dd>' + esc(r[3]) + '</dd>' : '') + '<dt>期間</dt><dd>' + esc(r[4]) + '</dd></dl></div>';
         }).join('') + '</details>';
       });
