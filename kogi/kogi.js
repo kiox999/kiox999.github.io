@@ -17,12 +17,13 @@
 
   /* 操作バー */
   var bar=document.createElement('div');bar.className='kplay';bar.setAttribute('role','region');bar.setAttribute('aria-label','読み上げ');
-  bar.innerHTML='<button class="main" type="button" aria-label="一時停止">❚❚</button><span class="now" aria-live="polite"></span><button class="nx" type="button" aria-label="次の段落">⏭</button><select class="sp" aria-label="速さ"><option value="0.9">0.9×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option></select><select class="vc" aria-label="声" hidden></select><button class="x" type="button" aria-label="閉じる">✕</button>';
+  bar.innerHTML='<button class="main" type="button" aria-label="一時停止">❚❚</button><span class="now" aria-live="polite"></span><button class="nx" type="button" aria-label="次の段落">⏭</button><span class="spd"><small>0.5</small><input class="sp" type="range" min="0.5" max="2" step="0.1" value="1" aria-label="速さ"><small>2.0</small><button class="sv" type="button" aria-label="速さを1.0倍に戻す">1.0×</button></span><select class="vc" aria-label="声" hidden></select><button class="x" type="button" aria-label="閉じる">✕</button>';
   document.body.appendChild(bar);
-  var bMain=bar.querySelector('.main'),now=bar.querySelector('.now'),sp=bar.querySelector('.sp'),vc=bar.querySelector('.vc');
+  var bMain=bar.querySelector('.main'),now=bar.querySelector('.now'),sp=bar.querySelector('.sp'),sv=bar.querySelector('.sv'),vc=bar.querySelector('.vc');
   function pref(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
   function setPref(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  sp.value=pref('kogi-rate','1');
+  function drawRate(){var v=+sp.value||1;sv.textContent=v.toFixed(1)+'×';sp.setAttribute('aria-valuetext',v.toFixed(1)+'倍');sp.style.setProperty('--p',(v-.5)/1.5*100+'%')}
+  sp.value=pref('kogi-rate','1');drawRate();
 
   /* 声：自然に聞こえるものから順に */
   var voices=[];
@@ -56,18 +57,23 @@
     idx=i;if(idx>=lines.length){stop(true);return}
     mark(idx);parts=chunks(lines[idx].t);pi=0;var my=token;setTimeout(function(){speakPart(my)},60);
   }
+  /* いま読んでいる文の頭から読み直す（再開・速さや声の変更） */
+  function again(){token++;synth.cancel();var my=token;setTimeout(function(){speakPart(my)},60)}
   function next(){play(idx+1)}
   function stop(done){token++;synth.cancel();playing=false;paused=false;mark(-1);if(done){now.textContent='最後まで読みました';bMain.textContent='▶';idx=-1}}
   btn.addEventListener('click',function(){if(playing&&!paused){return}play(idx>=0?idx:0)});
   bMain.addEventListener('click',function(){
     if(!playing){play(idx>=0?idx:0);return}
-    if(paused){paused=false;bMain.textContent='❚❚';if(synth.paused)synth.resume();else play(idx)}
-    else{paused=true;bMain.textContent='▶';bMain.setAttribute('aria-label','再開');synth.pause()}
+    if(paused){paused=false;bMain.textContent='❚❚';bMain.setAttribute('aria-label','一時停止');again()}
+    else{paused=true;bMain.textContent='▶';bMain.setAttribute('aria-label','再開');token++;synth.cancel()}
   });
   bar.querySelector('.nx').addEventListener('click',function(){play(idx+1)});
   bar.querySelector('.x').addEventListener('click',function(){stop(false);bar.classList.remove('on');idx=-1});
-  sp.addEventListener('change',function(){setPref('kogi-rate',sp.value);if(playing&&!paused)play(idx)});
-  vc.addEventListener('change',function(){var v=voices[+vc.value];if(v)setPref('kogi-voice',v.name);if(playing&&!paused)play(idx)});
+  function setRate(){drawRate();setPref('kogi-rate',sp.value);if(playing&&!paused)again()}
+  sp.addEventListener('input',drawRate);
+  sp.addEventListener('change',setRate);
+  sv.addEventListener('click',function(){if(+sp.value===1)return;sp.value='1';setRate()});
+  vc.addEventListener('change',function(){var v=voices[+vc.value];if(v)setPref('kogi-voice',v.name);if(playing&&!paused)again()});
   addEventListener('pagehide',function(){synth.cancel()});
 })();
 

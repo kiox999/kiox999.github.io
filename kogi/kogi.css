@@ -84,7 +84,18 @@ details.k-script summary{cursor:pointer;font-weight:700}
 .kplay button.main{background:var(--acc)}
 .kplay .now{flex:1;font-size:14px;line-height:1.4;max-height:2.8em;overflow:hidden;opacity:.9}
 .kplay .x{background:transparent}
-@media(max-width:560px){.kplay{border-radius:18px;flex-wrap:wrap}.kplay .now{flex:1 1 100%;order:-1;padding:0 6px}}
+.kplay .spd{display:flex;align-items:center;gap:7px;flex:0 0 250px}
+.kplay .spd small{font-size:11px;font-weight:700;opacity:.65}
+.kplay .spd .sv{min-width:52px;padding:0 4px;background:transparent;font-variant-numeric:tabular-nums}
+.kplay .sp{-webkit-appearance:none;appearance:none;flex:1;min-width:0;width:100%;height:42px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.kplay .sp::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(90deg,var(--acc) var(--p,33%),#55555e var(--p,33%))}
+.kplay .sp::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;background:#fff;border:0}
+.kplay .sp::-moz-range-track{height:5px;border-radius:9px;background:#55555e}
+.kplay .sp::-moz-range-progress{height:5px;border-radius:9px;background:var(--acc)}
+.kplay .sp::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0}
+.kplay .sp:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:12px}
+.kplay .vc{max-width:120px}
+@media(max-width:560px){.kplay{border-radius:18px;flex-wrap:wrap}.kplay .now{flex:1 1 100%;order:-2;padding:0 6px}.kplay .spd{flex:1 1 100%;order:-1;padding:0 6px}.kplay .vc{flex:1;min-width:0;max-width:none}.kplay .x{margin-left:auto}}
 
 /* 広い画面：左に目次、本文は右いっぱいまで */
 .ktoc{display:none}
