@@ -262,7 +262,7 @@
     });
     $('tabdef').addEventListener('click', function () { S.tabs = null; save(); renderTabs(); tabsPage(); });
   }
-  var NOTE = '<p class="note">AI（Claude）が添付文書などをもとに書きました。医師が全部を確かめたものではないので、使う前に最新の添付文書を見てください。</p>';
+  var NOTE = '<p class="note">AI（Claude、ChatGPT）が添付文書などをもとに書きました。医師が全部を確かめたものではないので、使う前に最新の添付文書を見てください。</p>';
 
   function home() {
     setTab('home');

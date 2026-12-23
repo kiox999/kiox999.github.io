@@ -614,7 +614,7 @@ function viewSettings(focus){
     <a class="line" href="#/days"><span>過去の号</span><span aria-hidden="true">›</span></a>
     <button type="button" class="line" id="reload" style="width:100%;border:0;background:none;padding:0;text-align:left"><span>最新の号を読み込む</span><span aria-hidden="true">↻</span></button>
     <a class="line" href="/"><span>カシオレ工房へ<small>ほかの作品も無料で遊べます</small></span><span aria-hidden="true">›</span></a></div></div>
-  <p class="note">要約は元の記事・論文をもとに AI（Claude）が書いています。誤りに気づいたら、工房のお問い合わせからお知らせください。</p></div>`;
+  <p class="note">要約は元の記事・論文をもとに AI（Claude、ChatGPT）が書いています。誤りに気づいたら、工房のお問い合わせからお知らせください。</p></div>`;
   view(h);
   if(focus){const el=$(focus);if(el)el.scrollIntoView({block:'start'})}
   const inst=$('inst');if(inst)inst.onclick=doInstall;

@@ -1,5 +1,5 @@
 /* けさの医療ニュース：オフライン用。SHELL を変えたら版を上げる */
-var V = 'news-v3';
+var V = 'news-v4';
 var SHELL = ['./', 'index.html', 'art.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', '/common/koubou.js'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));

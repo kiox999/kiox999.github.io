@@ -82,7 +82,7 @@ tbody th{background:var(--panel);white-space:nowrap}
 .disc{font-size:14px;color:var(--mut);margin-top:18px;background:var(--panel);padding:10px 16px;border-radius:10px}
 '''
 
-DISC = '症例は学習用に作った架空のものです。問題と解説は AI（Claude）が作成しました。カシオレ工房の医師が毎回の内容を確かめているわけではありません。診療に使うときは、必ず最新のガイドラインや添付文書で確かめてください。'
+DISC = '症例は学習用に作った架空のものです。問題と解説は AI（Claude、ChatGPT）が作成しました。カシオレ工房の医師が毎回の内容を確かめているわけではありません。診療に使うときは、必ず最新のガイドラインや添付文書で確かめてください。'
 
 
 def main(spec_path):
