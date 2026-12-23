@@ -1,5 +1,5 @@
 /* けさの医療ニュース：オフライン用。SHELL を変えたら版を上げる */
-var V = 'news-v4';
+var V = 'news-v5';
 var SHELL = ['./', 'index.html', 'art.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', '/common/koubou.js'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
@@ -31,7 +31,9 @@ self.addEventListener('fetch', function (e) {
   }
   if (u.origin !== location.origin) return;
   /* ニュースのデータ：通信できれば最新、だめなら保存分 */
-  if (/\/news\/data\/.+\.json$/.test(u.pathname)) { e.respondWith(netFirst(req, 'news-data', u.pathname)); return; }
+  if (/\/news\/(data|manga)\/.+\.json$/.test(u.pathname)) { e.respondWith(netFirst(req, 'news-data', u.pathname)); return; }
+  /* 4コマの絵は保存せず、そのまま通信で */
+  if (/\/news\/manga\//.test(u.pathname)) return;
   /* 画面本体：通信できれば最新、だめなら保存分 */
   if (req.mode === 'navigate') { e.respondWith(netFirst(req, V, 'index.html')); return; }
   /* そのほか（アイコン・共通スクリプト）：保存分をすぐ返し、裏で更新 */

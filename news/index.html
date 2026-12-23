@@ -124,6 +124,11 @@ a{color:inherit;text-decoration:none}
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 4px}
 .sec h2{margin:0;font:900 18px/1.2 "KashioreGothic",sans-serif}
 .sec span{font-size:12.5px;color:var(--mut);font-weight:700}
+.sec a{font-size:12.5px;color:var(--mut);font-weight:700}
+.manga{margin:10px auto 0;max-width:520px}
+.manga img{display:block;width:100%;height:auto;aspect-ratio:2/3;border-radius:14px;background:var(--card)}
+.mgnav{display:flex;justify-content:space-between;gap:12px;max-width:520px;margin:14px auto 0;font-weight:700}
+.mgnav a{padding:10px 4px;color:var(--ink)}
 .rows{list-style:none;margin:0;padding:0}
 .rows li+li .row{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:14px;padding:14px 0;align-items:start}
@@ -332,6 +337,7 @@ body.a-pub .body p{line-height:1.9}
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
+let MANGA=[];
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='koubou-news-v1';
 const AUD=[['doc','医師・研修医','医師'],['med','看護師・コメディカル','看護・コメディカル'],['pub','一般のかた','一般']];
@@ -485,7 +491,7 @@ function viewHome(){
   const flu=day.widgets&&day.widgets.flu;
   if(flu)h+=`<div class="h-widget">${fluChart(flu)}</div>`;
   h+='<div class="h-secs">';
-  grp.forEach(([k,label])=>{const g=rest.filter(x=>x.kind===k);if(!g.length)return;
+  grp.forEach(([k,label],gi)=>{if(gi===1)h+=mangaHome();const g=rest.filter(x=>x.kind===k);if(!g.length)return;
     h+=`<div class="sec"><h2>${label}</h2><span>${g.length}本</span></div><ul class="rows">${g.map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`});
   const other=rest.filter(x=>!grp.some(g=>g[0]===x.kind));
   if(other.length)h+=`<div class="sec"><h2>そのほか</h2></div><ul class="rows">${other.map(it=>row(Object.assign({_d:d},it))).join('')}</ul>`;
@@ -576,6 +582,19 @@ function viewSaved(){
   setNav('saved');barMain();drawTabs(false);
   const list=st.saved.map(findItem).filter(Boolean);
   view(`<h2 class="h">あとで読む</h2>`+(list.length?`<p class="lede">${list.length}本</p><ul class="rows">${list.map(row).join('')}</ul>`:`<p class="empty">記事の右上のしおりを押すと、ここに入ります。</p>`));
+}
+/* ---------- 4コマ ---------- */
+const MT='白衣のすみっこ';
+const mimg=x=>`<div class="manga"><img src="manga/${esc(x.file)}" width="1024" height="1536" loading="lazy" alt="${esc(x.alt||x.title)}"></div>`;
+function mangaHome(){const x=MANGA[0];return x?`<div class="sec"><h2>4コマ「${MT}」</h2><a href="#/manga">これまでの話 ›</a></div>${mimg(x)}`:''}
+function viewManga(no){
+  setNav('home');barTitle(MT);drawTabs(false);
+  if(!MANGA.length){view('<p class="empty">まだありません。</p>');return}
+  if(!no){view(`<h2 class="h">${MT}</h2><ul class="days">${MANGA.map(x=>`<li><a href="#/manga/${+x.no}">第${+x.no}話　${esc(x.title)}<span>${jp(x.date)} ›</span></a></li>`).join('')}</ul>`,true);return}
+  const i=MANGA.findIndex(x=>+x.no===+no),x=MANGA[i];
+  if(!x){view('<p class="empty">この話はありません。</p>');return}
+  const o=MANGA[i+1],n=MANGA[i-1];
+  view(`${mimg(x)}<div class="mgnav">${o?`<a href="#/manga/${+o.no}">‹ 前の話</a>`:'<i></i>'}${n?`<a href="#/manga/${+n.no}">次の話 ›</a>`:'<i></i>'}</div>`,true);
 }
 function viewDays(){
   setNav('home');barTitle('過去の号');drawTabs(false);
@@ -673,6 +692,8 @@ function route(){
   else if(h==='/search')viewSearch();
   else if(h==='/saved')viewSaved();
   else if(h==='/days')viewDays();
+  else if(h==='/manga')viewManga();
+  else if((m=h.match(/^\/manga\/(\d+)$/)))viewManga(m[1]);
   else if((m=h.match(/^\/d\/(\d{4}-\d\d-\d\d)$/)))viewDay(m[1]);
   else if(h==='/settings')viewSettings();
   else if(h==='/settings/tabs')viewSettings('g-tabs');
@@ -687,6 +708,7 @@ async function load(force){
   const ds=(j.dates||[]).slice().sort().reverse().slice(0,KEEP_DAYS);
   await Promise.all(ds.filter(d=>force||!days[d]).map(d=>fetch(`data/${d}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{if(x)days[d]=x}).catch(()=>{})));
   if(!PHOTOS.length){try{const pj=await fetch('photos/photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);if(pj&&Array.isArray(pj.photos))PHOTOS=pj.photos.filter(p=>p&&p.file&&Array.isArray(p.tags))}catch(e){}}
+  try{const mj=await fetch('manga/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);if(mj&&Array.isArray(mj.items))MANGA=mj.items.filter(x=>x&&x.no&&x.file).sort((a,b)=>b.no-a.no)}catch(e){}
   ds.forEach(d=>assignPhotos(days[d]));
   const before=dates[0];dates=ds.filter(d=>days[d]);loaded=true;
   return !!before&&dates[0]!==before;
