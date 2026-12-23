@@ -493,6 +493,14 @@ table.sp thead th span small.lat{display:inline;text-orientation:sideways;font-s
 table.sp tr.hi th{background:#fef9c3}
 table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
 @media (prefers-color-scheme:dark){table.sp tr.hi th{background:#422006}}
+/* クリア */
+.in{position:relative}
+.xclr{flex:none;display:grid;place-items:center;width:26px;height:26px;margin-left:4px;border:0;border-radius:50%;background:var(--line);color:var(--mut);font-size:16px;font-weight:900;line-height:1;cursor:pointer;padding:0}
+.xclr[hidden]{display:none}
+.xall{display:block;margin:0 0 8px auto;min-height:32px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.kidtop .xall{flex-basis:100%;order:-1}
+.rin{position:relative}
+.rin .xall{position:absolute;right:0;top:-30px;margin:0;min-height:28px;font-size:12px}
 </style>
 </head>
 <body>
@@ -1586,6 +1594,25 @@ table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
       if (!hit) setTimeout(offState, 2500);
     });
   }
+  /* 入力のクリア */
+  function fire(el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
+  function addClears() {
+    view.querySelectorAll('.in input[type="number"]:not([data-x])').forEach(function (el) {
+      el.setAttribute('data-x', '1');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'xclr'; b.setAttribute('aria-label', '消す'); b.textContent = '×';
+      var sync = function () { b.hidden = el.value === ''; };
+      b.addEventListener('click', function (e) { e.preventDefault(); el.value = ''; fire(el); sync(); el.focus(); });
+      el.addEventListener('input', sync); sync();
+      el.parentNode.appendChild(b);
+    });
+    view.querySelectorAll('.tcard, .rin, .kidtop, .swbox').forEach(function (box) {
+      if (box.querySelector(':scope > .xall') || box.querySelectorAll('.in input[type="number"]').length < 2) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'xall'; b.textContent = 'すべてクリア';
+      b.addEventListener('click', function () { box.querySelectorAll('.in input[type="number"]').forEach(function (el) { if (el.value !== '') { el.value = ''; fire(el); } }); box.querySelectorAll('.xclr').forEach(function (x) { x.hidden = true; }); });
+      box.insertBefore(b, box.firstChild);
+    });
+  }
+  new MutationObserver(function () { addClears(); }).observe(view, { childList: true, subtree: true });
   if (false && 'serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(offState).catch(function () {}); });
 
   document.addEventListener('wheel', function (e) {

@@ -1066,6 +1066,25 @@
       if (!hit) setTimeout(offState, 2500);
     });
   }
+  /* 入力のクリア */
+  function fire(el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
+  function addClears() {
+    view.querySelectorAll('.in input[type="number"]:not([data-x])').forEach(function (el) {
+      el.setAttribute('data-x', '1');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'xclr'; b.setAttribute('aria-label', '消す'); b.textContent = '×';
+      var sync = function () { b.hidden = el.value === ''; };
+      b.addEventListener('click', function (e) { e.preventDefault(); el.value = ''; fire(el); sync(); el.focus(); });
+      el.addEventListener('input', sync); sync();
+      el.parentNode.appendChild(b);
+    });
+    view.querySelectorAll('.tcard, .rin, .kidtop, .swbox').forEach(function (box) {
+      if (box.querySelector(':scope > .xall') || box.querySelectorAll('.in input[type="number"]').length < 2) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'xall'; b.textContent = 'すべてクリア';
+      b.addEventListener('click', function () { box.querySelectorAll('.in input[type="number"]').forEach(function (el) { if (el.value !== '') { el.value = ''; fire(el); } }); box.querySelectorAll('.xclr').forEach(function (x) { x.hidden = true; }); });
+      box.insertBefore(b, box.firstChild);
+    });
+  }
+  new MutationObserver(function () { addClears(); }).observe(view, { childList: true, subtree: true });
   if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(offState).catch(function () {}); });
 
   document.addEventListener('wheel', function (e) {
