@@ -465,7 +465,7 @@ table.sp thead th[data-o]{cursor:pointer}
 .rquick span{font-size:12px;font-weight:700;opacity:.8}
 @media (prefers-color-scheme:dark){.rtab tr.on td,.rquick{background:#134e4a;color:#ccfbf1}}
 table.sp thead th span{max-height:10.5em}
-table.sp thead th span small{display:block;font-size:9.5px;font-weight:600;margin-right:1px;opacity:.85}
+table.sp thead th span small{font-size:9.5px;font-weight:600;margin-right:1px;opacity:.85}
 .spsel{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:10px 0 4px}
 .spsel label{display:flex;flex-direction:column;gap:3px;min-width:0}
 .spsel label.wide{grid-column:1/-1;order:-1}
@@ -477,4 +477,4 @@ table.sp thead th span small{display:block;font-size:9.5px;font-weight:600;margi
 .jsel select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;padding:0 36px 0 14px;border:2px solid var(--line);border-radius:12px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;color:var(--ink);font:inherit;font-size:15px;font-weight:700}
 .jsel select:focus{outline:none;border-color:var(--ink)}
 table.sp thead th span.lat{text-orientation:sideways;letter-spacing:0}
-table.sp thead th span small.lat{display:block;text-orientation:sideways;font-size:10px;letter-spacing:0;margin:0 0 0 1px}
+table.sp thead th span small.lat{display:inline;text-orientation:sideways;font-size:10.5px;letter-spacing:0;margin-top:3px}
