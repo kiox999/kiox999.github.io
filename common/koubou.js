@@ -65,7 +65,7 @@
     if (due > w.play.g) {
       var add = due - w.play.g;
       w.play.g = due; w.bal += add; record(w, add, 'プレイ時間', tracking); save(w); emit(w, add);
-      if (!Koubou.quiet) toast('+' + add + ' カシス（遊んだ時間のごほうび）');
+      /* 遊んだ時間のごほうびは、だまって足す（画面に通知は出さない） */
     } else save(w);
   }
 
