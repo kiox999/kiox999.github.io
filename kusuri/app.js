@@ -322,7 +322,7 @@
     var cols = r.f ? SP.fungi.cols : SP.cols;
     return '<ul class="spchips">' + cols.map(function (c, i) { var m = r[2][i]; return '<li class="' + MARK[m][0] + '"><b>' + m + '</b>' + esc(spName(c)) + '</li>'; }).join('') + '</ul>';
   }
-  var spSel = '', spCG = 'all', spRG = 'all';
+  var spSel = '', spCG = 'all', spRG = 'all', spHi = '';
   var SPCG = [['all', 'すべて'], ['gp', '陽性菌', 'strep pneumo prsp mssa mrsa efs efm vre'], ['gn', '陰性菌', 'ecoli esbl ampc cre pae acine steno hflu blnar mcat'], ['res', '耐性菌', 'prsp mrsa vre esbl ampc cre acine steno blnar'], ['etc', '嫌気・その他', 'oral bfrag cdi atyp']];
   var SPRG = [['all', 'すべて'], ['pc', 'ペニシリン'], ['ceph', 'セフェム'], ['carb', 'カルバペネム'], ['mrsa', '抗MRSA'], ['fq', 'キノロン'], ['etc', 'その他']];
   function rowGroup(r) {
@@ -361,9 +361,10 @@
       rows.map(function (r) { var u = link(r[0]), dd = u ? BYID[u.slice(4)] : null, ab = dd && dd.ab ? dd.ab.filter(function (x) { return /^[A-Za-z0-9/\-]+$/.test(x); })[0] : '';
         var nm = (ab ? '<b class="spab">' + esc(ab) + '</b>' : '') + '<span class="spn' + (ab ? ' has' : '') + '">' + esc(r[0]) + '</span>';
         var gm = r[1].match(/第\d世代|セファマイシン|モノバクタム|内服/), gen = gm ? '<em class="spgen">' + esc(gm[0]) + '</em>' : '';
-        return '<tr><th scope="row">' + (u ? '<a href="' + u + '">' + nm + '</a>' : nm) + gen + '<small>' + esc(r[1]) + '</small></th>' + vis.map(function (i) { var m = r[2][i]; return '<td class="' + MARK[m][0] + (i === idx ? ' on' : '') + '">' + m + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
+        return '<tr' + (r[0] === spHi ? ' class="hi" id="sphi"' : '') + '><th scope="row">' + (u ? '<a href="' + u + '">' + nm + '</a>' : nm) + gen + '<small>' + esc(r[1]) + '</small></th>' + vis.map(function (i) { var m = r[2][i]; return '<td class="' + MARK[m][0] + (i === idx ? ' on' : '') + '">' + m + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
       '<p class="note">' + esc(S.note) + '</p>';
     view.innerHTML = h;
+    var hi = $('sphi'); if (hi) setTimeout(function () { var w = hi.closest('.spwrap'); w.scrollTop = hi.offsetTop - w.querySelector('thead').offsetHeight - 4; }, 0);
     $('spo').addEventListener('change', function () { spSel = this.value; spectrum(fg); });
     if ($('spc')) $('spc').addEventListener('change', function () { spCG = this.value; spectrum(fg); });
     if ($('spr')) $('spr').addEventListener('change', function () { spRG = this.value; spectrum(fg); });
@@ -888,7 +889,7 @@
     }
     h += sect('s-d', 'dose', '用量（成人）', '<ul>' + d.d.map(doseItem).join('') + '</ul>' + (d.rt ? '<div id="rq">' + rtNow(d) + '</div>' : '') + (d.o ? '<div class="ovs"><h3>海外の標準量</h3><ul>' + d.o.map(doseItem).join('') + '</ul>' + (d.os ? '<p class="osrc">' + d.os.map(function (x) { return x[1] ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0]); }).join('・') + '</p>' : '') + '</div>' : ''));
     if (KPBY[d.n]) h += sect('s-k', '', 'こんな症状に', '<ul class="kpuse">' + KPBY[d.n].map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('') + '</ul><p class="spmore"><a href="#/kampo">漢方の使い分け →</a></p>');
-    if (spr) h += sect('s-s', '', '効く菌（目安）', spChips(spr) + '<p class="spmore"><a href="' + (spr.f ? '#/afx' : '#/abx') + '">' + (spr.f ? '抗真菌薬' : '抗菌薬') + 'どうしで比べる →</a></p>');
+    if (spr) h += sect('s-s', '', '効く菌（目安）', spChips(spr) + '<p class="spmore"><a href="' + (spr.f ? '#/afx/' : '#/abx/') + esc(d.id) + '">' + (spr.f ? '抗真菌薬' : '抗菌薬') + 'どうしで比べる →</a></p>');
     h += d.rt ? sect('s-r', 'ren', '腎機能に合わせた量', rtInputs() + '<div id="rtb">' + rtBody(d) + '</div>' + '<div class="rmemo">' + para(d.r) + '</div>') : sect('s-r', '', '腎機能', renalBox(true) + para(d.r));
     h += sect('s-p', 'kid', '小児', para(d.p) + (d.pc ? wtInput('w1') + '<p class="note">年齢・適応・腎機能は自動判定しません。該当する用量欄を確認してください。</p>' + '<div id="calc1">' + calcHTML(d, getW()) + '</div>' : ''));
     h += sect('s-x', 'x', '禁忌', para(d.x));
@@ -988,7 +989,8 @@
     if (h === '/') home();
     else if (h === '/cats') cats();
     else if (h === '/aiu') aiu();
-    else if (h === '/abx') { spSel = ''; spectrum(); }
+    else if (h === '/abx') { spSel = ''; spHi = ''; spectrum(); }
+    else if (h.indexOf('/abx/') === 0 || h.indexOf('/afx/') === 0) { var dd = BYID[h.slice(5)], rr = dd && spRow(dd); spSel = ''; spCG = 'all'; spHi = rr ? rr[0] : ''; spRG = rr && !rr.f ? rowGroup(rr) : 'all'; spectrum(h[2] === 'f'); }
     else if (h === '/kampo') kampoGuide();
     else if (h === '/gamma') gamma();
     else if (h === '/pals') palsPage();
@@ -998,7 +1000,7 @@
     else if (h === '/ix/kid') ixPage('kid');
     else if (h === '/ix/lact') ixPage('lact');
     else if (h === '/inf') infPage();
-    else if (h === '/afx') { spSel = ''; spectrum(true); }
+    else if (h === '/afx') { spSel = ''; spHi = ''; spectrum(true); }
     else if ((m = h.match(/^\/c\/(.+)$/))) cat(decodeURIComponent(m[1]));
     else if ((m = h.match(/^\/d\/(.+)$/))) detail(decodeURIComponent(m[1]));
     else if (h === '/kids') kidSets();
