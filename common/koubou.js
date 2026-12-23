@@ -120,4 +120,28 @@
   });
 
   window.Koubou = Koubou;
+
+  /* ---------- 全アプリの引き継ぎ（中身は ksync.js） ----------
+     ログイン済みの端末では、見えない小さなページ /common/sync.html が裏で記録を合わせる。
+     さわっている最中のアプリの記録は書き換えない。まだ触っていなければ、届いた記録で開き直す。 */
+  var FAM = (location.pathname.match(/^\/(kusuri|news|fnah|kogi|kanatsunagi|iryou-kiki-dojo-)\//) || [])[1] || '';
+  function has(k) { try { return !!localStorage.getItem(k); } catch (e) { return false; } }
+  if (FAM) {
+    var used = function () {
+      if (Koubou.usedFam) return; Koubou.usedFam = FAM;
+      if (navigator.locks) navigator.locks.request('koubou-used-' + FAM, { mode: 'shared' }, function () { return new Promise(function () {}); }).catch(function () {});
+    };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, used, { passive: true, capture: true }); });
+    window.addEventListener('storage', function (e) {
+      if (e.key !== 'koubou-sync-at' || !e.newValue || Koubou.usedFam) return;
+      if (e.newValue.split('|')[1].split(',').indexOf(FAM) < 0) return;
+      try { if (Date.now() - (+sessionStorage.getItem('koubou-reload') || 0) < 10000) return; sessionStorage.setItem('koubou-reload', Date.now()); } catch (x) { return; }
+      location.reload();
+    });
+  }
+  window.addEventListener('load', function () {
+    if (window.parent !== window || window.KSync || !(has('ksync-uid') || has('bsync-uid'))) return;
+    var f = document.createElement('iframe'); f.src = '/common/sync.html'; f.hidden = true; f.style.display = 'none'; f.tabIndex = -1; f.title = '引き継ぎ'; f.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(f);
+  });
 })();

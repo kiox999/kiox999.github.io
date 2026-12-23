@@ -4291,10 +4291,10 @@ function drawSync(st){
       + (st.error ? '<p style="color:var(--seal)">同期できませんでした（'+esc(st.error)+'）。通信を確かめて、もう一度お試しください。</p>' : '')
       + '<div class="chips"><button class="chip" type="button" data-sync="now">今すぐ同期</button><button class="chip" type="button" data-sync="out">ログアウト</button></div>';
   } else {
-    el.innerHTML = '<p>ログインすると、記録・XP・カシスをほかの端末でも使えます。</p>'
+    el.innerHTML = '<p>1回のログインで、工房の全アプリの記録とカシスをほかの端末でも使えます。</p>'
       + (st.error ? '<p style="color:var(--seal)">ログインできませんでした（'+esc(st.error)+'）。</p>' : '')
       + '<div class="chips"><button class="chip" type="button" data-sync="in" aria-pressed="true">Googleでログイン</button></div>'
-      + '<p style="font-size:12.5px">保存するのは記録・XP・カシスだけ。メールアドレスと名前はほかの人に見えません。</p>';
+      + '<p style="font-size:12.5px">保存するのは各アプリの記録・メモ・XP・カシスです。メールアドレスと名前はほかの人に見えません。</p>';
   }
 }
 document.addEventListener('click', function(e){

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>引き継ぎ</title></head><body>
+<!-- 各アプリの裏で、全アプリの記録とカシスを合わせる（koubou.js が読み込む） -->
+<script src="/common/ksync.js"></script>
+<script>
+KSync.setup({ docs: [KSync.walletDoc()] });
+/* 記録が変わったら20秒後に合わせる（カシスの時間ぶんだけでは動かさない） */
+var t = null;
+addEventListener('storage', function (e) { if (!t && e.key && KSync.famOf(e.key)) t = setTimeout(function () { t = null; KSync.syncNow(); }, 20000); });
+</script>
+</body></html>
