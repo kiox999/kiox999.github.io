@@ -255,6 +255,7 @@ const WORKS=[
 ];
 /* 更新履歴：作品ごと・日ごとに1行でまとめる。新しいものを上に */
 const LOG=[
+  {date:'2026-12-25',tag:'工房',text:'引き継ぎの設定をトップだけで完了できるように'},
   {date:'2026-12-23',tag:'工房',text:'1回のログインで、全アプリの記録とカシスを引き継げるように'},
   {date:'2026-12-23',tag:'工房',text:'意見箱を設置'},
   {date:'2026-12-18',tag:'くすり帳',text:'2,001剤に増量（希少疾患の酵素補充療法、CAR-T、点眼・外用など）'},
@@ -417,9 +418,11 @@ const draw=st=>{st=st||KSync.status();const on=st.user&&st.share;
   act=st.user?(st.share?'now':'share'):'in';
   $('hk-go').textContent={in:st.ready?'Googleでログイン':'準備しています…',now:'今すぐ合わせる',share:'全アプリを引き継ぐ'}[act];
   $('hk-go').disabled=st.busy||(act==='in'&&!st.ready&&!st.error);$('hk-out').hidden=!st.user};
-KSync.setup({docs:[KSync.walletDoc()],onStatus:draw});
+KSync.setup({docs:[KSync.walletDoc()],seed:true,onStatus:draw});
 if(window.Koubou)Koubou.onChange((b,ch)=>{if(ch)KSync.dirty()});
-$('hkbtn').addEventListener('click',()=>{draw();dlg.showModal();if(!KSync.status().ready)KSync.prepare()});
+const openHk=()=>{draw();if(!dlg.open)dlg.showModal();if(!KSync.status().ready)KSync.prepare()};
+$('hkbtn').addEventListener('click',openHk);
+if(location.hash==='#hikitsugi')openHk();
 $('hk-close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('hk-go').addEventListener('click',()=>{if(act==='in')KSync.login();else if(act==='share')KSync.shareAll();else KSync.syncNow()});

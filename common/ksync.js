@@ -89,7 +89,8 @@
         if (JSON.stringify(target) !== JSON.stringify(now) && d.write(target, held) !== false) changed = true;
         ls(bk, JSON.stringify(d.base ? d.base(merged, held) : merged));
       });
-    })); }).then(function () {
+    })); }).then(seedOwn).then(function (seeded) {
+      if (seeded) changed = true;
       busy = false; ls(LASTKEY, String(Date.now())); tell();
       if (changed) { try { opt.onApplied(); } catch (e) {} }
       return true;
@@ -97,6 +98,54 @@
       busy = false; lastErr = (e && (e.code || e.message)) || 'error'; tell();
       return false;
     });
+  }
+  /* ---------- 自分の保存場所を持つアプリ（専門医・国試・医療英語） ----------
+     まだ一度も使っていない端末では、工房トップでログインした時点で記録を入れておく。
+     少しでも記録があるアプリには触らず、アプリを開いたときの同期に任せる。
+     docs：クラウドの名前 → 端末のキー。base：前回同期した分の控え（それぞれのアプリと同じ形で書く） */
+  var OWN = [
+    { id: 'senmoni', pre: 'bsync-', docs: { global: 'board-global-v1', naika: 'board-naika-v1', shouni: 'board-shouni-v1', kyukyu: 'board-kyukyu-v1' }, g: 'global' },
+    { id: 'kokushi', pre: 'ksync-', docs: { kokushi_global: 'kokushi-global-v1', kokushi: 'kokushi-kokushi-v1' }, g: 'kokushi_global' },
+    { id: 'eigo', docs: { eigo: 'iryoeigo-v2' } }
+  ];
+  var none = {};
+  function unused(a) {
+    return Object.keys(a.docs).every(function (d) { return ls(a.docs[d]) === null; }) && (a.id !== 'eigo' || ls('iryoeigo-global-v1') === null);
+  }
+  function putOwn(a, got, uid) {
+    if (a.id === 'eigo') {
+      if (!isObj(got.eigo.s)) return false;
+      ls('ksync-base-' + uid + '-eigo', JSON.stringify(got.eigo));
+      ls('iryoeigo-global-v1', JSON.stringify(got.eigo.g || {}));
+      ls('iryoeigo-v2', JSON.stringify(got.eigo.s));
+      return true;
+    }
+    var g = got[a.g] || {};
+    Object.keys(got).forEach(function (d) {
+      ls(a.pre + 'base-' + uid + '-' + d, JSON.stringify(got[d]));
+      var o = {}, k; for (k in got[d]) o[k] = got[d][k];
+      if (d !== a.g) ['xp', 'xpTotal'].forEach(function (x) { if (g[x] !== undefined) o[x] = g[x]; });
+      ls(a.docs[d], JSON.stringify(o));
+    });
+    ls(a.pre + 'owner', uid); ls(a.pre + 'uid', uid); ls(a.pre + 'last', String(Date.now()));
+    return true;
+  }
+  /* アプリを開いているあいだは入れない（開いている画面の空の記録で上書きされないため） */
+  function seedOwn() {
+    if (!opt.seed || !ls(SHARE) || !(navigator.locks && navigator.locks.request)) return Promise.resolve(false);
+    var uid = user.uid;
+    return Promise.all(OWN.map(function (a) {
+      if (none[uid + a.id] || !unused(a)) return false;
+      return Promise.all(Object.keys(a.docs).map(function (d) {
+        return ref(d).get().then(function (s) { var v = s.exists ? parse(s.data().json) : null; return [d, isObj(v) ? v : null]; });
+      })).then(function (r) {
+        var got = {}; r.forEach(function (x) { if (x[1]) got[x[0]] = x[1]; });
+        if (!Object.keys(got).length) { none[uid + a.id] = 1; return false; }
+        return navigator.locks.request('koubou-open-' + a.id, { ifAvailable: true }, function (lock) {
+          return !!lock && !!user && user.uid === uid && unused(a) && putOwn(a, got, uid);
+        });
+      }).catch(function () { return false; });
+    })).then(function (r) { return r.some(Boolean); });
   }
   function dirty() {
     if (!user) return;
@@ -134,7 +183,7 @@
 
   /* ---------- 全アプリの記録（工房の全部のアプリを1回のログインで引き継ぐ） ----------
      カシスと同じ users/<uid>/state/koubou の中の apps に { localStorageのキー: 文字列 } で入れる。
-     専門医・国試・医療英語は自分の保存場所を持っているので、ここには入れない。
+     専門医・国試・医療英語は自分の保存場所を持っているので、ここには入れない（上の OWN）。
      FAMS：nodel＝消えた記録を「消した」とみなさない（かなつなぎ・道場は自分の同期でも書き換わるため） */
   var SHARE = 'koubou-share', OWNER = 'koubou-owner', SYNCAT = 'koubou-sync-at';
   var FAMS = [
