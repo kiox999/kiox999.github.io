@@ -65,11 +65,11 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .q svg{flex:none;width:20px;height:20px;color:var(--mut)}
 .q input{flex:1;border:0;background:transparent;color:var(--ink);font:500 17px "Zen Kaku Gothic New",sans-serif;outline:none;min-width:0}
 .q button{border:0;background:var(--panel);color:var(--mut);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:16px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{min-height:38px;padding:2px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.tabs button[data-k=fav][aria-pressed=true]{background:#c98a00;border-color:#c98a00}
-.tabs button[data-k=case][aria-pressed=true]{background:#1d2130;border-color:#1d2130}
+.flt{display:flex;align-items:center;gap:6px}
+.flt select{flex:1;height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--panel);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif}
+.flt [hidden]{display:none}
+.fbtn{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:23px;line-height:1;cursor:pointer}.fbtn:hover{background:var(--panel)}
+.fbtn[aria-pressed=true]{background:#e5a900;color:#18181b}
 .cnt{font-size:14px;color:var(--mut);margin:14px 0 4px}
 .list{list-style:none;margin:0;padding:0}
 .list li{border-bottom:1px solid var(--line)}
@@ -110,8 +110,7 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .pbtn{min-height:40px;padding:2px 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;white-space:nowrap}
 .ttop .pbtn{background:var(--panel);color:var(--ink)}
 .pbtn:disabled{opacity:.35;cursor:default}
-.fbar{display:flex;gap:6px;align-items:center;margin-top:12px}.fbar[hidden]{display:none}
-.fbar select{flex:1;height:40px;padding:0 10px;border:0;border-radius:12px;background:var(--panel);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif}
+.fbar{flex:1;display:flex;gap:4px;align-items:center}
 .mn{position:relative;flex:none}.mn summary{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;list-style:none}.mn summary::-webkit-details-marker{display:none}
 .mn summary:hover{background:var(--panel)}
 .mn div{position:absolute;right:0;top:44px;z-index:9;width:190px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 14px 34px -14px rgba(0,0,0,.4)}
@@ -152,10 +151,9 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
   <div class="find">
     <label class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="text" placeholder="病名・薬・キーワード" autocomplete="off" enterkeyhint="search"><button id="qx" type="button" aria-label="消す" hidden>×</button></label>
-    <div class="tabs" id="tabs" role="group" aria-label="科で絞る"></div>
+    <div class="flt"><select id="dsel" aria-label="科で絞る"></select><div class="fbar" id="fbar" hidden></div><button type="button" class="fbtn" id="fbtn" aria-label="お気に入り" title="お気に入り"></button></div>
   </div>
   <div class="cal" id="cal" hidden></div>
-  <div class="fbar" id="fbar" hidden></div>
   <p class="cnt" id="cnt"></p>
   <ul class="list" id="list"></ul>
   <button class="more" id="more" type="button" hidden>もっと見る</button>
@@ -171,7 +169,7 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 {
 const PER=[['naika','内科'],['geka','外科'],['other','ほかの科'],['kyukyu','救急'],['shoni','小児科']];
 const ORDER={naika:0,geka:1,other:2,kyukyu:3,shoni:4};
-const TABS=[['all','すべて'],['naika','内科'],['geka','外科'],['other','ほかの科'],['kyukyu','救急'],['shoni','小児科'],['case','症例'],['fav','★ お気に入り']];
+const TABS=[['all','すべての科'],['naika','内科'],['geka','外科'],['other','ほかの科'],['kyukyu','救急'],['shoni','小児科'],['case','症例']];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const W='日月火水木金土';
 const jst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -206,8 +204,9 @@ function today(){
 const track=x=>({p:x.href||x.url,t:x.title,n:x.deptName,dept:x.dept});
 function all(){return [...L.map(it=>({...it,kind:'l',href:it.url})),...C.map(it=>({...it,kind:'c',dept:it.dept,deptName:it.area,href:'shorei/'+it.url}))]}
 function list(){
-  const tabs=document.getElementById('tabs');
-  tabs.innerHTML=TABS.map(([k,n])=>`<button type="button" data-k="${k}" data-dept="${k==='case'?'':k}" aria-pressed="${k===cur}">${n}</button>`).join('');
+  const ds=document.getElementById('dsel'),sb=document.getElementById('fbtn'),isF=cur==='fav';
+  if(!ds.options.length)ds.innerHTML=TABS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+  ds.hidden=isF;if(!isF)ds.value=cur;sb.textContent=isF?'★':'☆';sb.setAttribute('aria-pressed',isF);
   const terms=norm(q).split(/\s+/).filter(Boolean);
   const fav=KFav.favs(),G=KFav.groups(),fb=document.getElementById('fbar');let g=G.find(x=>x.id===grp);if(!g)grp='';
   let pool=cur==='fav'?fav.filter(f=>!g||g.m[f.p]).map(f=>{const hit=all().find(x=>x.href===f.p);return hit||{kind:f.c?'c':'l',href:f.p,title:f.t,summary:'',date:f.d,dept:f.dept,deptName:f.n}}):all().filter(x=>cur==='all'||(cur==='case'?x.kind==='c':x.kind==='l'&&x.dept===cur));
@@ -255,7 +254,9 @@ function list(){
 const qi=document.getElementById('q'),qx=document.getElementById('qx');
 let tm;qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{q=qi.value;qx.hidden=!q;shown=30;list()},120)});
 qx.onclick=()=>{qi.value='';q='';qx.hidden=true;list();qi.focus()};
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;shown=30;try{sessionStorage.setItem('kogi-tab',cur)}catch(err){}list()});
+let back='all';const tab=k=>{cur=k;shown=30;try{sessionStorage.setItem('kogi-tab',cur)}catch(err){}list()};
+document.getElementById('dsel').addEventListener('change',e=>tab(e.target.value));
+document.getElementById('fbtn').addEventListener('click',()=>{if(cur==='fav')tab(back);else{back=cur;tab('fav')}});
 document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.gb');if(!b)return;const f=KFav.favs().find(x=>x.p===b.dataset.p);if(f)KFav.sheet(f,list)});
 document.addEventListener('click',e=>{const m=document.querySelector('.mn[open]');if(m&&!m.contains(e.target))m.open=false});
 addEventListener('kplay-close',()=>{today();list()});
