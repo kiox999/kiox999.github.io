@@ -1,5 +1,5 @@
 /* fnah：オフラインでも遊べるように。PRE は最初にまとめて保存し、ほかは開いたときに保存する */
-var N = 'fnah', V = N + '-c04a57f2ee' + '-2' + '-art24';
+var N = 'fnah', V = N + '-c04a57f2ee' + '-2' + '-art24c';
 var PRE = ["manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "./", "atmosphere.css", "index.html", "/common/koubou.js"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) {

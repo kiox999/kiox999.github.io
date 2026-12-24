@@ -1,5 +1,5 @@
 /* koubou：オフラインでも遊べるように。PRE は最初にまとめて保存し、ほかは開いたときに保存する */
-var N = 'koubou', V = N + '-4014b63b48' + '-3' + '-art24b';
+var N = 'koubou', V = N + '-4014b63b48' + '-3' + '-art24c';
 var PRE = ["./", "common/koubou.js", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/logo.svg", "icons/og.png", "index.html", "manifest.webmanifest"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
