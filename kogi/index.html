@@ -228,6 +228,7 @@ document.getElementById('more').addEventListener('click',()=>{shown+=30;list()})
 document.getElementById('cal').addEventListener('click',e=>{const n=e.target.closest('.nav');if(n&&!n.disabled){calM=n.dataset.m;calSel=null;list();return}const c=e.target.closest('.cd.has');if(c){calSel=calSel===c.dataset.d?null:c.dataset.d;list()}});
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.json()).then(d=>d.items||[]).catch(()=>[]);
 Promise.all([get('data/index.json'),get('shorei/data/index.json')]).then(([a,b])=>{
+  b=b.filter(it=>!it.hold&&Date.now()>=Date.parse(it.date+'T16:00:00+09:00')); // 症例は確認が済み、16時になってから出す
   L=a.sort((x,y)=>y.date.localeCompare(x.date)||(ORDER[x.dept]??9)-(ORDER[y.dept]??9));
   C=b.sort((x,y)=>y.date.localeCompare(x.date));
   if(location.hash==='#fav'){cur='fav'}

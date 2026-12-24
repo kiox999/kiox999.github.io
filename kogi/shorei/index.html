@@ -64,7 +64,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>夕方の症例</h1>
-    <p>救急を中心に、研修医向けと専攻医向けの症例を、日替わりで毎日夕方に1題。経過を追いながら答えていきます。</p>
+    <p>救急を中心に、研修医向けと専攻医向けの症例を、日替わりで毎日16時に1題。経過を追いながら答えていきます。</p>
   </section>
   <section class="today"><h2 id="todayH">今日の症例</h2><div id="today"><div class="empty">読み込み中…</div></div></section>
   <section class="past">
@@ -91,7 +91,7 @@
   }
   document.getElementById('more').onclick=function(){shown+=30;list()};
   fetch('data/index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
-    items=(d.items||[]).slice().sort(function(a,b){return a.date<b.date?1:-1});
+    items=(d.items||[]).filter(function(it){return !it.hold&&Date.now()>=Date.parse(it.date+'T16:00:00+09:00')}).sort(function(a,b){return a.date<b.date?1:-1});
     var T=document.getElementById('today');
     if(!items.length){T.innerHTML='<div class="empty">最初の症例は、まもなく出ます。</div>';document.getElementById('list').innerHTML='';return}
     var it=items[0],r=done[it.date];
