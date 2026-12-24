@@ -31,6 +31,8 @@ a{color:var(--acc)}
 .kacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .kbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:4px 18px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#fff;font:700 16px "Zen Kaku Gothic New",sans-serif;text-decoration:none;cursor:pointer}
 .kchk{display:inline-block;margin:10px 0 0;padding:1px 14px;border-radius:999px;font-size:14px;font-weight:700;background:light-dark(#fff1ef,#2e1714);border:1.5px solid #e4572e;color:light-dark(#b03512,#ff9b7d)}
+.kchk.part{background:light-dark(#fff7e6,#2c2110);border-color:#d98a00;color:light-dark(#8a5600,#ffc766)}
+.kchk.ok{background:light-dark(#ecf8f1,#122a1d);border-color:#1f9a55;color:light-dark(#14713d,#7fdca6)}
 .k-hold{display:inline-block;margin:0 4px;padding:0 10px;border-radius:999px;font-size:.82em;font-weight:700;background:light-dark(#fff1ef,#2e1714);border:1.5px solid #e4572e;color:light-dark(#b03512,#ff9b7d)}
 .kbtn.ghost{background:transparent;color:var(--acc)}
 
