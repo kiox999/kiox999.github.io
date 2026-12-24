@@ -19,20 +19,24 @@
     if(!lock&&navigator.wakeLock&&!document.hidden)navigator.wakeLock.request('screen').then(function(l){if(!playing){l.release();return}lock=l;l.addEventListener('release',function(){if(lock===l)lock=null})}).catch(function(){})}
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&playing)awake(true)});
 
+  function S(d){return '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>'}
+  var I={play:S('M7 4.5v15l12-7.5z'),pause:S('M6.5 5h4v14h-4zM13.5 5h4v14h-4z'),pt:S('M5 5h2.6v14H5zM20 5v14L9 12z'),nt:S('M16.4 5H19v14h-2.6zM4 5v14l11-7z'),pl:S('M12 5.5v13L3.5 12zM20.5 5.5v13L12 12z'),nl:S('M12 5.5v13l8.5-6.5zM3.5 5.5v13L12 12z'),
+    x:S('M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z'),rp:S('M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z')};
+  function B(c,l,i){return '<button type="button" class="'+c+'" aria-label="'+l+'">'+i+'</button>'}
   function build(){
     var d=document.createElement('section');d.className='kpl';d.setAttribute('aria-label','流し聴き');
-    d.innerHTML='<div class="h"><b></b><button type="button" class="ls" aria-expanded="false">一覧</button><button type="button" class="x" aria-label="閉じる">✕</button></div><ol hidden></ol>'+
-      '<div class="tt"><span class="kchip"></span><a></a></div><p class="now"></p><div class="pg"><i></i></div>'+
-      '<div class="c"><button type="button" class="pt" aria-label="前の講義"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button type="button" class="pl" aria-label="前の段落"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 5v14L3 12zM21 5v14l-9-7z"/></svg></button><button type="button" class="main" aria-label="一時停止">❚❚</button><button type="button" class="nl" aria-label="次の段落"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 5v14l9-7zM3 5v14l9-7z"/></svg></button><button type="button" class="nt" aria-label="次の講義"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button></div>'+
-      '<div class="o"><label>速さ <input type="range" min="0.5" max="2" step="0.1"><output></output></label><button type="button" class="rp" aria-pressed="false">くり返し</button><select aria-label="声" hidden></select></div>';
+    d.innerHTML='<div class="pg"><i></i></div>'+
+      '<div class="mini"><button type="button" class="op" aria-expanded="false" aria-label="くわしく"><small></small><b></b></button>'+B('main','一時停止',I.pause)+B('nt','次の講義',I.nt)+B('x','閉じる',I.x)+'</div>'+
+      '<div class="full" hidden><p class="now"></p><div class="c">'+B('pt','前の講義',I.pt)+B('pl','前の段落',I.pl)+B('main','一時停止',I.pause)+B('nl','次の段落',I.nl)+B('nt','次の講義',I.nt)+'</div>'+
+      '<div class="o"><input type="range" min="0.5" max="2" step="0.1" aria-label="速さ"><output></output><select aria-label="声" hidden></select>'+B('rp','くり返し',I.rp)+'</div><ol></ol></div>';
     document.body.appendChild(d);
     var q=function(s){return d.querySelector(s)};
-    ui={d:d,h:q('.h b'),ls:q('.ls'),ol:q('ol'),chip:q('.tt .kchip'),a:q('.tt a'),now:q('.now'),bar:q('.pg i'),main:q('.main'),sp:q('input'),sv:q('output'),rp:q('.rp'),vc:q('select')};
+    var all=function(c,f){[].forEach.call(d.querySelectorAll('.'+c),function(b){b.onclick=f})};
+    ui={d:d,op:q('.op'),h:q('.op small'),a:q('.op b'),full:q('.full'),ol:q('ol'),now:q('.now'),bar:q('.pg i'),mains:d.querySelectorAll('.main'),sp:q('input'),sv:q('output'),rp:q('.rp'),vc:q('select')};
     ui.sp.value=pref('kogi-rate','1');rate();ui.rp.setAttribute('aria-pressed',pref('kogi-play-rep','')==='1');
-    q('.x').onclick=close;ui.main.onclick=toggle;
-    q('.pt').onclick=function(){go(li>0?ti:Math.max(0,ti-1),0)};q('.nt').onclick=function(){nextTrack(true)};
-    q('.pl').onclick=function(){go(ti,Math.max(0,li-1))};q('.nl').onclick=function(){go(ti,li+1)};
-    ui.ls.onclick=function(){ui.ol.hidden=!ui.ol.hidden;ui.ls.setAttribute('aria-expanded',!ui.ol.hidden);var c=ui.ol.querySelector('.on');if(c)ui.ol.scrollTop=c.offsetTop-60};
+    q('.x').onclick=close;all('main',toggle);all('nt',function(){nextTrack(true)});
+    q('.pt').onclick=function(){go(li>0?ti:Math.max(0,ti-1),0)};q('.pl').onclick=function(){go(ti,Math.max(0,li-1))};q('.nl').onclick=function(){go(ti,li+1)};
+    ui.op.onclick=function(){var o=ui.full.hidden;ui.full.hidden=!o;d.classList.toggle('open',o);ui.op.setAttribute('aria-expanded',o);var c=ui.ol.querySelector('.on');if(o&&c)ui.ol.scrollTop=c.offsetTop-8};
     ui.ol.onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i,0)};
     ui.sp.oninput=rate;ui.sp.onchange=function(){setPref('kogi-rate',ui.sp.value);if(playing)pend=true};
     ui.rp.onclick=function(){var on=ui.rp.getAttribute('aria-pressed')!=='true';ui.rp.setAttribute('aria-pressed',on);setPref('kogi-play-rep',on?'1':'')};
@@ -40,9 +44,9 @@
     loadVoices();synth.addEventListener?synth.addEventListener('voiceschanged',loadVoices):synth.onvoiceschanged=loadVoices;
   }
   function rate(){var v=+ui.sp.value||1;ui.sv.textContent=v.toFixed(1)+'×';ui.sp.style.setProperty('--p',(v-.5)/1.5*100+'%')}
-  function state(on){playing=on;ui.main.textContent=on?'❚❚':'▶';ui.main.setAttribute('aria-label',on?'一時停止':'再生');awake(on)}
+  function state(on){playing=on;[].forEach.call(ui.mains,function(b){b.innerHTML=on?I.pause:I.play;b.setAttribute('aria-label',on?'一時停止':'再生')});awake(on)}
   function save(){setPref(P,JSON.stringify({key:key,p:T[ti]?T[ti].p:'',i:li,at:Date.now()}))}
-  function show(){var t=T[ti];ui.d.dataset.dept=t.dept||'';ui.chip.textContent=t.n||'';ui.a.textContent=t.t;ui.a.href=t.p;
+  function show(){var t=T[ti];ui.d.dataset.dept=t.dept||'';ui.h.textContent=(t.n||'')+(T.length>1?'　'+(ti+1)+' / '+T.length:'');ui.a.textContent=t.t;
     [].forEach.call(ui.ol.children,function(x,i){x.className=i===ti?'on':'';if(i===ti)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')})}
   function speak(my){
     if(my!==token)return;
@@ -57,7 +61,7 @@
   function nextTrack(hand){
     if(ti+1<T.length)go(ti+1,0,!hand);
     else if(ui.rp.getAttribute('aria-pressed')==='true'&&misses<T.length)go(0,0,!hand);
-    else{token++;synth.cancel();state(false);parts=[];ti=0;li=0;setPref(P,'');ui.now.textContent=misses>=T.length?'読み込めませんでした。':'最後まで聴きました。';ui.bar.style.width='100%'}
+    else{token++;synth.cancel();state(false);parts=[];ti=0;li=0;setPref(P,'');ui.h.textContent=ui.now.textContent=misses>=T.length?'読み込めませんでした':'最後まで聴きました';ui.bar.style.width='100%'}
   }
   function go(t,l,gap){
     token++;synth.cancel();var my=token,moved=t!==ti;ti=t;li=l;state(true);show();if(moved||l===0)ui.bar.style.width='0';
@@ -74,8 +78,8 @@
   function open(title,list,o){
     if(!ok||!list.length)return;o=o||{};
     if(ui)close();synth.cancel();synth.speak(new SpeechSynthesisUtterance(''));
-    build();T=list;key=o.key||'';misses=0;parts=[];ti=-1;ui.h.textContent=title;document.body.classList.add('kpl-on');
-    T.forEach(function(t,i){var x=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.i=i;b.textContent=(t.n?t.n+'　':'')+t.t;x.appendChild(b);ui.ol.appendChild(x)});
+    build();T=list;key=o.key||'';misses=0;parts=[];ti=-1;ui.d.setAttribute('aria-label','流し聴き：'+title);document.body.classList.add('kpl-on');
+    T.forEach(function(t,i){var x=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.i=i;var k=document.createElement('small');k.textContent=t.n||'';x.dataset.dept=t.dept||'';b.appendChild(k);b.appendChild(document.createTextNode(t.t));x.appendChild(b);ui.ol.appendChild(x)});
     var r=o.from||{t:0,i:0};go(r.t,r.i);
   }
   addEventListener('pagehide',function(){if(ok)synth.cancel()});

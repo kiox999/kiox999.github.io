@@ -108,12 +108,16 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .how{margin:40px 0 60px;padding:14px 18px;border-radius:14px;background:var(--panel);font-size:13px;color:var(--mut)}
 .ttop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 8px}.ttop h2.sec{margin:0}
 .pbtn{min-height:40px;padding:2px 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;white-space:nowrap}
+.ttop .pbtn{background:var(--panel);color:var(--ink)}
 .pbtn:disabled{opacity:.35;cursor:default}
-.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.fbar[hidden]{display:none}
-.fbar select{flex:1 1 200px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif}
-.fbar .sub{min-height:40px;padding:2px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:700 13px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
-.list.favs li{display:flex;align-items:center;gap:8px}.list.favs li>a{flex:1}
-.list.favs .gb{flex:none;min-height:38px;padding:2px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--mut);font:700 13px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.fbar{display:flex;gap:6px;align-items:center;margin-top:12px}.fbar[hidden]{display:none}
+.fbar select{flex:1;height:40px;padding:0 10px;border:0;border-radius:12px;background:var(--panel);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif}
+.mn{position:relative;flex:none}.mn summary{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;list-style:none}.mn summary::-webkit-details-marker{display:none}
+.mn summary:hover{background:var(--panel)}
+.mn div{position:absolute;right:0;top:44px;z-index:9;width:190px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 14px 34px -14px rgba(0,0,0,.4)}
+.mn button{display:block;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:500 15px "Zen Kaku Gothic New",sans-serif;text-align:left;cursor:pointer}.mn button:hover{background:var(--panel)}
+.list.favs li{display:flex;align-items:center;gap:4px}.list.favs li>a{flex:1}
+.list.favs .gb{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mut);cursor:pointer}.list.favs .gb:hover{background:var(--panel)}
 .list .gs{grid-column:1/-1;font-size:13px;color:var(--mut)}
 .fv{color:#e5a900;margin-right:.3em}
 /* 広い画面：時間割の右に「講義をさがす」を並べる */
@@ -192,7 +196,7 @@ function today(){
     return `<li data-dept="${esc(k)}"><a href="${esc(it.url)}"><div class="per"><b>${i+1}</b><small>限</small></div><div><span class="kchip">${esc(it.deptName)}</span><h3>${st(it.url)}${esc(it.title)}</h3><p>${esc(it.summary)}</p></div><div class="go"><b>読む →</b><span>${esc(it.mins||5)}分${it.pdf?'・PDF':''}</span></div></a></li>`;
   }).join('');
   const tp=document.getElementById('ttP'),tl=PER.map(([k])=>by[k]).filter(Boolean).map(track),tk='day:'+latest;
-  tp.hidden=!KPlay.ok||!tl.length;tp.textContent=`${KPlay.resume(tk,tl)?'▶ 続きから聴く':`▶ ${tl.length}本を流し聴き`}`;
+  tp.hidden=!KPlay.ok||!tl.length;tp.textContent=`${KPlay.resume(tk,tl)?'▶ 続きから':'▶ まとめて聴く'}`;
   tp.onclick=()=>KPlay.open(document.getElementById('ttH').textContent,tl,{key:tk,from:KPlay.resume(tk,tl)});
   const c=C[0],tt=document.getElementById('tt');
   if(c&&(c.date===latest||!live)){const r=done[c.date];
@@ -212,9 +216,9 @@ function list(){
   fb.hidden=cur!=='fav';document.getElementById('list').classList.toggle('favs',cur==='fav');
   if(cur==='fav'){
     const pl=pool.filter(x=>x.kind==='l').map(track),pk='fav:'+grp+(terms.length?':'+terms.join(' '):''),rs=KPlay.ok&&KPlay.resume(pk,pl),live=new Set(fav.map(f=>f.p));
-    fb.innerHTML=`<select id="gsel" aria-label="グループ"><option value="">すべてのお気に入り（${fav.length}）</option>${G.map(x=>`<option value="${esc(x.id)}"${x.id===grp?' selected':''}>${esc(x.n)}（${Object.keys(x.m).filter(p=>live.has(p)).length}）</option>`).join('')}</select>${KPlay.ok?`<button type="button" class="pbtn" data-a="play"${pl.length?'':' disabled'}>${rs?'▶ 続きから聴く':'▶ 流し聴き'}</button>`:''}${rs?'<button type="button" class="sub" data-a="top">最初から</button>':''}<button type="button" class="sub" data-a="new">グループを作る</button>${g?'<button type="button" class="sub" data-a="ren">名前を変える</button><button type="button" class="sub" data-a="del">グループを消す</button>':''}`;
+    fb.innerHTML=`<select id="gsel" aria-label="グループ"><option value="">すべて（${fav.length}）</option>${G.map(x=>`<option value="${esc(x.id)}"${x.id===grp?' selected':''}>${esc(x.n)}（${Object.keys(x.m).filter(p=>live.has(p)).length}）</option>`).join('')}</select>${KPlay.ok?`<button type="button" class="pbtn" data-a="play"${pl.length?'':' disabled'}>${rs?'▶ 続きから':'▶ 聴く'}</button>`:''}<details class="mn"><summary aria-label="メニュー">⋯</summary><div>${rs?'<button type="button" data-a="top">最初から聴く</button>':''}<button type="button" data-a="new">新しいグループ</button>${g?'<button type="button" data-a="ren">名前を変える</button><button type="button" data-a="del">グループを消す</button>':''}</div></details>`;
     fb.onchange=e=>{if(e.target.id!=='gsel')return;grp=e.target.value;try{sessionStorage.setItem('kogi-grp',grp)}catch(err){}shown=30;list()};
-    fb.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
+    fb.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;const mn=fb.querySelector('.mn');if(mn)mn.open=false;
       if(a==='play'||a==='top')KPlay.open(g?g.n:'お気に入り',pl,{key:pk,from:a==='play'?rs:null});
       if(a==='new')KFav.name('グループを作る','',n=>{grp=KFav.make(n)||'';try{sessionStorage.setItem('kogi-grp',grp)}catch(err){}list()});
       if(a==='ren')KFav.name('名前を変える',g.n,n=>{KFav.rename(g.id,n);list()});
@@ -222,7 +226,7 @@ function list(){
   }
   const raw=q.trim().split(/\s+/).filter(Boolean);
   const fvs=new Set(fav.map(f=>f.p));
-  const row=x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${fvs.has(x.href)?'<span class="fv" role="img" aria-label="お気に入り">★</span>':''}${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}${cur==='fav'&&!g&&KFav.of(x.href).length?`<span class="gs">${KFav.of(x.href).map(y=>esc(y.n)).join('・')}</span>`:''}</a>${cur==='fav'?`<button type="button" class="gb" data-p="${esc(x.href)}" aria-label="${esc(x.title)}をグループに入れる">グループ</button>`:''}</li>`;
+  const row=x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${fvs.has(x.href)?'<span class="fv" role="img" aria-label="お気に入り">★</span>':''}${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}${cur==='fav'&&!g&&KFav.of(x.href).length?`<span class="gs">${KFav.of(x.href).map(y=>esc(y.n)).join('・')}</span>`:''}</a>${cur==='fav'?`<button type="button" class="gb" data-p="${esc(x.href)}" aria-label="${esc(x.title)}をグループに入れる" title="グループに入れる"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 11v5M9.5 13.5h5"/></svg></button>`:''}</li>`;
   const calEl=document.getElementById('cal');calEl.hidden=true;document.getElementById('list').classList.remove('byday');
   if(!terms.length&&cur==='all'){
     const by={};pool.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
@@ -253,6 +257,7 @@ let tm;qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{q=qi
 qx.onclick=()=>{qi.value='';q='';qx.hidden=true;list();qi.focus()};
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;shown=30;try{sessionStorage.setItem('kogi-tab',cur)}catch(err){}list()});
 document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.gb');if(!b)return;const f=KFav.favs().find(x=>x.p===b.dataset.p);if(f)KFav.sheet(f,list)});
+document.addEventListener('click',e=>{const m=document.querySelector('.mn[open]');if(m&&!m.contains(e.target))m.open=false});
 addEventListener('kplay-close',()=>{today();list()});
 document.getElementById('more').addEventListener('click',()=>{shown+=30;list()});
 document.getElementById('cal').addEventListener('click',e=>{const n=e.target.closest('.nav');if(n&&!n.disabled){calM=n.dataset.m;calSel=null;list();return}const c=e.target.closest('.cd.has');if(c){calSel=calSel===c.dataset.d?null:c.dataset.d;list()}});

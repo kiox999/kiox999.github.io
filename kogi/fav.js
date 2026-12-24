@@ -52,8 +52,8 @@
     if(!acts){var h=document.querySelector('.khead');if(!h)return;acts=el('div','kacts');h.appendChild(acts)}
     var h1=document.querySelector('.khead h1'),ch=document.querySelector('.khead .kchip'),m=p.match(/(\d{4}-\d{2}-\d{2})/);
     var it={p:p,t:h1?h1.textContent.trim():document.title,d:m?m[1]:'',dept:document.body.dataset.dept||'',n:ch?ch.textContent.trim():'',c:/^shorei\//.test(p)?1:0};
-    var b=el('button','kbtn ghost kfav'),g=el('button','kbtn ghost');b.type=g.type='button';
-    function draw(){var f=has(p),n=of(p);b.textContent=f?'★ お気に入り済み':'☆ お気に入りに追加';b.setAttribute('aria-pressed',f);g.hidden=!f;g.textContent=n.length?'グループ：'+n.map(function(x){return x.n}).join('・'):'グループに入れる'}
+    var b=el('button','kbtn ghost kfav'),g=el('button','kbtn ghost kgrp');b.type=g.type='button';
+    function draw(){var f=has(p),n=of(p);b.textContent=f?'★ お気に入り':'☆ お気に入り';b.setAttribute('aria-pressed',f);g.hidden=!f;g.textContent=n.length?n.map(function(x){return x.n}).join('・'):'＋ グループ'}
     b.onclick=function(){if(has(p)){if(of(p).length&&!confirm('グループからも外れます。お気に入りをやめますか？'))return;remove(p)}else add(it);draw()};
     g.onclick=function(){sheet(it,draw)};
     draw();acts.appendChild(b);acts.appendChild(g);
