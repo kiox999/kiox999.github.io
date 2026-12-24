@@ -68,8 +68,10 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .flt{display:flex;align-items:center;gap:6px}
 .flt select{flex:1;height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--panel);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif}
 .flt [hidden]{display:none}
-.fbtn{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:23px;line-height:1;cursor:pointer}.fbtn:hover{background:var(--panel)}
-.fbtn[aria-pressed=true]{background:#e5a900;color:#18181b}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:26px 0 12px;padding:4px;border-radius:14px;background:var(--panel)}
+.seg button{min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--mut);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:light-dark(#fff,#3a3a42);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.16)}
+#fbtn[aria-pressed=true]{background:#e5a900;color:#18181b}
 .cnt{font-size:14px;color:var(--mut);margin:14px 0 4px}
 .list{list-style:none;margin:0;padding:0}
 .list li{border-bottom:1px solid var(--line)}
@@ -147,11 +149,11 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 
   </div>
   <aside class="colB">
-  <h2 class="sec">講義をさがす</h2>
+  <div class="seg" role="group" aria-label="表示の切り替え"><button type="button" id="sbtn">講義をさがす</button><button type="button" id="fbtn">★ お気に入り</button></div>
   <div class="find">
     <label class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="text" placeholder="病名・薬・キーワード" autocomplete="off" enterkeyhint="search"><button id="qx" type="button" aria-label="消す" hidden>×</button></label>
-    <div class="flt"><select id="dsel" aria-label="科で絞る"></select><div class="fbar" id="fbar" hidden></div><button type="button" class="fbtn" id="fbtn" aria-label="お気に入り" title="お気に入り"></button></div>
+    <div class="flt"><select id="dsel" aria-label="科で絞る"></select><div class="fbar" id="fbar" hidden></div></div>
   </div>
   <div class="cal" id="cal" hidden></div>
   <p class="cnt" id="cnt"></p>
@@ -206,7 +208,7 @@ function all(){return [...L.map(it=>({...it,kind:'l',href:it.url})),...C.map(it=
 function list(){
   const ds=document.getElementById('dsel'),sb=document.getElementById('fbtn'),isF=cur==='fav';
   if(!ds.options.length)ds.innerHTML=TABS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
-  ds.hidden=isF;if(!isF)ds.value=cur;sb.textContent=isF?'★':'☆';sb.setAttribute('aria-pressed',isF);
+  ds.hidden=isF;if(!isF)ds.value=cur;sb.setAttribute('aria-pressed',isF);document.getElementById('sbtn').setAttribute('aria-pressed',!isF);
   const terms=norm(q).split(/\s+/).filter(Boolean);
   const fav=KFav.favs(),G=KFav.groups(),fb=document.getElementById('fbar');let g=G.find(x=>x.id===grp);if(!g)grp='';
   let pool=cur==='fav'?fav.filter(f=>!g||g.m[f.p]).map(f=>{const hit=all().find(x=>x.href===f.p);return hit||{kind:f.c?'c':'l',href:f.p,title:f.t,summary:'',date:f.d,dept:f.dept,deptName:f.n}}):all().filter(x=>cur==='all'||(cur==='case'?x.kind==='c':x.kind==='l'&&x.dept===cur));
@@ -256,7 +258,8 @@ let tm;qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{q=qi
 qx.onclick=()=>{qi.value='';q='';qx.hidden=true;list();qi.focus()};
 let back='all';const tab=k=>{cur=k;shown=30;try{sessionStorage.setItem('kogi-tab',cur)}catch(err){}list()};
 document.getElementById('dsel').addEventListener('change',e=>tab(e.target.value));
-document.getElementById('fbtn').addEventListener('click',()=>{if(cur==='fav')tab(back);else{back=cur;tab('fav')}});
+document.getElementById('fbtn').addEventListener('click',()=>{if(cur!=='fav'){back=cur;tab('fav')}});
+document.getElementById('sbtn').addEventListener('click',()=>{if(cur==='fav')tab(back)});
 document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.gb');if(!b)return;const f=KFav.favs().find(x=>x.p===b.dataset.p);if(f)KFav.sheet(f,list)});
 document.addEventListener('click',e=>{const m=document.querySelector('.mn[open]');if(m&&!m.contains(e.target))m.open=false});
 addEventListener('kplay-close',()=>{today();list()});
