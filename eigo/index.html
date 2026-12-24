@@ -264,7 +264,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.edroll{animation:none;padding:40px 0}.oped.ed{overflow-y:auto}}
 .rkcard{display:flex;align-items:center;gap:16px;padding:14px 16px;background:var(--paper);border:2px solid var(--ink);border-radius:14px}
 .rkcard .rkstamp{width:96px;height:96px;font-size:34px;border-width:5px;margin:0;flex:none}.rkcard .rkstamp.none{color:var(--mut);border-color:var(--line)}
-.rkhist{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:90px;width:100%}.rkhist i{position:relative;width:22px;background:var(--amber);border-radius:5px 5px 0 0}.rkhist i b{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font:800 10px Inter,sans-serif;color:var(--mut)}
+.rkhist{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:110px;padding-top:20px;margin-top:6px;width:100%}.rkhist i{position:relative;width:22px;background:var(--amber);border-radius:5px 5px 0 0}.rkhist i b{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font:800 10px Inter,sans-serif;color:var(--mut)}
 .dkplay{display:flex;align-items:center;gap:10px;margin:0 0 16px}
 .dkline{display:flex;flex-wrap:wrap;gap:8px 7px;align-items:baseline;font:700 19px/1.5 Inter,sans-serif}
 .dkline .miss{color:var(--seal);text-decoration:underline wavy}
@@ -2072,7 +2072,7 @@ function rankType(v, timeUp){
   var inp = $('rkin'); if(inp){ inp.disabled = true; inp.classList.add(ok ? 'right' : 'wrong'); try{ inp.blur(); }catch(e){} }
   $('rkans').innerHTML = ok ? '' : '<div class="rkfix"><b class="en">'+esc(q.k === 'fill' ? q.ans : q.it.en)+'</b><span>'+esc(q.it.ja)+'</span>'+(timeUp && !rkNorm(v) ? '<small>時間切れ</small>' : '')+'</div>';
   RK.by[q.lv][1]++;
-  if(ok){ SND.ok(); RK.ok++; RK.by[q.lv][0]++; if(sec < 10) RK.fast++; } else { SND.ng(); seen(q.it, false); }
+  if(ok){ SND.ok(); RK.ok++; RK.by[q.lv][0]++; } else { SND.ng(); seen(q.it, false); }   /* 書く問題は速さボーナスに入れない（語の長さで不公平になるため） */
   setTimeout(function(){ if(!RK) return; RK.i++; if(RK.i < RK.qs.length) rankDraw(); else rankEnd(); }, ok ? 600 : 1900);
 }
 function rankAnswer(k){
@@ -2084,9 +2084,10 @@ function rankAnswer(k){
   setTimeout(function(){ if(!RK) return; RK.i++; if(RK.i < RK.qs.length) rankDraw(); else rankEnd(); }, ok ? 450 : 1000);
 }
 function rankEnd(){
-  /* 点数：レベルごとの正解率 ×12.5 の合計（50点満点）＋ 速さボーナス（最大10点）。配分が変わっても同じ物差しで比べられる */
+  /* 点数：レベルごとの正解率 ×12.5 の合計（50点満点）＋ 速さボーナス（最大10点：選ぶ問題のうち4秒以内に正解した割合）。配分が変わっても同じ物差しで比べられる */
   var by = RK.by, n = RK.qs.length, base = 0, hard = RK.hard; [1,2,3,4].forEach(function(lv){ base += by[lv][1] ? by[lv][0] / by[lv][1] * 12.5 : (hard ? 12.5 : 0); });   /* 難しい編成で出ない初級・中級は満点あつかい */
-  var bonus = Math.round(RK.fast / n * 10), total = Math.round(base) + bonus, r = rankOf(total);
+  var nMC = RK.qs.filter(function(q){ return q.k !== 'fill' && q.k !== 'dict'; }).length || 1;
+  var bonus = Math.round(RK.fast / nMC * 10), total = Math.round(base) + bonus, r = rankOf(total);
   S.rank = S.rank || {hist:[]};
   if(!hard && r[1] === 'SS') r = rankOf(58);   /* ふつうの編成では S どまり */
   var prev = S.rank.best, first = S.rank.day !== dstr();
