@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-24",
+ "slides": [
+  {
+   "label": "症例",
+   "cls": "tight",
+   "html": "<p class=\"set\">12月の木曜（クリスマスイブ）、夜6時40分。二次救急病院の救急外来で、指導医のあなたと1年目の研修医が当直中。外科・産婦人科はオンコール（30分）。CT は24時間、MRI は夜間不可。</p><h3>患者・主訴</h3><p>20歳代の女性。「おなかが痛くて、下痢が止まらない」</p><h3>現病歴</h3><ul><li>昨日昼から食欲低下と胃のあたりの重さ。夕方に吐き気、1回嘔吐</li><li>今朝、診療所で「胃腸炎」→ 整腸剤と吐き気止め。昼前から下痢4回（少量、軟便〜水様、血便なし、「また行きたくなる」）</li><li>14時にロキソプロフェン1錠。夕方から「へその下から右がずっと痛い。歩くと響く」</li><li>尿が近く、少ししみる。3日前に焼き鳥（同席の友人は無症状）</li><li>最終月経25日前（周期28日）。交際相手あり、避妊はコンドーム</li></ul>"
+  },
+  {
+   "label": "症例",
+   "html": "<div class=\"two\"><div><h3>既往歴</h3><p>特記なし。手術歴なし</p><h3>内服薬</h3><p>整腸剤、メトクロプラミド（今朝処方）。14時にロキソプロフェン 60 mg</p><h3>アレルギー・生活</h3><p>アレルギーなし。喫煙なし、機会飲酒。会社員、一人暮らし。体重 54 kg</p></div><div><h3>バイタルサイン</h3><div class=\"vit\"><div><small>気道</small><b>開通・会話可</b></div><div><small>呼吸数</small><b>20/分</b></div><div><small>SpO2</small><b>98%（室内気）</b></div><div><small>血圧</small><b>112/68</b></div><div><small>脈拍</small><b>104/分・整</b></div><div><small>意識</small><b>GCS 15</b></div><div><small>瞳孔</small><b>3 mm 同大</b></div><div><small>体温</small><b>37.6℃<small>ロキソプロフェンから4時間40分</small></b></div></div></div></div>"
+  },
+  {
+   "label": "症例",
+   "cls": "big",
+   "html": "<h3>身体所見</h3><ul><li>全身：やや青白い。前かがみでゆっくり歩いて入室、右の股を少し曲げて横になる</li><li>頭頸部：貧血なし、口腔内やや乾燥</li><li>胸部：呼吸音清、心音整</li><li>腹部：平坦、腸音やや弱い。臍下〜右下腹部に圧痛（最強点は McBurney 点よりやや内側・下）。手を離すと軽く響く。筋性防御ははっきりしない</li><li>背部：肋骨脊柱角の叩打痛なし</li></ul><p class=\"note\">検査結果はまだ出ていない。</p>"
+  },
+  {
+   "label": "設問 1",
+   "cls": "qslide",
+   "html": "<p class=\"say\">研修医「下痢が続くので胃腸炎の悪化だと思います。焼き鳥を食べているのでカンピロバクターかも。尿の症状もあるので膀胱炎の合併も考えます」</p><div class=\"q\"><span class=\"qn\">設問 1 / 5</span><p class=\"qt\">見逃すと危険なものから鑑別を挙げてください。追加で聞くこと・診ることは何ですか。</p></div>"
+  },
+  {
+   "label": "設問 1　考え方",
+   "cls": "tight",
+   "html": "<div class=\"two\"><div><h3>病歴の順番を見直す</h3><ul><li>食欲低下・心窩部の重さが先 → 嘔吐 → 下痢</li><li>痛みが右下に集まり、歩行・振動で響く＝腹膜の炎症</li><li><b>骨盤内の虫垂</b>は直腸・膀胱に接し、少量頻回の下痢・しぶり腹・頻尿を起こす</li></ul><h3>鑑別（危険な順）</h3><ul><li>異所性妊娠（申告だけで否定しない）</li><li>急性虫垂炎</li><li>付属器捻転、骨盤内炎症性疾患、黄体出血</li><li>腎盂腎炎・尿管結石、感染性腸炎、右側結腸憩室炎</li></ul></div><div><h3>追加で聞く</h3><ul><li>痛みの始まった場所と移り方</li><li>痛みと嘔吐・下痢のどちらが先か</li><li>下痢の量・性状、しぶり腹</li><li>妊娠の可能性、鎮痛薬を飲んだ時刻</li></ul><h3>追加で診る</h3><ul><li>かかと落とし、咳での痛み</li><li>腸腰筋徴候（盲腸の後ろ）・閉鎖筋徴候（骨盤内）</li><li>Rovsing 徴候、直腸診、産婦人科的評価</li></ul></div></div>"
+  },
+  {
+   "label": "設問 2",
+   "cls": "qslide",
+   "html": "<div class=\"info\"><ul><li>痛みは「みぞおちから今日の午後に右下へ」。嘔吐は痛みの半日後。下痢は少量で「出きらない」</li><li>かかと落としで響く。<b>閉鎖筋徴候 右で陽性</b>、腸腰筋徴候 陰性</li><li>尿：白血球 2+、潜血 1+、亜硝酸塩 陰性。沈渣 白血球 10〜19/HPF</li><li>研修医「膀胱炎です。レボフロキサシンで帰宅。痛み止めは所見が隠れるので使いません」</li></ul></div><div class=\"q\"><span class=\"qn\">設問 2 / 5</span><p class=\"qt\">正しいものを2つ選んでください。</p><ol class=\"ch\"><li class=\"\"><span>A</span>尿で妊娠反応（hCG）を確かめる</li><li class=\"\"><span>B</span>膀胱炎として抗菌薬を処方し、翌日の診療所受診を指示して帰宅</li><li class=\"\"><span>C</span>血算（分画）・CRP・生化学を採血し、静脈路を確保して、アセトアミノフェン静注で痛みをとる</li><li class=\"\"><span>D</span>腹部の所見がわからなくなるので、診断がつくまで鎮痛薬は使わない</li><li class=\"\"><span>E</span>便培養を出し、結果が出るまで整腸剤で様子をみてもらう</li></ol></div>"
+  },
+  {
+   "label": "設問 2　正解は A・C",
+   "cls": "ans",
+   "html": "<ol class=\"ch\"><li class=\"ok\"><span>A</span>尿で妊娠反応（hCG）を確かめる</li><li class=\"\"><span>B</span>膀胱炎として抗菌薬を処方し、翌日の診療所受診を指示して帰宅</li><li class=\"ok\"><span>C</span>血算（分画）・CRP・生化学を採血し、静脈路を確保して、アセトアミノフェン静注で痛みをとる</li><li class=\"\"><span>D</span>腹部の所見がわからなくなるので、診断がつくまで鎮痛薬は使わない</li><li class=\"\"><span>E</span>便培養を出し、結果が出るまで整腸剤で様子をみてもらう</li></ol><ul><li><b>A</b>：妊娠可能年齢の下腹部痛では、画像や薬の前に必ず妊娠反応</li><li><b>B</b>：虫垂炎でも尿に白血球・赤血球は出る。亜硝酸塩陰性、痛みの移動と閉鎖筋徴候は膀胱炎で説明できない</li><li><b>C・D</b>：早期の鎮痛で判断は遅れない（Cochrane）。急性腹症診療GL 2025：診断前から鎮痛、アセトアミノフェン 1,000 mg 静注が基本</li><li>添付文書：成人 1回 300〜1,000 mg を15分、4〜6時間以上あけ 1日 4,000 mg まで（50 kg 未満は 1回 15 mg/kg・1日 60 mg/kg まで）</li></ul>"
+  },
+  {
+   "label": "設問 3",
+   "cls": "qslide",
+   "html": "<div class=\"info\"><ul><li>尿 hCG <b>陰性</b>。白血球 13,600/μL（好中球 85%）、CRP 2.8 mg/dL。腎機能など正常</li><li>アセトアミノフェン後、痛み 7 → 4。脈拍 92/分</li><li>研修医のエコー：腸管ガスが多く<b>虫垂は同定できない</b>。ダグラス窩に少量の液体。水腎症なし</li><li>研修医「虫垂が見えないので否定的でしょうか」</li></ul></div><div class=\"q\"><span class=\"qn\">設問 3 / 5</span><p class=\"qt\">このあとの方針として、いちばん適切なものはどれですか。</p><ol class=\"ch\"><li class=\"\"><span>A</span>超音波で虫垂が見えなかったので虫垂炎は否定的と考え、帰宅とする</li><li class=\"\"><span>B</span>腹部〜骨盤の造影 CT を撮る</li><li class=\"\"><span>C</span>腹部単純 X 線を撮り、ニボーや遊離ガスがなければ帰宅とする</li><li class=\"\"><span>D</span>痛みが軽くなったので、翌朝の外科外来で超音波を予約して帰宅</li><li class=\"\"><span>E</span>虫垂が見えるまで超音波をくり返し、見えなければ CT は撮らない</li></ol></div>"
+  },
+  {
+   "label": "設問 3　正解は B",
+   "cls": "ans",
+   "html": "<ol class=\"ch\"><li class=\"\"><span>A</span>超音波で虫垂が見えなかったので虫垂炎は否定的と考え、帰宅とする</li><li class=\"ok\"><span>B</span>腹部〜骨盤の造影 CT を撮る</li><li class=\"\"><span>C</span>腹部単純 X 線を撮り、ニボーや遊離ガスがなければ帰宅とする</li><li class=\"\"><span>D</span>痛みが軽くなったので、翌朝の外科外来で超音波を予約して帰宅</li><li class=\"\"><span>E</span>虫垂が見えるまで超音波をくり返し、見えなければ CT は撮らない</li></ol><ul><li>エコーで「見えない」は否定ではない。成人の感度 82%・特異度 86% ほどで、<b>骨盤内・盲腸の後ろの虫垂は見えにくい</b></li><li>AIR スコア 7点（中間リスク）→ WSES：中間リスクは画像をきちんと、エコー陰性の若い人には造影 CT（低線量）</li><li>CT の感度 95%・特異度 94%（Cochrane）。婦人科疾患・憩室炎も同時に評価</li><li><b>A・D</b>：痛みが軽いのは鎮痛薬のため。<b>C</b>：単純 X 線は役に立たない</li></ul>"
+  },
+  {
+   "label": "設問 3　AIR スコアをつける",
+   "html": "<div class=\"two\"><div><table><thead><tr><th>項目</th><th>この人</th><th>点</th></tr></thead><tbody><tr><th>嘔吐</th><td>あり</td><td>1</td></tr><tr><th>右下腹部痛</th><td>あり</td><td>1</td></tr><tr><th>反跳痛・筋性防御</th><td>軽度（中等度2・高度3）</td><td>1</td></tr><tr><th>体温 38.5℃ 超</th><td>37.6℃</td><td>0</td></tr><tr><th>白血球数</th><td>1.36万（1.5万以上は2）</td><td>1</td></tr><tr><th>好中球</th><td>85%（70〜84%は1）</td><td>2</td></tr><tr><th>CRP</th><td>28 mg/L（50以上は2）</td><td>1</td></tr></tbody></table></div><div><div class=\"stat\"><b>7点</b><span>中間リスク</span></div><ul><li>0〜4 低リスク</li><li>5〜8 中間リスク → 画像検査</li><li>9〜12 高リスク → 外科へ</li></ul><p class=\"note\">解熱鎮痛薬を飲んでいると、体温は当てにならない。</p></div></div>"
+  },
+  {
+   "label": "設問 4",
+   "cls": "qslide",
+   "html": "<div class=\"info\"><ul><li><b>造影 CT</b>：虫垂は内側下方へ伸び、<b>先端は骨盤内</b>（膀胱の右後ろ）。径 11 mm、壁の造影増強、周囲脂肪の濃度上昇</li><li>根元近くに径 7 mm の<b>糞石</b>。膿瘍・遊離ガス・壁の欠損なし。卵巣に異常なし</li><li>本人「明後日から実家に帰る予定なんです」</li></ul></div><div class=\"q\"><span class=\"qn\">設問 4 / 5</span><p class=\"qt\">このあとの方針として、いちばん適切なものはどれですか。</p><ol class=\"ch\"><li class=\"\"><span>A</span>抗菌薬の内服を処方して帰宅とし、明日の外科外来を予約する</li><li class=\"\"><span>B</span>絶食・輸液・抗菌薬の静注を始め、今夜のうちに外科オンコールに連絡して手術の時機を相談する</li><li class=\"\"><span>C</span>消化器内科に入院を依頼し、抗菌薬だけで治療する</li><li class=\"\"><span>D</span>腸炎の可能性もあるので、便培養の結果が出るまで救急外来で経過をみる</li><li class=\"\"><span>E</span>外科には翌朝のカンファレンスで相談し、それまで救急外来で経過をみる</li></ol></div>"
+  },
+  {
+   "label": "設問 4　正解は B",
+   "cls": "ans",
+   "html": "<ol class=\"ch\"><li class=\"\"><span>A</span>抗菌薬の内服を処方して帰宅とし、明日の外科外来を予約する</li><li class=\"ok\"><span>B</span>絶食・輸液・抗菌薬の静注を始め、今夜のうちに外科オンコールに連絡して手術の時機を相談する</li><li class=\"\"><span>C</span>消化器内科に入院を依頼し、抗菌薬だけで治療する</li><li class=\"\"><span>D</span>腸炎の可能性もあるので、便培養の結果が出るまで救急外来で経過をみる</li><li class=\"\"><span>E</span>外科には翌朝のカンファレンスで相談し、それまで救急外来で経過をみる</li></ol><ul><li><b>外科に今夜連絡</b>。WSES：入院後24時間以内の待機は安全、24時間を超えて遅らせない。時機は外科が決める</li><li>絶食・輸液。抗菌薬は腸内細菌＋嫌気性菌をカバー。例：セフメタゾール（成人 1日 1〜2 g を2回、重症は1日 4 g まで2〜4回）</li><li>手術前は皮膚切開の0〜60分前に1回（WSES）。糞石は外科と本人に必ず伝える</li></ul>"
+  },
+  {
+   "label": "設問 5",
+   "cls": "qslide",
+   "html": "<p class=\"say\">本人「友だちが、虫垂炎は薬で散らせるって。年末に実家に帰るので、手術しないで薬で治せませんか」</p><div class=\"q\"><span class=\"qn\">設問 5 / 5</span><p class=\"qt\">あなたなら、本人にどう説明しますか。この人に当てはまる点を含めて答えてください。</p></div>"
+  },
+  {
+   "label": "設問 5　考え方",
+   "html": "<div class=\"two\"><div><h3>数字で伝える</h3><ul><li>抗菌薬だけの治療は実際に選択肢の一つ</li><li>CODA：抗菌薬群の 29% が90日以内に切除、<b>糞石ありは 41%</b>。糞石ありで合併症が多い（100人あたり 20.2 対 3.6）</li><li>APPAC（糞石は除外）：5年で 39% が再発</li><li>WSES：抗菌薬だけの治療を話し合うのは「糞石のない」穿孔のない虫垂炎</li></ul></div><div><h3>話し方</h3><p class=\"say\" style=\"margin-top:6px\">「薬だけで治す方法もあります。ただ、根元に糞石があるタイプは、4割ほどが途中で手術になり、合併症も多いことがわかっています。帰省先で悪化することも考えると、手術をおすすめしたいと思います。決めるのは〇〇さんです」</p><ul><li>帰省の予定も大事な判断材料として扱う</li><li>最終的な説明と同意は外科医と本人で</li></ul></div></div>"
+  },
+  {
+   "label": "解説　1. 右下腹部痛・下腹部痛の鑑別",
+   "cls": "tight",
+   "html": "<table><thead><tr><th>疾患</th><th>手がかり</th><th>まずすること</th></tr></thead><tbody><tr><th>異所性妊娠</th><td>妊娠可能年齢。月経の遅れがなくてもありうる</td><td>妊娠反応、エコーで液体</td></tr><tr><th>急性虫垂炎</th><td>痛みの移動、食欲低下、痛みのあとの嘔吐、響く痛み</td><td>採血とスコア、エコー、造影 CT</td></tr><tr><th>付属器捻転</th><td>突然の強い痛みと嘔吐、波のある経過</td><td>ドプラ、産婦人科へ早く</td></tr><tr><th>骨盤内炎症性疾患</th><td>性交渉、両側の痛み、発熱、帯下</td><td>内診、性感染症の検査</td></tr><tr><th>尿管結石・腎盂腎炎</th><td>側腹部・背部痛、叩打痛、水腎症</td><td>尿検査、エコー、CT</td></tr><tr><th>感染性腸炎</th><td>嘔吐・大量の水様便が先か同時、周囲の発症</td><td>ほかを否定してから</td></tr></tbody></table>"
+  },
+  {
+   "label": "解説　2. 虫垂の先端の位置で症状が変わる",
+   "html": "<div class=\"two\"><div class=\"fig\"><svg viewBox=\"0 0 420 400\" role=\"img\" aria-label=\"盲腸と虫垂の位置の模式図。虫垂の先端が盲腸の後ろ、骨盤内、前方のどこにあるかで、症状と診察所見が変わる\"><g font-family=\"sans-serif\"><text x=\"210\" y=\"24\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">虫垂の先端がどこにあるか（模式図）</text>\n<path d=\"M150 40 L150 150 Q150 190 200 190 L230 190 Q270 190 270 150 L270 40\" fill=\"var(--panel, #f4f4f6)\" stroke=\"var(--mut, #55555e)\" stroke-width=\"2\"/>\n<text x=\"210\" y=\"78\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--ink, #1b1b1f)\">上行結腸</text><text x=\"210\" y=\"160\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">盲腸</text>\n<path d=\"M20 128 L150 128 M20 158 L150 158\" stroke=\"var(--mut, #55555e)\" stroke-width=\"2\" fill=\"none\"/><text x=\"30\" y=\"148\" font-size=\"14\" fill=\"var(--ink, #1b1b1f)\">回腸末端</text>\n<path d=\"M232 190 Q300 200 312 140 Q320 90 300 60\" stroke=\"#1f9a55\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"2 12\"/><text x=\"320\" y=\"70\" font-size=\"14\" font-weight=\"700\" fill=\"#1f9a55\">①盲腸の後ろ</text>\n<path d=\"M212 192 Q214 232 236 260\" stroke=\"var(--mut, #55555e)\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"244\" y=\"268\" font-size=\"14\" font-weight=\"700\" fill=\"var(--mut, #55555e)\">②前方（典型）</text>\n<path d=\"M196 192 Q170 236 120 262\" stroke=\"#e0401c\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"20\" y=\"256\" font-size=\"14\" font-weight=\"700\" fill=\"#e0401c\">③骨盤内へ下垂</text>\n<line x1=\"10\" y1=\"290\" x2=\"410\" y2=\"290\" stroke=\"var(--line, #c9c9d1)\" stroke-width=\"1.5\"/>\n<text x=\"10\" y=\"316\" font-size=\"14\" fill=\"var(--ink, #1b1b1f)\"><tspan font-weight=\"700\" fill=\"#1f9a55\">①</tspan> 側腹部・背部の痛み、腸腰筋徴候、尿の異常</text>\n<text x=\"10\" y=\"344\" font-size=\"14\" fill=\"var(--ink, #1b1b1f)\"><tspan font-weight=\"700\">②</tspan> McBurney 点の圧痛、腹膜刺激徴候がそろいやすい</text>\n<text x=\"10\" y=\"372\" font-size=\"14\" fill=\"var(--ink, #1b1b1f)\"><tspan font-weight=\"700\" fill=\"#e0401c\">③</tspan> 下痢・しぶり腹、頻尿、閉鎖筋徴候、下腹部正中寄り</text>\n</g></svg></div><div><ul><li>Rational Clinical Examination：痛みの移動・発熱・腸腰筋徴候は可能性を上げ、<b>痛みより先の嘔吐</b>は下げる</li><li><b>骨盤内</b>：直腸・膀胱に接し、下痢・しぶり腹・頻尿。圧痛は正中寄りで、筋性防御は出にくい</li><li><b>盲腸の後ろ</b>：腹部所見が乏しく、側腹部痛・尿の異常</li><li>「下痢＝胃腸炎」「尿の白血球＝膀胱炎」は見逃しの典型</li></ul></div></div>"
+  },
+  {
+   "label": "解説　3. 見逃されやすい人",
+   "cls": "big",
+   "html": "<div class=\"two\"><div><div class=\"stat\"><b>6.0%</b><span>成人の虫垂炎のうち</span></div><p class=\"cap\">診断前の30日以内に救急外来を受診し、診断がつかずに帰宅していた割合（米国の保険請求データ、Mahajan ら）</p></div><div><ul><li>女性、併存症の多い人、腹痛＋便秘で多い</li><li>初診で CT を撮った人では少ない</li><li>鎮痛薬・解熱薬で痛みと熱は隠れる</li><li>帰すときは「何が否定できていないか」と、すぐ受診すべき変化を具体的に</li></ul></div></div>"
+  },
+  {
+   "label": "解説　4. スコアと画像検査",
+   "html": "<div class=\"two\"><div><table><thead><tr><th>分類</th><th>次の一手</th></tr></thead><tbody><tr><th>まず全員</th><td>妊娠反応、採血、AIR スコアなど</td></tr><tr><th>低リスク</th><td>画像なしで再評価の約束をして帰宅を考える</td></tr><tr><th>中間リスク</th><td>エコー → 診断がつかなければ造影 CT</td></tr><tr><th>高リスク</th><td>外科へ。40歳未満で AIR 9〜12 点なら CT を省く選択肢も（WSES）</td></tr></tbody></table></div><div><ul><li>WSES：成人は AIR・AAS を推奨。Alvarado は 5 点未満で除外に有用だが、確定には特異度不足</li><li>CT 感度 95%・特異度 94%、静脈造影ありで感度 96%</li><li>エコー 感度 82%・特異度 86% ほど</li><li>急性腹症診療GL 2025：最初の画像はエコーが第一（妊婦・小児はとくに）</li></ul></div></div>"
+  },
+  {
+   "label": "解説　5. 手術か、抗菌薬か",
+   "html": "<table><thead><tr><th>試験</th><th>対象</th><th>おもな結果</th></tr></thead><tbody><tr><th>APPAC</th><td>18〜60歳、CT で確かめた穿孔のない虫垂炎、糞石は除外</td><td>抗菌薬群の再発は5年で 39.1%。5年の合併症は抗菌薬群が少ない（6.5% 対 24.4%）</td></tr><tr><th>CODA</th><td>成人 1,552人、糞石ありも含む</td><td>30日の健康状態は同等。29% が90日以内に切除（糞石あり 41%・なし 25%）</td></tr></tbody></table><ul><li>標準は腹腔鏡下虫垂切除。入院後24時間以内に（WSES）</li><li>抗菌薬だけの治療は「糞石のない、穿孔のない虫垂炎」で話し合う。静注で始めて内服へ。妊婦ではまだ勧められない</li></ul>"
+  },
+  {
+   "label": "症例の経過",
+   "cls": "big",
+   "html": "<div class=\"dx\"><small>診断</small><b>骨盤内に位置する急性虫垂炎</b><span>蜂窩織炎性、糞石あり。下痢と尿の白血球は、炎症が直腸と膀胱に及んだため</span></div><ul><li>外科医の説明を聞き、本人は手術を選択。セフメタゾール静注のあと 23時10分から腹腔鏡下虫垂切除</li><li>虫垂の先端は骨盤内で直腸・膀胱に接していた。穿孔・膿瘍なし。便培養・尿培養は陰性</li><li>第2病日に退院し、1日遅れで帰省</li><li>研修医「痛みが動いて響くようになった経過を、もっと重く見るべきでした」</li></ul>"
+  }
+ ]
+}
