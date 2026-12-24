@@ -7,8 +7,6 @@
   var lines=[];try{lines=JSON.parse(data.textContent)}catch(e){}
   if(!lines.length){btn.hidden=true;return}
   lines=lines.map(function(x){return typeof x==='string'?{t:x}:x});
-  var ck=document.querySelector('.kchk');
-  if(ck&&!ck.classList.contains('ok'))lines.unshift({t:ck.classList.contains('part')?'この講義には、確認中の箇所があります。':'この講義は、まだチェック前です。'});
   var synth=window.speechSynthesis;
   if(!synth||!window.SpeechSynthesisUtterance){btn.hidden=true;return}
 
