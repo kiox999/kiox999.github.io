@@ -7,6 +7,7 @@
   var lines=[];try{lines=JSON.parse(data.textContent)}catch(e){}
   if(!lines.length){btn.hidden=true;return}
   lines=lines.map(function(x){return typeof x==='string'?{t:x}:x});
+  if(document.querySelector('.kchk'))lines.unshift({t:'この講義は、まだチェック前です。'});
   var synth=window.speechSynthesis;
   if(!synth||!window.SpeechSynthesisUtterance){btn.hidden=true;return}
 

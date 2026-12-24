@@ -30,6 +30,8 @@ a{color:var(--acc)}
 .kmeta{margin:10px 0 0;color:var(--mut);font-size:15px}
 .kacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .kbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:4px 18px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#fff;font:700 16px "Zen Kaku Gothic New",sans-serif;text-decoration:none;cursor:pointer}
+.kchk{display:inline-block;margin:10px 0 0;padding:1px 14px;border-radius:999px;font-size:14px;font-weight:700;background:light-dark(#fff1ef,#2e1714);border:1.5px solid #e4572e;color:light-dark(#b03512,#ff9b7d)}
+.k-hold{display:inline-block;margin:0 4px;padding:0 10px;border-radius:999px;font-size:.82em;font-weight:700;background:light-dark(#fff1ef,#2e1714);border:1.5px solid #e4572e;color:light-dark(#b03512,#ff9b7d)}
 .kbtn.ghost{background:transparent;color:var(--acc)}
 
 /* 本文の部品 */
