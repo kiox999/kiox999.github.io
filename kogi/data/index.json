@@ -2,6 +2,16 @@
  "items": [
   {
    "date": "2026-12-25",
+   "dept": "kyukyu",
+   "deptName": "救急",
+   "title": "頻拍の初期対応：「不安定か」「QRS幅」「規則性」の3つで分ける",
+   "summary": "不安定なら同期ショック、narrowは修正Valsalva→ATP、心房細動は心機能と血栓のリスクで薬と除細動を選び、wide QRSは迷ったら心室頻拍。",
+   "mins": 9,
+   "url": "l/2026-12-25-kyukyu.html",
+   "pdf": "pdf/2026-12-25-kyukyu.pdf"
+  },
+  {
+   "date": "2026-12-25",
    "dept": "other",
    "deptName": "眼科",
    "title": "飛蚊症と網膜剥離：急な「黒い点と光」を、紹介の急ぎ方に結びつける",
