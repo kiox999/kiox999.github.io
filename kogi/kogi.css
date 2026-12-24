@@ -115,13 +115,44 @@ details.k-script summary{cursor:pointer;font-weight:700}
  .ktoc a.on{background:var(--tint);color:var(--acc);font-weight:700}
  body.k-toc .kbody section{scroll-margin-top:70px}
 }
+/* お気に入りのグループ（小さな窓） */
+.kdlg{width:min(440px,calc(100vw - 32px));max-height:80vh;overflow:auto;padding:20px;border:0;border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
+.kdlg::backdrop{background:rgba(0,0,0,.45)}
+.kdlg h2{font-size:19px;margin:0 0 4px}
+.kdlg .kd-t{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.kd-l label{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.kd-l input{flex:none;width:22px;height:22px;accent-color:#c98a00}
+.kd-n{display:flex;gap:8px;margin:14px 0}
+.kd-n input{flex:1;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 16px "Zen Kaku Gothic New",sans-serif}
+.kdlg button{min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer;white-space:nowrap}
+.kdlg .kd-ok{width:100%;background:var(--panel);color:var(--ink)}
+.kacts [hidden]{display:none}
+
+/* 流し聴き */
+.kpl{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;width:min(560px,calc(100vw - 20px));padding:12px 16px 14px;border-radius:22px;background:#18181b;color:#fff;box-shadow:0 18px 44px -14px rgba(0,0,0,.7)}
+.kpl-on{padding-bottom:300px}
+.kpl button,.kpl select{min-height:42px;border:0;border-radius:999px;background:#2c2c31;color:#fff;font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;padding:0 14px}
+.kpl .h{display:flex;align-items:center;gap:8px}.kpl .h b{flex:1;font-size:14px;color:#c2c2ca;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpl .x{background:transparent}
+.kpl ol{list-style:none;margin:8px 0;padding:0;max-height:34vh;overflow-y:auto;position:relative}
+.kpl li button{display:block;width:100%;min-height:44px;padding:8px 12px;border-radius:12px;background:transparent;text-align:left;font-weight:500;line-height:1.5}
+.kpl li.on button{background:#2c2c31;font-weight:700}
+.kpl .tt{display:flex;align-items:center;gap:10px;margin-top:6px;border:0;padding:0}
+.kpl .tt .kchip{flex:none;font-size:12px;padding:1px 10px}.kpl .tt a{color:#fff;font-weight:700;font-size:16px;line-height:1.4;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kpl .now{margin:8px 0;font-size:14px;line-height:1.6;height:3.2em;overflow:hidden;color:#d8d8de}
+.kpl .pg{height:4px;border-radius:9px;background:#3a3a41;overflow:hidden}.kpl .pg i{display:block;height:100%;width:0;background:var(--acc)}
+.kpl .c{display:flex;justify-content:center;gap:10px;margin:12px 0 8px}.kpl .c button{display:grid;place-items:center;width:50px;min-height:50px;padding:0;font-size:18px}.kpl .c .main{width:64px;background:var(--acc)}
+.kpl .o{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kpl .o label{flex:1 1 170px;display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.kpl .o input{flex:1;min-width:60px;accent-color:var(--acc);height:36px}.kpl .o output{min-width:2.8em;font-variant-numeric:tabular-nums}
+.kpl .rp[aria-pressed=true]{background:#fff;color:#18181b}.kpl select{max-width:130px}.kpl [hidden]{display:none}
+
 @media print{
   .ktoc{display:none!important}body.k-toc main.wrap{display:block!important}
   @page{size:A4;margin:14mm 13mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   :root{color-scheme:light}
   body{font-size:11.5pt;line-height:1.7;background:#fff;color:#18181b}
-  .kbar,.kacts,.kplay,details.k-script,.noprint{display:none!important}
+  .kbar,.kacts,.kplay,.kpl,details.k-script,.noprint{display:none!important}
   .khead{padding-top:0}
   .kbody>section{break-inside:auto}
   .k-point,.k-warn,.k-flow>li,figure.k-fig,.k-take,table.k-tbl tr{break-inside:avoid}

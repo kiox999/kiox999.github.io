@@ -190,7 +190,7 @@
     { id: 'kusuri', re: /^kusuri-v1$/, local: ['wt', 'age', 'renal', 'ix'], sets: ['fav', 'recent', 'adopt'], cap: { recent: 30 } },
     { id: 'news', re: /^koubou-news-v1$/, local: ['tab', 'banner'], sets: ['saved'] },
     { id: 'fnah', re: /^tc_v3$/ },
-    { id: 'kogi', re: /^(kogi-fav|shorei-done|shorei:.+)$/, nodel: /^shorei/ },
+    { id: 'kogi', re: /^(kogi-fav|kogi-fav-groups|shorei-done|shorei:.+)$/, nodel: /^shorei/ },
     { id: 'kanatsunagi', re: /^kt_(bank|cpu|daily|hist|quest|seen|settings|nick)$/, nodel: /./, allSets: /^kt_hist$/ },
     { id: 'iryou-kiki-dojo-', re: /^(kikidojo:(?!instCode$|sound$|vol$|dev$|__)|vdojo-(?!snd$|hh$|ch$)|rmdScen$|rmdStats$)/, nodel: /./ }
   ];

@@ -111,6 +111,12 @@ pg.pdf(path=f'kogi/pdf/{name}.pdf', width='1280px', height='720px', print_backgr
 
 ## 6. 公開する
 
+push の前に、次を必ず実行する。1行でも出たら直してから push する（HTML だけでなく PDF も作り直す）。
+
+```bash
+grep -nE '自作|自分[がで](作成|描)|筆者作成|確認中|チェック前' kogi/l/YYYY-MM-DD-*.html kogi/s/YYYY-MM-DD-*.html | grep -v 'class="kchk'
+```
+
 - JSON が正しく読めること、講義ページの `k-say` が JSON として読めることを確かめる。`kogi/s/` のスライドも一緒にコミットする。
 - ほかの科の定期タスクも同じリポジトリに書き込むので、push の前に `git fetch` して rebase する。push が拒否されたら、fetch・rebase して最大3回までやり直す。`index.json` が衝突したら、両方の items を残して日付の新しい順に並べ直す。
 - コミットメッセージ例「きょうの講義 YYYY-MM-DD 内科」。

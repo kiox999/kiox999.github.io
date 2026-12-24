@@ -106,6 +106,15 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 .none{padding:22px 4px;color:var(--mut)}
 .more{margin:14px 0 0;min-height:44px;padding:4px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
 .how{margin:40px 0 60px;padding:14px 18px;border-radius:14px;background:var(--panel);font-size:13px;color:var(--mut)}
+.ttop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 8px}.ttop h2.sec{margin:0}
+.pbtn{min-height:40px;padding:2px 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;white-space:nowrap}
+.pbtn:disabled{opacity:.35;cursor:default}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.fbar[hidden]{display:none}
+.fbar select{flex:1 1 200px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif}
+.fbar .sub{min-height:40px;padding:2px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:700 13px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.list.favs li{display:flex;align-items:center;gap:8px}.list.favs li>a{flex:1}
+.list.favs .gb{flex:none;min-height:38px;padding:2px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--mut);font:700 13px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.list .gs{grid-column:1/-1;font-size:13px;color:var(--mut)}
 .fv{color:#e5a900;margin-right:.3em}
 /* 広い画面：時間割の右に「講義をさがす」を並べる */
 @media(min-width:1180px){
@@ -130,7 +139,7 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
 
   <div class="cols">
   <div class="colA">
-  <h2 class="sec" id="ttH">今日の時間割</h2>
+  <div class="ttop"><h2 class="sec" id="ttH">今日の時間割</h2><button type="button" class="pbtn" id="ttP" hidden></button></div>
   <ul class="tt" id="tt"><li class="none">読み込み中…</li></ul>
 
   </div>
@@ -142,6 +151,7 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
     <div class="tabs" id="tabs" role="group" aria-label="科で絞る"></div>
   </div>
   <div class="cal" id="cal" hidden></div>
+  <div class="fbar" id="fbar" hidden></div>
   <p class="cnt" id="cnt"></p>
   <ul class="list" id="list"></ul>
   <button class="more" id="more" type="button" hidden>もっと見る</button>
@@ -151,6 +161,8 @@ h2.sec{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--mut);letter-sp
   <p class="how">講義と症例は AI（Claude、ChatGPT）が作成し、自動で公開しています。カシオレ工房の医師が毎回の内容を確かめているわけではありません。診療に使うときは、必ず最新のガイドラインや添付文書で確かめてください。</p>
 </main>
 <script src="/common/koubou.js"></script>
+<script src="fav.js"></script>
+<script src="play.js"></script>
 <script>
 {
 const PER=[['naika','内科'],['geka','外科'],['other','ほかの科'],['kyukyu','救急'],['shoni','小児科']];
@@ -160,6 +172,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const W='日月火水木金土';
 const jst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 const md=d=>{const [y,m,dd]=d.split('-').map(Number);return {m,d:dd,w:W[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]}};
+let grp='';try{grp=sessionStorage.getItem('kogi-grp')||''}catch(e){}
 let L=[],C=[],cur='all',q='',shown=30,done={},calM=null,calSel=null;
 try{cur=sessionStorage.getItem('kogi-tab')||'all'}catch(e){}
 try{done=JSON.parse(localStorage.getItem('shorei-done')||'{}')}catch(e){}
@@ -178,23 +191,38 @@ function today(){
     if(!it)return live?`<li data-dept="${k}"><div class="wait"><div class="per"><b>${i+1}</b><small>限</small></div><div><span class="kchip">${n}</span><h3>準備中</h3></div></div></li>`:'';
     return `<li data-dept="${esc(k)}"><a href="${esc(it.url)}"><div class="per"><b>${i+1}</b><small>限</small></div><div><span class="kchip">${esc(it.deptName)}</span><h3>${st(it.url)}${esc(it.title)}</h3><p>${esc(it.summary)}</p></div><div class="go"><b>読む →</b><span>${esc(it.mins||5)}分${it.pdf?'・PDF':''}</span></div></a></li>`;
   }).join('');
+  const tp=document.getElementById('ttP'),tl=PER.map(([k])=>by[k]).filter(Boolean).map(track),tk='day:'+latest;
+  tp.hidden=!KPlay.ok||!tl.length;tp.textContent=`${KPlay.resume(tk,tl)?'▶ 続きから聴く':`▶ ${tl.length}本を流し聴き`}`;
+  tp.onclick=()=>KPlay.open(document.getElementById('ttH').textContent,tl,{key:tk,from:KPlay.resume(tk,tl)});
   const c=C[0],tt=document.getElementById('tt');
   if(c&&(c.date===latest||!live)){const r=done[c.date];
     tt.insertAdjacentHTML('beforeend',`<li class="ev"><a href="shorei/${esc(c.url)}"><div class="per"><b>6</b><small>限</small></div><div><span class="tag">夕方の症例・${esc(c.area)}・${esc(c.level||'研修医')}向け</span><h3>${st('shorei/'+c.url)}${esc(c.title)}</h3><p>${esc(c.summary)}</p></div><div class="go"><b>${r?'✓ '+esc(r):'解く →'}</b><span>設問${esc(c.qs)}つ</span></div></a></li>`)}
   else if(live)tt.insertAdjacentHTML('beforeend',`<li><div class="wait"><div class="per"><b>6</b><small>限</small></div><div><span class="kchip" style="background:#1d2130">症例</span><h3>夕方に公開</h3></div></div></li>`);
 }
+const track=x=>({p:x.href||x.url,t:x.title,n:x.deptName,dept:x.dept});
 function all(){return [...L.map(it=>({...it,kind:'l',href:it.url})),...C.map(it=>({...it,kind:'c',dept:it.dept,deptName:it.area,href:'shorei/'+it.url}))]}
 function list(){
   const tabs=document.getElementById('tabs');
   tabs.innerHTML=TABS.map(([k,n])=>`<button type="button" data-k="${k}" data-dept="${k==='case'?'':k}" aria-pressed="${k===cur}">${n}</button>`).join('');
   const terms=norm(q).split(/\s+/).filter(Boolean);
-  let fav=[];try{fav=JSON.parse(localStorage.getItem('kogi-fav')||'[]')}catch(e){}
-  let pool=cur==='fav'?fav.map(f=>{const hit=all().find(x=>x.href===f.p);return hit||{kind:f.c?'c':'l',href:f.p,title:f.t,summary:'',date:f.d,dept:f.dept,deptName:f.n}}):all().filter(x=>cur==='all'||(cur==='case'?x.kind==='c':x.kind==='l'&&x.dept===cur));
+  const fav=KFav.favs(),G=KFav.groups(),fb=document.getElementById('fbar');let g=G.find(x=>x.id===grp);if(!g)grp='';
+  let pool=cur==='fav'?fav.filter(f=>!g||g.m[f.p]).map(f=>{const hit=all().find(x=>x.href===f.p);return hit||{kind:f.c?'c':'l',href:f.p,title:f.t,summary:'',date:f.d,dept:f.dept,deptName:f.n}}):all().filter(x=>cur==='all'||(cur==='case'?x.kind==='c':x.kind==='l'&&x.dept===cur));
   if(terms.length)pool=pool.filter(x=>{const hay=norm([x.title,x.summary,x.deptName,x.date].join(' '));return terms.every(t=>hay.includes(t))});
   if(cur!=='fav')pool.sort((a,b)=>b.date.localeCompare(a.date)||(a.kind===b.kind?(ORDER[a.dept]??9)-(ORDER[b.dept]??9):a.kind==='l'?-1:1));
+  fb.hidden=cur!=='fav';document.getElementById('list').classList.toggle('favs',cur==='fav');
+  if(cur==='fav'){
+    const pl=pool.filter(x=>x.kind==='l').map(track),pk='fav:'+grp+(terms.length?':'+terms.join(' '):''),rs=KPlay.ok&&KPlay.resume(pk,pl),live=new Set(fav.map(f=>f.p));
+    fb.innerHTML=`<select id="gsel" aria-label="グループ"><option value="">すべてのお気に入り（${fav.length}）</option>${G.map(x=>`<option value="${esc(x.id)}"${x.id===grp?' selected':''}>${esc(x.n)}（${Object.keys(x.m).filter(p=>live.has(p)).length}）</option>`).join('')}</select>${KPlay.ok?`<button type="button" class="pbtn" data-a="play"${pl.length?'':' disabled'}>${rs?'▶ 続きから聴く':'▶ 流し聴き'}</button>`:''}${rs?'<button type="button" class="sub" data-a="top">最初から</button>':''}<button type="button" class="sub" data-a="new">グループを作る</button>${g?'<button type="button" class="sub" data-a="ren">名前を変える</button><button type="button" class="sub" data-a="del">グループを消す</button>':''}`;
+    fb.onchange=e=>{if(e.target.id!=='gsel')return;grp=e.target.value;try{sessionStorage.setItem('kogi-grp',grp)}catch(err){}shown=30;list()};
+    fb.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
+      if(a==='play'||a==='top')KPlay.open(g?g.n:'お気に入り',pl,{key:pk,from:a==='play'?rs:null});
+      if(a==='new')KFav.name('グループを作る','',n=>{grp=KFav.make(n)||'';try{sessionStorage.setItem('kogi-grp',grp)}catch(err){}list()});
+      if(a==='ren')KFav.name('名前を変える',g.n,n=>{KFav.rename(g.id,n);list()});
+      if(a==='del'&&confirm(`「${g.n}」を消しますか？ お気に入りはそのまま残ります。`)){KFav.drop(g.id);grp='';list()}};
+  }
   const raw=q.trim().split(/\s+/).filter(Boolean);
   const fvs=new Set(fav.map(f=>f.p));
-  const row=x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${fvs.has(x.href)?'<span class="fv" role="img" aria-label="お気に入り">★</span>':''}${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}</a></li>`;
+  const row=x=>`<li><a href="${esc(x.href)}" data-dept="${esc(x.dept)}"><time>${esc(x.date)}</time><span class="kchip${x.kind==='c'?' cs':''}">${x.kind==='c'?'症例':esc(x.deptName)}</span><span class="t">${fvs.has(x.href)?'<span class="fv" role="img" aria-label="お気に入り">★</span>':''}${hl(x.title,raw)}</span>${terms.length?`<span class="s">${hl(x.summary,raw)}</span>`:''}${cur==='fav'&&!g&&KFav.of(x.href).length?`<span class="gs">${KFav.of(x.href).map(y=>esc(y.n)).join('・')}</span>`:''}</a>${cur==='fav'?`<button type="button" class="gb" data-p="${esc(x.href)}" aria-label="${esc(x.title)}をグループに入れる">グループ</button>`:''}</li>`;
   const calEl=document.getElementById('cal');calEl.hidden=true;document.getElementById('list').classList.remove('byday');
   if(!terms.length&&cur==='all'){
     const by={};pool.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
@@ -217,13 +245,15 @@ function list(){
     document.getElementById('more').hidden=true;return;
   }
   document.getElementById('cnt').textContent=terms.length?`「${q.trim()}」${pool.length}件`:`${pool.length}件`;
-  document.getElementById('list').innerHTML=pool.slice(0,shown).map(row).join('')||`<li class="none">${cur==='fav'&&!terms.length?'講義や症例のページで「☆ お気に入り」を押すと、ここに並びます。':'見つかりませんでした。'}</li>`;
+  document.getElementById('list').innerHTML=pool.slice(0,shown).map(row).join('')||`<li class="none">${cur==='fav'&&!terms.length&&g?'まだ入っていません。「すべてのお気に入り」から、講義の横の「グループ」で入れられます。':cur==='fav'&&!terms.length?'講義や症例のページで「☆ お気に入り」を押すと、ここに並びます。':'見つかりませんでした。'}</li>`;
   document.getElementById('more').hidden=pool.length<=shown;
 }
 const qi=document.getElementById('q'),qx=document.getElementById('qx');
 let tm;qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{q=qi.value;qx.hidden=!q;shown=30;list()},120)});
 qx.onclick=()=>{qi.value='';q='';qx.hidden=true;list();qi.focus()};
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;shown=30;try{sessionStorage.setItem('kogi-tab',cur)}catch(err){}list()});
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.gb');if(!b)return;const f=KFav.favs().find(x=>x.p===b.dataset.p);if(f)KFav.sheet(f,list)});
+addEventListener('kplay-close',()=>{today();list()});
 document.getElementById('more').addEventListener('click',()=>{shown+=30;list()});
 document.getElementById('cal').addEventListener('click',e=>{const n=e.target.closest('.nav');if(n&&!n.disabled){calM=n.dataset.m;calSel=null;list();return}const c=e.target.closest('.cd.has');if(c){calSel=calSel===c.dataset.d?null:c.dataset.d;list()}});
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.json()).then(d=>d.items||[]).catch(()=>[]);

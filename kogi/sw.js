@@ -1,6 +1,6 @@
 /* きょうの講義：オフライン用。SHELL を変えたら版を上げる */
-var V = 'kogi-v11' + '-art24c';
-var SHELL = ['./', 'index.html', 'kogi.css', 'kogi.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'shorei/shorei.css', 'shorei/shorei.js', '/common/koubou.js'];
+var V = 'kogi-v12' + '-art24c';
+var SHELL = ['./', 'index.html', 'kogi.css', 'kogi.js', 'fav.js', 'play.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'shorei/shorei.css', 'shorei/shorei.js', '/common/koubou.js'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL).catch(function () {}); }).then(function () { return self.skipWaiting(); }));
 });

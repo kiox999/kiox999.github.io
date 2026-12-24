@@ -79,24 +79,11 @@
   addEventListener('pagehide',function(){synth.cancel()});
 })();
 
-/* お気に入り（この端末に保存。一覧の「お気に入り」タブに出る） */
-(function(){
-  var K='kogi-fav',p=location.pathname.replace(/^.*?\/kogi\//,'');
-  function get(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}
-  function put(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
-  var acts=document.querySelector('.kacts');
-  if(!acts){acts=document.createElement('div');acts.className='kacts';var h=document.querySelector('.khead');if(!h)return;h.appendChild(acts)}
-  var b=document.createElement('button');b.type='button';b.className='kbtn ghost kfav';
-  function on(){return get().some(function(x){return x.p===p})}
-  function draw(){var f=on();b.textContent=f?'★ お気に入り済み':'☆ お気に入りに追加';b.setAttribute('aria-pressed',f)}
-  b.onclick=function(){
-    var a=get().filter(function(x){return x.p!==p});
-    if(!on()){var h1=document.querySelector('.khead h1'),ch=document.querySelector('.khead .kchip'),m=p.match(/(\d{4}-\d{2}-\d{2})/);
-      a.unshift({p:p,t:h1?h1.textContent.trim():document.title,d:m?m[1]:'',dept:document.body.dataset.dept||'',n:ch?ch.textContent.trim():'',c:/^shorei\//.test(p)?1:0,at:Date.now()})}
-    put(a);draw();
-  };
-  draw();acts.appendChild(b);
-})();
+/* お気に入りとグループ（中身は fav.js） */
+(function(){var s=document.createElement('script');s.src='/kogi/fav.js';s.onload=function(){window.KFav.button()};document.head.appendChild(s)})();
+
+/* 図の説明に「自作」の類いが残っていても出さない（書かない決まり。HOWTO 参照） */
+[].forEach.call(document.querySelectorAll('figcaption'),function(c){[].forEach.call(c.childNodes,function(n){if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/をもとに自作/g,'をもとに作成').replace(/のデータから自作/g,'のデータから作成').replace(/[（(](自分[がで]作成|自作)[）)]/g,'').replace(/[。、・]?\s*(自分[がで](作成|描いた)|自作)(?=[）)。]|$)/g,'')})});
 
 /* 広い画面で使う目次（本文の見出しから作る。表示するかどうかは kogi.css が決める） */
 (function(){
