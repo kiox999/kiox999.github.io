@@ -14,6 +14,12 @@
 5. `sw.js` のキャッシュ版（`kusuri-vN`）を1つ上げる。
 6. リポジトリのルートで `git add -A kusuri && git commit -m "くすり帳: 照合N剤・追加M剤" && git fetch -q --depth=50 origin main && git rebase -q origin/main && git -c push.negotiate=true push -q origin main`。
 
+## 小児量の式を直すとき
+- `pc` を直したら `build.py` のあと `python3 _src/tools/lab.py <一般名> <式の名前> 1|0` で「登録資料に同じ数値があるか」の印をつけ、もう一度 `build.py`。
+- `_src/pcfix.json` の `fix` は、書式で表せない指定（対象体重・回数・体重別の上限）を足すもの。元の文と合わなくなるとビルドが止まるので、そのときは `fix` の `from`・`to` も直す。
+- 最後に `node kusuri/tests/dose-limits.cjs` と `node kusuri/test-interactions.cjs` を通す。
+- 完成品の `data/drugs.json` だけを直さない（次のビルドで元に戻る）。必ず `_src` を直す。
+
 ## 注意
 - 文章は自分の言葉で短く。添付文書の文をそのまま長く写さない。
 - 画面の文言は説明くさくしない。

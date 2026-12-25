@@ -104,11 +104,11 @@ d 1回100mgを1日3回食後。難治例は1回150mgを1日3回
 r CCr 40以下では減量か間隔をあける
 p 1回3mg/kgを1日3回
 pc 一般 ; 3 mg/kg/回 ; 1日3回 ; 上限 150mg/回 ; 100mg/g 細粒小児用10%
-x 本剤過敏
+x 本剤過敏。小児では、血清カルニチンが低下する先天性代謝異常にも使わない
 a 低カルニチン血症による低血糖（乳幼児・長期）、下痢
 i 特になし
 m ピボキシル基をもつ薬は小児で低血糖のおそれ。長く使わない
-v 2026-12-18 | フロモックス錠・小児用細粒100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043158
+v 2026-12-25 | フロモックス錠・小児用細粒100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043158 , https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043164
 ab CFPN-PI
 
 @ セフジトレンピボキシル | cefditoren pivoxil | メイアクトMS | 第3世代セフェム（経口）

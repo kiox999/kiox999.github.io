@@ -114,6 +114,19 @@ def main():
     IND = _j.loads(_if.read_text(encoding='utf-8')) if _if.exists() else {}
     _rf = OUT.parent.parent / '_src' / 'renal.json'
     REN = _j.loads(_rf.read_text(encoding='utf-8')) if _rf.exists() else {}
+    # 書式 pc で表せない指定（対象体重・回数・体重別上限）と、式ごとの「添文で未確認」の印。
+    # 元の文（from）と今の _src が違えば止まる。_src の pc・p を直したときは pcfix.json も直す（不要になった項目は消す）
+    FX = _j.loads((OUT.parent.parent / '_src' / 'pcfix.json').read_text(encoding='utf-8'))
+    _k = lambda p: '|'.join(str(p.get(k)) for k in ('l', 'lo', 'hi', 'u', 'per', 'max', 'maxper'))
+    for d in drugs:
+        for k, c in FX['fix'].get(d['n'], {}).items():
+            if d.get(k) != c['from']:
+                raise SystemExit(f"{d['n']}: {k} が pcfix.json の from と違う。pcfix.json を直す")
+            d[k] = _j.loads(_j.dumps(c['to']))
+        for p in d['pc']:
+            lab = FX['lab'].get(d['n'], {}).get(_k(p))
+            if lab is not None:
+                p['lab'] = lab
     # 点検
     need = ('f', 'r', 'p', 'x', 'a', 'm')
     for d in drugs:
@@ -131,7 +144,7 @@ def main():
             d['u'] = IND[d['n']]
         if REN.get(d['n']):
             d['rt'] = REN[d['n']]
-    OUT.write_text(json.dumps({'v': 1, 'cats': cats, 'drugs': drugs}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    OUT.write_text(json.dumps({'v': 1, 'cats': cats, 'drugs': drugs, 'labChecked': FX['labChecked']}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'{len(drugs)}剤 / {len(cats)}分類 / pc {sum(len(d.get("pc", [])) for d in drugs)} / {OUT.stat().st_size//1024}KB')
     for c in cats:
         print(' ', c['name'], sum(1 for d in drugs if d['cat'] == c['id']))
