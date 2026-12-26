@@ -2,8 +2,35 @@
  "説明": "指針と制度の版。月曜の回に、新しい版や改訂がないか調べて書きかえる。載っていないものを使っていたら足す",
  "最後に見た改訂指示": "2026-12-25",
  "版": {
-  "小児期発症バセドウ病診療のガイドライン": {"版": "2016", "見た日": "2026-12-25", "URL": "https://square.umin.ac.jp/jspe/medical/files/gravesdisease_recommended_guideline2016.pdf"},
-  "バセドウ病治療ガイドライン": {"版": "2019", "見た日": "2026-12-25", "URL": "https://minds.jcqhc.or.jp/summary/c00502/"},
-  "HITの診断・治療ガイドライン（日本血栓止血学会）": {"版": "2021", "見た日": "2026-12-25", "URL": "https://www.jsth.org/pdf/oyakudachi/202208_19.pdf"}
+  "小児期発症バセドウ病診療のガイドライン": {
+   "版": "2016",
+   "見た日": "2026-12-25",
+   "URL": "https://square.umin.ac.jp/jspe/medical/files/gravesdisease_recommended_guideline2016.pdf"
+  },
+  "バセドウ病治療ガイドライン": {
+   "版": "2019",
+   "見た日": "2026-12-25",
+   "URL": "https://minds.jcqhc.or.jp/summary/c00502/"
+  },
+  "HITの診断・治療ガイドライン（日本血栓止血学会）": {
+   "版": "2021",
+   "見た日": "2026-12-25",
+   "URL": "https://www.jsth.org/pdf/oyakudachi/202208_19.pdf"
+  },
+  "細菌性髄膜炎・単純ヘルペス脳炎診療ガイドライン": {
+   "版": "2026",
+   "見た日": "2026-12-26",
+   "URL": "https://www.carenet.com/news/general/carenet/62988"
+  },
+  "Surviving Sepsis Campaign（成人）": {
+   "版": "2026",
+   "見た日": "2026-12-26",
+   "URL": "https://www.sccm.org/survivingsepsiscampaign/guidelines/adult-patients"
+  },
+  "WSACS 腹腔内高血圧・腹部コンパートメント症候群": {
+   "版": "2013",
+   "見た日": "2026-12-26",
+   "URL": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3680657/"
+  }
  }
 }
