@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "date": "2026-12-27",
+   "dept": "naika",
+   "deptName": "内科",
+   "title": "血小板減少の鑑別：偽性を除き、HITは4Tsで、TTPは結果を待たずに治療する",
+   "summary": "偽性を除き、速さと塗抹で絞る。HITは4Tsでヘパリンを止めて替え、TTPはPLASMICで疑えば結果を待たずに血漿交換。どちらも予防的な血小板輸血はしない。",
+   "mins": 10,
+   "url": "l/2026-12-27-naika.html",
+   "pdf": "pdf/2026-12-27-naika.pdf"
+  },
+  {
    "date": "2026-12-26",
    "dept": "shoni",
    "deptName": "小児科",
