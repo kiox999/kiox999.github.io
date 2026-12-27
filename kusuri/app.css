@@ -528,3 +528,9 @@ table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
 .infr .nick{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--line);font-style:normal;font-size:11.5px;font-weight:800;color:var(--mut);vertical-align:2px}
 
 .infsrc{margin:6px 2px 2px;font-size:11.5px;color:#6b6b6b}
+/* 使い分け */
+.tkcard .tkpt{margin:4px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.tkcard .or{font-style:normal;margin:0 3px;color:var(--mut);font-weight:400}
+.tkcard summary small{white-space:normal}
+.tkcat{margin:10px 0 0;font-size:13px}
+.tkcat a{color:#7c3aed;font-weight:800;text-decoration:none}

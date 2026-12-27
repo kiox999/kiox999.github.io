@@ -9,6 +9,7 @@
 
   /* 薬効ごとの色とマーク */
   var P = {
+    list: '<path d="M6 4v6a4 4 0 0 0 4 4h4"/><path d="M6 4v16"/><circle cx="17" cy="14" r="2.5"/><circle cx="6" cy="20" r="0.5"/><path d="M14 6h6M14 10h4"/>',
     bag: '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v5M9.5 14.5h5"/>',
     drop: '<path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"/>',
     heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11h2l1-2 1.5 4 1-2h1.5"/>',
@@ -232,7 +233,7 @@
     ['cats', '#/cats', '薬効'], ['kids', '#/kids', '小児量'], ['sw', '#/sw', '持参薬'], ['fav', '#/fav', 'お気に入り'],
     ['pals', '#/pals', '小児救急', svg('heart')], ['inf', '#/inf', '感染症', ''], ['abx', '#/abx', 'スペクトル', ''],
     ['gamma', '#/gamma', 'γ計算', svg('drop')], ['renal', '#/renal', '腎機能', svg('kidney')], ['ix', '#/ix', '飲み合わせ', svg('link')],
-    ['preg', '#/ix/preg', '妊婦・授乳', svg('link')], ['kampo', '#/kampo', '漢方', ''], ['aiu', '#/aiu', '五十音', '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">あ</text></svg>']
+    ['preg', '#/ix/preg', '妊婦・授乳', svg('link')], ['kampo', '#/kampo', '漢方', ''], ['tsukai', '#/tsukai', '使い分け', svg('list')], ['aiu', '#/aiu', '五十音', '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">あ</text></svg>']
   ];
   var TABDEF = ['cats', 'kids', 'sw', 'fav'];
   function tabOpt(k) { return TABOPT.filter(function (o) { return o[0] === k; })[0]; }
@@ -282,6 +283,7 @@
       '<a class="tool tint" href="#/renal" style="--c:#0d9488"><span class="ico" style="--c:#0d9488">' + svg('kidney') + '</span><span>腎機能<small>Ccr・eGFR</small></span></a>' +
       '<a class="tool tint" href="#/ix" style="--c:#ea580c"><span class="ico" style="--c:#ea580c">' + svg('link') + '</span><span>飲み合わせ<small>禁忌・相互作用</small></span></a>' +
       '<a class="tool tint" href="#/ix/preg" style="--c:#ea580c"><span class="ico" style="--c:#ea580c">' + svg('link') + '</span><span>妊婦・授乳<small>禁忌をチェック</small></span></a>' +
+      '<a class="tool tint" href="#/tsukai" style="--c:#7c3aed"><span class="ico" style="--c:#7c3aed">' + svg('list') + '</span><span>使い分け<small>種類の多い薬の選び方</small></span></a>' +
       '<a class="tool tint" href="#/kampo" style="--c:#65a30d">' + ico('kampo') + '<span>漢方<small>症状から選ぶ</small></span></a>' +
       '<a class="tool tint" href="#/aiu" style="--c:#0f5c55"><span class="ico" style="--c:#0f5c55"><b style="font-size:17px">あ</b></span><span>五十音<small>全部の薬を順に</small></span></a></div>';
     if (rec.length) h += '<h2 class="sec">最近見た<a href="#/fav">すべて</a></h2><ul class="scroller">' + rec.map(chip).join('') + '</ul>';
@@ -319,6 +321,7 @@
     ds.forEach(function (d) { if (!groups[d.c]) { groups[d.c] = []; order.push(d.c); } groups[d.c].push(d); });
     var h = '<div class="pagehead" style="' + cvar(id) + '">' + ico(id, 'lg') + '<div><h1>' + esc(c.name) + '</h1><p class="num">' + (c.sub ? esc(c.sub) + '　' : '') + ds.length + ' 剤</p></div></div>';
     if (id === 'abxiv' || id === 'abxpo') h += '<a class="tool tint wide" href="#/abx" style="--c:#2f6fd8;margin:4px 0 6px">' + ico('abxiv') + '<span>抗菌薬の効く菌<small>菌ごとに比べる表</small></span></a>';
+    if (TK) TK.groups.forEach(function (g) { g[1].forEach(function (x) { if (x.c === id) h += '<a class="tool tint wide" href="#/tsukai/' + encodeURIComponent(x.n) + '" style="--c:#7c3aed;margin:4px 0 6px"><span class="ico" style="--c:#7c3aed">' + svg('list') + '</span><span>' + esc(x.n) + 'の使い分け<small>' + esc(x.p.slice(0, 40)) + (x.p.length > 40 ? '…' : '') + '</small></span></a>'; }); });
     if (id === 'kampo') h += '<a class="tool tint wide" href="#/kampo" style="--c:#65a30d;margin:4px 0 6px">' + ico('kampo') + '<span>漢方の使い分け<small>症状から選ぶ</small></span></a>';
     if (id === 'antiinf') h += '<a class="tool tint wide" href="#/afx" style="--c:#2f6fd8;margin:4px 0 6px">' + ico('antiinf') + '<span>抗真菌薬の効く菌<small>カンジダ・アスペルギルスなどで比べる表</small></span></a>';
     ROWCLS = false;
@@ -544,7 +547,7 @@
   }
 
   /* 感染症ごとの処方 */
-  var INF = null;
+  var INF = null, TK = null;
   function infOK() { return !!INF && INF.groups.some(function (g) { return g[1].some(function (x) { return x.s; }); }); }
   function segInf(cur) { return '<div class="spseg">' + (infOK() ? '<a href="#/inf" aria-current="' + (cur === 'inf') + '">処方</a>' : '') + '<a href="#/abx" aria-current="' + (cur === 'abx') + '">細菌</a><a href="#/afx" aria-current="' + (cur === 'afx') + '">真菌</a></div>'; }
   function infPage() {
@@ -570,6 +573,31 @@
     h += '<p class="note">' + esc(INF.note) + '' + '</p>';
     view.innerHTML = h;
     bindJumpSel();
+  }
+
+  /* 使い分け */
+  function tsukaiPage(only) {
+    setTab('cats');
+    if (!TK) { view.innerHTML = '<p class="empty">読みこみ中…</p>'; return; }
+    var link = function (n) { var x = DB.drugs.find(function (o) { return o.n === n; }) || DB.drugs.find(function (o) { return o.n === n + '（内服）'; }) || DB.drugs.find(function (o) { return o.n === n + '（注射）'; }); return x ? '#/d/' + x.id : null; };
+    var nm = function (s) { return s.split('＋').map(function (part) { return part.split('／').map(function (n) { var u = link(n); return u ? '<a href="' + u + '">' + esc(n) + '</a>' : esc(n); }).join('<i class="or">／</i>'); }).join('<i class="plus">＋</i>'); };
+    var h = '<div class="pagehead" style="--c:#7c3aed"><span class="ico lg" style="--c:#7c3aed">' + svg('list') + '</span><div><h1>薬の使い分け</h1><p>種類が多い薬の選び方</p></div></div>';
+    h += jumpSel(TK.groups.map(function (g) { return g[0]; }), 'tg');
+    TK.groups.forEach(function (g, gi) {
+      h += '<h2 class="grp" id="tg' + gi + '" style="--c:#7c3aed">' + esc(g[0]) + '</h2><div class="kpgrid">';
+      g[1].forEach(function (x, xi) {
+        var open = only && only === x.n;
+        h += '<details class="infcard tkcard" id="tk-' + gi + '-' + xi + '"' + (open ? ' open' : '') + '><summary><span><b>' + esc(x.n) + '</b><small>' + esc(x.p) + '</small></span></summary>' +
+          x.r.map(function (r) { return '<div class="infr"><span class="lab">' + esc(r[0]) + '</span><b>' + nm(r[1]) + '</b><p class="tkpt">' + esc(r[2]) + '</p></div>'; }).join('') +
+          (x.c ? '<p class="tkcat"><a href="#/c/' + x.c + '">この分類の薬を一覧で見る ›</a></p>' : '') +
+          '<p class="infsrc">出典：' + esc(x.s) + '</p></details>';
+      });
+      h += '</div>';
+    });
+    h += '<p class="note">' + esc(TK.note) + '</p>';
+    view.innerHTML = h;
+    bindJumpSel();
+    var o = view.querySelector('details[open]'); if (o) setTimeout(function () { o.scrollIntoView({ block: 'start' }); window.scrollBy(0, -130); }, 0);
   }
 
   /* 小児のセット */
@@ -1090,6 +1118,8 @@
     else if (h === '/ix/kid') ixPage('kid');
     else if (h === '/ix/lact') ixPage('lact');
     else if (h === '/inf') infPage();
+    else if (h === '/tsukai') tsukaiPage();
+    else if ((m = h.match(/^\/tsukai\/(.+)$/))) tsukaiPage(decodeURIComponent(m[1]));
     else if (h === '/afx') { spSel = ''; spHi = ''; spectrum(true); }
     else if ((m = h.match(/^\/c\/(.+)$/))) cat(decodeURIComponent(m[1]));
     else if ((m = h.match(/^\/d\/(.+)$/))) detail(decodeURIComponent(m[1]));
@@ -1131,6 +1161,7 @@
   fetch('data/switch.json').then(function (r) { return r.json(); }).then(function (j) { SW = j; j.groups.forEach(function (g) { g.items.forEach(function (it, i) { (SWBY[it[1]] = SWBY[it[1]] || []).push([g, i]); }); }); if (DB) route(); }).catch(function () {});
   fetch('data/combo.json').then(function (r) { return r.json(); }).then(function (j) { CB = j; j.list.forEach(function (c) { CBBY[c.n] = c; c.v.forEach(function (v) { v[1].forEach(function (x) { (CBIN[x[0]] = CBIN[x[0]] || []).indexOf(c) < 0 && CBIN[x[0]].push(c); }); }); }); if (DB) route(); }).catch(function () {});
   fetch('data/infect.json').then(function (r) { return r.json(); }).then(function (j) { INF = j; if (DB) route(); }).catch(function () {});
+  fetch('data/tsukai.json').then(function (r) { return r.json(); }).then(function (j) { TK = j; if (DB) route(); }).catch(function () {});
   fetch('data/kampo.json').then(function (r) { return r.json(); }).then(function (j) { KP = j; j.groups.forEach(function (g) { g[1].forEach(function (sy) { sy[1].forEach(function (x) { (KPBY[x[0]] = KPBY[x[0]] || []).push([sy[0], x[1]]); }); }); }); if (DB) route(); }).catch(function () {});
   var SP = null, SPBY = {};
   fetch('data/spectrum.json').then(function (r) { return r.json(); }).then(function (j) { SP = j; j.rows.forEach(function (r) { SPBY[r[0]] = r; }); if (j.fungi) j.fungi.rows.forEach(function (r) { r.f = 1; SPBY[r[0]] = r; }); if (DB) route(); }).catch(function () {});

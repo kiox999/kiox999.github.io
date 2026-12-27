@@ -152,6 +152,12 @@ def main():
 if __name__ == '__main__':
     main()
 
+
+# 使い分け
+import json as _jt, pathlib as _pt
+_tp = _pt.Path(__file__).parent / 'tsukai.json'
+(_pt.Path(__file__).parent.parent / 'data' / 'tsukai.json').write_text(_jt.dumps(_jt.loads(_tp.read_text(encoding='utf-8')), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
 # オフライン版（1ファイル）も作り直す
 import runpy as _rp, pathlib as _pl
 _rp.run_path(str(_pl.Path(__file__).parent / 'tools' / 'offline.py'))
