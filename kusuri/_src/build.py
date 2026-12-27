@@ -127,6 +127,9 @@ def main():
             lab = FX['lab'].get(d['n'], {}).get(_k(p))
             if lab is not None:
                 p['lab'] = lab
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location('renmark', OUT.parent.parent / '_src' / 'tools' / 'renmark.py')
+    _rm = _iu.module_from_spec(_sp); _sp.loader.exec_module(_rm); _mark = _rm.mark
     # 点検
     need = ('f', 'r', 'p', 'x', 'a', 'm')
     for d in drugs:
@@ -144,6 +147,9 @@ def main():
             d['u'] = IND[d['n']]
         if REN.get(d['n']):
             d['rt'] = REN[d['n']]
+        q = _mark(d)
+        if any(q):
+            d['q'] = q
     OUT.write_text(json.dumps({'v': 1, 'cats': cats, 'drugs': drugs, 'labChecked': FX['labChecked']}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'{len(drugs)}剤 / {len(cats)}分類 / pc {sum(len(d.get("pc", [])) for d in drugs)} / {OUT.stat().st_size//1024}KB')
     for c in cats:

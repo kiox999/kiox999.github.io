@@ -534,3 +534,16 @@ table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
 .tkcard summary small{white-space:normal}
 .tkcat{margin:10px 0 0;font-size:13px}
 .tkcat a{color:#7c3aed;font-weight:800;text-decoration:none}
+/* 腎機能の印 */
+.pill.rk{gap:3px;background:light-dark(#fff0d6,#40300f);color:light-dark(#8a4b00,#ffd28a)}
+.pill.rk.ng{background:var(--warn2);color:var(--warn)}
+.pill.rk svg{width:11px;height:11px;flex:none}
+.infr b .pill.rk{margin-left:5px;vertical-align:2px}
+.rkline{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:9px 12px;border-radius:12px;background:light-dark(#fff0d6,#40300f);color:light-dark(#8a4b00,#ffd28a);font-size:13.5px;font-weight:700;text-decoration:none;line-height:1.45}
+.rkline.ng{background:var(--warn2);color:var(--warn)}
+.rkline svg{width:18px;height:18px;flex:none}
+.rkline span{flex:1;min-width:0}
+.rkline em{font-style:normal;font-size:12px;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.rklg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none;font-size:13px}
+.rklg li{display:flex;align-items:center;gap:6px}
+.nb{white-space:nowrap}

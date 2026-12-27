@@ -150,9 +150,25 @@
     return out;
   }
 
+  /* 腎機能の印 */
+  var WARNI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>';
+  function rkPill(d) {
+    if (!d || !d.q) return '';
+    var b = d.q[0], t = (b && d.q[1] === 1 ? '調整・' : '') + (b === 2 ? '禁忌' : b ? '避ける' : d.q[1] === 1 ? '調整' : '確認');
+    return '<span class="pill rk' + (b ? ' ng' : '') + '">' + WARNI + '腎 ' + t + '</span>';
+  }
+  function rkName(n, u) { var h = '<a href="' + u + '">' + esc(n) + '</a>' + rkPill(BYID[u.slice(4)]); return n.length > 11 ? h : '<span class="nb">' + h + '</span>'; }
+  function rkLine(d) {
+    if (!d.q) return '';
+    var b = d.q[0], a = d.q[1], t = [];
+    if (b === 2) t.push('腎障害で禁忌になる場合あり'); else if (b) t.push('重い腎障害では避ける');
+    if (a === 1) t.push('腎機能で量や間隔を調整'); else if (a === 2) t.push('腎機能で使えるか確認');
+    return '<a class="rkline' + (b ? ' ng' : '') + '" href="#s-r" data-s="s-r">' + WARNI + '<span>' + t.join('。') + '</span><em>くわしく</em></a>';
+  }
+
   /* 行 */
   function row(d, t, bi) {
-    var tags = (S.adopt.indexOf(d.id) >= 0 ? '<span class="pill adp">採用</span>' : '') + (d.hi ? '<span class="pill hi">注意</span>' : '') + (d.pc ? '<span class="pill kid">小児量</span>' : '');
+    var tags = (S.adopt.indexOf(d.id) >= 0 ? '<span class="pill adp">採用</span>' : '') + rkPill(d) + (d.hi ? '<span class="pill hi">注意</span>' : '') + (d.pc ? '<span class="pill kid">小児量</span>' : '');
     var sub;
     if (bi != null && bi >= 0) sub = hl(d.b[bi], t) + (d.b.length > 1 ? '・' + esc(d.b.filter(function (_, i) { return i !== bi; }).join('・')) : '');
     else sub = esc(d.b.length ? d.b.join('・') : d.c);
@@ -563,7 +579,7 @@
       g[1].forEach(function (x) {
         var pv = x.r.filter(function (r) { return r[1] !== '—'; }).map(function (r) { return r[5] || r[1]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 3).join('・');
         h += '<details class="infcard"><summary><span><b>' + esc(x.n) + '</b><small>' + esc(pv) + '</small></span></summary>' + (x.p ? '<p class="infp">' + esc(x.p) + '</p>' : '') + x.r.map(function (r) {
-          var nm = r[1].split('＋').map(function (n) { var u = link(n); return u ? '<a href="' + u + '">' + esc(n) + '</a>' : esc(n); }).join('<i class="plus">＋</i>');
+          var nm = r[1].split('＋').map(function (n) { var u = link(n); return u ? rkName(n, u) : esc(n); }).join('<i class="plus">＋</i>');
           return '<div class="infr"><span class="lab">' + esc(r[0]) + '</span><b>' + nm + (r[5] ? '<em class="nick">' + esc(r[5]) + '</em>' : '') + '</b>' +
             '<dl><dt>成人</dt><dd>' + esc(r[2]) + '</dd>' + (r[3] && r[3] !== '—' ? '<dt>小児</dt><dd>' + esc(r[3]) + '</dd>' : '') + '<dt>期間</dt><dd>' + esc(r[4]) + '</dd></dl></div>';
         }).join('') + '<p class="infsrc">出典：' + esc(x.s) + (x.sd ? '（' + esc(x.sd) + '確認）' : '') + '</p></details>';
@@ -580,7 +596,7 @@
     setTab('cats');
     if (!TK) { view.innerHTML = '<p class="empty">読みこみ中…</p>'; return; }
     var link = function (n) { var x = DB.drugs.find(function (o) { return o.n === n; }) || DB.drugs.find(function (o) { return o.n === n + '（内服）'; }) || DB.drugs.find(function (o) { return o.n === n + '（注射）'; }); return x ? '#/d/' + x.id : null; };
-    var nm = function (s) { return s.split('＋').map(function (part) { return part.split('／').map(function (n) { var u = link(n); return u ? '<a href="' + u + '">' + esc(n) + '</a>' : esc(n); }).join('<i class="or">／</i>'); }).join('<i class="plus">＋</i>'); };
+    var nm = function (s) { return s.split('＋').map(function (part) { return part.split('／').map(function (n) { var u = link(n); return u ? rkName(n, u) : esc(n); }).join('<i class="or">／</i>'); }).join('<i class="plus">＋</i>'); };
     var h = '<div class="pagehead" style="--c:#7c3aed"><span class="ico lg" style="--c:#7c3aed">' + svg('list') + '</span><div><h1>薬の使い分け</h1><p>種類が多い薬の選び方</p></div></div>';
     h += jumpSel(TK.groups.map(function (g) { return g[0]; }), 'tg');
     TK.groups.forEach(function (g, gi) {
@@ -831,13 +847,13 @@
     return '<p class="rbox"><b>Ccr ' + c.ccr.toFixed(2) + '</b> mL/分<span>eGFR ' + c.egfr.toFixed(2) + '</span><a href="#/renal">変える</a></p>';
   }
   function rtBody(d) {
-    var R = d.rt, c = ccrCalc(), eg = R.by === 'eGFR', v = c ? (eg ? c.egfr : c.ccr) : null, h = '';
-    h += c ? '<p class="rnow"><span>' + (eg ? 'eGFR' : 'Ccr') + '</span><b>' + v.toFixed(1) + '</b><em>' + (eg ? 'mL/分/1.73m²' : 'mL/分') + '</em><small>' + (eg ? 'Ccr ' + c.ccr.toFixed(1) : 'eGFR ' + c.egfr.toFixed(1)) + '</small></p>'
+    var R = d.rt, c = ccrCalc(), eg = R.by === 'eGFR', pk = R.by === 'Ccrkg', v = c ? (eg ? c.egfr : pk ? c.ccr / parseFloat(S.renal.w) : c.ccr) : null, h = '';
+    h += c ? '<p class="rnow"><span>' + (eg ? 'eGFR' : pk ? 'Ccr÷体重' : 'Ccr') + '</span><b>' + v.toFixed(pk ? 2 : 1) + '</b><em>' + (eg ? 'mL/分/1.73m²' : pk ? 'mL/分/kg' : 'mL/分') + '</em><small>' + (eg || pk ? 'Ccr ' + c.ccr.toFixed(1) : 'eGFR ' + c.egfr.toFixed(1)) + '</small></p>'
       : '<p class="rnow off">用量表の指標と単位を確認してください。個別の用量は選択しません。</p>';
     R.tables.forEach(function (t) {
 
       h += (t.title ? '<h3 class="rtt">' + esc(t.title) + '</h3>' : '') +
-        '<table class="rtab"><thead><tr><th>' + (eg ? 'eGFR' : 'Ccr') + '</th><th>量・間隔</th></tr></thead><tbody>' +
+        '<table class="rtab"><thead><tr><th>' + (eg ? 'eGFR' : pk ? 'mL/分/kg' : 'Ccr') + '</th><th>量・間隔</th></tr></thead><tbody>' +
         t.rows.map(function (r) { return '<tr><td>' + esc(r.lab) + '</td><td>' + esc(r.t) + '</td></tr>'; }).join('') + '</tbody></table>';
     });
     if (R.hd) h += '<p class="rhd"><b>透析</b>' + esc(R.hd) + '</p>';
@@ -864,6 +880,7 @@
       '<section class="tcard"><div class="tgrid">' + numIn('ra', '年齢', R.age || '', '歳') + numIn('rw', '体重', R.w || '', 'kg') + numIn('rc', '血清Cr', R.cr || '', 'mg/dL') +
       '<label class="tin"><span>性別</span><span class="sexs"><button type="button" data-s="m" aria-pressed="' + (R.sex !== 'f') + '">男</button><button type="button" data-s="f" aria-pressed="' + (R.sex === 'f') + '">女</button></span></label></div>' +
       '<div id="rres"></div></section>' +
+      '<section class="tcard"><h2 class="tt">薬名の横の印</h2><ul class="rklg"><li>' + rkPill({ q: [2, 0] }) + '禁忌になる場合あり</li><li>' + rkPill({ q: [1, 0] }) + '重い腎障害では避ける</li><li>' + rkPill({ q: [0, 1] }) + '量や間隔を調整</li><li>' + rkPill({ q: [0, 2] }) + '使えるか確認</li></ul><p class="rstage">「慎重に」だけの薬には印がつきません。印がなくても、薬のページの腎機能の欄を見てください。</p></section>' +
       '<p class="note">入力値は画面を切り替えると消えます。筋肉量が少ない場合は過大評価しやすく、急性腎障害などでCrが変動中は推算値が不正確になります。</p>';
     function draw() {
       var c = ccrCalc();
@@ -995,6 +1012,7 @@
       '<h1>' + rb(d, esc(d.n)) + '</h1><div class="en">' + esc(d.e) + (d.ab ? '<span class="ab">' + d.ab.map(esc).join('・') + '</span>' : '') + '</div></div>' +
       (d.b.length ? '<ul class="brands">' + d.b.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
       sourceNote(d) + (d.m ? '<p class="lead tint">' + esc(d.m) + '</p>' : '') +
+      rkLine(d) +
       '<a class="swlink" href="#/sw/' + esc(d.id) + '">' + (SWBY[d.n] ? '持参薬なら：換算の目安を比較 →' : '持参薬なら：同じ成分・系統を調べる →') + '</a>' +
       (d.hi ? '<p class="hiwarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>ハイリスク薬。投与前にダブルチェックを</p>' : '') +
       '<nav class="toc" aria-label="目次">' + toc.map(function (t) { return '<a href="#' + t[0] + '" data-s="' + t[0] + '" class="' + t[2] + '">' + t[1] + '</a>'; }).join('') + '</nav>';
@@ -1041,6 +1059,7 @@
       var tg = function () { var shut = f.classList.toggle('shut'); if (shut && f.getBoundingClientRect().top < 120) f.scrollIntoView({ block: 'center' }); };
       f.addEventListener('click', function (e) { if (getSelection && String(getSelection()).length) return; tg(); });
     });
+    var rk = view.querySelector('.rkline'); if (rk) rk.addEventListener('click', function (e) { e.preventDefault(); var t = $('s-r'); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 170, behavior: 'smooth' }); });
     var links = view.querySelectorAll('.toc a');
     links.forEach(function (a) {
       a.addEventListener('click', function (e) { e.preventDefault(); var t = $(a.dataset.s); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
