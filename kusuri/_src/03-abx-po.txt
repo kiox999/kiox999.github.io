@@ -365,7 +365,7 @@ x 本剤過敏
 a 下痢（多い）、皮疹
 i イミペネム・シラスタチン（本剤濃度上昇）、フロセミド（腎毒性）、バルプロ酸（濃度低下）
 m 広域。安易に使わない
-v 2026-12-18 | ファロム錠・ドライシロップ小児用10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043162
+v 2026-12-27 | ファロム錠・ドライシロップ小児用10% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043162
 ab FRPM
 
 @ テビペネムピボキシル | tebipenem pivoxil | オラペネム | カルバペネム系（経口・小児用）
