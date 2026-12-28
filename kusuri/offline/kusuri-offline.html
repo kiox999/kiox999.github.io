@@ -1096,7 +1096,7 @@ table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
     });
     if (!d) {
       var ad = S.adopt.map(function (x) { return BYID[x]; }).filter(Boolean).sort(byKana);
-      $('swout').innerHTML = '<p class="swhint">持参薬の名前を入れてください。成分や規格を比較します。換算例を処方に使用しないでください。</p>' +
+      $('swout').innerHTML = '<p class="swhint">持参薬の名前を入れると、成分・規格・同じ系統の薬を比べられます。</p>' +
         '<h2 class="sec">登録した採用薬 <span class="num">' + ad.length + '</span></h2>' + (ad.length ? list(ad) : '<p class="empty">まだありません</p>');
       return;
     }
