@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-28",
+ "slides": [
+  {
+   "label": "症例",
+   "html": "<p class=\"set\">12月の月曜、午前1時20分。内科病棟の当直で、指導医のあなたと2年目の研修医の2人。HCU（高度治療室）に空きがあり、麻酔科と泌尿器科にはオンコールで相談できる。緩和ケアチームは朝8時半から。</p><h3>患者・主訴</h3><p>70歳代の男性。「SpO2 が 84% です」（夜勤の看護師から）</p><h3>現病歴</h3><ul><li>前立腺がんの腰椎転移。腰の痛みを抑えるため5日前に入院（入院時の MRI で脊髄・馬尾の圧迫なし）</li><li>モルヒネを始め、4日前に増量と薬の追加。痛みは 8/10 → 3/10。おとといから食事が進まない</li><li>1時10分、いびきをかいて眠る患者の SpO2 が室内気で 84%。マスク 5 L/分で 97% に</li><li>22時は、声をかけると返事をして薬を飲んでいた</li><li>発熱・せき・嘔吐・胸痛の訴えは記録にない</li></ul>",
+   "cls": "tight"
+  },
+  {
+   "label": "症例",
+   "html": "<div class=\"two\"><div><h3>既往歴</h3><p>前立腺がん（腰椎転移、ホルモン療法中）、高血圧。肺の病気なし</p><h3>内服薬</h3><p style=\"font-size:19px\">モルヒネ徐放錠 1回30 mg を8時と20時（4日前に 20 mg から増量）、痛いときのモルヒネ速放製剤 1回10 mg、ロキソプロフェン 1日3回（入院日から）、プレガバリン 1日2回（4日前から）、酸化マグネシウム、アムロジピン。寝る前にブロチゾラム</p><h3>アレルギー・生活</h3><p>アレルギーなし。60歳まで1日20本喫煙。飲酒なし。妻と2人暮らし、ADL 自立</p></div><div><h3>バイタルサイン</h3><div class=\"vit\"><div><small>気道</small><b>いびき様・陥没なし</b></div><div><small>呼吸数</small><b>記録なし</b></div><div><small>SpO2</small><b>97%<small>マスク 5 L/分。1時10分は室内気で 84%</small></b></div><div><small>血圧</small><b>112/64</b></div><div><small>脈拍</small><b>68/分・整</b></div><div><small>意識</small><b>GCS 10（E2V3M5）</b></div><div><small>瞳孔</small><b>まだ診ていない</b></div><div><small>体温</small><b>36.1℃</b></div></div></div></div>"
+  },
+  {
+   "label": "症例",
+   "html": "<h3>身体所見（先に着いた研修医が診た範囲）</h3><ul><li>全身：ベッドでいびきをかいている。肩をたたくと目を開けるが、すぐ閉じる</li><li>皮膚：温かく乾いている。チアノーゼなし。貼り薬の有無は見ていない</li><li>頭頸部：頸静脈怒張なし。口の中は乾いている</li><li>胸部：呼吸音は左右差なく清だが、弱い。喘鳴・ラ音なし。心雑音なし</li><li>腹部：軟。<b>下腹部がふくらみ、押すと顔をしかめる</b></li><li>四肢：むくみなし。ふくらはぎの腫れ・左右差なし</li><li>神経：痛み刺激で両手両足とも動かす</li></ul><p class=\"note\">検査結果はまだ出ていない。</p>",
+   "cls": "big"
+  },
+  {
+   "label": "設問 1",
+   "html": "<p class=\"say\">研修医「酸素で97%まで戻りました。肺の音はきれいですが、痰づまりか軽い誤嚥だと思います。朝まで酸素5 L で様子をみて、写真は朝に撮ります」</p><div class=\"q\"><span class=\"qn\">設問 1 / 5</span><p class=\"qt\">研修医の見立てで足りないところはどこですか。ベッドサイドで最初の2分に確かめることと、考える原因を危険なものから挙げてください。</p></div>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 1　考え方",
+   "html": "<div class=\"two\"><div><h3>足りないのは「換気の評価」</h3><ul><li>SpO2 は酸素の数字。CO2 が吐けているかはわからない</li><li>酸素を吸う人では、呼吸が止まりかけても高く出る</li><li>呼吸数が「記録なし」</li><li>起きない人を「眠っている」と扱っている</li></ul><h3>考える原因</h3><ul><li><b>換気が足りない</b>：薬、舌根沈下、脳幹、低血糖</li><li>気道がつまる：痰、誤嚥、異物</li><li>肺血栓塞栓症（がん・安静）</li><li>肺炎、心不全、気胸、急性冠症候群</li></ul></div><div><h3>最初の2分</h3><ol class=\"num\"><li><b>呼吸数を1分間数える</b>。深さ、止まる時間、いびき</li><li><b>起こす</b>。会話が続くか</li><li><b>瞳孔</b></li><li><b>血糖</b></li><li><b>薬</b>：オピオイド、睡眠薬、増量、貼り薬</li><li><b>血液ガス</b>（CO2 を見る）、心電図、エコー</li></ol><p class=\"note\">「酸素はそのまま、胸の動きを1分数えて。瞳孔も見て。バッグバルブマスクを枕元に。すぐ行く」</p></div></div>"
+  },
+  {
+   "label": "設問 2",
+   "html": "<div class=\"info\"><h3>1時30分　ベッドサイドで</h3><ul><li><b>呼吸数を1分間数えると 6/分</b>。浅く、10秒以上止まることがある</li><li><b>瞳孔は両側 1.5 mm</b>。対光反射は小さくてわかりにくい</li><li>血糖 118 mg/dL。背中・胸・わきに貼り薬なし</li><li>動脈血ガス（マスク 5 L/分）：<b>pH 7.16、PaCO2 80 mmHg</b>、PaO2 118 mmHg、HCO3<sup>−</sup> 28 mmol/L、乳酸 1.1 mmol/L</li><li>肺エコー：両側とも胸膜の動きあり、B ラインなし。右室の拡大なし。心電図は洞調律 66/分、ST 変化なし</li></ul></div><div class=\"q\"><span class=\"qn\">設問 2 / 5</span><p class=\"qt\">最初にすることとして、いちばん適切なものはどれですか。</p></div>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 2　選択肢",
+   "html": "<div class=\"q\"><span class=\"qn\">設問 2 / 5</span><p class=\"qt\">最初にすることとして、いちばん適切なものはどれですか。</p><ol class=\"ch\"><li><span>A</span>リザーバーマスク 10 L/分に上げ、SpO2 を見ながら朝まで待つ</li><li><span>B</span>下顎を持ち上げ、バッグバルブマスクで換気を助けながら応援を呼ぶ。ナロキソンを薄めて、0.04 mg ずつ静注する</li><li><span>C</span>NPPV（マスク式の人工呼吸）をつけ、鎮痛薬は続ける</li><li><span>D</span>脳幹出血を否定するため、まず頭部 CT に行く</li><li><span>E</span>ブロチゾラムが効きすぎているので、まずフルマゼニルを静注する</li></ol></div>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 2　正解は B",
+   "html": "<ol class=\"ch\"><li><span>A</span>リザーバーマスク 10 L/分に上げ、SpO2 を見ながら朝まで待つ</li><li class=\"ok\"><span>B</span>下顎を持ち上げ、バッグバルブマスクで換気を助けながら応援を呼ぶ。ナロキソンを薄めて、0.04 mg ずつ静注する</li><li><span>C</span>NPPV（マスク式の人工呼吸）をつけ、鎮痛薬は続ける</li><li><span>D</span>脳幹出血を否定するため、まず頭部 CT に行く</li><li><span>E</span>ブロチゾラムが効きすぎているので、まずフルマゼニルを静注する</li></ol><ul><li><b>まず換気</b>：呼吸数 6、縮瞳、昏迷、PaCO2 80。下顎を持ち上げ、2人でマスクを密着</li><li><b>ナロキソンは 0.04 mg から</b>、2分ごとに増やす（Boyer）。0.2 mg を全体 10 mL に薄めると 2 mL が 0.04 mg。目標は自分で十分に呼吸すること</li><li>国内の電子添文の用量は別に定められている。添付文書と院内の手順を確かめる</li><li><b>A</b>：酸素では CO2 は減らず、発見が遅れる。<b>C</b>：起きない人では誤嚥の危険</li><li><b>D</b>：CT は換気を助けてから。<b>E</b>：主役はオピオイド。フルマゼニルは重い有害事象が増える（リスク比 3.81）</li></ul>",
+   "cls": "ans"
+  },
+  {
+   "label": "設問 3",
+   "html": "<h3>2時00分　換気を助けながら治療を始めた</h3><ul><li>ナロキソンは合計 0.12 mg（0.04 mg を3回）。1時46分、<b>呼吸数 14/分</b>、GCS 14。「腰が少し痛い」と話せる（4/10）</li><li>再検の血液ガス（鼻カニュラ 1 L/分）：pH 7.33、PaCO2 50 mmHg。SpO2 95%</li><li>採血：<b>Cr 2.4 mg/dL（入院時 0.9）</b>、BUN 48 mg/dL、<b>K 5.6 mEq/L</b>、Mg 3.0 mg/dL（軽く高い）。白血球・CRP は入院時と同じ。心電図にテント状 T 波なし。体重 56 kg</li><li>膀胱のエコー：<b>尿が約 900 mL</b>。両側に軽い水腎症</li><li>看護記録：おとといから食事は2〜3割。昨日は昼間もうとうとしていて、「痛みがとれてよく眠れている」と書かれていた。おむつに少しずつ尿もれ。モルヒネ速放製剤は昨日 10時・15時・21時の3回、ブロチゾラムは22時</li></ul>",
+   "cls": "tight"
+  },
+  {
+   "label": "設問 3",
+   "html": "<p class=\"say\">研修医「モルヒネは入院したときから使っていて、量もふつうです。どうして今夜なんでしょうか」</p><div class=\"q\"><span class=\"qn\">設問 3 / 5</span><p class=\"qt\">なぜ「今夜」「この人に」起きたのでしょうか。重なった原因を挙げ、いま止めるもの・直すものを答えてください。</p></div><p class=\"think\">考えてから次へ</p>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 3　考え方",
+   "html": "<div class=\"two\"><div><h3>重なった原因</h3><ol class=\"num\"><li><b>尿閉で腎臓が悪くなった</b>：前立腺がん＋オピオイド＋NSAID。尿もれは、あふれた尿</li><li><b>モルヒネの代謝物 M6G</b> がたまった</li><li>モルヒネの増量：1日 40 → 60 mg、昨日は速放製剤が加わり 90 mg</li><li><b>プレガバリン</b>も腎臓から出る薬</li><li>22時の<b>ブロチゾラム</b></li></ol><p class=\"note\">昨日の昼のうとうとが、最初のサインだった。</p></div><div><h3>いま止めるもの</h3><ul><li>モルヒネ（8時の分も）</li><li>プレガバリン、ブロチゾラム、ロキソプロフェン、酸化マグネシウム</li></ul><h3>いま直すもの</h3><ul><li><b>導尿してカテーテル留置</b>。そのあとの多尿に注意し、尿量・血圧・K・Na を見る</li><li>K 5.6：心電図をとり、導尿後に再検</li><li><b>脊髄の圧迫</b>：足の力、会陰部の感覚、肛門の締まり</li></ul></div></div>"
+  },
+  {
+   "label": "設問 4",
+   "html": "<div class=\"info\"><h3>3時00分</h3><ul><li>2時15分に導尿し、950 mL の尿が出た。カテーテルは留置。目が覚めているあいだに診ると、両足の力・会陰部の感覚・肛門の締まりは正常だった</li><li>2時50分、<b>また呼びかけに目を開けなくなった。呼吸数 8/分、瞳孔 2 mm</b>。SpO2 は鼻カニュラ 1 L/分で 93%</li><li>ナロキソンをもう一度、合計 0.12 mg 静注すると、呼吸数 13/分、GCS 14 に戻った</li></ul></div><p class=\"say\">研修医「また効きました。眠くなったら打つ、という指示を出して、このまま一般病棟でいいですよね」</p><div class=\"q\"><span class=\"qn\">設問 4 / 5</span><p class=\"qt\">朝までの方針として、いちばん適切なものはどれですか。</p></div>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 4　選択肢",
+   "html": "<div class=\"q\"><span class=\"qn\">設問 4 / 5</span><p class=\"qt\">朝までの方針として、いちばん適切なものはどれですか。</p><ol class=\"ch\"><li><span>A</span>一般病棟で、SpO2 が 90% を切ったらナロキソンを打つ指示を出す</li><li><span>B</span>HCU に移し、呼吸数・鎮静の深さ・CO2 を続けて見る。呼吸を戻せた量の約3分の2を1時間量の目安に、ナロキソンの持続静注を始める</li><li><span>C</span>もう眠らないように、ナロキソン 2 mg をまとめて静注する</li><li><span>D</span>痛みが戻らないよう、モルヒネ徐放錠は予定どおり8時に飲んでもらう</li><li><span>E</span>酸素を 5 L/分に増やし、SpO2 99% を保つ</li></ol></div>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 4　正解は B",
+   "html": "<ol class=\"ch\"><li><span>A</span>一般病棟で、SpO2 が 90% を切ったらナロキソンを打つ指示を出す</li><li class=\"ok\"><span>B</span>HCU に移し、呼吸数・鎮静の深さ・CO2 を続けて見る。呼吸を戻せた量の約3分の2を1時間量の目安に、ナロキソンの持続静注を始める</li><li><span>C</span>もう眠らないように、ナロキソン 2 mg をまとめて静注する</li><li><span>D</span>痛みが戻らないよう、モルヒネ徐放錠は予定どおり8時に飲んでもらう</li><li><span>E</span>酸素を 5 L/分に増やし、SpO2 99% を保つ</li></ol><ul><li>ナロキソンの効果は <b>20〜90 分</b>。徐放錠はまだ吸収され、M6G は腎臓が戻るまで残る</li><li>徐放製剤・再発・持続静注が必要、の<b>どれか1つでも集中治療の対象</b>（Boyer）。この人は3つとも</li><li>0.12 mg で戻った → その3分の2、<b>0.08 mg/時</b>から始めて調整（Goldfrank らの目安。薬剤部と確かめる）</li><li><b>A・E</b>：酸素を吸っていると SpO2 は最後に下がる。<b>C</b>：長くは効かず、痛みと離脱症状が出る。<b>D</b>：同じことが起きる</li></ul>",
+   "cls": "ans"
+  },
+  {
+   "label": "設問 5",
+   "html": "<div class=\"info\"><h3>朝8時</h3><ul><li>HCU でナロキソンを持続静注中。呼吸数 14/分、GCS 15、SpO2 95%（室内気）。尿は毎時 200 mL 前後、K 4.9 mEq/L</li><li>本人「腰の痛みがまた強くなってきた」（<b>7/10</b>）</li><li>呼ばれて来た妻が泣いている。「<b>麻薬のせいで死にかけたんでしょう。もう二度と使わないでください</b>」</li></ul></div><div class=\"q\"><span class=\"qn\">設問 5 / 5</span><p class=\"qt\">妻と本人に、何が起きたかをどう説明しますか。あわせて、これからの痛みの治療をどう組み立てますか。</p></div>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 5　考え方",
+   "html": "<div class=\"two\"><div><h3>まず「痛みは必ず治療します」</h3><h3>説明すること</h3><ul><li>呼吸が弱くなり、危ない状態だった。怖い思いをさせたことを謝る</li><li>尿が出にくくなって腎臓の働きが落ち、薬がたまった</li><li>モルヒネはもう使わない。腎臓が弱くても使いやすい別の薬を、少量から</li></ul><h3>避けること</h3><ul><li>「適切な量でした」と守りに入る</li><li>「もう麻薬は使いません」と約束する</li></ul></div><div><h3>痛みの治療</h3><ol class=\"num\"><li><b>つなぎ</b>：アセトアミノフェン（量は添付文書で）。NSAID は使わない</li><li><b>替える</b>：重い腎機能障害では、フェンタニルかブプレノルフィンの注射（日本緩和医療学会 2020）。呼吸が安定してから少量で</li><li>貼り薬は、量が動く時期には急がない</li><li><b>骨転移に放射線治療</b>を相談</li></ol><p class=\"note\">説明の記録と、院内の医療安全への報告も。</p></div></div>"
+  },
+  {
+   "label": "解説　1. 酸素と換気を分けて考える",
+   "html": "<div class=\"two\"><div><div class=\"fig\"><svg viewBox=\"0 0 680 270\" role=\"img\" aria-label=\"肺胞の酸素分圧の計算。室内気では PaCO2 40 で約100、80 で約50 mmHg。酸素30%では PaCO2 40 で約164、80 で約114 mmHg\"><text x=\"24\" y=\"28\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">肺胞の酸素分圧（計算値、mmHg）</text><text x=\"24\" y=\"70\" font-family=\"sans-serif\" font-size=\"16\" fill=\"var(--ink, #1b1b1f)\">室内気・CO2 40</text><rect x=\"190\" y=\"50\" width=\"230\" height=\"30\" rx=\"6\" fill=\"var(--acc, #2f6fdd)\" opacity=\"0.35\"/><text x=\"430\" y=\"71\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">約 100</text><text x=\"24\" y=\"118\" font-family=\"sans-serif\" font-size=\"16\" fill=\"var(--ink, #1b1b1f)\">室内気・CO2 80</text><rect x=\"190\" y=\"98\" width=\"115\" height=\"30\" rx=\"6\" fill=\"var(--acc, #2f6fdd)\" opacity=\"1\"/><text x=\"315\" y=\"119\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">約 50</text><text x=\"24\" y=\"166\" font-family=\"sans-serif\" font-size=\"16\" fill=\"var(--ink, #1b1b1f)\">酸素 30%・CO2 40</text><rect x=\"190\" y=\"146\" width=\"377\" height=\"30\" rx=\"6\" fill=\"var(--acc, #2f6fdd)\" opacity=\"0.35\"/><text x=\"577\" y=\"167\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">約 164</text><text x=\"24\" y=\"214\" font-family=\"sans-serif\" font-size=\"16\" fill=\"var(--ink, #1b1b1f)\">酸素 30%・CO2 80</text><rect x=\"190\" y=\"194\" width=\"262\" height=\"30\" rx=\"6\" fill=\"var(--acc, #2f6fdd)\" opacity=\"1\"/><text x=\"462\" y=\"215\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">約 114</text><text x=\"24\" y=\"258\" font-family=\"sans-serif\" font-size=\"14\" fill=\"var(--mut, #5b5b66)\">濃い色が、換気が落ちて CO2 がたまった状態。酸素を吸うと、CO2 80 でも酸素は足りて見える</text></svg></div><p class=\"cap\">肺胞気の式（大気圧 760 mmHg、呼吸商 0.8）で計算</p></div><div><ul><li>室内気では、CO2 が 80 にたまると肺胞の酸素は約 50。SpO2 は大きく落ちる</li><li>酸素 30% なら、同じ CO2 80 でも約 114。<b>SpO2 は正常に見える</b></li><li>換気を半分に減らした研究で、SpO2 が下がったのは室内気の人だけ（Fu ら）</li><li>低酸素なのに<b>呼吸が速くない人</b>は、それだけで異常</li></ul></div></div>"
+  },
+  {
+   "label": "解説　2. どう気づくか",
+   "html": "<div class=\"two\"><div><div class=\"stat\"><b>46%</b><span>一般病棟で注射のオピオイドを使う人に、1回以上の呼吸抑制の出来事（PRODIGY、1,335人の連続監視）</span></div><div class=\"stat\"><b>62%</b><span>呼吸抑制の前に眠気があった（術後の訴訟例、Lee ら）</span></div></div><div><ul><li>眠っていない人の呼吸数が <b>12/分以下</b>なら強く疑う</li><li>縮瞳は、一緒に飲んだ薬によっては出ない</li><li>予測因子：60歳以上、男性、使い慣れていない、睡眠時の呼吸障害、慢性心不全</li><li>増量後の<b>昼間のうとうと</b>は、起こして会話が続くか確かめる</li></ul></div></div>"
+  },
+  {
+   "label": "解説　3. 腎臓と、重なる薬",
+   "html": "<table><thead><tr><th>薬</th><th>起きること</th><th>根拠</th></tr></thead><tbody><tr><th>モルヒネ</th><td>腎不全では M6G が髄液にたまり、24時間後まで上がり続ける</td><td>30 mg 1回で、24時間後の髄液 M6G が 15 倍（D’Honneur ら）</td></tr><tr><th>プレガバリン</th><td>腎機能に比例して抜けにくくなる</td><td>慢性腎臓病の入院患者で、ガバペンチノイドと呼吸抑制が関連（調整オッズ比 1.71）</td></tr><tr><th>鎮静薬の併用</th><td>オピオイドの作用を強める</td><td>内科の入院で、心肺停止・呼吸停止の調整オッズ比 3.83（Izrailtyan ら）</td></tr></tbody></table><ul><li>重い腎機能障害では、フェンタニルかブプレノルフィンの注射。モルヒネとコデインは避ける</li><li>「腎臓に安全」は「呼吸抑制を起こさない」ではない</li></ul>"
+  },
+  {
+   "label": "解説　4. 尿閉はオピオイドの副作用でもある",
+   "html": "<ul><li>オピオイドは便だけでなく、尿も出にくくする</li><li>NSAID を使う男性では急性尿閉のリスクが約2倍。使い始めにとくに高い（Verhamme ら）</li><li>高齢の人の尿閉は「もれる」「落ち着かない」「眠っている」で現れる</li><li><b>Cr が急に上がったら、点滴の前に膀胱と腎臓へエコー</b></li><li>骨転移のある人では、脊髄・馬尾の圧迫を必ず考える</li></ul>",
+   "cls": "big"
+  },
+  {
+   "label": "解説　5. ナロキソン",
+   "html": "<div class=\"three\"><div class=\"card\"><h3>少しずつ</h3><p>換気を助けながら 0.04 mg から。2分ごとに増やす。反応がないのに少量をくり返して時間を失わない</p></div><div class=\"card\"><h3>切れる</h3><p>20〜90 分。いちばん危ないのは、良くなって人が離れたあと</p></div><div class=\"card\"><h3>続ける</h3><p>戻せた量の約3分の2を1時間量の目安に持続静注。集中治療の場所で</p></div></div><ul><li>増やしても戻らなければ、脳幹の病気・ほかの鎮静薬・CO2 による意識障害を考え、挿管と頭部 CT へ</li><li>終末期に亡くなっていく過程では、痛みと不穏だけを強めることがある（Gilbey ら）。急な変化か、治せる原因があるか、本人の望みで見分ける</li></ul>"
+  },
+  {
+   "label": "症例の経過",
+   "html": "<div class=\"dx\"><small>診断</small><b>モルヒネによる呼吸抑制（II 型呼吸不全）</b><span>引き金は尿閉による腎後性の急性腎障害。プレガバリンとブロチゾラムが重なった</span></div><div class=\"two\"><div><div class=\"fig\"><svg viewBox=\"0 0 680 210\" role=\"img\" aria-label=\"この症例の流れ。1時10分に SpO2 低下、1時38分に換気補助とナロキソン、1時46分に改善、2時15分に導尿、2時50分に再び傾眠、3時20分に HCU で持続静注\"><line x1=\"40\" y1=\"100\" x2=\"640\" y2=\"100\" stroke=\"var(--line, #c9c9d1)\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"100\" r=\"9\" fill=\"var(--acc, #2f6fdd)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"50\" y=\"78\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">1:10</text><text x=\"50\" y=\"36\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">SpO2 84%</text><text x=\"50\" y=\"55\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">酸素で 97%</text></g><circle cx=\"165\" cy=\"100\" r=\"9\" fill=\"var(--acc, #2f6fdd)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"165\" y=\"134\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">1:38</text><text x=\"165\" y=\"156\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">換気補助</text><text x=\"165\" y=\"175\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">ナロキソン</text></g><circle cx=\"280\" cy=\"100\" r=\"9\" fill=\"var(--acc, #2f6fdd)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"280\" y=\"78\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">1:46</text><text x=\"280\" y=\"36\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">呼吸数 14</text><text x=\"280\" y=\"55\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">会話できる</text></g><circle cx=\"395\" cy=\"100\" r=\"9\" fill=\"var(--acc, #2f6fdd)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"395\" y=\"134\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">2:15</text><text x=\"395\" y=\"156\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">導尿</text><text x=\"395\" y=\"175\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">950 mL</text></g><circle cx=\"510\" cy=\"100\" r=\"9\" fill=\"var(--acc, #2f6fdd)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"510\" y=\"78\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">2:50</text><text x=\"510\" y=\"36\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">再び傾眠</text><text x=\"510\" y=\"55\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">呼吸数 8</text></g><circle cx=\"625\" cy=\"100\" r=\"9\" fill=\"var(--acc, #2f6fdd)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"625\" y=\"134\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">3:20</text><text x=\"625\" y=\"156\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">HCU へ</text><text x=\"625\" y=\"175\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">持続静注</text></g></svg></div></div><div><ul><li>HCU でナロキソン 0.08 mg/時 → 0.1 mg/時、翌日の昼に終了</li><li>Cr は4日後に 1.1。MRI で脊髄の圧迫なし</li><li>翌日の夕方からフェンタニル持続注射を少量で。腰椎に放射線治療</li><li>痛み 2〜3/10、3週間後に自宅へ退院</li></ul></div></div>"
+  }
+ ]
+}
