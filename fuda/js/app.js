@@ -26,7 +26,7 @@ const SND={card:()=>env.hana?(se('place',.75,0,.82),tone(170,0,.06,.1,'sine')):s
 const EVS={deal:'deal',play:'card',put:'card',get:'take',flip:'draw',draw:'draw',meld:'fan',pair:'take',take:'take',chip:'chip',settle:'pot',rev:'acc',koi:'acc',doubt:'acc',cut:'acc',yaku:'acc'};
 
 /* ---- BGM ---- 頭（f）から鳴らし、s〜e をくり返す。前奏つきの曲は f:0（_tools/mkloop*.py） */
-const BG={hana:{u:'bgm-hana.m4a?v=2',e:31.8866},trump:{u:'bgm-trump.m4a',e:70.9218},sol:{u:'bgm-sol.m4a',e:76.7802},yoko:{u:'bgm-yoko.m4a',f:0,s:16.188,e:51.115},bet:{u:'bgm-bet.m4a',f:0,s:5.558,e:53.557},speed:{u:'bgm-speed.m4a',f:0,s:14.438,e:46.492},kekka:{u:'bgm-kekka.m4a',f:0,s:15.766,e:53.681,a:.02}};
+const BG={hana:{u:'bgm-hana.m4a?v=2',e:31.8866},trump:{u:'bgm-trump.m4a?v=2',f:0,s:14.488,e:100.566},sol:{u:'bgm-sol.m4a',e:76.7802},yoko:{u:'bgm-yoko.m4a',f:0,s:16.188,e:51.115},bet:{u:'bgm-bet.m4a',f:0,s:5.558,e:53.557},speed:{u:'bgm-speed.m4a',f:0,s:14.438,e:46.492},kekka:{u:'bgm-kekka.m4a',f:0,s:15.766,e:53.681,a:.02}};
 const GB={poker:'bet',blackjack:'bet',highlow:'bet',bacc:'bet',speed:'speed'},bgOf=g=>GB[g]||(FD.games[g].cat==='hana'?'hana':'trump');
 let bgN=null,bgW='';const bgG=()=>.32*Math.pow(SET.bv/50,1.5);
 function bgm(k){bgW=k||'';const on=SET.bv>0&&k&&!document.hidden;

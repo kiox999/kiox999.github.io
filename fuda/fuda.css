@@ -282,3 +282,4 @@ body[data-v=lobby]:has(#spn:not([hidden])) #stf{top:10px;bottom:auto}
 .lay{display:inline-grid;margin-right:calc(var(--cw)*.24)}.lay>.c{grid-area:1/1}.lay>.c+.c{translate:26% 12%;z-index:3}.fg>.c.hot,.lay>.c.hot{box-shadow:0 0 14px 3px rgba(255,205,60,.75)}
 .pbar b{min-width:0}.pbar #pr{flex:none;margin-right:8px}@media(max-width:430px){.pbar b{font-size:16px}.pbar #bk,.pbar #hi,.pbar button:last-child{width:40px}}
 #sb{overflow:clip;overflow-clip-margin:14px}
+.lgo{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px;line-height:1.5}.lgo dt{font-weight:700;color:#fff;background:#b02c10;border-radius:6px;padding:0 8px;align-self:start}.lgo dt:nth-of-type(2){background:#4a4a55}.lgo dd{margin:0}
