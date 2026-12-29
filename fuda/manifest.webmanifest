@@ -26,5 +26,35 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "id": "/fuda/",
+  "description": "花札とトランプ29種。CPU対戦とソリティアは、通信なしでも遊べます。",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "orientation": "any",
+  "screenshots": [
+    {
+      "src": "icons/shot-1.png",
+      "sizes": "780x1560",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "店先"
+    },
+    {
+      "src": "icons/shot-2.png",
+      "sizes": "780x1560",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "こいこい"
+    },
+    {
+      "src": "icons/shot-3.png",
+      "sizes": "1366x768",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "大富豪"
+    }
   ]
 }
