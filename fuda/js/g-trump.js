@@ -246,7 +246,7 @@ const spM=(S,p)=>{const o=[];S.hand[p].forEach((c,i)=>{if(c!==null)[0,1].forEach
 FD.spM=spM;
 FD.reg({
   id:'speed',cat:'trump',name:'スピード',min:2,max:2,n:2,sub:'2人',lv:true,live:true,
-  opts:[],
+  opts:[{k:'lit',l:'出せる札を光らせる',b:1,d:true}],
   all:S=>[S.stock,S.hand,S.pile],
   init(S){S.stock=[0,1].map(p=>shuffle(S,range(52).filter(c=>[1,2].includes(suit(c))===(p===0))));S.hand=S.stock.map(s=>s.splice(-4));S.pile=[[],[]];S.phase='flip';S.wait=1;ev(S,'deal')},
   actors(S){return S.phase==='play'?[0,1].filter(p=>spM(S,p).length):[]},
