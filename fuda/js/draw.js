@@ -8,7 +8,7 @@ const IC={},img=k=>IC[k]||(IC[k]=URL.createObjectURL(new Blob([k==='hb'?FD.hanaB
 FD.img=img;
 const env=FD.env={W:390,H:800,hana:false,month:true,names:[],kinds:[],me:0,left:0};
 const card=FD.card=(c,o={})=>{const h=o.h!==undefined?o.h:env.hana,b=c==null||o.back,k=b?(h?'hb':'tb'):(h?'h'+c:'t'+c%100),nm=b?'裏の札':h?FD.hana.name(c):FD.suit(c)===4?'ジョーカー':FD.SN[suit(c)]+'の'+FD.RN[rank(c)],key=o.k!==undefined?o.k:b?'':(h?'h':'t')+c,t=o.a&&!o.off?'button':'span';
-  return `<${t} class="c${h?' ch':''} ${o.cls||''}"${key?` data-k="${key}"`:''}${o.f?` data-f="${o.f}"`:''}${t==='button'?` type="button" data-a="${o.a}"`:''}${o.w?` style="--cw:${o.w}px"`:''}${o.st?` style="${o.st}"`:''}><img src="${img(k)}" alt="${nm}" draggable="false">${h&&!b&&env.month&&!o.nm?`<i>${month(c)+1}</i>`:''}</${t}>`};
+  return `<${t} class="c${h?' ch':''} ${o.cls||''}"${key?` data-k="${key}"`:''}${o.f?` data-f="${o.f}"`:''}${t==='button'?` type="button" data-a="${o.a}"`:''}${o.w?` style="--cw:${o.w}px"`:''}${o.st?` style="${o.st}"`:''}><img src="${img(k)}" alt="${nm}" draggable="false" decoding="sync">${h&&!b&&env.month&&!o.nm?`<i>${month(c)+1}</i>`:''}</${t}>`};
 const btn=(a,t,c='',off)=>`<button type="button" class="btn ${c}" data-a="${a}"${off?' disabled':''}>${t}</button>`;
 FD.btn=btn;
 /* 手札：幅に合わせて段と重なりを決める */
