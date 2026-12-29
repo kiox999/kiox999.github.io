@@ -3017,6 +3017,7 @@ function trThs(){ return TR && TR.alt ? TR_TH2 : TR_TH; }
 function trThIdx(n){ var k = 0; trThs().forEach(function(t, i){ if(n >= t.at) k = i; }); return k; }
 function trHex(h){ return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)]; }
 function trMix(a, b, k){ var A = trHex(a), B = trHex(b); return 'rgb('+A.map(function(v, i){ return Math.round(v + (B[i] - v) * k); }).join(',')+')'; }
+function trSpeed(n, alt){ return alt && n > 10 ? Math.min(20, TR_V0 * Math.pow(1.045, 10) * Math.pow(1.025, n - 10)) : Math.min(27, TR_V0 * Math.pow(1.045, n)); }
 function trStart(){
   trStop();
   TR = {alt:TR_ALT, th:0, thFrom:0, thT:0, stars:Array.from({length:70}, function(){ return [Math.random(), Math.random() * 0.95, Math.random()]; }), n:0, used:{}, v:TR_V0, camZ:-4, cz:0, camX:0, raf:0, last:performance.now(), run:false, mode:'go', tCrash:0, hist:[], shake:0, clack:0, beep:0, parts:[]};
@@ -3133,7 +3134,8 @@ function trFrame(now){
       else { trLog(true); TR.n++; if(TR.alt) bsfx('ok'); else SND.ok(); $('trN').textContent = TR.n+' '+trU(); TR.ok = 1; var ni = trThIdx(TR.n); if(ni !== TR.th){ TR.thFrom = TR.th; TR.th = ni; TR.thT = now; trBan(TR_CLS[TR_CLS.length - 1 - ni][1]+'ランク　'+trThs()[ni].name+'へ', '#ffe27a'); if(TR.alt) bsfx('rank'); else { SND.combo(); tone([[660,0,.1,'sine',.1],[880,.1,.1,'sine',.1],[1320,.2,.25,'sine',.1]]); } } else if(TR.n % 10 === 0){ trBan(TR.n+' '+trU()+' 通過！', '#ffe27a'); if(TR.alt) bsfx('rank'); else SND.combo(); } } }
     if(TR.mode === 'go' && TR.cz >= s.zf + TR_S){
       TR.hist.push({bx:s.bx, off:q.offs[q.sel], zf:s.zf}); if(TR.hist.length > 2) TR.hist.shift();
-      TR.v = Math.min(27, TR_V0 * Math.pow(1.045, TR.n));
+      /* ボートはつづりを見分ける時間がいるので、10門より先は速くなり方をゆるめ、上限も低くする（10門まではトロッコと同じ） */
+      TR.v = trSpeed(TR.n, TR.alt);
       TR.seg = {bx:s.bx + q.offs[q.sel] * TR_W, z0:s.zf + TR_S, zf:s.zf + TR_S + TR_L, cz0:TR.cz, q:TR.nq}; TR.nq = trQuiz(TR.n + 1);
       trShowQ();
     }
