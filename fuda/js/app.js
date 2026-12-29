@@ -20,14 +20,18 @@ const snap=(v=.35,f=1700,t=0)=>{v*=SET.sv/50;const a=ctx();if(!a||a.state!=='run
 const SND={card:()=>{snap(.5,env.hana?1100:2000);if(env.hana)tone(190,0,.07,.16,'sine')},deal:()=>range(5,i=>snap(.25,1800,i*.07)),chip:()=>{tone(2300,0,.05,.05,'square');tone(2900,.05,.06,.05,'square')},acc:()=>{tone(392,0,.16,.12);tone(587,.09,.3,.12)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.32,.11)),lose:()=>[392,330,262].forEach((f,i)=>tone(f,i*.13,.3,.09)),turn:()=>tone(880,0,.12,.05,'sine')};
 const EVS={deal:'deal',play:'card',put:'card',get:'card',flip:'card',draw:'card',meld:'card',pair:'card',take:'card',chip:'chip',settle:'chip',rev:'acc',koi:'acc',doubt:'acc',cut:'acc',yaku:'acc'};
 
-/* ---- BGM ---- 前後に0.5秒の余白をつけた1周分。loopStart〜loopEnd をくり返す（_tools/mkloop.py） */
-const BG={hana:{u:'bgm-hana.m4a?v=2',e:31.8866},trump:{u:'bgm-trump.m4a',e:70.9218},sol:{u:'bgm-sol.m4a',e:76.7802}};let bgN=null,bgW='';const bgG=()=>.32*Math.pow(SET.bv/50,1.5);
+/* ---- BGM ---- 頭（f）から鳴らし、s〜e をくり返す。前奏つきの曲は f:0（_tools/mkloop*.py） */
+const BG={hana:{u:'bgm-hana.m4a?v=2',e:31.8866},trump:{u:'bgm-trump.m4a',e:70.9218},sol:{u:'bgm-sol.m4a',e:76.7802},yoko:{u:'bgm-yoko.m4a',f:0,s:16.188,e:51.115},bet:{u:'bgm-bet.m4a',f:0,s:5.558,e:53.557},speed:{u:'bgm-speed.m4a',f:0,s:14.438,e:46.492}};
+const GB={poker:'bet',blackjack:'bet',speed:'speed'},bgOf=g=>GB[g]||(FD.games[g].cat==='hana'?'hana':'trump');
+let bgN=null,bgW='';const bgG=()=>.32*Math.pow(SET.bv/50,1.5);
 function bgm(k){bgW=k||'';const on=SET.bv>0&&k&&!document.hidden;
   if(bgN&&(!on||bgN.k!==k)){const n=bgN,a=n.g.context;bgN=null;n.g.gain.cancelScheduledValues(a.currentTime);n.g.gain.setTargetAtTime(0,a.currentTime,.18);setTimeout(()=>{try{n.s.stop()}catch(e){}},900)}
   if(!on||bgN)return;const a=mctx(),B=BG[k];if(!a)return;
-  const go=()=>{if(bgW!==k||!SET.bv||document.hidden||bgN)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=B.b;s.loop=true;s.loopStart=.5;s.loopEnd=Math.min(B.e,B.b.duration);g.gain.value=0;g.gain.setTargetAtTime(bgG(),a.currentTime,.35);s.connect(g).connect(a.destination);s.start(0,.5);bgN={k,s,g}};
+  const go=()=>{if(bgW!==k||!SET.bv||document.hidden||bgN)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=B.b;s.loop=true;s.loopStart=B.s||.5;s.loopEnd=Math.min(B.e,B.b.duration);g.gain.value=0;g.gain.setTargetAtTime(bgG(),a.currentTime,.35);s.connect(g).connect(a.destination);s.start(0,B.f===0?0:.5);bgN={k,s,g}};
   if(B.b){go();return}if(B.l)return;B.l=1;fetch(B.u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>a.decodeAudioData(b,y,n))).then(b=>{B.b=b;B.l=0;go()}).catch(()=>{B.l=0})}
 document.addEventListener('visibilitychange',()=>bgm(bgW));
+/* 横丁の曲は、最初にどこか触ってから（それまでブラウザが音を止めている） */
+['click','keydown'].forEach(t=>addEventListener(t,function f(e){removeEventListener(t,f);if(!bgW&&!(e.target.closest&&e.target.closest('a')))bgm('yoko')}));
 /* 札の絵を先に読んでおく（配られた直後に白くならないように） */
 const PL={};const preload=h=>{const k=h?'h':'t';if(PL[k])return;PL[k]=range(h?48:54,i=>k+i).concat(k+'b').map(x=>{const i=new Image();i.src=FD.img(x);if(i.decode)i.decode().catch(()=>{});return i})};
 
@@ -38,7 +42,7 @@ const trap=()=>{if(!history.state||!history.state.f)history.pushState({f:1},'')}
 const dlg=(h,cls='')=>{trap();const d=$('#dlg');d.className=cls;d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;return d};
 const shut=()=>{const d=$('#dlg');if(d.open)d.close()};
 const head=t=>`<div class="dh"><h2>${t}</h2><button type="button" class="xb" data-d="close" aria-label="閉じる">×</button></div>`;
-const show=v=>{if(v!=='play')bgm('');if(v!=='play'&&ro){ro=false;rk='';$('#rp').hidden=true;$('#play').classList.remove('dock');$('#rb').setAttribute('aria-expanded',false)}['home','lobby','play'].forEach(x=>$('#'+x).hidden=x!==v);document.body.dataset.v=v;if(v!=='home')trap();scrollTo(0,0)};
+const show=v=>{if(v!=='play'&&AC)bgm('yoko');if(v!=='play'&&ro){ro=false;rk='';$('#rp').hidden=true;$('#play').classList.remove('dock');$('#rb').setAttribute('aria-expanded',false)}['home','lobby','play'].forEach(x=>$('#'+x).hidden=x!==v);document.body.dataset.v=v;if(v!=='home')trap();scrollTo(0,0)};
 
 /* ---- カシス ---- 持ちこんだ分は fuda-esc に控え、ゲームが途切れても返せるようにする */
 const bal=()=>K.balance(),purse=()=>{$('#bal').textContent=bal().toLocaleString('ja-JP')};
@@ -77,7 +81,7 @@ const askName=(t,go)=>{dlg(head(t)+`<form class="db" id="nf"><label class="fl">�
 
 /* ================= 遊ぶ ================= */
 const saveLive=()=>{if(!cur||!cur.H)return;const H=cur.H;ls('fuda-live',H.S.over?null:{mode:cur.mode,g:H.g,S:H.S,seats:H.seats,o:H.o,lv:H.lv,sid:H.sid,stake:H.stake,room:room?room.save():null})};
-function begin(c){const hn=FD.games[c.g].cat==='hana';preload(hn);bgm(hn?'hana':'trump');cur=Object.assign({s:{},last:0,bub:{}},c);shut();show('play');$('#play').className=(FD.games[cur.g].cat==='hana'?'hana':'trump');$('#sheet').hidden=true;$('#tbl').innerHTML=''}
+function begin(c){const hn=FD.games[c.g].cat==='hana';preload(hn);bgm(bgOf(c.g));cur=Object.assign({s:{},last:0,bub:{}},c);shut();show('play');$('#play').className=(FD.games[cur.g].cat==='hana'?'hana':'trump');$('#sheet').hidden=true;$('#tbl').innerHTML=''}
 function mkHost(c){const H=new FD.Host(Object.assign({speed:SPD(),send:(q,p)=>{const s=H.seats[q];if(s.k==='me')onPack(p);else if(room&&s.pid)room.view(s.pid,p)},save:saveLive},c));return H}
 function playCpu(){
   const P=pick,G=FD.games[P.id],sid=Date.now().toString(36);keep();settleOld();if(G.cash&&P.o.stake&&!payIn(P.id,P.o.buy,sid)){toast('カシスが足りません');setup(P.id);return}
@@ -207,7 +211,7 @@ function ruleDraw(){if(!ro)return;const e=$('#rp'),id=sol?pick.id:cur&&cur.g,b=e
 /* 音量：左のスピーカーで消す・戻す */
 const volRow=(k,t)=>`<div class="vol${SET[k]?'':' off'}" data-vr="${k}"><button type="button" data-vm="${k}" aria-label="${t}を消す" aria-pressed="${!SET[k]}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><label for="v-${k}">${t}</label><input type="range" id="v-${k}" data-v="${k}" min="0" max="100" step="5" value="${SET[k]}"><output>${SET[k]}</output></div>`;
 function setVol(k,v){const was=SET[k];SET[k]=v;if(v)SET[k+'0']=v;saveSet();const r=$(`[data-vr=${k}]`);if(r){r.classList.toggle('off',!v);r.querySelector('output').textContent=v;r.querySelector('input').value=v;r.querySelector('button').setAttribute('aria-pressed',!v)}
-  if(k==='bv'){if(bgN&&v){const a=bgN.g.context;bgN.g.gain.cancelScheduledValues(a.currentTime);bgN.g.gain.setTargetAtTime(bgG(),a.currentTime,.05)}else if(!!was!==!!v)bgm(cur?(FD.games[cur.g].cat==='hana'?'hana':'trump'):sol?'sol':'')}}
+  if(k==='bv'){if(bgN&&v){const a=bgN.g.context;bgN.g.gain.cancelScheduledValues(a.currentTime);bgN.g.gain.setTargetAtTime(bgG(),a.currentTime,.05)}else if(!!was!==!!v)bgm(cur?bgOf(cur.g):sol?'sol':'yoko')}}
 function menu(){const id=sol?pick.id:cur?cur.g:'koikoi';dlg(head('設定')+`<div class="db">${volRow('bv','BGM')}${volRow('sv','効果音')}<div class="row"><span>進む速さ</span>${seg('sp',[[0,'ゆっくり'],[1,'ふつう'],[2,'はやい']],SET.sp,'進む速さ')}</div><div class="tg"><label><input type="checkbox" data-x="quick"${SET.quick?' checked':''}><span>1回のタップで出す</span></label>${FD.games[id]&&FD.games[id].cat==='hana'?`<label><input type="checkbox" data-x="month"${SET.month?' checked':''}><span>月の数字</span></label>`:''}</div></div>`)}
 const D={close:shut,cpu:playCpu,net(){setup(pick.id,1)},mk:make,sol:newSol,solc(){const s=FD.solSaved()[pick.id];Object.assign(pick.o,s.o);playSol(s)},pause(){exit(true)},quit(){exit()}};
 const Lb={share,start:startRoom,leave(){shut();room.leave();room=null;home()},kick(i){room.kick(i)},rule(){dlg(head('ゲームを選ぶ')+`<div class="db gl">${FD.order.map(i=>btn('l:game:'+i,NM(i))).join('')}</div>`)},game(i){pick=Object.assign({id:i},getO(i));setup(i,1);const b=$('#dlg [data-a="d:mk"]');b.textContent='これにする';b.dataset.a='l:set'},
