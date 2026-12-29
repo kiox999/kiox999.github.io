@@ -1,6 +1,6 @@
 /* fuda：オフラインでも遊べるように。PRE は最初にまとめて保存し、ほかは開いたときに保存する */
-var N = 'fuda', V = N + '-67dd4de167';
-var PRE = ["./", "manifest.webmanifest", "icons/icon-192.png", "/common/koubou.js", "/common/kashiore-gothic.css", "fuda.css?v=f9b0d55aa4", "js/core.js?v=be42ca1e0b", "js/glyphs.js?v=95c2c43cb4", "js/hana-art.js?v=a357416881", "js/trump-art.js?v=dfe8bfb4af", "js/g-hana.js?v=168bb432dc", "js/g-trump.js?v=3356177e76", "js/g-trick.js?v=330318c019", "js/g-cash.js?v=cc978ca83e", "js/rules.js?v=73df7a49f2", "js/host.js?v=94906edb7a", "js/net.js?v=3798b7af72", "js/draw.js?v=4f03f06eeb", "js/solver.js?v=b32ed47c4f", "js/solitaire.js?v=80192c656e", "js/app.js?v=e597ad9891"];
+var N = 'fuda', V = N + '-79bb13394c';
+var PRE = ["./", "manifest.webmanifest", "icons/icon-192.png", "/common/koubou.js", "/common/kashiore-gothic.css", "fuda.css?v=f9b0d55aa4", "js/core.js?v=be42ca1e0b", "js/glyphs.js?v=95c2c43cb4", "js/hana-art.js?v=a357416881", "js/trump-art.js?v=dfe8bfb4af", "js/g-hana.js?v=168bb432dc", "js/g-trump.js?v=3356177e76", "js/g-trick.js?v=330318c019", "js/g-cash.js?v=cc978ca83e", "js/rules.js?v=73df7a49f2", "js/host.js?v=94906edb7a", "js/net.js?v=3798b7af72", "js/draw.js?v=4f03f06eeb", "js/solver.js?v=b32ed47c4f", "js/solitaire.js?v=80192c656e", "js/app.js?v=b1e25c9af8"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
     return Promise.all(PRE.map(function (u) { return c.add(new Request(u, { cache: 'reload' })).catch(function () {}); }));

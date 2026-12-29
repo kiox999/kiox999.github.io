@@ -32,4 +32,4 @@ def bake(x,out,A,L,xf):
     rm=lambda i:round(float(20*np.log10(np.sqrt((y[i:i+int(.3*sr)]**2).mean())+1e-9)),1)
     print('  →',out,'loopStart',round(a/sr,4),'loopEnd',round(b/sr,4),'peak',round(float(np.abs(z).max()),2),'つなぎ目 前',[rm(b-int(.3*sr)*j) for j in(3,2,1)],'後',[rm(a+int(.3*sr)*j) for j in(0,1,2)],'段差',round(float(np.abs(y[b-1]-y[a]).max()),4))
 if __name__=='__main__':
-    for f,o,A,L in[('a7d06da9-Matsuri_Night_Market.mp3','bgm-yoko',16.21,34.927),('c8140144-Late-Table_Blues.mp3','bgm-bet',5.58,47.999),('321ab547-Nimble_Pursuit.mp3','bgm-speed',14.46,32.054)]:bake(load(f),o,A,L,.2)
+    for f,o,A,L in[('a7d06da9-Matsuri_Night_Market.mp3','bgm-yoko',16.21,34.927),('c8140144-Late-Table_Blues.mp3','bgm-bet',5.58,47.999),('321ab547-Nimble_Pursuit.mp3','bgm-speed',14.46,32.054),('95485c21-Matsuri_no_Owari.mp3','bgm-kekka',15.788,37.915)]:bake(load(f),o,A,L,.2)

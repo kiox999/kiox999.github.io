@@ -21,14 +21,16 @@ const SND={card:()=>{snap(.5,env.hana?1100:2000);if(env.hana)tone(190,0,.07,.16,
 const EVS={deal:'deal',play:'card',put:'card',get:'card',flip:'card',draw:'card',meld:'card',pair:'card',take:'card',chip:'chip',settle:'chip',rev:'acc',koi:'acc',doubt:'acc',cut:'acc',yaku:'acc'};
 
 /* ---- BGM ---- 頭（f）から鳴らし、s〜e をくり返す。前奏つきの曲は f:0（_tools/mkloop*.py） */
-const BG={hana:{u:'bgm-hana.m4a?v=2',e:31.8866},trump:{u:'bgm-trump.m4a',e:70.9218},sol:{u:'bgm-sol.m4a',e:76.7802},yoko:{u:'bgm-yoko.m4a',f:0,s:16.188,e:51.115},bet:{u:'bgm-bet.m4a',f:0,s:5.558,e:53.557},speed:{u:'bgm-speed.m4a',f:0,s:14.438,e:46.492}};
+const BG={hana:{u:'bgm-hana.m4a?v=2',e:31.8866},trump:{u:'bgm-trump.m4a',e:70.9218},sol:{u:'bgm-sol.m4a',e:76.7802},yoko:{u:'bgm-yoko.m4a',f:0,s:16.188,e:51.115},bet:{u:'bgm-bet.m4a',f:0,s:5.558,e:53.557},speed:{u:'bgm-speed.m4a',f:0,s:14.438,e:46.492},kekka:{u:'bgm-kekka.m4a',f:0,s:15.766,e:53.681,a:.02}};
 const GB={poker:'bet',blackjack:'bet',speed:'speed'},bgOf=g=>GB[g]||(FD.games[g].cat==='hana'?'hana':'trump');
 let bgN=null,bgW='';const bgG=()=>.32*Math.pow(SET.bv/50,1.5);
 function bgm(k){bgW=k||'';const on=SET.bv>0&&k&&!document.hidden;
   if(bgN&&(!on||bgN.k!==k)){const n=bgN,a=n.g.context;bgN=null;n.g.gain.cancelScheduledValues(a.currentTime);n.g.gain.setTargetAtTime(0,a.currentTime,.18);setTimeout(()=>{try{n.s.stop()}catch(e){}},900)}
   if(!on||bgN)return;const a=mctx(),B=BG[k];if(!a)return;
-  const go=()=>{if(bgW!==k||!SET.bv||document.hidden||bgN)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=B.b;s.loop=true;s.loopStart=B.s||.5;s.loopEnd=Math.min(B.e,B.b.duration);g.gain.value=0;g.gain.setTargetAtTime(bgG(),a.currentTime,.35);s.connect(g).connect(a.destination);s.start(0,B.f===0?0:.5);bgN={k,s,g}};
-  if(B.b){go();return}if(B.l)return;B.l=1;fetch(B.u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>a.decodeAudioData(b,y,n))).then(b=>{B.b=b;B.l=0;go()}).catch(()=>{B.l=0})}
+  const go=()=>{if(bgW!==k||!SET.bv||document.hidden||bgN)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=B.b;s.loop=true;s.loopStart=B.s||.5;s.loopEnd=Math.min(B.e,B.b.duration);g.gain.value=0;g.gain.setTargetAtTime(bgG(),a.currentTime,B.a||.35);s.connect(g).connect(a.destination);s.start(0,B.f===0?0:.5);bgN={k,s,g}};
+  bgLoad(k).then(ok=>ok&&go())}
+/* 先に読んでおく（最終結果の曲は、対戦が終わった時点で読みはじめる） */
+const bgLoad=k=>{const B=BG[k],a=mctx();if(!a||!SET.bv)return Promise.resolve(0);return B.l=B.l||fetch(B.u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>a.decodeAudioData(b,y,n))).then(b=>{B.b=b;return 1}).catch(()=>{B.l=0;return 0})};
 document.addEventListener('visibilitychange',()=>bgm(bgW));
 /* 横丁の曲は、最初にどこか触ってから（それまでブラウザが音を止めている） */
 ['click','keydown'].forEach(t=>addEventListener(t,function f(e){removeEventListener(t,f);if(!bgW&&!(e.target.closest&&e.target.closest('a')))bgm('yoko')}));
@@ -113,7 +115,7 @@ function onPack(p){
   if(p.act&&!was&&V.n>1&&!V.over&&FD.games[V.g].id!=='speed')SND.turn();
   const w=ne.find(x=>x.t==='win'||x.t==='settle'||x.t==='over');if(w){const d=w.d?w.d[me]:null,good=d!=null?d>0:V.over&&V.rank?V.rank.some(r=>r.s===me&&r.r===1):w.s===me;setTimeout(()=>good?SND.win():d===0||0||d==null&&w.s<0?0:SND.lose(),250)}
   if(V.over&&!cur.done){cur.done=true;if(V.n>1||FD.games[V.g].cash){const r=REC.g[V.g]=REC.g[V.g]||{n:0,w:0};r.n++;if(FD.games[V.g].cash?V.chip[me]>V.o.buy:V.rank.some(x=>x.s===me&&x.r===1))r.w++;ls('fuda-v1',REC)}if(p.stake)cur.back=payOut();if(cur.mode==='guest')ls('fuda-live',null)}
-  clearTimeout(cur.sh);const need=V.phase==='end'||V.over;if(!need)$('#sheet').hidden=true;else if(!$('#sheet').hidden)sheet();else cur.sh=setTimeout(()=>{if(cur&&!cur.hide)sheet()},V.g==='poker'||V.g==='blackjack'||V.g==='oicho'?1500:1300)}
+  if(V.over&&AC)bgLoad('kekka');clearTimeout(cur.sh);const need=V.phase==='end'||V.over;if(!need)$('#sheet').hidden=true;else if(!$('#sheet').hidden)sheet();else cur.sh=setTimeout(()=>{if(cur&&!cur.hide)sheet()},V.g==='poker'||V.g==='blackjack'||V.g==='oicho'?1500:1300)}
 
 /* 札の移動を見せながら描きなおす */
 function patch(root,h){
@@ -156,7 +158,7 @@ function act(a){if(!cur||!a||cur.busy)return;if(cur.H){const q=cur.H.seats.findI
 function sheet(){
   const{V,me}=cur.pack,G=FD.games[V.g],U=FD.UI[V.g],own=cur.mode!=='guest';let h;const fin=V.over&&(cur.fin||!U.sum||G.cash);
   if(!fin){const s=U.sum(V,me);h=`<h2${s.small?' class="sm"':''}>${s.t}</h2>${s.sub?`<p class="sub">${s.sub}</p>`:''}${s.h}<div class="acts">${V.over?btn('fin','最終結果','pri'):own?btn('next','次へ','pri'):'<p class="nt">部屋主を待っています</p>'}${G.cash&&!V.over?btn('quit','やめる'):''}</div>`}
-  else{const w=V.rank.filter(r=>r.r===1),top=w.some(r=>r.s===me),d=G.cash?V.chip[me]-V.o.buy:0;h=G.cash?`<h2>${d>=0?'おつかれさま':'チップ切れ'}</h2><p class="pl">${d>=0?'+':''}${d}${V.o.stake?'カシス':''}</p>`:V.n===1?`<h2>おわり</h2><p class="pl">${V.rank[0].l}</p>`:`<h2>${w.length>1&&top?'同点1位':top?'優勝！':FD.nm(w[0].s)+'の優勝'}</h2><ol class="rk">${V.rank.map(r=>`<li class="${r.s===me?'me':''}"><b>${r.r}</b><span>${FD.nm(r.s)}</span><em>${r.l}</em></li>`).join('')}</ol>`;
+  else{const w=V.rank.filter(r=>r.r===1),top=w.some(r=>r.s===me),d=G.cash?V.chip[me]-V.o.buy:0;if(d>=0)bgm('kekka');h=G.cash?`<h2>${d>=0?'おつかれさま':'チップ切れ'}</h2><p class="pl">${d>=0?'+':''}${d}${V.o.stake?'カシス':''}</p>`:V.n===1?`<h2>おわり</h2><p class="pl">${V.rank[0].l}</p>`:`<h2>${w.length>1&&top?'同点1位':top?'優勝！':FD.nm(w[0].s)+'の優勝'}</h2><ol class="rk">${V.rank.map(r=>`<li class="${r.s===me?'me':''}"><b>${r.r}</b><span>${FD.nm(r.s)}</span><em>${r.l}</em></li>`).join('')}</ol>`;
     h+=`<div class="acts">${cur.mode==='cpu'?btn('again','もう一回','pri'):cur.mode==='host'?btn('back','部屋にもどる','pri'):'<p class="nt">部屋主を待っています</p>'}${btn('exit','やめる')}</div>`}
   const e=$('#sheet');e.innerHTML=`<div class="sh">${h}<button type="button" class="peek" data-a="peek">場を見る</button></div>`;e.hidden=false}
 
@@ -197,7 +199,7 @@ async function share(){const t={title:'切り札横丁',text:`切り札横丁の
 /* ================= ひとり遊び ================= */
 async function playSol(sv){preload(false);bgm('sol');const P=pick;keep();if(!sv){const k=playSol.k=(playSol.k||0)+1;if($('#dlg').open||sol)dlg('<div class="db ct"><p>配っています…</p></div>');sv=await FD.solDeal(P.id,P.o);if(playSol.k!==k||!$('#dlg').open)return}shut();$('#sdead').hidden=true;show('play');$('#play').className='trump';$('#sheet').hidden=true;$('#tbl').hidden=true;$('#sol').hidden=false;env.hana=false;$('#pt').textContent=NM(P.id);const tf=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;if(sol)sol.stop();
   sol=new FD.Sol($('#sb'),P.id,P.o,sv,{snd:x=>SND.card(),say:toast,dead(s){const n=s.back;$('#sdead').innerHTML=`<p><b>詰み</b>もう完成できません</p><div class="btns">${n>=0?btn('s:back',`${n+1}手戻す<small>まだ解ける所まで</small>`,'pri'):''}${btn('s:new','配りなおす',n>=0?'':'pri')}${btn('s:keep','続ける')}</div>`;if($('#sdead').hidden)SND.lose();$('#sdead').hidden=false},info(s){if(s.st!=='dead')$('#sdead').hidden=true;$('#pr').textContent=`${tf(s.S.t0)}　${s.S.mv}手`;$('#sbt').innerHTML=btn('s:undo','戻す','',!s.h.length)+btn('s:hint','ヒント','hb')+btn('s:new','配りなおす')+(s.canFin()?btn('s:fin','仕上げる','pri'):'')+(P.id==='spider'?btn('s:deal',`山札をめくる（${s.S.st.length/10}）`,'',!s.S.st.length):'')},
-    win(s){SND.win();const r=REC.g[P.id]=REC.g[P.id]||{n:0,w:0};r.w++;r.n=Math.max(r.n,r.w);const b=!r.b||s.S.t0<r.b;if(b)r.b=s.S.t0;ls('fuda-v1',REC);$('#sheet').innerHTML=`<div class="sh"><h2>完成！</h2><p class="pl">${tf(s.S.t0)}　${s.S.mv}手</p><p class="nt">${b?'自己ベスト':'自己ベスト '+tf(r.b)}</p><div class="acts">${btn('s:new','もう一回','pri')}${btn('exit','やめる')}</div></div>`;$('#sheet').hidden=false}})}
+    win(s){SND.win();setTimeout(()=>{if(sol===s&&!$('#sheet').hidden)bgm('kekka')},900);const r=REC.g[P.id]=REC.g[P.id]||{n:0,w:0};r.w++;r.n=Math.max(r.n,r.w);const b=!r.b||s.S.t0<r.b;if(b)r.b=s.S.t0;ls('fuda-v1',REC);$('#sheet').innerHTML=`<div class="sh"><h2>完成！</h2><p class="pl">${tf(s.S.t0)}　${s.S.mv}手</p><p class="nt">${b?'自己ベスト':'自己ベスト '+tf(r.b)}</p><div class="acts">${btn('s:new','もう一回','pri')}${btn('exit','やめる')}</div></div>`;$('#sheet').hidden=false}})}
 const newSol=()=>{const r=REC.g[pick.id]=REC.g[pick.id]||{n:0,w:0};r.n++;ls('fuda-v1',REC);playSol()};
 
 /* ================= 操作 ================= */
@@ -211,7 +213,7 @@ function ruleDraw(){if(!ro)return;const e=$('#rp'),id=sol?pick.id:cur&&cur.g,b=e
 /* 音量：左のスピーカーで消す・戻す */
 const volRow=(k,t)=>`<div class="vol${SET[k]?'':' off'}" data-vr="${k}"><button type="button" data-vm="${k}" aria-label="${t}を消す" aria-pressed="${!SET[k]}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><label for="v-${k}">${t}</label><input type="range" id="v-${k}" data-v="${k}" min="0" max="100" step="5" value="${SET[k]}"><output>${SET[k]}</output></div>`;
 function setVol(k,v){const was=SET[k];SET[k]=v;if(v)SET[k+'0']=v;saveSet();const r=$(`[data-vr=${k}]`);if(r){r.classList.toggle('off',!v);r.querySelector('output').textContent=v;r.querySelector('input').value=v;r.querySelector('button').setAttribute('aria-pressed',!v)}
-  if(k==='bv'){if(bgN&&v){const a=bgN.g.context;bgN.g.gain.cancelScheduledValues(a.currentTime);bgN.g.gain.setTargetAtTime(bgG(),a.currentTime,.05)}else if(!!was!==!!v)bgm(cur?bgOf(cur.g):sol?'sol':'yoko')}}
+  if(k==='bv'){if(bgN&&v){const a=bgN.g.context;bgN.g.gain.cancelScheduledValues(a.currentTime);bgN.g.gain.setTargetAtTime(bgG(),a.currentTime,.05)}else if(!!was!==!!v)bgm(bgW||'yoko')}}
 function menu(){const id=sol?pick.id:cur?cur.g:'koikoi';dlg(head('設定')+`<div class="db">${volRow('bv','BGM')}${volRow('sv','効果音')}<div class="row"><span>進む速さ</span>${seg('sp',[[0,'ゆっくり'],[1,'ふつう'],[2,'はやい']],SET.sp,'進む速さ')}</div><div class="tg"><label><input type="checkbox" data-x="quick"${SET.quick?' checked':''}><span>1回のタップで出す</span></label>${FD.games[id]&&FD.games[id].cat==='hana'?`<label><input type="checkbox" data-x="month"${SET.month?' checked':''}><span>月の数字</span></label>`:''}</div></div>`)}
 const D={close:shut,cpu:playCpu,net(){setup(pick.id,1)},mk:make,sol:newSol,solc(){const s=FD.solSaved()[pick.id];Object.assign(pick.o,s.o);playSol(s)},pause(){exit(true)},quit(){exit()}};
 const Lb={share,start:startRoom,leave(){shut();room.leave();room=null;home()},kick(i){room.kick(i)},rule(){dlg(head('ゲームを選ぶ')+`<div class="db gl">${FD.order.map(i=>btn('l:game:'+i,NM(i))).join('')}</div>`)},game(i){pick=Object.assign({id:i},getO(i));setup(i,1);const b=$('#dlg [data-a="d:mk"]');b.textContent='これにする';b.dataset.a='l:set'},
