@@ -39,8 +39,8 @@ function stage(i,again){const list=FD.LES[L.id],T=list[i];if(L.H)L.H.stop();L.i=
   S.ev=[];const H=L.H;H.set(S);H.lock=false;const c=A.cur;c.s={};c.last=S.evn;c.key='';c.bub={};c.hide=false;c.done=true;if(!T.keep||again)$('#tbl').innerHTML='';panel();H.push();if(T.watch){H.lock=true;H.push()}mark()}
 function clear(){L.ok=true;SND.acc();$('#play').classList.add('lesd');if(L.i===FD.LES[L.id].length-1){REC.les=Object.assign({},REC.les,{[L.id]:1});ls('fuda-v1',REC)}panel();if(L.H)L.H.push();mark()}
 function panel(){const T=L.T,n=FD.LES[L.id].length,last=L.i===n-1,e=P(),run=L.H&&L.H.lock&&!T.watch;
-  const say=L.ok?`<b class="lok">${esc(T.ok||'そう！')}</b>${T.done}`:T.say;
-  e.innerHTML=`<div class="lh"><b>練習</b><span class="ldots" role="img" aria-label="${n}のうち${L.i+1}">${range(n,k=>`<i class="${k<L.i||k===L.i&&L.ok?'d':k===L.i?'n':''}"></i>`).join('')}</span></div><p aria-live="polite">${say}</p>${L.note&&!L.ok?`<p class="lno">${esc(L.note)}</p>`:''}
+  const say=L.ok?T.done:T.say;
+  e.innerHTML=`<div class="lh"><b>練習</b><span class="ldots" role="img" aria-label="${n}のうち${L.i+1}">${range(n,k=>`<i class="${k<L.i||k===L.i&&L.ok?'d':k===L.i?'n':''}"></i>`).join('')}</span></div><p aria-live="polite"${L.ok?' class="lok"':''}>${say}</p>${L.note&&!L.ok?`<p class="lno">${esc(L.note)}</p>`:''}
    <div class="lb">${L.ok?(last?btn('x','ほかのゲーム').replace('data-a="x"','data-ls="home"')+btn('x','実戦へ','pri').replace('data-a="x"','data-ls="real"'):btn('x','もう一度').replace('data-a="x"','data-ls="again"')+btn('x','次へ','pri').replace('data-a="x"','data-ls="next"')):T.watch?btn('x',T.watch,'pri').replace('data-a="x"','data-ls="watch"'):T.q&&!L.miss&&!run?btn('x','ヒント').replace('data-a="x"','data-ls="tip"'):''}</div>`;
   A.ui.fitEnv();if(L.sol&&L.so)L.sol.rs()}
 /* 次に押す所を光らせる */
