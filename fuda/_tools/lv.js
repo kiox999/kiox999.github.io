@@ -1,0 +1,2 @@
+const {run,FD}=require('./play.js');const id=process.argv[2],N=+process.argv[3]||100,n=+process.argv[4]||FD.games[id].n;
+for(const [a,b] of [[1,0],[2,1]]){let w=0,d=0;for(let k=0;k<N;k++){const me=k%n,lv=Array(n).fill(b);lv[me]=a;const S=run(id,n,k*77+5,{},lv);const r=S.rank.find(x=>x.s===me);w+=r.r===1?1:0;d+=r.r}console.log(id,`強さ${a} 1人 対 ${b}`,'1位率',(w/N*100).toFixed(0)+'%','平均順位',(d/N).toFixed(2),'(五分なら',(100/n).toFixed(0)+'% /',((n+1)/2)+')')}

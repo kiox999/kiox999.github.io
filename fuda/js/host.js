@@ -1,0 +1,41 @@
+/* 進行役：CPUの手番、自動で進む場面、時間切れ、画面とオンラインへの配信 */
+(function(){
+'use strict';
+const FD=globalThis.FD;
+class Host{
+  /* seats:[{k:'me'|'cpu'|'net',name,pid}]  send(席,データ)  save() */
+  constructor(c){Object.assign(this,{lv:1,speed:1,turn:0},c);this.G=FD.games[this.g];this.tm={};this.at=null;this.dead=false;
+    if(!this.S)this.S=FD.create(this.g,this.seats.length,this.o,(Math.random()*2**31)|0,{hm:this.seats.map(s=>s.k!=='cpu')});this.lim=null;this.bot=this.seats.map(()=>0)}
+  start(){this.push();this.pump()}
+  stop(){this.dead=true;Object.values(this.tm).forEach(clearTimeout);clearTimeout(this.at);clearTimeout(this.lim&&this.lim.t)}
+  human(q){const s=this.seats[q];return s.k==='me'||(s.k==='net'&&!s.off&&!s.left)}
+  push(){const L=this.lim?Math.max(0,this.lim.end-Date.now()):0;this.seats.forEach((s,q)=>{if(s.k==='cpu'||s.left)return;this.send(q,{V:this.G.view(this.S,q),me:q,names:this.seats.map(x=>x.name),kinds:this.seats.map(x=>x.left?'cpu':x.k==='net'&&x.off?'off':x.k),left:L,act:this.G.actors(this.S).includes(q),sid:this.sid,stake:this.stake})});this.save&&this.save()}
+  submit(q,a){
+    const S=this.S;
+    if(a&&a.t==='next'){if(S.phase!=='end'||S.over)return'';this.G.next(S)}
+    else{if(!this.G.actors(S).includes(q))return'まだ自分の番ではありません';try{this.G.act(S,q,a)}catch(e){return e.message||'その手は出せません'}}
+    this.after();return''}
+  after(){this.pump(true);this.push()}
+  think(q){const S=this.S,G=this.G,V=G.view(S,q,true);
+    if(this.seats[q].k!=='cpu'&&G.def){const d=G.def(S,q);if(d)return d}
+    return G.cpu(V,q,Math.random,this.lv)}
+  pump(){
+    if(this.dead)return;const S=this.S,G=this.G;if(S.over){Object.values(this.tm).forEach(clearTimeout);this.tm={};clearTimeout(this.at);this.at=null;this.setLim(null);return}
+    const A=G.actors(S),ms=G.auto(S);
+    Object.keys(this.tm).forEach(q=>{if(!A.includes(+q)){clearTimeout(this.tm[q]);delete this.tm[q]}});
+    clearTimeout(this.at);this.at=null;
+    if(ms)this.at=setTimeout(()=>{this.at=null;if(this.dead)return;G.step(S);this.after()},Math.max(250,ms*(S.phase==='show'||S.phase==='trick'||S.phase==='miss'?Math.max(.75,this.speed):this.speed)));
+    A.forEach(q=>{if(this.human(q)||this.tm[q])return;
+      const base=G.delay?G.delay(S,q,Math.random,this.lv):S.phase==='call'&&this.g==='doubt'?900+Math.random()*2600:S.phase==='claim'?600+Math.random()*900:(650+Math.random()*650)*this.speed;
+      this.tm[q]=setTimeout(()=>{delete this.tm[q];if(this.dead||this.human(q)||!G.actors(S).includes(q))return;const a=this.think(q);if(!a){this.pump();return}try{G.act(S,q,a)}catch(e){console.error('cpu',this.g,S.phase,a,e);return}this.after()},base)});
+    /* 人の持ち時間：場面ごとの制限と、オンラインの1手の制限 */
+    const H=A.filter(q=>this.human(q)),gl=G.limit?G.limit(S):0,t=H.length?(gl||this.turn):0,key=t?S.phase+':'+(gl?S.evn-(S.ans||[]).filter(x=>x!==null).length:S.evn)+':'+(gl?'':H.join()):'';
+    if(!t)this.setLim(null);else if(!this.lim||this.lim.key!==key)this.setLim({key,end:Date.now()+t,t:setTimeout(()=>{this.lim=null;if(this.dead)return;
+      const B=G.actors(S).filter(q=>this.human(q));B.forEach(q=>{if(S.over||!G.actors(S).includes(q))return;const a=(G.def&&G.def(S,q))||G.cpu(G.view(S,q,true),q,Math.random,1);if(a)try{G.act(S,q,a)}catch(e){}});this.after()},t)});
+  }
+  setLim(l){if(this.lim)clearTimeout(this.lim.t);this.lim=l}
+  setOff(q,v){const s=this.seats[q];if(!s||s.off===v)return;s.off=v;this.pump();this.push()}
+  leave(q){const s=this.seats[q];if(!s||s.left)return;s.left=true;if(this.G.leave&&!this.S.over)try{this.G.leave(this.S,q)}catch(e){console.error(e)}this.after()}
+}
+FD.Host=Host;
+})();

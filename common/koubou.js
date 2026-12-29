@@ -124,7 +124,7 @@
   /* ---------- 全アプリの引き継ぎ（中身は ksync.js） ----------
      ログイン済みの端末では、見えない小さなページ /common/sync.html が裏で記録を合わせる。
      さわっている最中のアプリの記録は書き換えない。まだ触っていなければ、届いた記録で開き直す。 */
-  var FAM = (location.pathname.match(/^\/(kusuri|news|fnah|kogi|kanatsunagi|iryou-kiki-dojo-)\//) || [])[1] || '';
+  var FAM = (location.pathname.match(/^\/(kusuri|news|fnah|kogi|fuda|kanatsunagi|iryou-kiki-dojo-)\//) || [])[1] || '';
   function has(k) { try { return !!localStorage.getItem(k); } catch (e) { return false; } }
   /* 開いているあいだの目印。工房トップが、開いているアプリの記録を裏で入れないようにする */
   var OPEN = (location.pathname.match(/^\/(senmoni|kokushi|eigo)\//) || [])[1] || '';

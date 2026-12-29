@@ -1,0 +1,174 @@
+/* 各ゲームの画面。UI[id]={cw,draw(V,me,s),on(V,me,s,名前,値)→出す手,sum(V,me)} */
+(function(){
+'use strict';
+const FD=globalThis.FD,{suit,rank,month,range,sum}=FD,UI=FD.UI={};
+const esc=FD.esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---- 札の画像：使うときに一度だけ描いて使い回す ---- */
+const IC={},img=k=>IC[k]||(IC[k]=URL.createObjectURL(new Blob([k==='hb'?FD.hanaBack():k==='tb'?FD.trumpBack():k[0]==='h'?FD.hanaSvg(+k.slice(1)):FD.trumpSvg(+k.slice(1))],{type:'image/svg+xml'})));
+FD.img=img;
+const env=FD.env={W:390,H:800,hana:false,month:true,names:[],kinds:[],me:0,left:0};
+const card=FD.card=(c,o={})=>{const h=o.h!==undefined?o.h:env.hana,b=c==null||o.back,k=b?(h?'hb':'tb'):(h?'h'+c:'t'+c%100),nm=b?'裏の札':h?FD.hana.name(c):FD.suit(c)===4?'ジョーカー':FD.SN[suit(c)]+'の'+FD.RN[rank(c)],key=o.k!==undefined?o.k:b?'':(h?'h':'t')+c,t=o.a&&!o.off?'button':'span';
+  return `<${t} class="c${h?' ch':''} ${o.cls||''}"${key?` data-k="${key}"`:''}${o.f?` data-f="${o.f}"`:''}${t==='button'?` type="button" data-a="${o.a}"`:''}${o.w?` style="--cw:${o.w}px"`:''}${o.st?` style="${o.st}"`:''}><img src="${img(k)}" alt="${nm}" draggable="false">${h&&!b&&env.month&&!o.nm?`<i>${month(c)+1}</i>`:''}</${t}>`};
+const btn=(a,t,c='',off)=>`<button type="button" class="btn ${c}" data-a="${a}"${off?' disabled':''}>${t}</button>`;
+FD.btn=btn;
+/* 手札：幅に合わせて段と重なりを決める */
+function hand(cs,f,o={}){
+  if(!cs.length)return'<div class="hand"></div>';
+  const W=Math.min(env.W,1000)-20,rt=env.hana?1.6:1.42,big=Math.min(o.max||92,env.H*(o.hp||.15)/rt*1.35),cw=Math.max(44,Math.min(big,W/Math.min(o.fit||6.4,Math.max(5.5,cs.length)))),mn=Math.min(cw,o.min||34);
+  let r=1;while(r<6&&cs.length>1&&(W-cw)/(Math.ceil(cs.length/r)-1)<mn)r++;
+  const per=Math.ceil(cs.length/r),st=Math.min(cw+6,per>1?(W-cw)/(per-1):cw);let h='';
+  for(let i=0;i<r;i++)h+=`<div class="hr">${cs.slice(i*per,i*per+per).map((c,j)=>f(c,i*per+j)).join('')}</div>`;
+  return `<div class="hand${r>2?' deep':''}" style="--cw:${cw.toFixed(1)}px;--ov:${(st-cw).toFixed(1)}px">${h}</div>`}
+const nm=q=>q===env.me?'あなた':esc(env.names[q]||'');
+FD.nm=nm;
+/* ほかの人の席 */
+function seats(V,f){let h='';for(let k=1;k<V.n;k++){const q=(env.me+k)%V.n,x=f(q)||{};h+=`<div class="seat${x.on?' on':''}${x.dim?' dim':''}" data-z="s${q}"><b>${env.kinds[q]==='off'?'<em>接続待ち</em> ':''}${nm(q)}</b><span>${x.t||''}</span>${x.h||''}</div>`}return h?`<div class="seats" style="--n:${V.n-1}">${h}</div>`:''}
+const num=(n,u='')=>`<strong>${n}</strong>${u}`;
+const who=(V,q)=>q===env.me?'あなたの番':nm(q)+'の番';
+const SC=s=>`<span class="su ${s===1||s===2?'r':'k'}">${FD.SU[s]}</span>`;
+FD.suitH=SC;
+const table=(V,head,row)=>`<table class="res"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${row.map(r=>`<tr class="${r.me?'me':''}">${r.c.map((x,i)=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const sg=n=>(n>0?'+':'')+n;
+
+/* ================= 花札 ================= */
+const byK=(cap)=>[0,1,2,3].map(k=>cap.filter(c=>FD.hana.kind(c)===k).sort((a,b)=>a-b));
+function capt(cap,z,hot){const g=byK(cap);return `<div class="cap" data-z="${z}">${['光','タネ','短','カス'].map((t,k)=>g[k].length?`<div class="cg k${k}"><em>${t} ${g[k].length}</em><div>${g[k].map(c=>card(c,{nm:1,cls:'mini'+(hot&&hot.includes(c)?' hot':'')})).join('')}</div></div>`:'').join('')}</div>`}
+function fieldH(V,s){const m=s.c!=null?month(s.c):V.phase==='pick'&&V.turn===env.me?month(V.drawn):-1,mine=V.hand[env.me],ph=V.phase==='play'&&V.turn===env.me&&s.c==null;
+  const act=V.turn===env.me&&(V.phase==='pick'||s.c!=null);
+  return `<div class="field"><div class="deck" data-z="deck">${V.deck?card(null,{}):''}<small>${V.deck}</small>${V.drawn!=null?`<div class="drawn">${card(V.drawn,{f:'deck',cls:'hot'})}</div>`:''}</div><div class="fg">${V.field.map(c=>{const ok=act&&month(c)===m;return card(c,{a:ok?'to:'+c:'',f:V.hot.includes(c)?'last':'',cls:(ok?'glow ':'')+(act&&!ok?'fade':ph&&mine.some(x=>month(x)===month(c))?'can':'')})}).join('')}</div></div>`}
+function prog(V,p){const me=V.cap[p],op=V.cap.filter((_,i)=>i!==p).flat(),o=[];if(V.g!=='koikoi')return'';
+  [['猪鹿蝶',[24,36,20]],['赤短',[1,5,9]],['青短',[21,33,37]]].concat(V.o.sake?[['花見で一杯',[8,32]],['月見で一杯',[28,32]]]:[]).forEach(([t,a])=>{const n=a.filter(c=>me.includes(c)).length;if(n===a.length)o.push([t,'',1]);else if(n>=a.length-1&&!a.some(c=>op.includes(c)))o.push([t,n+'/'+a.length])});
+  const k=byK(me);if(k[0].length>=2&&k[0].length<5)o.unshift(['光',k[0].length+'枚']);if(k[1].length>=3)o.push(['タネ',k[1].length+(k[1].length<5?'/5':'枚'),k[1].length>4]);if(k[2].length>=3)o.push(['タン',k[2].length+(k[2].length<5?'/5':'枚'),k[2].length>4]);const ks=k[3].length+(me.includes(32)?1:0);if(ks>=7)o.push(['カス',ks+(ks<10?'/10':'枚'),ks>9]);
+  return o.slice(0,5).map(([t,n,d])=>`<span class="chip${d?' done':''}">${t} ${n}</span>`).join('')}
+const hanaHand=(V,s)=>{const my=V.turn===env.me&&V.phase==='play';return hand(V.hand[env.me],c=>card(c,{a:my?'c:'+c:'',cls:(s.c===c?'up ':'')+(my&&V.field.some(x=>month(x)===month(c))?'can':'')}),{fit:8.2,max:88,hp:.17})};
+const hanaOn=(V,me,s,a,v)=>{v=+v;if(a==='c'){const m=V.field.filter(x=>month(x)===month(v));if(m.length===2){s.c=s.c===v?null:v;return}return{t:'play',c:v}}
+  if(a==='to')return V.phase==='pick'?{t:'pick',to:v}:{t:'play',c:s.c,to:v};if(a==='koi')return{t:'koi',go:v===1}};
+const hanaMsg=(V,s)=>V.turn!==env.me?who(V,V.turn):V.phase==='draw'?'めくっています':V.phase==='pick'||s.c!=null?'どちらを取りますか？':'あなたの番';
+UI.koikoi={cw:74,draw(V,me,s){const o=1-me;const Y=V.phase==='koi'&&V.turn===me?FD.koiYaku(V.cap[me],V.o):null;
+  return{top:`${V.round}月／${V.o.len}`,seats:`<div class="koi-op"><div class="seat${V.turn===o&&V.phase!=='end'?' on':''}" data-z="s${o}"><b>${nm(o)}</b><span>${num(V.tot[o],'文')}・手札${typeof V.hand[o]==='number'?V.hand[o]:V.hand[o].length}${V.koi[o]?'・<u>こいこい中</u>':''}</span></div>${capt(V.cap[o],'cap'+o,V.hot)}</div>`,
+    mid:fieldH(V,s),low:`<div class="koi-me"><div class="seat${V.turn===me&&V.phase!=='end'?' on':''}" data-z="s${me}"><b>あなた</b><span>${num(V.tot[me],'文')}${V.koi[me]?'・<u>こいこい中</u>':''}</span></div>${capt(V.cap[me],'cap'+me,V.hot)}</div><div class="chips">${prog(V,me)}</div>`,
+    msg:Y?`<span class="yk">${Y.L.map(([t,p])=>`${t} ${p}文`).join('・')}</span>`:hanaMsg(V,s),btns:Y?btn('koi:1','こいこい')+btn('koi:0',`あがる（${Y.p}文）`,'pri'):'',hand:hanaHand(V,s)}},
+  on:hanaOn,sum(V,me){const S=V.sum;return{t:S.w<0?'流れ':S.w===me?'あなたのあがり':nm(S.w)+'のあがり',h:(S.L.length?`<ul class="yl">${S.L.map(([t,p])=>`<li><span>${t}</span><b>${p}文</b></li>`).join('')}${S.x.map(x=>`<li class="x"><span>${x}</span></li>`).join('')}<li class="tt"><span>合計</span><b>${S.p}文</b></li></ul>`:'<p>どちらも役ができませんでした。</p>')+table(V,['','合計'],[me,1-me].map(q=>({me:q===me,c:[nm(q),V.tot[q]+'文']})))}}};
+UI.hanaawase={cw:70,draw(V,me,s){const pt=q=>sum(V.cap[q].map(c=>FD.hana.PT[FD.hana.kind(c)]));const st=q=>{const k=byK(V.cap[q]);return`<i class="cnt">光${k[0].length} タネ${k[1].length} 短${k[2].length} カス${k[3].length}</i>`};
+  return{top:`${V.round}月／${V.o.len}`,seats:seats(V,q=>({on:V.turn===q&&V.phase!=='end',t:`${num(pt(q),'点')}・手札${typeof V.hand[q]==='number'?V.hand[q]:V.hand[q].length}`,h:st(q)+`<div data-z="cap${q}"></div>`})),mid:fieldH(V,s),low:`<div class="koi-me"><div class="seat${V.turn===me&&V.phase!=='end'?' on':''}" data-z="s${me}"><b>あなた</b><span>${num(pt(me),'点')}</span></div>${capt(V.cap[me],'cap'+me,V.hot)}</div>`,msg:hanaMsg(V,s),btns:'',hand:hanaHand(V,s)}},
+  on:hanaOn,sum(V,me){const S=V.sum;return{t:S.w===me?'あなたの勝ち':nm(S.w)+'の勝ち',h:table(V,['','札','役','この月','合計'],range(V.n).sort((a,b)=>S.d[b]-S.d[a]).map(q=>({me:q===me,c:[nm(q),S.pt[q],S.y[q].map(y=>`${y[0]}${y[1]}`).join('・')||'−',sg(S.d[q]),sg(V.tot[q])]})))}}};
+
+/* ---- 賭けの操作 ---- */
+const CHIPS=[1,5,10,50,100];
+const chipRow=(mx,sel)=>`<div class="chipsel" role="group" aria-label="賭ける単位">${CHIPS.filter(x=>x===1||x<=mx).map(x=>`<button type="button" class="ck k${x}${sel===x?' on':''}" data-a="unit:${x}" aria-pressed="${sel===x}">${x}</button>`).join('')}</div>`;
+const money=V=>`<span class="purse">${num(V.chip[env.me])}<small>${V.o.stake?'カシス':'チップ'}</small></span>`;
+const auto=V=>{const c=V.chip[env.me];return c>=100?10:c>=20?5:1};
+UI.oicho={cw:78,draw(V,me,s){const bet=V.phase==='bet'&&!V.bets[me]&&!V.out[me];s.u=s.u||auto(V);s.b=s.b||[0,0,0,0];const mine=V.bets[me]||s.b,t=sum(s.b),K=FD.kabu,ask=V.phase==='ask'&&V.who[V.at]===me;const E=V.phase==='end'||V.phase==='bank';
+  const col=i=>{const c=V.col[i],o=V.bets.map((b,q)=>q!==me&&b&&b[i]?`<small>${nm(q)} ${b[i]}</small>`:'').join(''),done=c.length>1;const r=V.sum&&V.sum.r[i];
+    return `<button type="button" class="col${V.at===i&&V.phase!=='bet'?' on':''}${mine[i]?' bet':''}" ${bet?`data-a="col:${i}"`:'disabled'}><div class="stack">${c.map((x,j)=>card(x,{f:'deck'})).join('')}</div><b class="kn">${done?K.name(c):kvn(c[0])}</b><span class="cb">${mine[i]?`<u>${mine[i]}</u>`:bet?'＋':''}</span>${o}${V.phase==='end'&&V.bets.some(b=>b&&b[i])?`<em class="${r>0?'win':r<0?'lose':''}">${r>0?'勝ち'+(r>1?' '+r+'倍':''):r<0?'負け':'引き分け'}</em>`:''}</button>`};
+  return{top:`${V.round}回目`,seats:seats(V,q=>({on:V.phase==='bet'?!V.bets[q]&&!V.out[q]:V.phase==='ask'&&V.who[V.at]===q,dim:V.out[q],t:num(V.chip[q])})),
+    mid:`<div class="kabu"><div class="bank" data-z="deck"><span>親</span><div class="stack h">${V.bank.map((x,j)=>card(x,{k:x==null?'bk'+j:undefined})).join('')}</div><b class="kn">${E&&V.bank[0]!=null&&V.bank.length>1?K.name(V.bank,1):''}</b></div><div class="cols">${range(4,col).join('')}</div></div>`,
+    low:`<div class="me-row" data-z="s${me}">${money(V)}${bet?chipRow(V.chip[me],s.u):''}</div>`,
+    msg:V.phase==='bet'?bet?t?`${t} 賭けます`:'賭ける札をタップ':'ほかの人を待っています':ask?`${K.name(V.col[V.at])}。もう1枚引きますか？`:V.phase==='ask'?who(V,V.who[V.at]):V.phase==='bank'?'親が引いています':'',
+    btns:bet?btn('clr','取り消す','',!t)+btn('go','勝負','pri',!t):ask?btn('hit:1','引く','pri')+btn('hit:0','止める'):'',hand:''}},
+  on(V,me,s,a,v){if(a==='unit'){s.u=+v;return}if(a==='col'){const left=V.chip[me]-sum(s.b);s.b[+v]+=Math.min(s.u,left);return}if(a==='clr'){s.b=[0,0,0,0];return}if(a==='go')return{t:'bet',b:s.b};if(a==='hit')return{t:'hit',d:v==='1'}},
+  sum(V,me){return cashSum(V,me)}};
+const kvn=c=>FD.kabu.KN[(month(c)+1)%10];
+function cashSum(V,me){const d=V.sum.d||V.sum.net,x=d[me];return{t:x>0?`${x} 勝ち`:x<0?`${-x} 負け`:'増減なし',small:1,h:V.n>1?table(V,['','今回','のこり'],range(V.n).filter(q=>!V.out[q]||d[q]).map(q=>({me:q===me,c:[nm(q),sg(d[q]),V.chip[q]]}))):`<p class="pl">のこり ${num(V.chip[me])}</p>`}}
+
+/* ================= トランプ ================= */
+const ruleS=(V,q)=>typeof V.hand[q]==='number'?V.hand[q]:V.hand[q].length;
+const rankSum=(V,me,lab,ex)=>({t:V.sum.r[0]===me?'あなたの勝ち':nm(V.sum.r[0])+'の勝ち',h:table(V,['',lab,'合計'],V.sum.r.map((q,i)=>({me:q===me,c:[nm(q),ex?ex(q,i):(i+1)+'位',V.tot[q]+'点']})))});
+UI.daifugo={cw:86,draw(V,me,s){s.c=s.c||[];const h=V.hand[me],X=V.phase==='xchg'?V.give.find(g=>g.a===me&&!g.done):null,my=V.phase==='play'&&V.turn===me,M=my?FD.dfAll(V,h):[],ok=new Set(M.filter(m=>s.c.every(c=>m.includes(c))).flat());
+  s.c=s.c.filter(c=>h.includes(c));const can=X?s.c.length===X.k:my&&s.c.length&&!!FD.dfFit(V,s.c);const P=V.pile.slice(-2),tl=V.prev||V.title;
+  const give=V.give&&V.give.find(g=>(g.a===me||g.b===me)&&g.got),gx=give&&V.pile.length===0&&!V.fin.length&&V.last<0?(give.a===me?`もらった：${give.got.map(FD.cname).join(' ')}`:give.done&&give.done.length?`もらった：${give.done.map(FD.cname).join(' ')}`:''):'';
+  return{top:`${V.round}／${V.o.len}回`,seats:seats(V,q=>({on:V.turn===q&&V.phase==='play',dim:V.pass[q]&&V.phase==='play'||!ruleS(V,q),t:V.fin.includes(q)?`${V.fin.indexOf(q)+1}位あがり`:V.low.includes(q)?'最下位':`${num(ruleS(V,q),'枚')}${V.pass[q]?'・パス':''}`,h:tl?`<i class="cnt">${tl[q]}</i>`:''})),
+    mid:`<div class="pile">${P.length?P.map((p,i)=>`<div class="set${i<P.length-1?' old':''}">${p.c.map(c=>card(c,{f:'s'+p.s})).join('')}</div>`).join(''):`<p class="ph">${V.phase==='xchg'?'カード交換':gx||''}</p>`}</div><div class="chips">${V.rev?'<span class="chip red">革命中</span>':''}${V.jb?'<span class="chip red">11バック</span>':''}${V.lock?`<span class="chip">しばり ${V.lock.map(SC).join('')}</span>`:''}</div>`,
+    low:`<div class="me-row" data-z="s${me}"><span>${tl?tl[me]:'あなた'}</span><span>${num(h.length,'枚')}</span></div>`,
+    msg:X?`いらない札を${X.k}枚渡す`:V.phase==='xchg'?'交換を待っています':V.phase==='clear'?'場を流します':my?(M.length?'あなたの番':'出せる札がありません'):V.phase==='play'?who(V,V.turn):'',
+    btns:X?btn('give','渡す','pri',!can):my?btn('pass','パス','',!V.field)+btn('play','出す','pri',!can):'',
+    hand:hand(h,c=>card(c,{a:X||my||V.phase==='play'?'c:'+c:'',cls:(s.c.includes(c)?'up ':'')+(my&&!ok.has(c)&&!s.c.includes(c)?'fade':'')}))}},
+  on(V,me,s,a,v){if(a==='c'){v=+v;const i=s.c.indexOf(v);if(i>=0)s.c.splice(i,1);else{const M=V.phase==='play'&&V.turn===me?FD.dfAll(V,V.hand[me]):null;if(M&&s.c.length&&!M.some(m=>m.includes(v)&&s.c.every(c=>m.includes(c))))s.c=[];s.c.push(v)}return}
+    if(a==='pass')return{t:'pass'};if(a==='play')return{t:'play',c:s.c};if(a==='give')return{t:'give',c:s.c}},
+  sum(V,me){const x=rankSum(V,me,'身分',q=>V.title[q]);x.t=V.title[me];return x}};
+
+UI.shichi={cw:64,draw(V,me){const my=V.phase==='play'&&V.turn===me,h=V.hand[me],W=Math.min(env.W,1000)-16,cw=Math.min((W-24)/13,(env.H*.78-235)/5.9),pic=cw>=46;const any=h.some(c=>FD.shOk(V,c));
+  const cell=c=>V.board[c]?pic?card(c,{cls:V.hot===c?'hot':'',f:'last'}):`<span class="tc ${suit(c)===1||suit(c)===2?'r':'k'}${V.hot===c?' hot':''}" data-k="t${c}" data-f="last"><b>${FD.RN[rank(c)]}</b><i>${FD.SU[suit(c)]}</i></span>`:`<span class="tc no"><b>${FD.RN[rank(c)]}</b></span>`;
+  return{top:`${V.round}／${V.o.len}回`,seats:seats(V,q=>({on:V.turn===q&&V.phase==='play',dim:!ruleS(V,q),t:V.fin.includes(q)?`${V.fin.indexOf(q)+1}位あがり`:V.low.includes(q)?'脱落':`${num(ruleS(V,q),'枚')}・パス${V.ps[q]}`})),
+    mid:`<div class="narabe${pic?' pic':''}" style="--cw:${Math.min(pic?cw:(W-24)/13,72).toFixed(1)}px">${range(4,s=>range(13,r=>cell(s*13+r)).join('')).join('')}</div>`,fix:1,low:`<div class="me-row" data-z="s${me}"><span>あなた</span><span>${num(h.length,'枚')}</span></div>`,
+    msg:my?any?'あなたの番':V.ps[me]>=V.o.ps?'出せる札がなく、パスも残っていません':'出せる札がありません':V.phase==='play'?h.length?who(V,V.turn):'観戦中':'',btns:my?btn('pass',V.ps[me]>=V.o.ps?'あきらめる':`パス（のこり${V.o.ps-V.ps[me]}）`,any?'':'pri'):'',
+    hand:hand(h,c=>card(c,{a:my&&FD.shOk(V,c)?'c:'+c:'',cls:my?FD.shOk(V,c)?'can':'fade':''}))}},
+  on(V,me,s,a,v){if(a==='c')return{t:'play',c:+v};if(a==='pass'){if(V.ps[me]>=V.o.ps&&V.hand[me].some(c=>FD.shOk(V,c))&&!s.sure){s.sure=1;return}return{t:'pass'}}},
+  sum(V,me){return rankSum(V,me,'順位',(q,i)=>V.low.includes(q)?'脱落':(i+1)+'位')}};
+
+UI.baba={cw:74,draw(V,me){const my=V.phase==='play'&&V.turn===me,h=V.hand[me],f=V.from,n=ruleS(V,f);const sh=V.pair||(V.got!=null&&(V.turn===me||f===me)?[V.got]:null);
+  const W=Math.min(env.W,1000)-30,cw=Math.min(84,W/4.6),st=Math.min(cw*.8,n>1?(W-cw)/(n-1):cw);
+  return{top:V.o.jiji?'ジジ抜き':V.o.len>1?`${V.round}／${V.o.len}回`:'',seats:seats(V,q=>({on:V.turn===q&&V.phase!=='end',dim:!ruleS(V,q)&&V.phase!=='end',t:V.fin.includes(q)?`${V.fin.indexOf(q)+1}位あがり`:num(ruleS(V,q),'枚')})),
+    mid:`<div class="babam">${V.phase==='got'&&sh?`<div class="set">${sh.map(c=>card(c,{f:'s'+f,cls:'hot'})).join('')}</div>`:V.phase!=='end'?`<p class="ph">${my?`${nm(f)}から1枚引く`:f===me?`${nm(V.turn)}があなたから引きます`:`${nm(V.turn)}が${nm(f)}から引きます`}</p>${f===me?'':`<div class="fan" style="--cw:${cw}px;--ov:${st-cw}px">${range(n,i=>card(null,{a:my?'dr:'+i:'',k:`b${f}_${i}`})).join('')}</div>`}`:''}</div>`,
+    low:`<div class="me-row" data-z="s${me}"><span>あなた</span><span>${num(h.length,'枚')}</span></div>`,msg:V.phase==='got'?V.pair?'そろった！':'':my?'あなたの番':h.length||V.phase==='end'?'':'あがり！',btns:'',hand:hand(h,c=>card(c,{}))}},
+  on(V,me,s,a,v){if(a==='dr')return{t:'draw',i:+v}},
+  sum(V,me){const x=rankSum(V,me,'順位'),L=V.sum.r[V.sum.r.length-1];x.t=L===me?'あなたの負け':nm(L)+'の負け';if(V.sum.off!=null)x.h=`<p>ジジは ${FD.RN[rank(V.sum.off)]} でした</p>`+x.h;return x}};
+
+UI.doubt={cw:78,draw(V,me,s){s.c=(s.c||[]).filter(c=>V.hand[me].includes(c));const my=V.phase==='play'&&V.turn===me,call=V.phase==='call'&&V.last.s!==me&&V.ans[me]===null,O=V.open;
+  return{top:`${V.round}／${V.o.len}回`,seats:seats(V,q=>({on:V.phase==='play'&&V.turn===q||V.last&&V.last.s===q&&V.phase==='call',t:num(ruleS(V,q),'枚')})),
+    mid:`<div class="dbt">${O?`<p class="ph">${nm(O.by)}がダウト！ ${O.ok?'本当だった':'うそだった'}</p><div class="set">${O.c.map(c=>card(c,{f:'pile',cls:rank(c)===V.last.num?'':'bad'})).join('')}</div><p class="ph">${nm(O.to)}が${V.pile}枚引き取り</p>`:`<div class="heap" data-z="pile">${V.pile?range(Math.min(V.pile,6),i=>card(null,{k:'p'+(V.pile-i),f:V.last?'s'+V.last.s:'',st:`--r:${(V.pile-i)*47%50-25}deg`})).reverse().join(''):''}</div><p class="ph">${V.phase==='call'?`${nm(V.last.s)}「${num(FD.RN[V.last.num])}が${V.last.k}枚」`:`つぎは ${num(FD.RN[V.num])}`}</p><small>場に${V.pile}枚</small>`}</div>`,
+    low:`<div class="me-row" data-z="s${me}"><span>あなた</span><span>${num(V.hand[me].length,'枚')}</span></div>`,
+    msg:my?`「${FD.RN[V.num]}」として出す`:call?'ダウト？':V.phase==='call'?'ようすを見ています':V.phase==='play'?who(V,V.turn):'',btns:my?btn('play',s.c.length?`${s.c.length}枚出す`:'出す','pri',!s.c.length||s.c.length>V.o.mx):call?btn('ok','見送る')+btn('dbt','ダウト！','pri'):'',
+    hand:hand(V.hand[me],c=>card(c,{a:V.phase!=='end'?'c:'+c:'',cls:(s.c.includes(c)?'up ':'')+(my&&rank(c)===V.num?'can':'')}))}},
+  on(V,me,s,a,v){if(a==='c'){v=+v;const i=s.c.indexOf(v);if(i>=0)s.c.splice(i,1);else if(V.o.mx===1)s.c=[v];else if(s.c.length<V.o.mx)s.c.push(v);return}if(a==='play')return{t:'play',c:s.c};if(a==='dbt')return{t:'call',d:true};if(a==='ok')return{t:'call',d:false}},
+  sum(V,me){return rankSum(V,me,'のこり',q=>V.sum.k[q]+'枚')}};
+
+UI.shinkei={cw:92,draw(V,me){const my=V.phase==='play'&&V.turn===me,N=V.pos.length,W=Math.min(env.W,1000)-16,H=env.H-(V.n>1?250:190);let b=[0,1,0];for(let c=4;c<=13;c++){const r=Math.ceil(N/c),w=Math.min((W-(c-1)*5)/c,(H-(r-1)*5)/r/1.42,96),g=N%c?w*.86:w;if(g>b[2])b=[w,c,g]}
+  return{top:`${V.o.k}枚`,seats:seats(V,q=>({on:V.turn===q&&V.phase!=='end',t:num(V.tot[q],'枚')})),fix:1,mid:`<div class="mem" style="--cw:${b[0].toFixed(1)}px;--cc:${b[1]}">${V.pos.map((c,i)=>V.gone[i]>=0?'<span class="c gone"></span>':card(c<0?null:c,{k:'m'+i,a:my&&c<0?'f:'+i:'',cls:c>=0?'open':''})).join('')}</div>`,
+    low:`<div class="me-row" data-z="s${me}"><span>あなた</span><span>${V.n>1?num(V.tot[me],'枚'):`ミス ${num(V.miss)}`}</span></div>`,msg:V.phase==='hit'?'ペア！':V.phase==='miss'?'ちがった':V.phase==='end'?'':who(V,V.turn),btns:'',hand:''}},
+  on(V,me,s,a,v){if(a==='f')return{t:'flip',i:+v}}};
+
+UI.speed={cw:96,draw(V,me,s){const o=1-me,mv=V.phase==='play'?FD.spM(V,me):[],W=Math.min(env.W,760)-20,cw=Math.min(100,(W-90)/4.2,env.H*.15);const row=(q,mine)=>`<div class="sp-row${mine?' mine':''}" data-z="s${q}">${`<div class="deck">${V.stock[q]?card(null,{k:'st'+q}):'<span class="c slot"></span>'}<small>${V.stock[q]}</small></div>`}${V.hand[q].map((c,i)=>c==null?'<span class="c slot"></span>':card(c,{a:mine?'c:'+i:'',f:'s'+q,cls:mine?(s.c===i?'up ':'')+(mv.some(m=>m.i===i)?'can':''):''})).join('')}</div>`;
+  return{top:'',seats:'',fix:1,mid:`<div class="speed" style="--cw:${cw.toFixed(1)}px"><p class="ph">${nm(o)}</p>${row(o)}<div class="sp-c">${[0,1].map(p=>`<button type="button" class="pl2${s.c!=null&&mv.some(m=>m.i===s.c&&m.p===p)?' glow':''}" data-a="p:${p}">${V.pile[p].length?V.pile[p].slice(-2).map(c=>card(c,{f:'sx'})).join(''):'<span class="c slot"></span>'}</button>`).join('')}</div>${row(me,1)}</div>`,low:'',msg:V.phase==='flip'?V.wait?'用意…':'せーの':V.phase==='end'?'':mv.length?'':'出せる札がありません',btns:'',hand:''}},
+  on(V,me,s,a,v){const mv=FD.spM(V,me);if(a==='c'){const m=mv.filter(x=>x.i===+v);if(m.length===1){s.c=null;return m[0]}s.c=m.length&&s.c!==+v?+v:null;return}if(a==='p'&&s.c!=null){const m=mv.find(x=>x.i===s.c&&x.p===+v);s.c=null;return m}}};
+
+UI.seven={cw:52,draw(V,me,s){const h=V.hand[me];s.c=(s.c||[]).filter(c=>h.includes(c));const my=V.turn===me&&V.phase==='meld',dr=V.turn===me&&V.phase==='draw',cl=V.claim&&V.claim.can[me]&&V.claim.ans[me]===null?V.claim.can[me]:null,mine=V.meld.some(m=>m.s===me),one=s.c.length===1?s.c[0]:null,top=V.dis[V.dis.length-1];
+  const srt=h.slice().sort((a,b)=>s.by?rank(a)-rank(b)||a-b:a-b);
+  return{top:`${V.round}／${V.o.len}回`,seats:seats(V,q=>({on:V.turn===q&&['draw','meld'].includes(V.phase),t:`${num(ruleS(V,q),'枚')}・${V.tot[q]}点`})),
+    mid:`<div class="sbr"><div class="sb-top"><button type="button" class="deck${dr?' glow':''}" data-z="deck" ${dr?'data-a="draw"':'disabled'}>${card(null,{k:'dk'})}<small>${V.deck}</small></button><div class="deck" data-z="dis">${top!==undefined?card(top,{f:'last',cls:cl?'hot':''}):'<span class="c slot"></span>'}</div></div><div class="melds">${V.meld.map((m,i)=>{const ok=my&&mine&&one!=null&&FD.sbOk(m.c.concat(one));return`<button type="button" class="ml${ok?' glow':''}" ${ok?`data-a="lay:${i}"`:'disabled'}><small>${nm(m.s)}</small><span>${m.c.map(c=>card(c,{f:'s'+m.s})).join('')}</span></button>`}).join('')}</div></div>`,
+    low:`<div class="me-row" data-z="s${me}"><span>あなた</span><span>${V.tot[me]}点</span><button type="button" class="lnk" data-a="sort">${s.by?'マーク順':'数字順'}に並べる</button></div>`,
+    msg:cl?`${FD.cname(top)} を取りますか？`:dr?'山札から1枚引く':my?s.c.length>1?FD.sbOk(s.c)?'':'組になっていません':one!=null&&!mine&&rank(one)!==7?'':'出す札を選ぶ':V.phase==='claim'?'ようすを見ています':V.phase==='end'?'':who(V,V.turn),
+    btns:cl?cl.map((o,i)=>btn('take:'+i,`${o.k==='pon'?'ポン':'チー'} ${o.c.map(FD.cname).join('')}`,'pri')).slice(0,4).join('')+btn('no','見送る'):dr?btn('draw','引く','pri'):my?btn('meld','組を出す','',!s.c.length||!FD.sbOk(s.c))+btn('drop','捨てる','pri',one==null):'',
+    hand:hand(srt,c=>card(c,{a:V.phase!=='end'?'c:'+c:'',f:'deck',cls:(s.c.includes(c)?'up ':'')+(V.got===c?'new':'')}))}},
+  keep:1,on(V,me,s,a,v){if(a==='c'){v=+v;const i=s.c.indexOf(v);i>=0?s.c.splice(i,1):s.c.push(v);return}if(a==='sort'){s.by=!s.by;return}if(a==='draw')return{t:'draw'};if(a==='meld'){const c=s.c;s.c=[];return{t:'meld',c}}if(a==='drop'){const c=s.c[0];s.c=[];return{t:'drop',c}}if(a==='lay'){const c=s.c[0];s.c=[];return{t:'lay',c,m:+v}}if(a==='take')return{t:'claim',c:V.claim.can[me][+v].c};if(a==='no')return{t:'claim',c:null}},
+  sum(V,me){return{t:V.sum.w<0?'流局':V.sum.w===me?'あなたのあがり':nm(V.sum.w)+'のあがり',h:table(V,['','この回','合計'],range(V.n).sort((a,b)=>V.tot[a]-V.tot[b]).map(q=>({me:q===me,c:[nm(q),sg(V.sum.pt[q]),V.tot[q]+'点']})))}}};
+
+UI.napoleon={cw:78,draw(V,me,s){const N=V.high&&V.phase!=='bid'?V.high.s:-1,my=V.turn===me,t=V.high&&V.high.su,role=q=>q===N?'ナポレオン':V.adjS===q||(q===me&&V.imAdj)?'副官':'',h=V.hand[me];s.c=s.c||[];
+  if(V.phase==='bid'&&my){if(s.su==null){const cnt=[0,1,2,3].map(x=>h.filter(c=>suit(c)===x).length);s.su=cnt.indexOf(Math.max(...cnt))}const need=V.high?(V.high.n+(s.su<V.high.su?0:1)):V.o.low;s.n=Math.min(20,Math.max(need,s.n||0));s.need=need}
+  const L=V.phase==='play'&&my?FD.napLegal(V,me):null,team=q=>q===N||q===V.adjS||(q===me&&V.imAdj);const np=N>=0?sum(V.got.map((g,q)=>q===N||q===V.adjS?g.length:0)):0;
+  let mid='';
+  if(V.phase==='bid'||V.phase==='redeal')mid=`<div class="bidm"><p class="ph">${V.high?`いまの宣言　${nm(V.high.s)}　${SC(V.high.su)}${num(V.high.n,'枚')}`:'まだ宣言がありません'}</p>${my&&V.phase==='bid'&&s.need<=20?`<div class="bidp"><div class="sus" role="group" aria-label="切り札">${range(4,x=>`<button type="button" class="${s.su===x?'on':''}" data-a="su:${x}" aria-pressed="${s.su===x}">${SC(x)}</button>`).join('')}</div><div class="stp"><button type="button" data-a="n:-1" aria-label="減らす" ${s.n<=s.need?'disabled':''}>−</button><b>${s.n}枚</b><button type="button" data-a="n:1" aria-label="増やす" ${s.n>=20?'disabled':''}>＋</button></div></div>`:''}</div>`;
+  else if(V.phase==='call'&&my){const U=[3,2,1,0][t],o=[0,t*13+10,U*13+10,t*13,t*13+12,t*13+11,52,13,26,39].filter((c,i,a)=>a.indexOf(c)===i);mid=`<div class="callm"><p class="ph">副官にする札を選ぶ</p><div class="set wrap" style="--cw:${Math.min(76,(Math.min(env.W,560)-50)/5,env.H*.085).toFixed(0)}px">${o.map(c=>card(c,{a:'pick:'+c,k:'q'+c,cls:(s.p===c?'up ':'')+(h.includes(c)?'fade':'')})).join('')}</div><label class="oth">ほかの札<select data-s="pick"><option value="">選ぶ</option>${range(53,c=>c).map(c=>`<option value="${c}"${s.p===c?' selected':''}>${FD.cname(c)}</option>`).join('')}</select></label></div>`}
+  else mid=`<div class="trick n${V.trick.length}">${V.trick.map(x=>`<div class="tk p${(x.s-me+5)%5}">${card(x.c,{f:'s'+x.s,cls:V.phase==='trick'&&V.win===x.s?'hot':''})}<small>${nm(x.s)}</small></div>`).join('')}</div>`;
+  return{top:`${V.round}／${V.o.len}回`,seats:seats(V,q=>({on:V.turn===q&&!['end','trick','redeal'].includes(V.phase),dim:V.phase==='bid'&&V.no[q],t:V.phase==='bid'?V.high&&V.high.s===q?`${SC(V.high.su)}${V.high.n}`:V.no[q]?'パス':'':`絵札${num(V.got[q].length)}`,h:role(q)?`<i class="cnt role">${role(q)}</i>`:''})),
+    mid:(N>=0?`<div class="chips"><span class="chip">切り札 ${SC(t)}</span><span class="chip">${num(np)}／${V.high.n}枚</span>${V.adj!=null?`<span class="chip">副官 ${V.adj===52?'ジョーカー':SC(suit(V.adj))+FD.RN[rank(V.adj)]}</span>`:''}</div>`:'')+mid,
+    low:`<div class="me-row" data-z="s${me}"><span>${N>=0?role(me)||'連合軍':'あなた'}</span>${V.phase==='play'||V.phase==='trick'?`<span>絵札${num(V.got[me].length)}</span>`:''}</div>`,
+    msg:V.phase==='redeal'?'全員パス。配りなおし':V.phase==='bid'?my?'':who(V,V.turn):V.phase==='call'?my?'':nm(N)+'が副官を選んでいます':V.phase==='bury'?my?'3枚捨てる':nm(N)+'が場札を交換しています':V.phase==='play'?who(V,V.turn):V.phase==='trick'?nm(V.win)+'が取りました':'',
+    btns:V.phase==='bid'&&my?btn('pass','パス')+(s.need<=20?btn('bid','宣言する','pri'):''):V.phase==='call'&&my?btn('call','決める','pri',s.p==null):V.phase==='bury'&&my?btn('bury','捨てる','pri',s.c.length!==3):'',
+    hand:hand(h,c=>card(c,{a:V.phase==='bury'&&my||L&&L.includes(c)?'c:'+c:'',cls:(s.c.includes(c)?'up ':'')+(L&&!L.includes(c)?'fade ':'')+(V.fresh&&V.fresh.includes(c)?'new':'')}))}},
+  on(V,me,s,a,v){if(a==='su'){s.su=+v;return}if(a==='n'){s.n+=+v;return}if(a==='pass')return{t:'pass'};if(a==='bid')return{t:'bid',n:s.n,su:s.su};if(a==='pick'){s.p=v===''?null:+v;return}if(a==='call')return{t:'call',c:s.p};if(a==='bury')return{t:'bury',c:s.c};
+    if(a==='c'){v=+v;if(V.phase==='play')return{t:'play',c:v};const i=s.c.indexOf(v);if(i>=0)s.c.splice(i,1);else if(s.c.length<3)s.c.push(v)}},
+  sum(V,me){const S=V.sum;return{t:S.win?'ナポレオン軍の勝ち':'連合軍の勝ち',h:`<p>${SC(S.bid.su)}${S.bid.n}枚の宣言で ${num(S.n,'枚')}</p>`+table(V,['','','この回','合計'],range(5).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q),q===S.N?'ナポレオン':q===S.A?'副官':'連合',sg(S.d[q]),sg(V.tot[q])]})))}}};
+
+UI.poker={cw:66,draw(V,me,s){const E=V.phase==='end',my=V.phase==='bet'&&V.turn===me,sw=V.phase==='swap'&&!V.fold[me]&&!V.sw[me],hl=V.hole[me],pot=sum(V.in),to=V.cur-V.bet[me],mx=V.bet[me]+V.chip[me],mn=Math.min(mx,V.cur+V.minr),canR=my&&mx>V.cur;s.c=(s.c||[]).filter(c=>hl.includes(c));
+  if(canR){if(s.r==null)s.r=mn;s.r=Math.max(mn,Math.min(mx,s.r))}const hn=hl.length&&hl[0]!=null&&!V.fold[me]?FD.pkName(FD.pkVal(hl.concat(V.board))):'';const W=q=>E&&V.sum.w.includes(q);
+  const q3=canR?[['最小',mn],['1/2',Math.round(V.cur+(pot+to)*.5)],['ポット',V.cur+pot+to],['全部',mx]].filter((x,i)=>i===0||i===3||(x[1]>mn&&x[1]<mx)):[];
+  return{top:`${V.round}回目`,seats:seats(V,q=>({on:V.phase==='bet'&&V.turn===q||V.phase==='swap'&&!V.fold[q]&&!V.sw[q],dim:V.fold[q]&&!W(q),t:V.out[q]?'抜けた':num(V.chip[q]),h:`<div class="hc">${V.hole[q].map((c,i)=>card(c,{k:c==null?`x${q}_${i}`:undefined,cls:'tiny'})).join('')}</div><i class="cnt">${W(q)?`+${V.sum.win[q]}${V.sum.name[q]?' '+V.sum.name[q]:''}`:E&&V.sum.name[q]?V.sum.name[q]:V.bet[q]?`${esc(V.say[q])}${/\d/.test(V.say[q])?'':' '+V.bet[q]}`:esc(V.say[q])}</i>${V.btn===q?'<u class="db">D</u>':''}`})),
+    mid:`<div class="pk"><div class="pot" data-z="pot">ポット ${num(pot)}</div>${V.o.type==='draw'?'':`<div class="set brd" data-z="deck">${range(5,i=>V.board[i]!==undefined?card(V.board[i],{f:'deck'}):'<span class="c slot"></span>').join('')}</div>`}</div>`,
+    low:`<div class="me-row" data-z="s${me}">${money(V)}${V.btn===me?'<u class="db">D</u>':''}<span>${V.bet[me]?`${esc(V.say[me])}${/\d/.test(V.say[me])?'':' '+V.bet[me]}`:esc(V.say[me])}</span><span class="hn">${hn}</span></div>${canR&&s.o?`<div class="rz"><div class="q3">${q3.map(([t,v])=>`<button type="button" data-a="r:${v}" class="${s.r===v?'on':''}">${t}</button>`).join('')}</div><input type="range" min="${mn}" max="${mx}" value="${s.r}" data-s="r" aria-label="賭ける数"></div>`:''}`,
+    msg:sw?'替える札を選ぶ':V.phase==='swap'?'交換中':my?'':V.phase==='bet'?V.fold[me]?'降りています':who(V,V.turn):'',
+    btns:sw?btn('swap',s.c.length?`${s.c.length}枚替える`:'替えない','pri'):my?btn('fold','降りる','',to<=0)+btn('call',to>0?`コール ${Math.min(to,V.chip[me])}`:'チェック',s.o?'':'pri')+(canR?s.o?btn('raise',s.r===mx?'オールイン':`${V.cur?'レイズ':'ベット'} ${s.r}`,'pri'):btn('open',V.cur?'レイズ':'ベット'):''):'',
+    hand:hl.length?hand(hl,c=>card(c,{a:sw&&c!=null?'c:'+c:'',f:'deck',cls:s.c.includes(c)?'up':''}),{max:92,hp:.15}):''}},
+  on(V,me,s,a,v){if(a==='c'){v=+v;const i=s.c.indexOf(v);i>=0?s.c.splice(i,1):s.c.push(v);return}if(a==='swap')return{t:'swap',c:s.c};if(a==='fold')return{t:'fold'};if(a==='call')return{t:'call'};if(a==='open'){s.o=1;return}if(a==='r'){s.r=+v;return}if(a==='raise')return{t:'raise',to:s.r}},
+  sum(V,me){const S=V.sum,w=S.w[0],x=cashSum(V,me);x.t=S.w.length>1?'山分け':`${nm(w)}の勝ち${S.show&&S.name[w]?'':''}`;x.sub=S.show&&S.name[w]?S.name[w]:'';return x}};
+
+UI.blackjack={cw:80,draw(V,me,s){const bet=V.phase==='bet'&&!V.bets[me]&&!V.out[me]&&!V.skip[me];s.u=s.u||auto(V);if(bet&&s.b==null)s.b=Math.min(FD.lastBet||0,V.chip[me]);const m=V.phase==='play'&&V.turn===me?FD.bjM(V,me):[],D=V.dl.filter(c=>c!=null),dv=D.length?FD.bj(D):null;
+  const H=q=>V.hands[q].map((h,i)=>{const b=FD.bj(h.c),on=V.turn===q&&V.hi===i&&V.phase==='play';return`<div class="bh${on?' on':''}"><div class="stack h">${h.c.map(c=>card(c,{f:'deck'})).join('')}</div><span class="pt">${h.r&&V.phase==='end'?h.r:b.t>21?'バースト':b.t+(b.soft&&b.t<21&&!h.done?`／${b.t-10}`:'')}</span><small>${h.b}</small></div>`}).join('');
+  return{top:`${V.round}回目`,seats:seats(V,q=>({on:V.phase==='bet'?!V.bets[q]&&!V.out[q]&&!V.skip[q]:V.turn===q,dim:V.out[q],t:num(V.chip[q]),h:V.hands[q].length?`<div class="hc bjs">${V.hands[q].map(h=>`<span>${h.c.map(c=>card(c,{cls:'tiny',f:'deck'})).join('')}<i class="cnt">${h.r&&V.phase==='end'?h.r:FD.bj(h.c).t}</i></span>`).join('')}</div>`:''})),
+    mid:`<div class="bjm"><div class="dl" data-z="deck"><span>ディーラー</span><div class="stack h">${V.dl.length?V.dl.map((c,i)=>card(c,{k:c==null?'dh':undefined,f:'deck'})).join(''):'<span class="c slot"></span><span class="c slot"></span>'}</div><span class="pt">${dv?dv.t>21?'バースト':dv.t:''}</span></div><div class="bhs">${V.hands[me].length?H(me):bet?`<div class="betc">${num(s.b)}</div>`:''}</div></div>`,
+    low:`<div class="me-row" data-z="s${me}">${money(V)}${bet?chipRow(V.chip[me],0):''}</div>`,
+    msg:bet?s.b?'':'チップを積む':V.phase==='bet'?'ほかの人を待っています':m.length?'':V.phase==='dealer'?'':V.phase==='play'?who(V,V.turn):'',
+    btns:bet?btn('clr','取り消す','',!s.b)+btn('go','配る','pri',!s.b):m.length?[['sur','降りる'],['split','スプリット'],['double','ダブル'],['stand','スタンド'],['hit','ヒット','pri']].filter(x=>m.includes(x[0])).map(x=>btn('m:'+x[0],x[1],x[2]||'')).join(''):'',hand:''}},
+  on(V,me,s,a,v){if(a==='unit'){s.b=Math.min(V.chip[me],s.b+ +v);return}if(a==='clr'){s.b=0;return}if(a==='go'){FD.lastBet=s.b;return{t:'bet',x:s.b}}if(a==='m')return{t:v}},
+  sum(V,me){return cashSum(V,me)}};
+})();
