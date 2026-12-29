@@ -49,23 +49,23 @@
   },
   "抗微生物薬適正使用の手引き": {
    "版": "第四版（2026-01）",
-   "見た日": "2026-12-28",
+   "見た日": "2026-12-29",
    "URL": "https://www.mhlw.go.jp/content/10900000/001630903.pdf"
   },
   "COPD診断と治療のためのガイドライン": {
    "版": "2026（第7版）",
-   "見た日": "2026-12-28",
+   "見た日": "2026-12-29",
    "URL": "https://www.jrs.or.jp/publication/jrs_guidelines/"
   },
   "感染性心内膜炎診療ガイドライン（日本循環器学会）": {
    "版": "2026年改訂版",
-   "見た日": "2026-12-28",
-   "URL": "https://www.j-circ.or.jp/guideline/guideline-series/"
+   "見た日": "2026-12-29",
+   "URL": "https://www.j-circ.or.jp/cms/wp-content/uploads/2026/03/JCS2026_Izumi.pdf"
   },
   "遺伝性不整脈の診療に関するガイドライン": {
    "版": "2026年改訂版",
-   "見た日": "2026-12-28",
-   "URL": "https://www.j-circ.or.jp/guideline/guideline-series/"
+   "見た日": "2026-12-29",
+   "URL": "https://www.j-circ.or.jp/cms/wp-content/uploads/2026/03/JCS2026_Makiyama.pdf"
   },
   "大型血管炎診療ガイドライン": {
    "版": "2026年改訂版",
@@ -96,6 +96,11 @@
    "版": "2026-12-14 基本方針部会",
    "見た日": "2026-12-28",
    "URL": "https://www.mhlw.go.jp/content/10900000/001779626.pdf"
+  },
+  "Tokyo Guidelines（急性胆管炎・胆嚢炎）": {
+   "版": "2018",
+   "見た日": "2026-12-29",
+   "URL": "https://pubmed.ncbi.nlm.nih.gov/29090866/"
   }
  }
 }
