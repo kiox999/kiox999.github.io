@@ -1,6 +1,6 @@
 /* オンライン対戦。Firebase Realtime Database（かなつなぎの対戦と同じ場所）に部屋を置く。
    部屋を作った人の端末が親になって進め、ほかの人には「その人から見える分」だけを暗号にして送る。
-   部屋は kana/rooms/fd-<番号>：m=部屋のようす p=参加者 v=各自の画面 a=出した手 */
+   部屋は kana/rooms/fd-<番号>：m=部屋のようす p=参加者 v=各自の画面 a=出した手 s=スタンプ */
 (function(){
 'use strict';
 const FD=globalThis.FD;
@@ -33,7 +33,11 @@ class Room{
     this.listen();this.sweep()}
   async reopen(d){await wait(load());this.host=true;this.pid=d.pid;this.code=d.code;this.k=await oldKeys(d.k);const s=await wait(this.ref.child('m').once('value'));if(!s.exists()||s.val().host!==this.pid)throw new Error('gone');this.m=s.val();this.listen()}
   listen(){const r=this.ref;this.presence(r.child('m/on'),false);
-    this.on(r.child('p'),'value',s=>{const v=s.val()||{};this.players=v;Object.keys(v).forEach(id=>{const p=v[id];if(id!==this.pid&&p&&p.pub&&(!this.keys[id]||this.keys[id].pub!==p.pub)){const o={pub:p.pub};o.k=shared(this.k.priv,p.pub).catch(()=>null);this.keys[id]=o;this.acts(id)}});this.cb.players(this.list())});}
+    this.on(r.child('p'),'value',s=>{const v=s.val()||{};this.players=v;Object.keys(v).forEach(id=>{const p=v[id];if(id!==this.pid&&p&&p.pub&&(!this.keys[id]||this.keys[id].pub!==p.pub)){const o={pub:p.pub};o.k=shared(this.k.priv,p.pub).catch(()=>null);this.keys[id]=o;this.acts(id)}});this.cb.players(this.list())});this.stamps()}
+  /* スタンプ：番号だけを送る。文字は受けた側の一覧から出す */
+  stamps(){const seen={};let first=1;this.on(this.ref.child('s'),'value',s=>{const v=s.val()||{};Object.keys(v).forEach(id=>{const x=v[id]||{};if(seen[id]===x.n)return;seen[id]=x.n;if(!first&&!this.mine(id))this.cb.stamp&&this.cb.stamp(id,x.i)});first=0})}
+  mine(id){return id===this.pid||(this.host&&/^c\d$/.test(id))}
+  stamp(i,id){return this.ref.child('s/'+(id||this.pid)).set({i,n:Date.now().toString(36)+(Math.random()*1296|0).toString(36)}).catch(()=>{})}
   acts(id){if(this['a_'+id])return;this['a_'+id]=1;const r=this.ref.child('a/'+id);this.on(r,'child_added',s=>{const x=s.val();s.ref.remove().catch(()=>{});this.q=this.q.then(async()=>{const k=this.keys[id]&&await this.keys[id].k;if(!k)return;try{const o=await dec(k,x);if(!this.closed)this.cb.act(id,o)}catch(e){}})})}
   list(){return Object.keys(this.players).map(id=>({id,p:this.players[id]||{}})).filter(x=>x.p.t&&!x.p.left).sort((a,b)=>(b.id===this.m.host)-(a.id===this.m.host)||a.p.t-b.p.t).map(x=>({id:x.id,name:nm(x.p.n),ok:x.p.ok!==false,on:x.p.on!==false,host:x.id===this.m.host}))}
   async view(id,o){const e=this.keys[id];if(!e)return;const n=e.n=(e.n||0)+1,k=await e.k;if(!k)return;const s=await enc(k,o);if(e.n!==n||this.closed)return;this.ref.child('v/'+id).set(s).catch(()=>{})}
@@ -48,7 +52,7 @@ class Room{
     this.presence(this.ref.child('p/'+this.pid+'/on'),false);
     this.on(this.ref.child('m'),'value',s=>{const v=s.val();if(!v||v.st==='end'){this.cb.gone();return}this.m=v;this.cb.meta(v)});
     this.on(this.ref.child('p'),'value',s=>{this.players=s.val()||{};if((this.players[this.pid]||{}).left){this.cb.gone(1);return}this.cb.players(this.list())});
-    this.on(this.ref.child('v/'+this.pid),'value',s=>{const x=s.val();if(!x)return;const i=++seq;dec(k,x).then(o=>{if(i===seq&&!this.closed)this.cb.view(o)}).catch(()=>{})})}
+    this.on(this.ref.child('v/'+this.pid),'value',s=>{const x=s.val();if(!x)return;const i=++seq;dec(k,x).then(o=>{if(i===seq&&!this.closed)this.cb.view(o)}).catch(()=>{})});this.stamps()}
   ok(v){return this.ref.child('p/'+this.pid+'/ok').set(v).catch(()=>{})}
   async act(o){const s=await enc(this.key,o);return this.ref.child('a/'+this.pid).push(s).catch(()=>{})}
   save(){return{code:this.code,pid:this.pid,k:{pub:this.k.pub,jwk:this.k.jwk},host:this.host}}

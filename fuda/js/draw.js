@@ -3,12 +3,17 @@
 'use strict';
 const FD=globalThis.FD,{suit,rank,month,range,sum}=FD,UI=FD.UI={};
 const esc=FD.esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* ソリティアでも img.src と比較できる絶対URLを使う */
-const IC={},img=k=>IC[k]||(IC[k]=new URL('cards/'+k+(k.endsWith('b')?'.svg':'.webp'),document.baseURI).href);
+/* 札の絵：もとは cards/ の画像、着せ替えはその場で描く。どちらも img.src と比べられる絶対URLで返す */
+const WR=FD.wear={tb:'std',tf:'std',td:'std',hb:'std',hf:'std',hd:'std'},IC={};
+const img=(k,sk)=>{const bk=k[1]==='b';sk=sk||WR[bk?k:k[0]+'f'];const i=k+'|'+sk;return IC[i]||(IC[i]=sk==='std'?new URL('cards/'+k+(bk?'.svg':'.webp'),document.baseURI).href:URL.createObjectURL(new Blob([bk?FD.backSvg(k[0]==='h',sk):k[0]==='h'?FD.hanaSvg(+k.slice(1),sk):FD.trumpSvg(+k.slice(1),sk)],{type:'image/svg+xml'})))};
+/* 着せ替えたあと、出ている札の絵を差しかえる */
+FD.reskin=()=>document.querySelectorAll('img[data-i]').forEach(e=>e.src=img(e.dataset.i));
 FD.img=img;
+/* 卓の柄。七並べの小さい札の色も合わせる */
+FD.desk=()=>{const p=document.getElementById('play');p.dataset.desk=WR[p.classList.contains('hana')?'hd':'td'];document.body.dataset.tf=WR.tf};
 const env=FD.env={quick:false,W:390,H:800,hana:false,month:true,names:[],kinds:[],me:0,left:0};
 const card=FD.card=(c,o={})=>{const h=o.h!==undefined?o.h:env.hana,b=c==null||o.back,k=b?(h?'hb':'tb'):(h?'h'+c:'t'+c%100),nm=b?'裏の札':h?FD.hana.name(c):FD.suit(c)===4?'ジョーカー':FD.SN[suit(c)]+'の'+FD.RN[rank(c)],key=o.k!==undefined?o.k:b?'':(h?'h':'t')+c,t=o.a&&!o.off?'button':'span';
-  return `<${t} class="c${h?' ch':''} ${o.cls||''}"${key?` data-k="${key}"`:''}${o.f?` data-f="${o.f}"`:''}${t==='button'?` type="button" data-a="${o.a}"`:''}${o.w?` style="--cw:${o.w}px"`:''}${o.st?` style="${o.st}"`:''}><img src="${img(k)}" alt="${nm}" draggable="false" decoding="sync">${h&&!b&&env.month&&!o.nm?`<i>${month(c)+1}</i>`:''}</${t}>`};
+  return `<${t} class="c${h?' ch':''} ${o.cls||''}"${key?` data-k="${key}"`:''}${o.f?` data-f="${o.f}"`:''}${t==='button'?` type="button" data-a="${o.a}"`:''}${o.w?` style="--cw:${o.w}px"`:''}${o.st?` style="${o.st}"`:''}><img data-i="${k}" src="${img(k)}" alt="${nm}" draggable="false" decoding="sync">${h&&!b&&env.month&&!o.nm?`<i>${month(c)+1}</i>`:''}</${t}>`};
 const btn=(a,t,c='',off)=>`<button type="button" class="btn ${c}" data-a="${a}"${off?' disabled':''}>${t}</button>`;
 FD.btn=btn;
 /* 手札：幅に合わせて段と重なりを決める */
@@ -25,7 +30,7 @@ FD.nm=nm;
 function seats(V,f){let h='';for(let k=1;k<V.n;k++){const q=(env.me+k)%V.n,x=f(q)||{};h+=`<div class="seat${x.on?' on':''}${x.dim?' dim':''}" data-z="s${q}"><b>${env.kinds[q]==='off'?'<em>接続待ち</em> ':''}${nm(q)}</b><span>${x.t||''}</span>${x.h||''}</div>`}return h?`<div class="seats" style="--n:${V.n-1}">${h}</div>`:''}
 const num=(n,u='')=>`<strong>${n}</strong>${u}`;
 const who=(V,q)=>q===env.me?'あなたの番':nm(q)+'の番';
-const SC=s=>`<span class="su ${s===1||s===2?'r':'k'}">${FD.SU[s]}</span>`;
+const SC=s=>`<span class="su q${s}">${FD.SU[s]}</span>`;
 FD.suitH=SC;
 const table=(V,head,row)=>`<table class="res"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${row.map(r=>`<tr class="${r.me?'me':''}">${r.c.map((x,i)=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const sg=n=>(n>0?'+':'')+n;
@@ -91,7 +96,7 @@ UI.daifugo={cw:86,draw(V,me,s){s.c=s.c||[];const h=V.hand[me],X=V.phase==='xchg'
   sum(V,me){const x=rankSum(V,me,'身分',q=>V.title[q]);x.t=V.title[me];return x}};
 
 UI.shichi={cw:64,draw(V,me,s){const my=V.phase==='play'&&V.turn===me,h=V.hand[me],W=Math.min(env.W,1000)-16,cw=Math.min((W-24)/13,(env.H*.78-235)/5.9),pic=cw>=46;const any=h.some(c=>FD.shOk(V,c));
-  const cell=c=>V.board[c]?pic?card(c,{cls:V.hot===c?'hot':'',f:'last'}):`<span class="tc ${suit(c)===1||suit(c)===2?'r':'k'}${V.hot===c?' hot':''}" data-k="t${c}" data-f="last"><b>${FD.RN[rank(c)]}</b><i>${FD.SU[suit(c)]}</i></span>`:`<span class="tc no${s.c===c?' tgt':''}"><b>${FD.RN[rank(c)]}</b></span>`;
+  const cell=c=>V.board[c]?pic?card(c,{cls:V.hot===c?'hot':'',f:'last'}):`<span class="tc q${suit(c)}${V.hot===c?' hot':''}" data-k="t${c}" data-f="last"><b>${FD.RN[rank(c)]}</b><i>${FD.SU[suit(c)]}</i></span>`:`<span class="tc no${s.c===c?' tgt':''}"><b>${FD.RN[rank(c)]}</b></span>`;
   return{top:`${V.round}／${V.o.len}回`,seats:seats(V,q=>({on:V.turn===q&&V.phase==='play',dim:!ruleS(V,q),t:V.fin.includes(q)?`${V.fin.indexOf(q)+1}位あがり`:V.low.includes(q)?'脱落':`${num(ruleS(V,q),'枚')}・パス${V.ps[q]}`})),
     mid:`<div class="narabe${pic?' pic':''}" style="--cw:${Math.min(pic?cw:(W-24)/13,72).toFixed(1)}px">${range(4,s=>range(13,r=>cell(s*13+r)).join('')).join('')}</div>`,fix:1,low:`<div class="me-row" data-z="s${me}"><span>あなた</span><span>${num(h.length,'枚')}</span></div>`,
     msg:my?s.sure?'パスを使いきっています。脱落していい？':s.c!=null?`${FD.cname(s.c)}を置く`:any?'●の札が置ける':V.ps[me]>=V.o.ps?'置ける札も、パスも残っていない':'置ける札がない':V.phase==='play'?h.length?who(V,V.turn):'観戦中':'',btns:my?btn('pass',V.ps[me]>=V.o.ps?s.sure?'脱落する':'あきらめる':`パス<small>のこり${V.o.ps-V.ps[me]}回</small>`,any?'':'pri')+(any?btn('go','置く','pri',s.c==null):''):'',

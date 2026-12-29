@@ -11,7 +11,7 @@ class Host{
   start(){this.push();this.pump()}
   stop(){this.dead=true;Object.values(this.tm).forEach(clearTimeout);clearTimeout(this.at);clearTimeout(this.lim&&this.lim.t)}
   human(q){const s=this.seats[q];return s.k==='me'||(s.k==='net'&&!s.off&&!s.left)}
-  push(){const L=this.lim?Math.max(0,this.lim.end-Date.now()):0;this.seats.forEach((s,q)=>{if(s.k==='cpu'||s.left)return;this.send(q,{V:this.G.view(this.S,q),me:q,names:this.seats.map(x=>x.name),kinds:this.seats.map(x=>x.left?'cpu':x.k==='net'&&x.off?'off':x.k),left:L,act:this.G.actors(this.S).includes(q),sid:this.sid,stake:this.stake})});this.save&&this.save()}
+  push(){const L=this.lim?Math.max(0,this.lim.end-Date.now()):0;this.seats.forEach((s,q)=>{if(s.k==='cpu'||s.left)return;this.send(q,{V:this.G.view(this.S,q),me:q,names:this.seats.map(x=>x.name),ids:this.seats.map((x,i)=>x.pid||'c'+i),kinds:this.seats.map(x=>x.left?'cpu':x.k==='net'&&x.off?'off':x.k),left:L,act:this.G.actors(this.S).includes(q),sid:this.sid,stake:this.stake})});this.save&&this.save()}
   submit(q,a){
     const S=this.S;
     if(a&&a.t==='next'){if(S.phase!=='end'||S.over)return'';this.G.next(S)}
