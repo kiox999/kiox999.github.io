@@ -67,9 +67,34 @@ function joker(n){ // 道化帽をかぶったカシス
    <circle cx="-6.4" cy="9" r="3.2" fill="#fff"/><circle cx="6.4" cy="9" r="3.2" fill="#fff"/><circle cx="-5.6" cy="9.4" r="1.6" fill="${INK}"/><circle cx="7.2" cy="9.4" r="1.6" fill="${INK}"/><path d="M-9 16Q0 27 9 16Q0 20 -9 16Z" fill="#fff"/><circle cx="-12" cy="15" r="2.4" fill="#f29ab0" opacity=".8"/><circle cx="12" cy="15" r="2.4" fill="#f29ab0" opacity=".8"/></g>`;
 }
 const wrap=(s,i)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 142" width="200" height="284">${T.old?'<defs><radialGradient id="od" cx=".5" cy=".45" r=".78"><stop offset=".55" stop-color="#8a5f22" stop-opacity="0"/><stop offset="1" stop-color="#8a5f22" stop-opacity=".42"/></radialGradient></defs>':''}<rect x=".7" y=".7" width="98.6" height="140.6" rx="7.5" fill="${T.pap}" stroke="${T.rim}" stroke-width="1.4"/>${T.old?'<rect x="1" y="1" width="98" height="140" rx="7" fill="url(#od)"/>':''}${T.kin?'<rect x="1.8" y="1.8" width="96.4" height="138.4" rx="6.4" fill="none" stroke="#c9992e" stroke-width="3"/><rect x="1.2" y="1.2" width="97.6" height="139.6" rx="7" fill="none" stroke="#f2d98a" stroke-width=".9"/>':''}${s.replace(/"ct"/g,`"ct${i}"`).replace(/#ct\)/g,`#ct${i})`)}</svg>`;
+/* 古紙は銅版、金ぶちは菱形、夜は星の飾り。上下どちらからでも読めるようにする。 */
+function engraved(s,r){
+ const night=T===SK.yoru,edge=T.old?'#876134':night?'#dcb777':'#b07b22';
+ const pair=x=>x+`<g transform="rotate(180 50 71)">${x}</g>`;
+ const tone=col(s),w=word(RK[r],20,tone);
+ const index=`<g transform="translate(13 8) scale(${Math.min(1,19/w.w)} 1) translate(${-w.w/2} 0)">${w.s}</g>`+pip(s,13,40,.86);
+ const bar=`<g fill="none" stroke="${edge}" stroke-width=".85">
+  <path d="M5 54V126L16 137H75M9 58V118L24 133H65"/>
+  <path d="M5 94Q12 104 12 117Q25 118 34 137M5 75L13 85 5 95"/>
+  <path d="M5 125H17V137M5 109Q18 117 19 125Q26 125 34 137"/>
+ </g><path d="M8 79L11 85 8 91 6 85ZM10 130L14 127 18 130 14 134Z" fill="${edge}"/>`;
+ const stars=night?Array.from({length:45},(_,j)=>`<circle cx="${(j*47)%90+5}" cy="${(j*31)%128+6}" r="${j%3*.26+.32}" fill="#ffda85" opacity=".6"/>`).join(''):'';
+ const field=night?'<radialGradient id="velvet"><stop stop-color="#353365"/><stop offset="1" stop-color="#100f23"/></radialGradient><rect x="1" y="1" width="98" height="140" rx="7" fill="url(#velvet)"/>':'';
+ let art;
+ if(r>10){
+   art=`<path d="M22 26L50 6 78 26V116L50 136 22 116Z" stroke="${edge}" fill="${night?'#23203a':T.old?'#d6ba86':'#f6dfaa'}"/>
+    <g transform="translate(0 8.52) scale(1 .88)">${court(s,r)}</g>
+    <path d="M26 71L50 60 74 71 50 82Z" fill="${T.pap}" stroke="${edge}" stroke-width="2"/>${pip(s,50,71,.68)}`;
+ }else if(r===1){
+   const filigree=Array.from({length:24},(_,j)=>`<path d="M0-18Q-8-25 0-32Q8-25 0-18" transform="rotate(${15*j})"/>`).join('');
+   art=`<g transform="translate(50 71)" fill="none" stroke="${edge}" stroke-width=".85">${filigree}<circle r="23"/><circle r="21"/></g>${pip(s,50,71,1.72)}`;
+ }else art=P[r].map(([x,y])=>pip(s,[34,50,66][x],yy(y),.91,yy(y)>71)).join('');
+ return field+stars+pair(bar+index)+art;
+}
 FD.trumpSvg=(i,sk)=>{T=SK[sk]||STD;try{
   if(i>=52)return wrap(joker(i-52),i);
   const s=i/13|0,r=i%13+1;let b='';
+  if(T.old||T.kin||T===SK.yoru)return wrap(engraved(s,r),i);
   if(T.big)b=pip(s,64,94,2.9);
   else if(r===1)b=pip(s,s===0?57:58,80,s===0?3.3:2.8)+(s===0?`<g transform="translate(57 83)">${berry(0,0,.42)}</g>`:'');
   else if(r>10)b=`<g transform="translate(13 0)">${court(s,r)}</g>`;

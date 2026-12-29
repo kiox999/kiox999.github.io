@@ -188,6 +188,18 @@ const cards=[
 const uid=(s,i)=>s.replace(/id="cu"/g,`id="cu${i}"`).replace(/url\(#cu\)/g,`url(#cu${i})`);
 /* 着せ替え：地の色と縁。夜は、暗い地で沈む色だけ明るくする */
 const BASE={...C},HS={yoko:{},koshi:{pap:'#e6d3a6',wht:'#f5e9c8',rim:'#5f2a1c',old:1},kin:{pap:'#e9c65c',yel:'#c9561f',rim:'#6a1712',kin:1},
- yoru:{pap:'#262b57',sky:{12:'#4a559c',29:'#7684c8',41:'#4a559c'},rim:'#8c7ad0',ink:'#0e0f1f',grn:'#5fa572',dgrn:'#3f8259',lgrn:'#a9d67c',brn:'#b27a4c',lbrn:'#d8a468',blu:'#4f74d6',pur:'#9a6cc9',lpur:'#cdb0e6',dred:'#e0564a'}};
-FD.hanaSvg=(i,sk)=>{const h=HS[sk]||HS.yoko;Object.assign(C,h);try{return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 160" width="200" height="320"><clipPath id="k${i}"><rect width="100" height="160" rx="2"/></clipPath>${h.old?'<defs><radialGradient id="od" cx=".5" cy=".5" r=".8"><stop offset=".5" stop-color="#7a4c1a" stop-opacity="0"/><stop offset="1" stop-color="#7a4c1a" stop-opacity=".45"/></radialGradient></defs>':''}<g clip-path="url(#k${i})"><rect width="100" height="160" fill="${h.sky&&h.sky[i]||C.pap}"/>${h.kin?`<g fill="#fff3bf" opacity=".5">${R(26,j=>`<path d="M${j*37%100} ${j*61%160}l${3+j%4} ${1+j%3}l${-1-j%3} ${3+j%3}l${-3-j%2} ${-2}Z"/>`)}</g>`:''}${uid(cards[i](),i)}${h.old?'<rect width="100" height="160" fill="url(#od)"/>':''}</g><rect x="1.5" y="1.5" width="97" height="157" rx="1.5" fill="none" stroke="${h.rim||'#7e1f1c'}" stroke-width="3"/></svg>`}finally{for(const k in h)if(k in BASE)C[k]=BASE[k];else delete C[k]}};
+ yoru:{pap:'#262b57',sky:{12:'#4a559c',29:'#7684c8',41:'#4a559c'},rim:'#e7bd70',ink:'#0e0f1f',grn:'#5fa572',dgrn:'#3f8259',lgrn:'#a9d67c',brn:'#b27a4c',lbrn:'#d8a468',blu:'#4f74d6',pur:'#9a6cc9',lpur:'#cdb0e6',dred:'#e0564a'}};
+/* 和紙の繊維、金の雲、星空は絵の下に敷く */
+function ground(h,i){
+ if(h===HS.yoko)return '';
+ const night=h===HS.yoru;
+ const colors=night?['#111333','#313769','#99617a']:h.kin?['#ad691e','#ffe082','#d99b36']:['#d1b487','#f9e7bf','#cda673'];
+ const wash=`<linearGradient id="wash" x2="${night?0:.46}" y2="1">${colors.map((v,j)=>`<stop offset="${j/2}" stop-color="${v}"/>`).join('')}</linearGradient><rect width="100" height="160" fill="url(#wash)"/>`;
+ if(h.old)return wash+`<g stroke="#764821" opacity=".24" stroke-width=".45">${R(160,j=>`<path d="M${(j*43+i)%101} ${j*97%160}l${2+j%6} ${j%5-2}"/>`)}</g>`;
+ const mist=`<g fill="none" stroke="${night?'#edb576':'#fff3ac'}" stroke-width="4" stroke-linecap="round" opacity="${night?.27:.57}"><path d="M0 32H28M0 38H48M10 44H36M69 82H100M52 88H100M65 94H89M0 122H42M8 128H28"/></g>`;
+ if(h.kin)return wash+mist+`<g fill="none" stroke="#92511c" stroke-width=".6" opacity=".36">${R(8,j=>`<path d="M0 ${18*j+8}Q20 ${18*j-3} 50 ${18*j+8}T100 ${18*j+8}"/>`)}</g>`;
+ return wash+mist+R(64,j=>c((j*43+i)%101,j*97%148,.35+j%3*.26,'#ffebb1'))+
+ [[18,17],[78,63],[44,100],[90,27]].map(([x,y])=>g(`translate(${x} ${y})`,p('M0-6Q1-1 4 0Q1 1 0 6Q-1 1-4 0Q-1-1 0-6','#ffe495'))).join('');
+}
+FD.hanaSvg=(i,sk)=>{const h=HS[sk]||HS.yoko;Object.assign(C,h);try{return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 160" width="200" height="320"><clipPath id="k${i}"><rect width="100" height="160" rx="2"/></clipPath>${h.old?'<defs><radialGradient id="od" cx=".5" cy=".5" r=".8"><stop offset=".5" stop-color="#7a4c1a" stop-opacity="0"/><stop offset="1" stop-color="#7a4c1a" stop-opacity=".45"/></radialGradient></defs>':''}<g clip-path="url(#k${i})"><rect width="100" height="160" fill="${h.sky&&h.sky[i]||C.pap}"/>${ground(h,i)}${h.kin?`<g fill="#fff3bf" opacity=".5">${R(26,j=>`<path d="M${j*37%100} ${j*61%160}l${3+j%4} ${1+j%3}l${-1-j%3} ${3+j%3}l${-3-j%2} ${-2}Z"/>`)}</g>`:''}${uid(cards[i](),i)}${h.old?'<rect width="100" height="160" fill="url(#od)"/>':''}</g><rect x="1.5" y="1.5" width="97" height="157" rx="1.5" fill="none" stroke="${h.rim||'#7e1f1c'}" stroke-width="3"/></svg>`}finally{for(const k in h)if(k in BASE)C[k]=BASE[k];else delete C[k]}};
 })();

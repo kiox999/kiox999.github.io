@@ -5,21 +5,26 @@ const FD=globalThis.FD,A=FD.app,{$,dlg,head,shut,ls,bal,K,REC,saveSet,SND,render
 const num=n=>n.toLocaleString('ja-JP');
 
 /* ================= 着せ替え ================= */
-let tab='trump',tr=null; // tr=[置き場所, 番号]：まだ買っていない品のためし着せ
+let section=0,tab='trump',tr=null; // tr=[置き場所, 番号]：まだ買っていない品のためし着せ
 const own=(c,x)=>!x[2]||!!(REC.own&&REC.own[c+':'+x[0]]);
-const SEC=()=>{const p=tab==='hana'?'h':'t';return[[p+'b','b','裏'],[p+'f',p,'札'],[p+'d','d','卓']]};
+const SEC=()=>{const p=tab==='hana'?'h':'t';return[[p+'b','b','裏柄'],[p+'f',p,'絵柄'],[p+'d','d','卓']]};
 const on=k=>tr&&tr[0]===k?tr[1]:W[k];
 function dress(t,keep){
   if(t)tab=t;const h=tab==='hana',p=h?'h':'t',y=keep?$('#dlg').scrollTop:0,R=h?160:142;
   const im=(k,sk,w)=>`<img src="${FD.img(k,sk)}" alt="" width="${w}" height="${Math.round(w*R/100)}" draggable="false">`;
   let buy='';if(tr){const s=SEC().find(x=>x[0]===tr[0]),x=S[s[1]].find(v=>v[0]===tr[1]),d=x[2]-bal();buy=d>0?`<p class="nt">「${x[1]}」は${x[2]}カシス。あと${num(d)}カシスで買えます</p>`:`<button type="button" class="btn pri" data-w="buy">「${x[1]}」を${x[2]}カシスで買う</button>`}
   dlg(head('着せ替え')+`<div class="wtop"><div class="seg" role="group" aria-label="種類">${[['trump','トランプ'],['hana','花札']].map(([v,n])=>`<button type="button" data-w="tab:${v}" class="${v===tab?'on':''}" aria-pressed="${v===tab}">${n}</button>`).join('')}</div>
-    <div class="dsk ${tab}" data-desk="${on(p+'d')}">${im(p+'b',on(p+'b'),58)}${(h?[0,5,28,40]:[0,25,33,50]).map(c=>im(p+c,on(p+'f'),58)).join('')}</div></div>
-    <div class="db">${SEC().map(([k,c,n])=>`<section><h3>${n}</h3><div class="wg">${S[c].map(x=>{const me=own(c,x),u=W[k]===x[0];return`<button type="button" class="wi${on(k)===x[0]?' on':''}" data-w="it:${k}:${x[0]}" aria-pressed="${on(k)===x[0]}">${c==='d'?`<i class="dsk ${tab}" data-desk="${x[0]}"></i>`:im(c==='b'?p+'b':p+(h?8:37),x[0],54)}<b>${x[1]}</b><small>${u?'使用中':me?'':x[2]+'カシス'}</small></button>`}).join('')}</div></section>`).join('')}</div>
-    <div class="acts foot wf">${buy}<p class="nt">手もとのカシス ${num(bal())}</p></div>`);
+    <div class="dsk ${tab}${section===2?' sample-table':''}" data-desk="${on(p+'d')}">${im(p+'b',on(p+'b'),58)}${(h?[0,5,28,40]:[0,25,33,50]).map(c=>im(p+c,on(p+'f'),58)).join('')}</div>
+    <div class="wcats" role="group" aria-label="着せ替える場所">${SEC().map(([, ,n],i)=>`<button type="button" data-w="sec:${i}" aria-pressed="${section===i}">${n}</button>`).join('')}</div></div>
+    <div class="db">${SEC().slice(section,section+1).map(([k,c,n])=>`<section aria-label="${n}"><div class="wg">${S[c].map(x=>{const me=own(c,x),u=W[k]===x[0];return`<button type="button" class="wi${on(k)===x[0]?' on':''}" data-w="it:${k}:${x[0]}" aria-pressed="${on(k)===x[0]}">${c==='d'?`<i class="dsk ${tab}" data-desk="${x[0]}"></i>`:im(c==='b'?p+'b':p+(h?8:37),x[0],54)}<b>${x[1]}</b><small>${u?'使用中':me?(x[2]?'購入済み':'無料'):x[2]+'カシス'}</small></button>`}).join('')}</div></section>`).join('')}</div>
+    <div class="acts foot wf">${buy}<p class="nt">手もとのカシス ${num(bal())}</p></div>`,'wardrobe');
   $('#dlg').scrollTop=y}
 function wear(k,id){W[k]=id;REC.w=Object.assign({},REC.w,{[k]:id});ls('fuda-v1',REC);FD.desk();FD.reskin();if(A.cur)render()}
-function item(k,id){const c=SEC().find(x=>x[0]===k)[1],x=S[c].find(v=>v[0]===id);if(own(c,x)){tr=null;wear(k,id)}else tr=[k,id];dress(0,1);const b=$(`#dlg [data-w="it:${k}:${id}"]`);if(b)b.focus({preventScroll:true})}
+function item(k,id){const c=SEC().find(x=>x[0]===k)[1],x=S[c].find(v=>v[0]===id);if(own(c,x)){tr=null;wear(k,id)}else tr=[k,id];dress(0,1);const b=$(`#dlg [data-w="it:${k}:${id}"]`);if(b){
+  b.focus({preventScroll:true});
+  const bottom=b.getBoundingClientRect().bottom+6,limit=$('#dlg .wf').getBoundingClientRect().top;
+  if(bottom>limit)$('#dlg').scrollTop+=bottom-limit;
+}}
 function buy(){if(!tr)return;const[k,id]=tr,c=SEC().find(x=>x[0]===k)[1],x=S[c].find(v=>v[0]===id);if(own(c,x)||!K.spend(x[2],`着せ替え「${x[1]}」`,'fuda')){dress(0,1);return}REC.own=Object.assign({},REC.own,{[c+':'+id]:1});tr=null;SND.win();wear(k,id);dress(0,1)}
 
 /* ================= スタンプ ================= */
@@ -43,7 +48,7 @@ function pick(){stShut();const a=mine();dlg(head('スタンプをえらぶ')+`<d
 function tog(i,b){let a=mine().slice();const h=a.includes(i),c=$('#spc');if(h){if(a.length<2){c.textContent='1個は残してください';return}a=a.filter(x=>x!==i)}else{if(a.length>=MAX){c.textContent=`${MAX}個まで。先にどれか外してください`;return}a.push(i)}SET.stp=a;saveSet();b.setAttribute('aria-pressed',!h);c.textContent=`${a.length}／${MAX}個`}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b.disabled)return;const[a,v,x]=b.dataset.w.split(':');
-  if(a==='dress'){tr=null;dress(A.cur?(FD.games[A.cur.g].cat==='hana'?'hana':'trump'):A.sol?'trump':tab)}else if(a==='tab'){tr=null;dress(v)}else if(a==='it')item(v,x);else if(a==='buy')buy();
+  if(a==='dress'){section=0;tr=null;dress(A.cur?(FD.games[A.cur.g].cat==='hana'?'hana':'trump'):A.sol?'trump':tab)}else if(a==='tab'||a==='sec'){tr=null;if(a==='sec')section=+v;dress(a==='tab'?v:tab);$('#dlg [data-w="'+a+':'+v+'"]').focus({preventScroll:true})}else if(a==='it')item(v,x);else if(a==='buy')buy();
   else if(a==='st'){if(!stShut())panel()}else if(a==='stx')stShut();else if(a==='send')send(+v);else if(a==='pick')pick();else if(a==='tg')tog(+v,b)});
 document.addEventListener('pointerdown',e=>{if(!pn().hidden&&!e.target.closest('#spn')&&!e.target.closest('[data-w=st]'))stShut()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')stShut()});
