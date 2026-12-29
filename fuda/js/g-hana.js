@@ -37,19 +37,24 @@ function dealHana(S,h,f,cs,ng){
     const m=Array(12).fill(0);S.field.forEach(c=>m[month(c)]++);if(m.every(x=>x<4)&&!(ng&&S.field.includes(ng)))break}
   S.cap=range(S.n,()=>[]);S.hot=[];S.drawn=null;
 }
-const flow={all:S=>[S.hand,S.field,S.deck,S.cap,S.drawn==null?[]:S.drawn], // 出す→めくる の流れ（こいこい・花合わせ共通）
+/* 札を場に出して見せる（S.out）。少し待ってから put で取る。先読みの計算中（S.fast）は待たない */
+function show(S,p,c,to,by){const m=same(S,c),t=!m.length?[]:need(S,c)?[to]:m;S.out={s:p,c,t,to,by};S.hot=[c,...t];S.phase=by==='hand'?'lay':'open';ev(S,by==='hand'?'play':'flip',p)}
+const flow={all:S=>[S.hand,S.field,S.deck,S.cap,S.drawn==null?[]:S.drawn,S.out?S.out.c:[]], // 出す→めくる の流れ（こいこい・花合わせ共通）
   actors(S){return S.phase==='play'||S.phase==='pick'||S.phase==='koi'?[S.turn]:[]},
-  auto(S){return S.phase==='draw'?620:0},
-  step(S){if(S.phase!=='draw')return;
+  auto(S){const me=S.hm&&S.hm[S.turn];return S.phase==='draw'?420:S.phase==='lay'?(me?650:1250):S.phase==='open'?(me?1000:1250):0},
+  step(S){
+    if(S.phase==='lay'||S.phase==='open'){const o=S.out,k=S.phase;S.out=null;put(S,o.s,o.c,o.to);if(k==='lay')S.phase='draw';else FD.games[S.g].after(S);return}
+    if(S.phase!=='draw')return;
     if(!S.deck.length){FD.games[S.g].after(S);return}
     const c=S.deck.pop();
     if(need(S,c)){S.drawn=c;S.phase='pick';ev(S,'flip',S.turn);return}
+    if(!S.fast){show(S,S.turn,c,null,'deck');return}
     put(S,S.turn,c);FD.games[S.g].after(S)},
   play(S,p,a){
     if(p!==S.turn)bad();
     if(a.t==='play'&&S.phase==='play'){if(!S.hand[p].includes(a.c))bad();const m=same(S,a.c);if(need(S,a.c)&&!m.includes(a.to))bad('取る札を選んでください');
-      take(S.hand[p],a.c);put(S,p,a.c,a.to);S.phase='draw';return true}
-    if(a.t==='pick'&&S.phase==='pick'){const c=S.drawn;if(!same(S,c).includes(a.to))bad();S.drawn=null;put(S,p,c,a.to);FD.games[S.g].after(S);return true}
+      take(S.hand[p],a.c);if(!S.fast){show(S,p,a.c,a.to,'hand');return true}put(S,p,a.c,a.to);S.phase='draw';return true}
+    if(a.t==='pick'&&S.phase==='pick'){const c=S.drawn;if(!same(S,c).includes(a.to))bad();S.drawn=null;if(!S.fast){show(S,p,c,a.to,'deck');return true}put(S,p,c,a.to);FD.games[S.g].after(S);return true}
     return false},
   view(S,p){const V=clone(S);V.hand=S.hand.map((h,i)=>i===p||S.phase==='end'?h:h.length);V.deck=S.deck.length;V.rs=0;return V}
 };
@@ -78,7 +83,7 @@ const pickBest=(V,p)=>{const m=same(V,V.drawn);m.sort((a,b)=>cardVal(V,p,b)-card
 /* 見えていない札を適当に配りなおして、最後まで打ってみる（つよい CPU 用） */
 function sim(V,p,a,r,goKoi){
   const seen=new Set(V.field.concat(...V.cap,V.hand[p],V.drawn==null?[]:[V.drawn])),un=range(48).filter(c=>!seen.has(c));
-  const S=clone(V);S.ev=[];S.rs=(r()*2**31)|0;shuffle(S,un);const q=1-p;S.hand[q]=un.splice(0,V.hand[q]);S.deck=un;
+  const S=clone(V);S.fast=1;S.ev=[];S.rs=(r()*2**31)|0;shuffle(S,un);const q=1-p;S.hand[q]=un.splice(0,V.hand[q]);S.deck=un;
   const G=FD.games.koikoi,t0=S.tot[p]-S.tot[q],rr=()=>rnd(S);
   G.act(S,p,a);
   for(let i=0;i<90&&S.phase!=='end';i++){
