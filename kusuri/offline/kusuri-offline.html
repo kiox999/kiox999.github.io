@@ -924,7 +924,7 @@ table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
     setTab('cats');
     view.innerHTML = '<div class="pagehead"><h1>薬効</h1><a class="btn" href="#/aiu" style="margin-left:auto">五十音順</a></div>' + catGrid();
   }
-  function cat(id) {
+  function cat(id, grp) {
     setTab('cats');
     var c = CATBY[id]; if (!c) return notFound();
     var ds = DB.drugs.filter(function (d) { return d.cat === id; });
@@ -943,6 +943,8 @@ table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
     ROWCLS = true;
     view.innerHTML = h;
     bindJumpSel();
+    var gi = grp && order.length > 1 ? order.indexOf(grp) : -1, js = view.querySelector('.jsel');
+    window.scrollTo(0, gi > 0 ? $('g' + gi).getBoundingClientRect().top + window.scrollY - js.getBoundingClientRect().height - 120 : 0);
   }
   function aiu() {
     setTab('cats');
@@ -1599,7 +1601,7 @@ table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
     var spr = spRow(d);
     var toc = (d.u ? [['s-u', '効能', '']] : []).concat([['s-d', '用量', '']]).concat(spr ? [['s-s', '効く菌', '']] : []).concat([['s-r', '腎機能', ''], ['s-p', '小児', 'k'], ['s-x', '禁忌', 'x'], ['s-a', '副作用', ''], ['s-i', '相互作用', ''], ['s-f', '剤形', '']])
       .filter(function (t) { return t[0] !== 's-i' || d.i; });
-    var h = '<div class="dpage" style="' + cvar(d.cat) + '"><div class="dhead">' + ico(d.cat, 'lg') + '<a class="cls" href="#/c/' + esc(d.cat) + '">' + esc(d.c) + '</a>' +
+    var h = '<div class="dpage" style="' + cvar(d.cat) + '"><div class="dhead">' + ico(d.cat, 'lg') + '<a class="cls" href="#/c/' + esc(d.cat) + '/' + encodeURIComponent(d.c) + '">' + esc(d.c) + '</a>' +
       '<div class="dacts"><button class="btn ic" id="fav" type="button" aria-pressed="' + faved + '" aria-label="お気に入り">' + STAR + '</button>' +
       '<button class="btn adp" id="adp" type="button" aria-pressed="' + (S.adopt.indexOf(id) >= 0) + '">採用</button>' +
       '<a class="btn ic" href="https://www.kegg.jp/medicus-bin/search_drug?display=med&search_keyword=' + encodeURIComponent(kw) + '" target="_blank" rel="noopener" aria-label="添付文書をさがす"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>添付文書</a></div>' +
@@ -1715,8 +1717,12 @@ table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
   function route() {
     if (!DB) return;
     var h = location.hash.replace(/^#/, '') || '/';
-    if (q.value.trim() && h.indexOf('/d/') !== 0) return results(q.value.trim());
     var m;
+    if ((m = h.match(/^\/s\/(.+)$/))) {
+      var w = decodeURIComponent(m[1]);
+      if (document.activeElement !== q && q.value.trim() !== w) { q.value = w; qx.hidden = false; }
+      return results(q.value.trim() || w);
+    }
     if (h === '/') home();
     else if (h === '/cats') cats();
     else if (h === '/aiu') aiu();
@@ -1734,7 +1740,7 @@ table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
     else if (h === '/tsukai') tsukaiPage();
     else if ((m = h.match(/^\/tsukai\/(.+)$/))) tsukaiPage(decodeURIComponent(m[1]));
     else if (h === '/afx') { spSel = ''; spHi = ''; spectrum(true); }
-    else if ((m = h.match(/^\/c\/(.+)$/))) cat(decodeURIComponent(m[1]));
+    else if ((m = h.match(/^\/c\/([^/]+)(?:\/(.+))?$/))) return cat(decodeURIComponent(m[1]), m[2] && decodeURIComponent(m[2]));
     else if ((m = h.match(/^\/d\/(.+)$/))) detail(decodeURIComponent(m[1]));
     else if (h === '/kids') kidSets();
     else if (h === '/kids/all') kids();
@@ -1749,17 +1755,28 @@ table.sp tr.hi td{box-shadow:inset 0 2px 0 #eab308,inset 0 -2px 0 #eab308}
 
   /* 検索欄 */
   var timer = 0;
+  /* 検索中は #/s/語 に置く。ほかのリンクはふつうに開き、「戻る」で検索結果に戻れる */
+  var isS = function () { return location.hash.indexOf('#/s/') === 0; };
+  function goSearch() {
+    var t = q.value.trim();
+    if (t) {
+      var u = '#/s/' + encodeURIComponent(t);
+      if (isS()) history.replaceState(history.state, '', u); else history.pushState({ from: location.hash || '#/' }, '', u);
+      if (DB) results(t);
+    } else if (isS()) { history.replaceState(null, '', (history.state && history.state.from) || '#/'); route(); }
+  }
   q.addEventListener('input', function () {
     qx.hidden = !q.value;
     clearTimeout(timer);
-    timer = setTimeout(function () {
-      if (q.value.trim()) { if (/^#\/d\//.test(location.hash)) history.replaceState(null, '', '#/'); results(q.value.trim()); }
-      else route();
-    }, 120);
+    timer = setTimeout(goSearch, 120);
   });
   q.addEventListener('keydown', function (e) { if (e.key === 'Enter') q.blur(); });
-  qx.addEventListener('click', function () { q.value = ''; qx.hidden = true; route(); q.focus(); });
-  window.addEventListener('hashchange', function () { S.wt = ''; S.renal = {}; route(); });
+  qx.addEventListener('click', function () { clearTimeout(timer); q.value = ''; qx.hidden = true; goSearch(); q.focus(); });
+  window.addEventListener('hashchange', function () {
+    clearTimeout(timer);
+    if (/^(#\/|$)/.test(location.hash) && !isS() && location.hash.indexOf('#/d/') !== 0) { q.value = ''; qx.hidden = true; }
+    S.wt = ''; S.renal = {}; route();
+  });
   window.addEventListener('pageshow', function (event) {
     if (event.persisted) { clearPatient(); route(); }
   });
