@@ -33,7 +33,7 @@ const PL={};const preload=h=>{const k=h?'h':'t';if(PL[k])return;PL[k]=range(h?48
 
 /* ---- 小さな知らせ ---- */
 let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
-const splash=(t,big)=>{const e=document.createElement('div');e.className='splash'+(big?' big':'');e.textContent=t;$('#tbl').parentNode.appendChild(e);setTimeout(()=>e.remove(),1150)};
+const splash=(t,big)=>{const e=document.createElement('div');e.className='splash'+(big?' big':'');e.textContent=t;e.style.fontSize=`min(${big?92:62}px,${(76/Math.max(3,[...t].length)).toFixed(1)}vw)`;$('#tbl').parentNode.appendChild(e);setTimeout(()=>e.remove(),1150)};
 const dlg=(h,cls='')=>{const d=$('#dlg');d.className=cls;d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;return d};
 const shut=()=>{const d=$('#dlg');if(d.open)d.close()};
 const head=t=>`<div class="dh"><h2>${t}</h2><button type="button" class="xb" data-d="close" aria-label="閉じる">×</button></div>`;
@@ -63,7 +63,8 @@ function setup(id,online){
   if(G&&G.max>G.min){const nn=id==='poker'&&P.o.type==='draw'?5:G.max;P.n=Math.min(P.n,nn);h+=row(G.cash&&G.min===1?'席の数':'人数',seg('n',range(nn-G.min+1,i=>[G.min+i,G.min+i+'人']),P.n,'人数'))}
   if(G&&G.lv)h+=row('CPU',seg('lv',[[0,'よわい'],[1,'ふつう'],[2,'つよい']],P.lv,'CPUの強さ'));
   const B=L.filter(q=>q.b);L.filter(q=>!q.b).forEach(q=>h+=row(q.l,seg('o.'+q.k,q.c.map(([v,t])=>[v,t,q.k==='buy'&&P.o.stake&&v>bal()]),P.o[q.k],q.l)));
-  if(B.length)h+=`<div class="tg">${B.map(q=>`<label><input type="checkbox" data-t="${q.k}"${P.o[q.k]?' checked':''}${q.k==='stake'&&bal()<50?' disabled':''}><span>${q.l}</span></label>`).join('')}</div>`;
+  if(G&&G.pre){const at=G.pre.findIndex(([,o])=>Object.keys(o).every(k=>P.o[k]===o[k]));h+=`<div class="row"><span>決まり</span><div class="seg" role="group" aria-label="決まり">${G.pre.map(([t],i)=>`<button type="button" data-o="pre:${i}" class="${i===at?'on':''}" aria-pressed="${i===at}">${t}</button>`).join('')}</div></div>`}
+  if(B.length)h+=`<div class="tg${G&&G.pre?' two':''}">${B.map(q=>`<label><input type="checkbox" data-t="${q.k}"${P.o[q.k]?' checked':''}${q.k==='stake'&&bal()<50?' disabled':''}><span>${q.l}${q.s?`<small>${q.s}</small>`:''}</span></label>`).join('')}</div>`;
   const sv=D&&FD.solSaved()[id];
   dlg(head(NM(id))+`<div class="db">${h}${G&&G.cash?`<p class="nt">手もとのカシス ${bal().toLocaleString('ja-JP')}${P.o.stake?'。のこりは終わったときに戻ります':''}</p>`:''}<details class="ru"><summary>ルール</summary>${FD.ruleHtml(id,P.o)}</details>
    <div class="acts">${online?btn('d:mk','部屋をつくる','pri'):G?btn('d:cpu',G.min===1&&P.n===1?'はじめる':'CPUと遊ぶ','pri')+(G.max>1?btn('d:net','友達と遊ぶ','dark'):''):(sv?btn('d:solc','続きから','pri'):'')+btn('d:sol',sv?'新しく配る':'はじめる',sv?'dark':'pri')}</div>${rec&&rec.n?`<p class="nt">${rec.n}回遊んで${rec.w}勝</p>`:''}</div>`);
@@ -158,7 +159,7 @@ const okFlag=()=>{if(room&&!room.host){const m=room.m;room.ok(!m.stake||bal()>=m
 async function make(){const P=pick;keep();if(!FD.netOk()){toast('このブラウザではオンライン対戦が使えません');return}const nm=await askName('部屋をつくる','つくる');dlg('<div class="db ct"><p>部屋をつくっています…</p></div>');
   settleOld();room=mkRoom();try{const G=FD.games[P.id];await room.create({g:P.id,o:P.o,lv:P.lv,n:Math.max(2,P.n),stake:G.cash&&P.o.stake?P.o.buy:0},{name:nm});shut();lobby()}catch(e){room.close();room=null;shut();toast(NE(e))}}
 async function joinBy(code){const nm=await askName('部屋 '+esc(code),'入る');dlg('<div class="db ct"><p>つないでいます…</p></div>');settleOld();room=mkRoom();try{await room.join(code,{name:nm});shut();okFlag();if(!cur)lobby()}catch(e){room&&room.close();room=null;shut();toast(NE(e))}}
-const optText=m=>{const G=FD.games[m.g],a=[];(G.opts||[]).forEach(q=>{const v=(m.o||{})[q.k];if(q.b){if(v&&q.k!=='stake')a.push(q.l)}else{const c=q.c.find(x=>x[0]===v);if(c)a.push(q.k==='buy'?`持ちこみ ${c[1]}`:c[1])}});return a.join('・')};
+const optText=m=>{const G=FD.games[m.g],a=[];(G.opts||[]).forEach(q=>{const v=(m.o||{})[q.k];if(q.b){if(v&&q.k!=='stake')a.push(q.l)}else{const c=q.c.find(x=>x[0]===v);if(c)a.push(q.k==='buy'?`持ちこみ ${c[1]}`:q.k==='jk'?`ジョーカー${c[1]}`:c[1])}});return a.join('・')};
 function lobby(){
   if(!room)return;show('lobby');const m=room.m,G=FD.games[m.g];if(!G)return;const l=room.list(),h=room.host,mx=m.g==='poker'&&m.o.type==='draw'?5:G.max,n=Math.max(l.length,Math.min(mx,m.n||G.n)),lo=Math.max(G.min,2),bad=l.find(p=>!p.ok),url=location.origin+location.pathname+'#r='+room.code;
   $('#lb').innerHTML=`<p class="code"><small>部屋番号</small><b>${esc(room.code)}</b></p><div class="acts">${btn('l:share','友達を呼ぶ','dark')}</div>
@@ -198,7 +199,7 @@ document.addEventListener('click',e=>{
   const h=e.target.closest('[data-h]');if(h){const k=h.dataset.h;if(k==='cont')resume();if(k==='join'){dlg(head('部屋に入る')+`<form class="db" id="jf"><label class="fl">部屋番号<input id="jc" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label><div class="acts"><button class="btn pri">次へ</button></div></form>`);$('#jf').onsubmit=v=>{v.preventDefault();joinBy($('#jc').value)};$('#jc').focus()}return}
   const vm=e.target.closest('[data-vm]');if(vm){const k=vm.dataset.vm;setVol(k,SET[k]?0:SET[k+'0']||50);if(k==='sv')SND.card();return}
   const x=e.target.closest('[data-d]');if(x){shut();return}
-  const o=e.target.closest('[data-o]');if(o){const[k,v0]=[o.dataset.o.slice(0,o.dataset.o.indexOf(':')),o.dataset.o.slice(o.dataset.o.indexOf(':')+1)],v=isNaN(v0)?v0:+v0;if(k==='ln'){room.meta({n:v});lobby();return}if(k[1]==='.')pick.o[k.slice(2)]=v;else pick[k]=v;const mk=$('#dlg [data-a="l:set"]'),op=$('#dlg details')&&$('#dlg details').open;setup(pick.id,pick.online);if(op)$('#dlg details').open=true;if(mk){const b=$('#dlg [data-a="d:mk"]');b.textContent='これにする';b.dataset.a='l:set'}const f=$(`#dlg [data-o="${o.dataset.o}"]`);if(f)f.focus();return}
+  const o=e.target.closest('[data-o]');if(o){const[k,v0]=[o.dataset.o.slice(0,o.dataset.o.indexOf(':')),o.dataset.o.slice(o.dataset.o.indexOf(':')+1)],v=isNaN(v0)?v0:+v0;if(k==='ln'){room.meta({n:v});lobby();return}if(k==='pre')Object.assign(pick.o,FD.games[pick.id].pre[v][1]);else if(k[1]==='.')pick.o[k.slice(2)]=v;else pick[k]=v;const mk=$('#dlg [data-a="l:set"]'),op=$('#dlg details')&&$('#dlg details').open;setup(pick.id,pick.online);if(op)$('#dlg details').open=true;if(mk){const b=$('#dlg [data-a="d:mk"]');b.textContent='これにする';b.dataset.a='l:set'}const f=$(`#dlg [data-o="${o.dataset.o}"]`);if(f)f.focus();return}
   if(e.target.closest('#bk')){sol?exit():cur&&askQuit();return}if(e.target.closest('#mn')){menu();return}if(e.target.closest('#rb')){rules(!ro);return}if(e.target.closest('#rx')){rules(false);$('#rb').focus();return}
   const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const s=b.dataset.a,i=s.indexOf(':'),a=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+1);
   if(a==='d'){D[v]&&D[v]();return}if(a==='l'){const[c,y]=v.split(':');Lb[c](y);return}
@@ -208,7 +209,7 @@ document.addEventListener('click',e=>{
     else if(a==='back'){cur.H.stop();cur=null;ls('fuda-live',null);room.meta({st:'lobby'});lobby()}return}
   if(cur&&b.closest('#tbl')){const{V,me}=cur.pack,r=FD.UI[V.g].on(V,me,cur.s,a,v);if(r)act(r);else render()}});
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg')&&!$('#nf'))shut()});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.v==='sv'){SND.card();return}if(t.dataset.v)return;if(t.dataset.t){pick.o[t.dataset.t]=t.checked;if(t.dataset.t==='stake'){const mk=$('#dlg [data-a="l:set"]');setup(pick.id,pick.online);if(mk){const b=$('#dlg [data-a="d:mk"]');b.textContent='これにする';b.dataset.a='l:set'}}}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.v==='sv'){SND.card();return}if(t.dataset.v)return;if(t.dataset.t){const tk=t.dataset.t,op=$('#dlg details').open;pick.o[tk]=t.checked;if(t.dataset.t==='stake'||FD.games[pick.id]&&FD.games[pick.id].pre){const mk=$('#dlg [data-a="l:set"]'),y=$('#dlg').scrollTop;setup(pick.id,pick.online);$('#dlg details').open=op;$('#dlg').scrollTop=y;$(`#dlg [data-t="${tk}"]`).focus({preventScroll:true});if(mk){const b=$('#dlg [data-a="d:mk"]');b.textContent='これにする';b.dataset.a='l:set'}}}
   if(t.dataset.x){SET[t.dataset.x]=t.checked;saveSet();env.month=SET.month;if(cur&&cur.H)cur.H.speed=SET.fast?.5:1;render()}
   if(t.dataset.s&&cur){const{V,me}=cur.pack;FD.UI[V.g].on(V,me,cur.s,t.dataset.s,t.value);render()}});
 document.addEventListener('input',e=>{if(e.target.dataset.v){setVol(e.target.dataset.v,+e.target.value);return}if(e.target.dataset.s==='r'&&cur){cur.s.r=+e.target.value;const V=cur.pack.V,b=$('#tbl [data-a="raise"]');if(b)b.textContent=cur.s.r===+e.target.max?'オールイン':`${V.cur?'レイズ':'ベット'} ${cur.s.r}`}});

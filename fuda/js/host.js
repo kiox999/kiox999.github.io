@@ -5,7 +5,9 @@ const FD=globalThis.FD;
 class Host{
   /* seats:[{k:'me'|'cpu'|'net',name,pid}]  send(席,データ)  save() */
   constructor(c){Object.assign(this,{lv:1,speed:1,turn:0},c);this.G=FD.games[this.g];this.tm={};this.at=null;this.dead=false;
-    if(!this.S)this.S=FD.create(this.g,this.seats.length,this.o,(Math.random()*2**31)|0,{hm:this.seats.map(s=>s.k!=='cpu')});this.lim=null;this.bot=this.seats.map(()=>0)}
+    if(!this.S)this.S=FD.create(this.g,this.seats.length,this.o,(Math.random()*2**31)|0,{hm:this.seats.map(s=>s.k!=='cpu')});/* 前の版で中断した対戦も続けられるように、足りない項目をうめる */
+    if(this.S.g==='daifugo'){this.S=Object.assign({dir:1,q:[],skip:0,cut:'',nl:false},this.S);this.S.o=Object.assign(FD.defs('daifugo'),this.S.o)}
+    this.lim=null;this.bot=this.seats.map(()=>0)}
   start(){this.push();this.pump()}
   stop(){this.dead=true;Object.values(this.tm).forEach(clearTimeout);clearTimeout(this.at);clearTimeout(this.lim&&this.lim.t)}
   human(q){const s=this.seats[q];return s.k==='me'||(s.k==='net'&&!s.off&&!s.left)}

@@ -24,8 +24,9 @@ function fit(S,cs){
   const su=cs.filter(c=>!isJ(c)).map(suit);
   if(!f)return F.sort((a,b)=>up?b.v-a.v:a.v-b.v)[0];
   if(f.t==='set'&&f.n===1&&f.v===13)return S.o.sp3&&cs.length===1&&cs[0]===2?{t:'set',n:1,v:0,sp3:1}:null;
+  if(S.o.suna&&f.t==='set'&&f.n===3&&cs.length===3&&cs.every(c=>rank(c)===3))return{t:'set',n:3,v:st(cs[0]),suna:1};
   if(S.lock&&(f.t==='seq'?su.some(s=>s!==S.lock[0]):su.some(s=>!S.lock.includes(s))||new Set(su).size!==su.length))return null;
-  return F.filter(x=>x.t===f.t&&x.n===f.n&&(x.v===13||(up?x.v>f.v:x.v<f.v))).sort((a,b)=>up?a.v-b.v:b.v-a.v)[0]||null;
+  return F.filter(x=>x.t===f.t&&x.n===f.n&&(x.v===13||(S.nl?x.v===f.v+(up?1:-1):up?x.v>f.v:x.v<f.v))).sort((a,b)=>up?a.v-b.v:b.v-a.v)[0]||null;
 }
 FD.dfFit=fit;
 function dfAll(S,h){
@@ -39,59 +40,90 @@ function dfAll(S,h){
 }
 FD.dfAll=dfAll;
 const TT={3:['大富豪','平民','大貧民'],4:['大富豪','富豪','貧民','大貧民'],5:['大富豪','富豪','平民','貧民','大貧民'],6:['大富豪','富豪','平民','平民','貧民','大貧民']};
+const DF=[['rev','革命',1,'4枚で強さが逆に'],['kaidan','階段',1,'同じマークの続き'],['srev','階段革命',0,'階段4枚でも革命'],['shiba','しばり',1,'同じマークが続く'],['nshiba','数字しばり',0,'続き番号が続く'],['sp3','スペ3返し',1,'ジョーカーに勝つ'],['suna','砂嵐',0,'3が3枚で最強'],
+  ['five','5スキップ',0,'次の人をとばす'],['roku','ろくろ首',0,'6が2枚で流れる'],['seven','7渡し',0,'次の人に渡す'],['eight','8切り',1,'場が流れる'],['nine','9リバース',0,'逆回りになる'],['amb','救急車',0,'9が2枚で流れる'],['ten','10捨て',0,'いらない札を捨てる'],['jback','11バック',0,'流れるまで逆に'],['queen','12ボンバー',0,'言った数字を全員捨てる'],
+  ['foul','反則あがり',0,'8・2・ジョーカー'],['miyako','都落ち',0,'大富豪が1位を逃す'],['geko','下剋上',0,'大貧民が1位で逆転'],['repass','パスしても出せる',0,'何度でも戻れる'],['ex','カード交換',1,'2回目から']];
+const pre=on=>Object.fromEntries(DF.map(([k])=>[k,on.includes(k)]));
+const pw0=S=>S.rev===S.jb?st:c=>12-st(c);
+const nOf=(f,cs,r)=>f.t==='set'?f.v===st(r-1)&&cs.some(c=>rank(c)===r)?f.n:0:cs.some(c=>rank(c)===r)?1:0;
+const isRev=(S,f)=>f.t==='set'?S.o.rev&&f.n>=4:S.o.srev&&f.n>=4;
+const cutBy=(S,f,cs)=>f.sp3?'スペ3返し！':S.o.eight&&nOf(f,cs,8)?'8切り！':f.t!=='set'?'':S.o.amb&&f.n===2&&nOf(f,cs,9)?'救急車！':S.o.roku&&f.n===2&&nOf(f,cs,6)?'ろくろ首！':S.o.suna&&f.n===3&&cs.every(c=>rank(c)===3)?'砂嵐！':'';
+const foulC=(S,c)=>isJ(c)||(S.o.eight&&rank(c)===8)||rank(c)===(S.rev?3:2);
 FD.reg({
   id:'daifugo',cat:'trump',name:'大富豪',min:3,max:6,n:4,sub:'3〜6人',lv:true,
-  opts:[LEN,{k:'rev',l:'革命',b:1,d:true},{k:'kaidan',l:'階段',b:1,d:true},{k:'eight',l:'8切り',b:1,d:true},{k:'jback',l:'11バック',b:1,d:false},{k:'shiba',l:'しばり',b:1,d:true},{k:'sp3',l:'スペ3返し',b:1,d:true},{k:'miyako',l:'都落ち',b:1,d:false},{k:'foul',l:'反則あがり',b:1,d:false}],
+  opts:[LEN,{k:'jk',l:'ジョーカー',c:[[0,'なし'],[1,'1枚'],[2,'2枚']],d:2}].concat(DF.map(([k,l,d,s])=>({k,l,b:1,d:!!d,s}))),
+  pre:[['かんたん',pre(['rev','ex'])],['ふつう',pre(DF.filter(x=>x[2]).map(x=>x[0]))],['全部',pre(DF.map(x=>x[0]).filter(k=>k!=='repass'))]],
   all:S=>[S.hand,S.dead,S.pile.map(x=>x.c)],
   init(S){S.title=null;this.deal(S)},
-  deal(S){S.round++;const d=shuffle(S,range(54)),n=S.n;S.hand=range(n,()=>[]);const o=rnd(S)*n|0;d.forEach((c,i)=>S.hand[(i+o)%n].push(c));S.hand=S.hand.map(FD.dfSort);
-    S.dead=[];S.field=null;S.pile=[];S.pass=Array(n).fill(false);S.fin=[];S.low=[];S.rev=false;S.jb=false;S.lock=null;S.last=-1;S.sum=null;S.give=null;S.prev=S.title?S.title.slice():null;ev(S,'deal');
+  deal(S){S.round++;const n=S.n,d=shuffle(S,range(52+S.o.jk));S.hand=range(n,()=>[]);const o=rnd(S)*n|0;d.forEach((c,i)=>S.hand[(i+o)%n].push(c));S.hand=S.hand.map(FD.dfSort);
+    S.dead=[];S.field=null;S.pile=[];S.pass=Array(n).fill(false);S.fin=[];S.low=[];S.rev=false;S.jb=false;S.lock=null;S.nl=false;S.dir=1;S.q=[];S.skip=0;S.cut='';S.last=-1;S.sum=null;S.give=null;S.prev=S.title?S.title.slice():null;ev(S,'deal');
     if(!S.title){S.turn=S.hand.findIndex(h=>h.includes(28));S.phase='play';return}
-    const T=TT[n],w=t=>S.title.indexOf(t);S.give=[];
+    const T=TT[n],w=t=>S.title.indexOf(t);S.turn=w('大貧民');if(!S.o.ex){S.phase='play';return}S.give=[];
     const ex=(a,b,k)=>{if(a<0||b<0)return;const g=S.hand[b].slice(-k);g.forEach(c=>{take(S.hand[b],c);S.hand[a].push(c)});S.hand[a].sort(byst);S.give.push({a,b,k,got:g,done:null})};
-    ex(w('大富豪'),w('大貧民'),2);if(n>3)ex(w('富豪'),w('貧民'),1);S.phase='xchg';S.turn=w('大貧民')},
-  actors(S){return S.phase==='xchg'?S.give.filter(g=>!g.done).map(g=>g.a):S.phase==='play'?[S.turn]:[]},
+    ex(w('大富豪'),w('大貧民'),2);if(n>3)ex(w('富豪'),w('貧民'),1);S.phase='xchg'},
+  actors(S){return S.phase==='xchg'?S.give.filter(g=>!g.done).map(g=>g.a):['play','seven','ten','queen'].includes(S.phase)?[S.turn]:[]},
   auto(S){return S.phase==='clear'?900:0},
   step(S){if(S.phase==='clear'){S.phase='play';this.clear(S)}},
   alive(S,q){return S.hand[q].length>0},
-  clear(S){S.dead.push(...S.pile.flatMap(p=>p.c));S.pile=[];S.field=null;S.lock=null;S.jb=false;S.pass.fill(false);if(!this.alive(S,S.turn))S.turn=nx(S,S.turn,q=>this.alive(S,q));S.last=-1},
+  nxt(S,s,ok){for(let k=1;k<=S.n;k++){const q=(s+S.dir*k+S.n*k)%S.n;if(ok(q))return q}return -1},
+  clear(S){S.dead.push(...S.pile.flatMap(p=>p.c));S.pile=[];S.field=null;S.lock=null;S.nl=false;S.jb=false;S.skip=0;S.pass.fill(false);if(!this.alive(S,S.turn))S.turn=this.nxt(S,S.turn,q=>this.alive(S,q));S.last=-1},
   act(S,p,a){
     if(S.phase==='xchg'&&a.t==='give'){const g=S.give.find(x=>x.a===p&&!x.done);if(!g||a.c.length!==g.k||new Set(a.c).size!==g.k)bad(g?g.k+'枚選んでください':'');a.c.forEach(c=>take(S.hand[p],c));S.hand[g.b].push(...a.c);S.hand[g.b].sort(byst);g.done=a.c;if(S.give.every(x=>x.done))S.phase='play';return}
-    if(S.phase!=='play'||p!==S.turn)bad();
+    if(p!==S.turn)bad();
+    if(S.phase==='seven'||S.phase==='ten'){if(a.t!=='toss')bad();const n=S.q[0].n;if(a.c.length>n||new Set(a.c).size!==a.c.length)bad(n+'枚までです');a.c.forEach(c=>{if(!S.hand[p].includes(c))bad()});a.c.forEach(c=>take(S.hand[p],c));
+      if(S.phase==='seven'){const q=S.q[0].to;S.hand[q].push(...a.c);S.hand[q].sort(byst);S.passed={from:p,to:q,c:a.c};ev(S,'draw',p,a.c.length?`${a.c.length}枚渡した`:'渡さない')}else{S.dead.push(...a.c);ev(S,'put',p,a.c.length?`${a.c.length}枚捨てた`:'捨てない')}
+      S.q.shift();this.flow(S);return}
+    if(S.phase==='queen'){if(a.t!=='bomb'||!a.r.length||a.r.length>S.q[0].n||new Set(a.r).size!==a.r.length||a.r.some(r=>!(r>=1&&r<=13)))bad('数字を選んでください');S.hand=S.hand.map(h=>h.filter(c=>{if(isJ(c)||!a.r.includes(rank(c)))return true;S.dead.push(c);return false}));ev(S,'rev',p,a.r.map(r=>FD.RN[r]).join('・')+' ボンバー！');S.q.shift();this.flow(S);return}
+    if(S.phase!=='play')bad();
     if(a.t==='pass'){if(!S.field)bad('最初は何か出してください');S.pass[p]=true;ev(S,'pass',p,'パス');this.adv(S);return}
     if(a.t!=='play')bad();
     if(new Set(a.c).size!==a.c.length||a.c.some(c=>!S.hand[p].includes(c)))bad();
     const f=fit(S,a.c);if(!f)bad();
-    a.c.forEach(c=>take(S.hand[p],c));const nj=a.c.every(c=>!isJ(c)),su=a.c.map(suit).sort(),was=S.pile[S.pile.length-1];
-    S.pile.push({s:p,c:f.t==='seq'?seqOrder(a.c,f):a.c.slice().sort(byst)});S.last=p;ev(S,'play',p);
+    const pf=S.field,up=S.rev===S.jb;a.c.forEach(c=>take(S.hand[p],c));const nj=a.c.every(c=>!isJ(c)),su=a.c.map(suit).sort(),was=S.pile[S.pile.length-1];
+    S.pile.push({s:p,c:f.t==='seq'?seqOrder(a.c,f):a.c.slice().sort(byst)});S.last=p;S.passed=null;ev(S,'play',p);if(S.o.repass)S.pass.fill(false);
     if(S.o.shiba&&!S.lock&&was&&nj&&was.c.every(c=>!isJ(c))){const q=f.t==='seq'?[su[0]]:su,w=f.t==='seq'?[suit(was.c[0])]:was.c.map(suit).sort();if(q.join()===w.join()){S.lock=q;ev(S,'say',p,'しばり')}}
+    if(S.o.nshiba&&!S.nl&&pf&&f.t==='set'&&pf.v<13&&f.v<13&&f.v===pf.v+(up?1:-1)){S.nl=true;ev(S,'say',p,'数字しばり')}
     S.field=f;
-    if(S.o.rev&&f.t==='set'&&f.n>=4){S.rev=!S.rev;ev(S,'rev',p,S.rev?'革命！':'革命返し！')}
-    if(S.o.jback&&f.t==='set'&&a.c.some(c=>rank(c)===11)){S.jb=!S.jb;ev(S,'say',p,'11バック')}
-    const cut=f.sp3||(S.o.eight&&a.c.some(c=>rank(c)===8));if(cut)ev(S,'cut',p,f.sp3?'スペ3返し！':'8切り！');
-    if(!S.hand[p].length){const foul=S.o.foul&&a.c.some(c=>isJ(c)||(S.o.eight&&rank(c)===8)||rank(c)===(S.rev?3:2));
-      if(foul){S.low.unshift(p);ev(S,'say',p,'反則あがり')}else{S.fin.push(p);ev(S,'out',p,'あがり！');
-        if(S.o.miyako&&S.fin.length===1&&S.prev&&S.prev[p]!=='大富豪'){const k=S.prev.indexOf('大富豪');if(k>=0&&S.hand[k].length){S.dead.push(...S.hand[k]);S.hand[k]=[];S.low.push(k);ev(S,'say',k,'都落ち')}}}
-      const al=range(S.n).filter(q=>this.alive(S,q));if(al.length<=1){this.end(S,al);return}}
-    if(cut){S.phase='clear';return}
-    this.adv(S)},
-  adv(S){for(let k=1;k<=S.n;k++){const q=(S.turn+k)%S.n;if(q===S.last)break;if(!this.alive(S,q)||S.pass[q])continue;S.turn=q;return}
-    S.turn=S.last;S.phase='clear'},
-  end(S,al){const r=S.fin.concat(al,S.low);S.title=Array(S.n);r.forEach((p,i)=>{S.title[p]=TT[S.n][i];S.tot[p]+=S.n-1-i});S.sum={r,left:S.hand.map(h=>h.slice())};S.dead.push(...S.pile.flatMap(p=>p.c));S.pile=[];S.phase='end';ev(S,'win',r[0]);if(S.round>=S.o.len)FD.finish(S,S.tot)},
+    if(isRev(S,f)){S.rev=!S.rev;ev(S,'rev',p,S.rev?'革命！':'革命返し！')}
+    if(S.o.jback&&f.t==='set'&&nOf(f,a.c,11)){S.jb=!S.jb;ev(S,'say',p,'11バック')}
+    if(S.o.nine&&nOf(f,a.c,9)){S.dir=-S.dir;ev(S,'say',p,'9リバース')}
+    if(S.o.five&&nOf(f,a.c,5)){S.skip=nOf(f,a.c,5);ev(S,'say',p,`${S.skip}人スキップ`)}
+    S.cut=cutBy(S,f,a.c);if(S.cut)ev(S,'cut',p,S.cut);
+    S.foul=!S.hand[p].length&&S.o.foul&&a.c.some(c=>foulC(S,c));S.q=[];
+    if(S.hand[p].length){const n7=S.o.seven?nOf(f,a.c,7):0,n10=S.o.ten?nOf(f,a.c,10):0,n12=S.o.queen?nOf(f,a.c,12):0;if(n7)S.q.push({k:'seven',n:n7});if(n10)S.q.push({k:'ten',n:n10});if(n12)S.q.push({k:'queen',n:n12})}
+    this.flow(S)},
+  /* 札の効果を順に片づけてから、あがりと次の番を決める */
+  flow(S){const p=S.last;while(S.q.length){const e=S.q[0];if(e.k==='seven')e.to=this.nxt(S,p,q=>q!==p&&this.alive(S,q));if(!S.hand[p].length||(e.k==='seven'&&e.to<0)){S.q.shift();continue}S.turn=p;S.phase=e.k;return}
+    S.phase='play';
+    for(let k=0;k<S.n;k++){const q=(p+S.dir*k+S.n*k)%S.n;if(S.hand[q].length||S.fin.includes(q)||S.low.includes(q))continue;
+      if(q===p&&S.foul){S.low.unshift(q);ev(S,'say',q,'反則あがり');continue}
+      S.fin.push(q);ev(S,'out',q,'あがり！');if(S.fin.length>1||!S.prev)continue;
+      if(S.o.geko&&S.prev[q]==='大貧民'){ev(S,'rev',q,'下剋上！');const T=TT[S.n],used={},ix=S.prev.map((t,s)=>{let i=T.indexOf(t);while(used[i])i++;used[i]=1;return i});this.end(S,range(S.n).sort((a,b)=>ix[b]-ix[a]));return}
+      if(S.o.miyako&&S.prev[q]!=='大富豪'){const m=S.prev.indexOf('大富豪');if(m>=0&&S.hand[m].length){S.dead.push(...S.hand[m]);S.hand[m]=[];S.low.push(m);ev(S,'say',m,'都落ち')}}}
+    const al=range(S.n).filter(q=>this.alive(S,q));if(al.length<=1){this.end(S,S.fin.concat(al,S.low));return}
+    if(S.cut){S.turn=p;S.phase='clear';return}
+    S.turn=p;this.adv(S)},
+  adv(S){for(let k=1;k<=S.n;k++){const q=(S.turn+S.dir*k+S.n*k)%S.n;if(q===S.last)break;if(!this.alive(S,q)||S.pass[q])continue;if(S.skip>0){S.skip--;ev(S,'pass',q,'とばされた');continue}S.turn=q;return}
+    S.skip=0;S.turn=S.last;S.phase='clear'},
+  end(S,r){S.title=Array(S.n);r.forEach((p,i)=>{S.title[p]=TT[S.n][i];S.tot[p]+=S.n-1-i});S.sum={r,left:S.hand.map(h=>h.slice())};S.dead.push(...S.pile.flatMap(p=>p.c));S.pile=[];S.q=[];S.phase='end';ev(S,'win',r[0]);if(S.round>=S.o.len)FD.finish(S,S.tot)},
   next(S){if(S.phase==='end'&&!S.over)this.deal(S)},
-  view(S,p){const V=hide(S,p,clone(S));V.dead=[];if(S.phase!=='end'&&V.give)V.give=V.give.map(g=>g.a===p||g.b===p?g:{a:g.a,b:g.b,k:g.k,done:!!g.done});return V},
+  view(S,p){const V=hide(S,p,clone(S));V.dead=[];if(S.phase!=='end'&&V.give)V.give=V.give.map(g=>g.a===p||g.b===p?g:{a:g.a,b:g.b,k:g.k,done:!!g.done});if(V.passed&&V.passed.from!==p&&V.passed.to!==p)V.passed=null;return V},
   cpu(V,p,r,lv){
-    const h=V.hand[p];if(V.phase==='xchg'){const g=V.give.find(x=>x.a===p&&!x.done);return{t:'give',c:giveUp(h,g.k)}}
+    const h=V.hand[p];if(V.phase==='xchg'){const g=V.give.find(x=>x.a===p&&!x.done);return{t:'give',c:giveUp(h,g.k,st)}}
+    const up=V.rev===V.jb,pv=V.rev?c=>12-st(c):st;
+    if(V.phase==='seven'||V.phase==='ten')return{t:'toss',c:lv===0&&r()<.4?h.slice(0,1):giveUp(h,V.q[0].n,pv).filter(c=>h.length<=V.q[0].n||(!isJ(c)&&pv(c)<9))};
+    if(V.phase==='queen'){const m={};h.forEach(c=>{if(!isJ(c))m[rank(c)]=(m[rank(c)]||0)+1});const o=range(13,i=>i+1).map(k=>[pv(k-1)-(m[k]?6+(m[k]===1?2:0):0)+(m[k]&&pv(k-1)>8?12:0)+r()*(lv?1:9),k]).sort((a,b)=>a[0]-b[0]);return{t:'bomb',r:o.slice(0,V.q[0].n).map(x=>x[1])}}
     const M=dfAll(V,h);if(!M.length)return{t:'pass'};
     if(lv===0&&V.field&&r()<.18)return{t:'pass'};
-    const up=V.rev===V.jb,pw=c=>isJ(c)?13:up?st(c):12-st(c),base=turns(h,pw,V),opp=Math.min(...V.hand.map((x,i)=>i===p||!x?99:x));
+    const pw=c=>isJ(c)?13:up?st(c):12-st(c),base=turns(h,pw,V),opp=Math.min(...V.hand.map((x,i)=>i===p||!x?99:x));
     let b=null,bs=-1e9;
-    M.forEach(c=>{const rest=h.filter(x=>!c.includes(x));if(!rest.length){if(!(V.o.foul&&c.some(x=>isJ(x)||rank(x)===8||rank(x)===(V.rev?3:2)))){bs=1e6;b=c}return}
-      const top=c.reduce((m,x)=>Math.max(m,pw(x)),0),cut=V.o.eight&&c.some(x=>rank(x)===8);
-      let s=(base-turns(rest,pw,V))*10-top*(V.field?.9:.7)+c.length*1.5-c.filter(isJ).length*7;
-      if(top>=11)s-=lv===2?6:3;if(cut)s+=turns(rest,pw,V)<=3?8:-2;
-      if(V.o.rev&&c.length>=4&&!forms(c).every(f=>f.t==='seq')){const w=rest.reduce((m,x)=>m+(isJ(x)?0:pw(x)-6),0);s+=w<0?12:-14}
-      if(lv===2){if(turns(rest,pw,V)<=2)s+=8+(top>=11?8:0);if(opp<=2)s+=V.field?6+top*.8:c.length>opp?10:top*1.4;if(V.o.foul&&rest.every(x=>isJ(x)||rank(x)===8||rank(x)===2))s-=25}
+    M.forEach(c=>{const rest=h.filter(x=>!c.includes(x)),f=fit(V,c);if(!rest.length){if(!(V.o.foul&&c.some(x=>foulC(V,x)))){bs=1e6;b=c}return}
+      const top=c.reduce((m,x)=>Math.max(m,pw(x)),0),cut=!!cutBy(V,f,c),t=turns(rest,pw,V);
+      let s=(base-t)*10-top*(V.field?.9:.7)+c.length*1.5-c.filter(isJ).length*7;
+      if(top>=11)s-=lv===2?6:3;if(cut)s+=t<=3?8:-2;
+      if(V.o.seven)s+=nOf(f,c,7)*4;if(V.o.ten)s+=nOf(f,c,10)*4;if(V.o.queen)s+=nOf(f,c,12)*3;if(V.o.five&&opp<=2)s+=nOf(f,c,5)*4;
+      if(isRev(V,f)){const w=rest.reduce((m,x)=>m+(isJ(x)?0:pw(x)-6),0);s+=w<0?12:-14}
+      if(lv===2){if(t<=2)s+=8+(top>=11?8:0);if(opp<=2)s+=V.field?6+top*.8:c.length>opp?10:top*1.4;if(V.o.foul&&rest.every(x=>foulC(V,x)))s-=25}
       s+=r()*(lv===2?.5:lv===1?3:26);if(s>bs){bs=s;b=c}});
     if(!b)b=M[0];
     if(V.field&&bs<(lv===2?-9:-6)&&opp>2)return{t:'pass'};
@@ -102,7 +134,7 @@ function seqOrder(cs,f){const js=cs.filter(isJ),o=[];for(let v=f.v;v<f.v+f.n;v++
 function turns(h,pw,V){const m={};let j=0;h.forEach(c=>{if(isJ(c))j++;else m[rank(c)]=(m[rank(c)]||0)+1});let t=0;Object.values(m).forEach(()=>t++);
   if(V.o.kaidan)for(let s=0;s<4;s++){const v=h.filter(c=>suit(c)===s&&m[rank(c)]===1).map(st).sort((a,b)=>a-b);let k=1;for(let i=1;i<=v.length;i++)if(v[i]===v[i-1]+1)k++;else{if(k>=3)t-=k-1;k=1}}
   return Math.max(h.length?1:0,t-j*.4)}
-function giveUp(h,k){const m={};h.forEach(c=>m[rank(c)]=(m[rank(c)]||0)+1);return h.slice().sort((a,b)=>(st(a)+(m[rank(a)]-1)*4+(rank(a)===8?6:0))-(st(b)+(m[rank(b)]-1)*4+(rank(b)===8?6:0))).slice(0,k)}
+function giveUp(h,k,pv){const m={};h.forEach(c=>m[rank(c)]=(m[rank(c)]||0)+1);const v=c=>isJ(c)?40:pv(c)+(m[rank(c)]-1)*4+(rank(c)===8?6:0);return h.slice().sort((a,b)=>v(a)-v(b)).slice(0,k)}
 
 /* ================= 七並べ ================= */
 const nOk=(S,c)=>{const s=suit(c),r=rank(c),b=S.board;if(b[c])return false;for(let i=r<7?r+1:7;i<(r<7?7:r);i++)if(!b[s*13+i-1])return false;return true};
