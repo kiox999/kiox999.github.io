@@ -21,7 +21,7 @@ const SND={card:()=>{snap(.5,env.hana?1100:2000);if(env.hana)tone(190,0,.07,.16,
 const EVS={deal:'deal',play:'card',put:'card',get:'card',flip:'card',draw:'card',meld:'card',pair:'card',take:'card',chip:'chip',settle:'chip',rev:'acc',koi:'acc',doubt:'acc',cut:'acc',yaku:'acc'};
 
 /* ---- BGM ---- 前後に0.5秒の余白をつけた1周分。loopStart〜loopEnd をくり返す（_tools/mkloop.py） */
-const BG={hana:{u:'bgm-hana.m4a',e:38.2193},trump:{u:'bgm-trump.m4a',e:70.9218},sol:{u:'bgm-sol.m4a',e:76.7802}};let bgN=null,bgW='';const bgG=()=>.32*Math.pow(SET.bv/50,1.5);
+const BG={hana:{u:'bgm-hana.m4a?v=2',e:31.8866},trump:{u:'bgm-trump.m4a',e:70.9218},sol:{u:'bgm-sol.m4a',e:76.7802}};let bgN=null,bgW='';const bgG=()=>.32*Math.pow(SET.bv/50,1.5);
 function bgm(k){bgW=k||'';const on=SET.bv>0&&k&&!document.hidden;
   if(bgN&&(!on||bgN.k!==k)){const n=bgN,a=n.g.context;bgN=null;n.g.gain.cancelScheduledValues(a.currentTime);n.g.gain.setTargetAtTime(0,a.currentTime,.18);setTimeout(()=>{try{n.s.stop()}catch(e){}},900)}
   if(!on||bgN)return;const a=mctx(),B=BG[k];if(!a)return;
