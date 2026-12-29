@@ -187,6 +187,7 @@
      FAMS：nodel＝消えた記録を「消した」とみなさない（かなつなぎ・道場は自分の同期でも書き換わるため） */
   var SHARE = 'koubou-share', OWNER = 'koubou-owner', SYNCAT = 'koubou-sync-at';
   var FAMS = [
+    { id: 'home', re: /^koubou-order$/ },
     { id: 'kusuri', re: /^kusuri-v1$/, local: ['wt', 'age', 'renal', 'ix'], sets: ['fav', 'recent', 'adopt'], cap: { recent: 30 } },
     { id: 'news', re: /^koubou-news-v1$/, local: ['tab', 'banner'], sets: ['saved'] },
     { id: 'fnah', re: /^tc_v3$/ },

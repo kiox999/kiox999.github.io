@@ -89,9 +89,22 @@ a{color:inherit}
 .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px;font-weight:700}
 .go span:last-child{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:50%;background:var(--seal);color:var(--sealt);font-size:20px}
 .when{font-weight:500;font-size:15px;color:var(--mut)}
+.sortbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;min-height:44px}
+.sortbar p{margin:0 auto 0 0;font-weight:700}
+.sortbar button{min-height:44px;padding:4px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.sortbar #sortgo[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sortbar+.board{margin-top:0;padding-top:12px}
+.board.sorting{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sorting .work,.work.fly{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:none;grid-template-rows:auto 1fr}
+.sorting .work:hover{transform:none;box-shadow:none}
+.sorting .body,.fly .body{padding:9px 10px 11px}.sorting h3,.fly h3{font-size:17px;text-align:center}
+.sorting .body p,.sorting .go,.fly .body p,.fly .go{display:none}
+.sorting .work.held{opacity:.25}
+.work.fly{position:fixed;z-index:50;margin:0;pointer-events:none;cursor:grabbing;rotate:2deg;scale:1.05;box-shadow:0 22px 36px -14px rgba(0,0,0,.55)}
 .empty{margin-top:18px;padding:22px;border:2px dashed var(--line);border-radius:18px;color:var(--mut)}
 </style>
 <main class="wrap">
+  <div class="sortbar"><p id="sorthint" hidden>ドラッグで並べ替え</p><button type="button" id="sortreset" hidden>元の順番</button><button type="button" id="sortgo" aria-pressed="false">並べ替え</button></div>
   <div id="shelves"></div>
 </main>
 
@@ -255,6 +268,7 @@ const WORKS=[
 ];
 /* 更新履歴：作品ごと・日ごとに1行でまとめる。新しいものを上に */
 const LOG=[
+  {date:'2026-12-30',tag:'工房',text:'トップの作品を好きな順に並べ替えられるように'},
   {date:'2026-12-25',tag:'工房',text:'引き継ぎの設定をトップだけで完了できるように'},
   {date:'2026-12-23',tag:'工房',text:'1回のログインで、全アプリの記録とカシスを引き継げるように'},
   {date:'2026-12-23',tag:'工房',text:'意見箱を設置'},
@@ -304,7 +318,44 @@ function card(w){
       <div class="go"><span class="when">${esc(jp(w.date))}掲載</span><span aria-hidden="true">→</span></div>
     </div></a>`;
 }
-shelves.innerHTML=WORKS.length?`<div class="board">${WORKS.map(card).join('')}</div>`:`<div class="empty">まだ作品がありません。</div>`;
+/* 並び順：端末に href の一覧で保存。あとから増えた作品は末尾に出る */
+const OKEY='koubou-order';
+function ordered(){let o=[];try{o=JSON.parse(localStorage.getItem(OKEY)||'[]')}catch(e){}
+  if(!Array.isArray(o))o=[];const at=w=>{const i=o.indexOf(w.href);return i<0?o.length+WORKS.indexOf(w):i};return [...WORKS].sort((a,b)=>at(a)-at(b))}
+shelves.innerHTML='<div class="board"></div>';
+const board=shelves.firstChild;
+const drawBoard=()=>{board.innerHTML=ordered().map(card).join('')};
+drawBoard();
+{const go=document.getElementById('sortgo'),reset=document.getElementById('sortreset'),hint=document.getElementById('sorthint');
+let on=false,d=null,raf=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const save=v=>{try{v?localStorage.setItem(OKEY,JSON.stringify(v)):localStorage.removeItem(OKEY)}catch(e){}window.KSync&&KSync.dirty()};
+const saveNow=()=>save([...board.children].map(e=>e.getAttribute('href')));
+/* 入れ替えたとき、ほかのカードがすべって動くように */
+function shift(f){const ks=[...board.children],was=ks.map(e=>e.getBoundingClientRect());f();if(calm.matches)return;
+  ks.forEach((e,i)=>{const r=e.getBoundingClientRect(),x=was[i].left-r.left,y=was[i].top-r.top;if((x||y)&&e!==(d&&d.el))e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:180,easing:'ease-out'})})}
+function set(v){on=v;board.classList.toggle('sorting',on);go.setAttribute('aria-pressed',on);go.textContent=on?'完了':'並べ替え';hint.hidden=reset.hidden=!on}
+go.onclick=()=>set(!on);
+reset.onclick=()=>{save(null);drawBoard()};
+function follow(){d.fly.style.left=d.x-d.dx+'px';d.fly.style.top=d.y-d.dy+'px'}
+function over(){const t=document.elementFromPoint(d.x,d.y)?.closest('.work');
+  if(!t||t===d.el||t.parentNode!==board||t.getAnimations().length)return;
+  const ks=[...board.children];shift(()=>board.insertBefore(d.el,ks.indexOf(t)>ks.indexOf(d.el)?t.nextSibling:t))}
+/* 画面の端まで持っていくとスクロール */
+function edge(){if(!d)return;const m=70,v=d.y<m?d.y-m:d.y>innerHeight-m?d.y-innerHeight+m:0;if(v){scrollBy(0,v/5);over()}raf=requestAnimationFrame(edge)}
+function end(){if(!d)return;cancelAnimationFrame(raf);d.fly.remove();d.el.classList.remove('held');d=null;saveNow()}
+board.addEventListener('pointerdown',e=>{const el=e.target.closest('.work');if(!on||d||!el||e.button)return;
+  const r=el.getBoundingClientRect(),fly=el.cloneNode(true);fly.classList.add('fly');fly.removeAttribute('href');fly.style.width=r.width+'px';fly.style.height=r.height+'px';
+  d={el,fly,id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top};
+  el.classList.add('held');document.body.append(fly);follow();try{board.setPointerCapture(e.pointerId)}catch(_){}raf=requestAnimationFrame(edge)});
+board.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;d.x=e.clientX;d.y=e.clientY;follow();over()});
+['pointerup','pointercancel'].forEach(n=>board.addEventListener(n,e=>{if(d&&e.pointerId===d.id)end()}));
+['click','contextmenu','dragstart'].forEach(n=>board.addEventListener(n,e=>{if(on)e.preventDefault()}));
+/* キーボード：カードを選んで矢印キー */
+board.addEventListener('keydown',e=>{const el=e.target.closest('.work'),n={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];if(!on||!el||!n)return;e.preventDefault();
+  const t=n<0?el.previousElementSibling:el.nextElementSibling;if(!t)return;shift(()=>board.insertBefore(el,n<0?t:t.nextSibling));el.focus();saveNow()});
+window.koubouOrder=()=>{if(!on)drawBoard()};
+}
 {const li=l=>`<li><time datetime="${esc(l.date)}">${esc(jp(l.date))}</time><span>${l.tag?`<b class="tg">${esc(l.tag)}</b>`:''}${esc(l.text)}</span></li>`;
 const SHOW=3,log=document.getElementById('log');
 log.innerHTML=LOG.slice(0,SHOW).map(li).join('');
@@ -418,7 +469,7 @@ const draw=st=>{st=st||KSync.status();const on=st.user&&st.share;
   act=st.user?(st.share?'now':'share'):'in';
   $('hk-go').textContent={in:st.ready?'Googleでログイン':'準備しています…',now:'今すぐ合わせる',share:'全アプリを引き継ぐ'}[act];
   $('hk-go').disabled=st.busy||(act==='in'&&!st.ready&&!st.error);$('hk-out').hidden=!st.user};
-KSync.setup({docs:[KSync.walletDoc()],seed:true,onStatus:draw});
+KSync.setup({docs:[KSync.walletDoc()],seed:true,onStatus:draw,onApplied:()=>window.koubouOrder&&koubouOrder()});
 if(window.Koubou)Koubou.onChange((b,ch)=>{if(ch)KSync.dirty()});
 const openHk=()=>{draw();if(!dlg.open)dlg.showModal();if(!KSync.status().ready)KSync.prepare()};
 $('hkbtn').addEventListener('click',openHk);
