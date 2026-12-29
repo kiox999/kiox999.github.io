@@ -28,7 +28,7 @@ class Host{
     clearTimeout(this.at);this.at=null;
     if(ms)this.at=setTimeout(()=>{this.at=null;if(this.dead)return;G.step(S);this.after()},Math.max(250,ms*(S.phase==='show'||S.phase==='trick'||S.phase==='miss'?Math.max(.75,this.speed):this.speed)));
     A.forEach(q=>{if(this.human(q)||this.tm[q])return;
-      const base=G.delay?G.delay(S,q,Math.random,this.lv):S.phase==='call'&&this.g==='doubt'?900+Math.random()*2600:S.phase==='claim'?600+Math.random()*900:(650+Math.random()*650)*this.speed;
+      const base=G.delay?G.delay(S,q,Math.random,this.lv):S.phase==='call'&&this.g==='doubt'?900+Math.random()*2600:S.phase==='claim'?600+Math.random()*900:(800+Math.random()*600)*this.speed;
       this.tm[q]=setTimeout(()=>{delete this.tm[q];if(this.dead||this.human(q)||!G.actors(S).includes(q))return;const a=this.think(q);if(!a){this.pump();return}try{G.act(S,q,a)}catch(e){console.error('cpu',this.g,S.phase,a,e);return}this.after()},base)});
     /* 人の持ち時間：場面ごとの制限と、オンラインの1手の制限 */
     const H=A.filter(q=>this.human(q)),gl=G.limit?G.limit(S):0,t=H.length?(gl||this.turn):0,key=t?S.phase+':'+(gl?S.evn-(S.ans||[]).filter(x=>x!==null).length:S.evn)+':'+(gl?'':H.join()):'';

@@ -29,6 +29,11 @@ function fit(S,cs){
   return F.filter(x=>x.t===f.t&&x.n===f.n&&(x.v===13||(S.nl?x.v===f.v+(up?1:-1):up?x.v>f.v:x.v<f.v))).sort((a,b)=>up?a.v-b.v:b.v-a.v)[0]||null;
 }
 FD.dfFit=fit;
+/* なぜ出せないか */
+FD.dfWhy=(S,cs)=>{const F=forms(cs).filter(f=>f.t!=='seq'||S.o.kaidan),f=S.field,up=S.rev===S.jb,su=cs.filter(c=>!isJ(c)).map(suit);if(!F.length)return'その組み合わせは出せません';if(!f)return'';
+  if(cs.length!==f.n)return cs.length<f.n?`あと${f.n-cs.length}枚`:`場は${f.n}枚です`;if(!F.some(x=>x.t===f.t))return f.t==='seq'?'階段で返します':'同じ数字でそろえます';
+  if(S.lock&&(f.t==='seq'?su.some(s=>s!==S.lock[0]):su.some(s=>!S.lock.includes(s))))return'しばり中。'+S.lock.map(s=>FD.SU[s]).join('')+'だけ出せます';if(S.nl)return'数字しばり中。次の番号だけ出せます';return up?'場より弱い札です':'いまは逆。場より小さい数字を出します'};
+FD.dfNeed=S=>{const f=S.field;if(!f)return'好きな札を出す';const up=S.rev===S.jb,r=f.v>12?'ジョーカー':FD.RN[(f.v+2)%13+1];return f.t==='seq'?`場より${up?'強い':'小さい'}階段を${f.n}枚`:f.v>12?(S.o.sp3?'勝てるのは♠3だけ':'これより強い札はありません'):`${r}より${up?'強い':'小さい'}札を${f.n}枚`};
 function dfAll(S,h){
   const o=[],js=h.filter(isJ),by={};h.forEach(c=>{if(!isJ(c))(by[rank(c)]=by[rank(c)]||[]).push(c)});
   const f=S.field,add=cs=>{if(fit(S,cs))o.push(cs)};
@@ -192,7 +197,7 @@ FD.reg({
   deal(S){S.round++;const d=shuffle(S,range(52)),o=rnd(S)*S.n|0;S.hand=range(S.n,()=>[]);d.forEach((c,i)=>S.hand[(i+o)%S.n].push(c));S.hand.forEach(h=>h.sort((a,b)=>rank(a)-rank(b)||a-b));S.pile=[];S.num=1;S.turn=o;S.last=null;S.open=null;S.sum=null;S.phase='play';ev(S,'deal')},
   actors(S){return S.phase==='play'?[S.turn]:S.phase==='call'?range(S.n).filter(q=>q!==S.last.s&&S.ans[q]===null):[]},
   auto(S){return S.phase==='show'?2300:0},
-  limit(S){return S.phase==='call'?6000:0},
+  limit(S){return S.phase==='call'?9000:0},
   def(S,p){return S.phase==='call'?{t:'call',d:false}:null},
   act(S,p,a){
     if(S.phase==='play'&&p===S.turn&&a.t==='play'){if(!a.c.length||a.c.length>S.o.mx||new Set(a.c).size!==a.c.length)bad(S.o.mx===1?'1枚選んでください':'1〜4枚選んでください');a.c.forEach(c=>{if(!S.hand[p].includes(c))bad()});a.c.forEach(c=>take(S.hand[p],c));S.pile.push(...a.c);S.last={s:p,k:a.c.length,num:S.num};S.lc=a.c.slice();S.ans=Array(S.n).fill(null);S.phase='call';ev(S,'play',p,FD.RN[S.num]+(a.c.length>1?` ${a.c.length}枚`:''));return}

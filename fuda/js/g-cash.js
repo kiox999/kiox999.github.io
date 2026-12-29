@@ -46,7 +46,7 @@ FD.reg({
       a.c.forEach(()=>{if(!S.deck.length){S.deck=shuffle(S,S.muck.filter(c=>!a.c.includes(c)));S.muck=a.c.slice()}h.push(S.deck.pop())});h.sort((x,y)=>hv(y)-hv(x)||x-y);S.sw[p]={k:a.c.length};S.say[p]=a.c.length?a.c.length+'枚交換':'交換なし';ev(S,'draw',p,S.say[p]);if(inh(S).every(s=>S.sw[s]))this.street(S);return}
     if(S.phase!=='bet'||p!==S.turn)bad();
     const to=S.cur-S.bet[p];
-    if(a.t==='fold'){S.fold[p]=true;S.muck.push(...S.hole[p]);S.hole[p]=[];S.say[p]='フォールド';ev(S,'pass',p,'フォールド')}
+    if(a.t==='fold'){S.fold[p]=true;S.muck.push(...S.hole[p]);S.hole[p]=[];S.say[p]='降り';ev(S,'pass',p,'降り')}
     else if(a.t==='call'){const x=this.pay(S,p,to);S.say[p]=S.chip[p]===0&&x?'オールイン':to?'コール':'チェック';ev(S,to?'chip':'check',p,S.say[p])}
     else if(a.t==='raise'){const all=S.bet[p]+S.chip[p],t=Math.min(a.to|0,all);if(t<=S.cur||(t<S.cur+S.minr&&t<all))bad('レイズは'+Math.min(all,S.cur+S.minr)+'からです');const first=S.cur===0;S.minr=Math.max(S.minr,t-S.cur);this.pay(S,p,t-S.bet[p]);S.cur=t;S.acted.fill(false);S.say[p]=S.chip[p]===0?'オールイン':(first?'ベット ':'レイズ ')+t;ev(S,'chip',p,S.say[p])}
     else bad();
@@ -56,7 +56,7 @@ FD.reg({
       /* 自分以外が全員オールインで、もう払う必要がないなら聞かない */
       if(S.bet[q]>=S.cur&&A.filter(s=>S.chip[s]>0).length===1)continue;S.turn=q;return}}
     S.phase='deal'},
-  street(S){S.bet.fill(0);S.cur=0;S.minr=S.bb;S.acted.fill(false);S.say=S.say.map((t,s)=>S.fold[s]&&S.on[s]?'フォールド':S.on[s]&&!S.chip[s]?'オールイン':'');S.turn=S.btn;S.phase='bet';this.adv(S)},
+  street(S){S.bet.fill(0);S.cur=0;S.minr=S.bb;S.acted.fill(false);S.say=S.say.map((t,s)=>S.fold[s]&&S.on[s]?'降り':S.on[s]&&!S.chip[s]?'オールイン':'');S.turn=S.btn;S.phase='bet';this.adv(S)},
   step(S){if(S.phase!=='deal')return;S.street++;
     if(S.o.type==='draw'){if(S.street===1){S.bet.fill(0);S.cur=0;S.phase='swap';ev(S,'say',-1,'カード交換');return}this.pays(S);return}
     if(S.street>3){this.pays(S);return}

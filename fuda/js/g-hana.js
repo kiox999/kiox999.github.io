@@ -26,7 +26,7 @@ function put(S,p,c,to){
   const m=same(S,c);S.hot=[c];
   if(!m.length){S.field.push(c);ev(S,'put',p);return}
   let t=m;if(m.length===2){if(!m.includes(to))bad('取る札を選んでください');t=[to]}
-  t.forEach(x=>take(S.field,x));S.cap[p].push(c,...t);S.hot=[c,...t];ev(S,'get',p,'',{k:kind(c)===0||t.some(x=>kind(x)===0)?1:0});
+  t.forEach(x=>take(S.field,x));S.cap[p].push(c,...t);S.hot=[c,...t];const big=S.hot.filter(x=>kind(x)<3).sort((x,y)=>kind(x)-kind(y))[0];ev(S,'get',p,big===undefined?'':FD.hana.name(big),{k:kind(c)===0||t.some(x=>kind(x)===0)?1:0});
 }
 function dealHana(S,h,f){
   for(;;){const d=shuffle(S,range(48));S.hand=range(S.n,()=>d.splice(0,h).sort((a,b)=>a-b));S.field=d.splice(0,f);S.deck=d;
