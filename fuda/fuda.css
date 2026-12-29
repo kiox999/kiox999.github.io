@@ -254,3 +254,4 @@ body[data-v=lobby]:has(#spn:not([hidden])) #stf{top:10px;bottom:auto}
  #home .wrap{max-width:min(1640px,94vw)}.tiles{gap:44px 34px}.tile{width:218px;flex-basis:218px;grid-template-rows:30px 48px 118px 40px auto}.nr b{font-size:21px}[data-g=blackjack] .nr b{font-size:18.5px}.art img{height:92px;margin-top:14px}.dai small{font-size:16px}.cp{font-size:16px}.lt{width:34px;height:45px;font-size:19px}[data-g=blackjack] .lt{width:34px;font-size:15px}
  .art.n3 img:nth-child(1){transform:translate(-38px,6px) rotate(-13deg)}.art.n3 img:nth-child(3){transform:translate(38px,6px) rotate(13deg)}.art.n2 img:nth-child(1){transform:translate(-25px,2px) rotate(-9deg)}.art.n2 img:nth-child(2){transform:translate(25px,2px) rotate(9deg)}}
 .sky svg{width:max(1400px,100%);left:0;margin-left:0;height:300px}@media(max-width:1399px){#home .sky svg,.sky svg{left:50%;margin-left:-700px}}
+.ft a{color:inherit}
