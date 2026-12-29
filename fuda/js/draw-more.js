@@ -32,7 +32,7 @@ UI.page={cw:96,why(V){return V.pen?'重ねられるのは2だけです':`${FD.SU
     mid:`<div class="pgw"><button type="button" class="deck${my&&!ok.length&&V.dr===null?' glow':''}" data-z="deck" ${my&&V.dr===null?'data-a="draw"':'disabled'} aria-label="山札から引く">${V.deck?card(null,{k:'dk'}):'<span class="c slot"></span>'}<small>${V.deck}</small></button><div class="pgp">${V.pile.map((c,i,a)=>card(c,{f:'last',cls:i<a.length-1?'od':''})).join('')}</div></div>
       ${pk?`<p class="ph">どのマークにする？</p><div class="sus" role="group" aria-label="マーク">${range(4,x=>`<button type="button" data-a="su:${x}">${SC(x)}</button>`).join('')}</div>`:`<div class="chips">${suit(V.top)!==V.su?`<span class="chip done">いま ${SC(V.su)}</span>`:''}${V.pen?`<span class="chip red">＋${V.pen}枚</span>`:''}${V.dir<0?'<span class="chip">逆回り</span>':''}</div>`}`,
     low:meRow(me,`<span>あなた</span><span>${num(h.length,'枚')}</span><span>${V.tot[me]}点</span>`),
-    msg:my?pk?'':s.c!=null?'これで出せる':V.pen?ok.length?`2を重ねるか、${V.pen}枚引く`:`2がない。${V.pen}枚引く`:V.dr!==null?`${cn(V.dr)}を引いた。出せる`:ok.length?'●の札が出せる':'出せる札がない。1枚引く':V.phase==='play'?who(V,V.turn):'',
+    msg:my?pk?'':s.c!=null?'これで出せる':V.pen?ok.length?`2を重ねるか、${V.pen}枚引く`:`2がない。${V.pen}枚引く`:V.dr!==null?`${cn(V.dr)}を引いた。出せる`:ok.length?'光っている札が出せる':'出せる札がない。1枚引く':V.phase==='play'?who(V,V.turn):'',
     btns:my&&!pk?(V.dr===null?btn('draw',V.pen?`${V.pen}枚引く`:'引く',ok.length?'':'pri'):btn('pass','パス'))+(ok.length?btn('go','出す','pri',s.c==null):''):'',
     hand:hand(h,c=>card(c,{a:my?(ok.includes(c)?'c:':'no:')+c:'',f:'deck',cls:my?ok.includes(c)?s.c===c?'up':'can':'fade':''}))}},
   on(V,me,s,a,v){v=+v;if(a==='c'){if(rank(v)!==8&&(env.quick||s.c===v))return{t:'play',c:v};s.c=s.c===v?null:v;return}if(a==='go')return{t:'play',c:s.c};if(a==='su')return{t:'play',c:s.c,su:v};if(a==='draw')return{t:'draw'};if(a==='pass')return{t:'pass'}},
@@ -61,7 +61,7 @@ UI.gin={cw:96,why(){return'取ったばかりの札は捨てられません'},dr
     low:meRow(me,`<span>あなた</span><span>${num(V.tot[me],'点')}</span><span>残り ${num(dp&&left!=null?left:B.v)}</span>`),
     msg:dr?'山札か捨て札から1枚引く':dp?s.c==null?'いらない札を1枚選ぶ':left===0?'ジンであがれる':left<=10?`捨てると残り${left}。ノックできる`:`捨てると残り${left}`:V.phase==='end'?'':who(V,V.turn),
     btns:dr?btn('deck','山札','pri')+btn('dis',`${cn(top)}を拾う`):dp?btn('drop','捨てる',left!=null&&left<=10?'':'pri',s.c==null)+(left!=null&&left<=10?btn('knock',left?`ノック<small>残り${left}で勝負</small>`:'ジン！','pri'):''):'',
-    hand:hand(L,c=>card(c,{a:dp?(V.fr==='dis'&&c===V.got?'no:':'c:')+c:'',f:'deck',cls:(s.c===c?'up ':'')+(V.got===c?'new ':'')+(mk.includes(c)?'can':'')}))}},
+    hand:hand(L,c=>card(c,{a:dp?(V.fr==='dis'&&c===V.got?'no:':'c:')+c:'',f:'deck',cls:(s.c===c?'up ':'')+(V.got===c?'new ':'')+(mk.includes(c)?'mel':'')}))}},
   on(V,me,s,a,v){if(a==='c'){s.c=s.c===+v?null:+v;return}if(a==='deck'||a==='dis')return{t:'draw',f:a};if(a==='drop')return{t:'drop',c:s.c};if(a==='knock')return{t:'drop',c:s.c,k:true}},
   tip(V,me,s,a){if(a.t==='draw')return[a.f==='dis'?'捨て札を拾う':'山札から引く',a.f];s.c=a.c;return[`${cn(a.c)}を捨てて${a.k?'ノック':''}`.replace(/て$/,'てる'),a.k?'knock':'drop']},
   sum(V,me){const S=V.sum,T={gin:'ジン！',knock:'ノック成功',under:'アンダーカット'}[S.t]||'';const row=q=>{const b=S.H[q];return`<div class="gr"><p><b>${nm(q)}</b>　残り ${b.v}</p><div class="gm">${b.m.map(m=>stSet(mSort(m),{cls:'gs'})).join('')}${b.d.length?`<div class="gd">${stSet(b.d,{cls:'gs'})}</div>`:''}</div>${b.l&&b.l.length?`<small>相手の組に ${b.l.map(cn).join(' ')} を付けた</small>`:''}</div>`};

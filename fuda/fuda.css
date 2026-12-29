@@ -86,7 +86,13 @@ body[data-v=home]{background:#15112a}
 .stack{display:flex;flex-direction:column}.stack.h{flex-direction:row}.stack.h>.c+.c{margin-left:calc(var(--cw)*-.5)}.stack.h>.slot+.slot{margin-left:6px}.stack:not(.h)>.c+.c{margin-top:calc(var(--cw)*-1.05)}
 .mini{--cw:26px;box-shadow:0 1px 2px rgba(0,0,0,.4)}.tiny{--cw:30px}
 .hand{padding:12px 0 2px;display:grid;justify-content:center}.hr{display:flex;justify-content:center}.hr .c+.c{margin-left:var(--ov)}.hr+.hr{margin-top:6px}.deep .hr+.hr{margin-top:calc(var(--cw)*-.72)}
-.hand .c{transition:translate .12s}.hand .c.up{translate:0 -12px;outline:3px solid var(--gold)}.hand button.c.can::before{content:'';position:absolute;left:50%;top:-8px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--gold)}
+.hand .c{transition:translate .12s}.hand .c.up{translate:0 -12px;outline:3px solid var(--gold)}
+/* いま出せる・取れる札：金の枠を点滅させる */
+.hand button.c.can::before,.sp-row button.can::before{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;border:3px solid #ffd23e;box-shadow:0 0 0 2px #ffd23e,0 0 16px 5px rgba(255,205,60,.9);pointer-events:none;animation:cb .6s infinite alternate ease-in-out}@keyframes cb{from{opacity:.12}to{opacity:1}}
+.hand .c.up.can::before{animation:none}.hand .c.dm{filter:brightness(.66)}
+.hand .c.mel::after{content:'';position:absolute;left:50%;top:-8px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--gold)}
+@media(prefers-reduced-motion:reduce){.hand button.c.can::before,.sp-row button.can::before{animation:none!important;opacity:1}}
+
 .seats{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
 .seat{position:relative;background:rgba(0,0,0,.26);border-radius:12px;padding:6px 9px;line-height:1.35;border:2px solid transparent}.seat.on,.me-row.on{border-color:var(--gold)}.seat.dim{opacity:.55}
 .seat b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.seat b em{font-style:normal;font-size:12px;color:var(--gold)}.seat span{font-size:14px}.seat strong{font-size:16px;font-variant-numeric:tabular-nums}.seat u{text-decoration:none;color:var(--gold)}
