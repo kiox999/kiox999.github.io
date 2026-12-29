@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 160">
+ <linearGradient id="lacquer" x2=".8" y2="1">
+  <stop stop-color="#b82e22"/><stop offset=".55" stop-color="#982017"/><stop offset="1" stop-color="#751812"/>
+ </linearGradient>
+ <rect width="100" height="160" fill="#431813"/>
+ <rect x="2" y="2" width="96" height="155" fill="url(#lacquer)" stroke="#ca4935"/>
+ <path d="M3 3l4 4h86l4-4M7 7v146l-4 4m4-4h86V7m0 146 4 4" stroke="#61140e" opacity=".45" fill="none"/>
+</svg>

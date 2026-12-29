@@ -3,8 +3,8 @@
 'use strict';
 const FD=globalThis.FD,{suit,rank,month,range,sum}=FD,UI=FD.UI={};
 const esc=FD.esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* ---- 札の画像：使うときに一度だけ描いて使い回す ---- */
-const IC={},img=k=>IC[k]||(IC[k]=URL.createObjectURL(new Blob([k==='hb'?FD.hanaBack():k==='tb'?FD.trumpBack():k[0]==='h'?FD.hanaSvg(+k.slice(1)):FD.trumpSvg(+k.slice(1))],{type:'image/svg+xml'})));
+/* ソリティアでも img.src と比較できる絶対URLを使う */
+const IC={},img=k=>IC[k]||(IC[k]=new URL('cards/'+k+(k.endsWith('b')?'.svg':'.webp'),document.baseURI).href);
 FD.img=img;
 const env=FD.env={quick:false,W:390,H:800,hana:false,month:true,names:[],kinds:[],me:0,left:0};
 const card=FD.card=(c,o={})=>{const h=o.h!==undefined?o.h:env.hana,b=c==null||o.back,k=b?(h?'hb':'tb'):(h?'h'+c:'t'+c%100),nm=b?'裏の札':h?FD.hana.name(c):FD.suit(c)===4?'ジョーカー':FD.SN[suit(c)]+'の'+FD.RN[rank(c)],key=o.k!==undefined?o.k:b?'':(h?'h':'t')+c,t=o.a&&!o.off?'button':'span';
