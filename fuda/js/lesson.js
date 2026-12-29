@@ -1,0 +1,56 @@
+/* 遊んで覚える：用意した場面を、本物の盤面とルール処理で1手ずつ指す。場面の中身は lessons.js
+   場面 = {say:説明, S:盤面をつくる, a:正しい手の押し方(data-a の並び), act:正解の手, want:自由な判定, no:違うときの返事, done:できたときの一言, then:相手の手, keep:前の続き, q:はじめは光らせない} */
+(function(){
+'use strict';
+const FD=globalThis.FD,A=FD.app,{$,REC,ls,SND,toast,btn}=A.ui,{range,clone}=FD,esc=FD.esc;
+let L=null;const P=()=>$('#les');
+const NM=id=>(FD.games[id]||FD.sols[id]).name;
+const like=(x,y)=>x===y||(Array.isArray(y)?Array.isArray(x)&&x.length===y.length&&y.every(v=>x.some(u=>like(u,v))):y&&typeof y==='object'?!!x&&Object.keys(y).every(k=>like(x[k],y[k])):false);
+const NO='いまは、説明の手をためしてみよう';
+function judge(a){const T=L.T;if(T.want){const r=T.want(a,L.S);return r===true?'':r||T.no||NO}if(T.act)return[].concat(T.act).some(x=>like(a,x))?'':T.no||NO;return''}
+function miss(m){L.miss++;L.note=m;panel();mark()}
+
+/* ---- 対戦ゲーム：進行役（Host）のかわり ---- */
+class Coach{
+  constructor(id){this.g=id;this.G=FD.games[id];this.tm=0;this.lock=false}
+  stop(){clearTimeout(this.tm);this.tm=0}
+  set(S){this.S=S;this.o=S.o;this.seats=range(S.n,q=>q?{k:'cpu',name:['まつ','うめ','さくら','ふじ','きく'][q-1]}:{k:'me',name:'あなた'})}
+  push(){A.ui.onPack({V:this.G.view(this.S,0),me:0,names:this.seats.map(x=>x.name),kinds:this.seats.map(x=>x.k),ids:[],left:0,act:!this.lock&&!L.ok&&this.G.actors(this.S).includes(0),sid:'les',stake:false})}
+  submit(q,a){if(this.lock||L.ok||a.t==='next')return'';const m=judge(a);if(m){miss(m);return m}try{this.G.act(this.S,0,a)}catch(e){miss(e.message||'その手は出せません');return L.note}L.note='';this.run();return''}
+  run(){this.lock=true;this.qu=(L.T.then||[]).slice();panel();this.push();this.go()}
+  go(){const S=this.S,G=this.G,w=(f,ms)=>{this.tm=setTimeout(()=>{if(!L||L.H!==this)return;try{f()}catch(e){console.error('練習',this.g,L.i,e)}this.push();this.go()},ms)};
+    const ms=G.auto(S);if(ms){w(()=>G.step(S),Math.max(450,ms));return}
+    if(this.qu.length){const[q,a]=this.qu.shift();w(()=>G.act(S,q,a==='cpu'?G.cpu(G.view(S,q,true),q,Math.random,1):typeof a==='function'?a(S):a),850);return}
+    this.lock=false;clear()}
+}
+/* ---- 1人用 ---- 札を動かす直前に正しいか確かめる */
+function solo(S){const old=A.sol;if(old)old.stop();S.les=1;S.mv=S.mv||0;S.t0=0;$('#sdead').hidden=true;$('#sbt').innerHTML='';$('#pr').textContent='';
+  const s=new((FD.solClass||{})[L.id]||FD.Sol)($('#sb'),L.id,S.o,S,{snd(){SND.card()},say:toast,dead(){},info(){},win(){}});A.ui.setSol(s);s.rs();
+  const wrap=(k,f)=>{const g=s[k].bind(s);s[k]=(...x)=>{if(L.ok)return;const a=f(...x),m=judge(a);if(m){miss(m);s.sel=null;s.draw();return}g(...x);L.S=s.S;clear()}};
+  const id=c=>c%100;if(FD.solClass[L.id])wrap('rm',r=>({t:'rm',c:r.map(x=>id(x==='w'?s.S.w[s.S.w.length-1]:s.S.pyr[x]))}));else wrap('go',(src,to)=>({t:'go',c:id(FD.solLogic.getC(s.S,src)[0]),to:to[0],i:to[1]}));wrap('flip',()=>({t:'flip'}));
+  const dn=s.down.bind(s);s.down=e=>{dn(e);setTimeout(mark,0)};s.box.removeEventListener('pointerdown',s.dn);s.dn=e=>s.down(e);s.box.addEventListener('pointerdown',s.dn);L.sol=s;L.S=S}
+
+function open(id){if(!FD.LES[id])return;A.ui.exitQuiet();const so=!!FD.sols[id];L={id,i:-1,so,miss:0,ok:false,H:null};A.ui.shut();document.body.classList.add('inles');
+  if(so)A.ui.openSol(id);else{L.H=new Coach(id);A.ui.begin({mode:'les',g:id,H:L.H})}$('#pt').textContent=NM(id);P().hidden=false;stage(0)}
+/* i番目の場面を出す。again＝同じ場面をもう一度 */
+function stage(i,again){const list=FD.LES[L.id],T=list[i];if(L.H)L.H.stop();L.i=i;L.T=T;L.ok=false;L.miss=0;L.note='';
+  let S;if(again&&L.S0)S=clone(L.S0);else if(T.keep)S=clone(L.S);else S=T.S();L.S0=clone(S);L.S=S;$('#play').classList.remove('lesd');
+  if(L.so){panel();solo(clone(S));mark();return}
+  S.ev=[];const H=L.H;H.set(S);H.lock=false;const c=A.cur;c.s={};c.last=S.evn;c.key='';c.bub={};c.hide=false;c.done=true;if(!T.keep||again)$('#tbl').innerHTML='';panel();H.push();if(T.watch){H.lock=true;H.push()}mark()}
+function clear(){L.ok=true;SND.acc();$('#play').classList.add('lesd');if(L.i===FD.LES[L.id].length-1){REC.les=Object.assign({},REC.les,{[L.id]:1});ls('fuda-v1',REC)}panel();if(L.H)L.H.push();mark()}
+function panel(){const T=L.T,n=FD.LES[L.id].length,last=L.i===n-1,e=P(),run=L.H&&L.H.lock&&!T.watch;
+  const say=L.ok?`<b class="lok">${esc(T.ok||'そう！')}</b>${T.done}`:T.say;
+  e.innerHTML=`<div class="lh"><b>練習</b><span class="ldots" role="img" aria-label="${n}のうち${L.i+1}">${range(n,k=>`<i class="${k<L.i||k===L.i&&L.ok?'d':k===L.i?'n':''}"></i>`).join('')}</span></div><p aria-live="polite">${say}</p>${L.note&&!L.ok?`<p class="lno">${esc(L.note)}</p>`:''}
+   <div class="lb">${L.ok?(last?btn('x','ほかのゲーム').replace('data-a="x"','data-ls="home"')+btn('x','実戦へ','pri').replace('data-a="x"','data-ls="real"'):btn('x','もう一度').replace('data-a="x"','data-ls="again"')+btn('x','次へ','pri').replace('data-a="x"','data-ls="next"')):T.watch?btn('x',T.watch,'pri').replace('data-a="x"','data-ls="watch"'):T.q&&!L.miss&&!run?btn('x','ヒント').replace('data-a="x"','data-ls="tip"'):''}</div>`;
+  A.ui.fitEnv();if(L.sol&&L.so)L.sol.rs()}
+/* 次に押す所を光らせる */
+function mark(){document.querySelectorAll('.lg2').forEach(e=>e.classList.remove('lg2'));if(!L||L.ok||L.T.watch||L.H&&L.H.lock||L.T.q&&!L.miss)return;const a=L.T.a||[];
+  if(L.so){const s=L.sol;for(const x of a){if(x==='flip'){const c=s.S.st[s.S.st.length-1];const e=c!=null?s.el[c]:s.box.querySelector('button.sl');if(e)e.classList.add('lg2');return}const k=Object.keys(s.el).find(k=>k%100===x&&s.el[k].src_!=null);if(k&&!s.el[k].classList.contains('pick')){s.el[k].classList.add('lg2');return}}return}
+  for(const x of a){const e=[...document.querySelectorAll('#tbl [data-a]')].find(e=>e.dataset.a===x);if(!e||e.disabled||e.classList.contains('up')||e.classList.contains('up2')||x.startsWith('unit')&&e.classList.contains('on')||x.startsWith('su:')&&e.classList.contains('on')||x.startsWith('col')&&e.classList.contains('bet'))continue;e.classList.add('lg2');return}}
+FD.lesMark=()=>{if(L)mark()};
+FD.lesEnd=()=>{if(!L)return;if(L.H)L.H.stop();L=null;P().hidden=true;P().innerHTML='';document.body.classList.remove('inles');$('#play').classList.remove('lesd')};
+FD.lesNow=()=>L;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(!b)return;const k=b.dataset.ls;
+  if(k.startsWith('go:')){open(k.slice(3));return}if(!L)return;const id=L.id;
+  if(k==='next')stage(L.i+1);else if(k==='again')stage(L.i,1);else if(k==='tip'){L.miss=1;panel();mark()}else if(k==='watch'){L.H.run()}else if(k==='home')A.ui.exit(true);else if(k==='real'){A.ui.exit(true);A.ui.setup(id)}});
+})();

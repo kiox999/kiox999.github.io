@@ -168,7 +168,7 @@ const quit=S=>FD.finish(S,S.chip.map(c=>c-S.o.buy),false,s=>(S.chip[s]>=S.o.buy?
 const odd=S=>{const g=S.hist,v=hi(g[g.length-1]),L=range(52).filter(c=>!g.includes(c)),u=L.filter(c=>hi(c)>v).length,d=L.filter(c=>hi(c)<v).length;return{hi:u?(u+d)/u:0,lo:d?(u+d)/d:0,pu:u/L.length,pd:d/L.length}};
 FD.hlOdd=odd;
 FD.reg({
-  id:'highlow',cat:'trump',name:'ハイ＆ロー',min:1,max:1,n:1,sub:'1人',cash:true,opts:BUY,
+  id:'highlow',free:S=>S.phase==='bet',cat:'trump',name:'ハイ＆ロー',min:1,max:1,n:1,sub:'1人',cash:true,opts:BUY,
   all:S=>[S.deck,S.hist],
   init(S){S.chip=[S.o.buy];S.out=[false];this.deal(S)},
   deal(S){S.round++;S.deck=shuffle(S,range(52));S.hist=[S.deck.pop()];S.bets=[null];S.base=0;S.pot=0;S.win=0;S.ok=0;S.sum=null;S.phase='bet';ev(S,'deal')},
@@ -181,6 +181,7 @@ FD.reg({
     if(a.t==='cash'){if(!S.win)bad();this.end(S,Math.floor(S.pot+1e-6));return}
     if(a.t==='guess'){const o=odd(S),m=a.hi?o.hi:o.lo;if(!m)bad('それより'+(a.hi?'上':'下')+'の札はありません');const v=hi(S.hist[S.hist.length-1]),c=S.deck.pop(),w=hi(c);S.hist.push(c);S.ok=w===v?0:(w>v)===!!a.hi?1:-1;if(S.ok>0){S.pot*=m;S.win++}if(S.ok<0)S.pot=0;S.bets=[[Math.floor(S.pot+1e-6)]];S.phase='show';ev(S,'flip',0);return}
     bad()},
+  def(S){return S.phase==='play'&&S.win?{t:'cash'}:null},
   end(S,x){S.chip[0]+=x;S.bets=[null];S.sum={d:[x-S.base],got:x,win:S.win};S.phase='end';ev(S,'settle',-1,'',{d:S.sum.d});if(S.chip[0]<1){S.out[0]=true;quit(S)}},
   quit,leave(S){S.out[0]=true},next,
   view(S){const V=clone(S);V.rs=0;V.deck=S.deck.length;return V},

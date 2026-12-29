@@ -8,10 +8,12 @@ class Host{
     if(!this.S)this.S=FD.create(this.g,this.seats.length,this.o,(Math.random()*2**31)|0,{hm:this.seats.map(s=>s.k!=='cpu')});/* 前の版で中断した対戦も続けられるように、足りない項目をうめる */
     if(this.S.g==='daifugo'){this.S=Object.assign({dir:1,q:[],skip:0,cut:'',nl:false},this.S);this.S.o=Object.assign(FD.defs('daifugo'),this.S.o)}
     this.lim=null;this.bot=this.seats.map(()=>0)}
-  start(){this.push();this.pump()}
+  start(){this.push();this.pump();if(this.lim)this.push()}
+  /* CPU戦で設定やルールを開いているあいだは、時計を止める */
+  hold(v){if(this.held===v)return;this.held=v;const l=this.lim;if(!l)return;if(v){l.rem=Math.max(300,l.end-Date.now());clearTimeout(l.t);l.t=0}else{l.end=Date.now()+(l.rem||l.full);l.t=setTimeout(l.f,l.end-Date.now())}}
   stop(){this.dead=true;Object.values(this.tm).forEach(clearTimeout);clearTimeout(this.at);clearTimeout(this.lim&&this.lim.t)}
   human(q){const s=this.seats[q];return s.k==='me'||(s.k==='net'&&!s.off&&!s.left)}
-  push(){const L=this.lim?Math.max(0,this.lim.end-Date.now()):0;this.seats.forEach((s,q)=>{if(s.k==='cpu'||s.left)return;this.send(q,{V:this.G.view(this.S,q),me:q,names:this.seats.map(x=>x.name),ids:this.seats.map((x,i)=>x.pid||'c'+i),kinds:this.seats.map(x=>x.left?'cpu':x.k==='net'&&x.off?'off':x.k),left:L,act:this.G.actors(this.S).includes(q),sid:this.sid,stake:this.stake})});this.save&&this.save()}
+  push(){const L=this.lim?this.lim.t?Math.max(0,this.lim.end-Date.now()):this.lim.rem||0:0;this.seats.forEach((s,q)=>{if(s.k==='cpu'||s.left)return;this.send(q,{V:this.G.view(this.S,q),me:q,names:this.seats.map(x=>x.name),ids:this.seats.map((x,i)=>x.pid||'c'+i),kinds:this.seats.map(x=>x.left?'cpu':x.k==='net'&&x.off?'off':x.k),left:L,full:this.lim?this.lim.full:0,act:this.G.actors(this.S).includes(q),sid:this.sid,stake:this.stake})});this.save&&this.save()}
   submit(q,a){
     const S=this.S;
     if(a&&a.t==='next'){if(S.phase!=='end'||S.over)return'';this.G.next(S)}
@@ -31,9 +33,9 @@ class Host{
       const base=G.delay?G.delay(S,q,Math.random,this.lv):S.phase==='call'&&this.g==='doubt'?900+Math.random()*2600:S.phase==='claim'?600+Math.random()*900:(800+Math.random()*600)*this.speed;
       this.tm[q]=setTimeout(()=>{delete this.tm[q];if(this.dead||this.human(q)||!G.actors(S).includes(q))return;const a=this.think(q);if(!a){this.pump();return}try{G.act(S,q,a)}catch(e){console.error('cpu',this.g,S.phase,a,e);return}this.after()},base)});
     /* 人の持ち時間：場面ごとの制限と、オンラインの1手の制限 */
-    const H=A.filter(q=>this.human(q)),gl=G.limit?G.limit(S):0,t=H.length?(gl||this.turn):0,key=t?S.phase+':'+(gl?S.evn-(S.ans||[]).filter(x=>x!==null).length:S.evn)+':'+(gl?'':H.join()):'';
-    if(!t)this.setLim(null);else if(!this.lim||this.lim.key!==key)this.setLim({key,end:Date.now()+t,t:setTimeout(()=>{this.lim=null;if(this.dead)return;
-      const B=G.actors(S).filter(q=>this.human(q));B.forEach(q=>{if(S.over||!G.actors(S).includes(q))return;const a=(G.def&&G.def(S,q))||G.cpu(G.view(S,q,true),q,Math.random,1);if(a)try{G.act(S,q,a)}catch(e){}});this.after()},t)});
+    const H=A.filter(q=>this.human(q)),gl=G.limit&&this.turn?Math.min(G.limit(S)||0,this.turn):0,t=H.length&&!(G.free&&G.free(S))?(gl||this.turn):0,key=t?S.phase+':'+(gl?S.evn-(S.ans||[]).filter(x=>x!==null).length:S.evn)+':'+(gl?'':H.join()):'';
+    if(!t)this.setLim(null);else if(!this.lim||this.lim.key!==key)this.setLim((()=>{const f=()=>{this.lim=null;if(this.dead)return;
+      const B=G.actors(S).filter(q=>this.human(q));B.forEach(q=>{if(S.over||!G.actors(S).includes(q))return;const a=(G.def&&G.def(S,q))||G.cpu(G.view(S,q,true),q,Math.random,1);if(!gl)FD.ev(S,'say',q,'時間切れ');if(a)try{G.act(S,q,a)}catch(e){}});this.after()};return{key,f,full:t,end:Date.now()+t,rem:t,t:this.held?0:setTimeout(f,t)}})());
   }
   setLim(l){if(this.lim)clearTimeout(this.lim.t);this.lim=l}
   setOff(q,v){const s=this.seats[q];if(!s||s.off===v)return;s.off=v;this.pump();this.push()}

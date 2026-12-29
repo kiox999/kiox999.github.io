@@ -2,9 +2,10 @@
 (function(){
 'use strict';
 const FD=globalThis.FD,{suit,rank,range}=FD,CAP={klondike:60000,freecell:60000,spider:15000,pyramid:150000,tripeaks:150000},red=c=>suit(c)===1||suit(c)===2,LS='fuda-sol';
+const TL=d=>({k:'tl',l:'制限時間',c:[[0,'なし'],[5,'5分'],[10,'10分'],[15,'15分'],[20,'20分']],d});
 const SURE={k:'sure',l:'解ける配りだけ',b:1,d:true};
-FD.sols={klondike:{name:'クロンダイク',opts:[{k:'dr',l:'めくる枚数',c:[[1,'1枚'],[3,'3枚']],d:1},SURE]},freecell:{name:'フリーセル',opts:[SURE]},spider:{name:'スパイダー',opts:[{k:'su',l:'マーク',c:[[1,'1種類'],[2,'2種類'],[4,'4種類']],d:1}]},
-  pyramid:{name:'ピラミッド',opts:[{k:'ps',l:'山札',c:[[2,'2周'],[3,'3周']],d:3},SURE]},tripeaks:{name:'トライピークス',opts:[SURE]}};
+FD.sols={klondike:{name:'クロンダイク',opts:[{k:'dr',l:'めくる枚数',c:[[1,'1枚'],[3,'3枚']],d:1},TL(10),SURE]},freecell:{name:'フリーセル',opts:[TL(15),SURE]},spider:{name:'スパイダー',opts:[{k:'su',l:'マーク',c:[[1,'1種類'],[2,'2種類'],[4,'4種類']],d:1},TL(20)]},
+  pyramid:{name:'ピラミッド',opts:[{k:'ps',l:'山札',c:[[2,'2周'],[3,'3周']],d:3},TL(5),SURE]},tripeaks:{name:'トライピークス',opts:[TL(5),SURE]}};
 function deal(k,o,seed){
   const R={rs:seed},d=FD.shuffle(R,k==='spider'?range(104,i=>{const s=[[0],[0,1],[0,1,2,3]][o.su===1?0:o.su===2?1:2],c=i%52;return s[(c/13|0)%s.length]*13+c%13+100*i}):range(52)),S={k,o,seed,mv:0,t0:0,f:range(4,()=>[]),w:[],st:[],cell:range(4,()=>null),done:[]};
   if(k==='pyramid'||k==='tripeaks'){S.pyr=d.splice(0,28);S.st=d;S.lap=0;S.t=[];if(k==='tripeaks')S.w=[S.st.pop()];return S}
@@ -45,7 +46,7 @@ const slim=S=>S.pyr?S:({k:S.k,o:S.o,t:S.t,f:S.f,cell:S.cell,w:S.w,st:S.st,done:S
 FD.solDeal=(k,o)=>new Promise(ok=>{const L=range(o.sure?60:1,()=>deal(k,o,(Math.random()*2**31)|0));if(!o.sure){ok(L[0]);return}const t=setTimeout(()=>{L[0].un=1;ok(L[0])},4000);ask({t:'pick',L:L.map(slim),cap:12000,ms:3000},r=>{clearTimeout(t);if(!(r&&r.i>=0))L[0].un=1;ok(L[r&&r.i>=0?r.i:0])})});
 class Sol{
   constructor(box,k,o,saved,cb){this.box=box;this.cb=cb;this.h=[];this.S=saved||deal(k,o,(Math.random()*2**31)|0);this.el={};this.box.innerHTML='';this.vis=new Set();this.st='';this.slots();this.draw(true);
-    this.dn=e=>this.down(e);box.addEventListener('pointerdown',this.dn);this.rs=()=>{this.slots();this.draw(true)};addEventListener('resize',this.rs);/* 詰みの案内などで盤の大きさが変わったときも、並べなおす */let sz='';this.ro=new ResizeObserver(()=>{const k=box.clientWidth+'x'+box.clientHeight;if(sz&&k!==sz)this.rs();sz=k});this.ro.observe(box);this.tk=setInterval(()=>{if(!document.hidden&&!won(this.S)&&this.S.mv){this.S.t0++;this.cb.info(this)}},1000)}
+    this.dn=e=>this.down(e);box.addEventListener('pointerdown',this.dn);this.rs=()=>{this.slots();this.draw(true)};addEventListener('resize',this.rs);/* 詰みの案内などで盤の大きさが変わったときも、並べなおす */let sz='';this.ro=new ResizeObserver(()=>{const k=box.clientWidth+'x'+box.clientHeight;if(sz&&k!==sz)this.rs();sz=k});this.ro.observe(box);this.tk=setInterval(()=>{const S=this.S;if(document.hidden||this.over||this.S.les||!S.mv||(S.pyr?S.pyr.every(c=>c==null):won(S))||this.cb.hold&&this.cb.hold())return;S.t0++;this.cb.info(this);if(S.o.tl&&S.t0>=S.o.tl*60){this.over=1;this.cb.late(this)}},1000)}
   stop(){removeEventListener('resize',this.rs);this.ro.disconnect();this.box.removeEventListener('pointerdown',this.dn);clearInterval(this.tk);clearTimeout(this.ct);wid++;this.box.innerHTML=''}
   save(){if(this.S.les)return;try{const o=JSON.parse(localStorage.getItem(LS)||'{}');if(won(this.S))delete o[this.S.k];else o[this.S.k]=this.S;localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
   dims(){const n=this.S.t.length,B=FD.env.big||1,W=Math.min(this.box.clientWidth,n*122*B),g=W<500?(n===10?2:4):10*B,cw=Math.min(94*B,this.box.clientHeight/(n===10?4.6:5.2),(W-g*(n-1))/n),ch=cw*1.42,x0=(this.box.clientWidth-(cw*n+g*(n-1)))/2;return{n,g,cw,ch,x:i=>x0+i*(cw+g),y0:this.S.k==='spider'?0:ch+(W<500?10:18)}}

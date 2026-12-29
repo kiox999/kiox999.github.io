@@ -14,11 +14,16 @@ let cur=null,room=null,sol=null,pick=null;
 
 /* ---- 音 ---- */
 let AC=null;const ctx=()=>SET.sv>0?mctx():null,mctx=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC};
-addEventListener('pointerdown',()=>ctx(),{once:true,capture:true});
+addEventListener('pointerdown',()=>{if(ctx())seLoad()},{once:true,capture:true});
 const tone=(f,t,d,v=.12,ty='triangle')=>{v*=SET.sv/50;const a=ctx();if(!a||a.state!=='running')return;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.02)};
 const snap=(v=.35,f=1700,t=0)=>{v*=SET.sv/50;const a=ctx();if(!a||a.state!=='running')return;const n=a.sampleRate*.05|0,b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,5);const s=a.createBufferSource(),q=a.createBiquadFilter(),g=a.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;q.Q.value=.8;g.gain.value=v;s.connect(q).connect(g).connect(a.destination);s.start(a.currentTime+t)};
-const SND={card:()=>{snap(.5,env.hana?1100:2000);if(env.hana)tone(190,0,.07,.16,'sine')},deal:()=>range(5,i=>snap(.25,1800,i*.07)),chip:()=>{tone(2300,0,.05,.05,'square');tone(2900,.05,.06,.05,'square')},acc:()=>{tone(392,0,.16,.12);tone(587,.09,.3,.12)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.32,.11)),lose:()=>[392,330,262].forEach((f,i)=>tone(f,i*.13,.3,.09)),turn:()=>tone(880,0,.12,.05,'sine'),st:()=>{tone(1180,0,.07,.07,'sine');tone(1570,.06,.1,.06,'sine')}};
-const EVS={deal:'deal',play:'card',put:'card',get:'card',flip:'card',draw:'card',meld:'card',pair:'card',take:'card',chip:'chip',settle:'chip',rev:'acc',koi:'acc',doubt:'acc',cut:'acc',yaku:'acc'};
+/* 札とチップは録音。毎回ちがう1つを、高さと大きさを少しゆらして鳴らす */
+let seB=null,seL=0;const seN={};
+function seLoad(){const a=AC;if(seL||!a)return;seL=1;fetch('se/se.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const x=new Uint8Array(b),B={};Object.entries(FD.SE.t).forEach(([k,L])=>B[k]=L.map(([o,n])=>{const u=a.createBuffer(1,n,FD.SE.sr),y=u.getChannelData(0);for(let i=0;i<n;i++){const v=(x[o+i]-128)/127;y[i]=Math.sign(v)*(Math.pow(256,Math.abs(v))-1)/255}return u}));seB=B}).catch(()=>{seL=0})}
+const se=(k,v=.6,t=0,rate=1)=>{const a=ctx();if(!a||a.state!=='running')return;seLoad();if(!seB){k==='chip'||k==='pot'?tone(2600,t,.05,.05):snap(.35*v,1900,t);return}const L=seB[k];let i=Math.random()*L.length|0;if(L.length>1&&i===seN[k])i=(i+1)%L.length;seN[k]=i;const s=a.createBufferSource(),g=a.createGain();s.buffer=L[i];s.playbackRate.value=rate*(.94+Math.random()*.12);g.gain.value=v*(.85+Math.random()*.25)*SET.sv/50;s.connect(g).connect(a.destination);s.start(a.currentTime+t)};
+/* 花札は厚くて小さい札：低めに、台を打つ音を重ねる */
+const SND={card:()=>env.hana?(se('place',.75,0,.82),tone(170,0,.06,.1,'sine')):se('place',.62),draw:()=>se('draw',.6,0,env.hana?.88:1),take:()=>se('shove',.6,0,env.hana?.9:1),fan:()=>se('fan',.5),shuf:()=>{se('shuffle',.55);range(5,i=>se('deal',.4,.75+i*.085))},deal:()=>range(6,i=>se('deal',.42,i*.085+Math.random()*.012,env.hana?.88:1)),chip:()=>{se('chip',.5);if(Math.random()<.6)se('chip',.35,.06)},pot:()=>se('pot',.55),acc:()=>{tone(392,0,.16,.12);tone(587,.09,.3,.12)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.32,.11)),lose:()=>[392,330,262].forEach((f,i)=>tone(f,i*.13,.3,.09)),turn:()=>tone(880,0,.12,.05,'sine'),tick:()=>tone(1500,0,.04,.045,'square'),st:()=>{tone(1180,0,.07,.07,'sine');tone(1570,.06,.1,.06,'sine')}};
+const EVS={deal:'deal',play:'card',put:'card',get:'take',flip:'draw',draw:'draw',meld:'fan',pair:'take',take:'take',chip:'chip',settle:'pot',rev:'acc',koi:'acc',doubt:'acc',cut:'acc',yaku:'acc'};
 
 /* ---- BGM ---- 頭（f）から鳴らし、s〜e をくり返す。前奏つきの曲は f:0（_tools/mkloop*.py） */
 const BG={hana:{u:'bgm-hana.m4a?v=2',e:31.8866},trump:{u:'bgm-trump.m4a',e:70.9218},sol:{u:'bgm-sol.m4a',e:76.7802},yoko:{u:'bgm-yoko.m4a',f:0,s:16.188,e:51.115},bet:{u:'bgm-bet.m4a',f:0,s:5.558,e:53.557},speed:{u:'bgm-speed.m4a',f:0,s:14.438,e:46.492},kekka:{u:'bgm-kekka.m4a',f:0,s:15.766,e:53.681,a:.02}};
@@ -61,8 +66,8 @@ function home(){
   const L=FD.order.filter(i=>FD.games[i].cat==='hana'),T=FD.order.filter(i=>FD.games[i].cat==='trump');
   const put=(q,a,h,k)=>$(q).innerHTML=a.map((i,n)=>tile(i,h,n+k)).join('');put('#gh',L,'hana',0);put('#gt',T.filter(i=>!FD.games[i].cash),'trump',3);put('#gc',T.filter(i=>FD.games[i].cash),'trump',0);put('#gs',Object.keys(FD.sols),'trump',2);
   const lv=ls('fuda-live');$('#cont').innerHTML=lv&&lv.g?`<button type="button" class="btn pri" data-h="cont">${NM(lv.g)}の続き${lv.mode==='cpu'?'':'（部屋 '+esc(lv.room.code)+'）'}</button>`:''}
-const seg=(k,c,v,l)=>`<div class="seg" role="group" aria-label="${l}">${c.map(([x,t,off])=>`<button type="button" data-o="${k}:${x}" class="${String(v)===String(x)?'on':''}" aria-pressed="${String(v)===String(x)}"${off?' disabled':''}>${t}</button>`).join('')}</div>`;
-const getO=id=>{const G=FD.games[id]||{},s=SET.o[id]||{},o={};((FD.games[id]||FD.sols[id]).opts||[]).forEach(q=>o[q.k]=s[q.k]!==undefined&&(q.b||q.c.some(c=>c[0]===s[q.k]))?s[q.k]:q.d);return{o,n:s.n>=G.min&&s.n<=G.max?s.n:G.n,lv:s.lv==null?1:s.lv}};
+const seg=(k,c,v,l)=>`<div class="seg${/tl$/.test(k)?' five':''}" role="group" aria-label="${l}">${c.map(([x,t,off])=>`<button type="button" data-o="${k}:${x}" class="${String(v)===String(x)?'on':''}" aria-pressed="${String(v)===String(x)}"${off?' disabled':''}>${t}</button>`).join('')}</div>`;
+const getO=id=>{const G=FD.games[id]||{},s=SET.o[id]||{},o={};((FD.games[id]||FD.sols[id]).opts||[]).forEach(q=>o[q.k]=s[q.k]!==undefined&&(q.b||q.c.some(c=>c[0]===s[q.k]))?s[q.k]:q.d);return{o,n:s.n>=G.min&&s.n<=G.max?s.n:G.n,lv:s.lv==null?1:s.lv,tl:s.tl==null?30:s.tl}};
 const LEAD={koikoi:'役をつくって先にあがる、2人の定番',hanaawase:'札を取り合って点を競う',oicho:'足して9に近ければ勝ち',daifugo:'強い札を出して、先に手札をなくす',shichi:'7から順に並べて、先に手札をなくす',baba:'最後にジョーカーを持っていたら負け',doubt:'うそをついて、うそを見やぶる',shinkei:'同じ数字を2枚めくって取る',speed:'1つ違いの札を、早い者勝ちで出す',seven:'組をつくって、先に手札をなくす',napoleon:'見えない味方と組んで、絵札を取り合う',poker:'5枚の役と、賭けのかけひき',blackjack:'21を超えずに、ディーラーに勝つ',klondike:'いちばん有名な1人遊び',freecell:'全部見えている。ほとんど解ける',spider:'KからAまで並べて消していく',mushi:'どの札でも取れる「鬼札」がある、2人用の花合わせ',hearts:'♥と♠Qを取らないように逃げる',page:'同じマークか同じ数字を重ねる',fifty:'同じマークで51を目ざす',gin:'組を作って、余りを減らす',highlow:'次の札は上か下か。どこでやめる？',bacc:'プレイヤーとバンカー、どちらに賭ける？',pyramid:'足して13になる2枚を取る',tripeaks:'1つ違いの札を続けて取る'};
 const $$=q=>[...document.querySelectorAll(q)];
 function setup(id,online){const same=$('#dlg').open&&pick&&pick.id===id&&$('#dlg .rr'),was=same?$$('#dlg details').map(d=>d.open):[],wy=same?$('#dlg').scrollTop:0;
@@ -71,51 +76,52 @@ function setup(id,online){const same=$('#dlg').open&&pick&&pick.id===id&&$('#dlg
   const row=(l,h)=>`<div class="row"><span>${l}</span>${h}</div>`;let h='';
   if(G&&G.max>G.min){const nn=id==='poker'&&P.o.type==='draw'?5:G.max;P.n=Math.min(P.n,nn);h+=row(G.cash&&G.min===1?'席の数':'人数',seg('n',range(nn-G.min+1,i=>[G.min+i,G.min+i+'人']),P.n,'人数'))}
   if(G&&G.lv)h+=row('CPU',seg('lv',[[0,'よわい'],[1,'ふつう'],[2,'つよい']],P.lv,'CPUの強さ'));
+  if(G&&G.live!==true){if(online&&!P.tl)P.tl=60;h+=row('持ち時間',seg('tl',(online?[]:[[0,'なし']]).concat([10,20,30,60].map(x=>[x,x+'秒'])),P.tl,'1手の持ち時間'))}
   const B=L.filter(q=>q.b);L.filter(q=>!q.b).forEach(q=>h+=row(q.l,seg('o.'+q.k,q.c.map(([v,t])=>[v,t,q.k==='buy'&&P.o.stake&&v>bal()]),P.o[q.k],q.l)));
   if(G&&G.pre){const at=G.pre.findIndex(([,o])=>Object.keys(o).every(k=>P.o[k]===o[k]));h+=`<div class="row"><span>決まり</span><div class="seg" role="group" aria-label="決まり">${G.pre.map(([t],i)=>`<button type="button" data-o="pre:${i}" class="${i===at?'on':''}" aria-pressed="${i===at}">${t}</button>`).join('')}</div></div>`}
   if(B.length&&B.length<3)h+=`<div class="tg">${B.map(q=>`<label><input type="checkbox" data-t="${q.k}"${P.o[q.k]?' checked':''}${q.k==='stake'&&bal()<50?' disabled':''}><span>${q.l}</span></label>`).join('')}</div>`;else if(B.length)h+=`<details class="ru op"><summary>細かい決まり</summary><div class="tg${G&&G.pre?' two':''}">${B.map(q=>`<label><input type="checkbox" data-t="${q.k}"${P.o[q.k]?' checked':''}${q.k==='stake'&&bal()<50?' disabled':''}><span>${q.l}${q.s?`<small>${q.s}</small>`:''}</span></label>`).join('')}</div></details>`;
   const sv=D&&FD.solSaved()[id];
-  dlg(head(NM(id))+`<div class="db"><p class="ld">${LEAD[id]}</p>${h}${G&&G.cash?`<p class="nt">手もとのカシス ${bal().toLocaleString('ja-JP')}${P.o.stake?'。のこりは終わったときに戻ります':''}</p>`:''}<details class="ru rr"><summary>ルール</summary>${FD.ruleHtml(id,P.o)}</details>${rec&&rec.n?`<p class="nt">${rec.n}回遊んで${rec.w}勝</p>`:''}</div>
+  dlg(head(NM(id))+`<div class="db"><p class="ld">${LEAD[id]}</p>${!online&&FD.LES&&FD.LES[id]?`<button type="button" class="btn lesb" data-ls="go:${id}">遊んで覚える${REC.les&&REC.les[id]?'<small>済</small>':''}</button>`:''}${h}${G&&G.cash?`<p class="nt">手もとのカシス ${bal().toLocaleString('ja-JP')}${P.o.stake?'。のこりは終わったときに戻ります':''}</p>`:''}<details class="ru rr"><summary>ルール</summary>${FD.ruleHtml(id,P.o)}</details>${rec&&rec.n?`<p class="nt">${rec.n}回遊んで${rec.w}勝</p>`:''}</div>
    <div class="acts foot">${online?btn('d:mk','部屋をつくる','pri'):G?btn('d:cpu',G.min===1&&P.n===1?'はじめる':'CPUと遊ぶ','pri')+(G.max>1?btn('d:net','友達と遊ぶ','dark'):''):(sv?btn('d:solc','続きから','pri'):'')+btn('d:sol',sv?'新しく配る':'はじめる',sv?'dark':'pri')}</div>`);
   if(was.length)was.forEach((o,i)=>{const d=$$('#dlg details')[i];if(d)d.open=o});$('#dlg').scrollTop=wy}
-function keep(){SET.o[pick.id]=Object.assign({n:pick.n,lv:pick.lv},pick.o);saveSet()}
+function keep(){SET.o[pick.id]=Object.assign({n:pick.n,lv:pick.lv},pick.tl==null?{}:{tl:pick.tl},pick.o);saveSet()}
 const askName=(t,go)=>{dlg(head(t)+`<form class="db" id="nf"><label class="fl">名前<input id="nm" maxlength="10" value="${esc(SET.name)}" autocomplete="nickname" required></label><div class="acts"><button class="btn pri">${go}</button></div></form>`);return new Promise(ok=>{$('#nf').onsubmit=e=>{e.preventDefault();const v=FD.netName($('#nm').value);SET.name=v;saveSet();ok(v)}})};
 
 /* ================= 遊ぶ ================= */
-const saveLive=()=>{if(!cur||!cur.H)return;const H=cur.H;ls('fuda-live',H.S.over?null:{mode:cur.mode,g:H.g,S:H.S,seats:H.seats,o:H.o,lv:H.lv,sid:H.sid,stake:H.stake,room:room?room.save():null})};
+const saveLive=()=>{if(!cur||!cur.H)return;const H=cur.H;ls('fuda-live',H.S.over?null:{mode:cur.mode,g:H.g,S:H.S,seats:H.seats,o:H.o,lv:H.lv,sid:H.sid,stake:H.stake,turn:H.turn,room:room?room.save():null})};
 function begin(c){const hn=FD.games[c.g].cat==='hana';preload(hn);bgm(bgOf(c.g));cur=Object.assign({s:{},last:0,bub:{}},c);shut();show('play');$('#play').className=(FD.games[cur.g].cat==='hana'?'hana':'trump');FD.desk();$('#sheet').hidden=true;$('#tbl').innerHTML=''}
 function mkHost(c){const H=new FD.Host(Object.assign({speed:SPD(),send:(q,p)=>{const s=H.seats[q];if(s.k==='me')onPack(p);else if(room&&s.pid)room.view(s.pid,p)},save:saveLive},c));return H}
 function playCpu(){
   const P=pick,G=FD.games[P.id],sid=Date.now().toString(36);keep();settleOld();if(G.cash&&P.o.stake&&!payIn(P.id,P.o.buy,sid)){toast('カシスが足りません');setup(P.id);return}
-  begin({mode:'cpu',g:P.id});cur.H=mkHost({g:P.id,o:P.o,lv:P.lv,sid,stake:!!(G.cash&&P.o.stake),seats:range(P.n,i=>i?{k:'cpu',name:CPU[i-1]}:{k:'me',name:SET.name||'あなた'})});cur.H.start()}
+  begin({mode:'cpu',g:P.id});cur.H=mkHost({g:P.id,o:P.o,lv:P.lv,turn:G.live===true?0:(P.tl||0)*1000,sid,stake:!!(G.cash&&P.o.stake),seats:range(P.n,i=>i?{k:'cpu',name:CPU[i-1]}:{k:'me',name:SET.name||'あなた'})});cur.H.start()}
 /* 前の途中のゲームを片づける（持ちこんだカシスは戻す） */
 function settleOld(){const l=ls('fuda-live');ls('fuda-live',null);payOut();if(l&&l.room&&!room){const r=new FD.Room({players(){},meta(){},view(){},act(){},gone(){}});(l.room.host?r.reopen(l.room):r.join(l.room.code,{},l.room)).then(()=>r.leave()).catch(()=>r.close())}}
 async function resume(){
   const l=ls('fuda-live');if(!l)return home();
-  if(l.mode==='cpu'){begin({mode:'cpu',g:l.g});cur.H=mkHost({g:l.g,o:l.o,lv:l.lv,sid:l.sid,stake:l.stake,seats:l.seats,S:l.S});cur.last=l.S.evn;cur.H.start();return}
+  if(l.mode==='cpu'){begin({mode:'cpu',g:l.g});cur.H=mkHost({g:l.g,o:l.o,lv:l.lv,sid:l.sid,stake:l.stake,seats:l.seats,S:l.S,turn:l.turn||0});cur.last=l.S.evn;cur.H.start();return}
   toast('つないでいます');
-  try{if(l.room.host){room=mkRoom();await room.reopen(l.room);begin({mode:'host',g:l.g});cur.H=mkHost({g:l.g,o:l.o,lv:l.lv,sid:l.sid,stake:l.stake,seats:l.seats,S:l.S,turn:60000});cur.last=l.S.evn;cur.H.start()}
+  try{if(l.room.host){room=mkRoom();await room.reopen(l.room);begin({mode:'host',g:l.g});cur.H=mkHost({g:l.g,o:l.o,lv:l.lv,sid:l.sid,stake:l.stake,seats:l.seats,S:l.S,turn:l.turn||60000});cur.last=l.S.evn;cur.H.start()}
     else{room=mkRoom();await room.join(l.room.code,{},l.room);if(room.m.st!=='play')lobby()}}
   catch(e){if(room){room.close();room=null}if(e.message!=='gone'){toast('つながりませんでした。通信を確認してください');return}ls('fuda-live',null);const x=payOut();toast('部屋はもうありません'+(x?`。${x}カシスを戻しました`:''));home()}}
 
 function onPack(p){
   if(!cur)return;const V=p.V,me=p.me;env.names=p.names;env.kinds=p.kinds;env.me=me;env.hana=FD.games[V.g].cat==='hana';
-  if(p.err){toast(p.err);cur.busy=0;render();return}
+  if(p.err){if(cur.mode!=='les')toast(p.err);cur.busy=0;render();return}
   if(p.stake&&cur.mode==='guest'){const e=ls('fuda-esc');if((!e||e.sid!==p.sid)&&!V.over&&cur.paid!==p.sid){cur.paid=p.sid;if(e)payOut();payIn(V.g,V.o.buy,p.sid)}}
   const key=[V.round,V.phase,V.turn,V.at,V.hi,V.street,V.tn].join('|');if(cur.key!==key){const u=FD.UI[V.g],s=cur.s;cur.s=u.keep?{c:s.c,by:s.by}:V.g==='daifugo'||V.g==='doubt'?{c:s.c}:V.g==='speed'?s:{};cur.key=key;cur.hide=false}
   if(V.g==='daifugo'&&V.phase==='clear')cur.s={};
-  const was=cur.pack&&cur.pack.act;cur.pack=p;cur.busy=0;cur.dl=p.left&&p.act?Date.now()+p.left:0;
+  const was=cur.pack&&cur.pack.act;cur.pack=p;cur.busy=0;cur.dl=p.left&&p.act?Date.now()+p.left:0;cur.full=p.full||0;
   const ne=V.ev.filter(e=>e.i>cur.last);cur.last=V.evn;
   const e=ls('fuda-esc');if(p.stake&&e&&e.sid===p.sid){const a=V.chip[me]+inPlay(V,me);if(a!==e.amt){e.amt=a;ls('fuda-esc',e)}}
   ne.forEach(x=>{if(x.s>=0&&x.x)cur.bub[x.s]={x:x.x,t:Date.now()+1700};else if(x.x&&x.s<0)toast(x.x)});
-  const sd=[...new Set(ne.map(x=>EVS[x.t]).filter(Boolean))];(sd.includes('acc')?['acc']:sd.slice(0,2)).forEach(x=>SND[x]());
+  const sd=[...new Set(ne.map(x=>EVS[x.t]).filter(Boolean))];(sd.includes('acc')?['acc']:sd.slice(0,2)).forEach(x=>SND[x==='deal'&&V.round<=1&&!env.hana?'shuf':x]());
   const sp=ne.filter(x=>['koi','rev','cut','doubt','win'].includes(x.t)&&x.x).pop();
   if(V.g==='speed'&&V.wait&&V.phase==='flip'&&!cur.cd){cur.cd=1;['3','2','1'].forEach((t,i)=>setTimeout(()=>{if(cur&&cur.g==='speed')splash(t,true)},i*820*SPD()))}
   render();if(sp)splash(sp.x,sp.t==='koi'||sp.t==='rev');
   if(p.act&&!was&&V.n>1&&!V.over&&FD.games[V.g].id!=='speed')SND.turn();
   const w=ne.find(x=>x.t==='win'||x.t==='settle'||x.t==='over');if(w){const d=w.d?w.d[me]:null,good=d!=null?d>0:V.over&&V.rank?V.rank.some(r=>r.s===me&&r.r===1):w.s===me;setTimeout(()=>good?SND.win():d===0||0||d==null&&w.s<0?0:SND.lose(),250)}
-  if(V.over&&!cur.done){cur.done=true;if(V.n>1||FD.games[V.g].cash){const r=REC.g[V.g]=REC.g[V.g]||{n:0,w:0};r.n++;if(FD.games[V.g].cash?V.chip[me]>V.o.buy:V.rank.some(x=>x.s===me&&x.r===1))r.w++;ls('fuda-v1',REC)}if(p.stake)cur.back=payOut();if(cur.mode==='guest')ls('fuda-live',null)}
-  if(V.over&&AC)bgLoad('kekka');clearTimeout(cur.sh);const need=V.phase==='end'||V.over;if(!need)$('#sheet').hidden=true;else if(!$('#sheet').hidden)sheet();else cur.sh=setTimeout(()=>{if(cur&&!cur.hide)sheet()},V.g==='poker'||V.g==='blackjack'||V.g==='oicho'?1500:1300)}
+  if(V.over&&!cur.done&&cur.mode!=='les'){cur.done=true;if(V.n>1||FD.games[V.g].cash){const r=REC.g[V.g]=REC.g[V.g]||{n:0,w:0};r.n++;if(FD.games[V.g].cash?V.chip[me]>V.o.buy:V.rank.some(x=>x.s===me&&x.r===1))r.w++;ls('fuda-v1',REC)}if(p.stake)cur.back=payOut();if(cur.mode==='guest')ls('fuda-live',null)}
+  if(V.over&&AC)bgLoad('kekka');clearTimeout(cur.sh);const need=(V.phase==='end'||V.over)&&cur.mode!=='les';if(!need)$('#sheet').hidden=true;else if(!$('#sheet').hidden)sheet();else cur.sh=setTimeout(()=>{if(cur&&!cur.hide)sheet()},V.g==='poker'||V.g==='blackjack'||V.g==='oicho'?1500:1300)}
 
 /* 札の移動を見せながら描きなおす */
 function patch(root,h){
@@ -133,16 +139,16 @@ function patch(root,h){
 /* はみ出すときだけ札を小さくする */
 function fit(root){const m=root.querySelector('.mid');if(!m||m.dataset.fix)return;let w=parseFloat(m.style.getPropertyValue('--cw'));for(let i=0;i<14&&w>26&&(m.scrollHeight>m.clientHeight+1||m.scrollWidth>m.clientWidth+1);i++){w*=.92;m.style.setProperty('--cw',w.toFixed(1)+'px')}}
 /* 画面の広さに合わせて、卓の幅と札の大きさを決める */
-function fitEnv(){const p=$('#play');env.W=innerWidth-(p.classList.contains('dock')?380:0);env.H=innerHeight;env.TW=env.W>1000?Math.min(env.W-Math.min(80,env.W*.04),1620):env.W;env.big=Math.max(1,Math.min(1.55,env.W/1000,env.H/640));p.style.setProperty('--big',env.big.toFixed(3))}
+function fitEnv(){const p=$('#play');env.W=innerWidth-(p.classList.contains('dock')?380:0);env.H=innerHeight-($('#les').offsetHeight||0);env.TW=env.W>1000?Math.min(env.W-Math.min(80,env.W*.04),1620):env.W;env.big=Math.max(1,Math.min(1.55,env.W/1000,env.H/640));p.style.setProperty('--big',env.big.toFixed(3))}
 function render(){
   if(!cur||!cur.pack)return;const{V,me}=cur.pack,U=FD.UI[V.g];fitEnv();
   const d=U.draw(V,me,cur.s),cw=Math.min(U.cw*(innerWidth>700?1.25:1)*env.big,innerHeight*.155/(env.hana?1.6:1.42)*1.5),end=V.phase==='end'||V.over;
-  patch($('#tbl'),`<div class="sts">${d.seats||''}</div><div class="mid" style="--cw:${cw.toFixed(1)}px"${d.fix?' data-fix="1"':''}>${d.mid}</div><div class="low">${d.low||''}</div><div class="msg${cur.pack.act&&!end?' mine':''}"><p>${end&&cur.hide?'':d.msg||''}<span id="tm"></span></p><div class="btns">${end&&cur.hide?btn('sheet','結果','pri'):end?'':d.btns||''}</div></div>${d.hand!==undefined?d.hand:''}`);
-  $('#pt').textContent=NM(V.g);$('#pr').textContent=d.top||'';if(cur.s.hb){const b=$(`#tbl [data-a="${cur.s.hb}"]`);if(b)b.classList.add('hintb')}$('#stb').hidden=!room;hintBar();bubs();ruleDraw()}
+  patch($('#tbl'),`<div class="sts">${d.seats||''}</div><div class="mid" style="--cw:${cw.toFixed(1)}px"${d.fix?' data-fix="1"':''}>${d.mid}</div><div class="low">${d.low||''}</div><div class="msg${cur.pack.act&&!end?' mine':''}"><p>${end&&cur.hide?'':d.msg||''}</p><span id="tm"></span><div class="btns">${end&&cur.hide?btn('sheet','結果','pri'):end?'':d.btns||''}</div></div>${d.hand!==undefined?d.hand:''}`);
+  $('#pt').textContent=NM(V.g);$('#pr').textContent=d.top||'';if(cur.s.hb){const b=$(`#tbl [data-a="${cur.s.hb}"]`);if(b)b.classList.add('hintb')}clock();$('#stb').hidden=!room;hintBar();bubs();ruleDraw();if(FD.lesMark)FD.lesMark()}
 /* ヒント：つよいCPUに、自分から見える札だけで考えさせる */
 const hintable=V=>!['shinkei','speed','baba'].includes(V.g)&&!(V.phase==='bet'&&V.g!=='poker')&&V.phase!=='call'||(V.g==='napoleon'&&V.phase==='call')||(V.g==='doubt'&&V.phase==='call');
 const canHint=()=>!!(cur&&cur.pack&&cur.pack.act&&cur.mode==='cpu'&&!cur.pack.V.over&&hintable(cur.pack.V));
-function hintBar(){const b=$('#hi'),V=cur&&cur.pack&&cur.pack.V;b.hidden=SET.nohint||!(sol||cur&&cur.mode==='cpu'&&V&&!['shinkei','speed','baba'].includes(V.g));b.disabled=!sol&&!canHint()}
+function hintBar(){const b=$('#hi'),V=cur&&cur.pack&&cur.pack.V;b.hidden=SET.nohint||!(sol&&!sol.S.les||cur&&cur.mode==='cpu'&&V&&!['shinkei','speed','baba'].includes(V.g));b.disabled=!sol&&!canHint()}
 function hint(){if(!canHint())return;const{V,me}=cur.pack,G=FD.games[V.g],a=G.cpu(V,me,Math.random,2),s=cur.s;if(!a)return;if(FD.UI[V.g].tip){const r=FD.UI[V.g].tip(V,me,s,a);s.hb=r[1];render();toast('おすすめ：'+r[0]);return}const N=c=>env.hana?FD.hana.name(c):FD.cname(c),L=c=>c.map(N).join(' ');let t='',b='';
   if(a.t==='play'){if(Array.isArray(a.c)){s.c=a.c.slice();b='play';t=L(a.c)}else{if(V.g==='napoleon')s.c=[a.c];else s.c=a.c;b='go';if(a.to!=null){s.ht=a.to;t=`${N(a.c)}で ${N(a.to)} を取る`}else t=N(a.c)}}
   else if(a.t==='pick'){s.ht=a.to;t=N(a.to)}else if(a.t==='pass'){b='pass';t='パス'}else if(a.t==='koi'){b='koi:'+(a.go?1:0);t=a.go?'こいこい':'あがる'}
@@ -158,7 +164,11 @@ function caps(q){const V=cur.pack.V,c=V.cap[q],K=['光','タネ','短冊','カ�
 function bubs(){if(!cur)return;const n=Date.now(),t=$('#tbl');t.querySelectorAll('.bub').forEach(b=>b.remove());let nx=0;
   const put=(m,st)=>{for(const q in m){const b=m[q];if(b.t<=n){delete m[q];continue}nx=Math.max(nx,b.t-n);const e=t.querySelector(`[data-z="s${q}"]`);if(!e)continue;const s=document.createElement('span');s.className='bub'+(st?b.in?' stm':' stm in':'');b.in=1;s.textContent=b.x;e.appendChild(s);const r=s.getBoundingClientRect(),d=r.left<6?6-r.left:r.right>innerWidth-6?innerWidth-6-r.right:0;if(d)s.style.marginLeft=d+'px'}};
   put(cur.bub);put(cur.sb||{},1);clearTimeout(cur.bt);if(nx)cur.bt=setTimeout(bubs,300)}
-setInterval(()=>{const e=$('#tm');if(!e)return;const l=cur&&cur.dl?Math.ceil((cur.dl-Date.now())/1000):0;e.textContent=l>0&&l<=20?`　のこり${l}秒`:''},250);
+/* 残り時間：帯と秒。CPU戦では、設定やルールを開いているあいだ止まる */
+let tks=0;function clock(){const c=cur;if(!c||c.mode==='les')return;const hold=c.mode==='cpu'&&($('#dlg').open||ro||document.hidden);if(c.H&&c.mode==='cpu'&&!!c.H.held!==hold){if(hold)c.rem=Math.max(0,(c.dl||0)-Date.now());c.H.hold(hold);if(!hold&&c.dl)c.dl=Date.now()+c.rem}
+  const e=$('#tm');if(!e)return;const r=c.dl?hold?c.rem:c.dl-Date.now():0,l=Math.ceil(r/1000);if(!(l>0)||!c.full){if(e.innerHTML)e.innerHTML='';return}
+  if(!e.firstChild)e.innerHTML='<i><b></b></i><em></em>';e.querySelector('b').style.width=Math.min(100,r/c.full*100).toFixed(1)+'%';e.querySelector('em').textContent=hold?'停止中':l+'秒';e.classList.toggle('hot',l<=5);if(l<=5&&!hold&&l!==tks)SND.tick();tks=l}
+setInterval(clock,200);
 function act(a){if(!cur||!a||cur.busy)return;if(cur.H){const q=cur.H.seats.findIndex(s=>s.k==='me'),e=cur.H.submit(q,a);if(e){toast(e);render()}}else if(room){cur.busy=1;room.act(a);setTimeout(()=>{if(cur)cur.busy=0},2500)}}
 /* 局の終わり・最終結果 */
 function sheet(){
@@ -169,10 +179,10 @@ function sheet(){
   const e=$('#sheet');e.innerHTML=`<div class="sh">${h}<div class="pks">${room?'<button type="button" class="peek" data-w="st">スタンプ</button>':''}<button type="button" class="peek" data-a="peek">場を見る</button></div></div>`;e.hidden=false}
 
 /* 途中でやめる */
-function askQuit(){const V=cur.pack&&cur.pack.V,st=cur.pack&&cur.pack.stake&&V&&!V.over,h=cur.mode;
+function askQuit(){if(cur&&cur.mode==='les'){exit(true);return}const V=cur.pack&&cur.pack.V,st=cur.pack&&cur.pack.stake&&V&&!V.over,h=cur.mode;
   if(!V||V.over){exit();return}const a=st?V.chip[env.me]:0,ip=st?inPlay(V,env.me):0;
   dlg(head('ゲームをやめる？')+`<div class="db">${st?`<p>${a}カシスを持ち帰ります。${ip?`賭けている${ip}は戻りません。`:''}</p>`:h==='host'?'<p>部屋も閉じます。</p>':h==='guest'?'<p>あなたの席はCPUが引きつぎます。</p>':''}<div class="acts">${btn('d:close','続ける','pri')}${h==='cpu'?btn('d:pause','中断してもどる','dark'):''}${btn('d:quit','やめる','')}</div></div>`)}
-function exit(pause){shut();if(cur){clearTimeout(cur.sh);if(cur.H)cur.H.stop();if(!pause){const p=cur.pack;if(p&&p.stake&&!p.V.over){const e=ls('fuda-esc');if(e){e.amt=p.V.chip[p.me];ls('fuda-esc',e)}const x=payOut();if(x)toast(`${x}カシスを持ち帰りました`)}ls('fuda-live',null)}cur=null}if(room){room.leave();room=null}if(sol){sol.stop();sol=null}$('#sol').hidden=true;$('#tbl').hidden=false;home()}
+function exit(pause){if(FD.lesEnd)FD.lesEnd();shut();if(cur){clearTimeout(cur.sh);if(cur.H)cur.H.stop();if(!pause){const p=cur.pack;if(p&&p.stake&&!p.V.over){const e=ls('fuda-esc');if(e){e.amt=p.V.chip[p.me];ls('fuda-esc',e)}const x=payOut();if(x)toast(`${x}カシスを持ち帰りました`)}ls('fuda-live',null)}cur=null}if(room){room.leave();room=null}if(sol){sol.stop();sol=null}$('#sol').hidden=true;$('#tbl').hidden=false;home()}
 
 /* ================= オンラインの部屋 ================= */
 const NE=e=>e.message==='gone'?'その番号の部屋はありません':e.message==='full'?'部屋がいっぱいです':'つながりませんでした。通信を確認してください';
@@ -188,24 +198,26 @@ function sheetEnd(){const e=$('#sheet');e.querySelectorAll('.acts').forEach(x=>x
 function gview(p){if(!room||room.m.st!=='play'||(room.done===p.sid))return;if(!cur){begin({mode:'guest',g:p.V.g});cur.last=p.V.round>1||p.V.evn>8?p.V.evn:0;ls('fuda-live',{mode:'guest',g:p.V.g,room:room.save()})}onPack(p)}
 const okFlag=()=>{if(room&&!room.host){const m=room.m;room.ok(!m.stake||bal()>=m.stake)}};
 async function make(){const P=pick;keep();if(!FD.netOk()){toast('このブラウザではオンライン対戦が使えません');return}const nm=await askName('部屋をつくる','つくる');dlg('<div class="db ct"><p>部屋をつくっています…</p></div>');
-  settleOld();room=mkRoom();try{const G=FD.games[P.id];await room.create({g:P.id,o:P.o,lv:P.lv,n:Math.max(2,P.n),stake:G.cash&&P.o.stake?P.o.buy:0},{name:nm});shut();lobby()}catch(e){room.close();room=null;shut();toast(NE(e))}}
+  settleOld();room=mkRoom();try{const G=FD.games[P.id];await room.create({g:P.id,o:P.o,lv:P.lv,tl:P.tl||60,n:Math.max(2,P.n),stake:G.cash&&P.o.stake?P.o.buy:0},{name:nm});shut();lobby()}catch(e){room.close();room=null;shut();toast(NE(e))}}
 async function joinBy(code){const nm=await askName('部屋 '+esc(code),'入る');dlg('<div class="db ct"><p>つないでいます…</p></div>');settleOld();room=mkRoom();try{await room.join(code,{name:nm});shut();okFlag();if(!cur)lobby()}catch(e){room&&room.close();room=null;shut();toast(NE(e))}}
 const optText=m=>{const G=FD.games[m.g],a=[];(G.opts||[]).forEach(q=>{const v=(m.o||{})[q.k];if(q.b){if(v&&q.k!=='stake')a.push(q.l)}else{const c=q.c.find(x=>x[0]===v);if(c)a.push(q.k==='buy'?`持ちこみ ${c[1]}`:q.k==='jk'?`ジョーカー${c[1]}`:c[1])}});return a.join('・')};
 function lobby(){
   if(!room)return;show('lobby');const m=room.m,G=FD.games[m.g];if(!G)return;const l=room.list(),h=room.host,mx=m.g==='poker'&&m.o.type==='draw'?5:G.max,n=Math.max(l.length,Math.min(mx,m.n||G.n)),lo=Math.max(G.min,2),bad=l.find(p=>!p.ok),url=location.origin+location.pathname+'#r='+room.code;
   $('#lb').innerHTML=`<p class="code"><small>部屋番号</small><b>${esc(room.code)}</b></p><div class="acts">${btn('l:share','友達を呼ぶ','dark')}</div>
-   <h2>${G.name}</h2><p class="nt">${esc(optText(m))}${m.stake?`・カシスを賭ける`:''}</p>
+   <h2>${G.name}</h2><p class="nt">${esc(optText(m))}${m.tl&&G.live!==true?`・1手${m.tl}秒`:''}${m.stake?`・カシスを賭ける`:''}</p>
    <ul class="pls">${l.map(p=>`<li><span class="${p.on?'':'off'}">${esc(p.name)}${p.host?'<small>部屋主</small>':''}${p.id===room.pid?'<small>あなた</small>':''}${p.ok?'':'<small class="ng">カシス不足</small>'}</span>${h&&!p.host?`<button type="button" class="lnk" data-a="l:kick:${p.id}">外す</button>`:''}</li>`).join('')}${range(Math.max(0,n-l.length),()=>'<li class="cpu"><span>CPU</span></li>').join('')}</ul>
    ${h?`${G.max>lo?`<div class="row"><span>人数</span>${seg('ln',range(mx-lo+1,i=>[lo+i,lo+i+'人',lo+i<l.length]),n,'人数')}</div>`:''}<div class="acts">${btn('l:start','はじめる','pri',!!bad||l.length>mx)}${btn('l:rule','ゲームを変える')}</div>${bad?`<p class="nt">${esc(bad.name)}さんのカシスが足りません</p>`:''}`:`<p class="nt">${m.st==='play'?'いまの対戦が終わるのを待っています':'部屋主がはじめるのを待っています'}</p>`}<div class="acts"><button type="button" class="btn" data-w="st">スタンプ</button>${btn('l:leave',h?'部屋を閉じる':'部屋を出る')}</div>`;room.n=n;room.url=url}
 function startRoom(){const m=room.m,G=FD.games[m.g],l=room.list(),n=room.n,sid=Date.now().toString(36);
   if(m.stake&&!payIn(m.g,m.stake,sid)){toast('カシスが足りません');return}
   let se=l.map(p=>({k:p.id===room.pid?'me':'net',name:p.name,pid:p.id,off:!p.on}));const us=se.map(s=>s.name);const free=CPU.filter(c=>!us.includes(c));while(se.length<n)se.push({k:'cpu',name:free[se.length-l.length]||'CPU'});for(let i=se.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[se[i],se[j]]=[se[j],se[i]]}
-  begin({mode:'host',g:m.g});cur.H=mkHost({g:m.g,o:m.o,lv:m.lv,sid,stake:!!m.stake,seats:se,turn:60000});room.meta({st:'play'}).then(()=>cur&&cur.H&&cur.H.push());cur.H.start()}
+  begin({mode:'host',g:m.g});cur.H=mkHost({g:m.g,o:m.o,lv:m.lv,sid,stake:!!m.stake,seats:se,turn:(m.tl||60)*1000});room.meta({st:'play'}).then(()=>cur&&cur.H&&cur.H.push());cur.H.start()}
 async function share(){const t={title:'切り札横丁',text:`切り札横丁の${NM(room.m.g)}で遊ぼう（部屋番号 ${room.code}）`,url:room.url};if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share(t);return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(`${t.text}\n${t.url}`);toast('招待をコピーしました')}catch(e){dlg(head('招待リンク')+`<div class="db"><input readonly value="${esc(t.url)}" onfocus="this.select()"></div>`)}}
 
 /* ================= ひとり遊び ================= */
 async function playSol(sv){preload(false);bgm('sol');const P=pick;keep();if(!sv){const k=playSol.k=(playSol.k||0)+1;if($('#dlg').open||sol)dlg('<div class="db ct"><p>配っています…</p></div>');sv=await FD.solDeal(P.id,P.o);if(playSol.k!==k||!$('#dlg').open)return}shut();$('#sdead').hidden=true;show('play');$('#play').className='trump';FD.desk();$('#stb').hidden=true;$('#sheet').hidden=true;$('#tbl').hidden=true;$('#sol').hidden=false;env.hana=false;$('#pt').textContent=NM(P.id);const tf=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;if(sol)sol.stop();
-  fitEnv();sol=new((FD.solClass||{})[P.id]||FD.Sol)($('#sb'),P.id,P.o,sv,{snd:x=>SND.card(),say:toast,dead(s){const n=s.back;$('#sdead').innerHTML=`<p><b>詰み</b>ここからは完成できません</p><div class="btns">${n>=0?btn('s:back',`${n+1}手戻す<small>まだ解ける所まで</small>`,'pri'):''}${btn('s:new','配りなおす',n>=0?'':'pri')}${btn('s:keep','続ける')}</div>`;if($('#sdead').hidden)SND.lose();$('#sdead').hidden=false},info(s){hintBar();if(s.st!=='dead')$('#sdead').hidden=true;$('#pr').textContent=`${tf(s.S.t0)}　${s.S.mv}手`;$('#sbt').innerHTML=btn('s:undo','戻す','',!s.h.length)+btn('s:new','配りなおす')+(s.canFin()?btn('s:fin','仕上げる','pri'):'')+(P.id==='spider'?btn('s:deal',`山札をめくる（${s.S.st.length/10}）`,'',!s.S.st.length):'')},
+  fitEnv();sol=new((FD.solClass||{})[P.id]||FD.Sol)($('#sb'),P.id,P.o,sv,{snd:x=>x==='flip'?SND.draw():SND.card(),say:toast,dead(s){const n=s.back;$('#sdead').innerHTML=`<p><b>詰み</b>ここからは完成できません</p><div class="btns">${n>=0?btn('s:back',`${n+1}手戻す<small>まだ解ける所まで</small>`,'pri'):''}${btn('s:new','配りなおす',n>=0?'':'pri')}${btn('s:keep','続ける')}</div>`;if($('#sdead').hidden)SND.lose();$('#sdead').hidden=false},info(s){if(!s.dealt){s.dealt=1;if(!s.S.mv&&!s.S.les)SND.shuf()}hintBar();if(s.st!=='dead')$('#sdead').hidden=true;const lm=s.S.o.tl*60;$('#pr').textContent=lm?`残り${tf(Math.max(0,lm-s.S.t0))}`+(innerWidth<560?'':`　${s.S.mv}手`):`${tf(s.S.t0)}　${s.S.mv}手`;$('#pr').classList.toggle('hot',!!lm&&lm-s.S.t0<=30);$('#sbt').innerHTML=btn('s:undo','戻す','',!s.h.length)+btn('s:new','配りなおす')+(s.canFin()?btn('s:fin','仕上げる','pri'):'')+(P.id==='spider'?btn('s:deal',`山札をめくる（${s.S.st.length/10}）`,'',!s.S.st.length):'')},
+    hold:()=>$('#dlg').open||ro,
+    late(s){SND.lose();$('#sheet').innerHTML=`<div class="sh"><h2>時間切れ</h2><p class="pl">${s.S.mv}手</p><div class="acts">${btn('s:new','もう一回','pri')}${btn('s:more','時間なしで続ける')}${btn('exit','やめる')}</div></div>`;$('#sheet').hidden=false},
     win(s){SND.win();setTimeout(()=>{if(sol===s&&!$('#sheet').hidden)bgm('kekka')},900);const r=REC.g[P.id]=REC.g[P.id]||{n:0,w:0};r.w++;r.n=Math.max(r.n,r.w);const b=!r.b||s.S.t0<r.b;if(b)r.b=s.S.t0;ls('fuda-v1',REC);$('#sheet').innerHTML=`<div class="sh"><h2>完成！</h2><p class="pl">${tf(s.S.t0)}　${s.S.mv}手</p><p class="nt">${b?'自己ベスト':'自己ベスト '+tf(r.b)}</p><div class="acts">${btn('s:new','もう一回','pri')}${btn('exit','やめる')}</div></div>`;$('#sheet').hidden=false}});hintBar();sol.rs();if(sv.un&&!sv.mv)toast('解けるか確かめきれなかった配りです')}
 const newSol=()=>{const r=REC.g[pick.id]=REC.g[pick.id]||{n:0,w:0};r.n++;ls('fuda-v1',REC);playSol()};
 
@@ -224,7 +236,7 @@ function setVol(k,v){const was=SET[k];if(SET.gm)delete SET.gm[k];SET[k]=v;if(v)S
 function menu(){const id=sol?pick.id:cur?cur.g:'koikoi';dlg(head('設定')+`<div class="db">${volRow('bv','BGM')}${volRow('sv','効果音')}<div class="row"><span>進む速さ</span>${seg('sp',[[0,'ゆっくり'],[1,'ふつう'],[2,'はやい']],SET.sp,'進む速さ')}</div><div class="tg"><label><input type="checkbox" data-x="quick"${SET.quick?' checked':''}><span>1回のタップで出す</span></label><label><input type="checkbox" data-x="nohint"${SET.nohint?' checked':''}><span>ヒントを隠す</span></label>${FD.games[id]&&FD.games[id].cat==='hana'?`<label><input type="checkbox" data-x="month"${SET.month?' checked':''}><span>月の数字</span></label>`:''}</div><div class="acts"><button type="button" class="btn" data-w="dress">着せ替え</button></div></div>`)}
 const D={close:shut,cpu:playCpu,net(){setup(pick.id,1)},mk:make,sol:newSol,solc(){const s=FD.solSaved()[pick.id];Object.assign(pick.o,s.o);playSol(s)},pause(){exit(true)},quit(){exit()}};
 const Lb={share,start:startRoom,leave(){shut();room.leave();room=null;home()},kick(i){room.kick(i)},rule(){dlg(head('ゲームを選ぶ')+`<div class="db gl">${FD.order.map(i=>btn('l:game:'+i,NM(i))).join('')}</div>`)},game(i){pick=Object.assign({id:i},getO(i));setup(i,1);const b=$('#dlg [data-a="d:mk"]');b.textContent='これにする';b.dataset.a='l:set'},
-  set(){const P=pick,G=FD.games[P.id];keep();const l=room.list().length;if(l>G.max){toast(`${G.name}は${G.max}人までです`);return}shut();room.meta({g:P.id,o:P.o,lv:P.lv,n:Math.max(2,P.n),stake:G.cash&&P.o.stake?P.o.buy:0});lobby()}};
+  set(){const P=pick,G=FD.games[P.id];keep();const l=room.list().length;if(l>G.max){toast(`${G.name}は${G.max}人までです`);return}shut();room.meta({g:P.id,o:P.o,lv:P.lv,tl:P.tl||60,n:Math.max(2,P.n),stake:G.cash&&P.o.stake?P.o.buy:0});lobby()}};
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-g]');if(g){pick=null;setup(g.dataset.g);return}
   const h=e.target.closest('[data-h]');if(h){const k=h.dataset.h;if(k==='cont')resume();if(k==='join'){dlg(head('部屋に入る')+`<form class="db" id="jf"><label class="fl">部屋番号<input id="jc" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label><div class="acts"><button class="btn pri">次へ</button></div></form>`);$('#jf').onsubmit=v=>{v.preventDefault();joinBy($('#jc').value)};$('#jc').focus()}return}
@@ -234,11 +246,11 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#hi')){sol?sol.hint():hint();return}if(e.target.closest('#bk')){sol?exit():cur&&askQuit();return}if(e.target.closest('#mn')||e.target.closest('#mn2')){menu();return}if(e.target.closest('#rb')){rules(!ro);return}if(e.target.closest('#rx')){rules(false);$('#rb').focus();return}
   const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const s=b.dataset.a,i=s.indexOf(':'),a=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+1);
   if(a==='d'){D[v]&&D[v]();return}if(a==='l'){const[c,y]=v.split(':');Lb[c](y);return}
-  if(a==='s'&&sol){if(v==='undo')sol.undo();if(v==='hint')sol.hint();if(v==='back')sol.undoTo(sol.back);if(v==='keep')$('#sdead').hidden=true;if(v==='new'){$('#sheet').hidden=true;newSol()}if(v==='fin')sol.finish();if(v==='deal')sol.flip();return}
+  if(a==='s'&&sol){if(v==='undo')sol.undo();if(v==='hint')sol.hint();if(v==='back')sol.undoTo(sol.back);if(v==='keep')$('#sdead').hidden=true;if(v==='more'){$('#sheet').hidden=true;sol.S.o=Object.assign({},sol.S.o,{tl:0});sol.over=0;sol.save();sol.cb.info(sol)}if(v==='new'){$('#sheet').hidden=true;newSol()}if(v==='fin')sol.finish();if(v==='deal')sol.flip();return}
   if(b.closest('#sheet')||a==='sheet'){if(a==='next'){act({t:'next'})}else if(a==='fin'){cur.fin=1;sheet()}else if(a==='peek'){if(!cur){return}cur.hide=true;$('#sheet').hidden=true;render()}else if(a==='sheet'){cur.hide=false;sheet();render()}else if(a==='quit')askQuit();else if(a==='exit')exit();
-    else if(a==='again'){const H=cur.H;pick={id:H.g,o:H.o,n:H.seats.length,lv:H.lv};H.stop();if(FD.games[H.g].cash&&H.o.stake&&bal()<H.o.buy){cur=null;home();setup(H.g);return}playCpu()}
+    else if(a==='again'){const H=cur.H;pick={id:H.g,o:H.o,n:H.seats.length,lv:H.lv,tl:(H.turn||0)/1000};H.stop();if(FD.games[H.g].cash&&H.o.stake&&bal()<H.o.buy){cur=null;home();setup(H.g);return}playCpu()}
     else if(a==='back'){cur.H.stop();cur=null;ls('fuda-live',null);room.meta({st:'lobby'});lobby()}return}
-  if(cur&&b.closest('#tbl')){const{V,me}=cur.pack;if(a==='cap'){caps(+v);return}if(a==='no'){const w=FD.UI[V.g].why;toast(w&&w(V,me,cur.s,+v)||'いまは出せません');return}cur.s.hb='';const r=FD.UI[V.g].on(V,me,cur.s,a,v);if(r)act(r);else render();return}});
+  if(cur&&b.closest('#tbl')){const{V,me}=cur.pack;if(a==='cap'){caps(+v);return}if(a==='no'){const w=FD.UI[V.g].why;toast(w&&w(V,me,cur.s,+v)||'いまは出せません');return}cur.s.hb='';const r=cur.mode==='les'&&a==='open'?{t:'raise',to:0}:FD.UI[V.g].on(V,me,cur.s,a,v);if(r)act(r);else render();return}});
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.getAttribute&&t.getAttribute('role')==='button'){e.preventDefault();t.click()}});
 /* 端末の「戻る」：開いているものを1つずつ閉じる */
 addEventListener('popstate',()=>{if(FD.stShut&&FD.stShut()){trap();return}if($('#dlg').open){shut();trap();return}if(ro){rules(false);trap();return}const v=document.body.dataset.v;if(v==='play'){trap();if(sol)exit();else if(cur)askQuit()}else if(v==='lobby'){trap();dlg(head('部屋を出る？')+`<div class="db"><div class="acts">${btn('d:close','もどる','pri')}${btn('l:leave',room&&room.host?'部屋を閉じる':'部屋を出る')}</div></div>`)}});
@@ -258,7 +270,10 @@ function enter(on){$('#gate').hidden=true;document.body.classList.remove('gated'
 $('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(b){e.stopPropagation();enter(b.dataset.in==='1')}});
 function go(){const r=location.hash.match(/^#r=(\d{4})$/);if(r){history.replaceState(null,'',location.pathname);const l=ls('fuda-live');if(l&&l.room&&l.room.code===r[1])resume();else joinBy(r[1])}}
 home();let seen=0;try{seen=sessionStorage.getItem('fuda-in')}catch(e){}if(seen){$('#gate').hidden=true;document.body.classList.remove('gated');go()}else $('#gate .btn').focus({preventScroll:true});
-FD.app={get cur(){return cur},get room(){return room},get sol(){return sol},SET,ui:{$,dlg,head,shut,ls,bal,K,REC,saveSet,SND,render,bubs}};
+FD.app={get cur(){return cur},get room(){return room},get sol(){return sol},SET,ui:{$,dlg,head,shut,ls,bal,K,REC,saveSet,SND,render,bubs,btn,toast,begin,onPack,fitEnv,setup,exit,setSol:x=>{sol=x},
+  /* 練習に入る前の片づけ（途中の対戦は消さない） */
+  exitQuiet(){if(sol){sol.stop();sol=null}cur=null},
+  openSol(id){preload(false);bgm('sol');pick={id,o:{}};show('play');$('#play').className='trump';FD.desk();$('#stb').hidden=true;$('#hi').hidden=true;$('#sheet').hidden=true;$('#tbl').hidden=true;$('#sol').hidden=false;env.hana=false}}};
 })();
 /* 横丁の夜空：家並みの影と、つるした提灯 */
 (function(){

@@ -1,0 +1,4 @@
+札とチップの音
+Kenney "Casino Audio" https://kenney.nl/assets/casino-audio
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+切り出して音量をそろえ、1つのファイルにまとめています。

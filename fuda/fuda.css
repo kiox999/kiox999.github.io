@@ -256,8 +256,25 @@ body[data-v=lobby]:has(#spn:not([hidden])) #stf{top:10px;bottom:auto}
 .sc.dimc{filter:brightness(.8)}.sc.pick{outline:4px solid var(--gold);z-index:90!important}
 /* 広い画面では、卓も札も広く使う */
 @media(min-width:1001px){#tbl{max-width:min(1680px,100%);padding-inline:clamp(10px,2vw,40px)}#sol{max-width:1680px}.trick{width:min(100%,calc(430px*var(--big,1)))}.cols{max-width:calc(700px*var(--big,1));gap:14px}.fg{gap:10px}.field{gap:26px}.field .deck{--cw:calc(62px*var(--big,1))}.field .deck .drawn{--cw:calc(84px*var(--big,1))}.sts{padding-inline:0!important}#play.hana .low{padding-inline:0}
- .seat b{font-size:17px}.seat span,.cnt{font-size:16px}.seat strong{font-size:19px}.me-row{font-size:17px}.msg p{font-size:19px}#play .btns .btn{font-size:17px;padding:8px 24px;min-height:54px}.mini{--cw:calc(38px*var(--big,1))}.tiny{--cw:calc(42px*var(--big,1))}.seats{gap:12px}.koi-op,.koi-me{grid-template-columns:minmax(150px,auto) minmax(0,1fr);gap:16px}.cap{min-height:calc(61px*var(--big,1));gap:4px 18px}.ph{font-size:20px}.melds .ml{--cw:calc(var(--cw)*1)}.chip{font-size:16px}
+ .seat b{font-size:17px}.seat span,.cnt{font-size:16px}.seat strong{font-size:19px}.me-row{font-size:17px}.msg p{font-size:19px}#play .btns .btn{font-size:17px;padding:8px 24px;min-height:54px}.mini{--cw:calc(38px*var(--big,1))}.tiny{--cw:calc(42px*var(--big,1))}.seats{gap:12px}.koi-op,.koi-me{grid-template-columns:minmax(150px,auto) minmax(0,1fr);gap:16px}.cap{min-height:calc(61px*var(--big,1));gap:4px 18px}.ph{font-size:20px}.chip{font-size:16px}
  #home .wrap{max-width:min(1640px,94vw)}.tiles{gap:44px 34px}.tile{width:218px;flex-basis:218px;grid-template-rows:30px 48px 118px 40px auto}.nr b{font-size:21px}[data-g=blackjack] .nr b{font-size:18.5px}.art img{height:92px;margin-top:14px}.dai small{font-size:16px}.cp{font-size:16px}.lt{width:34px;height:45px;font-size:19px}[data-g=blackjack] .lt{width:34px;font-size:15px}
  .art.n3 img:nth-child(1){transform:translate(-38px,6px) rotate(-13deg)}.art.n3 img:nth-child(3){transform:translate(38px,6px) rotate(13deg)}.art.n2 img:nth-child(1){transform:translate(-25px,2px) rotate(-9deg)}.art.n2 img:nth-child(2){transform:translate(25px,2px) rotate(9deg)}}
 .sky svg{width:max(1400px,100%);left:0;margin-left:0;height:300px}@media(max-width:1399px){#home .sky svg,.sky svg{left:50%;margin-left:-700px}}
 .ft a{color:inherit}
+/* 遊んで覚える */
+.lesb{width:100%;border-color:var(--seal);color:light-dark(#b02c10,#ff9a7d);min-height:52px;font-size:17px}.lesb small{margin-left:10px;font-size:13px;padding:1px 9px;border-radius:99px;background:var(--panel)}
+.inles #play{grid-template-rows:auto auto minmax(0,1fr)}
+#les{background:#fff9ec;color:#2a1a14;margin:8px 8px 0;border-radius:16px;padding:9px 14px 10px;box-shadow:0 6px 18px -6px rgba(0,0,0,.6);width:min(860px,calc(100% - 16px));justify-self:center;z-index:3;position:relative}
+#les p{margin:4px 0 0;font-size:16.5px;line-height:1.6;font-weight:500}#les .lno{color:#b02c10;font-weight:700}.lok{color:#b02c10;margin-right:8px;font-size:18px}
+.lh{display:flex;align-items:center;gap:12px;font-size:14px}.ldots{display:flex;gap:6px}.ldots i{width:9px;height:9px;border-radius:50%;background:#dccfb6}.ldots .d{background:#c93413}.ldots .n{background:#c93413;outline:2px solid #c93413;outline-offset:2px}
+.lb{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}.lb:empty{display:none}#play #les .btn{min-height:44px;padding:4px 20px;background:transparent}#play #les .btn.pri{background:var(--seal)}
+.inles .hand button.c.can::before,.inles .sp-row button.can::before{display:none}.inles .hand .c.dm{filter:none}
+.lg2{outline:4px solid #ffd23e!important;outline-offset:1px;animation:lg .6s infinite alternate ease-in-out;z-index:6}@keyframes lg{from{box-shadow:0 0 0 0 rgba(255,210,62,.2)}to{box-shadow:0 0 18px 8px rgba(255,210,62,.95)}}.sc.lg2{z-index:95!important}
+.lesd #tbl,.lesd #sb{pointer-events:none}.lesd #tbl .msg{visibility:hidden}
+@media(max-width:560px){#les p{font-size:15.5px;line-height:1.5}#les{padding:7px 12px 8px;margin-top:5px}}
+@media(min-width:1001px){#les{padding:12px 20px}#les p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.lg2{animation:none!important;box-shadow:0 0 16px 6px rgba(255,210,62,.9)}}
+/* 残り時間 */
+#tm{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:10px;order:9;box-sizing:border-box;padding:0 max(6px,calc(50% - 260px))}#tm:empty{display:none}#tm i{flex:1;height:7px;border-radius:9px;background:rgba(0,0,0,.4);overflow:hidden}#tm b{display:block;height:100%;border-radius:9px;background:var(--gold);transition:width .2s linear}#tm em{font:700 15px/1.2 "Zen Kaku Gothic New",system-ui,sans-serif;min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+#tm.hot b{background:#ff6a48}#tm.hot em{color:#ffb39e;font-size:18px}#pr.hot{color:#ffb39e;font-weight:700}.msg{gap:4px 14px}
+.seg.five{flex-wrap:nowrap;gap:4px}.seg.five button{padding-left:0;padding-right:0;flex:1 1 0;min-width:0;max-width:64px;white-space:nowrap;font-size:14px}
