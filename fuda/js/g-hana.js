@@ -20,17 +20,21 @@ function yaku(cap,o){
   return {L,p:FD.sum(L.map(x=>x[1]))};
 }
 FD.koiYaku=yaku;
-const same=(S,c)=>S.field.filter(x=>month(x)===month(c));
+/* むしの鬼札（柳のカス）は、柳のほかのどの札とも合う */
+const ONI=43,oni=(S,c)=>S.g==='mushi'&&c===ONI&&S.field.some(x=>month(x)!==10);
+const same=(S,c)=>oni(S,c)?S.field.filter(x=>month(x)!==10):S.field.filter(x=>month(x)===month(c));
+const need=(S,c)=>{const n=same(S,c).length;return oni(S,c)?n>1:n===2}; // 取る札を選ぶ場面か
+Object.assign(FD.hana,{same,need,oni});
 /* 札 c を場に出す。取れたら S.cap へ */
 function put(S,p,c,to){
   const m=same(S,c);S.hot=[c];
   if(!m.length){S.field.push(c);ev(S,'put',p);return}
-  let t=m;if(m.length===2){if(!m.includes(to))bad('取る札を選んでください');t=[to]}
+  const w=oni(S,c);let t=m;if(need(S,c)){if(!m.includes(to))bad('取る札を選んでください');t=[to]}if(w){S.wild=p;ev(S,'say',p,'鬼札！')}
   t.forEach(x=>take(S.field,x));S.cap[p].push(c,...t);S.hot=[c,...t];const big=S.hot.filter(x=>kind(x)<3).sort((x,y)=>kind(x)-kind(y))[0];ev(S,'get',p,big===undefined?'':FD.hana.name(big),{k:kind(c)===0||t.some(x=>kind(x)===0)?1:0});
 }
-function dealHana(S,h,f){
-  for(;;){const d=shuffle(S,range(48));S.hand=range(S.n,()=>d.splice(0,h).sort((a,b)=>a-b));S.field=d.splice(0,f);S.deck=d;
-    const m=Array(12).fill(0);S.field.forEach(c=>m[month(c)]++);if(m.every(x=>x<4))break}
+function dealHana(S,h,f,cs,ng){
+  for(;;){const d=shuffle(S,cs?cs.slice():range(48));S.hand=range(S.n,()=>d.splice(0,h).sort((a,b)=>a-b));S.field=d.splice(0,f);S.deck=d;
+    const m=Array(12).fill(0);S.field.forEach(c=>m[month(c)]++);if(m.every(x=>x<4)&&!(ng&&S.field.includes(ng)))break}
   S.cap=range(S.n,()=>[]);S.hot=[];S.drawn=null;
 }
 const flow={all:S=>[S.hand,S.field,S.deck,S.cap,S.drawn==null?[]:S.drawn], // 出す→めくる の流れ（こいこい・花合わせ共通）
@@ -38,12 +42,12 @@ const flow={all:S=>[S.hand,S.field,S.deck,S.cap,S.drawn==null?[]:S.drawn], // �
   auto(S){return S.phase==='draw'?620:0},
   step(S){if(S.phase!=='draw')return;
     if(!S.deck.length){FD.games[S.g].after(S);return}
-    const c=S.deck.pop(),m=same(S,c);
-    if(m.length===2){S.drawn=c;S.phase='pick';ev(S,'flip',S.turn);return}
+    const c=S.deck.pop();
+    if(need(S,c)){S.drawn=c;S.phase='pick';ev(S,'flip',S.turn);return}
     put(S,S.turn,c);FD.games[S.g].after(S)},
   play(S,p,a){
     if(p!==S.turn)bad();
-    if(a.t==='play'&&S.phase==='play'){if(!S.hand[p].includes(a.c))bad();const m=same(S,a.c);if(m.length===2&&!m.includes(a.to))bad('取る札を選んでください');
+    if(a.t==='play'&&S.phase==='play'){if(!S.hand[p].includes(a.c))bad();const m=same(S,a.c);if(need(S,a.c)&&!m.includes(a.to))bad('取る札を選んでください');
       take(S.hand[p],a.c);put(S,p,a.c,a.to);S.phase='draw';return true}
     if(a.t==='pick'&&S.phase==='pick'){const c=S.drawn;if(!same(S,c).includes(a.to))bad();S.drawn=null;put(S,p,c,a.to);FD.games[S.g].after(S);return true}
     return false},
@@ -52,23 +56,24 @@ const flow={all:S=>[S.hand,S.field,S.deck,S.cap,S.drawn==null?[]:S.drawn], // �
 function cardVal(V,p,c){ // 持っている役の進みぐあいを見た札の価値
   const me=V.cap[p],h=x=>me.includes(x),opp=V.n===2?V.cap[1-p]:[],gone=x=>V.cap.some((q,i)=>i!==p&&q.includes(x));
   let v=[9,3.4,3,1][kind(c)];if(c===40)v=6;if(c===SAKE)v=V.g==='koikoi'&&V.o.sake?10:5;
-  if(V.g==='hanaawase')v=PT[kind(c)]*.8;
+  if(V.g==='hanaawase'||V.g==='mushi')v=PT[kind(c)]*.8;
+  if(V.g==='mushi'){if(c===ONI)v=6;MU.forEach(([,p,s])=>{if(s.includes(c)){if(!s.some(gone))v+=p*.12+p*.2*s.filter(h).length;if(s.every(x=>x===c||opp.includes(x)))v+=p*.8}});return v}
   [[24,36,20],[1,5,9],[21,33,37]].forEach(s=>{if(s.includes(c)&&!s.some(gone))v+=1.5+3*s.filter(h).length;
     if(V.g==='koikoi'&&s.includes(c)&&s.every(x=>x===c||opp.includes(x)))v+=6});
   return v;
 }
-function moves(V,p){const o=[];V.hand[p].forEach(c=>{const m=V.field.filter(x=>month(x)===month(c));if(m.length===2)m.forEach(to=>o.push({t:'play',c,to}));else o.push({t:'play',c})});return o}
+function moves(V,p){const o=[];V.hand[p].forEach(c=>{const m=same(V,c);if(need(V,c))m.forEach(to=>o.push({t:'play',c,to}));else o.push({t:'play',c})});return o}
 function scoreMove(V,p,a){
-  const m=V.field.filter(x=>month(x)===month(a.c)),g=!m.length?[]:m.length===2?[a.c,a.to]:[a.c,...m];
+  const m=same(V,a.c),g=!m.length?[]:need(V,a.c)?[a.c,a.to]:[a.c,...m];
   if(!g.length){ // 捨てる：相手に取られにくく、価値の低い札
     const left=4-V.field.concat(...V.cap,V.hand[p]).filter(x=>month(x)===month(a.c)).length;
     return -cardVal(V,p,a.c)*(.35+.22*left)-(V.hand[p].filter(x=>month(x)===month(a.c)).length>1?-.8:0)}
-  let v=FD.sum(g.map(c=>cardVal(V,p,c)));
+  let v=FD.sum(g.map(c=>cardVal(V,p,c)));if(oni(V,a.c))v-=V.hand[p].length*.9;
   if(V.g==='koikoi'){const b=yaku(V.cap[p],V.o).p,n=yaku(V.cap[p].concat(g),V.o).p;v+=(n-b)*5}
   return v;
 }
 function best(V,p,r,noise){let b=null,bs=-1e9;moves(V,p).forEach(a=>{const s=scoreMove(V,p,a)+r()*noise;if(s>bs){bs=s;b=a}});return b}
-const pickBest=(V,p)=>{const m=V.field.filter(x=>month(x)===month(V.drawn));m.sort((a,b)=>cardVal(V,p,b)-cardVal(V,p,a));return{t:'pick',to:m[0]}};
+const pickBest=(V,p)=>{const m=same(V,V.drawn);m.sort((a,b)=>cardVal(V,p,b)-cardVal(V,p,a));return{t:'pick',to:m[0]}};
 
 /* 見えていない札を適当に配りなおして、最後まで打ってみる（つよい CPU 用） */
 function sim(V,p,a,r,goKoi){
@@ -132,6 +137,23 @@ FD.reg(Object.assign({},flow,{
     if(S.round>=S.o.len)FD.finish(S,S.tot)},
   next(S){if(S.phase==='end'&&!S.over)this.deal(S)},
   cpu(V,p,r,lv){return V.phase==='pick'?pickBest(V,p):best(V,p,r,lv===0?12:lv===1?3:.4)}
+}));
+
+/* ---- むし ---- 牡丹と萩を抜いた40枚。柳のカスが鬼札になる */
+const MU=[['五光',30,[0,8,28,40,44]],['三光',25,[0,4,8]],['藤島',10,[12,13,14,15]],['桐島',10,[44,45,46,47]]],MD=range(48).filter(c=>month(c)!==5&&month(c)!==6);
+FD.muYaku=cap=>MU.filter(y=>y[2].every(c=>cap.includes(c))).map(y=>[y[0],y[1]]);FD.muList=MU;
+FD.reg(Object.assign({},flow,{
+  id:'mushi',cat:'hana',name:'むし',min:2,max:2,n:2,sub:'2人',
+  opts:[{k:'len',l:'長さ',c:[[3,'3回'],[6,'6回'],[12,'12回']],d:3}],
+  init(S){S.dealer=rnd(S)*2|0;this.deal(S)},
+  deal(S){S.round++;S.sum=null;S.wild=-1;S.turn=S.dealer;S.phase='play';dealHana(S,8,8,MD,ONI);ev(S,'deal')},
+  act(S,p,a){if(!flow.play(S,p,a))bad()},
+  after(S){S.turn=1-S.turn;S.phase='play';if(S.hand[S.turn].length)return;
+    let rest=[];if(S.field.length&&S.wild>=0){rest=S.field;S.cap[S.wild].push(...rest);S.field=[]}
+    const pt=S.cap.map(c=>FD.sum(c.map(x=>PT[kind(x)]))),y=S.cap.map(FD.muYaku),yp=y.map(L=>FD.sum(L.map(x=>x[1]))),d=[0,1].map(q=>pt[q]-115+yp[q]-yp[1-q]);if(FD.sum(pt)!==230){const g=FD.sum(pt)/2;d.forEach((_,q)=>d[q]=Math.round(pt[q]-g)+yp[q]-yp[1-q])}
+    d.forEach((x,q)=>S.tot[q]+=x);const w=d[0]>=d[1]?0:1;S.dealer=w;S.sum={w,pt,y,d,rest,by:S.wild};S.phase='end';ev(S,'win',w);if(S.round>=S.o.len)FD.finish(S,S.tot)},
+  next(S){if(S.phase==='end'&&!S.over)this.deal(S)},
+  cpu(V,p,r,lv){return V.phase==='pick'?pickBest(V,p):best(V,p,r,lv===0?10:lv===1?2:.3)}
 }));
 
 /* ---- おいちょかぶ ---- 1〜10月の40枚。親はつねにCPUの胴元 */

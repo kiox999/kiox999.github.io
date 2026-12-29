@@ -74,7 +74,8 @@ klondike(o){return P('全部の札を、右上の4か所にマークごとにA�
 freecell(){return P('全部の札を、右上の4か所にマークごとにAからKまで積めば完成。')+fig(t('HA H2 H3'),'… K')+H('列の動かし方')+P('<b>赤と黒を交互に</b>、1つ小さい札を重ねる。')+fig(t('S8 H7 C6'))+U('左上の4か所には、1枚ずつ仮置きできる。','空いた列には、何でも置ける。','仮置きと空いた列が多いほど、一度にたくさん動かせる。')+H('操作')+P('タップすると、置ける場所へ自動で動く。ドラッグで場所を選べる。')},
 spider(o){return P('同じマークでKからAまで並べると、場から消える。8組消せば完成。')+fig(t('SK SQ SJ S10'),'… A')+H('列の動かし方')+P('1つ小さい札なら、どのマークでも重ねられる。<b>まとめて動かせる</b>のは、同じマークの続きだけ。')+(o.su>1?fig(t('S8 S7'),'動かせる')+fig(t('S8 H7'),'動かせない'):fig(t('S8 S7 S6')))+U('空いた列には、何でも置ける。','行きづまったら山札をめくる。全部の列に1枚ずつ配られる。','空いた列があると、めくれない。')+H('操作')+P('タップすると、置ける場所へ自動で動く。ドラッグで場所を選べる。')}
 };
+FD.rh={R,H,P,N,U,row,rows,fig,tb,t,h,cs,S,MONTHS};
 /* 遊んでいる最中は、いちばん見たい「役」「強さ」を先頭に出す */
-FD.ruleHtml=(id,o,V,me,top)=>{let s=R[id](o||{},V||null,me);if(top&&V){const a=s.split('<h3>'),at=q=>a.findIndex((x,k)=>k&&q.test(x)),i=Math.max(0,at(/^(役(（強い順）)?|札の強さ.*?|いまの強さ.*?|組)<\/h3>/))||at(/^できること<\/h3>/);if(i>0){const x=a.splice(i,1)[0];s='<h3>'+x+'<h3>遊び方</h3>'+a.join('<h3>')}}
+FD.ruleHtml=(id,o,V,me,top)=>{let s=R[id](o||{},V||null,me);if(top&&V){const a=s.split('<h3>'),at=q=>a.findIndex((x,k)=>k&&q.test(x)),i=Math.max(0,at(/^(役(（強い順）)?|札の強さ.*?|いまの強さ.*?|組|点になる札|特別な札|もらえる分)<\/h3>/))||at(/^できること<\/h3>/);if(i>0){const x=a.splice(i,1)[0];s='<h3>'+x+'<h3>遊び方</h3>'+a.join('<h3>')}}
   return `<div class="rule${FD.games[id]&&FD.games[id].cat==='hana'?' rh':''}">${s}</div>`};
 })();

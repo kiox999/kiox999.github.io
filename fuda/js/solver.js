@@ -57,6 +57,31 @@ function kids(N){
   return L}
 function done(M,i){const y=M.t[i],l=y.s.length;if(l-y.h<13)return;const a=ID(y.s[l-1]);if(rk(a)!==1)return;for(let k=1;k<13;k++)if(ID(y.s[l-1-k])!==a+k)return;M.f[0]++;M.t[i]=flip({h:y.h,s:y.s.slice(0,-13)})}
 /* 見込みの点：小さいほど先に調べる */
+/* ---- ピラミッド・トライピークス ----
+   場：28枚の残り（ビット） 山：めくる順の並び w と、めくり終えた枚数 p、周回 l。手：{f:1}めくる {r:[場所…]} 取る（'w' は山からめくった札） */
+const KID={pyramid:Array.from({length:28},(_,i)=>{let r=0;while((r+1)*(r+2)/2<=i)r++;return r===6?[]:[i+r+1,i+r+2]}),tripeaks:Array.from({length:28},(_,i)=>i<3?[3+2*i,4+2*i]:i<9?[i+6+((i-3)>>1),i+7+((i-3)>>1)]:i<18?[i+9,i+10]:[])};
+G.PYR_KID=KID;
+function* seek(S,cap){
+  const py=S.k==='pyramid',C=S.pyr.map(c=>c==null?-1:c%13+1),KM=KID[S.k].map(a=>a.reduce((m,x)=>m|1<<x,0)),bits=m=>{let n=0;for(;m;m&=m-1)n++;return n};
+  let m0=0;C.forEach((r,i)=>{if(r>0)m0|=1<<i});if(!m0)return{r:'win',path:[]};
+  const w0=S.w.concat(S.st.slice().reverse()).map(c=>c%13+1),ps=S.o.ps||1,free=m=>{const o=[];for(let i=0;i<28;i++)if(m>>i&1&&!(m&KM[i]))o.push(i);return o};
+  /* ピラミッド：相手になる札が全部自分の下に埋まっていたら、もう取れない */
+  const under=KID[S.k].map((_,i)=>{const s=new Set(),go=x=>KID[S.k][x].forEach(y=>{if(!s.has(y)){s.add(y);go(y)}});go(i);let m=0;s.forEach(x=>m|=1<<x);return m});
+  const hope=(m,w)=>{for(let i=0;i<28;i++){if(!(m>>i&1)||C[i]===13)continue;const t=13-C[i];if(w.includes(t))continue;let ok=false;for(let j=0;j<28&&!ok;j++)if(m>>j&1&&C[j]===t&&!(under[i]>>j&1)&&!(under[j]>>i&1))ok=true;if(!ok)return false}return true};
+  const seen=new Set(),B=[];let lo=0,open=0,cnt=0;const ky=N=>py?N.m+'|'+N.p+'|'+N.l+'|'+N.w.join(''):N.m+'|'+N.p+'|'+N.t;
+  const push=N=>{const k=ky(N);if(seen.has(k))return;seen.add(k);if(py&&!hope(N.m,N.w))return;const b=Math.min(999,bits(N.m)*(py?6:5)+(py?N.p*.3+N.l*9|0:N.p*3));(B[b]=B[b]||[]).push(N);if(b<lo)lo=b;open++};
+  push(py?{m:m0,p:S.w.length,l:S.lap,w:w0,q:null}:{m:m0,p:S.w.length,t:S.w.length?S.w[S.w.length-1]%13+1:0,q:null});
+  /* トライピークスの山は並びが変わらないので、枚数だけ持つ */
+  const D=S.st.slice().reverse().map(c=>c%13+1),p0=S.w.length;
+  while(open){while(!B[lo]||!B[lo].length)lo++;const N=B[lo].pop();open--;const F=free(N.m),K=[];
+    if(py){const W=N.p?N.w[N.p-1]:0,cut=()=>({p:N.p-1,l:N.l,w:N.w.slice(0,N.p-1).concat(N.w.slice(N.p))});
+      F.forEach((i,x)=>{if(C[i]===13)K.push({m:N.m&~(1<<i),p:N.p,l:N.l,w:N.w,a:{r:[i]}});for(let y=x+1;y<F.length;y++)if(C[i]+C[F[y]]===13)K.push({m:N.m&~(1<<i)&~(1<<F[y]),p:N.p,l:N.l,w:N.w,a:{r:[i,F[y]]}});if(W&&C[i]+W===13)K.push(Object.assign(cut(),{m:N.m&~(1<<i),a:{r:[i,'w']}}))});
+      if(W===13)K.push(Object.assign(cut(),{m:N.m,a:{r:['w']}}));
+      if(N.p<N.w.length)K.push({m:N.m,p:N.p+1,l:N.l,w:N.w,a:{f:1}});else if(N.l+1<ps&&N.w.length)K.push({m:N.m,p:0,l:N.l+1,w:N.w,a:{f:1}})}
+    else{F.forEach(i=>{const d=Math.abs(C[i]-N.t);if(d===1||d===12)K.push({m:N.m&~(1<<i),p:N.p,t:C[i],a:{r:[i]}})});const x=N.p-p0;if(x<D.length)K.push({m:N.m,p:N.p+1,t:D[x],a:{f:1}})}
+    for(const M of K){M.q=N;if(!M.m){const o=[];for(let x=M;x.q;x=x.q)o.push(x.a);return{r:'win',path:o.reverse(),n:cnt}}push(M)}
+    if(++cnt>=cap)return{r:'?',n:cnt};if(cnt%800===0)yield cnt}
+  return{r:'dead',n:cnt}}
 function est(N){let v=0;
   if(N.k==='spider'){v=(8-N.f[0])*30+N.w.length*.6;for(const x of N.t){v+=x.h*6;if(!x.s){v-=10;continue}for(let i=Math.max(1,x.h);i<x.s.length;i++){const a=ID(x.s[i-1]),b=ID(x.s[i]);v+=i===x.h?2:a===b+1&&su(a)===su(b)?-1.2:rk(a)===rk(b)+1?2:5}}return v}
   v=(52-N.f[0]-N.f[1]-N.f[2]-N.f[3])*(N.k==='freecell'?2.2:2);
@@ -66,6 +91,7 @@ function est(N){let v=0;
     for(let i=0;i<x.s.length;i++){const c=ID(x.s[i]);if(rk(c)===N.f[su(c)]+1)v+=(x.s.length-1-i)*1.3}}
   return v}
 function* search(S,cap){
+  if(S.pyr)return yield* seek(S,cap);
   const N=from(S);if(goal(N))return{r:'win',path:[]};
   N.q=null;const seen=new Set([key(N)]),B=[];let lo=0,open=0,cnt=0,cut=false;
   const push=(M,d)=>{const b=Math.max(0,Math.min(3999,Math.round((est(M)+40)*4+d*.35)));(B[b]=B[b]||[]).push(M);if(b<lo)lo=b;open++};N.d=0;push(N,0);
