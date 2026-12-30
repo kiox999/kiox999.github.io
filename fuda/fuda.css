@@ -378,3 +378,5 @@ button.slot{padding:0}.c.pend{outline:3px solid var(--gold);outline-offset:-1px}
 @media(max-width:430px){.usl{gap:2px}.seats:has(.usl){--sg:1}.seat .usl b{font-size:13px}}
 .idg>.pot{white-space:nowrap;padding-inline:12px}@media(max-width:560px){.idg>.pot .chs{display:none}}
 .ring button.c{transition:translate .12s,filter .12s;cursor:pointer}@media(hover:hover){.ring button.c:hover{translate:-50% -62%;filter:brightness(1.12);outline:2px solid var(--gold)}}.ring button.c:active{translate:-50% -64%;outline:2px solid var(--gold)}
+/* ジョーカー：2枚を、色つきと白黒で見分ける */
+img[data-i="t53"]{filter:grayscale(1)}.crm .n9 small.b1{background:#12633c;color:#fff;box-shadow:0 0 0 2px #fff}.crm .n9 small.b2{background:#c3261c;color:#fff;box-shadow:0 0 0 2px #fff}.c.jb1,.c.jb2{outline:2px solid #2fa968}.c.jb2{outline-color:#e2483d}

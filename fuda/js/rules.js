@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FD=globalThis.FD,{suit,rank,month,range}=FD;
-const T=s=>s.split(' ').map(x=>x==='JK'?52:'SHDC'.indexOf(x[0])*13+['A','2','3','4','5','6','7','8','9','10','J','Q','K'].indexOf(x.slice(1)));
+const T=s=>s.split(' ').map(x=>x==='JK'?52:x==='JR'?53:'SHDC'.indexOf(x[0])*13+['A','2','3','4','5','6','7','8','9','10','J','Q','K'].indexOf(x.slice(1)));
 const H=t=>`<h3>${t}</h3>`,P=t=>`<p>${t}</p>`,N=(...a)=>`<ol>${a.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ol>`,U=(...a)=>`<ul>${a.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const cs=(a,h,f)=>a.map(c=>FD.card(c,{h,k:'',cls:f?f(c):''})).join('');
 /* 1行：名前・点・札・ひとこと */

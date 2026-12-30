@@ -3,7 +3,7 @@
 'use strict';
 const FD=globalThis.FD,{range,suit,rank,month}=FD;
 /* C('S5 H10')→札の番号。JK=ジョーカー */
-const c1=x=>x==='JK'?52:'SHDC'.indexOf(x[0])*13+['A','2','3','4','5','6','7','8','9','10','J','Q','K'].indexOf(x.slice(1)),C=s=>s?s.split(' ').map(c1):[];
+const c1=x=>x==='JK'?52:x==='JR'?53:'SHDC'.indexOf(x[0])*13+['A','2','3','4','5','6','7','8','9','10','J','Q','K'].indexOf(x.slice(1)),C=s=>s?s.split(' ').map(c1):[];
 /* 残りの札から、ほかの人の手札を適当につくる */
 const deal=(N,used,ks)=>{const p=FD.shuffle({rs:77},range(N).filter(c=>!used.includes(c)));return ks.map(k=>p.splice(0,k).sort((a,b)=>a-b)).concat([p])};
 const mk=(id,n,o,x)=>Object.assign(FD.create(id,n,o,5,{hm:range(n,i=>i===0)}),x);
