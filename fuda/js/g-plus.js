@@ -31,7 +31,7 @@ FD.reg({
   cork(S){S.ck=shuffle(S,C26.slice()).slice(0,5);S.got=[-1,-1];S.turn=0;S.phase='cork';ev(S,'deal')},
   actors(S){return S.phase==='cork'||S.phase==='play'?[S.turn]:[]},
   auto(S){return S.phase==='corked'?1500:S.phase==='throw'?S.slow?760:470:S.phase==='fx'?2100:0},
-  begin(S){const d=shuffle(S,C26.slice()),n=S.k?3:2,p=S.turn;S.hand[p]=d.splice(0,n);S.rest=d;S.sw=S.k?2+S.bank[p]:0;S.bank[p]=0;S.used=false;S.stuck=0;S.gain=0;S.last=null;S.slow=false;S.phase='play';ev(S,'draw',p)},
+  begin(S){const d=shuffle(S,C26.slice()),n=S.k?3:2,p=S.turn;S.hand[p]=d.splice(0,n);S.hand[1-p]=[];S.rest=d;S.sw=S.k?2+S.bank[p]:0;S.bank[p]=0;S.used=false;S.stuck=0;S.gain=0;S.last=null;S.slow=false;S.phase='play';ev(S,'draw',p)},
   act(S,p,a){if(p!==S.turn)bad();
     if(S.phase==='cork'&&a.t==='cork'){if(!(a.i>=0&&a.i<5)||S.got.includes(a.i))bad();S.got[p]=a.i;ev(S,'flip',p);if(S.got.every(x=>x>=0))S.phase='corked';else S.turn=1;return}
     if(S.phase!=='play')bad();
@@ -47,7 +47,7 @@ FD.reg({
     if(S.phase==='fx'){if(S.fx.k==='shot'){S.phase='end';const f=q=>(S.mk[q]/Math.max(1,S.tk[q])).toFixed(2);FD.finish(S,[p===0?1:0,p===1?1:0],false,q=>`${S.sc[q]}点（MPR ${f(q)}）`);return}this.nx(S)}},
   nx(S){S.fx=null;if(!S.again)S.turn=1-S.turn;S.k+=S.again?2:1;S.again=false;S.round=(S.k>>1)+1;this.begin(S)},
   next(){},
-  view(S){const V=clone(S);V.rs=0;V.rest=0;if(S.phase==='cork'||S.phase==='corked')V.ck=S.ck.map((c,i)=>S.got.includes(i)?c:null);return V},
+  view(S,p){const V=clone(S);V.rs=0;V.rest=0;/* 相手の札は、投げた分だけ見せる */if(S.turn!==p&&['play','throw'].includes(S.phase))V.hand[1-p]=S.hand[1-p].map((c,i)=>S.phase==='throw'&&i<S.stuck?c:null);if(S.phase==='cork'||S.phase==='corked')V.ck=S.ck.map((c,i)=>S.got.includes(i)?c:null);return V},
   cpu(V,p,r,lv){if(V.phase==='cork'){const L=range(5).filter(i=>!V.got.includes(i));return{t:'cork',i:L[r()*L.length|0]}}const h=V.hand[p];if(!V.sw)return{t:'go'};const k=ckeep(lv,h,V.sw,V.m[p],V.m[1-p],!V.used,r),o=h.filter(c=>!k.includes(c));return o.length?{t:'swap',c:o}:{t:'go'}}
 });
 
