@@ -7,6 +7,7 @@ class Host{
   constructor(c){Object.assign(this,{lv:1,speed:1,turn:0},c);this.G=FD.games[this.g];this.tm={};this.at=null;this.dead=false;
     if(!this.S)this.S=FD.create(this.g,this.seats.length,this.o,(Math.random()*2**31)|0,{hm:this.seats.map(s=>s.k!=='cpu')});/* 前の版で中断した対戦も続けられるように、足りない項目をうめる */
     if(this.S.g==='daifugo'){this.S=Object.assign({dir:1,q:[],skip:0,cut:'',nl:false},this.S);this.S.o=Object.assign(FD.defs('daifugo'),this.S.o)}
+    if(this.S.g==='doubt')this.S=Object.assign({out:[],lap:0,first:0},this.S,{o:Object.assign({},this.S.o,{out:this.S.o.out||1,lap:this.S.o.lap||0})});
     this.lim=null;this.bot=this.seats.map(()=>0)}
   start(){this.push();this.pump();if(this.lim)this.push()}
   /* CPU戦で設定やルールを開いているあいだは、時計を止める */
@@ -25,13 +26,14 @@ class Host{
     return G.cpu(V,q,Math.random,this.lv)}
   pump(){
     if(this.dead)return;const S=this.S,G=this.G;if(S.over){Object.values(this.tm).forEach(clearTimeout);this.tm={};clearTimeout(this.at);this.at=null;this.setLim(null);return}
-    const A=G.actors(S),ms=G.auto(S);
+    /* 残っているのがCPUだけなら、早送りする（ダウトで先にあがったあと） */
+    const A=G.actors(S),ms=G.auto(S),ru=this.g==='doubt'&&S.out.length&&this.seats.every((x,q)=>!this.human(q)||S.out.includes(q))?.15:1;
     Object.keys(this.tm).forEach(q=>{if(!A.includes(+q)){clearTimeout(this.tm[q]);delete this.tm[q]}});
     clearTimeout(this.at);this.at=null;
-    if(ms)this.at=setTimeout(()=>{this.at=null;if(this.dead)return;G.step(S);this.after()},Math.max(250,ms*(['show','trick','miss','lay','open'].includes(S.phase)?Math.max(.75,this.speed):this.speed)));
+    if(ms)this.at=setTimeout(()=>{this.at=null;if(this.dead)return;G.step(S);this.after()},Math.max(250,ms*(['show','trick','miss','lay','open'].includes(S.phase)?Math.max(.75,this.speed):this.speed)*(ru<1?.3:1)));
     A.forEach(q=>{if(this.human(q)||this.tm[q])return;
       const base=G.delay?G.delay(S,q,Math.random,this.lv):S.phase==='call'&&this.g==='doubt'?900+Math.random()*2600:S.phase==='claim'?600+Math.random()*900:(800+Math.random()*600)*this.speed+(G.wait?G.wait(S):0);
-      this.tm[q]=setTimeout(()=>{delete this.tm[q];if(this.dead||this.human(q)||!G.actors(S).includes(q))return;const a=this.think(q);if(!a){this.pump();return}try{G.act(S,q,a)}catch(e){console.error('cpu',this.g,S.phase,a,e);return}this.after()},base)});
+      this.tm[q]=setTimeout(()=>{delete this.tm[q];if(this.dead||this.human(q)||!G.actors(S).includes(q))return;const a=this.think(q);if(!a){this.pump();return}try{G.act(S,q,a)}catch(e){console.error('cpu',this.g,S.phase,a,e);return}this.after()},base*ru)});
     /* 人の持ち時間：場面ごとの制限と、オンラインの1手の制限 */
     const H=A.filter(q=>this.human(q)),gl=G.limit&&this.turn?Math.min(G.limit(S)||0,this.turn):0,t=H.length&&!(G.free&&G.free(S))?(gl||this.turn):0,key=t?S.phase+':'+(gl?S.evn-(S.ans||[]).filter(x=>x!==null).length:S.evn)+':'+(gl?'':H.join()):'';
     if(!t)this.setLim(null);else if(!this.lim||this.lim.key!==key)this.setLim((()=>{const f=()=>{this.lim=null;if(this.dead)return;

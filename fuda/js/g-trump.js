@@ -191,28 +191,33 @@ FD.reg({
 /* ================= ダウト ================= */
 FD.reg({
   id:'doubt',cat:'trump',name:'ダウト',min:3,max:6,n:4,sub:'3〜6人',lv:true,
-  opts:[{k:'mx',l:'出せる枚数',c:[[1,'1枚ずつ'],[4,'1〜4枚']],d:4},LEN],
+  opts:[{k:'mx',l:'出せる枚数',c:[[1,'1枚ずつ'],[4,'1〜4枚']],d:4},{k:'out',l:'終わり方',c:[[1,'1人あがったら'],[2,'2人あがったら']],d:1},{k:'lap',l:'長さの上限',c:[[10,'10周'],[20,'20周'],[40,'40周']],d:20},LEN],
   all:S=>[S.hand,S.pile],
   init(S){this.deal(S)},
-  deal(S){S.round++;const d=shuffle(S,range(52)),o=rnd(S)*S.n|0;S.hand=range(S.n,()=>[]);d.forEach((c,i)=>S.hand[(i+o)%S.n].push(c));S.hand.forEach(h=>h.sort((a,b)=>rank(a)-rank(b)||a-b));S.pile=[];S.num=1;S.turn=o;S.last=null;S.open=null;S.sum=null;S.phase='play';ev(S,'deal')},
+  deal(S){S.round++;S.out=[];S.lap=0;const d=shuffle(S,range(52)),o=rnd(S)*S.n|0;S.hand=range(S.n,()=>[]);d.forEach((c,i)=>S.hand[(i+o)%S.n].push(c));S.hand.forEach(h=>h.sort((a,b)=>rank(a)-rank(b)||a-b));S.pile=[];S.num=1;S.turn=S.first=o;S.last=null;S.open=null;S.sum=null;S.phase='play';ev(S,'deal')},
   actors(S){return S.phase==='play'?[S.turn]:S.phase==='call'?range(S.n).filter(q=>q!==S.last.s&&S.ans[q]===null):[]},
   auto(S){return S.phase==='show'?2300:0},
   limit(S){return S.phase==='call'?9000:0},
   def(S,p){return S.phase==='call'?{t:'call',d:false}:null},
   act(S,p,a){
-    if(S.phase==='play'&&p===S.turn&&a.t==='play'){if(!a.c.length||a.c.length>S.o.mx||new Set(a.c).size!==a.c.length)bad(S.o.mx===1?'1枚選んでください':'1〜4枚選んでください');a.c.forEach(c=>{if(!S.hand[p].includes(c))bad()});a.c.forEach(c=>take(S.hand[p],c));S.pile.push(...a.c);S.last={s:p,k:a.c.length,num:S.num};S.lc=a.c.slice();S.ans=Array(S.n).fill(null);S.phase='call';ev(S,'play',p,FD.RN[S.num]+(a.c.length>1?` ${a.c.length}枚`:''));return}
+    if(S.phase==='play'&&p===S.turn&&a.t==='play'){if(!a.c.length||a.c.length>S.o.mx||new Set(a.c).size!==a.c.length)bad(S.o.mx===1?'1枚選んでください':'1〜4枚選んでください');a.c.forEach(c=>{if(!S.hand[p].includes(c))bad()});a.c.forEach(c=>take(S.hand[p],c));S.pile.push(...a.c);S.last={s:p,k:a.c.length,num:S.num};S.lc=a.c.slice();S.ans=range(S.n,q=>S.out.includes(q)?false:null);S.phase='call';ev(S,'play',p,FD.RN[S.num]+(a.c.length>1?` ${a.c.length}枚`:''));return}
     if(S.phase==='call'&&p!==S.last.s&&S.ans[p]===null&&a.t==='call'){S.ans[p]=!!a.d;
       if(a.d){const ok=S.lc.every(c=>rank(c)===S.last.num);S.open={by:p,s:S.last.s,c:S.lc,ok,to:ok?p:S.last.s};S.phase='show';ev(S,'doubt',p,'ダウト！');return}
       if(range(S.n).every(q=>q===S.last.s||S.ans[q]!==null))this.adv(S);return}
     bad()},
   step(S){if(S.phase!=='show')return;const t=S.open.to;S.hand[t].push(...S.pile);S.hand[t].sort((a,b)=>rank(a)-rank(b)||a-b);S.pile=[];ev(S,'take',t);this.adv(S)},
-  adv(S){const p=S.last.s;S.open=null;if(!S.hand[p].length){const r=range(S.n).sort((a,b)=>S.hand[a].length-S.hand[b].length),k=S.hand.map(h=>h.length);S.sum={r,k};r.forEach(q=>S.tot[q]+=S.n-1-k.filter(x=>x<k[q]).length);S.phase='end';ev(S,'win',p,'あがり！');if(S.round>=S.o.len)FD.finish(S,S.tot);return}
-    S.num=S.num%13+1;S.turn=(p+1)%S.n;S.phase='play'},
+  adv(S){const p=S.last.s;S.open=null;
+    if(!S.hand[p].length){S.out.push(p);if(S.out.length>=S.o.out){this.fin(S);ev(S,'win',p,'あがり！');return}ev(S,'cut',p,'あがり！')}
+    let q=p;do{q=(q+1)%S.n;if(q===S.first)S.lap++}while(S.out.includes(q));
+    if(S.o.lap&&S.lap>=S.o.lap){this.fin(S);ev(S,'win',-1,`${S.o.lap}周で終了`);return}
+    S.num=S.num%13+1;S.turn=q;S.phase='play'},
+  /* 順位：あがった順、そのあとは残りの少ない順 */
+  fin(S){const k=S.hand.map(h=>h.length),v=k.map((x,q)=>S.out.includes(q)?S.out.indexOf(q)-9:x),r=range(S.n).sort((a,b)=>v[a]-v[b]);S.sum={r,k,e:v.filter(x=>x===v[r[0]]).length>1};r.forEach(q=>S.tot[q]+=S.n-1-v.filter(x=>x<v[q]).length);S.phase='end';if(S.round>=S.o.len)FD.finish(S,S.tot)},
   next(S){if(S.phase==='end'&&!S.over)this.deal(S)},
   view(S,p){const V=hide(S,p,clone(S));V.pile=S.pile.length;V.lc=null;return V},
   cpu(V,p,r,lv){const h=V.hand[p];
     if(V.phase==='call'){const L=V.last,mine=h.filter(c=>rank(c)===L.num).length,left=V.hand[L.s];if(mine+L.k>4)return{t:'call',d:lv>0||r()<.6};
-      let q=.03+mine*.07+L.k*.05-V.pile*.004;if(left===0)q=.55+mine*.15;else if(left<=2)q+=.12;if(lv===0)q=.12+r()*.3;return{t:'call',d:r()<q/(V.n-1)*1.6}}
+      let q=.03+mine*.07+L.k*.05-V.pile*.004;if(left===0)q=.55+mine*.15;else if(left<=2)q+=.12;if(lv===0)q=.12+r()*.3;return{t:'call',d:r()<q/(V.n-V.out.length-1)*1.6}}
     const t=h.filter(c=>rank(c)===V.num);const far=h.filter(c=>rank(c)!==V.num).sort((a,b)=>((rank(b)-V.num+13)%13)-((rank(a)-V.num+13)%13));
     if(V.o.mx===1)return{t:'play',c:[t.length?t[0]:far[0]]};
     if(t.length){const c=t.slice(0,4);if(lv&&c.length<3&&far.length&&r()<.14)c.push(far[0]);return{t:'play',c}}

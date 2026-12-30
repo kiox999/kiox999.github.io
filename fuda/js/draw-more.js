@@ -1,7 +1,7 @@
 /* むし・ハーツ・ページワン・51・ジンラミー・ハイ＆ロー・バカラの画面 */
 (function(){
 'use strict';
-const FD=globalThis.FD,{suit,rank,range,sum,card,btn,env,UI}=FD,{hand,seats,num,who,table,sg,ruleS,money,chipRow,auto,cashSum,SC,nm,capt,fieldH,hanaMsg,hanaBtn,hanaHand,hanaOn}=FD.uh;
+const FD=globalThis.FD,{suit,rank,range,sum,card,btn,env,UI}=FD,{hand,seats,num,who,table,sg,ruleS,money,chipRow,chs,auto,cashSum,SC,nm,capt,fieldH,hanaMsg,hanaBtn,hanaHand,hanaOn}=FD.uh;
 const cn=FD.cname,meRow=(me,h)=>`<div class="me-row" data-z="s${me}">${h}</div>`,rd=V=>`${V.round}／${V.o.len}回`;
 const stSet=(cs,o={})=>`<div class="set${o.w?' wrap':''} ${o.cls||''}"${o.cw?` style="--cw:${o.cw}px"`:''}>${cs.map(c=>card(c,Object.assign({k:''},o.f?o.f(c):{}))).join('')}</div>`;
 
@@ -70,7 +70,7 @@ UI.gin={cw:96,why(){return'取ったばかりの札は捨てられません'},dr
 /* ---- ハイ＆ロー ---- */
 const f1=x=>(Math.floor(x*100)/100).toFixed(2).replace(/0$/,'');
 UI.highlow={cw:120,draw(V,me,s){const bet=V.phase==='bet';s.u=s.u||auto(V);if(bet&&s.b==null)s.b=Math.min(FD.lastBet||10,V.chip[0]);const H=V.hist,o=V.phase==='play'?FD.hlOdd(V):null,pot=Math.floor(V.pot+1e-6);
-  return{top:`${V.round}回目`,seats:'',mid:`<div class="hl"><div class="hlh">${H.slice(0,-1).slice(-7).map(c=>card(c,{cls:'old'})).join('')}</div><div class="hln"><span class="c ch0" aria-hidden="true" data-z="deck">${card(null,{k:'dk'})}</span>${card(H[H.length-1],{f:'deck',cls:V.phase==='show'||V.phase==='end'?V.ok>0?'glow':V.ok<0?'bad':'':''})}</div><p class="ph">${bet?'':V.phase==='show'?V.ok>0?'当たり！':V.ok<0?'はずれ':'同じ数字。もう一度':V.win?`${num(V.win)}回つづけて当たり`:''}</p></div>`,
+  return{top:`${V.round}回目`,seats:'',mid:`<div class="hl"><div class="hlh">${H.slice(0,-1).slice(-7).map(c=>card(c,{cls:'old'})).join('')}</div><div class="hln"><span class="c ch0" aria-hidden="true" data-z="deck">${card(null,{k:'dk'})}</span>${card(H[H.length-1],{f:'deck',cls:V.phase==='show'||V.phase==='end'?V.ok>0?'glow':V.ok<0?'bad':'':''})}</div><div class="hlc">${chs(bet?s.b:V.phase==='end'&&V.ok<0?0:pot)}</div><p class="ph">${bet?'':V.phase==='show'?V.ok>0?'当たり！':V.ok<0?'はずれ':'同じ数字。もう一度':V.win?`${num(V.win)}回つづけて当たり`:''}</p></div>`,
     low:meRow(me,money(V)+(bet?chipRow(V.chip[0],0):`<span class="hn">${V.base?`${V.base} → ${pot}`:''}</span>`)),
     msg:bet?s.b?`${s.b}賭ける`:'下のチップで賭ける数を決める':V.phase==='play'?'次の札は、これより上？下？':'',
     btns:bet?btn('clr','取り消す','',!s.b)+btn('go','はじめる','pri',!s.b):o?btn('lo',`下<small>${o.lo?`当たれば${Math.floor(V.pot*o.lo+1e-6)}`:'ない'}</small>`,'',!o.lo)+btn('hi',`上<small>${o.hi?`当たれば${Math.floor(V.pot*o.hi+1e-6)}`:'ない'}</small>`,'',!o.hi)+btn('cash',`受け取る<small>${pot}</small>`,'pri',!V.win):'',hand:''}},
@@ -82,7 +82,7 @@ UI.highlow={cw:120,draw(V,me,s){const bet=V.phase==='bet';s.u=s.u||auto(V);if(be
 const BN=['プレイヤー','バンカー','引き分け'],BP=['2倍','2倍','9倍'];
 UI.bacc={cw:88,draw(V,me,s){const bet=V.phase==='bet'&&!V.bets[me]&&!V.out[me];s.u=s.u||auto(V);s.b=s.b||[0,0,0];const M=V.bets[me]||s.b,t=sum(s.b),E=V.phase==='end';
   const side=i=>`<div class="bs${E&&V.sum.r===i?' win':''}"><b>${BN[i]}</b><div class="stack h"${i?'':' data-z="deck"'}>${range(Math.max(2,V.side[i].length),k=>V.side[i][k]!=null?card(V.side[i][k],{f:'deck'}):'<span class="c slot"></span>').join('')}</div><span class="pt">${V.side[i].length?FD.bacV(V.side[i]):''}</span></div>`;
-  const col=i=>`<button type="button" class="col bc${M[i]?' bet':''}${E&&V.sum.r===i?' on':''}" ${bet?`data-a="col:${i}"`:'disabled'}><b>${BN[i]}</b><small>${BP[i]}</small><span class="cb">${M[i]?`<u>${M[i]}</u>`:bet?'＋':''}</span>${V.bets.map((b,q)=>q!==me&&b&&b[i]?`<small>${nm(q)} ${b[i]}</small>`:'').join('')}</button>`;
+  const col=i=>`<button type="button" class="col bc${M[i]?' bet':''}${E&&V.sum.r===i?' on':''}" ${bet?`data-a="col:${i}"`:'disabled'}><b>${BN[i]}</b><small>${BP[i]}</small><span class="cb">${M[i]?`${chs(M[i],1)}<u>${M[i]}</u>`:bet?'＋':''}</span>${V.bets.map((b,q)=>q!==me&&b&&b[i]?`<small>${nm(q)} ${b[i]}</small>`:'').join('')}</button>`;
   return{top:`${V.round}回目`,seats:seats(V,q=>({on:V.phase==='bet'&&!V.bets[q]&&!V.out[q],dim:V.out[q],t:num(V.chip[q])})),
     mid:`<div class="bac"><div class="bss">${side(0)}${side(1)}</div>${V.log.length?`<div class="blog" aria-label="これまでの勝ち">${V.log.slice(-14).map(x=>`<i class="l${x}">${'PB引'[x]}</i>`).join('')}</div>`:''}<div class="cols c3">${range(3,col).join('')}</div></div>`,
     low:meRow(me,money(V)+(bet?chipRow(V.chip[me],s.u):'')),msg:bet?t?`合わせて${t}賭ける`:'勝つと思うほうをタップ':V.phase==='bet'?'ほかの人を待っています':'',
