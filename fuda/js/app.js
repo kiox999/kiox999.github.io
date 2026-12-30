@@ -43,7 +43,7 @@ const EVS={deal:'deal',play:'card',put:'card',get:'take',flip:'draw',draw:'draw'
 
 /* ---- BGM ---- 頭（f）から鳴らし、s〜e をくり返す。前奏つきの曲は f:0（_tools/mkloop*.py） */
 const BG={yoru:{u:'bgm-yoru.m4a',f:0,s:18.388,e:51.524},hana:{u:'bgm-hana.m4a?v=2',e:31.8866},trump:{u:'bgm-trump.m4a?v=2',f:0,s:14.488,e:100.566},sol:{u:'bgm-sol.m4a',e:76.7802},yoko:{u:'bgm-yoko.m4a',f:0,s:16.188,e:51.115},bet:{u:'bgm-bet.m4a',f:0,s:5.558,e:53.557},speed:{u:'bgm-speed.m4a',f:0,s:14.438,e:46.492},kekka:{u:'bgm-kekka.m4a',f:0,s:15.766,e:53.681,a:.02}};
-const GB={cricket:'yoru',dobon:'yoru',usu:'yoru',indian:'bet',poker:'bet',blackjack:'bet',highlow:'bet',bacc:'bet',keiba:'bet',ooru:'bet',speed:'speed'},bgOf=g=>GB[g]||(FD.games[g].cat==='hana'?'hana':'trump');
+const GB={cricket:'yoru',dobon:'yoru',usu:'yoru',buta:'yoru',tako:'yoru',doubt:'yoru',baba:'yoru',n99:'yoru',indian:'bet',poker:'bet',blackjack:'bet',highlow:'bet',bacc:'bet',keiba:'bet',ooru:'bet',speed:'speed'},bgOf=g=>GB[g]||(FD.games[g].cat==='hana'?'hana':'trump');
 let bgN=null,bgW='';const bgG=()=>.32*Math.pow(SET.bv/50,1.5);
 /* re：対戦の途中で曲を行き来するとき。前に止めた所から続ける */
 const bgP=n=>{const B=BG[n.k],a=B.s||.5,e=Math.min(B.e,B.b.duration),x=n.o+n.g.context.currentTime-n.t;return x<e?x:a+(x-a)%(e-a)};
