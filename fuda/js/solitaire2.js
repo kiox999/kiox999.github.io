@@ -199,7 +199,7 @@ class SolX extends FD.Sol{
   partySrc(){const D=this.dims(),L=(this.lay||[]).slice().reverse();return L.map(q=>[q.c,q.px!=null?q.px:D.X(q.x),q.py!=null?q.py:D.Y(q.y)])}
   save(){if(this.S.les)return;try{const o=JSON.parse(localStorage.getItem('fuda-sol')||'{}');if(this.won())delete o[this.S.k];else o[this.S.k]=this.S;localStorage.setItem('fuda-sol',JSON.stringify(o))}catch(e){}}
   xbtn(){return this.G.btn?this.G.btn(this.S,this):''}
-  cmd(k){if(this.G.cmd)this.G.cmd(this,k)}
+  cmd(k){if(this.G.cmd)this.G.cmd(this,k);if(FD.lesMark)FD.lesMark()}
   run(m,snd){this.push();this.sel=null;this.pk=[];this.sac=0;m.go(this.S);this.S.mv++;this.cb.snd(snd||'play');this.draw();if(this.won())setTimeout(()=>this.cb.win(this),500)}
   /* 札を動かす（練習では、ここで正しい手かを確かめる） */
   act(m,snd){this.run(m,snd)}
