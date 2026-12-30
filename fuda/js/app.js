@@ -28,10 +28,13 @@ const se=(k,v=.6,t=0,rate=1)=>{const a=ctx();if(!SET.cv||!a||a.state!=='running'
 const pon=(f,d,v)=>{const a=ctx();if(!SET.sv||!a||a.state!=='running')return;const t=a.currentTime,g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*SET.sv/50,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);g.connect(a.destination);[[f,1],[f*2,.18]].forEach(([q,k])=>{const o=a.createOscillator(),h=a.createGain();o.frequency.value=q;h.gain.value=k;o.connect(h).connect(g);o.start(t);o.stop(t+d+.02)})};
 /* 高さが動く短い音 [波形,はじめ,おわり,音量,長さ,遅れ] */
 const tn=(w,a,b,v,d,l)=>{const c=ctx();if(!SET.sv||!c||c.state!=='running')return;const t=c.currentTime+(l||0),o=c.createOscillator(),g=c.createGain();o.type=w;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*SET.sv/50,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)};
-const SND={count:()=>pon(523.3,.26,.13),go:()=>pon(1046.5,.7,.13),card:()=>se('place',.8,0,env.hana?.9:1),draw:()=>se('draw',.8,0,env.hana?.92:1),dart:(k,x={})=>{/* 刺さる音：高いところから一気に落ちる「ぴちゅん」に、ボードの「トン」を重ねる */const T=[['sine',3400,1100,.11,.055,0],['square',1400,300,.035,.03,0],['sine',1500,520,.07,.07,.045],['sine',190,55,.24,.13,.02]],P=(f,t,v=.3,d=.5)=>pluck(f,t,v,d);
+const SND={count:()=>pon(523.3,.26,.13),go:()=>pon(1046.5,.7,.13),card:()=>se('place',.8,0,env.hana?.9:1),draw:()=>se('draw',.8,0,env.hana?.92:1),dart:(k,x={})=>{/* 本物のダーツマシンの録音を測って合わせた音。刺さる「コッ」（低くて短い）のあと、少し間をおいて、
+     2800〜3500Hz を上がる音と下がる音が交差する電子音「ぴゅん」。2マークの札は2回くり返す */
+  const P=(f,t,v=.3,d=.5)=>pluck(f,t,v,d),hit=()=>{tn('sine',330,140,.26,.05,0);tn('triangle',1300,400,.05,.025,0)},pyun=n=>{for(let i=0;i<n;i++){const t=.1+i*.13;tn('sine',2800,3500,.085,.13,t);tn('sine',3500,2850,.055,.13,t);tn('sine',7700,8100,.012,.12,t)}},T=[];
+  if(k!=='dud'){hit();pyun(x.w>1?2:1)}
   if(k==='dud'){tn('sine',120,70,.14,.1,0);return}T.forEach(y=>tn(...y));
   /* マーク：1つめ、2つめ、3つめと音が上がる */
-  if(k==='bull'){tn('sine',1320,1310,.09,.4,.06);tn('sine',1760,1750,.06,.5,.14)}
+  
   /* OPEN：明るく駆け上がる「タララン！」。CUT：上から切り落とす「ズバッ」のあとに、低い「ドン」 */
   if(k==='open'){[523.3,659.3,784].forEach((f,i)=>tn('triangle',f,f,.14,.11,.1+i*.075));tn('triangle',1046.5,1046.5,.16,.42,.33);tn('sine',2093,2093,.05,.42,.33);}
   if(k==='cut'){tn('sawtooth',1800,120,.1,.2,.09);tn('square',900,90,.045,.16,.09);tn('sine',150,48,.3,.3,.24);tn('square',98,62,.07,.2,.25)}
