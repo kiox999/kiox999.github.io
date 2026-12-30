@@ -435,3 +435,5 @@ img[data-i="t53"]{filter:grayscale(1)}.crm .n9 small.b1{background:#12633c;color
 /* 一言の置き場所：札にも得点にも重ねない */
 .bub.stm,.low .bub.stm{box-sizing:border-box;text-align:center;translate:none;bottom:auto;font-size:14px!important;line-height:1.35;padding:2px 11px;border-radius:99px;transform-origin:0 50%}.bub.stm.s-g{font-size:15px!important}.bub.stm.s-r{font-size:16px!important;padding:2px 13px}
 body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-width:calc(100vw - 54px)}body[data-v=play] #stf p{font-size:15px;padding:5px 14px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}body[data-v=play] #stf p:not(:last-child){display:none}
+#dlg .df b{min-width:6.4em}#dlg .df+.df{margin-top:-8px}
+#dlg .df em{white-space:nowrap}@media(max-width:380px){#dlg .df b{min-width:0;margin-right:8px;font-size:14px}#dlg .df em{font-size:14px}}

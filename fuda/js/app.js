@@ -88,7 +88,10 @@ const inPlay=(V,q)=>V.phase==='end'?0:V.g==='poker'?V.in[q]:V.g==='keiba'?V.bets
 
 /* 難易度：ルールを覚えて、遊べるようになるまでの大変さ（1〜5） */
 const DF={dou:3,cribbage:4,durak:3,hachi:5,cricket:3,dobon:2,indian:2,usu:1,gwhist:3,koikoi:3,hanaawase:2,mushi:2,oicho:2,daifugo:2,shichi:1,baba:1,doubt:1,shinkei:1,speed:1,seven:3,napoleon:4,hearts:3,page:2,fifty:2,gin:3,ofc:4,canasta:4,barbu:4,bridge:5,tako:1,n99:2,golf:2,whist:2,ohhell:3,buta:1,poker:3,blackjack:2,highlow:1,bacc:1,keiba:1,ooru:2,klondike:2,freecell:3,spider:3,pyramid:1,tripeaks:1,golfs:1},DW=['','すぐ遊べる','かんたん','ふつう','やや難しい','難しい'];
-const star=(id,w)=>`<span class="df"${w?'':` role="img"`} aria-label="難易度 5段階の${DF[id]}">${w?'<b>難易度</b>':''}<i>${'★'.repeat(DF[id])}</i><i class="o">${'★'.repeat(5-DF[id])}</i>${w?`<em>${DW[DF[id]]}</em>`:''}</span>`;
+/* 星は2種類。プレイ難易度＝ルールを覚える手間。クリア難易度＝1人遊びの、完成のしにくさ */
+const CF={klondike:3,freecell:2,spider:4,pyramid:4,tripeaks:2,golfs:4},CW=['','ほぼ解ける','解きやすい','ふつう','解きにくい','なかなか解けない'];
+const st5=(t,n,w)=>`<span class="df"${t?'':` role="img"`} aria-label="${t||'プレイ難易度'} 5段階の${n}">${t?`<b>${t}</b>`:''}<i>${'★'.repeat(n)}</i><i class="o">${'★'.repeat(5-n)}</i>${t?`<em>${w}</em>`:''}</span>`;
+const star=(id,w)=>w?st5('プレイ難易度',DF[id],DW[DF[id]])+(CF[id]?st5('クリア難易度',CF[id],CW[CF[id]]):''):st5('',DF[id]);
 /* ================= ホーム ================= */
 const CH={dou:'闘',cribbage:'釘',durak:'露',hachi:'八',cricket:'矢',dobon:'丼',indian:'額',usu:'鈍',gwhist:'独',ofc:'段',canasta:'籠',barbu:'髭',bridge:'約',koikoi:'来',mushi:'虫',hearts:'心',page:'重',fifty:'止',gin:'組',highlow:'上',bacc:'庄',pyramid:'塔',tripeaks:'峰',golfs:'芝',tako:'蛸',n99:'九',keiba:'馬',ooru:'間',golf:'球',whist:'静',ohhell:'獄',buta:'豚',hanaawase:'花',oicho:'株',daifugo:'富',shichi:'七',baba:'婆',doubt:'嘘',shinkei:'忘',speed:'速',seven:'橋',napoleon:'皇',poker:'賭',blackjack:'廿一',klondike:'積',freecell:'空',spider:'蜘'};
 const NM=id=>(FD.games[id]||FD.sols[id]).name,SNM=id=>(FD.games[id]||{}).sn||NM(id),NS=G=>G.ns||range(G.max-G.min+1,i=>G.min+i);
