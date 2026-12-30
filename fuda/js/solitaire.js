@@ -90,18 +90,21 @@ class Sol{
     if(f&&this.st==='win'&&this.plan){if(f===1)this.plan.shift();if(this.plan.length){this.next=this.plan[0];this.vis.add(this.sig(S));return}}
     this.st='';this.next=null;this.plan=null;this.back=-1;clearTimeout(this.ct);wid++;this.vis.add(this.sig(S));if(won(S))return;
     this.ct=setTimeout(()=>ask({t:'check',S:slim(S),cap:CAP[S.k]},r=>{if(!r)return;this.st=r.r;this.plan=r.path;this.next=r.path&&r.path[0]||null;if(this.wantHint){this.wantHint=0;this.hint()}
-      if(r.r==='dead'){this.cb.dead(this);if(this.h.length)ask({t:'back',H:this.h.slice().reverse(),cap:CAP[S.k]},q=>{if(q){this.back=q.k;this.cb.dead(this)}})}}),300)}
+      if(r.r==='dead'&&this.told()){this.cb.dead(this);if(this.h.length)ask({t:'back',H:this.h.slice().reverse(),cap:CAP[S.k]},q=>{if(q){this.back=q.k;this.cb.dead(this)}})}}),300)}
+  /* 詰みを言うのは、山札をめくり終わってから。それまでは黙っておく */
+  told(){const S=this.S;return S.k==='freecell'||!S.st.length||!!S.seen}
   sig(S){return JSON.stringify([S.t.map(a=>a.map(x=>x.c)),S.cell,S.f.map(x=>x.length),S.w.length,S.st.length])}
   /* n手前まで戻す */
-  undoTo(n){let s;for(let i=0;i<=n;i++)s=this.h.pop();if(!s)return;const t=this.S.t0,m=this.S.mv;this.S=JSON.parse(s);this.S.t0=t;this.S.mv=m+1;this.draw()}
+  undoTo(n){let s;for(let i=0;i<=n;i++)s=this.h.pop();if(!s)return;const t=this.S.t0,m=this.S.mv,sn=this.S.seen;this.S=JSON.parse(s);this.S.t0=t;this.S.mv=m+1;if(sn)this.S.seen=sn;this.draw()}
   push(){this.hm=null;this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));this.h.push(JSON.stringify(this.S));if(this.h.length>300)this.h.shift()}
-  undo(){if(!this.h.length)return;this.fol=0;const t=this.S.t0,m=this.S.mv;this.S=JSON.parse(this.h.pop());this.S.t0=t;this.S.mv=m+1;this.draw()}
+  undo(){if(!this.h.length)return;this.fol=0;const t=this.S.t0,m=this.S.mv,sn=this.S.seen;this.S=JSON.parse(this.h.pop());this.S.t0=t;this.S.mv=m+1;if(sn)this.S.seen=sn;this.draw()}
   flip(){const S=this.S;if(this.st==='win'&&this.next&&(S.k==='klondike'||this.next.to==='d'))this.fol=S.k==='klondike'?2:1;if(S.k==='spider'){if(!S.st.length)return;if(S.t.some(a=>!a.length)){this.cb.say('空いた列をうめてからめくれます');return}this.push();S.t.forEach(a=>a.push({c:S.st.pop(),u:true}));S.mv++;move(S,['t',0,S.t[0].length],['t',0]);S.mv--}
-    else{if(!S.st.length&&!S.w.length)return;this.push();if(!S.st.length){S.st=S.w.reverse();S.w=[]}else for(let i=0;i<S.o.dr&&S.st.length;i++)S.w.push(S.st.pop());S.mv++}
+    else{if(!S.st.length&&!S.w.length)return;this.push();if(!S.st.length){S.st=S.w.reverse();S.w=[]}else{for(let i=0;i<S.o.dr&&S.st.length;i++)S.w.push(S.st.pop());if(!S.st.length)S.seen=1}S.mv++}
     this.cb.snd('flip');this.draw()}
   go(src,to){const h=this.hm;if(h&&h.p&&h.s.join()===src.join()&&h.to.join()===to.join())this.fol=1;this.push();move(this.S,src,to);this.cb.snd('play');this.draw();if(won(this.S))setTimeout(()=>this.cb.win(this),500)}
   hint(){const S=this.S,L=[];
     if(!this.st){this.wantHint=1;this.cb.say('考えています…');return}
+    if(this.st==='dead'&&!this.told()){this.cb.say('おすすめ：山札をめくる');return}
     if(this.st==='dead'){this.cb.dead(this);this.cb.say('ここからは完成できません');return}
     if(this.next){this.lead(this.next);return}
 if(S.w.length)L.push(['w']);S.cell.forEach((c,i)=>c!=null&&L.push(['c',i]));S.t.forEach((a,i)=>{for(let j=0;j<a.length;j++)if(okSrc(S,['t',i,j])){L.push(['t',i,j]);if(j<a.length-1)L.push(['t',i,a.length-1]);break}});
