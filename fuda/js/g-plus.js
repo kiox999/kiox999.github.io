@@ -30,8 +30,8 @@ FD.reg({
   /* 先手決め：5枚から1枚ずつ引いて、大きいほうが先手 */
   cork(S){S.ck=shuffle(S,C26.slice()).slice(0,5);S.got=[-1,-1];S.turn=0;S.phase='cork';ev(S,'deal')},
   actors(S){return S.phase==='cork'||S.phase==='play'?[S.turn]:[]},
-  auto(S){return S.phase==='corked'?1500:S.phase==='throw'?S.slow?760:470:S.phase==='fx'?2100:0},
-  begin(S){const d=shuffle(S,C26.slice()),n=S.k?3:2,p=S.turn;S.hand[p]=d.splice(0,n);S.hand[1-p]=[];S.rest=d;S.sw=S.k?2+S.bank[p]:0;S.bank[p]=0;S.used=false;S.stuck=0;S.gain=0;S.last=null;S.slow=false;S.phase='play';ev(S,'draw',p)},
+  auto(S){return S.phase==='corked'?1500:S.phase==='throw'?S.slow||560:S.phase==='tally'?S.gain?1300:60:S.phase==='fx'?2100:0},
+  begin(S){const d=shuffle(S,C26.slice()),n=S.k?3:2,p=S.turn;S.hand[p]=d.splice(0,n);S.hand[1-p]=[];S.rest=d;S.sw=S.k?2+S.bank[p]:0;S.bank[p]=0;S.used=false;S.stuck=0;S.gain=0;S.last=null;S.slow=0;S.phase='play';ev(S,'draw',p)},
   act(S,p,a){if(p!==S.turn)bad();
     if(S.phase==='cork'&&a.t==='cork'){if(!(a.i>=0&&a.i<5)||S.got.includes(a.i))bad();S.got[p]=a.i;ev(S,'flip',p);if(S.got.every(x=>x>=0))S.phase='corked';else S.turn=1;return}
     if(S.phase!=='play')bad();
@@ -40,10 +40,12 @@ FD.reg({
   step(S){
     if(S.phase==='corked'){const[a,b]=S.got.map(i=>crank(S.ck[i]));if(a===b){this.cork(S);return}S.turn=a>b?0:1;ev(S,'rev',S.turn,'GAME ON');this.begin(S);return}
     const p=S.turn,h=S.hand[p],op=S.m[1-p];
-    if(S.phase==='throw'){const c=h[S.stuck],t=ct(c),b=S.m[p][t],g=chit(S.m[p],op,c),live=g>0||S.m[p][t]>b;S.sc[p]+=g;S.gain+=g;if(live)S.mk[p]+=ck(c);S.stuck++;const call=b<3&&S.m[p][t]>2?(op[t]>2?'cut':'open'):'';S.slow=!!call;S.last={t,p,g,live,call};ev(S,'dart',p,'',{k:!live?'dud':call||(t===6?'bull':g?'pt':'dart')});
-      if(cwon(S.m,S.sc,p)){S.fx={k:'shot',ts:[t]};S.phase='fx';ev(S,'cfx',p,'GAME SHOT!',{f:S.fx,sub:'勝ち'});return}
-      if(S.stuck<h.length)return;const again=bed(h),ts=[...new Set(h.map(ct))].filter(t=>S.was[t]<3&&S.m[p][t]>2);S.again=again;
-      S.fx=again?{k:'bed',ts:[ct(h[0])]}:ts.length===3?{k:'horse',ts}:h.includes(52)&&h.includes(53)?{k:'hat',ts:[6]}:null;S.phase='fx';if(S.fx)ev(S,'cfx',p,{bed:'THREE IN A BED',horse:'WHITE HORSE',hat:'HAT TRICK'}[S.fx.k],{f:S.fx,sub:{bed:'もう1ターン',horse:'3つ同時',hat:'ブル制覇'}[S.fx.k]});else{S.phase='throwend';this.nx(S)}return}
+    if(S.phase==='throw'&&S.stuck<h.length&&!S.fx){const c=h[S.stuck],t=ct(c),b=S.m[p][t],g=chit(S.m[p],op,c),live=g>0||S.m[p][t]>b;S.sc[p]+=g;S.gain+=g;if(live)S.mk[p]+=ck(c);S.stuck++;const call=b<3&&S.m[p][t]>2?(op[t]>2?'cut':'open'):'';S.slow=g?950:call?1000:live?620:560;S.last={t,p,g,live,call};ev(S,'dart',p,'',{k:!live?'dud':call||(g?'pt':t===6?'bull':'dart'),g,m:S.m[p][t],i:S.stuck});
+      if(cwon(S.m,S.sc,p))S.fx={k:'shot',ts:[t]};return}
+    /* 最後の1投が見えてから、合計と演出に進む */
+    if(S.phase==='throw'){if(S.fx){S.phase='fx';ev(S,'cfx',p,'GAME SHOT!',{f:S.fx,sub:'勝ち'});return}
+      const again=bed(h),ts=[...new Set(h.map(ct))].filter(t=>S.was[t]<3&&S.m[p][t]>2);S.again=again;S.fx=again?{k:'bed',ts:[ct(h[0])]}:ts.length===3?{k:'horse',ts}:h.includes(52)&&h.includes(53)?{k:'hat',ts:[6]}:null;S.phase='tally';return}
+    if(S.phase==='tally'){if(S.fx){S.phase='fx';ev(S,'cfx',p,{bed:'THREE IN A BED',horse:'WHITE HORSE',hat:'HAT TRICK'}[S.fx.k],{f:S.fx,sub:{bed:'もう1ターン',horse:'3つ同時',hat:'ブル制覇'}[S.fx.k]})}else this.nx(S);return}
     if(S.phase==='fx'){if(S.fx.k==='shot'){S.phase='end';const f=q=>(S.mk[q]/Math.max(1,S.tk[q])).toFixed(2);FD.finish(S,[p===0?1:0,p===1?1:0],false,q=>`${S.sc[q]}点（MPR ${f(q)}）`);return}this.nx(S)}},
   nx(S){S.fx=null;if(!S.again)S.turn=1-S.turn;S.k+=S.again?2:1;S.again=false;S.round=(S.k>>1)+1;this.begin(S)},
   next(){},
@@ -131,8 +133,8 @@ FD.reg({
   deal(S){S.round++;const K=shuffle(S,range(13)).slice(0,S.n);let d;do{d=shuffle(S,K.flatMap(k=>range(4,s=>s*13+k)));S.hand=range(S.n,q=>d.slice(q*4,q*4+4).sort((a,b)=>rank(a)-rank(b)||a-b))}while(S.hand.some(four));S.sel=Array(S.n).fill(null);S.coin=S.n-1;S.tk=[];S.lose=-1;S.got=range(S.n,()=>-1);S.t0=0;S.phase='swap';ev(S,'deal')},
   actors(S){return S.phase==='swap'?range(S.n).filter(q=>S.sel[q]===null):S.phase==='race'?(S.tk.length?range(S.n).filter(q=>!S.tk.includes(q)):range(S.n).filter(q=>four(S.hand[q]))):[]},
   any:(S,q,a)=>a.t==='coin'&&!S.tk.includes(q)&&['swap','move','race'].includes(S.phase),
-  auto(S){return S.phase==='move'?650:S.phase==='lost'?2600:0},
-  delay(S,q,r,lv){if(S.phase==='swap')return 500+r()*900;if(!S.tk.length)return 600+r()*[2600,2000,1500][lv];return([1500,950,620][lv])*(.55+r()*.9)+S.tk.length*60},
+  auto(S){return S.phase==='move'?300:S.phase==='lost'?1900:0},
+  delay(S,q,r,lv){if(S.phase==='swap')return 120+r()*420;if(!S.tk.length)return 600+r()*[2600,2000,1500][lv];return([1500,950,620][lv])*(.55+r()*.9)+S.tk.length*60},
   act(S,p,a){
     if(S.phase==='swap'&&S.sel[p]===null&&a.t==='pass'){if(!S.hand[p].includes(a.c))bad();S.sel[p]=a.c;ev(S,'put',p);if(S.sel.every(x=>x!==null))S.phase='move';return}
     if(a.t==='coin'){if(S.tk.includes(p))bad();if(S.phase==='race'&&(S.tk.length||four(S.hand[p]))){S.tk.push(p);S.coin--;ev(S,'coin',p,S.tk.length===1?'コイン！':'');if(S.tk.length===S.n-1){S.lose=range(S.n).find(q=>!S.tk.includes(q));this.mark(S,S.lose)}return}
