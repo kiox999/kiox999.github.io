@@ -39,6 +39,9 @@ const SND={count:()=>pon(523.3,.26,.13),go:()=>pon(1046.5,.7,.13),card:()=>se('p
 /* ぶたの鳴き声（録音）。3通りから選ぶ */
 let puB=[];const puLoad=()=>{const a=ctx();if(!a||puB.length)return;puB=[0,0,0];puB.forEach((_,i)=>fetch(`se/buta${i+1}.m4a`).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(b=>puB[i]=b).catch(()=>{}))};
 SND.buta=()=>{const a=ctx(),L=puB.filter(Boolean);if(!SET.sv||!a||a.state!=='running')return;if(!L.length){SND.acc();return}const s=a.createBufferSource(),g=a.createGain();s.buffer=L[Math.random()*L.length|0];s.playbackRate.value=.95+Math.random()*.12;g.gain.value=.73*SET.sv/50;s.connect(g).connect(a.destination);s.start(a.currentTime+.18)};
+/* クリケットの拍手。名前が出そろうところで入って、2秒半で消える */
+let clB=[];const clLoad=()=>{const a=ctx();if(!a||clB.length)return;clB=[0,0];clB.forEach((_,i)=>fetch(`se/clap${i+1}.m4a`).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(b=>clB[i]=b).catch(()=>{}))};
+SND.clap=()=>{const a=ctx(),L=clB.filter(Boolean);if(!SET.sv||!a||a.state!=='running'||!L.length)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=L[Math.random()*L.length|0];g.gain.value=.8*SET.sv/50;s.connect(g).connect(a.destination);s.start(a.currentTime+.7)};
 const EVS={deal:'deal',play:'card',put:'card',get:'take',flip:'draw',draw:'draw',meld:'fan',pair:'take',take:'take',chip:'chip',settle:'pot',rev:'acc',koi:'acc',doubt:'acc',cut:'acc',yaku:'acc',coin:'chip'};
 
 /* ---- BGM ---- 頭（f）から鳴らし、s〜e をくり返す。前奏つきの曲は f:0（_tools/mkloop*.py） */
@@ -161,10 +164,10 @@ function onPack(p){
   let wt=350;ne.filter(x=>x.t==='adj'||x.t==='waza').forEach(x=>{const c=cur,a=x.t==='adj';setTimeout(()=>{if(cur!==c)return;splash(x.x,a,x.s===env.me?'あなた':env.names[x.s]||'');SND[a?'hakkaku':'waza']()},wt*Math.max(.75,SPD()));wt+=1500});
   ne.forEach(x=>{if(x.t==='adj'||x.t==='waza')return;
     if(x.t==='dart'){SND.dart(x.k,x);return}if(x.t==='boom'){splash(x.x,1);SND.boom();return}
-    if(x.t==='cfx'){const e=document.createElement('div'),c=cur;e.className='cfx';e.setAttribute('role','status');e.innerHTML=FD.cricketFx(x.f,x.x,x.f.k==='shot'?(x.s===me?'あなた':esc(env.names[x.s]||''))+'の勝ち':x.sub,x.s===me);setTimeout(()=>{if(cur!==c)return;$('#play').appendChild(e);if(x.f.k!=='shot')SND.cfx();else SND.dart();setTimeout(()=>e.remove(),1750)},60);return}
+    if(x.t==='cfx'){const e=document.createElement('div'),c=cur;e.className='cfx';e.setAttribute('role','status');e.innerHTML=FD.cricketFx(x.f,x.x,x.f.k==='shot'?(x.s===me?'あなた':esc(env.names[x.s]||''))+'の勝ち':x.sub,x.s===me);setTimeout(()=>{if(cur!==c)return;$('#play').appendChild(e);if(x.f.k!=='shot'){SND.cfx();SND.clap()}else SND.dart();setTimeout(()=>e.remove(),1750)},60);return}
     if(x.s>=0&&x.x)cur.bub[x.s]={x:x.x,t:Date.now()+1700};else if(x.x&&x.s<0)toast(x.x)});
   if(V.g==='cricket'&&V.phase==='tally'&&V.gain&&cur.ty!==V.k){cur.ty=V.k;SND.tally(V.gain)}else if(V.g==='cricket'&&V.phase==='play')cur.ty=-1;
-  const sd=[...new Set(ne.map(x=>EVS[x.t]).filter(Boolean))];const pig=V.g==='buta'&&ne.some(x=>x.t==='doubt');if(V.g==='buta')puLoad();(sd.includes('acc')?[pig?'buta':'acc']:sd.slice(0,2)).forEach(x=>SND[x==='deal'&&V.round<=1&&!env.hana?'shuf':x]());
+  const sd=[...new Set(ne.map(x=>EVS[x.t]).filter(Boolean))];const pig=V.g==='buta'&&ne.some(x=>x.t==='doubt');if(V.g==='buta')puLoad();if(V.g==='cricket')clLoad();(sd.includes('acc')?[pig?'buta':'acc']:sd.slice(0,2)).forEach(x=>SND[x==='deal'&&V.round<=1&&!env.hana?'shuf':x]());
   const sp=ne.filter(x=>['koi','rev','cut','doubt','win'].includes(x.t)&&x.x).pop();
   /* スピードの開始：3・2・1・スタート！ を画面のまん中に大きく出す */
   if(V.g==='speed'&&V.wait&&V.phase==='flip'&&!cur.cd){const c=cur;c.cd=1;['3','2','1'].forEach((t,i)=>setTimeout(()=>{if(cur===c&&c.cd===1){count(t);SND.count()}},300+i*900))}
