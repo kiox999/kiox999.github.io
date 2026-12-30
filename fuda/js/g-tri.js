@@ -4,7 +4,7 @@
 const FD=globalThis.FD,{ev,bad,take,rnd,shuffle,range,suit,rank,clone,sum}=FD,TR=FD.trk,hi=TR.hi;
 const next=function(S){if(S.phase==='end'&&!S.over)this.deal(S)};
 
-/* ================= スリートリックス ================= 草場純さんの創作ゲーム（1991年）。3組取るのがいちばんいい */
+/* ================= スリートリックス ================= 3組取るのがいちばんいい */
 const t3=(k,z)=>k===0?z:k<=3?k*k:-k;
 /* 取りにいくか、逃げるか。もう3組取ったか、強い札が多すぎるなら逃げる */
 const t3Want=(S,q)=>{const g=S.got[q];if(g>=3)return-1;const h=S.hand[q];return Array.isArray(h)&&g+h.filter(c=>hi(c)>=13).length>3+(h.length>8?1:0)?-1:1};
