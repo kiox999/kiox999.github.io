@@ -27,7 +27,7 @@ class Coach{
 function solo(S){const old=A.sol;if(old)old.stop();S.les=1;S.mv=S.mv||0;S.t0=0;$('#sdead').hidden=true;$('#sbt').innerHTML='';$('#pr').textContent='';
   const s=new((FD.solClass||{})[L.id]||FD.Sol)($('#sb'),L.id,S.o,S,{snd(){SND.card()},say:toast,dead(){},info(){},win(){}});A.ui.setSol(s);s.rs();
   const wrap=(k,f)=>{const g=s[k].bind(s);s[k]=(...x)=>{if(L.ok)return;const a=f(...x),m=judge(a);if(m){miss(m);s.sel=null;s.draw();return}g(...x);L.S=s.S;clear()}};
-  const id=c=>c%100;if(FD.solClass[L.id])wrap('rm',r=>({t:'rm',c:r.map(x=>id(x==='w'?s.S.w[s.S.w.length-1]:s.S.pyr[x]))}));else wrap('go',(src,to)=>({t:'go',c:id(FD.solLogic.getC(s.S,src)[0]),to:to[0],i:to[1]}));wrap('flip',()=>({t:'flip'}));
+  const id=c=>c%100;if(s.G)wrap('act',m=>({t:'mv',c:m.c.map(id)}));else if(FD.solClass[L.id])wrap('rm',r=>({t:'rm',c:r.map(x=>id(x==='w'?s.S.w[s.S.w.length-1]:s.S.pyr[x]))}));else wrap('go',(src,to)=>({t:'go',c:id(FD.solLogic.getC(s.S,src)[0]),to:to[0],i:to[1]}));wrap('flip',()=>({t:'flip'}));
   const dn=s.down.bind(s);s.down=e=>{dn(e);setTimeout(mark,0)};s.box.removeEventListener('pointerdown',s.dn);s.dn=e=>s.down(e);s.box.addEventListener('pointerdown',s.dn);L.sol=s;L.S=S}
 
 function open(id){if(!FD.LES[id])return;A.ui.exitQuiet();const so=!!FD.sols[id];L={id,i:-1,so,miss:0,ok:false,H:null};A.ui.shut();document.body.classList.add('inles');document.body.classList.toggle('lesbig',['ofc','canasta','barbu','bridge','skat'].includes(id)||innerHeight<700&&['cricket','gwhist','indian','dou','cribbage','durak','hachi'].includes(id));
