@@ -9,7 +9,6 @@ if(SET.bgm===false)SET.bv=0;if(SET.snd===false)SET.sv=0;delete SET.bgm;delete SE
 const REC=ls('fuda-v1')||{};if(!REC.g)REC.g={};if(REC.w)for(const k in FD.wear)if(REC.w[k])FD.wear[k]=REC.w[k];
 if(SET.fast)SET.sp=2;delete SET.fast;env.month=SET.month;env.quick=SET.quick;const SPD=()=>[1.6,1.05,.5][SET.sp];
 const CPU=['まつ','うめ','さくら','ふじ','きく','もみじ'];
-const ART={dou:[52,14,53],cribbage:[4,17,23],durak:[39,31,5],hachi:[44,8,28],cricket:[0,53,12],dobon:[7,20,46],indian:['b',38,26],usu:[4,17,30],gwhist:[13,'b',12],ofc:[0,38,24],canasta:[12,25,52],barbu:[25,24,37],bridge:[0,12,13],koikoi:[0,28,8],hanaawase:[24,20,36],oicho:[41,32,12],daifugo:[2,52,14],shichi:[5,19,33],baba:[24,52,37],doubt:['b','b',0],shinkei:[36,'b',23],speed:[4,18,45],seven:[31,32,33],napoleon:[10,0,24],poker:[13,0,39],blackjack:[13,10],klondike:[25,11,23],freecell:[38,12],spider:[12,11,10],mushi:[43,12,4],hearts:[24,11,13],page:[33,7,20],fifty:[13,25,22],gin:[4,5,6],highlow:[5,'b',12],bacc:[13,'b',34],pyramid:[4,12,20],tripeaks:[18,32,7],golfs:[4,18,32],tako:['b',3,'b'],n99:[8,22,36],keiba:[0,13,26],ooru:[14,'b',36],golf:[12,25,1],whist:[13,12,24],ohhell:[0,13,39],buta:['b',18,'b']};
 let cur=null,room=null,sol=null,pick=null;
 
 /* ---- 音 ---- */
@@ -82,12 +81,21 @@ const DF={dou:4,cribbage:4,durak:2,hachi:5,cricket:2,dobon:2,indian:1,usu:1,gwhi
 const star=(id,w)=>`<span class="df"${w?'':` role="img"`} aria-label="難易度 5段階の${DF[id]}">${w?'<b>難易度</b>':''}<i>${'★'.repeat(DF[id])}</i><i class="o">${'★'.repeat(5-DF[id])}</i>${w?`<em>${DW[DF[id]]}</em>`:''}</span>`;
 /* ================= ホーム ================= */
 const NM=id=>(FD.games[id]||FD.sols[id]).name,SNM=id=>(FD.games[id]||{}).sn||NM(id),NS=G=>G.ns||range(G.max-G.min+1,i=>G.min+i);
-const CH={dou:'闘',cribbage:'釘',durak:'露',hachi:'八',cricket:'矢',dobon:'丼',indian:'額',usu:'鈍',gwhist:'独',ofc:'段',canasta:'籠',barbu:'髭',bridge:'約',koikoi:'来',mushi:'虫',hearts:'心',page:'重',fifty:'止',gin:'組',highlow:'上',bacc:'庄',pyramid:'塔',tripeaks:'峰',golfs:'芝',tako:'蛸',n99:'九',keiba:'馬',ooru:'間',golf:'球',whist:'静',ohhell:'獄',buta:'豚',hanaawase:'花',oicho:'株',daifugo:'富',shichi:'七',baba:'婆',doubt:'嘘',shinkei:'忘',speed:'速',seven:'橋',napoleon:'皇',poker:'賭',blackjack:'廿一',klondike:'積',freecell:'空',spider:'蜘'};
-const tile=(id,cat,n)=>{const a=ART[id],h=cat==='hana';return`<button type="button" class="tile y${n%5}" data-g="${id}"><span class="aw"></span><span class="lt" aria-hidden="true">${CH[id]}</span><span class="nr"><b${(FD.games[id]||{}).tn?' class="two"':''}>${(FD.games[id]||{}).tn||NM(id)}</b></span><span class="art n${a.length}">${a.map(c=>(h?'h':'t')+c).map(k=>`<img data-i="${k}" src="${FD.img(k)}" alt="" draggable="false">`).join('')}</span><span class="dai"><small>${FD.games[id]?FD.games[id].sub:'1人'}</small></span><span class="cp">${star(id)}${LEAD[id]}</span></button>`};
+/* 並べかえと絞りこみ。並びだけ覚えておき、絞りこみは開くたびに戻す */
+const CT=[['hana','花札'],['trump','トランプ'],['cash','カジノゲーム'],['sol','ソリティア']],ctOf=id=>FD.sols[id]?'sol':FD.games[id].cat==='hana'?'hana':FD.games[id].cash?'cash':'trump',FL={c:'',n:'',d:''};
+const ALL=()=>FD.order.concat(Object.keys(FD.sols)),plays=id=>(REC.g[id]||{}).n||0;
+const tile=(id,n)=>{const G=FD.games[id]||{};return`<button type="button" class="tile y${n%5}" data-g="${id}" title="${LEAD[id]}"><span class="aw"></span><span class="win">${FD.ico(id)}</span><span class="nr"><b class="${id==='ofc'?'six':G.tn?'two':[...NM(id)].length>6?'two nw':[...NM(id)].length>5?'six nw':'nw'}">${id==='ofc'?'OFC<br>ターボ':G.tn||NM(id)}</b></span><span class="dai"><small>${G.sub||'1人'}</small></span>${star(id)}</button>`};
+const SO=[['cat','種類ごと'],['easy','かんたんな順'],['hard','難しい順'],['rec','よく遊ぶ順']];
+function shelf(){const A=ALL(),so=SO.some(x=>x[0]===SET.so)?SET.so:'cat',L=A.filter(id=>{const G=FD.games[id];return(!FL.c||ctOf(id)===FL.c)&&(!FL.n||(G?NS(G).includes(+FL.n):FL.n==='1'))&&(!FL.d||DF[id]===+FL.d)});
+  const put=a=>`<div class="tiles">${a.map(id=>tile(id,A.indexOf(id))).join('')}</div>`,by=f=>L.slice().sort((a,b)=>f(a)-f(b)||A.indexOf(a)-A.indexOf(b));
+  $('#shelf').innerHTML=!L.length?'<p class="nog">この条件で遊べるゲームはありません</p>':so==='cat'?CT.map(([k,t])=>{const a=L.filter(id=>ctOf(id)===k);return a.length?`<h2>${t}</h2>${put(a)}`:''}).join(''):put(by(so==='easy'?id=>DF[id]:so==='hard'?id=>-DF[id]:id=>-plays(id)));
+  const on=FL.c||FL.n||FL.d;$('#cnt').textContent=`${L.length}種`;$('#frs').hidden=!on}
+function filters(){const sel=(k,l,o,v)=>`<label><span>${l}</span><select data-f0="${k}">${o.map(([x,t])=>`<option value="${x}"${String(v)===String(x)?' selected':''}>${t}</option>`).join('')}</select></label>`;
+  $('#flt').innerHTML=sel('c','種類',[['','すべて']].concat(CT),FL.c)+sel('n','人数',[['','すべて'],[1,'1人で'],[2,'2人で'],[3,'3人で'],[4,'4人で'],[5,'5人で'],[6,'6人で']],FL.n)+sel('d','難しさ',[['','すべて']].concat([1,2,3,4,5].map(i=>[i,'★'.repeat(i)+' '+DW[i]])),FL.d)+sel('so','並び',SO,SET.so||'cat')+`<p><b id="cnt"></b><button type="button" id="frs" hidden>絞りこみをやめる</button></p>`}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.f0;if(!k)return;if(k==='so'){SET.so=e.target.value;saveSet()}else FL[k]=e.target.value;shelf()});
+document.addEventListener('click',e=>{if(e.target.id==='frs'){FL.c=FL.n=FL.d='';filters();shelf()}});
 function home(){
-  show('home');purse();env.hana=false;
-  const L=FD.order.filter(i=>FD.games[i].cat==='hana'),T=FD.order.filter(i=>FD.games[i].cat==='trump');
-  const put=(q,a,h,k)=>$(q).innerHTML=a.map((i,n)=>tile(i,h,n+k)).join('');put('#gh',L,'hana',0);put('#gt',T.filter(i=>!FD.games[i].cash),'trump',3);put('#gc',T.filter(i=>FD.games[i].cash),'trump',0);put('#gs',Object.keys(FD.sols),'trump',2);
+  show('home');purse();env.hana=false;filters();shelf();
   const lv=ls('fuda-live');$('#cont').innerHTML=lv&&lv.g?`<button type="button" class="btn pri" data-h="cont">${NM(lv.g)}の続き${lv.mode==='cpu'?'':'（部屋 '+esc(lv.room.code)+'）'}</button>`:''}
 const seg=(k,c,v,l)=>`<div class="seg${/tl$/.test(k)?' five':''}" role="group" aria-label="${l}">${c.map(([x,t,off])=>`<button type="button" data-o="${k}:${x}" class="${String(v)===String(x)?'on':''}" aria-pressed="${String(v)===String(x)}"${off?' disabled':''}>${t}</button>`).join('')}</div>`;
 const getO=id=>{const G=FD.games[id]||{},s=SET.o[id]||{},o={};((FD.games[id]||FD.sols[id]).opts||[]).forEach(q=>o[q.k]=s[q.k]!==undefined&&(q.b||q.c.some(c=>c[0]===s[q.k]))?s[q.k]:q.d);return{o,n:G.id&&NS(G).includes(s.n)?s.n:G.n,lv:s.lv==null?1:s.lv,tl:s.tl==null?30:s.tl}};
