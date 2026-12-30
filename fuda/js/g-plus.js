@@ -40,7 +40,7 @@ FD.reg({
   step(S){
     if(S.phase==='corked'){const[a,b]=S.got.map(i=>crank(S.ck[i]));if(a===b){this.cork(S);return}S.turn=a>b?0:1;ev(S,'rev',S.turn,'GAME ON');this.begin(S);return}
     const p=S.turn,h=S.hand[p],op=S.m[1-p];
-    if(S.phase==='throw'&&S.stuck<h.length&&!S.fx){const c=h[S.stuck],t=ct(c),b=S.m[p][t],g=chit(S.m[p],op,c),live=g>0||S.m[p][t]>b;S.sc[p]+=g;S.gain+=g;if(live)S.mk[p]+=ck(c);S.stuck++;const call=b<3&&S.m[p][t]>2?(op[t]>2?'cut':'open'):'';S.slow=g?950:call?1000:live?620:560;S.last={t,p,g,live,call};ev(S,'dart',p,'',{k:!live?'dud':call||(g?'pt':t===6?'bull':'dart'),g,m:S.m[p][t],i:S.stuck});
+    if(S.phase==='throw'&&S.stuck<h.length&&!S.fx){const c=h[S.stuck],t=ct(c),b=S.m[p][t],g=chit(S.m[p],op,c),live=g>0||S.m[p][t]>b;S.sc[p]+=g;S.gain+=g;if(live)S.mk[p]+=ck(c);S.stuck++;const call=b<3&&S.m[p][t]>2?(op[t]>2?'cut':'open'):'';S.slow=g?950:call?1000:live?620:560;S.last={t,p,g,live,call};ev(S,'dart',p,'',{k:!live?'dud':call||(g?'pt':t===6?'bull':'dart'),g,m:S.m[p][t],n:S.stuck});
       if(cwon(S.m,S.sc,p))S.fx={k:'shot',ts:[t]};return}
     /* 最後の1投が見えてから、合計と演出に進む */
     if(S.phase==='throw'){if(S.fx){S.phase='fx';ev(S,'cfx',p,'GAME SHOT!',{f:S.fx,sub:'勝ち'});return}

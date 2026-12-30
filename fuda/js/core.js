@@ -17,7 +17,7 @@ FD.rnd=S=>{let t=S.rs=(S.rs+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,1|t);t=t+Math.imu
 FD.shuffle=(S,a)=>{for(let i=a.length-1;i>0;i--){const j=FD.rnd(S)*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 FD.range=(n,f)=>Array.from({length:n},(_,i)=>f?f(i):i);
 FD.clone=o=>JSON.parse(JSON.stringify(o));
-FD.ev=(S,t,s,x,k)=>{S.ev.push(Object.assign({i:++S.evn,t,s:s==null?-1:s,x:x||''},k));if(S.ev.length>16)S.ev.splice(0,S.ev.length-16)};
+FD.ev=(S,t,s,x,k)=>{/* 追加の項目で、通し番号 i や種類 t を上書きさせない */S.ev.push(Object.assign({},k,{i:++S.evn,t,s:s==null?-1:s,x:x||''}));if(S.ev.length>16)S.ev.splice(0,S.ev.length-16)};
 FD.bad=m=>{throw new Error(m||'その手は出せません')};
 FD.take=(a,c)=>{const i=a.indexOf(c);if(i<0)FD.bad();a.splice(i,1);return c};
 FD.sum=a=>a.reduce((x,y)=>x+y,0);
