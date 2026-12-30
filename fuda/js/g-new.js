@@ -185,6 +185,7 @@ const trickBase={
   step(S){if(S.phase!=='trick')return;const w=S.win;S.got[w]++;S.used.push(...S.trick.map(x=>x.c));S.trick=[];S.turn=w;ev(S,'take',w);S.phase='play';if(!S.hand[w].length)this.end(S)},next,
   view(S,p){const V=clone(S);V.rs=0;V.deck=(S.deck||[]).length;V.hand=S.hand.map((h,q)=>q===p||S.phase==='end'?h:h.length);return V}
 };
+FD.trk.base=trickBase;
 /* ---- ホイスト ---- */
 FD.reg(Object.assign({},trickBase,{
   id:'whist',cat:'trump',name:'ホイスト',min:4,max:4,n:4,sub:'4人',lv:true,
