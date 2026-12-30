@@ -84,10 +84,10 @@ const NM=id=>(FD.games[id]||FD.sols[id]).name,SNM=id=>(FD.games[id]||{}).sn||NM(
 /* 並べかえと絞りこみ。並びだけ覚えておき、絞りこみは開くたびに戻す */
 const CT=[['hana','花札'],['trump','トランプ'],['cash','カジノゲーム'],['sol','ソリティア']],ctOf=id=>FD.sols[id]?'sol':FD.games[id].cat==='hana'?'hana':FD.games[id].cash?'cash':'trump',FL={c:'',n:'',d:''};
 const ALL=()=>FD.order.concat(Object.keys(FD.sols)),plays=id=>(REC.g[id]||{}).n||0;
-const tile=(id,n)=>{const G=FD.games[id]||{};return`<button type="button" class="tile y${n%5}" data-g="${id}" title="${LEAD[id]}"><span class="aw"></span><span class="win">${FD.ico(id)}</span><span class="nr"><b class="${id==='ofc'?'six':G.tn?'two':[...NM(id)].length>6?'two nw':[...NM(id)].length>5?'six nw':'nw'}">${id==='ofc'?'OFC<br>ターボ':G.tn||NM(id)}</b></span><span class="dai"><small>${G.sub||'1人'}</small></span>${star(id)}</button>`};
+const tile=id=>{const G=FD.games[id]||{},[d,c,t]=FD.NR[id];return`<button type="button" class="tile k-${c}" data-g="${id}" title="${LEAD[id]}"><span class="nrn w-${t}"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="${d}"/></svg></span><b class="${[...NM(id)].length>8?'lg':''}">${G.tn||NM(id)}</b><span class="mt"><small>${G.sub||'1人'}</small>${star(id)}</span></button>`};
 const SO=[['cat','種類ごと'],['easy','かんたんな順'],['hard','難しい順'],['rec','よく遊ぶ順']];
 function shelf(){const A=ALL(),so=SO.some(x=>x[0]===SET.so)?SET.so:'cat',L=A.filter(id=>{const G=FD.games[id];return(!FL.c||ctOf(id)===FL.c)&&(!FL.n||(G?NS(G).includes(+FL.n):FL.n==='1'))&&(!FL.d||DF[id]===+FL.d)});
-  const put=a=>`<div class="tiles">${a.map(id=>tile(id,A.indexOf(id))).join('')}</div>`,by=f=>L.slice().sort((a,b)=>f(a)-f(b)||A.indexOf(a)-A.indexOf(b));
+  const put=a=>`<div class="tiles">${a.map(tile).join('')}</div>`,by=f=>L.slice().sort((a,b)=>f(a)-f(b)||A.indexOf(a)-A.indexOf(b));
   $('#shelf').innerHTML=!L.length?'<p class="nog">この条件で遊べるゲームはありません</p>':so==='cat'?CT.map(([k,t])=>{const a=L.filter(id=>ctOf(id)===k);return a.length?`<h2>${t}</h2>${put(a)}`:''}).join(''):put(by(so==='easy'?id=>DF[id]:so==='hard'?id=>-DF[id]:id=>-plays(id)));
   const on=FL.c||FL.n||FL.d;$('#cnt').textContent=`${L.length}種`;$('#frs').hidden=!on}
 function filters(){const sel=(k,l,o,v)=>`<label><span>${l}</span><select data-f0="${k}">${o.map(([x,t])=>`<option value="${x}"${String(v)===String(x)?' selected':''}>${t}</option>`).join('')}</select></label>`;
