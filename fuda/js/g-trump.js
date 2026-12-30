@@ -255,7 +255,9 @@ FD.reg({
   all:S=>[S.stock,S.hand,S.pile],
   init(S){S.stock=[0,1].map(p=>shuffle(S,range(52).filter(c=>[1,2].includes(suit(c))===(p===0))));S.hand=S.stock.map(s=>s.splice(-4));S.pile=[[],[]];S.phase='flip';S.wait=1;ev(S,'deal')},
   actors(S){return S.phase==='play'?[0,1].filter(p=>spM(S,p).length):[]},
-  auto(S){return S.phase==='flip'?(S.wait?2600:1300):S.phase==='play'&&![0,1].some(p=>spM(S,p).length)?700:0},
+  auto(S){return S.phase==='flip'?(S.wait?3000:1300):S.phase==='play'&&![0,1].some(p=>spM(S,p).length)?700:0},
+  /* 開始のカウントダウンは、CPUの速さの設定によらず同じ長さ */
+  even:S=>S.phase==='flip'&&!!S.wait,
   step(S){if(S.phase==='play'){S.phase='flip';S.wait=0;ev(S,'say',-1,'せーの');return}
     [0,1].forEach(p=>{let c;if(S.stock[p].length)c=S.stock[p].pop();else{const i=S.hand[p].findIndex(x=>x!==null);if(i<0)return;c=S.hand[p][i];S.hand[p][i]=null}S.pile[p].push(c)});S.phase='play';S.wait=0;ev(S,'flip');this.chk(S)},
   left:(S,p)=>S.stock[p].length+S.hand[p].filter(c=>c!==null).length,

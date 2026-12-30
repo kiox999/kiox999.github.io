@@ -59,9 +59,22 @@ function done(M,i){const y=M.t[i],l=y.s.length;if(l-y.h<13)return;const a=ID(y.s
 /* 見込みの点：小さいほど先に調べる */
 /* ---- ピラミッド・トライピークス ----
    場：28枚の残り（ビット） 山：めくる順の並び w と、めくり終えた枚数 p、周回 l。手：{f:1}めくる {r:[場所…]} 取る（'w' は山からめくった札） */
-const KID={pyramid:Array.from({length:28},(_,i)=>{let r=0;while((r+1)*(r+2)/2<=i)r++;return r===6?[]:[i+r+1,i+r+2]}),tripeaks:Array.from({length:28},(_,i)=>i<3?[3+2*i,4+2*i]:i<9?[i+6+((i-3)>>1),i+7+((i-3)>>1)]:i<18?[i+9,i+10]:[])};
+const KID={pyramid:Array.from({length:28},(_,i)=>{let r=0;while((r+1)*(r+2)/2<=i)r++;return r===6?[]:[i+r+1,i+r+2]}),tripeaks:Array.from({length:28},(_,i)=>i<3?[3+2*i,4+2*i]:i<9?[i+6+((i-3)>>1),i+7+((i-3)>>1)]:i<18?[i+9,i+10]:[]),golfs:Array.from({length:35},(_,i)=>i%5<4?[i+1]:[])};
 G.PYR_KID=KID;
+/* ひとりゴルフ：7列×5枚。いちばん手前だけ取れる。状態は、列ごとの残り枚数・山の位置・台の数字 */
+function* links(S,cap){
+  const rk=c=>c%13+1,C=Array.from({length:7},(_,j)=>S.pyr.slice(j*5,j*5+5)),h0=C.map(a=>a.filter(c=>c!=null).length),D=S.st.slice().reverse().map(rk),wr=!!S.o.wr,near=(a,b)=>{const d=Math.abs(a-b);return d===1||wr&&d===12};
+  if(!h0.some(x=>x))return{r:'win',path:[]};const seen=new Set(),B=[];let lo=0,open=0,cnt=0;
+  const push=N=>{const k=N.h.join('')+'|'+N.p+'|'+N.t;if(seen.has(k))return;seen.add(k);const b=N.h.reduce((x,y)=>x+y,0)*4+N.p*4;(B[b]=B[b]||[]).push(N);if(b<lo)lo=b;open++};
+  push({h:h0,p:0,t:rk(S.w[S.w.length-1]),q:null});
+  while(open){while(!B[lo]||!B[lo].length)lo++;const N=B[lo].pop();open--;const K=[];
+    for(let j=0;j<7;j++)if(N.h[j]){const i=N.h[j]-1,v=rk(C[j][i]);if(near(v,N.t)){const h=N.h.slice();h[j]--;K.push({h,p:N.p,t:v,a:{r:[j*5+i]}})}}
+    if(N.p<D.length)K.push({h:N.h,p:N.p+1,t:D[N.p],a:{f:1}});
+    for(const M of K){M.q=N;if(!M.h.some(x=>x)){const o=[];for(let x=M;x.q;x=x.q)o.push(x.a);return{r:'win',path:o.reverse(),n:cnt}}push(M)}
+    if(++cnt>=cap)return{r:'?',n:cnt};if(cnt%800===0)yield cnt}
+  return{r:'dead',n:cnt}}
 function* seek(S,cap){
+  if(S.k==='golfs')return yield* links(S,cap);
   const py=S.k==='pyramid',C=S.pyr.map(c=>c==null?-1:c%13+1),KM=KID[S.k].map(a=>a.reduce((m,x)=>m|1<<x,0)),bits=m=>{let n=0;for(;m;m&=m-1)n++;return n};
   let m0=0;C.forEach((r,i)=>{if(r>0)m0|=1<<i});if(!m0)return{r:'win',path:[]};
   const w0=S.w.concat(S.st.slice().reverse()).map(c=>c%13+1),ps=S.o.ps||1,free=m=>{const o=[];for(let i=0;i<28;i++)if(m>>i&1&&!(m&KM[i]))o.push(i);return o};
