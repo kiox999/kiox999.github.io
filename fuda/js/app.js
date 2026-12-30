@@ -25,17 +25,19 @@ function seLoad(){const a=AC;if(seL||!a)return;seL=1;fetch('se/se4.bin').then(r=
 const seS={};const synth=(a,t)=>{const k=t+'|'+(Math.random()*3|0);if(seS[k])return seS[k];const R=a.sampleRate,n=R*(t===2?.16:.06)|0,b=seS[k]=a.createBuffer(1,n,R),y=b.getChannelData(0),f=[208,196,220][+k.slice(2)];let p=0,q=0;for(let i=0;i<n;i++){const u=i/R;if(t===2)y[i]=(Math.sin(6.2832*f*u)*Math.exp(-u*34)+.35*Math.sin(6.2832*f*2.76*u)*Math.exp(-u*70))*Math.min(1,u/.004)*.34;else{p+=((Math.random()*2-1)-p)*.3;q+=(p-q)*.12;y[i]=(p-q)*Math.pow(1-i/n,3)*Math.min(1,u/.003)*.6}}return b};
 const se=(k,v=.6,t=0,rate=1)=>{const a=ctx();if(!SET.cv||!a||a.state!=='running')return;seLoad();const ty=SET.ct|0,cd=k!=='chip'&&k!=='pot';if(cd&&ty>1){const s=a.createBufferSource(),g=a.createGain();s.buffer=synth(a,ty);s.playbackRate.value=(k==='deal'?1.25:k==='draw'?1.12:1)*(.97+Math.random()*.06);g.gain.value=(k==='deal'||k==='shuffle'?.4:k==='draw'?.6:.9)*SET.cv/50;s.connect(g).connect(a.destination);s.start(a.currentTime+t);return}if(!seB)return;if(cd&&ty===1&&k!=='shuffle'&&k!=='fan')k='sa';const L=seB[k];let i=Math.random()*L.length|0;if(L.length>1&&i===seN[k])i=(i+1)%L.length;seN[k]=i;const s=a.createBufferSource(),g=a.createGain();s.buffer=L[i];s.playbackRate.value=rate*(.97+Math.random()*.06);g.gain.value=v*(.85+Math.random()*.25)*SET.cv/100;s.connect(g).connect(a.destination);s.start(a.currentTime+t)};
 /* 花札は厚くて小さい札：低めに、台を打つ音を重ねる */
-const SND={card:()=>se('place',.8,0,env.hana?.9:1),draw:()=>se('draw',.8,0,env.hana?.92:1),take:()=>se('shove',.8,0,env.hana?.92:1),fan:()=>se('fan',.75),shuf:()=>{se('shuffle',.8);range(5,i=>se('deal',.7,.8+i*.1))},deal:()=>range(6,i=>se('deal',.7,i*.1+Math.random()*.015,env.hana?.92:1)),chip:()=>{se('chip',.8);if(Math.random()<.5)se('chip',.5,.08)},pot:()=>se('pot',.8),acc:()=>{pluck(392,0,.5);pluck(587.3,.09,.6)},win:()=>[392,440,523.3,659.3,784].forEach((f,i)=>pluck(f,i*.09,.55)),lose:()=>[523.3,440,349.2].forEach((f,i)=>pluck(f,i*.15,.42)),turn:()=>pluck(659.3,0,.32),tick:()=>pluck(1046.5,0,.2,.12),st:()=>{pluck(784,0,.4);pluck(1046.5,.07,.36)}};
+const SND={card:()=>se('place',.8,0,env.hana?.9:1),draw:()=>se('draw',.8,0,env.hana?.92:1),take:()=>se('shove',.8,0,env.hana?.92:1),fan:()=>se('fan',.75),shuf:()=>{se('shuffle',.8);range(5,i=>se('deal',.7,.8+i*.1))},deal:()=>range(6,i=>se('deal',.7,i*.1+Math.random()*.015,env.hana?.92:1)),chip:()=>{se('chip',.8);if(Math.random()<.5)se('chip',.5,.08)},pot:()=>se('pot',.8),acc:()=>{pluck(392,0,.5);pluck(587.3,.09,.6)},hakkaku:()=>{[[0,146.8,.7],[0,220,.5],[.17,146.8,.7],[.17,220,.5],[.36,293.7,.7],[.38,440,.6],[.4,587.3,.55]].forEach(([t,f,v])=>pluck(f,t,v,t>.3?1.4:.5))},waza:()=>{pluck(440,0,.45,.5);pluck(659.3,.1,.5);pluck(880,.2,.42)},win:()=>[392,440,523.3,659.3,784].forEach((f,i)=>pluck(f,i*.09,.55)),lose:()=>[523.3,440,349.2].forEach((f,i)=>pluck(f,i*.15,.42)),turn:()=>pluck(659.3,0,.32),tick:()=>pluck(1046.5,0,.2,.12),st:()=>{pluck(784,0,.4);pluck(1046.5,.07,.36)}};
 const EVS={deal:'deal',play:'card',put:'card',get:'take',flip:'draw',draw:'draw',meld:'fan',pair:'take',take:'take',chip:'chip',settle:'pot',rev:'acc',koi:'acc',doubt:'acc',cut:'acc',yaku:'acc'};
 
 /* ---- BGM ---- 頭（f）から鳴らし、s〜e をくり返す。前奏つきの曲は f:0（_tools/mkloop*.py） */
 const BG={hana:{u:'bgm-hana.m4a?v=2',e:31.8866},trump:{u:'bgm-trump.m4a?v=2',f:0,s:14.488,e:100.566},sol:{u:'bgm-sol.m4a',e:76.7802},yoko:{u:'bgm-yoko.m4a',f:0,s:16.188,e:51.115},bet:{u:'bgm-bet.m4a',f:0,s:5.558,e:53.557},speed:{u:'bgm-speed.m4a',f:0,s:14.438,e:46.492},kekka:{u:'bgm-kekka.m4a',f:0,s:15.766,e:53.681,a:.02}};
 const GB={poker:'bet',blackjack:'bet',highlow:'bet',bacc:'bet',speed:'speed'},bgOf=g=>GB[g]||(FD.games[g].cat==='hana'?'hana':'trump');
 let bgN=null,bgW='';const bgG=()=>.32*Math.pow(SET.bv/50,1.5);
-function bgm(k){bgW=k||'';const on=SET.bv>0&&k&&!document.hidden;
-  if(bgN&&(!on||bgN.k!==k)){const n=bgN,a=n.g.context;bgN=null;n.g.gain.cancelScheduledValues(a.currentTime);n.g.gain.setTargetAtTime(0,a.currentTime,.18);setTimeout(()=>{try{n.s.stop()}catch(e){}},900)}
+/* re：対戦の途中で曲を行き来するとき。前に止めた所から続ける */
+const bgP=n=>{const B=BG[n.k],a=B.s||.5,e=Math.min(B.e,B.b.duration),x=n.o+n.g.context.currentTime-n.t;return x<e?x:a+(x-a)%(e-a)};
+function bgm(k,re){bgW=k||'';const on=SET.bv>0&&k&&!document.hidden;
+  if(bgN&&(!on||bgN.k!==k)){if(re&&BG[bgN.k].b)BG[bgN.k].p=bgP(bgN);const n=bgN,a=n.g.context;bgN=null;n.g.gain.cancelScheduledValues(a.currentTime);n.g.gain.setTargetAtTime(0,a.currentTime,.18);setTimeout(()=>{try{n.s.stop()}catch(e){}},900)}
   if(!on||bgN)return;const a=mctx(),B=BG[k];if(!a)return;
-  const go=()=>{if(bgW!==k||!SET.bv||document.hidden||bgN)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=B.b;s.loop=true;s.loopStart=B.s||.5;s.loopEnd=Math.min(B.e,B.b.duration);g.gain.value=0;g.gain.setTargetAtTime(bgG(),a.currentTime,B.a||.35);s.connect(g).connect(a.destination);s.start(0,B.f===0?0:.5);bgN={k,s,g}};
+  const go=()=>{if(bgW!==k||!SET.bv||document.hidden||bgN)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=B.b;s.loop=true;s.loopStart=B.s||.5;s.loopEnd=Math.min(B.e,B.b.duration);g.gain.value=0;g.gain.setTargetAtTime(bgG(),a.currentTime,re?.12:B.a||.35);s.connect(g).connect(a.destination);const o=re&&B.p||(B.f===0?0:.5);B.p=0;s.start(0,o);bgN={k,s,g,o,t:a.currentTime}};
   bgLoad(k).then(ok=>ok&&go())}
 /* 先に読んでおく（最終結果の曲は、対戦が終わった時点で読みはじめる） */
 const bgLoad=k=>{const B=BG[k],a=mctx();if(!a||!SET.bv)return Promise.resolve(0);return B.l=B.l||fetch(B.u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>a.decodeAudioData(b,y,n))).then(b=>{B.b=b;return 1}).catch(()=>{B.l=0;return 0})};
@@ -54,7 +56,7 @@ const PL={};const preload=h=>{const x=h?'h':'t',k=x+FD.wear[x+'f']+FD.wear[x+'b'
 
 /* ---- 小さな知らせ ---- */
 let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
-const splash=(t,big)=>{const e=document.createElement('div');e.className='splash'+(big?' big':'');e.textContent=t;e.style.fontSize=`min(${big?92:62}px,${(76/Math.max(3,[...t].length)).toFixed(1)}vw)`;$('#tbl').parentNode.appendChild(e);setTimeout(()=>e.remove(),1150)};
+const splash=(t,big,sub)=>{const e=document.createElement('div');e.className='splash'+(big?' big':'');e.textContent=t;if(sub!=null){e.classList.add(big?'ha':'wz');const u=document.createElement('small');u.textContent=sub;e.prepend(u)}e.style.fontSize=`min(${big?92:sub!=null?48:62}px,${(76/Math.max(3,[...t].length)).toFixed(1)}vw)`;$('#tbl').parentNode.appendChild(e);setTimeout(()=>e.remove(),sub!=null?1550:1150)};
 const trap=()=>{if(!history.state||!history.state.f)history.pushState({f:1},'')};
 const dlg=(h,cls='')=>{trap();const d=$('#dlg');d.className=cls;d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;return d};
 const shut=()=>{const d=$('#dlg');if(d.open)d.close()};
@@ -123,10 +125,14 @@ function onPack(p){
   const was=cur.pack&&cur.pack.act;cur.pack=p;cur.busy=0;cur.dl=p.left&&p.act?Date.now()+p.left:0;cur.full=p.full||0;
   const ne=V.ev.filter(e=>e.i>cur.last);cur.last=V.evn;
   const e=ls('fuda-esc');if(p.stake&&e&&e.sid===p.sid){const a=V.chip[me]+inPlay(V,me);if(a!==e.amt){e.amt=a;ls('fuda-esc',e)}}
-  ne.forEach(x=>{if(x.s>=0&&x.x)cur.bub[x.s]={x:x.x,t:Date.now()+1700};else if(x.x&&x.s<0)toast(x.x)});
+  /* ナポレオン：札が置かれたのを見せてから、副官発覚 → 勝ち方の名前 の順に出す */
+  let wt=350;ne.filter(x=>x.t==='adj'||x.t==='waza').forEach(x=>{const c=cur,a=x.t==='adj';setTimeout(()=>{if(cur!==c)return;splash(x.x,a,x.s===env.me?'あなた':env.names[x.s]||'');SND[a?'hakkaku':'waza']()},wt*Math.max(.75,SPD()));wt+=1500});
+  ne.forEach(x=>{if(x.t==='adj'||x.t==='waza')return;if(x.s>=0&&x.x)cur.bub[x.s]={x:x.x,t:Date.now()+1700};else if(x.x&&x.s<0)toast(x.x)});
   const sd=[...new Set(ne.map(x=>EVS[x.t]).filter(Boolean))];(sd.includes('acc')?['acc']:sd.slice(0,2)).forEach(x=>SND[x==='deal'&&V.round<=1&&!env.hana?'shuf':x]());
   const sp=ne.filter(x=>['koi','rev','cut','doubt','win'].includes(x.t)&&x.x).pop();
   if(V.g==='speed'&&V.wait&&V.phase==='flip'&&!cur.cd){cur.cd=1;['3','2','1'].forEach((t,i)=>setTimeout(()=>{if(cur&&cur.g==='speed')splash(t,true)},i*820*SPD()))}
+  /* 51のストップがかかった周と、ページワンで残り1枚の人がいるあいだは、急ぐ曲にする */
+  if((V.g==='fifty'||V.g==='page')&&!V.over){const b=bgOf(V.g),hot=V.g==='fifty'?V.stop>=0:V.phase==='play'&&V.hand.some(h=>(Array.isArray(h)?h.length:h)===1);if(bgW===(hot?b:'speed'))bgm(hot?'speed':b,1);bgLoad('speed')}
   render();if(sp)splash(sp.x,sp.t==='koi'||sp.t==='rev');
   if(p.act&&!was&&V.n>1&&!V.over&&FD.games[V.g].id!=='speed')SND.turn();
   const w=ne.find(x=>x.t==='win'||x.t==='settle'||x.t==='over');if(w){const d=w.d?w.d[me]:null,good=d!=null?d>0:V.over&&V.rank?V.rank.some(r=>r.s===me&&r.r===1):w.s===me;setTimeout(()=>good?SND.win():d===0||0||d==null&&w.s<0?0:SND.lose(),250)}
@@ -149,7 +155,7 @@ function patch(root,h){
 /* はみ出すときだけ札を小さくする */
 function fit(root){const m=root.querySelector('.mid');if(!m||m.dataset.fix)return;let w=parseFloat(m.style.getPropertyValue('--cw'));for(let i=0;i<14&&w>26&&(m.scrollHeight>m.clientHeight+1||m.scrollWidth>m.clientWidth+1);i++){w*=.92;m.style.setProperty('--cw',w.toFixed(1)+'px')}}
 /* 画面の広さに合わせて、卓の幅と札の大きさを決める */
-function fitEnv(){const p=$('#play');env.W=innerWidth-(p.classList.contains('dock')?380:0);env.H=innerHeight-($('#les').offsetHeight||0);if(document.body.classList.contains('lesbig'))env.H=Math.max(650,env.H);env.TW=env.W>1000?Math.min(env.W-Math.min(80,env.W*.04),1620):env.W;env.big=Math.max(1,Math.min(1.55,env.W/1000,env.H/640));p.style.setProperty('--big',env.big.toFixed(3))}
+function fitEnv(){const p=$('#play');env.W=innerWidth-(p.classList.contains('dock')?380:0);env.H=innerHeight-($('#les').offsetHeight||0);if(document.body.classList.contains('lesbig'))env.H=Math.max(730,env.H);env.TW=env.W>1000?Math.min(env.W-Math.min(80,env.W*.04),1620):env.W;env.big=Math.max(1,Math.min(1.55,env.W/1000,env.H/640));p.style.setProperty('--big',env.big.toFixed(3))}
 function render(){
   if(!cur||!cur.pack)return;const{V,me}=cur.pack,U=FD.UI[V.g];fitEnv();
   const d=U.draw(V,me,cur.s),cw=Math.min(U.cw*(innerWidth>700?1.25:1)*env.big,innerHeight*.155/(env.hana?1.6:1.42)*1.5),end=V.phase==='end'||V.over;
