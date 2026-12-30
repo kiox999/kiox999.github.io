@@ -391,3 +391,4 @@ img[data-i="t53"]{filter:grayscale(1)}.crm .n9 small.b1{background:#12633c;color
 /* 八八 */
 .hht{display:grid;gap:8px;width:min(100%,560px)}.hhr{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:rgba(0,0,0,.24);border-radius:12px;padding:8px 12px}.hhr .set{grid-column:1/-1;justify-content:flex-start;gap:3px}.hhr .set>.c+.c{margin:0}.hhr span{font-weight:700;color:var(--gold)}.hhv{display:flex;height:34px;overflow:hidden}.hhv .c+.c{margin-left:-9px}
 .seat .dzb{color:#2a1430}
+.tkf img{animation:tkf .34s ease-out}@keyframes tkf{0%{transform:rotateY(90deg)}40%{transform:rotateY(90deg)}}
