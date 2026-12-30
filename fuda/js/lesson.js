@@ -30,7 +30,7 @@ function solo(S){const old=A.sol;if(old)old.stop();S.les=1;S.mv=S.mv||0;S.t0=0;$
   const id=c=>c%100;if(FD.solClass[L.id])wrap('rm',r=>({t:'rm',c:r.map(x=>id(x==='w'?s.S.w[s.S.w.length-1]:s.S.pyr[x]))}));else wrap('go',(src,to)=>({t:'go',c:id(FD.solLogic.getC(s.S,src)[0]),to:to[0],i:to[1]}));wrap('flip',()=>({t:'flip'}));
   const dn=s.down.bind(s);s.down=e=>{dn(e);setTimeout(mark,0)};s.box.removeEventListener('pointerdown',s.dn);s.dn=e=>s.down(e);s.box.addEventListener('pointerdown',s.dn);L.sol=s;L.S=S}
 
-function open(id){if(!FD.LES[id])return;A.ui.exitQuiet();const so=!!FD.sols[id];L={id,i:-1,so,miss:0,ok:false,H:null};A.ui.shut();document.body.classList.add('inles');document.body.classList.toggle('lesbig',['ofc','canasta','barbu','bridge'].includes(id)||innerHeight<700&&['cricket','gwhist','indian'].includes(id));
+function open(id){if(!FD.LES[id])return;A.ui.exitQuiet();const so=!!FD.sols[id];L={id,i:-1,so,miss:0,ok:false,H:null};A.ui.shut();document.body.classList.add('inles');document.body.classList.toggle('lesbig',['ofc','canasta','barbu','bridge'].includes(id)||innerHeight<700&&['cricket','gwhist','indian','dou','cribbage','durak','hachi'].includes(id));
   if(so)A.ui.openSol(id);else{L.H=new Coach(id);A.ui.begin({mode:'les',g:id,H:L.H})}$('#pt').textContent=(FD.games[id]||{}).sn&&innerWidth<900?FD.games[id].sn:NM(id);P().hidden=false;stage(0)}
 /* i番目の場面を出す。again＝同じ場面をもう一度 */
 function stage(i,again){const list=FD.LES[L.id],T=list[i];if(L.H)L.H.stop();L.i=i;L.T=T;L.ok=false;L.miss=0;L.note='';L.pg=again?(T.pre||[]).length:0;
