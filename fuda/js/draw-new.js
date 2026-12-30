@@ -106,9 +106,9 @@ UI.buta={cw:66,why(){return'いちばん上と同じマークは出せません'
   return{top:V.o.len>1?rd(V):'',seats:seats(V,q=>({on:!E&&V.turn===q,t:num(ruleS(V,q),'枚')})),fix:1,
     mid:`<div class="buta" style="width:${D.toFixed(0)}px;height:${D.toFixed(0)}px;--cw:${cw.toFixed(1)}px"><div class="ring" data-z="deck">${V.ring.map((x,i)=>{if(!x)return'';const a=i/52*360;return`<span style="transform:rotate(${a.toFixed(1)}deg) translateY(${(-R).toFixed(1)}px)">${card(null,{k:'r'+i,a:my?'f:'+i:''})}</span>`}).join('')}</div><div class="bpile" data-z="pile" style="--cw:${(D*.24).toFixed(1)}px">${V.pile.length?V.pile.map((c,i)=>card(c,{f:'last',st:`--r:${[-9,7,-3][(V.pn-V.pile.length+i)%3]}deg`,cls:V.phase==='show'&&V.hit&&i===V.pile.length-1?'bad':''})).join(''):slot}<small>${V.hit&&V.phase==='show'?`${nm(V.turn)}が${V.pn}枚引き取り`:V.pn?V.pn+'枚':'ここに出す'}</small></div></div>`,
     low:meRow(me,`<span>あなた</span><span>${num(h.length,'枚')}</span><span class="hn">輪の残り ${left}枚</span>`),
-    msg:my?s.c!=null?'':h.some(c=>!G.bad(V,c))&&V.o.h?'輪から1枚めくる。手札からも出せる':'輪から1枚めくる':E||V.phase==='show'?'':who(V,V.turn),btns:my&&s.c!=null?btn('go','出す','pri'):my?btn('any','めくる','pri'):'',
+    msg:my?s.c!=null?'':h.some(c=>!G.bad(V,c))&&V.o.h?'しっぽから1枚えらぶ。手札からも出せる':'しっぽから、好きな1枚をえらぶ':E||V.phase==='show'?'':who(V,V.turn),btns:my&&s.c!=null?btn('go','出す','pri'):'',
     hand:hand(h,c=>card(c,{a:my&&V.o.h?(G.bad(V,c)?'no:':'c:')+c:'',f:'pile',cls:(s.c===c?'up ':'')+(my&&V.o.h&&G.bad(V,c)?'fade':'')}),{hp:.12,min:22})}},
-  on(V,me,s,a,v){if(a==='f')return{t:'flip',i:+v};if(a==='any'){const L=range(52).filter(i=>V.ring[i]);return{t:'flip',i:L[Math.random()*L.length|0]}}if(a==='c'){v=+v;if(s.c===v||env.quick)return{t:'play',c:v};s.c=v;return}if(a==='go')return{t:'play',c:s.c}},
-  tip(V,me,s,a){if(a.t==='flip')return['輪から1枚めくる','any'];s.c=a.c;return[cn(a.c),'go']},
+  on(V,me,s,a,v){if(a==='f')return{t:'flip',i:+v};if(a==='c'){v=+v;if(s.c===v||env.quick)return{t:'play',c:v};s.c=v;return}if(a==='go')return{t:'play',c:s.c}},
+  tip(V,me,s,a){if(a.t==='flip')return['しっぽから。どれでも同じ','f:'+a.i];s.c=a.c;return[cn(a.c),'go']},
   sum(V,me){const m=Math.min(...V.sum.d),W=range(V.n).filter(q=>V.sum.d[q]===m);return{t:W.length>1?'引き分け':W[0]===me?'あなたの勝ち':nm(W[0])+'の勝ち',h:best(V,me,'引き取った札',q=>V.sum.d[q]+'枚')}}};
 })();

@@ -228,7 +228,7 @@ FD.reg({
   bad(S,c){const t=S.pile[S.pile.length-1];return t!=null&&(suit(t)===suit(c)||!!S.o.r&&rank(t)===rank(c))},
   actors(S){return S.phase==='play'?[S.turn]:[]},auto(S){return S.phase==='show'?S.hit?1700:650:0},
   act(S,p,a){if(S.phase!=='play'||p!==S.turn)bad();
-    if(a.t==='flip'){if(!(a.i>=0&&a.i<52)||S.ring[a.i]==null)bad();const c=S.ring[a.i];S.ring[a.i]=null;S.hit=this.bad(S,c)?1:0;S.pile.push(c);S.phase='show';ev(S,S.hit?'doubt':'flip',p,S.hit?'ぶー！':'');return}
+    if(a.t==='flip'){if(!(a.i>=0&&a.i<52)||S.ring[a.i]==null)bad();const c=S.ring[a.i];S.ring[a.i]=null;S.hit=this.bad(S,c)?1:0;S.pile.push(c);S.phase='show';ev(S,S.hit?'doubt':'flip',p,S.hit?'ブヒーッ！':'');return}
     if(a.t==='play'&&S.o.h){if(!S.hand[p].includes(a.c))bad();if(this.bad(S,a.c))bad('いちばん上と同じマークは出せません');take(S.hand[p],a.c);S.pile.push(a.c);ev(S,'play',p);S.turn=(p+1)%S.n;return}bad()},
   step(S){if(S.phase!=='show')return;const p=S.turn;if(S.hit){const n=S.pile.length;S.hand[p].push(...S.pile);S.hand[p].sort((a,b)=>a-b);S.pile=[];ev(S,'take',p,n+'枚');S.hit=0}S.turn=(p+1)%S.n;S.phase='play';if(S.ring.every(c=>c==null))this.end(S)},
   end(S){const d=S.hand.map(h=>h.length);d.forEach((x,q)=>S.tot[q]+=x);S.sum={d};S.phase='end';const m=Math.min(...d);ev(S,'win',d.filter(x=>x===m).length===1?d.indexOf(m):-1);if(S.round>=S.o.len)FD.finish(S,S.tot,true,q=>S.tot[q]+'枚')},next,

@@ -2,3 +2,5 @@
 Kenney "Casino Audio" https://kenney.nl/assets/casino-audio
 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 切り出して音量をそろえ、1つのファイルにまとめています。
+
+ぶたの鳴き声（buta1〜3.m4a）：freesound 257858（tompallant）、147240（MatiasEzcurra）。どちらも CC0。ESC-50 から切り出し
