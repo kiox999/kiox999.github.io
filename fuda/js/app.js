@@ -28,10 +28,11 @@ const se=(k,v=.6,t=0,rate=1)=>{const a=ctx();if(!SET.cv||!a||a.state!=='running'
 const pon=(f,d,v)=>{const a=ctx();if(!SET.sv||!a||a.state!=='running')return;const t=a.currentTime,g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*SET.sv/50,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);g.connect(a.destination);[[f,1],[f*2,.18]].forEach(([q,k])=>{const o=a.createOscillator(),h=a.createGain();o.frequency.value=q;h.gain.value=k;o.connect(h).connect(g);o.start(t);o.stop(t+d+.02)})};
 /* 高さが動く短い音 [波形,はじめ,おわり,音量,長さ,遅れ] */
 const tn=(w,a,b,v,d,l)=>{const c=ctx();if(!SET.sv||!c||c.state!=='running')return;const t=c.currentTime+(l||0),o=c.createOscillator(),g=c.createGain();o.type=w;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*SET.sv/50,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)};
-/* ダーツマシンの電子音。実機の録音を測ると、150Hzの刻みが 3.1kHz を中心に鳴る「ピッ」で、1マークが0.26秒。2マークなら2つ分つづく */
-const buzz=(l,n)=>{const c=ctx();if(!SET.sv||!c||c.state!=='running')return;const v=SET.sv/50,t=c.currentTime+l,d=.26*n,o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=150;
-  [[3120,9,3],[1400,2,.5],[5400,4,.25],[7900,14,1.2]].forEach(([f,q,a])=>{const b=c.createBiquadFilter(),h=c.createGain();b.type='bandpass';b.frequency.value=f;b.Q.value=q;h.gain.value=a;o.connect(b).connect(h).connect(g)});
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32*v,t+.006);g.gain.setValueAtTime(.32*v,t+d-.015);g.gain.exponentialRampToValueAtTime(.03*v,t+d+.03);g.gain.exponentialRampToValueAtTime(.0008,t+d+.28);g.connect(c.destination);o.start(t);o.stop(t+d+.3)};
+/* ダーツマシンの電子音。実機は 3.1kHz を中心に 150Hz で細かく震える「ピッ」。そのままだと耳にきついので、
+   震えは浅く、倍音は足さず、短く小さく鳴らす。2マークなら「ピピッ」と2回 */
+const buzz=(l,n)=>{const c=ctx();if(!SET.sv||!c||c.state!=='running')return;const v=SET.sv/50;for(let i=0;i<n;i++){const t=c.currentTime+l+i*.17,d=.11,o=c.createOscillator(),m=c.createOscillator(),mg=c.createGain(),a=c.createGain(),g=c.createGain();
+  o.type='sine';o.frequency.value=3120;m.type='sine';m.frequency.value=150;mg.gain.value=.3;a.gain.value=.7;m.connect(mg).connect(a.gain);o.connect(a).connect(g);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.055*v,t+.008);g.gain.setValueAtTime(.055*v,t+d);g.gain.exponentialRampToValueAtTime(.0006,t+d+.09);g.connect(c.destination);o.start(t);m.start(t);o.stop(t+d+.1);m.stop(t+d+.1)}};
 const SND={count:()=>pon(523.3,.26,.13),go:()=>pon(1046.5,.7,.13),card:()=>se('place',.8,0,env.hana?.9:1),draw:()=>se('draw',.8,0,env.hana?.92:1),dart:(k,x={})=>{/* 刺さる「こつん」のあと、少し間をおいてマシンの電子音。マークの数だけ長く鳴る */
   const P=(f,t,v=.3,d=.5)=>pluck(f,t,v,d),T=[];if(k!=='dud'){tn('sine',330,140,.26,.05,0);tn('triangle',1300,400,.05,.025,0);buzz(.17,x.w>1?2:1)}
   if(k==='dud'){tn('sine',120,70,.14,.1,0);return}T.forEach(y=>tn(...y));
