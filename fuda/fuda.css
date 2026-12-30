@@ -414,7 +414,7 @@ img[data-i="t53"]{filter:grayscale(1)}.crm .n9 small.b1{background:#12633c;color
 #lsh .lsn{text-align:center;margin:-8px 0 0;color:var(--mut)}#lsh .lsn:empty{display:none}#lsh>#flt{margin-top:12px}
 .tile.sel .art{outline:4px solid var(--gold);outline-offset:-4px}.tile.sel .dai small{background:var(--gold)}.tile.sel .dai small::before{content:'選択中　'}
 .sg{grid-template-columns:repeat(4,minmax(0,1fr))}.sg button{font-size:14px;overflow:hidden}
-.wtop.spt{padding-bottom:11px;border-bottom:1px solid var(--line)}.spt p{margin:0;font-weight:700;font-size:15px}.spt i{min-height:48px;border:1.5px dashed var(--line);border-radius:12px}.spt .sg button{background:var(--ink);border-color:var(--ink);color:var(--bg)}.spg h3{font-size:15px;margin:0 0 8px}
+.wtop.spt{padding-bottom:0;border-bottom:1px solid var(--line)}.spt p{margin:0;font-weight:700;font-size:15px}.spt i{min-height:48px;border:1.5px dashed var(--line);border-radius:12px}.spt .sg button{background:var(--ink);border-color:var(--ink);color:var(--bg)}.spg h3{font-size:15px;margin:0 0 8px}
 .nx .acts .btn{flex:1 1 84px;padding:6px 10px}
 @media(max-width:480px){.sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sg button,.spt i{min-height:42px}}
 @media(max-width:480px){.spt .sg{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.spt .sg button{font-size:13px;padding:2px 3px;line-height:1.2}.spt .sg span{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}}

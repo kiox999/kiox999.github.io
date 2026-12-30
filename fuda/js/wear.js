@@ -49,11 +49,11 @@ function reply(i){const R=A.room,c=A.cur,n=Date.now();if(!R||!R.host||!c||!c.H||
 FD.onStamp=(id,i)=>{const n=Date.now();if(!Number.isInteger(i)||n-(last[id]||0)<900)return;last[id]=n;if(!SET.sth)say(id,i);if(!/^c\d$/.test(id))reply(i)};
 function send(i){const R=A.room;if(!R||Date.now()<next)return;next=Date.now()+GAP;stShut();R.stamp(i);say(R.pid,i);reply(i)}
 /* 上に使う8個、下に全部。上を押すと外れる。レアは、押すとためし見、下のボタンで買う */
-let note='';
+let note='',rare=0;
 const slots=a=>FD.range(MAX).map(n=>a[n]===undefined?'<i></i>':`<button type="button" class="${FD.stc(a[n])}" data-w="tg:${a[n]}" aria-label="${esc(FD.ST[a[n]])}を外す"><span>${esc(FD.ST[a[n]])}</span></button>`).join('');
 function stamps(keep){const a=mine(),y=keep?$('#dlg').scrollTop:0,t=tr&&tr[0]==='s'?tr[1]:-1;let b='';
   if(t>=0){const c=FD.STR[t][0],d=c-bal();b=`<p class="spv"><span class="${FD.stc(t)}">${esc(FD.ST[t])}</span></p>`+(d>0?`<p class="nt">${c}カシス。あと${num(d)}カシスで買えます</p>`:`<button type="button" class="btn pri" data-w="buy">${c}カシスで買う</button>`)}
-  dlg(head('着せ替え')+`<div class="wtop spt">${tabs()}<p id="spc" role="status">${note||`${a.length}／${MAX}個`}</p><div class="sg" id="sps">${slots(a)}</div></div><div class="db">${FD.STG.map(([n,l])=>`<section class="spg"><h3>${n}</h3><div class="sp">${l.map(i=>`<button type="button" class="${FD.stc(i)}${i===t?' try':''}" data-w="${has(i)?'tg':'sb'}:${i}" aria-pressed="${has(i)?a.includes(i):i===t}">${esc(FD.ST[i])}${has(i)?'':`<small>${FD.STR[i][0]}カシス</small>`}</button>`).join('')}</div></section>`).join('')}</div>
+  dlg(head('着せ替え')+`<div class="wtop spt">${tabs()}<p id="spc" role="status">${note||`${a.length}／${MAX}個`}</p><div class="sg" id="sps">${slots(a)}</div><div class="wcats" role="group" aria-label="スタンプの種類">${['ふつう','レア'].map((n,i)=>`<button type="button" data-w="sec:${i}" aria-pressed="${rare===i}">${n}</button>`).join('')}</div></div><div class="db">${FD.STG.filter(g=>(g[0]==='レア')===!!rare).map(([n,l])=>`<section class="spg">${rare?'':`<h3>${n}</h3>`}<div class="sp">${l.map(i=>`<button type="button" class="${FD.stc(i)}${i===t?' try':''}" data-w="${has(i)?'tg':'sb'}:${i}" aria-pressed="${has(i)?a.includes(i):i===t}">${esc(FD.ST[i])}${has(i)?'':`<small>${FD.STR[i][0]}カシス</small>`}</button>`).join('')}</div></section>`).join('')}</div>
     <div class="acts foot wf">${b}<p class="nt">手もとのカシス ${num(bal())}</p></div>`,'wardrobe');note='';$('#dlg').scrollTop=y}
 function tog(i){let a=mine().slice();tr=null;if(a.includes(i)){if(a.length<2)note='1個は残してください';else a=a.filter(x=>x!==i)}else if(a.length>=MAX)note=`${MAX}個まで。上のどれかを押して外す`;else a.push(i);
   SET.stp=a;saveSet();redo(i)}
@@ -62,7 +62,7 @@ function buySt(i){if(!has(i)&&K.spend(FD.STR[i][0],`スタンプ「${FD.ST[i]}�
 function pick(){stShut();tr=null;dress('stamp')}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b.disabled)return;const[a,v,x]=b.dataset.w.split(':');
-  if(a==='dress'){section=0;tr=null;dress(A.cur?(FD.games[A.cur.g].cat==='hana'?'hana':'trump'):A.sol?'trump':tab)}else if(a==='tab'||a==='sec'){tr=null;if(a==='sec')section=+v;dress(a==='tab'?v:tab);$('#dlg [data-w="'+a+':'+v+'"]').focus({preventScroll:true})}else if(a==='it')item(v,x);else if(a==='buy')buy();
+  if(a==='dress'){section=0;tr=null;dress(A.cur?(FD.games[A.cur.g].cat==='hana'?'hana':'trump'):A.sol?'trump':tab)}else if(a==='tab'||a==='sec'){tr=null;if(a==='sec'){if(tab==='stamp')rare=+v;else section=+v}dress(a==='tab'?v:tab);$('#dlg [data-w="'+a+':'+v+'"]').focus({preventScroll:true})}else if(a==='it')item(v,x);else if(a==='buy')buy();
   else if(a==='st'){if(!stShut())panel()}else if(a==='stx')stShut();else if(a==='send')send(+v);else if(a==='pick')pick();else if(a==='tg')tog(+v);else if(a==='sb'){tr=['s',+v];redo(+v)}});
 document.addEventListener('pointerdown',e=>{if(!pn().hidden&&!e.target.closest('#spn')&&!e.target.closest('[data-w=st]'))stShut()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')stShut()});
