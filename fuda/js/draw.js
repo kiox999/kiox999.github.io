@@ -49,7 +49,7 @@ const hanaHand=(V,s)=>{const my=V.turn===env.me&&V.phase==='play';const ok=c=>FD
 const hanaOn=(V,me,s,a,v)=>{v=+v;if(a==='c'){if((env.quick||s.c===v)&&!FD.hana.need(V,v))return{t:'play',c:v};s.ht=null;s.c=s.c===v?null:v;return}
   if(a==='go')return{t:'play',c:s.c};
   if(a==='to')return V.phase==='pick'?{t:'pick',to:v}:{t:'play',c:s.c,to:v};if(a==='koi')return{t:'koi',go:v===1}};
-const hanaMsg=(V,s)=>V.turn!==env.me?who(V,V.turn):V.phase==='draw'||V.phase==='open'?'山札をめくっています':V.phase==='lay'?'':V.phase==='pick'?FD.hana.oni(V,V.drawn)?'鬼札をめくった。どれを取る？':`めくった札で、どちらを取る？`:s.c!=null?FD.hana.oni(V,s.c)?'鬼札。好きな札を1枚取れる':[`場に${month(s.c)+1}月がない。捨てることになる`,'光っている札が取れる','どちらを取る？','3枚とも取れる'][fm(V,s.c)]:V.hand[env.me].some(c=>fm(V,c))?'光っている札なら、場の札が取れる':'取れる札がない。1枚選んで捨てる';
+const hanaMsg=(V,s)=>V.turn!==env.me?who(V,V.turn):V.phase==='draw'||V.phase==='open'?'山札をめくっています':V.phase==='lay'?'':V.phase==='pick'?FD.hana.oni(V,V.drawn)?'鬼札をめくった。どれを取る？':`めくった札で、どちらを取る？`:s.c!=null?FD.hana.oni(V,s.c)?'鬼札。好きな札を1枚取れる':[`場に${month(s.c)+1}月がない。この札は捨てる`,'光っている札が取れる','どちらを取る？','3枚とも取れる'][fm(V,s.c)]:V.hand[env.me].some(c=>fm(V,c))?'光っている札なら、場の札が取れる':'取れる札がない。1枚選んで捨てる';
 const fm=(V,c)=>FD.hana.same(V,c).length,hanaBtn=(V,s)=>V.turn===env.me&&V.phase==='play'&&s.c!=null&&!FD.hana.need(V,s.c)?btn('go',fm(V,s.c)?'取る':'捨てる','pri'):'';
 UI.koikoi={cw:74,draw(V,me,s){const o=1-me;const Y=V.phase==='koi'&&V.turn===me?FD.koiYaku(V.cap[me],V.o):null;
   return{top:`${V.round}月／${V.o.len}`,seats:`<div class="koi-op"><div class="seat${V.turn===o&&V.phase!=='end'?' on':''}" data-z="s${o}"><b>${nm(o)}</b><span>${num(V.tot[o],'文')}・手札${typeof V.hand[o]==='number'?V.hand[o]:V.hand[o].length}${V.koi[o]?'・<u>こいこい中</u>':''}</span></div>${capt(V.cap[o],'cap'+o,V.hot)}</div>`,

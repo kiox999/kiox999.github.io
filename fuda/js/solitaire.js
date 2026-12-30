@@ -108,7 +108,7 @@ if(S.w.length)L.push(['w']);S.cell.forEach((c,i)=>c!=null&&L.push(['c',i]));S.t.
     let b=null,bs=0;L.forEach(s=>{const to=auto(S,s);if(!to)return;const a=s[0]==='t'?S.t[s[1]]:null,j=s[2],c=getC(S,s)[0],d=to[0]==='t'?S.t[to[1]]:null;let v=to[0]==='f'?9:to[0]==='c'?.5:s[0]==='w'?5:s[0]==='c'?6:j>0&&!a[j-1].u?8:j===0&&d&&d.length?6:0;
       if(!v&&S.k==='spider'&&d&&d.length&&suit(top(d).c)===suit(c)&&(!j||suit(a[j-1].c)!==suit(c)))v=4;if(!v&&S.k==='freecell'&&d&&d.length&&j>0&&!run(S,s[1],j-1))v=3;if(v>bs){const Q=JSON.parse(JSON.stringify(S));move(Q,s,to);if(this.vis.has(this.sig(Q)))v=.1}if(v>bs){bs=v;b=[s,to]}});
     this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));
-    if(!b){this.cb.say(S.k!=='freecell'&&(S.st.length||S.w.length&&S.k==='klondike')?'おすすめ：山札をめくる':'いい手が見つからない。戻すか、配りなおす');return}
+    if(!b){this.cb.say(S.k!=='freecell'&&(S.st.length||S.w.length&&S.k==='klondike')?'おすすめ：山札をめくる':'いい手がありません。戻すか、配りなおす');return}
     this.mark(b[0],b[1])}
   /* 解き方の1手を、いまの盤面の札に置きかえて見せる */
   lead(m){const S=this.S,L=[];if(m.to==='d'){this.cb.say('おすすめ：山札をめくる');return}

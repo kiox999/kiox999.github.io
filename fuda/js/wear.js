@@ -76,10 +76,10 @@ function stamps(keep){const a=mine(),y=keep?$('#dlg').scrollTop:0,t=tr&&tr[0]===
   if(t>=0){const c=FD.STR[t][0],d=c-bal();b=`<p class="spv"><span class="${FD.stc(t)}">${esc(FD.ST[t])}</span></p>`+(d>0?`<p class="nt">${c}カシス。あと${num(d)}カシスで買えます</p>`:`<button type="button" class="btn pri" data-w="buy">${c}カシスで買う</button>`)}
   dlg(head('着せ替え')+`<div class="wtop spt">${tabs()}<p id="spc" role="status">${note||`${a.length}／${MAX}個`}</p><div class="sg" id="sps">${slots(a)}</div><div class="wcats" role="group" aria-label="スタンプの種類">${['ふつう','レア'].map((n,i)=>`<button type="button" data-w="sec:${i}" aria-pressed="${rare===i}">${n}</button>`).join('')}</div></div><div class="db">${FD.STG.filter(g=>(g[0]==='レア')===!!rare).map(([n,l])=>`<section class="spg">${rare?'':`<h3>${n}</h3>`}<div class="sp">${l.map(i=>`<button type="button" class="${FD.stc(i)}${i===t?' try':''}" data-w="${has(i)?'tg':'sb'}:${i}" aria-pressed="${has(i)?a.includes(i):i===t}">${esc(FD.ST[i])}${has(i)?'':`<small>${FD.STR[i][0]}カシス</small>`}</button>`).join('')}</div></section>`).join('')}</div>
     <div class="acts foot wf">${b}<p class="nt">手もとのカシス ${num(bal())}</p></div>`,'wardrobe');note='';$('#dlg').scrollTop=y}
-function tog(i){let a=mine().slice();tr=null;if(a.includes(i)){if(a.length<2)note='1個は残してください';else a=a.filter(x=>x!==i)}else if(a.length>=MAX)note=`${MAX}個まで。上のどれかを押して外す`;else a.push(i);
+function tog(i){let a=mine().slice();tr=null;if(a.includes(i)){if(a.length<2)note='1個は残してください';else a=a.filter(x=>x!==i)}else if(a.length>=MAX)note=`${MAX}個まで。入れるなら、上のどれかを外す`;else a.push(i);
   SET.stp=a;saveSet();redo(i)}
 function redo(i){stamps(1);const b=$(`#dlg .sp [data-w$=":${i}"]`);if(!b)return;b.focus({preventScroll:true});const o=b.getBoundingClientRect().bottom+8-$('#dlg .wf').getBoundingClientRect().top;if(o>0)$('#dlg').scrollTop+=o}
-function buySt(i){if(!has(i)&&K.spend(FD.STR[i][0],`スタンプ「${FD.ST[i]}」`,'fuda')){REC.own=Object.assign({},REC.own,{['s:'+i]:1});ls('fuda-v1',REC);tr=null;SND.win();const a=mine().slice();if(a.length<MAX){a.push(i);SET.stp=a;saveSet()}else note='買いました。上のどれかを外すと入れられます'}redo(i)}
+function buySt(i){if(!has(i)&&K.spend(FD.STR[i][0],`スタンプ「${FD.ST[i]}」`,'fuda')){REC.own=Object.assign({},REC.own,{['s:'+i]:1});ls('fuda-v1',REC);tr=null;SND.win();const a=mine().slice();if(a.length<MAX){a.push(i);SET.stp=a;saveSet()}else note='買いました。使うなら、上のどれかを外す'}redo(i)}
 function pick(){stShut();tr=null;dress('stamp')}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b.disabled)return;const[a,v,x]=b.dataset.w.split(':');

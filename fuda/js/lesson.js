@@ -6,7 +6,7 @@ const FD=globalThis.FD,A=FD.app,{$,REC,ls,SND,toast,btn}=A.ui,{range,clone}=FD,e
 let L=null;const P=()=>$('#les');
 const NM=id=>(FD.games[id]||FD.sols[id]).name;
 const like=(x,y)=>x===y||(Array.isArray(y)?Array.isArray(x)&&x.length===y.length&&y.every(v=>x.some(u=>like(u,v))):y&&typeof y==='object'?!!x&&Object.keys(y).every(k=>like(x[k],y[k])):false);
-const NO='いまは、説明の手をためしてみよう';
+const NO='まずは、言われた手をためそう';
 function judge(a){const T=L.T;if(T.want){const r=T.want(a,L.S);return r===true?'':r||T.no||NO}if(T.act)return[].concat(T.act).some(x=>like(a,x))?'':T.no||NO;return''}
 function miss(m){L.miss++;L.note=m;panel();mark()}
 

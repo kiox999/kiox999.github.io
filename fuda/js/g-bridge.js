@@ -82,7 +82,7 @@ function rules(A,inf,p){
 
 /* これまでのビッドから、それぞれの手を読む */
 function read(calls){const inf=range(4,()=>({lo:0,hi:40,len:[0,0,0,0],max:[13,13,13,13],bal:0})),A=[];
-  calls.forEach(c=>{const R=rules(A,inf,c.s),r=R.find(x=>x[0]===c.b),x=r?r[1]:{t:'決まりにないビッド'},I=inf[c.s];
+  calls.forEach(c=>{const R=rules(A,inf,c.s),r=R.find(x=>x[0]===c.b),x=r?r[1]:{t:'意味の決まっていないビッド'},I=inf[c.s];
     const lo=Math.max(I.lo,x.h?x.h[0]:x.p?Math.max(0,x.p[0]-1):x.sup?Math.max(0,x.sup[0]-2):0),h=Math.min(I.hi,x.h?x.h[1]:x.p?x.p[1]:x.sup?x.sup[1]:40);if(lo<=h){I.lo=lo;I.hi=h}
     if(x.l)Object.keys(x.l).forEach(s=>{I.len[s]=Math.max(I.len[s],x.l[s][0]);I.max[s]=Math.max(I.len[s],Math.min(I.max[s],x.l[s][1]))});else if(!r&&c.b>=0&&str(c.b)<4)I.len[str(c.b)]=Math.max(I.len[str(c.b)],4);if(x.bal){I.bal=1;I.len=I.len.map(v=>Math.max(v,2));I.max=I.max.map(v=>Math.min(v,5))}
     A.push({s:c.s,b:c.b,t:x.t,f:x.f})});return{A,inf}}
