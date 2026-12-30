@@ -33,6 +33,14 @@ LES.keiba=[
  {pre:["当てにくい買い方ほど、倍率が高くなります。<b>馬連</b>は1着と2着の2頭。順番は問いません。<b>3連単</b>は、1着・2着・3着を順番どおりに当てます。"],say:"馬連で、♥と♦を選んで、10賭けてみよう。",S:kb(K1),a:s=>s.k!==2?['kd:2']:!(s.p||[]).includes(1)?['h:1']:!s.p.includes(2)?['h:2']:!(s.b||[]).length?['unit:10']:['go'],want:a=>a.t==='bet'&&a.b.some(b=>b.k===2&&b.p.includes(1)&&b.p.includes(2)),no:'馬連を選んで、♥と♦に賭けよう',done:"1着♥、2着♦で当たり。3.6倍の36が戻りました。1回のレースで、いくつ買ってもかまいません。"}];
 G.keiba=['賭けた着順が当たる。倍率の分だけ増える','はずれると、賭けた分がなくなる'];
 
+/* ---- オール ---- */
+const oru=(h,top,x={})=>()=>{const a=C(h),d=C(top),p=rest(52,a.concat(d),61),o=[1,2,3].map(()=>p.splice(0,2).sort((x,y)=>rank(x)-rank(y)));return mk('ooru',4,{buy:100,an:2,len:5,x10:true,stake:false},Object.assign({hand:[a].concat(o),deck:p.concat(d.slice().reverse()),dis:[],sh:[false,false,false,false],did:['','','',''],bets:[null,null,null,null],dr:null,pot:20,chip:[98,98,98,98],c0:[100,100,100,100],out:[false,false,false,false],left:4,dl:3,turn:0,phase:'play'},x))};
+LES.ooru=[
+ {pre:[["2枚の札が配られます。<b>その間の数字を引けば勝ち</b>、という単純なゲームです。",'.orr'],["はじめに全員が参加料を出して、場にためます。いまは20。<b>賭けられるのは、ここにある分まで</b>です。",'.pot'],"勝てば、賭けた分を場からもらえます。負けたら、賭けた分を場に払います。"],say:"2とJの間は、3〜10。広いので当たりやすい。10賭けて勝負しよう。",S:oru('S2 HJ','D7'),a:s=>s.b?['go']:['unit:10'],want:a=>a.t==='bet',no:'間が広いので、勝負しよう',done:"7が出て、当たり。場から10もらえました。"},
+ {pre:["Aは1、Kは13と数えます。<b>端の数字そのものは、はずれ</b>。3と7なら、当たりは4・5・6だけです。"],say:"今度は4と6で、間は5だけ。自信がなければ<b>降りる</b>のが基本です。降りても、何も払いません。",S:oru('C4 D6','SK'),a:['fold'],act:{t:'fold'},no:'当たりは5だけ。ここは降りよう',done:["参加料のほかは、何も減りませんでした。","ただし、<b>間が1つだけ</b>のときと、<b>同じ数字が2枚</b>のときは、当たれば10倍。場にある分まで、もらえます。少しだけ賭けてみるのも手です。"]},
+ {pre:["場にたまった全額を賭けるのが、名前の由来の<b>オール</b>。当たれば総取り、はずれると場が2倍になります。"],say:"AとKなら、間は2〜Q。ほとんど当たります。オールしよう。",S:oru('SA DK','H9',{pot:36}),a:s=>s.b===36?['go']:['max'],want:a=>a.t==='bet'&&a.x===36,no:'「オール」を押して、勝負しよう',done:["当たって、36を総取り。","場が空になったので、全員が参加料を出しなおして続けます。決まった回数で終わり、場に残った分はみんなで分けます。"]}];
+G.ooru=['2枚の間の数字を引く。終わったときに、チップが増えている','間の数字が出ないと、賭けた分を場に払う'];
+
 /* ---- ゴルフ ---- */
 const golf=(g,u,x={})=>()=>{const a=C(g),d=C(x.top||''),di=C(x.dis||'C9'),p=rest(52,a.concat(d,di),31),o=[1,2].map(()=>p.splice(0,6));return mk('golf',3,{len:1},Object.assign({bd:[a].concat(o),u:[range(6,i=>u.includes(i))].concat(x.u||[[true,false,false,false,true,false],[false,true,false,true,false,false]]),deck:p.concat(d.slice().reverse()),dis:di,cur:null,fr:'',last:-1,at:null,turn:0,phase:'draw'},x.S))};
 LES.golf=[

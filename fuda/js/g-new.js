@@ -97,6 +97,39 @@ FD.reg({
   cpu(V,p,r){const k=1+(r()*3|0),L=Object.entries(V.odds[k]),W=L.map(([,o])=>1/o);let x=r()*sum(W),i=0;while(i<L.length-1&&(x-=W[i])>0)i++;const u=Math.max(1,Math.min(V.chip[p],Math.ceil(V.o.buy/20)*(k>1?1:1+(r()*3|0))));return{t:'bet',b:[{k,p:[...L[i][0]].map(Number),x:u}]}}
 });
 
+/* ================= オール ================= 2枚の間の数字を引けば勝ち。場にたまった分だけ賭けられる */
+const btw=h=>{const a=h.map(rank).sort((x,y)=>x-y);return{lo:a[0],hi:a[1],k:a[1]-a[0]-1,pair:a[0]===a[1]}};
+const aHit=(h,c)=>{const b=btw(h),r=rank(c);return b.pair?r===b.lo:r>b.lo&&r<b.hi};
+const aMul=(h,o)=>{const b=btw(h);return o.x10&&(b.pair||b.k===1)?10:1};
+const aOk=(h,o)=>{const b=btw(h);return b.k>0||b.pair&&o.x10};
+FD.oru={btw,hit:aHit,mul:aMul,ok:aOk};
+FD.reg({
+  id:'ooru',cat:'trump',name:'オール',min:2,max:6,n:4,sub:'2〜6人',cash:true,lv:true,
+  opts:[BUY[0],{k:'an',l:'参加料',c:[[1,'1'],[2,'2'],[5,'5'],[10,'10']],d:2},{k:'len',l:'回数',c:[[3,'3回'],[5,'5回'],[10,'10回']],d:5},{k:'x10',l:'間が1つ・同じ数字2枚は10倍',b:1,d:true},BUY[1]],
+  all:S=>[S.hand,S.deck,S.dis,S.dr==null?[]:[S.dr]],
+  init(S){S.chip=Array(S.n).fill(S.o.buy);S.out=Array(S.n).fill(false);S.pot=0;S.dl=rnd(S)*S.n|0;this.deal(S)},
+  live:S=>range(S.n).filter(q=>!S.out[q]),
+  /* 参加料。足りない人は、あるだけ出す */
+  ante(S){this.live(S).forEach(q=>{const x=Math.min(S.o.an,S.chip[q]);S.chip[q]-=x;S.pot+=x});ev(S,'chip',-1)},
+  deal(S){S.round++;S.c0=S.chip.slice();do S.dl=(S.dl+1)%S.n;while(S.out[S.dl]);const d=shuffle(S,range(52));S.hand=range(S.n,q=>S.out[q]?[]:[d.pop(),d.pop()].sort((a,b)=>rank(a)-rank(b)));S.deck=d;S.dis=[];S.sh=Array(S.n).fill(false);S.did=Array(S.n).fill('');S.bets=Array(S.n).fill(null);S.dr=null;S.sum=null;S.left=this.live(S).length;S.turn=S.dl;S.phase='play';ev(S,'deal');this.ante(S);this.go(S)},
+  go(S){if(!S.left){this.end(S);return}do S.turn=(S.turn+1)%S.n;while(S.out[S.turn]||S.did[S.turn]);S.phase='play'},
+  actors(S){return S.phase==='play'?[S.turn]:[]},auto(S){return S.phase==='show'?S.dr==null?1000:2100:0},def:()=>({t:'fold'}),
+  act(S,p,a){if(S.phase!=='play'||p!==S.turn)bad();
+    if(a.t==='fold'){S.did[p]='降り';S.left--;ev(S,'pass',p,'降りる');this.go(S);return}
+    if(a.t!=='bet')bad();const x=a.x|0;if(!aOk(S.hand[p],S.o))bad('間の数字がありません');if(x<1||x>Math.min(S.pot,S.chip[p]))bad('賭ける数を確かめてください');
+    S.chip[p]-=x;S.bets[p]=[x];S.x=x;S.al=x===S.pot;S.sh[p]=true;S.did[p]='勝負';S.dr=null;S.w=0;S.phase='show';ev(S,'chip',p);ev(S,S.al?'rev':'say',p,S.al?'オール！':x+'で勝負')},
+  step(S){if(S.phase!=='show')return;const p=S.turn;if(S.dr==null){S.dr=S.deck.pop();S.hitn=aHit(S.hand[p],S.dr);S.w=S.hitn?Math.min(S.pot,S.x*aMul(S.hand[p],S.o)):-S.x;ev(S,S.hitn?'yaku':'flip',p,S.hitn?'当たり！':'はずれ');return}
+    if(S.hitn){S.chip[p]+=S.x+S.w;S.pot-=S.w}else S.pot+=S.x;S.did[p]=(S.w>0?'＋':'−')+Math.abs(S.w);S.bets[p]=null;S.dis.push(S.dr);S.dr=null;S.left--;ev(S,'settle',p);if(S.pot<1&&S.left){ev(S,'say',-1,'場が空になったので、参加料を出しなおします');this.ante(S)}this.go(S)},
+  end(S){S.chip.forEach((c,q)=>{if(c<1)S.out[q]=true});const L=this.live(S),fin=S.round>=S.o.len||L.length<2;S.sh=S.sh.map(()=>true);
+    if(fin&&S.pot>0){const A=L.length?L:range(S.n),k=Math.floor(S.pot/A.length);A.forEach((q,i)=>S.chip[q]+=k+(i<S.pot%A.length?1:0));S.spl=k;S.pot=0}
+    S.sum={d:S.chip.map((c,q)=>c-S.c0[q]),fin};S.phase='end';ev(S,'settle',-1,'',{d:S.sum.d});if(fin)quit(S)},
+  quit,leave(S,p){S.out[p]=true;if(S.phase==='end')return;if(!S.did[p]){S.did[p]='降り';S.left--;if(S.phase==='play'&&S.turn===p)this.go(S)}},next,
+  view(S,p){const V=clone(S);V.rs=0;V.deck=S.deck.length;V.hand=S.hand.map((h,q)=>q===p||S.sh[q]?h:h.map(()=>null));return V},
+  cpu(V,p,r,lv){const h=V.hand[p],b=btw(h),mx=Math.min(V.pot,V.chip[p]);if(!aOk(h,V.o)||mx<1)return{t:'fold'};const seen=h.concat(V.dis,V.hand.flatMap((x,q)=>q!==p&&V.sh[q]?x:[])),un=range(52).filter(c=>!seen.includes(c)),q=un.filter(c=>aHit(h,c)).length/un.length,m=aMul(h,V.o);
+    if(m>1)return r()<[.5,.3,.12][lv]?{t:'bet',x:Math.max(1,Math.min(mx,Math.ceil(V.pot/10)))}:{t:'fold'};
+    const e=2*q-1+(lv?0:(r()-.35)*.5);if(e<=(lv>1?.02:-.06))return{t:'fold'};const x=lv>1?V.chip[p]*e*.9:V.chip[p]*(.06+Math.max(0,e)*.55)*(.7+r()*.6);return{t:'bet',x:Math.max(1,Math.min(mx,Math.round(x)))}}
+});
+
 /* ================= ゴルフ ================= 6枚の合計を小さくする */
 const gv=c=>{const r=rank(c);return r===13?0:r===2?-2:r>10?10:r};
 /* 縦に同じ数字がそろうと0点（2だけは、そろってもマイナスのまま） */

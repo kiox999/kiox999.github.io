@@ -51,6 +51,19 @@ UI.keiba={cw:60,draw(V,me,s){const bet=V.phase==='bet'&&!V.bets[me]&&!V.out[me],
     if(a==='clr'){s.b=[];s.p=[];return}if(a==='go')return{t:'bet',b:s.b}},
   sum(V,me){const x=cashSum(V,me);x.sub=V.sum.f.map((h,i)=>`${i+1}着 ${SC(h)}`).join('　');return x}};
 
+/* ---- オール ---- */
+const OR=FD.oru,rn=r=>FD.RN[r];
+UI.ooru={cw:80,draw(V,me,s){const E=V.phase==='end',my=V.phase==='play'&&V.turn===me,sh=V.phase==='show',f=sh?V.turn:me,h=V.hand[f]||[],b=h[0]!=null&&h.length?OR.btw(h):null,ok=b&&OR.ok(h,V.o),m=b?OR.mul(h,V.o):1,mx=Math.min(V.pot,V.chip[me]);s.b=Math.min(s.b||0,mx);
+  const w=b?b.pair?`もう1枚 ${rn(b.lo)}`:b.k>1?`${rn(b.lo+1)}〜${rn(b.hi-1)}`:b.k===1?rn(b.lo+1):'間なし':'',cw=Math.min(118*env.big,(Math.min(env.TW,760)-64)/3.3,env.H*(env.H<700?.137:.17));
+  return{top:`${V.round}／${V.o.len}回`,seats:seats(V,q=>({on:!E&&V.turn===q,dim:V.out[q]&&!V.hand[q].length,t:num(V.chip[q]),h:V.hand[q].length?`<div class="hc">${V.hand[q].map((c,i)=>card(c,{k:c==null?`x${q}_${i}`:undefined,cls:'tiny'})).join('')}</div><i class="cnt">${sh&&V.turn===q?`${chs(V.x,1)}${V.x}`:V.did[q]}</i>`:''})),
+    mid:`<div class="oru"><div class="pot" data-z="pot">${chs(V.pot)}<span>場 ${num(V.pot)}</span></div>${h.length?`<p class="ph">${f===me?'あなたの札':nm(f)+'の札'}${sh?`　${num(V.x)}で勝負${V.al?'（オール）':''}`:''}</p><div class="orr" style="--cw:${cw.toFixed(1)}px" data-z="deck">${card(h[0],{k:h[0]==null?'o0':undefined})}<div class="orm">${sh&&V.dr!=null?card(V.dr,{f:'deck',cls:V.hitn?'glow':'bad'}):`<span class="c slot"></span><b>${sh?'？':w||'？'}</b>`}</div>${card(h[1],{k:h[1]==null?'o1':undefined})}</div><p class="ph orw">${sh&&V.dr!=null?V.hitn?`当たり！ ＋${V.w}`:`はずれ −${V.x}`:b?!ok?'間の数字がないので、降りるしかない':`${b.pair?`同じ数字の${rn(b.lo)}`:`間の<strong>${w}</strong>`}を引けば勝ち${m>1?`。<strong>${m}倍</strong>`:''}`:''}</p>`:'<p class="ph">観戦中</p>'}</div>`,
+    low:meRow(me,`${money(V)}${my&&ok&&mx?`<div class="chipsel">${[1,5,10,50,100].filter(x=>x===1||x<=mx).map(x=>`<button type="button" class="ck k${x}" data-a="unit:${x}">${x}</button>`).join('')}</div>`:V.did[me]?`<span class="hn">${V.did[me]}</span>`:''}`),
+    msg:my?!ok?'':s.b?`${s.b}賭ける`:mx?`賭ける？ 降りる？（${mx}まで）`:'チップがないので賭けられない':sh?'':E?'':who(V,V.turn),
+    btns:my?btn('fold','降りる')+(ok&&mx?(s.b?btn('clr','取り消す'):'')+btn('max',V.pot<=V.chip[me]?`オール<small>${V.pot}</small>`:`全部<small>${mx}</small>`)+btn('go','勝負','pri',!s.b):''):'',hand:''}},
+  on(V,me,s,a,v){const mx=Math.min(V.pot,V.chip[me]);if(a==='unit'){s.b=Math.min(mx,(s.b||0)+ +v);return}if(a==='max'){s.b=mx;return}if(a==='clr'){s.b=0;return}if(a==='fold')return{t:'fold'};if(a==='go')return{t:'bet',x:s.b}},
+  tip(V,me,s,a){if(a.t==='fold')return['降りる','fold'];s.b=a.x;return[`${a.x}で勝負`,'go']},
+  sum(V,me){const x=cashSum(V,me);if(V.sum.fin&&V.spl)x.sub=`場に残った分は、${V.spl}ずつ分けました`;else if(V.pot)x.sub=`場に${V.pot}残っています`;return x}};
+
 /* ---- ゴルフ ---- */
 const GF=FD.golf;
 UI.golf={cw:70,draw(V,me){const E=V.phase==='end',my=V.turn===me&&!E,dr=my&&V.phase==='draw',pu=my&&V.phase==='put',g=V.bd[me],u=V.u[me];
