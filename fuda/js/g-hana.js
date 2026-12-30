@@ -61,12 +61,14 @@ const flow={all:S=>[S.hand,S.field,S.deck,S.cap,S.drawn==null?[]:S.drawn,S.out?S
 function cardVal(V,p,c){ // 持っている役の進みぐあいを見た札の価値
   const me=V.cap[p],h=x=>me.includes(x),opp=V.n===2?V.cap[1-p]:[],gone=x=>V.cap.some((q,i)=>i!==p&&q.includes(x));
   let v=[9,3.4,3,1][kind(c)];if(c===40)v=6;if(c===SAKE)v=V.g==='koikoi'&&V.o.sake?10:5;
-  if(V.g==='hanaawase'||V.g==='mushi')v=PT[kind(c)]*.8;
+  if(V.g==='hanaawase'||V.g==='mushi'||V.g==='hachi')v=PT[kind(c)]*.8;
+  if(V.g==='hachi'){const T=[[[0,8,28,44],3],[[1,5,9],2],[[21,33,37],2]];T.forEach(([s,n])=>{if(!s.includes(c))return;if(!s.some(gone))v+=2+s.filter(h).length*n*2;V.cap.forEach((q,i)=>{if(i!==p&&s.every(x=>x===c||q.includes(x)))v+=14})});if(kind(c)===2&&c!==42){const t=me.filter(x=>kind(x)===2&&x!==42).length;v+=t*.8}return v}
   if(V.g==='mushi'){if(c===ONI)v=6;MU.forEach(([,p,s])=>{if(s.includes(c)){if(!s.some(gone))v+=p*.12+p*.2*s.filter(h).length;if(s.every(x=>x===c||opp.includes(x)))v+=p*.8}});return v}
   [[24,36,20],[1,5,9],[21,33,37]].forEach(s=>{if(s.includes(c)&&!s.some(gone))v+=1.5+3*s.filter(h).length;
     if(V.g==='koikoi'&&s.includes(c)&&s.every(x=>x===c||opp.includes(x)))v+=6});
   return v;
 }
+const HX=()=>Object.assign(FD.hana,{flow,dealHana,best,pickBest});
 function moves(V,p){const o=[];V.hand[p].forEach(c=>{const m=same(V,c);if(need(V,c))m.forEach(to=>o.push({t:'play',c,to}));else o.push({t:'play',c})});return o}
 function scoreMove(V,p,a){
   const m=same(V,a.c),g=!m.length?[]:need(V,a.c)?[a.c,a.to]:[a.c,...m];
@@ -95,6 +97,7 @@ function sim(V,p,a,r,goKoi){
 }
 const mean=(n,f)=>{let s=0;for(let i=0;i<n;i++)s+=f();return s/n};
 
+HX();
 FD.reg(Object.assign({},flow,{
   id:'koikoi',cat:'hana',name:'こいこい',min:2,max:2,n:2,sub:'2人',lv:true,
   opts:[{k:'len',l:'長さ',c:[[3,'3か月'],[6,'6か月'],[12,'12か月']],d:3},{k:'sake',l:'花見・月見で一杯',b:1,d:true},{k:'x7',l:'7文以上は2倍',b:1,d:true},{k:'kaeshi',l:'こいこい返しは2倍',b:1,d:true},{k:'te',l:'手四・くっつき',b:1,d:true}],

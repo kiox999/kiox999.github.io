@@ -1,6 +1,6 @@
 /* ルールとCPUの自動対戦テスト： node play.js [ゲーム] [回数] */
 const fs=require('fs'),path=require('path'),J=path.join(__dirname,'../js/');
-['core','g-hana','g-trump','g-trick','g-cash','g-more','g-ofc','g-canasta','g-barbu','g-bridge','g-new','g-plus'].forEach(f=>{if(fs.existsSync(J+f+'.js'))require(J+f+'.js')});
+['core','g-hana','g-trump','g-trick','g-cash','g-more','g-ofc','g-canasta','g-barbu','g-bridge','g-new','g-plus','g-deep'].forEach(f=>{if(fs.existsSync(J+f+'.js'))require(J+f+'.js')});
 const FD=globalThis.FD;
 /* 使っている札がつねに同じ組であることを確かめる */
 function cards(S){const o=[];const w=v=>{if(Array.isArray(v))v.forEach(w);else if(typeof v==='number')o.push(v)};(FD.games[S.g].all?FD.games[S.g].all(S):[]).forEach(w);return o.sort((a,b)=>a-b).join()}
