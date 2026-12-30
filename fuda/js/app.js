@@ -28,10 +28,10 @@ const se=(k,v=.6,t=0,rate=1)=>{const a=ctx();if(!SET.cv||!a||a.state!=='running'
 const pon=(f,d,v)=>{const a=ctx();if(!SET.sv||!a||a.state!=='running')return;const t=a.currentTime,g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*SET.sv/50,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);g.connect(a.destination);[[f,1],[f*2,.18]].forEach(([q,k])=>{const o=a.createOscillator(),h=a.createGain();o.frequency.value=q;h.gain.value=k;o.connect(h).connect(g);o.start(t);o.stop(t+d+.02)})};
 /* 高さが動く短い音 [波形,はじめ,おわり,音量,長さ,遅れ] */
 const tn=(w,a,b,v,d,l)=>{const c=ctx();if(!SET.sv||!c||c.state!=='running')return;const t=c.currentTime+(l||0),o=c.createOscillator(),g=c.createGain();o.type=w;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*SET.sv/50,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)};
-const SND={count:()=>pon(523.3,.26,.13),go:()=>pon(1046.5,.7,.13),card:()=>se('place',.8,0,env.hana?.9:1),draw:()=>se('draw',.8,0,env.hana?.92:1),dart:(k,x={})=>{const T=[['sine',190,55,.24,.13,0],['triangle',900,300,.04,.03,0]],P=(f,t,v=.3,d=.5)=>pluck(f,t,v,d);
+const SND={count:()=>pon(523.3,.26,.13),go:()=>pon(1046.5,.7,.13),card:()=>se('place',.8,0,env.hana?.9:1),draw:()=>se('draw',.8,0,env.hana?.92:1),dart:(k,x={})=>{/* 刺さる音：高いところから一気に落ちる「ぴちゅん」に、ボードの「トン」を重ねる */const T=[['sine',3400,1100,.11,.055,0],['square',1400,300,.035,.03,0],['sine',1500,520,.07,.07,.045],['sine',190,55,.24,.13,.02]],P=(f,t,v=.3,d=.5)=>pluck(f,t,v,d);
   if(k==='dud'){tn('sine',120,70,.14,.1,0);return}T.forEach(y=>tn(...y));
   /* マーク：1つめ、2つめ、3つめと音が上がる */
-  if(k==='dart'||k==='bull')P([0,440,554.4,659.3][x.m||1],.05,.24,.3);
+  if(k==='dart'||k==='bull')P([0,440,554.4,659.3][x.m||1],.09,.24,.3);if(k==='bull'){tn('sine',1320,1310,.09,.4,.06);tn('sine',1760,1750,.06,.5,.14)}
   if(k==='open')[523.3,659.3,784,1046.5].forEach((f,i)=>P(f,.06+i*.07,.3));
   if(k==='cut'){tn('sawtooth',620,110,.07,.24,.05);P(196,.08,.34,.5)}
   /* 得点：チャリン。続けて入るほど高くなる */
