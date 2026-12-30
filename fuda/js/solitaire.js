@@ -59,12 +59,25 @@ class Sol{
   dealOrder(){const o=[];for(let j=0;j<14;j++)this.S.t.forEach(a=>{if(a[j])o.push(a[j].c)});return o}
   /* 完成：積んだ札が、上から順に跳ねながら落ちていく。触ると終わる */
   party(done){if(still()||this.S.les){done();return}const D=this.dims(),W=this.box.clientWidth,H=this.box.clientHeight,q=Math.min(2,devicePixelRatio||1),cv=document.createElement('canvas');cv.width=W*q;cv.height=H*q;cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:2000;touch-action:none';this.box.appendChild(cv);const g=cv.getContext('2d');g.scale(q,q);
-    const src=this.partySrc(),cw=D.cw,ch=D.ch,n=src.length,im=src.map(([c])=>{const i=new Image();i.src=FD.img('t'+c%100);return i}),B=[];let k=0,t0=0,end=false,lt=0;const r=Math.random,step=Math.min(75,3600/n);
+    const src=this.partySrc(),cw=D.cw,ch=D.ch,n=src.length,im=src.map(([c])=>{const i=new Image();i.src=FD.img('t'+c%100);return i}),B=[];let k=0,t0=0,end=false,lt=0;const r=Math.random,step=Math.min(75,3600/n),sc=Math.max(.7,W/700);
+    /* 見せ方は4通り。毎回ちがうものを出す：0 跳ねて落ちる 1 花火のように散る 2 うずを巻いて広がる 3 ひらひら舞い上がる */
+    const ty=FD.partyN=FD.partyT!=null?FD.partyT:((FD.partyN==null?r()*4|0:FD.partyN+1+(r()*3|0))%4),cx=W/2-cw/2,cy=H/2-ch/2;
     const fin=()=>{if(end)return;end=true;cv.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).onfinish=()=>cv.remove();done()};cv.addEventListener('pointerdown',e=>{e.stopPropagation();fin()});
+    const put=b=>{if(!(b.i.complete&&b.i.naturalWidth))return;if(b.ro){g.save();g.translate(b.x+cw/2,b.y+ch/2);g.rotate(b.ro);g.drawImage(b.i,-cw/2,-ch/2,cw,ch);g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=.6;g.strokeRect(-cw/2,-ch/2,cw,ch);g.restore()}else{g.drawImage(b.i,b.x,b.y,cw,ch);g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=.6;g.strokeRect(b.x,b.y,cw,ch)}};
     const f=t=>{if(end)return;if(!cv.isConnected){end=true;return}if(!t0)t0=lt=t;const dt=Math.min(32,t-lt)/16.7;lt=t;
-      while(k<n&&t-t0>k*step){const[c,x,y]=src[k];B.push({i:im[k],x,y,vx:(r()<.5?-1:1)*(1.6+r()*4.2)*Math.max(.7,W/700),vy:y>H*.35?-Math.sqrt(.84*(y-H*.04)*(.45+r()*.55)):-r()*5-1});const e=this.el[c];if(e)e.style.visibility='hidden';if(k%4===0)this.cb.snd('deal');k++}
-      let live=0;B.forEach(b=>{if(b.x<-cw||b.x>W)return;live++;for(let s=0;s<2;s++){b.x+=b.vx*dt/2;b.vy+=.42*dt/2;b.y+=b.vy*dt/2;if(b.y>H-ch){b.y=H-ch;b.vy*=-.78;if(Math.abs(b.vy)<2)b.vy=-4}if(b.i.complete&&b.i.naturalWidth){g.drawImage(b.i,b.x,b.y,cw,ch);g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=.6;g.strokeRect(b.x,b.y,cw,ch)}}});
-      if(k>=n&&!live||t-t0>7500){fin();return}requestAnimationFrame(f)};requestAnimationFrame(f)}
+      while(k<n&&t-t0>k*step){const[c,x,y]=src[k],a=r()*6.2832,b={i:im[k],x,y,ro:0};
+        if(ty===0){b.vx=(r()<.5?-1:1)*(1.6+r()*4.2)*sc;b.vy=y>H*.35?-Math.sqrt(.84*(y-H*.04)*(.45+r()*.55)):-r()*5-1}
+        else if(ty===1){const sp=(4+r()*8)*sc;b.vx=Math.cos(a)*sp;b.vy=Math.sin(a)*sp-7;b.vr=(r()-.5)*.5}
+        else if(ty===2){b.an=Math.atan2(y-cy,x-cx);b.rd=Math.hypot(x-cx,y-cy);b.w=(.05+r()*.03)*(k%2?1:-1)}
+        else{b.vx=(r()-.5)*2.4*sc;b.vy=-(2.2+r()*3.6);b.ph=a;b.vr=(r()-.5)*.1}
+        B.push(b);const e=this.el[c];if(e)e.style.visibility='hidden';if(k%4===0)this.cb.snd('deal');k++}
+      if(ty)g.clearRect(0,0,W,H);let live=0;B.forEach(b=>{
+        if(ty===0){if(b.x<-cw||b.x>W)return;live++;for(let s=0;s<2;s++){b.x+=b.vx*dt/2;b.vy+=.42*dt/2;b.y+=b.vy*dt/2;if(b.y>H-ch){b.y=H-ch;b.vy*=-.78;if(Math.abs(b.vy)<2)b.vy=-4}put(b)}return}
+        if(ty===1){if(b.y>H+ch||b.x<-cw*2||b.x>W+cw)return;b.x+=b.vx*dt;b.vy+=.34*dt;b.y+=b.vy*dt;b.ro+=b.vr*dt}
+        else if(ty===2){if(b.rd>Math.hypot(W,H)*.62+ch)return;b.an+=b.w*dt;b.rd+=(1.6+b.rd*.014)*dt;b.x=cx+Math.cos(b.an)*b.rd;b.y=cy+Math.sin(b.an)*b.rd;b.ro=b.an+1.5708}
+        else{if(b.y<-ch*1.4)return;b.ph+=.07*dt;b.x+=(b.vx+Math.sin(b.ph)*2.2)*dt;b.vy-=.03*dt;b.y+=b.vy*dt;b.ro=Math.sin(b.ph)*.5}
+        live++;put(b)});
+      if(k>=n&&!live||t-t0>(ty?9000:7500)){fin();return}requestAnimationFrame(f)};requestAnimationFrame(f)}
   partySrc(){const o=[];if(this.S.k==='spider'){for(let j=12;j>=0;j--)this.S.done.forEach(a=>{const c=a[j],m=this.el[c]?new DOMMatrix(this.el[c].style.transform):{e:0,f:0};o.push([c,m.e,m.f])});return o}
     for(let j=12;j>=0;j--)for(let i=0;i<4;i++)if(this.S.f[i][j]!=null){const[x,y]=this.pos(['f',i]);o.push([this.S.f[i][j],x,y])}return o}
   constructor(box,k,o,saved,cb){this.box=box;this.cb=cb;this.h=[];this.S=saved||deal(k,o,(Math.random()*2**31)|0);this.el={};this.box.innerHTML='';this.vis=new Set();this.st='';this.slots();this.draw(true);

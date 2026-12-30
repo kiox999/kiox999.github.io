@@ -110,46 +110,110 @@ G.clock={name:'グランドファーザーズ・クロック',tn:'グランド�
     tLay(S,D,C,L,ty,D.hv-ty-.02,.3,D.wide?7.4:0);return{C,L}},
   hint(S,seen){return fHint(this,S,seen)}};
 
+
+/* ================= 悪党（スカウンドレル） ================= 44枚の迷宮。♠♣は魔物、♦は武器、♥は薬 */
+const scNext=S=>{if(S.hp<=0){S.hp=0;S.dead=1;return}const left=S.room.filter(c=>c!=null).length;if(S.st.length&&left<=1){S.n=0;S.pot=0;S.ran=0;range(4).forEach(i=>{if(S.room[i]==null&&S.st.length)S.room[i]=S.st.pop()})}};
+const scUse=(S,c)=>S.wp!=null&&(!S.wk.length||hi(c)<=hi(top(S.wk)));
+const scRun=S=>!S.dead&&!S.ran&&!S.n&&S.room.every(c=>c!=null);
+G.scoundrel={name:'悪党',op:[TL(0)],
+  deal(o,seed){const d=shuffle({rs:seed},range(52).filter(c=>suit(c)===0||suit(c)===3||rank(c)>1&&rank(c)<11));return mk('scoundrel',o,seed,{room:range(4,()=>d.pop()),st:d,hp:20,wp:null,wk:[],out:[],n:0,pot:0,ran:0,dead:0})},
+  grid:()=>({w:4,h:3.75,max:112}),stock:()=>[0,2.5],
+  srcs:S=>S.dead?[]:range(4).filter(i=>S.room[i]!=null).map(i=>'m'+i),
+  opts(S,k){if(k[0]!=='m'||S.dead)return[];const i=+k[1],c=S.room[i];if(c==null)return[];const v=hi(c),s=suit(c),end=S=>{S.room[i]=null;S.n++;scNext(S)};
+    if(s===2)return[{to:'wp',c:[c],go(S){S.out.push(...(S.wp!=null?[S.wp]:[]),...S.wk);S.wp=c;S.wk=[];end(S)}}];
+    if(s===1)return[{to:'x',c:[c],go(S){if(!S.pot){S.hp=Math.min(20,S.hp+v);S.pot=1}S.out.push(c);end(S)}}];
+    const O=[];if(scUse(S,c))O.push({to:'wp',ask:1,c:[c],go(S){S.hp-=Math.max(0,v-hi(S.wp));S.wk.push(c);end(S)}});O.push({to:'fist',ask:1,c:[c],go(S){S.hp-=v;S.out.push(c);end(S)}});return O},
+  cmd(X,k){const S=X.S;if(k==='run'&&scRun(S))X.run({go(S){S.st.unshift(...S.room);S.room=range(4,()=>S.st.pop());S.ran=1}},'flip')},
+  won:S=>!S.dead&&!S.st.length&&S.room.every(c=>c==null),
+  dead:S=>S.dead?['力尽きた','体力がなくなりました']:null,score:S=>`残った体力 ${S.hp}`,
+  btn:S=>btn('s:x:run',S.ran?'続けては避けられない':'この部屋を避ける','',!scRun(S)),
+  lay(S,D){const C=[],L=[],lim=S.wk.length?hi(top(S.wk)):0;S.room.forEach((c,i)=>{L.push({x:i,y:0});if(c!=null)C.push({c,x:i,y:0,u:1,s:'m'+i})});
+    L.push({x:0,y:1.22,k:'wp',t:'武器'},{x:3,y:1.22,k:'fist',t:'素手'},{x:0,y:2.5},{x:1,y:2.5,t:'捨'});if(S.wp!=null)C.push({c:S.wp,x:0,y:1.22,u:1,s:'wp',d:'wp'});S.wk.forEach((c,j)=>C.push({c,x:.34*(j+1),y:1.22,u:1,dim:1}));
+    S.st.forEach(c=>C.push({c,x:0,y:2.5,u:0}));S.out.forEach(c=>C.push({c,x:1,y:2.5,u:1,dim:1}));
+    L.push({x:2,y:2.5,w:2,cls:'lbl hp'+(S.hp<8?' low':''),h:`<small>体力</small><b>${S.hp}</b><small>／20</small>`},{x:0,y:3.52,w:4,cls:'lbl',h:`迷宮 のこり${S.st.length}枚${S.wp!=null?`　武器 ${hi(S.wp)}${lim?`（${lim}以下の魔物に使える）`:''}`:''}${S.pot?'　薬はこの部屋ではもう効かない':''}`});return{C,L}},
+  hint(S){const R=range(4).filter(i=>S.room[i]!=null),c=i=>S.room[i],W=R.filter(i=>suit(c(i))===2).sort((a,b)=>hi(c(b))-hi(c(a)))[0],P=R.filter(i=>suit(c(i))===1).sort((a,b)=>hi(c(b))-hi(c(a)))[0],M=R.filter(i=>suit(c(i))%3===0).sort((a,b)=>hi(c(b))-hi(c(a)));
+    const dmg=i=>scUse(S,c(i))?Math.max(0,hi(c(i))-hi(S.wp)):hi(c(i));if(scRun(S)&&M.length>2&&W==null&&M.reduce((a,i)=>a+dmg(i),0)-dmg(M[M.length-1])>=Math.min(S.hp,14))return{f:'この部屋を避ける'};
+    if(W!=null&&(S.wp==null||hi(c(W))>hi(S.wp)||S.wk.length&&hi(top(S.wk))<8))return{c:[c(W)],t:`${nm(c(W))}を武器にする`};
+    const big=M.find(i=>scUse(S,c(i)));if(big!=null)return{c:[c(big)],t:`${nm(c(big))}を武器でたおす`,k:'wp'};
+    if(P!=null&&!S.pot&&S.hp<=20-Math.min(hi(c(P)),4))return{c:[c(P)],t:`${nm(c(P))}の薬を飲む`};const o=R.slice().sort((a,b)=>(suit(c(a))%3?0:hi(c(a)))-(suit(c(b))%3?0:hi(c(b))))[0];
+    return o==null?null:{c:[c(o)],t:suit(c(o))%3?`${nm(c(o))}を取る`:`${nm(c(o))}を素手でたおす`,k:suit(c(o))%3?null:'fist'}}};
+
+/* ================= カードキャプチャー ================= 2・3・4とジョーカーの弱い山から始めて、敵の札を取って強くなる */
+const ccFace=c=>id(c)<52&&hi(c)>10,ccJ=c=>id(c)>=52;
+const ccSum=(pk,t)=>{const N=pk.filter(c=>!ccJ(c));if(!N.length||N.some(c=>suit(c)!==suit(t)))return-1;return N.reduce((a,c)=>a+hi(c),0)+(pk.length-N.length)*Math.max(...N.map(hi))};
+function ccDraw(S){while(S.hand.length<4){if(!S.pd.length){if(!S.dis.length)break;S.pd=shuffle({rs:S.seed+S.mv*7+S.dis.length},S.dis);S.dis=[]}S.hand.push(S.pd.pop())}S.phase='cap';if(!S.hand.length)S.dead=2}
+function ccTurn(S){if(S.lost.some(ccFace)){S.dead=1;return}const L=S.row.filter(c=>c!=null);S.row=range(4,i=>i<4-L.length?null:L[i-(4-L.length)]);for(let i=3;i>=0;i--)if(S.row[i]==null&&S.ed.length)S.row[i]=S.ed.pop();
+  if(S.row.every(c=>c==null))return;if(S.hand.length)S.phase='dis';else ccDraw(S)}
+const ccGone=(S,cs)=>{S.hand=S.hand.filter(c=>!cs.includes(c))};
+G.capture={name:'カードキャプチャー',tn:'カード<br>キャプチャー',op:[TL(0)],custom:1,
+  deal(o,seed){const R={rs:seed},pd=shuffle(R,range(54).filter(c=>c>=52||rank(c)>1&&rank(c)<5)),ed=shuffle(R,range(52).filter(c=>rank(c)===1||rank(c)>4)),row=[];while(row.length<4){const c=ed.pop();if(ccFace(c))ed.unshift(c);else row.push(c)}
+    const S=mk('capture',o,seed,{ed,row,pd,hand:[],dis:[],lost:[],phase:'cap',dead:0});ccDraw(S);return S},
+  grid:()=>({w:6,h:3.35,max:104}),stock:()=>[0,1.85],
+  srcs:()=>[],opts:()=>[],
+  won:S=>!S.dead&&!S.ed.length&&S.row.every(c=>c==null),
+  dead:S=>S.dead===1?['負け','絵札かAを、敵に取られました']:S.dead?['負け','手札がなくなりました']:null,score:S=>`自分の札 ${S.pd.length+S.dis.length+S.hand.length}枚`,
+  btn(S,X){const n=X.pk.length;if(S.dead)return'';return S.phase==='dis'?btn('s:x:draw',n?`${n}枚捨てて引く`:'このまま引く','pri'):btn('s:x:give','取らせる','',n!==1)+btn('s:x:sac',X.sac?'やめる':'犠牲にする','',n!==2)},
+  lay(S,D,X){const C=[],L=[],pk=X.pk,cap=S.phase==='cap';S.ed.forEach(c=>C.push({c,x:0,y:0,u:0}));L.push({x:0,y:0},{x:5,y:0,t:'失'},{x:0,y:1.85},{x:5,y:1.85,t:'捨'});
+    S.row.forEach((c,i)=>{L.push({x:1+i,y:0});if(c!=null)C.push({c,x:1+i,y:0,u:1,s:'e'+i,tg:cap&&(X.sac?pk.length===2:pk.length>0&&ccSum(pk,c)>=hi(c))})});S.lost.forEach(c=>C.push({c,x:5,y:0,u:1,dim:1}));
+    S.pd.forEach(c=>C.push({c,x:0,y:1.85,u:0}));S.dis.forEach(c=>C.push({c,x:5,y:1.85,u:0}));S.hand.forEach((c,j)=>C.push({c,x:1+j,y:1.85,u:1,s:'h'+c,pick:pk.includes(c)}));
+    const N=pk.filter(c=>!ccJ(c)),one=N.length&&N.every(c=>suit(c)===suit(N[0])),sm=one?ccSum(pk,N[0]):0;
+    L.push({x:0,y:1.03,w:1,cls:'lbl sm',h:`敵 ${S.ed.length}`},{x:5,y:1.03,w:1,cls:'lbl sm',h:`${S.lost.length}`},{x:0,y:2.88,w:1,cls:'lbl sm',h:`山 ${S.pd.length}`},{x:5,y:2.88,w:1,cls:'lbl sm',h:`${S.dis.length}`},
+      {x:1,y:1.12,w:4,cls:'lbl',h:S.dead?'':S.phase==='dis'?'いらない手札を選んで、引きなおす':X.sac?'山の下へ送る敵を選ぶ':!pk.length?'手札を選んで、同じマークの敵を取る':one?`${FD.SU[suit(N[0])]} 合計 <b>${sm}</b>`:N.length?'マークをそろえる':'ジョーカーは、ほかの札といっしょに'},
+      {x:1,y:2.92,w:4,cls:'lbl sm',h:'J 11　Q 12　K 13　A 14'});return{C,L}},
+  cmd(X,k){const S=X.S,pk=X.pk.slice();if(S.dead)return;
+    if(k==='draw'&&S.phase==='dis')X.act({c:pk,go(S){ccGone(S,pk);S.dis.push(...pk);ccDraw(S)}},'flip');
+    else if(k==='sac'&&S.phase==='cap'){X.sac=X.sac?0:pk.length===2?1:0;X.draw()}
+    else if(k==='give'&&S.phase==='cap'&&pk.length===1){const i=[3,2,1,0].find(i=>S.row[i]!=null);if(i==null)return;X.act({c:pk.concat(S.row[i]),go(S){ccGone(S,pk);S.lost.push(pk[0],S.row[i]);S.row[i]=null;ccTurn(S)}})}},
+  tap(X,src){const S=X.S,pk=X.pk;if(src[0]==='h'){const c=+src.slice(1),i=pk.indexOf(c);if(i>=0)pk.splice(i,1);else pk.push(c);X.sac=0;X.draw();return}
+    if(src[0]!=='e'||S.phase!=='cap')return;const i=+src[1],t=S.row[i],use=pk.slice();if(t==null)return;
+    if(X.sac&&use.length===2){X.act({c:use.concat(t),go(S){ccGone(S,use);S.lost.push(...use);S.ed.unshift(S.row[i]);S.row[i]=null;ccTurn(S)}});return}
+    if(use.length&&ccSum(use,t)>=hi(t)){X.act({c:use.concat(t),go(S){ccGone(S,use);S.dis.push(...use,S.row[i]);S.row[i]=null;ccTurn(S)}});return}
+    X.cb.say(use.length?`${FD.SU[suit(t)]}で、合計${hi(t)}以上がいる`:'先に、使う手札を選ぶ')},
+  hint(S){if(S.phase==='dis')return{f:'いらない札を捨てて引く（弱い札や、マークがばらばらの札）'};let b=null,bs=-1;
+    S.row.forEach(t=>{if(t==null)return;const N=S.hand.filter(c=>!ccJ(c)&&suit(c)===suit(t)).sort((a,b)=>hi(b)-hi(a)),J=S.hand.filter(ccJ);for(let n=1;n<=N.length;n++)for(let j=0;j<=J.length;j++){const u=N.slice(0,n).concat(J.slice(0,j));if(ccSum(u,t)>=hi(t)){const v=hi(t)*3-u.length-j*2;if(v>bs){bs=v;b={c:u.concat(t),t:`${u.map(nm).join('・')}で${nm(t)}を取る`}}return}}});
+    if(b)return b;const r=[3,2,1,0].map(i=>S.row[i]).find(c=>c!=null),lo=S.hand.filter(c=>!ccJ(c)).sort((a,b)=>hi(a)-hi(b));if(r!=null&&!ccFace(r)&&lo.length&&!ccFace(lo[0]))return{c:[lo[0],r],t:`${nm(lo[0])}を選んで「取らせる」`};
+    return lo.length>1||S.hand.length>1?{f:'弱い2枚を選んで「犠牲にする」。右はしの絵札を山の下へ'}:null}};
 /* ================= 画面 ================= */
 class SolX extends FD.Sol{
   get G(){return G[this.S.k]}
   won(){return this.G.won(this.S)}
   told(){return true}canFin(){return false}
-  key(S){return JSON.stringify([S.t,S.f.map(a=>a.length),S.w.length,(S.r||[]).length])}
+  key(S){return S.t.length?JSON.stringify([S.t,S.f.map(a=>a.length),S.w.length,(S.r||[]).length]):''+S.mv}
   sig(S){return this.key(S)}
   dims(){const W=this.box.clientWidth,H=this.box.clientHeight,q=this.G.grid(this.S,W,H),B=FD.env.big||1,g=W<500?(q.w>8?2:5):9*B,cw=Math.max(18,Math.min(q.max*B,(W-g*(q.w-1))/q.w,H/(1.42*q.h))),ch=cw*1.42,x0=(W-(cw*q.w+g*(q.w-1)))/2,y0=Math.max(0,Math.min(18,(H-ch*q.h)/3));
     return{cw,ch,g,x0,y0,hv:(H-y0)/ch,tr:q.tr,wide:q.wide,nar:q.w===5,n:q.w,X:u=>x0+u*(cw+g),Y:v=>y0+v*ch}}
   pos(){const D=this.dims(),p=this.G.stock(this.S,D);return[D.X(p[0]),D.Y(p[1])]}
   slots(){}
   any(){const g=this.G,S=this.S;return g.srcs(S).some(k=>g.opts(S,k).length)||!!(g.flip&&g.flip(S))||(g.moves?g.moves(S).length>0:false)}
-  look(){this.st='?';this.next=null;this.plan=null;this.back=-1;this.vis.add(this.key(this.S));if(this.S.les||this.won())return;if(!this.any()){this.st='dead';this.cb.dead(this)}}
-  draw(now){const S=this.S,D=this.dims(),{C,L}=this.G.lay(S,D),used={},sel=this.sel,T=new Set(sel!=null?this.G.opts(S,sel).map(o=>o.to):[]);let z=1;
+  look(){this.st='?';this.next=null;this.plan=null;this.back=-1;this.deadT=null;this.vis.add(this.key(this.S));const d=this.G.dead&&this.G.dead(this.S);if(d){this.st='dead';this.deadT=d[0];this.deadM=d[1];this.cb.dead(this);return}if(this.S.les||this.won())return;if(!this.G.custom&&!this.G.cmd&&!this.any()){this.st='dead';this.cb.dead(this)}}
+  draw(now){const S=this.S;this.pk=(this.pk||[]).filter(c=>(S.hand||[]).includes(c));if(!this.pk.length||this.pk.length!==2)this.sac=0;const D=this.dims(),{C,L}=this.G.lay(S,D,this),used={},sel=this.sel,T=new Set(sel!=null?this.G.opts(S,sel).map(o=>o.to):[]);let z=1;
     this.box.querySelectorAll('.sl').forEach(x=>x.remove());
-    L.forEach(l=>{const e=document.createElement(l.k?'button':'div');if(l.k){e.type='button';e.tok=l.k;if(l.b)e.setAttribute('aria-label','山札')}e.className='sl'+(l.r?' r':'')+(l.cls?' '+l.cls:'')+(l.gap?' gap':'')+(l.k&&T.has(l.k)?' tgt':'');e.textContent=l.t||'';const x=l.px!=null?l.px:D.X(l.x),y=l.py!=null?l.py:D.Y(l.y);e.style.cssText=`left:${x}px;top:${y}px;width:${D.cw}px;height:${D.ch}px${l.z?';z-index:'+l.z:''}`;this.box.prepend(e)});
+    L.forEach(l=>{const e=document.createElement(l.k?'button':'div');if(l.k){e.type='button';e.tok=l.k;if(l.b)e.setAttribute('aria-label','山札')}e.className='sl'+(l.r?' r':'')+(l.cls?' '+l.cls:'')+(l.gap?' gap':'')+(l.k&&T.has(l.k)?' tgt':'');if(l.h!=null)e.innerHTML=l.h;else e.textContent=l.t||'';const x=l.px!=null?l.px:D.X(l.x),y=l.py!=null?l.py:D.Y(l.y);e.style.cssText=`left:${x}px;top:${y}px;width:${l.w?D.cw*l.w+D.g*(l.w-1):D.cw}px;height:${l.h!=null&&!/hp/.test(l.cls||'')?'auto':D.ch+'px'}${l.z?';z-index:'+l.z:''}`;this.box.prepend(e)});
     const[ox,oy]=this.pos();
     C.forEach(q=>{const c=q.c;let e=this.el[c];if(!e){e=this.el[c]=document.createElement('button');e.type='button';e.className='c sc';e.innerHTML='<img draggable="false" alt="" decoding="sync">';this.box.appendChild(e);e.style.transform=`translate(${ox}px,${oy}px)`;e.style.transition='none';e.offsetWidth}
       const x=q.px!=null?q.px:D.X(q.x),y=q.py!=null?q.py:D.Y(q.y);U.face(e,q.u?'t'+id(c):'tb',q.u?nm(c):'裏の札',now);e.style.width=D.cw+'px';e.style.transition=now?'none':'';e.style.transform=`translate(${x}px,${y}px)`;e.style.zIndex=q.z||z;z++;e.src_=q.s||null;e.dst_=q.d||null;e.tabIndex=q.s&&q.u?0:-1;
-      e.classList.toggle('dimc',!!q.dim);e.classList.toggle('pick',q.s!=null&&q.s===sel);e.classList.toggle('tgt',!!q.d&&T.has(q.d)&&(q.s===q.d||q.d[0]==='f'&&top(S.f[+q.d.slice(1)])===c));e.classList.toggle('okc',!!q.ok);used[c]=1});
+      e.classList.toggle('dimc',!!q.dim);e.classList.toggle('pick',q.s!=null&&q.s===sel||!!q.pick);e.classList.toggle('tgt',!!q.tg||!!q.d&&T.has(q.d)&&(q.s===q.d||q.d[0]==='f'&&top(S.f[+q.d.slice(1)])===c));e.classList.toggle('okc',!!q.ok);used[c]=1});
     Object.keys(this.el).forEach(c=>{if(!used[c]){this.el[c].remove();delete this.el[c]}});this.lay=C;this.save();if(!now||!this.st)this.look();this.cb.info(this)}
   dealOrder(){return(this.lay||[]).filter(q=>q.u&&!q.dim).map(q=>q.c)}
-  partySrc(){const D=this.dims(),x=this.box.clientWidth/2-D.cw/2,y=this.box.clientHeight*.3;return shuffle({rs:this.S.mv+1},range(52)).slice(0,40).map(c=>[c,x,y])}
-  party(done){Object.values(this.el).forEach(e=>{e.style.visibility='hidden'});this.el={};super.party(done)}
+  /* 完成の演出は、いま札がある場所から始める（時計なら、時計の12か所から） */
+  partySrc(){const D=this.dims(),L=(this.lay||[]).slice().reverse();return L.map(q=>[q.c,q.px!=null?q.px:D.X(q.x),q.py!=null?q.py:D.Y(q.y)])}
   save(){if(this.S.les)return;try{const o=JSON.parse(localStorage.getItem('fuda-sol')||'{}');if(this.won())delete o[this.S.k];else o[this.S.k]=this.S;localStorage.setItem('fuda-sol',JSON.stringify(o))}catch(e){}}
-  xbtn(){return this.G.btn?this.G.btn(this.S):''}
-  run(m,snd){this.push();this.sel=null;m.go(this.S);this.S.mv++;this.cb.snd(snd||'play');this.draw();if(this.won())setTimeout(()=>this.cb.win(this),500)}
+  xbtn(){return this.G.btn?this.G.btn(this.S,this):''}
+  cmd(k){if(this.G.cmd)this.G.cmd(this,k)}
+  run(m,snd){this.push();this.sel=null;this.pk=[];this.sac=0;m.go(this.S);this.S.mv++;this.cb.snd(snd||'play');this.draw();if(this.won())setTimeout(()=>this.cb.win(this),500)}
   /* 札を動かす（練習では、ここで正しい手かを確かめる） */
-  act(m){this.run(m)}
+  act(m,snd){this.run(m,snd)}
   flip(){const m=this.G.flip&&this.G.flip(this.S);if(!m){this.cb.say(this.S.k==='montecarlo'?'つめるすきまがありません':this.S.k==='montana'?'もうまぜなおせません':'山札はもうありません');return}this.run(m,'flip')}
-  undo(){this.sel=null;super.undo()}undoTo(n){this.sel=null;super.undoTo(n)}
-  hint(){this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));if(this.st==='dead'){this.cb.dead(this);this.cb.say('もう動かせる札がありません');return}const h=this.G.hint(this.S,this.vis);
-    if(!h){this.cb.say('いい手がありません。戻すか、配りなおす');return}if(h.f){this.cb.say('おすすめ：'+h.f);return}h.c.forEach(c=>this.el[c]&&this.el[c].classList.add('hintc'));if(h.k){const e=[...this.box.querySelectorAll('.sl')].find(x=>x.tok===h.k);if(e)e.classList.add('hintc')}this.cb.say('おすすめ：'+h.t)}
-  down(e){if(this.skip){this.skip();return}const el=e.target.closest('.sc,.sl');if(!el||e.button)return;const S=this.S,g=this.G,src=el.src_||el.tok||null,dst=el.dst_||el.tok||null;if(src==null&&dst==null)return;e.preventDefault();this.box.querySelectorAll('.hintc').forEach(q=>q.classList.remove('hintc'));
+  undo(){this.sel=null;this.pk=[];super.undo()}undoTo(n){this.sel=null;this.pk=[];super.undoTo(n)}
+  hint(){this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));if(this.st==='dead'){this.cb.dead(this);this.cb.say(this.deadM||'もう動かせる札がありません');return}const h=this.G.hint(this.S,this.vis);
+    if(!h){this.cb.say('いい手がありません。戻すか、配りなおす');return}if(h.f){this.cb.say('おすすめ：'+h.f);return}h.c.forEach(c=>this.el[c]&&this.el[c].classList.add('hintc'));/* 行き先：列なら、いちばん下の札を囲む。空いた場所なら、その枠 */if(h.k){const e=Object.values(this.el).find(x=>x.src_===h.k&&(x.dst_===h.k||h.k==='wp'))||[...this.box.querySelectorAll('.sl')].find(x=>x.tok===h.k);if(e)e.classList.add('hintc')}this.cb.say('おすすめ：'+h.t)}
+  down(e){if(this.skip){this.skip();return}const el=e.target.closest('.sc,.sl');if(!el||e.button)return;const S=this.S,g=this.G,src=el.src_||el.tok||null,dst=el.dst_||el.tok||null;if(src==null&&dst==null||S.dead)return;e.preventDefault();this.box.querySelectorAll('.hintc').forEach(q=>q.classList.remove('hintc'));if(g.tap){g.tap(this,src);return}
     if(src==='st'){this.flip();return}
     if(this.sel!=null){const o=g.opts(S,this.sel).find(o=>o.to===dst||o.to===src);if(o){this.act(o);return}if(this.sel===src){this.sel=null;this.draw();return}}
     const O=src!=null?g.opts(S,src):[];
     if(!O.length){this.sel=null;this.draw();if(el.classList.contains('sc'))el.animate([{translate:'0'},{translate:'-5px'},{translate:'5px'},{translate:'0'}],180);return}
     /* 行き先が1つ（空いた列どうしは同じもの）なら、そのまま動かす */
-    if(O.length===1||O.every(o=>o.e)||O[0].to==='x'){this.act(O[0]);return}this.sel=src;this.draw()}
+    if(O.length===1&&!O[0].ask||O.every(o=>o.e)||O[0].to==='x'){this.act(O[0]);return}this.sel=src;this.draw()}
 }
 FD.solX={};Object.keys(G).forEach(k=>{FD.sols[k]={name:G[k].name,opts:G[k].op,tn:G[k].tn,sn:G[k].sn};FD.solX[k]=(o,seed)=>G[k].deal(o,seed);FD.solClass[k]=SolX});
 FD.solG=G;
