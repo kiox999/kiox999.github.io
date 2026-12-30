@@ -189,8 +189,8 @@ function onPack(p){
   if(V.g==='speed'&&V.wait&&V.phase==='flip'&&!cur.cd){const c=cur;c.cd=1;['3','2','1'].forEach((t,i)=>setTimeout(()=>{if(cur===c&&c.cd===1){count(t);SND.count()}},300+i*900))}
   if(V.g==='speed'&&cur.cd===1&&V.phase==='play'){cur.cd=2;count('スタート！',1);SND.go()}
   /* 51のストップがかかった周と、ページワンで残り1枚の人がいるあいだは、急ぐ曲にする */
-  if(['fifty','page','keiba'].includes(V.g)&&!V.over){const b=bgOf(V.g),hot=V.g==='keiba'?!['bet','end'].includes(V.phase):V.g==='fifty'?V.stop>=0:V.phase==='play'&&V.hand.some(h=>(Array.isArray(h)?h.length:h)===1);if(bgW===(hot?b:'speed'))bgm(hot?'speed':b,1);bgLoad('speed')}
-  render();if(sp)splash(sp.x,sp.t==='koi'||sp.t==='rev');
+  if(['fifty','page','keiba','kaito'].includes(V.g)&&!V.over){const b=bgOf(V.g),hot=V.g==='kaito'?V.shown&&V.phase!=='end':V.g==='keiba'?!['bet','end'].includes(V.phase):V.g==='fifty'?V.stop>=0:V.phase==='play'&&V.hand.some(h=>(Array.isArray(h)?h.length:h)===1);if(bgW===(hot?b:'speed'))bgm(hot?'speed':b,1);bgLoad('speed')}
+  render();if(V.g==='kaito'&&cur.mode!=='les'&&V.phase==='play'&&ne.some(x=>x.t==='deal')){splash(V.thief===me?'あなたは怪盗':'あなたは刑事',1,V.thief===me?'ダイヤの7を奪え':'ダイヤの7を守れ');SND.call(1)}else if(sp)splash(sp.x,sp.t==='koi'||sp.t==='rev');
   /* 見せ場のひとこと：大きいものは名前つきでまん中に、小さいものは下に帯で出す */
   else{const who=x=>x.s===me?'あなた':env.names[x.s]||'',c1=ne.filter(x=>x.s>=0&&typeof x.x==='string'&&CALL1.test(x.x)).pop(),c2=c1?null:ne.filter(x=>x.s>=0&&typeof x.x==='string'&&CALL2.test(x.x)).pop();
     if(c1){splash(c1.x,1,who(c1));if(!sd.includes('acc'))SND.call(1)}else if(c2){splash(c2.x,0,who(c2),1);SND.call(0)}}

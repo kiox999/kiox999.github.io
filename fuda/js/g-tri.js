@@ -47,7 +47,7 @@ function kThink(V,p,K,r){const L=kLegal(V.hand[p],V.trick);if(L.length===1)retur
   let b=0;sc.forEach((v,i)=>{if(v>sc[b])b=i});return L[b]}
 FD.reg({
   id:'kaito',cat:'trump',name:'怪盗と3人の刑事たち',sn:'怪盗と刑事',tn:'怪盗と<br>3人の刑事たち',min:4,max:4,n:4,sub:'4人',lv:true,
-  opts:[{k:'len',l:'回数',c:[[1,'1回'],[4,'4回'],[8,'8回']],d:1},{k:'re',l:'怪盗にダイヤの7が来たら、配りなおす',b:1,d:false}],
+  opts:[{k:'len',l:'回数',c:[[4,'4回'],[8,'8回'],[12,'12回']],d:4},{k:'re',l:'怪盗にダイヤの7が来たら、配りなおす',b:1,d:false}],
   all:S=>[S.hand,S.trick.map(x=>x.c),S.used],
   init(S){this.deal(S)},
   deal(S){S.round++;for(let i=0;i<200;i++){const d=shuffle(S,KD.slice());S.hand=range(4,()=>kSort(d.splice(0,8)));S.thief=S.hand.findIndex(h=>h.includes(JK));if(!S.o.re||!S.hand[S.thief].includes(D7))break}

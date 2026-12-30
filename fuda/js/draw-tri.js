@@ -23,17 +23,16 @@ UI.tricks3={cw:84,why:V=>V.trick.length?`${FD.SU[suit(V.trick[0].c)]}を持っ�
     h:table(V,['','取った組','この回','合計'],range(4).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q),S.got[q]+'組',sg(S.d[q]),V.tot[q]+'点']})))}}};
 
 /* ---- 怪盗と3人の刑事たち ---- */
-const K=FD.kaito,KR=[1,13,12,11,10,9,8,7];
+const K=FD.kaito;
 UI.kaito={cw:84,why(V){const s=K.lead(V.trick);return s>=0?`${FD.SU[s]}を持っているので、${FD.SU[s]}かジョーカーを出します`:''},
-  draw(V,me,s){const E=V.phase==='end',my=V.phase==='play'&&V.turn===me,h=V.hand[me],T=V.trick,L=my?K.legal(h,T):null,ls=K.lead(T),th=V.thief===me,d7=T.some(x=>x.c===K.D7),gone=new Set(V.used.concat(T.map(x=>x.c))),multi=V.o.len>1;
-  const grid=`<div class="kgr" aria-label="出た札">${[0,1,2,3].map(u=>`<span class="su u${u}">${FD.SU[u]}</span>${KR.map(r=>{const c=u*13+r-1;return c===6?'<i class="n"></i>':`<i class="${gone.has(c)?'x':c===K.D7?'d':''}${h.includes(c)?' m':''}">${FD.RN[r]}</i>`}).join('')}`).join('')}</div>`;
+  draw(V,me,s){const E=V.phase==='end',my=V.phase==='play'&&V.turn===me,h=V.hand[me],T=V.trick,L=my?K.legal(h,T):null,ls=K.lead(T),th=V.thief===me,d7=T.some(x=>x.c===K.D7),multi=V.o.len>1;
   return{top:multi?`${V.round}／${V.o.len}回`:'',seats:seats(V,q=>({on:V.phase==='play'&&V.turn===q,t:`${num(ruleS(V,q),'枚')}${multi?`・${V.tot[q]}点`:''}`,h:V.shown&&V.thief===q?'<i class="cnt role">怪盗</i>':''})),
-    mid:`<div class="chips"><span class="chip ${th?'red':'done'}">あなたは${th?'怪盗':'刑事'}</span><span class="chip">${Math.min(8,V.tn+1)}回目／8</span>${V.shown&&!E?`<span class="chip">怪盗は${V.thief===me?'あなた':nm(V.thief)}</span>`:''}</div>${trk(V,me,K.D7)}${grid}`,
+    mid:`<div class="chips"><span class="chip ${th?'red':'done'}">あなたは${th?'怪盗':'刑事'}</span><span class="chip">${Math.min(8,V.tn+1)}回目／8</span>${V.shown&&!E?`<span class="chip">怪盗は${V.thief===me?'あなた':nm(V.thief)}</span>`:''}</div>${trk(V,me,K.D7)}`,
     low:meRow(me,`<span>あなた</span><span>${th?'怪盗':'刑事'}</span>${multi?`<span>${num(V.tot[me],'点')}</span>`:''}<span class="hn">${th?'ダイヤの7が出た回を取る':'ダイヤの7を守る'}</span>`),
     msg:my?d7?(th?'ダイヤの7が出た。取れば勝ち':'ダイヤの7が出た。怪盗に取らせない'):ls<0?(T.length?'好きなマークを出せる':'好きな札から始める'):h.some(c=>c!==K.JK&&suit(c)===ls)?`${FD.SU[ls]}を出す`:'何を出してもいい':V.phase==='trick'?(d7?'':nm(V.win)+'が取りました'):V.phase==='play'?(d7?'ダイヤの7が出た！':who(V,V.turn)):'',
     btns:my?btn('go','出す','pri',s.c==null):'',hand:hd(h,s,L)}},
   on:on1,tip:tip1,
-  sum(V,me){const S=V.sum,t=S.thief,th=t===me,multi=V.o.len>1;return{t:S.res?(th?'ダイヤの7、いただき！':'盗まれた！'):th?'捕まった…':'現行犯逮捕！',sub:th?'':`怪盗は${nm(t)}`,
+  sum(V,me){const S=V.sum,t=S.thief,th=t===me,multi=V.o.len>1;return{t:`<span class="dl">${S.res?(th?'ダイヤの7、いただき！':'盗まれた！'):th?'捕まった…':'現行犯逮捕！'}</span>`,sub:th?'':`怪盗は${nm(t)}`,
     h:`<p>${S.tn}回目。${S.res?`${th?'あなた':nm(t)}がダイヤの7を持っていった`:`${S.w===me?'あなた':nm(S.w)}がダイヤの7を守った`}</p><div class="set kls" style="--cw:${Math.min(64,env.TW/6)}px">${S.last.map(x=>`<span>${card(x.c,{k:'',cls:x.c===K.D7||x.s===S.w?'hot':''})}<small>${nm(x.s)}</small></span>`).join('')}</div>`
       +(multi?table(V,['','役','この回','合計'],range(4).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q),q===t?'怪盗':'刑事',sg(S.d[q]),V.tot[q]+'点']}))):'')}}};
 
