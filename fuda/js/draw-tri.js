@@ -19,7 +19,7 @@ UI.tricks3={cw:84,why:V=>V.trick.length?`${FD.SU[suit(V.trick[0].c)]}を持っ�
     msg:my?T.length?V.hand[me].some(c=>suit(c)===suit(T[0].c))?`${FD.SU[suit(T[0].c)]}を出す`:'何を出してもいい。この回は取れない':'好きな札から始める':V.phase==='trick'?nm(V.win)+'が取りました':V.phase==='play'?who(V,V.turn):'',
     btns:my?btn('go','出す','pri',s.c==null):'',hand:hd(V.hand[me],s,L)}},
   on:on1,tip:tip1,
-  sum(V,me){const S=V.sum,m=Math.max(...S.d),W=range(4).filter(q=>S.d[q]===m);return{t:W.length>1?'この回は引き分け':W[0]===me?'この回はあなた':'この回は'+nm(W[0]),
+  sum(V,me){const S=V.sum,g=S.got[me];return{t:`${g}組で ${sg(S.d[me]).replace('-','−')}点`,sub:g===3?'ぴったり！':g>3?'取りすぎ':g?'':'1組も取れず',
     h:table(V,['','取った組','この回','合計'],range(4).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q),S.got[q]+'組',sg(S.d[q]),V.tot[q]+'点']})))}}};
 
 /* ---- 怪盗と3人の刑事たち ---- */
