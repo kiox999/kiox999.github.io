@@ -151,7 +151,7 @@ G.capture={name:'カードキャプチャー',tn:'カード<br>キャプチャ�
   grid:()=>({w:6,h:3.35,max:104}),stock:()=>[0,1.85],
   srcs:()=>[],opts:()=>[],
   won:S=>!S.dead&&!S.ed.length&&S.row.every(c=>c==null),
-  dead:S=>S.dead===1?['負け','絵札かAを、敵に取られました']:S.dead?['負け','手札がなくなりました']:null,score:S=>`自分の札 ${S.pd.length+S.dis.length+S.hand.length}枚`,
+  dead:S=>S.dead===1?['負け','絵札かAに、逃げられました']:S.dead?['負け','手札がなくなりました']:null,score:S=>`自分の札 ${S.pd.length+S.dis.length+S.hand.length}枚`,
   btn(S,X){const n=X.pk.length;if(S.dead)return'';return S.phase==='dis'?btn('s:x:draw',n?`${n}枚捨てて引く`:'このまま引く','pri'):btn('s:x:give','取らせる','',n!==1)+btn('s:x:sac',X.sac?'やめる':'犠牲にする','',n!==2)},
   lay(S,D,X){const C=[],L=[],pk=X.pk,cap=S.phase==='cap';S.ed.forEach(c=>C.push({c,x:0,y:0,u:0}));L.push({x:0,y:0},{x:5,y:0,t:'失'},{x:0,y:1.85},{x:5,y:1.85,t:'捨'});
     S.row.forEach((c,i)=>{L.push({x:1+i,y:0});if(c!=null)C.push({c,x:1+i,y:0,u:1,s:'e'+i,tg:cap&&(X.sac?pk.length===2:pk.length>0&&ccSum(pk,c)>=hi(c))})});S.lost.forEach(c=>C.push({c,x:5,y:0,u:1,dim:1}));
