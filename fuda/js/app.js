@@ -113,7 +113,7 @@ const NM=id=>(FD.games[id]||FD.sols[id]).name,SNM=id=>(FD.games[id]||FD.sols[id]
 /* 並べかえと絞りこみ。並びだけ覚えておき、絞りこみは開くたびに戻す */
 const CT=[['hana','花札'],['trump','トランプ'],['cash','カジノゲーム'],['sol','ソリティア']],ctOf=id=>FD.sols[id]?'sol':FD.games[id].cat==='hana'?'hana':FD.games[id].cash?'cash':'trump',FL={c:'',n:'',d:''};
 const ALL=()=>FD.order.concat(Object.keys(FD.sols)),plays=id=>(REC.g[id]||{}).n||0;
-const tile=(id,n)=>`<button type="button" class="tile y${n%5}" data-g="${id}"><span class="aw"></span><span class="lt" aria-hidden="true">${CH[id]}</span><span class="nr"><b${(FD.games[id]||FD.sols[id]||{}).tn?' class="two"':''}>${(FD.games[id]||FD.sols[id]||{}).tn||NM(id)}</b></span><span class="art"><img src="shots/${id}.webp?v=2" width="436" height="314" loading="lazy" decoding="async" alt="" draggable="false"></span><span class="dai"><small>${FD.games[id]?FD.games[id].sub:'1人'}</small></span><span class="cp">${star(id)}${LEAD[id]}</span></button>`;
+const tile=(id,n)=>`<button type="button" class="tile y${n%5}" data-g="${id}"><span class="aw"></span><span class="lt" aria-hidden="true">${CH[id]}</span><span class="nr"><b${(FD.games[id]||FD.sols[id]||{}).tn?' class="two"':''}>${(FD.games[id]||FD.sols[id]||{}).tn||NM(id)}</b></span><span class="art"><img src="shots/${id}.webp?v=3" width="436" height="314" loading="lazy" decoding="async" alt="" draggable="false"></span><span class="dai"><small>${FD.games[id]?FD.games[id].sub:'1人'}</small></span><span class="cp">${star(id)}${LEAD[id]}</span></button>`;
 const SO=[['cat','種類ごと'],['easy','かんたんな順'],['hard','難しい順'],['rec','よく遊ぶ順']];
 /* 部屋の中で選ぶときは、いま居る人数で遊べるものだけを並べる */
 const inRoom=()=>room&&document.body.dataset.v==='lobby'?room.list().length||1:0;
