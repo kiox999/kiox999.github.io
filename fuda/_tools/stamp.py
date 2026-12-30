@@ -12,3 +12,12 @@ version=h(s.encode()+b''.join(c.read_bytes() for c in cards))
 q=R/'sw.js';t=q.read_text()
 t=re.sub(r"V = N \+ '-\w+'","V = N + '-"+version+"'",t);t=re.sub(r'var PRE = \[.*?\];',lambda m:'var PRE = '+json.dumps(PRE)+';',t);q.write_text(t)
 print('OK',len(A))
+
+# 演出の書体（fonts/dela.woff2）に、ゲームの文字が全部入っているか確かめる。足りなければ _tools/enshutsu.py で作りなおす
+try:
+    from fontTools.ttLib import TTFont
+    import glob as _g
+    _t=''.join(open(f,encoding='utf8').read() for f in _g.glob(str(R/'js/g-*.js'))+_g.glob(str(R/'js/draw*.js'))+[str(R/'js/app.js'),str(R/'js/core.js'),str(R/'js/stamps.js')])
+    _c=TTFont(str(R/'fonts/dela.woff2')).getBestCmap();_m=sorted(set(x for x in _t if ord(x)>0x2fff and ord(x) not in _c))
+    if _m:print('演出の書体に字が足りない：',''.join(_m)[:80])
+except ImportError:pass

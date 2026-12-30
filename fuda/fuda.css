@@ -440,8 +440,8 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 .splash.wz.cl{bottom:auto;top:30%;font-size:min(40px,9vw)!important}
 /* 演出の文字は、太くて勢いのある書体で。名前の小さい字は今までどおり */
 @font-face{font-family:Dela;src:url(fonts/dela.woff2) format("woff2");font-display:swap}
-.splash,.cdn{font-family:Dela,"KashioreGothic","Zen Kaku Gothic New",sans-serif;font-weight:400;letter-spacing:.02em}
-.splash small{font-family:"KashioreGothic","Zen Kaku Gothic New",sans-serif;font-weight:700}
+.splash,.cdn{font-family:Dela,"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:400;letter-spacing:.02em}
+.splash small{font-family:Dela,"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:400}
 .rcr{font-size:13px;color:var(--mut);text-align:right;margin-top:14px}
 /* スコパ */
 .scp{display:flex;align-items:flex-start;justify-content:center;gap:16px;width:100%}.scp .deck{flex:none}.sct{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:min(100%,calc(var(--cw)*5 + 40px));min-height:calc(var(--cw)*1.42)}.sct .lay{margin-right:calc(var(--cw)*.3)}.me-row .r,.seat .r{color:#ff8d7a}
