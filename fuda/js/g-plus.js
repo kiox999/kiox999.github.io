@@ -45,7 +45,7 @@ FD.reg({
     /* 最後の1投が見えてから、合計と演出に進む */
     if(S.phase==='throw'){if(S.fx){S.phase='fx';ev(S,'cfx',p,'GAME SHOT!',{f:S.fx,sub:'勝ち'});return}
       const again=bed(h),ts=[...new Set(h.map(ct))].filter(t=>S.was[t]<3&&S.m[p][t]>2);S.again=again;S.fx=again?{k:'bed',ts:[ct(h[0])]}:ts.length===3?{k:'horse',ts}:h.includes(52)&&h.includes(53)?{k:'hat',ts:[6]}:null;S.phase='tally';return}
-    if(S.phase==='tally'){if(S.fx){S.phase='fx';ev(S,'cfx',p,{bed:'THREE IN A BED',horse:'WHITE HORSE',hat:'HAT TRICK'}[S.fx.k],{f:S.fx,sub:{bed:'もう1ターン',horse:'3つ同時',hat:'ブル制覇'}[S.fx.k]})}else this.nx(S);return}
+    if(S.phase==='tally'){if(S.fx){S.phase='fx';ev(S,'cfx',p,{bed:'THREE IN A BED',horse:'WHITE HORSE',hat:'HAT TRICK'}[S.fx.k],{f:S.fx,sub:S.fx.k==='bed'?'もう1ターン':''})}else this.nx(S);return}
     if(S.phase==='fx'){if(S.fx.k==='shot'){S.phase='end';const f=q=>(S.mk[q]/Math.max(1,S.tk[q])).toFixed(2);FD.finish(S,[p===0?1:0,p===1?1:0],false,q=>`${S.sc[q]}点（MPR ${f(q)}）`);return}this.nx(S)}},
   nx(S){S.fx=null;if(!S.again)S.turn=1-S.turn;S.k+=S.again?2:1;S.again=false;S.round=(S.k>>1)+1;this.begin(S)},
   next(){},
