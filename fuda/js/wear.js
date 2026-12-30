@@ -36,7 +36,7 @@ if(!REC.sm){REC.sm=1;const a=(Array.isArray(SET.stp)?SET.stp:[]).filter(i=>FD.ST
 const mine=()=>{const a=(Array.isArray(SET.stp)?SET.stp:FD.ST0).filter(i=>FD.ST[i]!==undefined).filter(has).slice(0,MAX);return a.length?a:FD.ST0};
 const pn=()=>$('#spn');
 function panel(){const e=pn(),w=Math.ceil((next-Date.now())/1000),off=w>0;
-  e.innerHTML=`<div class="sg">${mine().map(i=>`<button type="button" data-w="send:${i}" class="${FD.stc(i)}"${off?' disabled':''}>${esc(FD.ST[i])}</button>`).join('')}</div><div class="sf"><button type="button" class="lnk" data-w="pick">スタンプをえらぶ</button><label><input type="checkbox" data-hs${(solo()?!SET.npc:SET.sth)?' checked':''}>${solo()?'CPUの分を隠す':'届いた分を隠す'}</label><span>${off?`あと${w}秒`:''}</span><button type="button" class="xb" data-w="stx" aria-label="閉じる">×</button></div>`;
+  e.innerHTML=`<div class="sg">${mine().map(i=>`<button type="button" data-w="send:${i}" class="${FD.stc(i)}"${off?' disabled':''}>${esc(FD.ST[i])}</button>`).join('')}</div><div class="sf"><button type="button" class="lnk" data-w="pick">スタンプをえらぶ</button><label><input type="checkbox" data-hs${(solo()?!SET.cst:SET.sth)?' checked':''}>${solo()?'CPUの分を隠す':'届いた分を隠す'}</label><span>${off?`あと${w}秒`:''}</span><button type="button" class="xb" data-w="stx" aria-label="閉じる">×</button></div>`;
   e.hidden=false;clearTimeout(tick);if(off)tick=setTimeout(()=>{if(!e.hidden)panel()},250)}
 const stShut=FD.stShut=()=>{const e=pn();if(e.hidden)return false;e.hidden=true;clearTimeout(tick);return true};
 function feed(n,t,i){const f=$('#stf'),d=document.createElement('p');d.className=FD.stc(i);d.innerHTML=`<small>${n}</small>${esc(t)}`;f.appendChild(d);while(f.children.length>4)f.firstChild.remove();setTimeout(()=>d.remove(),3200)}
@@ -51,7 +51,7 @@ const bots=()=>{const c=A.cur;return c&&c.H&&c.pack&&c.mode!=='les'?FD.range(c.H
 const any=a=>a[Math.random()*a.length|0];
 let tok=0,lt=0;
 /* 設定で切ってあれば、CPUの分は出さない。オンラインでは、切った人の画面からだけ消える */
-const shown=id=>(solo()||!SET.sth)&&(SET.npc||!/^c\d$/.test(id));
+const shown=id=>(solo()||!SET.sth)&&(SET.cst||!/^c\d$/.test(id));
 FD.npcOff=()=>{if(solo())tok++;const c=A.cur;if(c&&c.sb&&c.pack)Object.keys(c.sb).forEach(q=>{if(c.pack.kinds[q]==='cpu')delete c.sb[q]});$('#stf').replaceChildren();if(solo())stShut()};
 function emit(q,j){lt=Date.now();if(A.room)A.room.stamp(j,'c'+q);if(shown('c'+q))say('c'+q,j)}
 const later=(f,ms)=>{const c=A.cur,k=tok;setTimeout(()=>{if(A.cur===c&&tok===k)f()},ms)};
@@ -60,7 +60,7 @@ function reply(i,from=-1,dep=0){const a=bots().filter(q=>q!==from);if(!a.length)
   later(()=>{const j=FD.npcReply(n,i);emit(q,j);if(dep<2&&Math.random()<[.55,.35][dep]*(A.room?.6:1))reply(j,q,dep+1)},(dep?1300:750)+Math.random()*900)}
 const word=(q,k,ms,p)=>later(()=>{const j=FD.npcWord(A.cur.H.seats[q].name,k);emit(q,j);if(Math.random()<p)reply(j,q,1)},ms);
 /* 対戦の流れに合わせて、CPUから話しかける。続けては言わない */
-FD.npc=(p,ne,first)=>{const c=A.cur,V=p.V,a=bots();clearTimeout(c.slow);if(!a.length||!SET.npc&&solo())return;const G=FD.games[V.g],live=G.live===true,free=Date.now()-lt>9000;
+FD.npc=(p,ne,first)=>{const c=A.cur,V=p.V,a=bots();clearTimeout(c.slow);if(!a.length||!SET.cst&&solo())return;const G=FD.games[V.g],live=G.live===true,free=Date.now()-lt>9000;
   if(V.over){if(!c.nv){c.nv=1;const w=q=>G.cash?V.chip[q]>V.o.buy:(V.rank||[]).some(r=>r.s===q&&r.r===1),q=any(a);tok++;word(q,w(q)?'owin':'olose',2300,.5)}return}
   if(first&&!c.ns){c.ns=1;if(Math.random()<.8)word(any(a),'start',live?300:1500,live?0:.45);return}
   if(!live&&p.act&&solo()&&!c.nsl)c.slow=setTimeout(()=>{if(A.cur!==c||c.pack!==p||$('#dlg').open||document.hidden||Date.now()-lt<9000)return;c.nsl=1;word(any(a),'slow',0,0)},16000);
@@ -87,6 +87,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b
   else if(a==='st'){if(!stShut())panel()}else if(a==='stx')stShut();else if(a==='send')send(+v);else if(a==='pick')pick();else if(a==='tg')tog(+v);else if(a==='sb'){tr=['s',+v];redo(+v)}});
 document.addEventListener('pointerdown',e=>{if(!pn().hidden&&!e.target.closest('#spn')&&!e.target.closest('[data-w=st]'))stShut()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')stShut()});
-document.addEventListener('change',e=>{if(e.target.dataset.hs!==undefined){if(solo()){SET.npc=!e.target.checked;if(!SET.npc)FD.npcOff();render()}else SET.sth=e.target.checked;saveSet()}});
+document.addEventListener('change',e=>{if(e.target.dataset.hs!==undefined){if(solo()){SET.cst=!e.target.checked;if(!SET.cst)FD.npcOff();render()}else SET.sth=e.target.checked;saveSet()}});
 FD.desk();
 })();
