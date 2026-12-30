@@ -236,7 +236,7 @@ const newSol=()=>{const r=REC.g[pick.id]=REC.g[pick.id]||{n:0,w:0};r.n++;ls('fud
 let ro=false,rk='';
 function rules(on){ro=on;const e=$('#rp');e.hidden=!on;$('#rb').setAttribute('aria-expanded',on);const dk=on&&innerWidth>=1000;$('#play').classList.toggle('dock',dk);
   if(!on){rk='';render();if(sol)dispatchEvent(new Event('resize'));return}
-  const id=sol?pick.id:cur.g,p=cur&&cur.pack;e.innerHTML=`<div class="rh0"><b>${NM(id)}のルール</b><button type="button" id="rx" aria-label="閉じる">×</button></div><div class="rb0" tabindex="0"></div>`;e.dataset.g=id;render();if(sol&&dk)dispatchEvent(new Event('resize'));ruleDraw();e.querySelector('.rb0').scrollTop=0}
+  const id=sol?pick.id:cur.g,p=cur&&cur.pack;e.innerHTML=`<div class="rh0"><b>${NM(id)}のルール</b><button type="button" id="rx" aria-label="閉じる">×</button></div><div class="rb0" tabindex="0"></div>`;e.dataset.rg=id;render();if(sol&&dk)dispatchEvent(new Event('resize'));ruleDraw();e.querySelector('.rb0').scrollTop=0}
 function ruleDraw(){if(!ro)return;const e=$('#rp'),id=sol?pick.id:cur&&cur.g,b=e.querySelector('.rb0');if(!id||!b)return;const p=cur&&cur.pack,h=FD.ruleHtml(id,p?p.V.o:pick.o,p&&p.V,p&&p.me,1);if(h!==rk){const y=b.scrollTop;rk=h;b.innerHTML=h;b.scrollTop=y}
   const m=$('#tbl .msg'),top=$('.pbar').offsetHeight;let bt=8;if(m&&cur&&!$('#play').classList.contains('dock')){const y=m.getBoundingClientRect().top;bt=y-top>300?innerHeight-y:8}e.style.bottom=bt+'px'}
 /* 音量：左のスピーカーで消す・戻す */
