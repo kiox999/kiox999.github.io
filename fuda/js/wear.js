@@ -29,25 +29,42 @@ function item(k,id){const c=SEC().find(x=>x[0]===k)[1],x=S[c].find(v=>v[0]===id)
 function buy(){if(!tr)return;if(tr[0]==='s'){buySt(tr[1]);return}const[k,id]=tr,c=SEC().find(x=>x[0]===k)[1],x=S[c].find(v=>v[0]===id);if(own(c,x)||!K.spend(x[2],`着せ替え「${x[1]}」`,'fuda')){dress(0,1);return}REC.own=Object.assign({},REC.own,{[c+':'+id]:1});tr=null;SND.win();wear(k,id);dress(0,1)}
 
 /* ================= スタンプ ================= */
-const MAX=8,GAP=5000;let next=0,tick=0,cpu=0;const last={};
+const MAX=8,GAP=5000;let next=0,tick=0;const last={};
 const has=i=>!FD.STR[i]||!!(REC.own&&REC.own['s:'+i]);
 /* 値段がつく前から使っていた分は、そのまま持っていることにする */
 if(!REC.sm){REC.sm=1;const a=(Array.isArray(SET.stp)?SET.stp:[]).filter(i=>FD.STR[i]);if(a.length)REC.own=Object.assign({},REC.own,Object.fromEntries(a.map(i=>['s:'+i,1])));ls('fuda-v1',REC)}
 const mine=()=>{const a=(Array.isArray(SET.stp)?SET.stp:FD.ST0).filter(i=>FD.ST[i]!==undefined).filter(has).slice(0,MAX);return a.length?a:FD.ST0};
 const pn=()=>$('#spn');
 function panel(){const e=pn(),w=Math.ceil((next-Date.now())/1000),off=w>0;
-  e.innerHTML=`<div class="sg">${mine().map(i=>`<button type="button" data-w="send:${i}" class="${FD.stc(i)}"${off?' disabled':''}>${esc(FD.ST[i])}</button>`).join('')}</div><div class="sf"><button type="button" class="lnk" data-w="pick">スタンプをえらぶ</button><label><input type="checkbox" data-hs${SET.sth?' checked':''}>届いた分を隠す</label><span>${off?`あと${w}秒`:''}</span><button type="button" class="xb" data-w="stx" aria-label="閉じる">×</button></div>`;
+  e.innerHTML=`<div class="sg">${mine().map(i=>`<button type="button" data-w="send:${i}" class="${FD.stc(i)}"${off?' disabled':''}>${esc(FD.ST[i])}</button>`).join('')}</div><div class="sf"><button type="button" class="lnk" data-w="pick">スタンプをえらぶ</button><label><input type="checkbox" data-hs${SET.sth?' checked':''}>${solo()?'CPUの分を隠す':'届いた分を隠す'}</label><span>${off?`あと${w}秒`:''}</span><button type="button" class="xb" data-w="stx" aria-label="閉じる">×</button></div>`;
   e.hidden=false;clearTimeout(tick);if(off)tick=setTimeout(()=>{if(!e.hidden)panel()},250)}
 const stShut=FD.stShut=()=>{const e=pn();if(e.hidden)return false;e.hidden=true;clearTimeout(tick);return true};
 function feed(n,t,i){const f=$('#stf'),d=document.createElement('p');d.className=FD.stc(i);d.innerHTML=`<small>${n}</small>${esc(t)}`;f.appendChild(d);while(f.children.length>4)f.firstChild.remove();setTimeout(()=>d.remove(),3200)}
 /* 席が見えていれば吹き出し、待合室や結果の画面では上に並べる */
-function say(id,i){const t=FD.ST[i],R=A.room,c=A.cur;if(t===undefined||!R)return;const p=c&&c.pack,q=p&&p.ids?p.ids.indexOf(id):-1;SND.st();
+function say(id,i){const t=FD.ST[i],R=A.room,c=A.cur;if(t===undefined||!R&&!c)return;const p=c&&c.pack,q=p&&p.ids?p.ids.indexOf(id):-1;SND.st();
   if(q>=0&&$('#sheet').hidden&&$(`#tbl [data-z="s${q}"]`)){(c.sb=c.sb||{})[q]={x:t,s:FD.stc(i),t:Date.now()+2800};bubs()}
-  else{const l=R.list().find(x=>x.id===id);feed(id===R.pid?'あなた':q>=0?FD.nm(q):l?esc(l.name):'',t,i)}}
-function reply(i){const R=A.room,c=A.cur,n=Date.now();if(!R||!R.host||!c||!c.H||n<cpu||Math.random()<.2)return;const a=FD.range(c.H.seats.length).filter(q=>c.H.seats[q].k==='cpu');if(!a.length)return;cpu=n+2500;const q=a[Math.random()*a.length|0],j=FD.stReply(i);
-  setTimeout(()=>{if(A.room!==R||A.cur!==c)return;R.stamp(j,'c'+q);say('c'+q,j)},900+Math.random()*1000)}
-FD.onStamp=(id,i)=>{const n=Date.now();if(!Number.isInteger(i)||n-(last[id]||0)<900)return;last[id]=n;if(!SET.sth)say(id,i);if(!/^c\d$/.test(id))reply(i)};
-function send(i){const R=A.room;if(!R||Date.now()<next)return;next=Date.now()+GAP;stShut();R.stamp(i);say(R.pid,i);reply(i)}
+  else{const l=R&&R.list().find(x=>x.id===id);feed(R&&id===R.pid?'あなた':q>=0?FD.nm(q):l?esc(l.name):'',t,i)}}
+/* ---- CPUのおしゃべり ---- 進行役の端末だけで考えて、オンラインでは全員へ送る */
+const solo=()=>!A.room&&A.cur&&A.cur.mode==='cpu';
+const bots=()=>{const c=A.cur;return c&&c.H&&c.pack&&c.mode!=='les'?FD.range(c.H.seats.length).filter(q=>c.H.seats[q].k==='cpu'):[]};
+const any=a=>a[Math.random()*a.length|0];
+let tok=0,lt=0;
+function emit(q,j){lt=Date.now();if(A.room)A.room.stamp(j,'c'+q);if(!SET.sth)say('c'+q,j)}
+const later=(f,ms)=>{const c=A.cur,k=tok;setTimeout(()=>{if(A.cur===c&&tok===k)f()},ms)};
+/* だれかの一言に返す。ときどき、ほかのCPUもそれに乗る */
+function reply(i,from=-1,dep=0){const a=bots().filter(q=>q!==from);if(!a.length)return;const q=any(a),n=A.cur.H.seats[q].name;
+  later(()=>{const j=FD.npcReply(n,i);emit(q,j);if(dep<2&&Math.random()<[.55,.35][dep]*(A.room?.6:1))reply(j,q,dep+1)},(dep?1300:750)+Math.random()*900)}
+const word=(q,k,ms,p)=>later(()=>{const j=FD.npcWord(A.cur.H.seats[q].name,k);emit(q,j);if(Math.random()<p)reply(j,q,1)},ms);
+/* 対戦の流れに合わせて、CPUから話しかける。続けては言わない */
+FD.npc=(p,ne,first)=>{const c=A.cur,V=p.V,a=bots();clearTimeout(c.slow);if(!a.length)return;const G=FD.games[V.g],live=G.live===true,free=Date.now()-lt>9000;
+  if(V.over){if(!c.nv){c.nv=1;const w=q=>G.cash?V.chip[q]>V.o.buy:(V.rank||[]).some(r=>r.s===q&&r.r===1),q=any(a);tok++;word(q,w(q)?'owin':'olose',2300,.5)}return}
+  if(first&&!c.ns){c.ns=1;if(Math.random()<.8)word(any(a),'start',live?300:1500,live?0:.45);return}
+  if(!live&&p.act&&solo()&&!c.nsl)c.slow=setTimeout(()=>{if(A.cur!==c||c.pack!==p||$('#dlg').open||document.hidden||Date.now()-lt<9000)return;c.nsl=1;word(any(a),'slow',0,0)},16000);
+  if(!free||live&&V.phase==='play')return;
+  const w=ne.find(x=>x.t==='win'||x.t==='settle');if(w){const q=any(a),d=w.d?w.d[q]:w.s===q?1:w.s>=0?-1:0;if(d&&Math.random()<.5)word(q,d>0?'win':'lose',900,.35);return}
+  const b=ne.find(x=>['cut','rev','koi','doubt','boom','bust','yaku','waza','adj'].includes(x.t)&&x.s>=0),o=b&&a.filter(q=>q!==b.s);if(b&&o.length&&Math.random()<.35)word(any(o),'wow',900,.25)};
+FD.onStamp=(id,i)=>{const n=Date.now();if(!Number.isInteger(i)||n-(last[id]||0)<900)return;last[id]=n;if(!SET.sth)say(id,i);if(!/^c\d$/.test(id)&&A.room&&A.room.host){tok++;reply(i)}};
+function send(i){const R=A.room,s=solo();if(!R&&!s||Date.now()<next)return;next=Date.now()+(s?1500:GAP);stShut();if(R)R.stamp(i);say(R?R.pid:'c'+A.cur.pack.me,i);if(s||R.host){tok++;reply(i)}}
 /* 上に使う8個、下に全部。上を押すと外れる。レアは、押すとためし見、下のボタンで買う */
 let note='',rare=0;
 const slots=a=>FD.range(MAX).map(n=>a[n]===undefined?'<i></i>':`<button type="button" class="${FD.stc(a[n])}" data-w="tg:${a[n]}" aria-label="${esc(FD.ST[a[n]])}を外す"><span>${esc(FD.ST[a[n]])}</span></button>`).join('');

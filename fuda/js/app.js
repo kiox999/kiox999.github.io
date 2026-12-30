@@ -155,7 +155,7 @@ function onPack(p){
   const key=[V.round,V.phase,V.turn,V.at,V.hi,V.street,V.tn].join('|');if(cur.key!==key){const u=FD.UI[V.g],s=cur.s;cur.s=u.keep?{c:s.c,by:s.by}:V.g==='daifugo'||V.g==='doubt'||V.g==='whist'||V.g==='ohhell'?{c:s.c}:V.g==='speed'?s:{};cur.key=key;cur.hide=false}
   if(V.g==='daifugo'&&V.phase==='clear')cur.s={};
   const was=cur.pack&&cur.pack.act;cur.pack=p;cur.busy=0;cur.dl=p.left&&p.act?Date.now()+p.left:0;cur.full=p.full||0;
-  const ne=V.ev.filter(e=>e.i>cur.last);cur.last=V.evn;
+  const fst=!cur.last,ne=V.ev.filter(e=>e.i>cur.last);cur.last=V.evn;if(cur.H&&cur.mode!=='les'&&FD.npc)FD.npc(p,ne,fst);
   const e=ls('fuda-esc');if(p.stake&&e&&e.sid===p.sid){const a=V.chip[me]+inPlay(V,me);if(a!==e.amt){e.amt=a;ls('fuda-esc',e)}}
   /* ナポレオン：札が置かれたのを見せてから、副官発覚 → 勝ち方の名前 の順に出す */
   let wt=350;ne.filter(x=>x.t==='adj'||x.t==='waza').forEach(x=>{const c=cur,a=x.t==='adj';setTimeout(()=>{if(cur!==c)return;splash(x.x,a,x.s===env.me?'あなた':env.names[x.s]||'');SND[a?'hakkaku':'waza']()},wt*Math.max(.75,SPD()));wt+=1500});
@@ -198,7 +198,7 @@ function render(){
   if(!cur||!cur.pack)return;const{V,me}=cur.pack,U=FD.UI[V.g];fitEnv();
   const d=U.draw(V,me,cur.s),cw=Math.min(U.cw*(innerWidth>700?1.25:1)*env.big,innerHeight*.155/(env.hana?1.6:1.42)*1.5),end=V.phase==='end'||V.over;
   patch($('#tbl'),`<div class="sts">${d.seats||''}</div><div class="mid" style="--cw:${cw.toFixed(1)}px"${d.fix?' data-fix="1"':''}>${d.mid}</div><div class="low">${d.low||''}</div><div class="msg${cur.pack.act&&!end?' mine':''}"><p>${end&&cur.hide?'':d.msg||''}</p><span id="tm"></span><div class="btns">${end&&cur.hide?btn('sheet','結果','pri'):end?'':d.btns||''}</div></div>${d.hand!==undefined?d.hand:''}`);
-  $('#pt').textContent=innerWidth<900?SNM(V.g):NM(V.g);$('#pr').textContent=d.top||'';if(cur.s.hb){const b=$(`#tbl [data-a="${cur.s.hb}"]`);if(b)b.classList.add('hintb')}clock();$('#stb').hidden=!room;hintBar();bubs();ruleDraw();if(FD.lesMark)FD.lesMark()}
+  $('#pt').textContent=innerWidth<900?SNM(V.g):NM(V.g);$('#pr').textContent=d.top||'';if(cur.s.hb){const b=$(`#tbl [data-a="${cur.s.hb}"]`);if(b)b.classList.add('hintb')}clock();$('#stb').hidden=!chat();hintBar();bubs();ruleDraw();if(FD.lesMark)FD.lesMark()}
 /* ヒント：つよいCPUに、自分から見える札だけで考えさせる */
 const hintable=V=>!['shinkei','speed','baba','tako','usu'].includes(V.g)&&!(V.phase==='bet'&&V.g!=='poker')&&V.phase!=='call'||(V.g==='napoleon'&&V.phase==='call')||(V.g==='doubt'&&V.phase==='call');
 const canHint=()=>!!(cur&&cur.pack&&cur.pack.act&&cur.mode==='cpu'&&!cur.pack.V.over&&hintable(cur.pack.V));
@@ -223,6 +223,8 @@ let tks=0;function clock(){const c=cur;if(!c||c.mode==='les')return;const hold=c
   const e=$('#tm');if(!e)return;const r=c.dl?hold?c.rem:c.dl-Date.now():0,l=Math.ceil(r/1000);if(!(l>0)||!c.full){if(e.innerHTML)e.innerHTML='';return}
   if(!e.firstChild)e.innerHTML='<i><b></b></i><em></em>';e.querySelector('b').style.width=Math.min(100,r/c.full*100).toFixed(1)+'%';e.querySelector('em').textContent=hold?'停止中':l+'秒';e.classList.toggle('hot',l<=5);if(l<=5&&!hold&&l!==tks)SND.tick();tks=l}
 setInterval(clock,200);
+/* スタンプを送れる相手がいるか（CPUもふくむ） */
+const chat=()=>!!(room||cur&&cur.mode==='cpu'&&cur.pack&&cur.pack.kinds.includes('cpu'));
 function act(a){if(!cur||!a||cur.busy)return;if(cur.H){const q=cur.H.seats.findIndex(s=>s.k==='me'),e=cur.H.submit(q,a);if(e){toast(e);render()}}else if(room){cur.busy=FD.games[cur.g].live?0:1;room.act(a);setTimeout(()=>{if(cur)cur.busy=0},2500)}}
 /* 局の終わり・最終結果 */
 function sheet(){
@@ -230,7 +232,7 @@ function sheet(){
   if(!fin){const s=U.sum(V,me);h=`<h2${s.small?' class="sm"':''}>${s.t}</h2>${s.sub?`<p class="sub">${s.sub}</p>`:''}${s.h}<div class="acts">${V.over?btn('fin','最終結果','pri'):own?btn('next','次へ','pri'):'<p class="nt">部屋主を待っています</p>'}${G.cash&&!V.over?btn('quit','やめる'):''}</div>`}
   else{const w=V.rank.filter(r=>r.r===1),top=w.some(r=>r.s===me),d=G.cash?V.chip[me]-V.o.buy:0;if(d>=0)bgm('kekka');h=G.cash?`<h2>${d>=0?'おつかれさま':'チップ切れ'}</h2><p class="pl">${d>=0?'+':''}${d}${V.o.stake?'カシス':''}</p>`:V.n===1?`<h2>おわり</h2><p class="pl">${V.rank[0].l}</p>`:`<h2>${w.length>1&&top?'同点1位':top?'優勝！':FD.nm(w[0].s)+'の優勝'}</h2><ol class="rk">${V.rank.map(r=>`<li class="${r.s===me?'me':''}"><b>${r.r}</b><span>${FD.nm(r.s)}</span><em>${r.l}</em></li>`).join('')}</ol>`;
     h+=`<div class="acts">${cur.mode==='cpu'?btn('again','もう一回','pri'):cur.mode==='host'?btn('again','もう一回','pri')+btn('back','ゲームを選ぶ'):`<p class="nt">部屋主を待っています</p>${btn('exit','部屋を出る')}`}${cur.mode==='cpu'?btn('exit','やめる'):''}</div>`}
-  const e=$('#sheet');e.innerHTML=`<div class="sh">${h}<div class="pks">${room?'<button type="button" class="peek" data-w="st">スタンプ</button>':''}<button type="button" class="peek" data-a="peek">場を見る</button></div></div>`;e.hidden=false}
+  const e=$('#sheet');e.innerHTML=`<div class="sh">${h}<div class="pks">${chat()?'<button type="button" class="peek" data-w="st">スタンプ</button>':''}<button type="button" class="peek" data-a="peek">場を見る</button></div></div>`;e.hidden=false}
 
 /* 途中でやめる */
 function askQuit(){if(cur&&cur.mode==='les'){exit(true);return}const V=cur.pack&&cur.pack.V,st=cur.pack&&cur.pack.stake&&V&&!V.over,h=cur.mode;
