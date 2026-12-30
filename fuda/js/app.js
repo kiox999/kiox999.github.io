@@ -50,7 +50,7 @@ SND.shot=()=>{tn('sine',240,42,.42,.32,0);tn('triangle',1500,300,.07,.03,0);tn('
   [82.4,164.8,246.9,329.6].forEach(f=>{tn('sawtooth',f,f,.05,.9,.48);tn('square',f*2,f*2,.018,.7,.48)});tn('sine',110,40,.4,.4,.48);
   [[659.3,.48,.13],[830.6,.6,.13],[987.8,.72,.13],[1318.5,.84,1.1]].forEach(([f,t,d])=>{tn('triangle',f,f,.15,d,t);tn('square',f,f,.03,d,t)});tn('sine',2637,2637,.04,1,.84);tn('sine',1975.5,1975.5,.03,1,.84)};
 SND.call=b=>{if(b){pluck(659.3,0,.42);pluck(987.8,.09,.5);pluck(1318.5,.18,.4)}else{pluck(784,0,.3);pluck(1046.5,.07,.28)}};
-SND.buta=()=>{const a=ctx(),L=puB.filter(Boolean);if(!SET.sv||!a||a.state!=='running')return;if(!L.length){SND.acc();return}const s=a.createBufferSource(),g=a.createGain();s.buffer=L[Math.random()*L.length|0];s.playbackRate.value=.95+Math.random()*.12;g.gain.value=.73*SET.sv/50;s.connect(g).connect(a.destination);s.start(a.currentTime+.18)};
+SND.buta=()=>{const a=ctx(),L=puB.filter(Boolean);if(!SET.sv||!a||a.state!=='running')return;if(!L.length){SND.acc();return}const s=a.createBufferSource(),g=a.createGain();s.buffer=L[Math.random()*L.length|0];s.playbackRate.value=.95+Math.random()*.12;g.gain.value=.36*SET.sv/50;s.connect(g).connect(a.destination);s.start(a.currentTime+.18)};
 /* クリケットの拍手。名前が出そろうところで入って、2秒半で消える */
 let clB=[];const clLoad=()=>{const a=ctx();if(!a||clB.length)return;clB=[0,0];clB.forEach((_,i)=>fetch(`se/clap${i+1}.m4a`).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(b=>clB[i]=b).catch(()=>{}))};
 SND.clap=()=>{const a=ctx(),L=clB.filter(Boolean);if(!SET.sv||!a||a.state!=='running'||!L.length)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=L[Math.random()*L.length|0];g.gain.value=.8*SET.sv/50;s.connect(g).connect(a.destination);s.start(a.currentTime+.7)};

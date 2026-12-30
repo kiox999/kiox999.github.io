@@ -442,3 +442,4 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 @font-face{font-family:Dela;src:url(fonts/dela.woff2) format("woff2");font-display:swap}
 .splash,.cdn,.sh h2{font-family:Dela,"KashioreGothic","Zen Kaku Gothic New",sans-serif;font-weight:400;letter-spacing:.02em}
 .splash small{font-family:"KashioreGothic","Zen Kaku Gothic New",sans-serif;font-weight:700}
+.rcr{font-size:13px;color:var(--mut);text-align:right;margin-top:14px}
