@@ -160,7 +160,7 @@ FD.reg({
 /* ================= 札の取り合い（ホイストとオー・ヘルの共通部分） ================= */
 const tw=(T,su)=>T.reduce((b,x)=>suit(x.c)===su?(suit(b.c)!==su||hi(x.c)>hi(b.c)?x:b):suit(x.c)===suit(b.c)&&hi(x.c)>hi(b.c)?x:b);
 const tl=(S,p)=>{const h=S.hand[p];if(!S.trick.length)return h;const f=h.filter(c=>suit(c)===suit(S.trick[0].c));return f.length?f:h};
-FD.trk={win:tw,legal:tl,hi};
+FD.trk={win:tw,legal:tl,hi};/* 打ち方は下で足す */
 /* want：1 取りたい、-1 取りたくない。pal：味方の席 */
 function tp(V,p,r,nz,want,pal){const L=tl(V,p);if(L.length<2)return L[0];const T=V.trick,h=V.hand[p],su=V.su,gone=V.used.concat(T.map(x=>x.c)),out=s=>range(13).map(i=>s*13+i).filter(c=>!gone.includes(c)&&!h.includes(c)),up=c=>out(suit(c)).filter(x=>hi(x)>hi(c)).length,tr=out(su).length;let b=null,bs=-1e9;
   const cw=T.length?tw(T,su):null,last=T.length===V.n-1;
@@ -178,6 +178,7 @@ function dl(V,p,R){const S=clone(V);S.ev=[];const seen=new Set(V.hand[p].concat(
     S.hand=H.map((h,q)=>q===p?V.hand[p].slice():h);if(ok)break}return S}
 /* c0 から最後まで打つ。got を返す */
 function pl(S,p,c0,R,want,pal){let q=p,c=c0;for(let i=0;i<60;i++){if(c==null)c=tp(S,q,R,1.2,want(S,q),pal(q));take(S.hand[q],c);if(S.trick.length&&suit(c)!==suit(S.trick[0].c))S.vd[q][suit(S.trick[0].c)]=1;S.trick.push({s:q,c});if(S.trick.length===S.n){const w=tw(S.trick,S.su).s;S.got[w]++;S.used.push(...S.trick.map(x=>x.c));S.trick=[];q=w}else q=(q+1)%S.n;if(!S.hand[q].length)break;c=null}return S.got}
+Object.assign(FD.trk,{pick:tp,deal:dl,play:pl,srt});
 const trickBase={
   actors(S){return S.phase==='play'||S.phase==='bid'?[S.turn]:[]},auto(S){return S.phase==='trick'?1250:0},
   play(S,p,a){if(!S.hand[p].includes(a.c))bad();if(!tl(S,p).includes(a.c))bad('最初と同じマークを出してください');take(S.hand[p],a.c);if(S.trick.length&&suit(a.c)!==suit(S.trick[0].c))S.vd[p][suit(S.trick[0].c)]=1;S.trick.push({s:p,c:a.c});ev(S,'play',p,S.trick.length>1&&suit(a.c)===S.su&&suit(S.trick[0].c)!==S.su?'切り札！':'');if(S.trick.length===S.n){S.win=tw(S.trick,S.su).s;S.phase='trick'}else S.turn=(p+1)%S.n},

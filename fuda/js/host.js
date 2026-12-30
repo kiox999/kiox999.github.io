@@ -18,7 +18,7 @@ class Host{
   submit(q,a){
     const S=this.S;
     if(a&&a.t==='next'){if(S.phase!=='end'||S.over)return'';this.G.next(S)}
-    else{if(!this.G.actors(S).includes(q))return'まだ自分の番ではありません';try{this.G.act(S,q,a)}catch(e){return e.message||'その手は出せません'}}
+    else{if(!this.G.actors(S).includes(q)&&!(this.G.any&&this.G.any(S,q,a)))return'まだ自分の番ではありません';try{this.G.act(S,q,a)}catch(e){return e.message||'その手は出せません'}}
     this.after();return''}
   after(){this.pump(true);this.push()}
   think(q){const S=this.S,G=this.G,V=G.view(S,q,true);
