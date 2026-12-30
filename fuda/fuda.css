@@ -438,3 +438,7 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 #dlg .df b{min-width:6.4em}#dlg .df+.df{margin-top:-8px}
 #dlg .df em{white-space:nowrap}@media(max-width:380px){#dlg .df b{min-width:0;margin-right:8px;font-size:14px}#dlg .df em{font-size:14px}}
 .splash.wz.cl{bottom:auto;top:30%;font-size:min(40px,9vw)!important}
+/* 演出の文字は、太くて勢いのある書体で。名前の小さい字は今までどおり */
+@font-face{font-family:Dela;src:url(fonts/dela.woff2) format("woff2");font-display:swap}
+.splash,.cdn,.sh h2{font-family:Dela,"KashioreGothic","Zen Kaku Gothic New",sans-serif;font-weight:400;letter-spacing:.02em}
+.splash small{font-family:"KashioreGothic","Zen Kaku Gothic New",sans-serif;font-weight:700}

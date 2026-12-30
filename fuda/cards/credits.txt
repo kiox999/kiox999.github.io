@@ -80,3 +80,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 数字と英字（クリケット）：Abril Fatface（TypeTogether）SIL Open Font License 1.1 https://github.com/google/fonts/tree/main/ofl/abrilfatface
+
+演出の文字（fonts/dela.woff2）：Dela Gothic One。SIL OFL 1.1（fonts/dela-OFL.txt）。使う文字だけを抜き出しています。
