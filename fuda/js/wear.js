@@ -40,10 +40,11 @@ function panel(){const e=pn(),w=Math.ceil((next-Date.now())/1000),off=w>0;
   e.hidden=false;clearTimeout(tick);if(off)tick=setTimeout(()=>{if(!e.hidden)panel()},250)}
 const stShut=FD.stShut=()=>{const e=pn();if(e.hidden)return false;e.hidden=true;clearTimeout(tick);return true};
 function feed(n,t,i){const f=$('#stf'),d=document.createElement('p');d.className=FD.stc(i);d.innerHTML=`<small>${n}</small>${esc(t)}`;f.appendChild(d);while(f.children.length>4)f.firstChild.remove();setTimeout(()=>d.remove(),3200)}
-/* 席が見えていれば吹き出し、待合室や結果の画面では上に並べる */
+/* 相手の一言は席の名前の上。自分の分、席に名前がないとき、席の幅に入らない長い言葉は、いちばん上の帯に出す */
+const fits=(q,i)=>{const b=A.ui.nameEl(q),e=b&&b.closest('[data-z]');if(!e)return false;const s=document.createElement('span');s.className='bub stm'+FD.stc(i);s.style.visibility='hidden';s.textContent=FD.ST[i];e.appendChild(s);const w=s.offsetWidth;s.remove();return w<=e.offsetWidth+10};
 function say(id,i){const t=FD.ST[i],R=A.room,c=A.cur;if(t===undefined||!R&&!c)return;const p=c&&c.pack,q=p&&p.ids?p.ids.indexOf(id):-1;SND.st();
-  if(q>=0&&$('#sheet').hidden&&$(`#tbl [data-z="s${q}"]`)){(c.sb=c.sb||{})[q]={x:t,s:FD.stc(i),t:Date.now()+2800};bubs()}
-  else{const l=R&&R.list().find(x=>x.id===id);feed(R&&id===R.pid?'あなた':q>=0?FD.nm(q):l?esc(l.name):'',t,i)}}
+  if(q>=0&&$('#sheet').hidden&&fits(q,i)){(c.sb=c.sb||{})[q]={x:t,s:FD.stc(i),t:Date.now()+2800};bubs()}
+  else{const l=R&&R.list().find(x=>x.id===id);feed(R&&id===R.pid||q>=0&&q===p.me?'あなた':q>=0?FD.nm(q):l?esc(l.name):'',t,i)}}
 /* ---- CPUのおしゃべり ---- 進行役の端末だけで考えて、オンラインでは全員へ送る */
 const solo=()=>!A.room&&A.cur&&A.cur.mode==='cpu';
 const bots=()=>{const c=A.cur;return c&&c.H&&c.pack&&c.mode!=='les'?FD.range(c.H.seats.length).filter(q=>c.H.seats[q].k==='cpu'):[]};

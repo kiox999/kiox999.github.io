@@ -215,8 +215,10 @@ function hint(){if(!canHint())return;const{V,me}=cur.pack,G=FD.games[V.g],a=G.cp
   s.hb=b;render();toast('おすすめ：'+t)}
 /* 取った札を大きく見る */
 function caps(q){const V=cur.pack.V,c=V.cap[q],K=['光','タネ','短冊','カス'];dlg(head(FD.nm(q)+'が取った札')+`<div class="db cv">${K.map((t,k)=>{const x=c.filter(y=>FD.hana.kind(y)===k).sort((a,b)=>a-b);return x.length?`<h3>${t} ${x.length}枚</h3><div class="cvr">${x.map(y=>FD.card(y,{h:true,k:''})).join('')}</div>`:''}).join('')}</div>`)}
+/* 席の中の名前。スピードのように名前を書いていない席や、自分の行では無し */
+const nameEl=q=>{const e=$(`#tbl [data-z="s${q}"]`),p=cur&&cur.pack;return e&&p&&!e.matches('.me-row')?$$(`#tbl [data-z="s${q}"] b`).find(b=>{const t=b.textContent.trim();return t===p.names[q]||q===p.me&&t==='あなた'}):null};
 function bubs(){if(!cur)return;const n=Date.now(),t=$('#tbl');t.querySelectorAll('.bub').forEach(b=>b.remove());let nx=0;
-  const put=(m,st)=>{for(const q in m){const b=m[q];if(b.t<=n){delete m[q];continue}nx=Math.max(nx,b.t-n);const e=t.querySelector(`[data-z="s${q}"]`);if(!e)continue;const s=document.createElement('span');s.className='bub'+(st?(b.in?' stm':' stm in')+(b.s||''):'');b.in=1;s.textContent=b.x;e.appendChild(s);const r=s.getBoundingClientRect(),m2=(r.left+r.right)/2,w2=s.offsetWidth/2,d=m2-w2<6?6-m2+w2:m2+w2>innerWidth-6?innerWidth-6-m2-w2:0;if(d)s.style.marginLeft=d+'px'}};
+  const put=(m,st)=>{for(const q in m){const b=m[q];if(b.t<=n){delete m[q];continue}nx=Math.max(nx,b.t-n);const e=t.querySelector(`[data-z="s${q}"]`),nb=st&&e&&nameEl(q);if(!e||st&&!nb)continue;const s=document.createElement('span');s.className='bub'+(st?(b.in?' stm':' stm in')+(b.s||''):'');b.in=1;s.textContent=b.x;e.appendChild(s);/* 一言は名前の行に重ねる。札と枚数は隠さない */if(st){const g=document.createRange();g.selectNodeContents(nb);const o=s.offsetParent||e,a=o.getBoundingClientRect(),n=g.getBoundingClientRect();s.style.minWidth=n.width+18+'px';const x=Math.max(6,Math.min(n.left-8,innerWidth-6-s.offsetWidth));s.style.left=x-a.left-o.clientLeft+'px';s.style.top=n.top+n.height/2-s.offsetHeight/2-a.top-o.clientTop+'px';continue}const r=s.getBoundingClientRect(),m2=(r.left+r.right)/2,w2=s.offsetWidth/2,d=m2-w2<6?6-m2+w2:m2+w2>innerWidth-6?innerWidth-6-m2-w2:0;if(d)s.style.marginLeft=d+'px'}};
   put(cur.bub);put(cur.sb||{},1);clearTimeout(cur.bt);if(nx)cur.bt=setTimeout(bubs,300)}
 /* 残り時間：帯と秒。CPU戦では、設定やルールを開いているあいだ止まる */
 let tks=0;function clock(){const c=cur;if(!c||c.mode==='les')return;const hold=c.mode==='cpu'&&($('#dlg').open||ro||document.hidden);if(c.H&&c.mode==='cpu'&&!!c.H.held!==hold){if(hold)c.rem=Math.max(0,(c.dl||0)-Date.now());c.H.hold(hold);if(!hold&&c.dl)c.dl=Date.now()+c.rem}
@@ -346,7 +348,7 @@ function enter(on){$('#gate').hidden=true;document.body.classList.remove('gated'
 $('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(b){e.stopPropagation();enter(b.dataset.in==='1')}});
 function go(){const r=location.hash.match(/^#r=(\d{4})$/);if(r){history.replaceState(null,'',location.pathname);const l=ls('fuda-live');if(l&&l.room&&l.room.code===r[1])resume();else joinBy(r[1])}}
 home();let seen=0;try{seen=sessionStorage.getItem('fuda-in')}catch(e){}if(seen){$('#gate').hidden=true;document.body.classList.remove('gated');go()}else $('#gate .btn').focus({preventScroll:true});
-FD.app={get cur(){return cur},get room(){return room},get sol(){return sol},SET,ui:{$,dlg,head,shut,ls,bal,K,REC,saveSet,SND,render,bubs,btn,toast,begin,onPack,fitEnv,setup,exit,setSol:x=>{sol=x},
+FD.app={get cur(){return cur},get room(){return room},get sol(){return sol},SET,ui:{$,dlg,head,shut,ls,bal,K,REC,saveSet,SND,render,bubs,nameEl,btn,toast,begin,onPack,fitEnv,setup,exit,setSol:x=>{sol=x},
   /* 練習に入る前の片づけ（途中の対戦は消さない） */
   exitQuiet(){if(sol){sol.stop();sol=null}cur=null},
   openSol(id){preload(false);bgm('sol');pick={id,o:{}};show('play');$('#play').className='trump';FD.desk();$('#stb').hidden=true;$('#hi').hidden=true;$('#sheet').hidden=true;$('#tbl').hidden=true;$('#sol').hidden=false;env.hana=false}}};
