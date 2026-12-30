@@ -4,6 +4,8 @@ from playwright.async_api import async_playwright
 C={
 'koikoi':(2,"S.phase==='play'&&S.turn===0&&S.cap[0].length>6",'.field'),
 'hanaawase':(3,"S.phase==='play'&&S.turn===0&&S.cap[0].length>4&&S.field.length>5",'.field'),
+'roppyaku':(2,"S.phase==='play'&&S.turn===0&&S.cap[0].length>4&&S.field.length>5",'.field'),
+'scopa':(3,"S.phase==='play'&&S.turn===0&&S.table.length>3&&S.cap[0].length>3",'.scp'),
 'mushi':(2,"S.phase==='play'&&S.turn===0&&S.cap[0].length>4&&S.field.length>5",'.field'),
 'oicho':(3,"S.phase==='end'",'.mid'),
 'hachi':(3,"S.phase==='play'&&S.turn===0&&S.cap[0].length>2&&S.mul>1",'.field'),

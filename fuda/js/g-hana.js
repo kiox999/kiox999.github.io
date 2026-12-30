@@ -21,7 +21,7 @@ function yaku(cap,o){
 }
 FD.koiYaku=yaku;
 /* むしの鬼札（柳のカス）は、柳のほかのどの札とも合う */
-const ONI=43,oni=(S,c)=>S.g==='mushi'&&c===ONI&&S.field.some(x=>month(x)!==10);
+const ONI=43,oni=(S,c)=>(S.g==='mushi'||S.g==='roppyaku')&&c===ONI&&S.field.some(x=>month(x)!==10);
 const same=(S,c)=>oni(S,c)?S.field.filter(x=>month(x)!==10):S.field.filter(x=>month(x)===month(c));
 const need=(S,c)=>{const n=same(S,c).length;return oni(S,c)?n>1:n===2}; // 取る札を選ぶ場面か
 Object.assign(FD.hana,{same,need,oni});
@@ -63,6 +63,7 @@ function cardVal(V,p,c){ // 持っている役の進みぐあいを見た札の�
   let v=[9,3.4,3,1][kind(c)];if(c===40)v=6;if(c===SAKE)v=V.g==='koikoi'&&V.o.sake?10:5;
   if(V.g==='hanaawase'||V.g==='mushi'||V.g==='hachi')v=PT[kind(c)]*.8;
   if(V.g==='hachi'){const T=[[[0,8,28,44],3],[[1,5,9],2],[[21,33,37],2]];T.forEach(([s,n])=>{if(!s.includes(c))return;if(!s.some(gone))v+=2+s.filter(h).length*n*2;V.cap.forEach((q,i)=>{if(i!==p&&s.every(x=>x===c||q.includes(x)))v+=14})});if(kind(c)===2&&c!==42){const t=me.filter(x=>kind(x)===2&&x!==42).length;v+=t*.8}return v}
+  if(V.g==='roppyaku')return FD.rpVal(V,p,c,h,gone,opp);
   if(V.g==='mushi'){if(c===ONI)v=6;MU.forEach(([,p,s])=>{if(s.includes(c)){if(!s.some(gone))v+=p*.12+p*.2*s.filter(h).length;if(s.every(x=>x===c||opp.includes(x)))v+=p*.8}});return v}
   [[24,36,20],[1,5,9],[21,33,37]].forEach(s=>{if(s.includes(c)&&!s.some(gone))v+=1.5+3*s.filter(h).length;
     if(V.g==='koikoi'&&s.includes(c)&&s.every(x=>x===c||opp.includes(x)))v+=6});
