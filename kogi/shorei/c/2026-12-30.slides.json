@@ -1,0 +1,131 @@
+{
+ "date": "2026-12-30",
+ "slides": [
+  {
+   "label": "症例",
+   "html": "<p class=\"set\">年の瀬の日曜、午後6時。市中病院の救急外来で、指導医のあなたと1年目の研修医の2人。脳神経外科と整形外科はオンコールで、30分以内に来られる。夜間も手術室を開けられる。</p><h3>患者・主訴</h3><p>80歳代の女性。転んで右手首が痛い</p><h3>現病歴</h3><ul><li>午後3時半ごろ、台所で敷物に足をとられて転び、右手をついた。自分で起き上がった</li><li>手首が腫れてきたため、長女の車で来院</li><li>「頭は打っていない。手だけ診てほしい」。転ぶところを見た人はいない</li><li>頭痛、吐き気、手足のしびれはない</li><li>「心臓の薬を長く飲んでいる。お薬手帳は家に置いてきた」</li></ul>"
+  },
+  {
+   "label": "症例",
+   "html": "<div class=\"two\"><div><h3>既往歴</h3><p>心臓の弁の病気と不整脈（本人の話）、高血圧、骨粗鬆症</p><h3>内服薬</h3><p>「心臓の薬と血圧の薬、週に1回の骨の薬」。名前はわからない</p><h3>アレルギー・生活</h3><p>アレルギーなし。喫煙・飲酒なし。長女夫婦と3人暮らし。家事は自分でこなし、外ではつえを使う</p></div><div><h3>バイタルサイン</h3><div class=\"vit\"><div><small>気道</small><b>会話できる</b></div><div><small>呼吸数</small><b>16/分</b></div><div><small>SpO2</small><b>97%<small>室内気</small></b></div><div><small>血圧</small><b>148/82</b></div><div><small>脈拍</small><b>78/分・不整</b></div><div><small>意識</small><b>GCS 15（E4V5M6）</b></div><div><small>瞳孔</small><b>3 mm・左右差なし<small>対光反射あり</small></b></div><div><small>体温</small><b>36.4℃</b></div></div></div></div>"
+  },
+  {
+   "label": "症例",
+   "html": "<h3>身体所見（研修医が診た範囲）</h3><ul><li>頭頸部：顔に傷はない。髪の中、首、口の中はまだ診ていない</li><li>胸部：呼吸音は清。心音は不整で、心尖部に低い拡張期雑音</li><li>腹部：軟で、圧痛なし</li><li>右手首：腫れて変形し、強い圧痛。傷はない。指の色と感覚は正常</li><li>下肢：股関節に痛みはなく、つえで歩いて診察室に入った</li><li>神経：左右の手足は動く。右の握力は痛みで調べられない</li><li>皮膚：<b>両腕に、覚えのない紫斑がいくつかある</b></li></ul><p class=\"note\">検査結果はまだ出ていない。</p>",
+   "cls": "big"
+  },
+  {
+   "label": "設問 1",
+   "html": "<p class=\"say\">研修医「右手首の骨折だと思います。X線を撮って固定し、ロキソプロフェンを出して、明日整形外科に来てもらえばよいですか」</p><div class=\"q\"><span class=\"qn\">設問 1 / 5</span><p class=\"qt\">研修医の方針に同意しますか。手首の治療を進める前に、聞くこと・診ることを、理由と一緒に答えてください。</p></div>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 1　考え方",
+   "html": "<div class=\"two\"><div><h3>同意しない。手首は仮固定で待てる</h3><ul><li><b>なぜ転んだか</b>：つまずきか、失神か</li><li><b>転ぶ前後の記憶</b>：抜けていれば「打っていない」は当てにならない</li><li><b>薬</b>：抗凝固薬の名前と最後に飲んだ時刻。ほかの医院の薬、塗り薬まで</li><li><b>そのあとの症状</b>：頭痛、吐き気、眠気、首の痛み</li></ul></div><div><h3>診ること</h3><ul><li><b>髪をかき分けて頭皮を触る</b></li><li>首の真ん中、背骨、肋骨、骨盤、股関節</li><li>GCS、瞳孔、手足の左右差（最初の点になる）</li><li>心電図と血糖</li></ul><h3>もう出ている手がかり</h3><p>不整な脈、心臓の薬、覚えのない紫斑。NSAIDs は薬がわかるまで出さない</p></div></div>",
+   "cls": "big"
+  },
+  {
+   "label": "設問 2",
+   "html": "<div class=\"info\"><h3>18時20分　聞き直し、診直した</h3><ul><li>転んだ理由：敷物に足をとられたことは覚えている。胸の痛み・動悸・気が遠くなる感じはなかった</li><li><b>倒れてから長女に声をかけられるまでの記憶があいまい</b>。長女は隣の部屋で「ドン」という音を聞いた</li><li>髪をかき分けると、<b>右の後頭部に 4 cm のこぶ</b>（皮下血腫）。首の真ん中を押しても痛みはない</li><li>お薬手帳の写真：<b>ワルファリン 1日1回朝（10年以上、今朝も内服）</b>、ビソプロロール、アムロジピン、アレンドロン酸。リウマチ性の僧帽弁狭窄症と心房細動がある。5週前の PT-INR は 2.2</li><li>心電図は心房細動 78/分で、ST 変化なし。血糖 112 mg/dL</li></ul></div><div class=\"q\"><span class=\"qn\">設問 2 / 5</span><p class=\"qt\">次に出す検査として、いちばん適切なものはどれですか。</p></div>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 2　選択肢",
+   "html": "<div class=\"q\"><span class=\"qn\">設問 2 / 5</span><p class=\"qt\">次に出す検査として、いちばん適切なものはどれですか。</p></div><ol class=\"ch\"><li><span>A</span>意識が清明なので頭の検査はせず、手首の X線だけ撮る</li><li><span>B</span>頭の X線を撮り、骨折がなければ CT は撮らない</li><li><span>C</span>頭部 CT と頸椎 CT を撮り、PT-INR を含む採血をする。手首は仮固定し、X線はそのあと</li><li><span>D</span>PT-INR を先に測り、延びていたら頭部 CT を撮る</li><li><span>E</span>帰宅してもらい、頭部 MRI を後日予約する</li></ol>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 2　正解は C",
+   "html": "<ol class=\"ch\"><li><span>A</span>意識が清明なので頭の検査はせず、手首の X線だけ撮る</li><li><span>B</span>頭の X線を撮り、骨折がなければ CT は撮らない</li><li class=\"ok\"><span>C</span>頭部 CT と頸椎 CT を撮り、PT-INR を含む採血をする。手首は仮固定し、X線はそのあと</li><li><span>D</span>PT-INR を先に測り、延びていたら頭部 CT を撮る</li><li><span>E</span>帰宅してもらい、頭部 MRI を後日予約する</li></ol><ul><li><b>C</b>：65歳以上、頭のこぶ、記憶の抜け、ワルファリン。CT を撮らない理由がない。頸椎も65歳以上は画像の対象</li><li><b>A</b>：高齢者は脳が縮んですき間があり、初めは症状が出にくい。<b>B</b>：X線では出血は見えない</li><li><b>D</b>：INR が治療域でも出血は起きる。CT は INR で決めない。<b>E</b>：今夜の出血が知りたい</li></ul>",
+   "cls": "ans"
+  },
+  {
+   "label": "設問 3",
+   "html": "<div class=\"info\"><h3>19時10分　検査の結果</h3><ul><li>頭部 CT：<b>頭の中に出血なし、骨折なし</b>。右後頭部に皮下血腫。年齢相応の脳の萎縮</li><li>頸椎 CT：骨折・ずれなし。右手首の X線：橈骨遠位端骨折</li><li>採血：<b>PT-INR 5.4</b>、Hb 11.8 g/dL、血小板 19.2万/μL、Cr 0.8 mg/dL、肝機能は正常。体重 46 kg</li><li>長女「そういえば10日前に、入れ歯のところが白くなって、歯医者さんで<b>口に塗るゲル</b>をもらいました」。袋には「ミコナゾール」とある</li></ul></div><p class=\"say\">研修医「CT は正常でした。出血していないので、ワルファリンを明日1回休んで帰宅、3日後に外来で採血、でどうでしょう」</p>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 3",
+   "html": "<div class=\"q\"><span class=\"qn\">設問 3 / 5</span><p class=\"qt\">帰宅させてよいですか。理由と、今夜の方針（薬、観察のしかた、もう一度 CT を撮る条件、手首）を答えてください。</p></div>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 3　考え方（1）",
+   "html": "<div class=\"two\"><div><h3>帰宅させない。けがから24時間は入院</h3><ul><li>「CT 正常」は<b>撮った時点で</b>出血が見えないという意味</li><li><b>INR 5.4</b>：3.0 を超えると、遅れて出る出血の相対リスク 14（Menditto。97人の研究）</li><li><b>INR はまだ上がるかもしれない</b>：ミコナゾールはゲルでも併用禁忌</li><li>頭を打ったことが確かで、記憶が抜けている</li></ul></div><div><h3>薬：止めるものは2つ</h3><ul><li><b>ワルファリンとゲルを両方止める</b>。歯科でアゾール系でない薬に</li><li>プロトロンビン複合体は、重い出血か急ぐ手術のとき</li><li>ビタミンK は、脳神経外科・循環器内科と相談して決める</li><li>翌朝に INR を再検</li></ul></div></div>",
+   "cls": "big"
+  },
+  {
+   "label": "設問 3　考え方（2）",
+   "html": "<div class=\"two\"><div><h3>観察の間隔（オーストリアの合意文書）</h3><table><tr><th>最初の4時間</th><td>1時間ごと</td></tr><tr><th>次の8時間</th><td>2時間ごと</td></tr><tr><th>次の12時間</th><td>6時間ごと</td></tr></table><ul><li>GCS、瞳孔、手足の左右差、頭痛、嘔吐</li><li>夜も起こして会話する。睡眠薬は出さない</li></ul></div><div><h3>すぐ CT を撮る条件</h3><ul><li>GCS が1点でも下がる</li><li>頭痛が強くなる、吐く</li><li>手足に左右差が出る</li></ul><h3>手首</h3><ul><li>シーネ固定、高く上げて冷やす。腫れと指のしびれも見る</li><li>NSAIDs を避け、アセトアミノフェン（量は添付文書で確かめる）</li></ul></div></div>",
+   "cls": "big"
+  },
+  {
+   "label": "設問 4",
+   "html": "<div class=\"info\"><h3>23時00分　病棟からの電話</h3><ul><li>19時40分に入院。ワルファリンとゲルは中止した。脳神経外科・循環器内科と電話で相談し、出血がないので中和薬は使わず、翌朝に INR を測り直すことにした</li><li>20時から1時間ごとに確認。<b>22時は GCS 15</b></li><li>23時、病棟から電話。「呼ぶと目を開けますが、今日が何日か言えません。頭が痛いと言って1回吐きました」。<b>GCS 13（E3V4M6）</b>、血圧 172/90、脈拍 64/分、SpO2 95%（室内気）</li></ul></div><p class=\"say\">研修医「さっきまで普通に話していました。もう11時ですし、眠いだけだと思います。1時間後にもう一度見てもらいます」</p>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 4　選択肢",
+   "html": "<div class=\"q\"><span class=\"qn\">設問 4 / 5</span><p class=\"qt\">最初にすることとして、いちばん適切なものはどれですか。</p></div><ol class=\"ch\"><li><span>A</span>夜なので眠いだけと考え、1時間後にもう一度確認する</li><li><span>B</span>夜間せん妄と考え、鎮静薬を使って休ませる</li><li><span>C</span>PT-INR を測り直し、延びていたら CT を撮る</li><li><span>D</span>血圧が高いので、まず降圧薬を静注して様子をみる</li><li><span>E</span>すぐ診に行き、気道・呼吸・循環、GCS、瞳孔、手足の左右差、血糖を見ながら頭部 CT へ。同時に脳神経外科へ電話する</li></ol>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 4　正解は E",
+   "html": "<ol class=\"ch\"><li><span>A</span>夜なので眠いだけと考え、1時間後にもう一度確認する</li><li><span>B</span>夜間せん妄と考え、鎮静薬を使って休ませる</li><li><span>C</span>PT-INR を測り直し、延びていたら CT を撮る</li><li><span>D</span>血圧が高いので、まず降圧薬を静注して様子をみる</li><li class=\"ok\"><span>E</span>すぐ診に行き、気道・呼吸・循環、GCS、瞳孔、手足の左右差、血糖を見ながら頭部 CT へ。同時に脳神経外科へ電話する</li></ol><ul><li><b>E</b>：GCS の低下、頭痛、嘔吐。CT を撮る条件が3つそろった。脳神経外科へは結果を待たずに電話</li><li><b>A</b>：「さっきまで話していた」は悪くなっている証拠。<b>B</b>：鎮静は手がかりを消す</li><li><b>C</b>：INR を待つと CT が遅れる。<b>D</b>：頭の圧が上がった結果かもしれない血圧を、先に下げない</li><li>右手はシーネで調べにくい。<b>左右差は足で見る</b></li></ul>",
+   "cls": "ans"
+  },
+  {
+   "label": "設問 5",
+   "html": "<div class=\"info\"><h3>23時20分　CT 室で</h3><ul><li>ベッドサイド：両足を上げてもらうと、<b>右足が先に落ちる</b>。右手はシーネで固定中。瞳孔は両側 3 mm で反射あり。血糖 126 mg/dL</li><li>頭部 CT：左の大脳の表面に、<b>三日月形の白い影。最大の厚さ 12 mm</b>。<b>正中の構造が右へ 7 mm ずれている</b></li><li>PT-INR <b>6.1</b>。血小板 18.8万/μL、フィブリノゲンは正常</li><li>GCS 12（E3V3M6）。転倒から7時間50分</li></ul></div><div class=\"q\"><span class=\"qn\">設問 5 / 5</span><p class=\"qt\">この CT をどう読みますか。手術室が開くまでの30分で何をするか、順番と理由を答えてください。</p></div>",
+   "cls": "qslide"
+  },
+  {
+   "label": "設問 5　考え方（1）",
+   "html": "<div class=\"two\"><div><h3>読み方</h3><ul><li>左の脳の表面に広がる、新しい血腫</li><li><b>厚さ 10 mm 超か、ずれ 5 mm 超なら、GCS にかかわらず手術</b>（Bullock）。12 mm と 7 mm で両方を超える</li><li>右足の脱力も、左の脳の圧迫で説明できる</li></ul></div><div><h3>電話の言い方</h3><p class=\"say\" style=\"margin-top:8px\">「80歳代、転倒から8時間弱。GCS は1時間あまりで 15 から 12。左に厚さ 12 mm、ずれ 7 mm。ワルファリン内服中で INR 6.1。中和を始めます」</p></div></div>",
+   "cls": "big"
+  },
+  {
+   "label": "設問 5　考え方（2）",
+   "html": "<h3>最初の30分</h3><ol class=\"num\"><li><b>脳神経外科・手術室・麻酔科</b>へ、数字で連絡</li><li><b>気道・呼吸・血圧を守る</b>。頭を上げ、吸引を用意。さらに悪くなれば気管挿管</li><li><b>4因子プロトロンビン複合体</b>。量は投与前の INR と体重で決まる（電子添文で確かめる）。DIC では禁忌</li><li><b>ビタミンK の静注を一緒に</b>。あとで INR が戻るのを防ぐ（量と速さは添付文書で確かめる）</li><li><b>30分後に INR を再検</b>。目標は 1.5 未満。手術室への移動は並行で</li></ol><p class=\"note\">血漿は水分の負担が大きく、僧帽弁狭窄では肺水腫が心配。トラネキサム酸の効果が示されたのは、けがから3時間以内。</p>",
+   "cls": "big"
+  },
+  {
+   "label": "解説：3つの問い",
+   "html": "<div class=\"three\"><div class=\"card\"><h3>なぜ転んだか</h3><p>つまずき、失神、急な病気、くり返す転倒。心電図・血糖・立ったときの血圧</p></div><div class=\"card\"><h3>頭と首を打ったか</h3><p>記憶の抜け、物音、髪の中のこぶ。触っていないところは見つからない</p></div><div class=\"card\"><h3>何を飲んでいるか</h3><p>抗凝固薬の名前と最後の時刻。塗り薬、貼り薬、歯科の薬</p></div></div><ul><li>カナダの頭部 CT ルールでは、65歳以上はそれだけで高リスク</li><li>抗凝固薬を飲む人では、規則を使って CT を省かない（ACEP 2023年）</li></ul>",
+   "cls": "big"
+  },
+  {
+   "label": "解説：高齢者の転倒と CT",
+   "html": "<div class=\"two\"><div><h3>4つすべてを満たせば CT を省ける</h3><ol class=\"num\"><li>頭を打っていない</li><li>転んだときの記憶がある</li><li>神経の診察に新しい異常がない</li><li>フレイルの尺度が5未満</li></ol></div><div><div class=\"stat\"><b>98.6%</b><span>重要な頭蓋内出血に対する感度（65歳以上 4,308人、de Wit）</span></div><p class=\"note\">別の集団での検証はこれから。聞くことの一覧として使える。この患者は最初の2つで外れる。</p></div></div>",
+   "cls": "big"
+  },
+  {
+   "label": "解説：CT が正常だったあと",
+   "html": "<table><tr><th>米国 ACEP（2023年）</th><td>決まりごととしての入院や CT 再検は<b>しない</b>。ほかに長く見る理由がない人に限る</td></tr><tr><th>オーストリア（2019年）</th><td>全員を入院させ、<b>けがから24時間以上</b>見る。悪くなったら CT 再検</td></tr></table><ul><li>遅れて出る出血は、ワルファリンで 2.31%、DOAC で 2.43%（5,289人の解析）</li><li>ワルファリン内服中の 87人の CT 再検で、5人（6%）に新しい出血（Menditto）</li><li>帰せるのは、INR が治療域、診察がいつもどおり、頭痛・嘔吐なし、家で見る人がいる、すぐ戻れる人</li></ul>",
+   "cls": "big"
+  },
+  {
+   "label": "解説：INR が延びた理由",
+   "html": "<ul><li>安定していた INR が急に延びたら、<b>この数週間で変わったこと</b>を探す</li><li>ミコナゾールは、ワルファリンを分解する CYP2C9 を強く抑える。<b>口に塗るゲルでも同じ</b></li><li>国内では2016年に<b>併用禁忌</b></li><li>ゲルの使用で、のどの血腫ができ、INR が 20 を超えた例の報告がある</li><li>「塗り薬、貼り薬、歯医者さんの薬は」と聞く</li></ul>",
+   "cls": "big"
+  },
+  {
+   "label": "解説：中和は2つ一組",
+   "html": "<div class=\"fig\"><svg viewBox=\"0 0 680 250\" role=\"img\" aria-label=\"中和の2剤の役割の模式図。プロトロンビン複合体はすぐ効くが続かない。ビタミンK は効くまで時間がかかるが長く続く\"><g font-family=\"sans-serif\"><text x=\"20\" y=\"28\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">2つの薬の受け持ち（考え方の図。目盛りは正確な時間ではない）</text><text x=\"20\" y=\"82\" font-size=\"16\" fill=\"var(--ink, #1b1b1f)\">4因子の複合体</text><text x=\"20\" y=\"104\" font-size=\"14\" fill=\"var(--mut, #5b5b66)\">足りない因子を入れる</text><text x=\"20\" y=\"152\" font-size=\"16\" fill=\"var(--ink, #1b1b1f)\">ビタミン K 静注</text><text x=\"20\" y=\"174\" font-size=\"14\" fill=\"var(--mut, #5b5b66)\">肝臓で因子を作らせる</text></g><rect x=\"200\" y=\"66\" width=\"200\" height=\"38\" rx=\"8\" fill=\"var(--acc, #e0401c)\"/><rect x=\"350\" y=\"136\" width=\"310\" height=\"38\" rx=\"8\" fill=\"var(--acc, #e0401c)\" opacity=\"0.4\"/><g font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\"><text x=\"212\" y=\"91\" fill=\"#fff\">すぐ効くが、続かない</text><text x=\"364\" y=\"161\" fill=\"var(--ink, #1b1b1f)\">数時間から効きはじめ、長く続く</text></g><line x1=\"200\" y1=\"200\" x2=\"660\" y2=\"200\" stroke=\"var(--line, #c9c9d1)\" stroke-width=\"3\"/><g font-family=\"sans-serif\" font-size=\"14\" fill=\"var(--mut, #5b5b66)\"><text x=\"200\" y=\"224\">投与</text><text x=\"350\" y=\"224\" text-anchor=\"middle\">数時間後</text><text x=\"660\" y=\"224\" text-anchor=\"end\">翌日</text></g></svg></div><p class=\"cap\">複合体で時間をかせぎ、ビタミンK で効果をつなぐ</p><ul><li>日本人 11人の試験：30分後に INR 1.3 以下が 81.8%（Kushimoto）</li><li>DOAC では INR が正常でも安心しない。薬の名前と最後に飲んだ時刻で決める</li></ul>"
+  },
+  {
+   "label": "解説：夜の観察と、再開",
+   "html": "<div class=\"two\"><div><h3>病棟への指示の例</h3><p class=\"say\" style=\"margin-top:8px\">「1時間ごとに起こして、GCS・瞳孔・両足の上がり方。GCS が1点下がる、吐く、頭痛が強くなる。どれか1つですぐ当直医へ」</p><ul><li>国内の高齢者 711人の調べで、30.4% が抗血栓薬を内服（Suehiro）</li></ul></div><div><h3>抗凝固薬の再開</h3><ul><li>時期は決着していない。国内の総説は、けがから3〜10日を勧める</li><li>血腫、手術、血栓の危険を並べ、2つの科で決める</li><li>リウマチ性の弁膜症と心房細動では、ビタミンK 拮抗薬がリバーロキサバンより良い成績</li><li>転ばないための計画も一緒に</li></ul></div></div>",
+   "cls": "big"
+  },
+  {
+   "label": "症例の経過",
+   "html": "<div class=\"dx\"><small>診断</small><b>遅発性の外傷性急性硬膜下血腫（左）</b><span>ミコナゾールゲルとの相互作用で、ワルファリンが効きすぎていた。右橈骨遠位端骨折を合併</span></div><div class=\"two\" style=\"grid-template-columns:3fr 2fr\"><div class=\"fig\"><svg viewBox=\"0 0 680 300\" role=\"img\" aria-label=\"CT の模式図。向かって左が患者の右。右の後頭部にこぶ、反対側の左の脳の表面に三日月形の血腫があり、正中の線が右へ押されている\"><ellipse cx=\"230\" cy=\"150\" rx=\"104\" ry=\"128\" fill=\"none\" stroke=\"var(--ink, #1b1b1f)\" stroke-width=\"8\"/><path d=\"M262 34 C 322 60 346 150 304 232 C 318 160 308 92 262 34 Z\" fill=\"var(--acc, #e0401c)\"/><path d=\"M230 28 C 228 90 206 110 206 150 C 206 190 228 210 230 272\" fill=\"none\" stroke=\"var(--mut, #5b5b66)\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><path d=\"M136 224 C 128 250 148 274 172 272\" fill=\"none\" stroke=\"var(--ink, #1b1b1f)\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\"0.45\"/><g font-family=\"sans-serif\" fill=\"var(--ink, #1b1b1f)\"><text x=\"60\" y=\"40\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">患者の右</text><text x=\"345\" y=\"40\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">患者の左</text><text x=\"30\" y=\"270\" font-size=\"16\" font-weight=\"700\">打った所</text><text x=\"30\" y=\"290\" font-size=\"14\" fill=\"var(--mut, #5b5b66)\">皮下血腫</text><text x=\"370\" y=\"120\" font-size=\"18\" font-weight=\"700\">脳の表面に広がる血腫</text><text x=\"370\" y=\"146\" font-size=\"16\">最大の厚さ 12 mm</text><text x=\"370\" y=\"196\" font-size=\"18\" font-weight=\"700\">正中の線が右へ 7 mm</text><text x=\"370\" y=\"222\" font-size=\"16\">左の脳が押され、右の足に力が入らない</text></g></svg></div><div><ul><li>23時30分、複合体とビタミンK。0時20分に INR 1.3</li><li>0時30分に手術室へ。開頭で血腫を除去</li><li>3日目に GCS 15、右足の力は1週間で回復</li><li>10日目の CT のあと、ワルファリンを少量から再開</li><li>2か月後、つえで自宅へ</li></ul></div></div>",
+   "cls": "tight"
+  },
+  {
+   "label": "症例の経過",
+   "html": "<div class=\"fig\"><svg viewBox=\"0 0 680 200\" role=\"img\" aria-label=\"この症例の流れ。15時30分に転倒、19時10分に CT で出血なし・INR 5.4、22時に GCS 15、23時に GCS 13、23時20分に CT で血腫・INR 6.1、0時30分に INR 1.3 で手術室へ\"><line x1=\"75\" y1=\"100\" x2=\"620\" y2=\"100\" stroke=\"var(--line, #c9c9d1)\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"100\" r=\"9\" fill=\"var(--acc, #e0401c)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"75\" y=\"78\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">15:30</text><text x=\"75\" y=\"34\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">転倒</text><text x=\"75\" y=\"54\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">右後頭部を打つ</text></g><circle cx=\"168\" cy=\"100\" r=\"9\" fill=\"var(--acc, #e0401c)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"168\" y=\"134\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">19:10</text><text x=\"168\" y=\"156\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">CT 出血なし</text><text x=\"168\" y=\"176\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">INR 5.4</text></g><circle cx=\"281\" cy=\"100\" r=\"9\" fill=\"var(--acc, #e0401c)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"281\" y=\"78\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">22:00</text><text x=\"281\" y=\"54\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">GCS 15</text></g><circle cx=\"394\" cy=\"100\" r=\"9\" fill=\"var(--acc, #e0401c)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"394\" y=\"134\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">23:00</text><text x=\"394\" y=\"156\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">GCS 13</text><text x=\"394\" y=\"176\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">頭痛と嘔吐</text></g><circle cx=\"507\" cy=\"100\" r=\"9\" fill=\"var(--acc, #e0401c)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"507\" y=\"78\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">23:20</text><text x=\"507\" y=\"34\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">CT で血腫</text><text x=\"507\" y=\"54\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">INR 6.1</text></g><circle cx=\"620\" cy=\"100\" r=\"9\" fill=\"var(--acc, #e0401c)\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"620\" y=\"134\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink, #1b1b1f)\">0:30</text><text x=\"620\" y=\"156\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">手術室へ</text><text x=\"620\" y=\"176\" font-size=\"15\" fill=\"var(--mut, #5b5b66)\">INR 1.3</text></g></svg></div><p class=\"cap\">転倒から手術室までの9時間</p><ul><li>最初の CT は正常だった。<b>見つけたのは、1時間ごとの確認</b></li><li>帰宅させていたら、23時の変化に気づくのは、眠っている家族だった</li><li>「CT が正常と聞いて、終わった気になっていました」（研修医のふり返り）</li></ul>"
+  }
+ ]
+}
