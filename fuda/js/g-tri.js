@@ -30,20 +30,37 @@ const kWin=T=>{const s=kls(T);let b=-1,w=T[0].s;T.forEach(x=>{const v=x.c===JK?9
 const kLegal=(h,T)=>{const s=kls(T);if(s<0||!h.some(c=>c!==JK&&suit(c)===s))return h;return h.filter(c=>c===JK||suit(c)===s)};
 const kSort=h=>h.sort((a,b)=>(a===JK?-1:[3,2,0,1].indexOf(suit(a)))-(b===JK?-1:[3,2,0,1].indexOf(suit(b)))||hi(b)-hi(a));
 FD.kaito={JK,D7,KD,lead:kls,win:kWin,legal:kLegal};
-/* 見えている情報だけの、ざっくりした打ち方。先読みの中でも使う */
+/* でたらめな打ち方（よわい） */
 function kRough(W,p,r){const L=kLegal(W.hand[p],W.trick);if(L.length===1)return L[0];
   if(W.trick.some(x=>x.c===D7)){const w=L.filter(c=>kWin(W.trick.concat({s:p,c}))===p);if(w.length&&(p===W.thief||r()<.75))return w[r()*w.length|0]}
   else if(p===W.thief){const q=L.filter(c=>c!==JK);if(q.length)return q[r()*q.length|0]}
   return L[r()*L.length|0]}
-function kRoll(W,r){for(let i=0;i<40;i++){if(W.trick.length===4){const w=kWin(W.trick),d=W.trick.some(x=>x.c===D7);W.trick=[];if(d)return w===W.thief?1:0;W.turn=w}const p=W.turn,c=kRough(W,p,r);take(W.hand[p],c);W.trick.push({s:p,c});W.turn=(p+1)%4}return 0}
+/* 筋のいい打ち方。先読みの中でも使う。刑事は、ばれるまで誰が怪盗か知らないものとして打つ */
+function kSmart(W,p,r){const h=W.hand[p],T=W.trick,L=kLegal(h,T);if(L.length===1)return L[0];if(r()<.06)return L[r()*L.length|0];
+  const me=p===W.thief,d7=T.some(x=>x.c===D7),lo=a=>a.reduce((b,c)=>hi(c)<hi(b)?c:b),top=a=>a.reduce((b,c)=>hi(c)>hi(b)?c:b),any=a=>a[r()*a.length|0],N=L.filter(c=>c!==JK&&c!==D7),wins=L.filter(c=>kWin(T.concat({s:p,c}))===p),last=T.length===3;
+  if(me){
+    if(d7){if(L.includes(JK)){const w=wins.filter(c=>c!==JK);return last&&w.length?lo(w):JK}return wins.length?top(wins):lo(L)}
+    if(!N.length)return L.includes(D7)&&L.length>1?(T.length?D7:JK):L[0];
+    if(!T.length){const dm=N.filter(c=>suit(c)===2);/* ダイヤを出して、ダイヤの7をあぶり出す */if(dm.length&&!h.includes(D7)&&r()<.55)return top(dm);const o=N.filter(c=>suit(c)!==2);return any(o.length?o:N)}
+    return r()<.6?lo(N):any(N)}
+  if(d7)return wins.length?top(wins):lo(L);
+  if(L.includes(D7)){if(!N.length)return L.includes(JK)?JK:D7;
+    /* 怪盗がもう出していて、取れそうにないなら、ここで手放す */
+    if(T.length){const w=kWin(T),tp=T.some(x=>x.s===W.thief);if(W.known&&tp&&w!==W.thief)return D7;if(!W.known&&last&&T.every(x=>x.c!==JK)&&r()<.5+.08*(8-h.length))return D7}}
+  if(!N.length)return L[0];
+  if(!T.length){const o=N.filter(c=>suit(c)!==2);/* 刑事は、ダイヤから始めない */return o.length?(r()<.5?top(o):any(o)):lo(N)}
+  return r()<.5?lo(N):any(N)}
+function kRoll(W,r){for(let i=0;i<40;i++){if(W.trick.length===4){const w=kWin(W.trick),d=W.trick.some(x=>x.c===D7);W.trick=[];if(d)return w===W.thief?1:0;W.turn=w}const p=W.turn,c=(W.dumb?kRough:kSmart)(W,p,r);take(W.hand[p],c);if(c===JK)W.known=true;W.trick.push({s:p,c});W.turn=(p+1)%4}return 0}
 /* あやしさ：ダイヤから始めた人ほど、怪盗らしい */
 const kSus=V=>{const w=[1,1,1,1];V.hist.map(x=>x.t).concat(V.trick.length?[V.trick]:[]).forEach(t=>{if(t[0].c!==JK&&suit(t[0].c)===2)w[t[0].s]*=1.6});return w};
-function kThink(V,p,K,r){const L=kLegal(V.hand[p],V.trick);if(L.length===1)return L[0];
+function kThink(V,p,K,r){let L=kLegal(V.hand[p],V.trick);if(L.length===1)return L[0];
+  /* 刑事の、はっきり損な手は先に外す：ダイヤの7から始める。ばれた怪盗がまだ出していない回や、怪盗が取っている回に、ダイヤの7を手放す */
+  if(p!==V.thief&&L.includes(D7)){const T=V.trick,tp=T.some(x=>x.s===V.thief);if(!T.length||V.shown&&(!tp||kWin(T)===V.thief)){const F=L.filter(c=>c!==D7);if(F.length)L=F;if(L.length===1)return L[0]}}
   const seen=new Set(V.hand[p].concat(V.used,V.trick.map(x=>x.c))),un=KD.filter(c=>!seen.has(c)),mine=V.thief===p,W=kSus(V),mx=Math.max(...W.filter((_,q)=>q!==p)),sc=L.map(()=>0),R={rs:r()*2**31|0};
   for(let k=0;k<K;k++){let H,th=V.thief;
     for(let a=0;a<80;a++){shuffle(R,un);let i=0,ok=true;H=range(4,q=>{if(q===p)return V.hand[p].slice();const m=V.hand[q],h=un.slice(i,i+m);i+=m;h.forEach(c=>{if(c===JK){th=q;if(r()>W[q]/mx)ok=false}else if(V.vd[q][suit(c)])ok=false});return h});if(ok)break}
     if(mine)th=p;else if(V.shown)th=V.thief;
-    L.forEach((c,i)=>{const X={hand:H.map(h=>h.slice()),thief:th,trick:V.trick.slice(),turn:(p+1)%4};take(X.hand[p],c);X.trick.push({s:p,c});const z=kRoll(X,r);sc[i]+=mine?z:1-z})}
+    L.forEach((c,i)=>{const X={hand:H.map(h=>h.slice()),thief:th,known:V.shown,dumb:!V.smart,trick:V.trick.slice(),turn:(p+1)%4};take(X.hand[p],c);if(c===JK)X.known=true;X.trick.push({s:p,c});const z=kRoll(X,r);sc[i]+=mine?z:1-z})}
   let b=0;sc.forEach((v,i)=>{if(v>sc[b])b=i});return L[b]}
 FD.reg({
   id:'kaito',cat:'trump',name:'怪盗と3人の刑事たち',sn:'怪盗と刑事',tn:'怪盗と<br>3人の刑事たち',min:4,max:4,n:4,sub:'4人',lv:true,
@@ -63,7 +80,7 @@ FD.reg({
     if(S.round>=S.o.len)FD.finish(S,S.o.len>1?S.tot:d,false,S.o.len>1?null:q=>q===t?(res?'怪盗・勝ち':'怪盗・負け'):res?'刑事・負け':'刑事・勝ち')},
   next,
   view(S,p){const V=clone(S);V.rs=0;const E=S.phase==='end';V.hand=S.hand.map((h,q)=>q===p||E?h:h.length);if(!E&&!S.shown&&p!==S.thief)V.thief=-1;return V},
-  cpu(V,p,r,lv){const W={hand:V.hand,trick:V.trick,thief:V.thief};return{t:'play',c:lv?kThink(V,p,lv>1?150:24,r):kRough(W,p,r)}}
+  cpu(V,p,r,lv){/* つよい・ふつうは先読み（回数がちがう）。よわいは、筋だけで打つ */const K=V.kk||[0,70,150][lv];if(K)return{t:'play',c:kThink(V,p,K,r)};const W={hand:V.hand,trick:V.trick,thief:V.thief,known:V.shown};return{t:'play',c:V.rnd?kRough(W,p,r):r()<.18?kRough(W,p,r):kSmart(W,p,r)}}
 });
 
 /* ================= スカート ================= ドイツの3人ゲーム。競りに勝った1人が、2人を相手に戦う */
