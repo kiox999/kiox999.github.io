@@ -47,7 +47,7 @@ class Room{
   async join(code,me,old){
     await wait(load());this.host=false;this.code=code;const s=await wait(this.ref.child('m').once('value'));const m=s.val();if(!m||m.st==='end'||!m.pub||Date.now()-m.t>24*3600e3)throw new Error('gone');this.m=m;
     if(old){this.pid=old.pid;this.k=await oldKeys(old.k);const p=await wait(this.ref.child('p/'+this.pid).once('value'));if(!p.exists()||p.val().left)throw new Error('gone')}
-    else{const n=(await wait(this.ref.child('p').once('value'))).val()||{};if(Object.values(n).filter(x=>x&&x.t&&!x.left).length>=(FD.games[m.g]||{max:0}).max)throw new Error('full');this.pid=newPid();this.k=await newKeys();await wait(this.ref.child('p/'+this.pid).set({n:nm(me.name),t:TS,pub:this.k.pub,ok:me.ok!==false,on:true}))}
+    else{const n=(await wait(this.ref.child('p').once('value'))).val()||{};if(Object.values(n).filter(x=>x&&x.t&&!x.left).length>=Math.max(...Object.values(FD.games).map(g=>g.max)))throw new Error('full');this.pid=newPid();this.k=await newKeys();await wait(this.ref.child('p/'+this.pid).set({n:nm(me.name),t:TS,pub:this.k.pub,ok:me.ok!==false,on:true}))}
     const k=await shared(this.k.priv,m.pub);this.key=k;let seq=0;
     this.presence(this.ref.child('p/'+this.pid+'/on'),false);
     this.on(this.ref.child('m'),'value',s=>{const v=s.val();if(!v||v.st==='end'){this.cb.gone();return}this.m=v;this.cb.meta(v)});

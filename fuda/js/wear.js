@@ -28,11 +28,11 @@ function item(k,id){const c=SEC().find(x=>x[0]===k)[1],x=S[c].find(v=>v[0]===id)
 function buy(){if(!tr)return;const[k,id]=tr,c=SEC().find(x=>x[0]===k)[1],x=S[c].find(v=>v[0]===id);if(own(c,x)||!K.spend(x[2],`着せ替え「${x[1]}」`,'fuda')){dress(0,1);return}REC.own=Object.assign({},REC.own,{[c+':'+id]:1});tr=null;SND.win();wear(k,id);dress(0,1)}
 
 /* ================= スタンプ ================= */
-const MAX=12,GAP=5000;let next=0,tick=0,cpu=0;const last={};
-const mine=()=>{const a=(Array.isArray(SET.stp)?SET.stp:FD.ST0).filter(i=>FD.ST[i]!==undefined);return a.length?a:FD.ST0};
+const MAX=8,GAP=5000;let next=0,tick=0,cpu=0;const last={};
+const mine=()=>{const a=(Array.isArray(SET.stp)?SET.stp:FD.ST0).filter(i=>FD.ST[i]!==undefined).slice(0,MAX);return a.length?a:FD.ST0};
 const pn=()=>$('#spn');
 function panel(){const e=pn(),w=Math.ceil((next-Date.now())/1000),off=w>0;
-  e.innerHTML=`<div class="sg">${mine().map(i=>`<button type="button" data-w="send:${i}"${off?' disabled':''}>${esc(FD.ST[i])}</button>`).join('')}</div><div class="sf"><button type="button" class="lnk" data-w="pick">入れかえる</button><label><input type="checkbox" data-hs${SET.sth?' checked':''}>届いた分を隠す</label><span>${off?`あと${w}秒`:''}</span><button type="button" class="xb" data-w="stx" aria-label="閉じる">×</button></div>`;
+  e.innerHTML=`<div class="sg">${mine().map(i=>`<button type="button" data-w="send:${i}"${off?' disabled':''}>${esc(FD.ST[i])}</button>`).join('')}</div><div class="sf"><button type="button" class="lnk" data-w="pick">スタンプをえらぶ</button><label><input type="checkbox" data-hs${SET.sth?' checked':''}>届いた分を隠す</label><span>${off?`あと${w}秒`:''}</span><button type="button" class="xb" data-w="stx" aria-label="閉じる">×</button></div>`;
   e.hidden=false;clearTimeout(tick);if(off)tick=setTimeout(()=>{if(!e.hidden)panel()},250)}
 const stShut=FD.stShut=()=>{const e=pn();if(e.hidden)return false;e.hidden=true;clearTimeout(tick);return true};
 function feed(n,t){const f=$('#stf'),d=document.createElement('p');d.innerHTML=`<small>${n}</small>${esc(t)}`;f.appendChild(d);while(f.children.length>4)f.firstChild.remove();setTimeout(()=>d.remove(),3200)}
@@ -44,12 +44,15 @@ function reply(i){const R=A.room,c=A.cur,n=Date.now();if(!R||!R.host||!c||!c.H||
   setTimeout(()=>{if(A.room!==R||A.cur!==c)return;R.stamp(j,'c'+q);say('c'+q,j)},900+Math.random()*1000)}
 FD.onStamp=(id,i)=>{const n=Date.now();if(!Number.isInteger(i)||n-(last[id]||0)<900)return;last[id]=n;if(!SET.sth)say(id,i);if(!/^c\d$/.test(id))reply(i)};
 function send(i){const R=A.room;if(!R||Date.now()<next)return;next=Date.now()+GAP;stShut();R.stamp(i);say(R.pid,i);reply(i)}
-function pick(){stShut();const a=mine();dlg(head('スタンプをえらぶ')+`<div class="db"><p class="nt" id="spc" role="status">${a.length}／${MAX}個</p><div class="sp">${FD.ST.map((t,i)=>`<button type="button" data-w="tg:${i}" aria-pressed="${a.includes(i)}">${esc(t)}</button>`).join('')}</div></div>`)}
-function tog(i,b){let a=mine().slice();const h=a.includes(i),c=$('#spc');if(h){if(a.length<2){c.textContent='1個は残してください';return}a=a.filter(x=>x!==i)}else{if(a.length>=MAX){c.textContent=`${MAX}個まで。先にどれか外してください`;return}a.push(i)}SET.stp=a;saveSet();b.setAttribute('aria-pressed',!h);c.textContent=`${a.length}／${MAX}個`}
+/* 上に選んだ8個、下に全部。上を押すと外れる */
+const slots=a=>FD.range(MAX).map(n=>a[n]===undefined?'<i></i>':`<button type="button" data-w="tg:${a[n]}" aria-label="${esc(FD.ST[a[n]])}を外す"><span>${esc(FD.ST[a[n]])}</span></button>`).join('');
+function pick(){stShut();const a=mine();dlg(head('スタンプをえらぶ')+`<div class="spt"><p id="spc" role="status">${a.length}／${MAX}個</p><div class="sg" id="sps">${slots(a)}</div></div><div class="db">${FD.STG.map(([n,l])=>`<section class="spg"><h3>${n}</h3><div class="sp">${l.map(i=>`<button type="button" data-w="tg:${i}" aria-pressed="${a.includes(i)}">${esc(FD.ST[i])}</button>`).join('')}</div></section>`).join('')}</div>`);$('#dlg').style.setProperty('--dh',$('#dlg .dh').offsetHeight+'px')}
+function tog(i){let a=mine().slice();const c=$('#spc');if(a.includes(i)){if(a.length<2){c.textContent='1個は残してください';return}a=a.filter(x=>x!==i)}else{if(a.length>=MAX){c.textContent=`${MAX}個まで。上のどれかを押して外す`;return}a.push(i)}
+  SET.stp=a;saveSet();const b=$(`#dlg .sp [data-w="tg:${i}"]`);b.setAttribute('aria-pressed',a.includes(i));$('#sps').innerHTML=slots(a);c.textContent=`${a.length}／${MAX}個`}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b.disabled)return;const[a,v,x]=b.dataset.w.split(':');
   if(a==='dress'){section=0;tr=null;dress(A.cur?(FD.games[A.cur.g].cat==='hana'?'hana':'trump'):A.sol?'trump':tab)}else if(a==='tab'||a==='sec'){tr=null;if(a==='sec')section=+v;dress(a==='tab'?v:tab);$('#dlg [data-w="'+a+':'+v+'"]').focus({preventScroll:true})}else if(a==='it')item(v,x);else if(a==='buy')buy();
-  else if(a==='st'){if(!stShut())panel()}else if(a==='stx')stShut();else if(a==='send')send(+v);else if(a==='pick')pick();else if(a==='tg')tog(+v,b)});
+  else if(a==='st'){if(!stShut())panel()}else if(a==='stx')stShut();else if(a==='send')send(+v);else if(a==='pick')pick();else if(a==='tg')tog(+v)});
 document.addEventListener('pointerdown',e=>{if(!pn().hidden&&!e.target.closest('#spn')&&!e.target.closest('[data-w=st]'))stShut()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')stShut()});
 document.addEventListener('change',e=>{if(e.target.dataset.hs!==undefined){SET.sth=e.target.checked;saveSet()}});
