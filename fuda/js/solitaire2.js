@@ -43,7 +43,7 @@ G.montecarlo={name:'モンテカルロ',op:[TL(10)],
 /* ================= モンタナ ================= 4列を、マークごとに2からKまで並べる */
 const mnPre=(S,r)=>{const c=S.g[r*13];if(c==null||rank(c)!==2)return 0;let n=1;while(n<12&&S.g[r*13+n]===c+n)n++;return n};
 const mnNeed=(S,i)=>{if(i%13===0)return-2;const l=S.g[i-1];return l==null||rank(l)===13?-1:l+1};
-G.montana={name:'モンタナ',op:[{k:'rd',l:'まぜなおし',c:[[2,'2回'],[3,'3回'],[5,'5回']],d:2},TL(15)],
+G.montana={name:'モンタナ',op:[{k:'rd',l:'まぜなおし',c:[[2,'2回'],[3,'3回'],[5,'5回']],d:2},{k:'hl',l:'動かせる札を光らせる',b:1,d:true},TL(15)],
   deal(o,seed){const d=shuffle({rs:seed},range(52));return mk('montana',o,seed,{g:d.map(c=>rank(c)===1?null:c),rd:o.rd||2})},
   grid:(S,W)=>W<640?{w:4,h:5.05,max:112,tr:1}:{w:13,h:4.25,max:100},stock:(S,D)=>D.tr?[1.5,2]:[6,1.6],
   srcs:S=>range(52).filter(i=>S.g[i]!=null).map(i=>'g'+i),
@@ -55,7 +55,8 @@ G.montana={name:'モンタナ',op:[{k:'rd',l:'まぜなおし',c:[[2,'2回'],[3,
   won:S=>range(4).every(r=>mnPre(S,r)===12),
   btn:S=>btn('s:deal',`まぜなおす（あと${S.rd}回）`,S.rd&&!G.montana.moves(S).length?'pri':'',!S.rd),
   moves(S){const O=[];range(52).forEach(k=>{if(S.g[k]==null)this.opts(S,'g'+k).forEach(o=>O.push([k,o]))});return O},
-  lay(S,D){const C=[],L=[],P=i=>D.tr?[i/13|0,(i%13)*.3375]:[i%13,(i/13|0)*1.06],n=range(4,r=>mnPre(S,r));S.g.forEach((c,i)=>{const[x,y]=P(i);if(c==null)L.push({x,y,k:'g'+i,z:D.tr?i%13+1:0,gap:1});else C.push({c,x,y,u:1,s:'g'+i,d:'g'+i,z:D.tr?(i%13+1)*2:0,ok:i%13<n[i/13|0]})});return{C,L}},
+  lay(S,D){const C=[],L=[],P=i=>D.tr?[i/13|0,(i%13)*.3375]:[i%13,(i/13|0)*1.06],n=range(4,r=>mnPre(S,r)),hl=S.o.hl!==false&&!S.les,M=new Set(),Gp=new Set();/* すきまに入れられる札と、札を入れられるすきま */if(hl)this.moves(S).forEach(([k,o])=>{M.add(o.c[0]);Gp.add(k)});
+    S.g.forEach((c,i)=>{const[x,y]=P(i);if(c==null)L.push({x,y,k:'g'+i,z:D.tr?i%13+1:0,gap:1,cls:Gp.has(i)?'gok':''});else C.push({c,x,y,u:1,s:'g'+i,d:'g'+i,z:D.tr?(i%13+1)*2:0,ok:i%13<n[i/13|0],mv:M.has(c)})});return{C,L}},
   hint(S){const M=this.moves(S),n=range(4,r=>mnPre(S,r));if(!M.length)return S.rd?{f:'まぜなおす'}:null;
     let b=M[0],bs=-9;M.forEach(m=>{const k=m[0],r=k/13|0,j=k%13,c=m[1].c[0],from=+m[1].to.slice(1);let v=j===n[r]?10:j===0?4:0;if(rank(c)===13)v-=1;if(from%13<n[from/13|0])v-=20;if(v>bs){bs=v;b=m}});return{c:b[1].c,t:`${nm(b[1].c[0])}を、すきまへ`,k:'g'+b[0]}}};
 
@@ -192,7 +193,7 @@ class SolX extends FD.Sol{
     const[ox,oy]=this.pos();
     C.forEach(q=>{const c=q.c;let e=this.el[c];if(!e){e=this.el[c]=document.createElement('button');e.type='button';e.className='c sc';e.innerHTML='<img draggable="false" alt="" decoding="sync">';this.box.appendChild(e);e.style.transform=`translate(${ox}px,${oy}px)`;e.style.transition='none';e.offsetWidth}
       const x=q.px!=null?q.px:D.X(q.x),y=q.py!=null?q.py:D.Y(q.y);U.face(e,q.u?'t'+id(c):'tb',q.u?nm(c):'裏の札',now);e.style.width=D.cw+'px';e.style.transition=now?'none':'';e.style.transform=`translate(${x}px,${y}px)`;e.style.zIndex=q.z||z;z++;e.src_=q.s||null;e.dst_=q.d||null;e.tabIndex=q.s&&q.u?0:-1;
-      e.classList.toggle('dimc',!!q.dim);e.classList.toggle('pick',q.s!=null&&q.s===sel||!!q.pick);e.classList.toggle('tgt',!!q.tg||!!q.d&&T.has(q.d)&&(q.s===q.d||q.d[0]==='f'&&top(S.f[+q.d.slice(1)])===c));e.classList.toggle('okc',!!q.ok);used[c]=1});
+      e.classList.toggle('dimc',!!q.dim);e.classList.toggle('pick',q.s!=null&&q.s===sel||!!q.pick);e.classList.toggle('tgt',!!q.tg||!!q.d&&T.has(q.d)&&(q.s===q.d||q.d[0]==='f'&&top(S.f[+q.d.slice(1)])===c));e.classList.toggle('okc',!!q.ok);e.classList.toggle('mvc',!!q.mv);used[c]=1});
     Object.keys(this.el).forEach(c=>{if(!used[c]){this.el[c].remove();delete this.el[c]}});this.lay=C;this.save();if(!now||!this.st)this.look();this.cb.info(this)}
   dealOrder(){return(this.lay||[]).filter(q=>q.u&&!q.dim).map(q=>q.c)}
   /* 完成の演出は、いま札がある場所から始める（時計なら、時計の12か所から） */
