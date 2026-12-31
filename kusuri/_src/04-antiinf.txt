@@ -383,10 +383,10 @@ o 爪白癬（足）：1日1回250mgを12週
 r 腎障害で高い濃度が続くおそれ（減量の規定はない）
 p 小児の用量は決まっていない
 x 重い肝障害、汎血球減少・無顆粒球症・血小板減少などの血液障害、本剤過敏
-a 肝障害（重篤なこともある）、味覚障害、血球減少
+a 肝障害（重篤なこともある）、血球減少、血栓性血小板減少性紫斑病（TTP。紫斑・皮下出血・だるさに注意）、味覚障害
 i 三環系抗うつ薬・β遮断薬（CYP2D6阻害で濃度上昇）
-m 開始前と開始後2か月は毎月、肝機能・血算を測る
-v 2026-12-18 | ラミシール錠125mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043472
+m 開始前に肝機能・血算。肝機能は開始後2か月は月1回、その後も定期的に。血算も定期的に
+v 2026-12-31 | ラミシール錠125mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043472
 os FDA添付文書（terbinafine tablets） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50750500-6cb0-62dc-e063-6294a90a15bc
 
 @ イベルメクチン | ivermectin | ストロメクトール | 駆虫薬
