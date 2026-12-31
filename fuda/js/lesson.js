@@ -40,7 +40,7 @@ function stage(i,again){const list=FD.LES[L.id],T=list[i];if(L.H)L.H.stop();L.i=
 /* 説明のページ：札の見本を入れる */
 const tx=s=>s.replace(/\s*(\{\{)/,'<br>$1').replace(/\{\{([th]) ([^}]+)\}\}/g,(_,k,v)=>`<span class="lcd">${k==='h'?FD.rh.h(v.split(' ').map(Number)):FD.rh.t(v)}</span>`);
 const pre=()=>L&&!L.ok&&L.pg<(L.T.pre||[]).length,dn=()=>[].concat(L.T.done),ln=(t,k,p)=>btn('x',t,p?'pri':'').replace('data-a="x"',`data-ls="${k}"`);
-function clear(){L.ok=true;L.dp=0;SND.acc();$('#play').classList.add('lesd');if(L.i===FD.LES[L.id].length-1){REC.les=Object.assign({},REC.les,{[L.id]:1});ls('fuda-v1',REC)}panel();if(L.H)L.H.push();mark()}
+function clear(){L.ok=true;L.dp=0;L.at=performance.now();SND.acc();$('#play').classList.add('lesd');if(L.i===FD.LES[L.id].length-1){REC.les=Object.assign({},REC.les,{[L.id]:1});ls('fuda-v1',REC)}panel();if(L.H)L.H.push();mark()}
 function panel(){const T=L.T,n=FD.LES[L.id].length,last=L.i===n-1,e=P(),run=L.H&&L.H.lock&&!T.watch;
   const pr=pre(),pg=pr?[].concat(T.pre[L.pg]):null,D=L.ok?dn():null,more=D&&L.dp<D.length-1,say=tx(pr?pg[0]:D?D[L.dp]:T.say);$('#play').classList.toggle('lesp',!!pr);
   e.innerHTML=`<div class="lh"><b>練習</b><span class="ldots" role="img" aria-label="${n}のうち${L.i+1}">${range(n,k=>`<i class="${k<L.i||k===L.i&&L.ok?'d':k===L.i?'n':''}"></i>`).join('')}</span></div><p aria-live="polite"${L.ok?' class="lok"':''}>${say}</p>${L.ok&&last&&!more&&FD.GOAL[L.id]?`<dl class="lgo"><dt>勝ち</dt><dd>${FD.GOAL[L.id][0]}</dd><dt>負け</dt><dd>${FD.GOAL[L.id][1]}</dd></dl>`:''}${L.note&&!L.ok?`<p class="lno">${esc(L.note)}</p>`:''}
@@ -58,6 +58,8 @@ FD.lesMark=()=>{if(L)mark()};
 FD.lesEnd=()=>{if(!L)return;if(L.H)L.H.stop();L=null;P().hidden=true;P().innerHTML='';document.body.classList.remove('inles','lesbig');$('#play').classList.remove('lesd','lesp')};
 FD.lesNow=()=>L;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(!b)return;const k=b.dataset.ls;
+  /* 札をタップして場面が終わった直後は、同じタップが、出てきたボタンを押してしまう。少しのあいだ受けつけない */
+  if(L&&L.at&&performance.now()-L.at<550&&!k.startsWith('go:'))return;
   if(k.startsWith('go:')){open(k.slice(3));return}if(!L)return;const id=L.id;
   if(k==='pg'||k==='pb'){if(k==='pb'){L.pg=Math.min(L.pg,L.T.pre.length)-1;L.note=''}else if(L.ok)L.dp++;else L.pg++;panel();if(L.H)L.H.push();mark();return}
   if(k==='next')stage(L.i+1);else if(k==='again')stage(L.i,1);else if(k==='tip'){L.miss=1;panel();mark()}else if(k==='watch'){L.H.run()}else if(k==='home')A.ui.exit(true);else if(k==='real'){A.ui.exit(true);A.ui.setup(id)}});
