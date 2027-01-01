@@ -174,6 +174,42 @@ G.capture={name:'カードキャプチャー',tn:'カード<br>キャプチャ�
     S.row.forEach(t=>{if(t==null)return;const N=S.hand.filter(c=>!ccJ(c)&&suit(c)===suit(t)).sort((a,b)=>hi(b)-hi(a)),J=S.hand.filter(ccJ);for(let n=1;n<=N.length;n++)for(let j=0;j<=J.length;j++){const u=N.slice(0,n).concat(J.slice(0,j));if(ccSum(u,t)>=hi(t)){const v=hi(t)*3-u.length-j*2;if(v>bs){bs=v;b={c:u.concat(t),t:`${u.map(nm).join('・')}で${nm(t)}を取る`}}return}}});
     if(b)return b;const r=[3,2,1,0].map(i=>S.row[i]).find(c=>c!=null),lo=S.hand.filter(c=>!ccJ(c)).sort((a,b)=>hi(a)-hi(b));if(r!=null&&!ccFace(r)&&lo.length&&!ccFace(lo[0]))return{c:[lo[0],r],t:`${nm(lo[0])}を選んで「取らせる」`};
     return lo.length>1||S.hand.length>1?{f:'弱い2枚を選んで「犠牲にする」。右はしの絵札を山の下へ'}:null}};
+/* ================= マルチスタック ================= 4人の手札を1人で動かす。役ごとに、出せる札の決まりがちがう */
+const MSR=['同じ色','赤黒交互','1つ上','1つ下'],msRed=c=>suit(c)===1||suit(c)===2,msUp=(c,t)=>rank(c)===rank(t)%13+1,msDn=(c,t)=>rank(t)===rank(c)%13+1;
+const msOk=(S,q,c,i)=>{const t=top(S.stk[i]),u=msUp(c,t),d=msDn(c,t),r=S.role[q];return r===0?(u||d)&&msRed(c)===msRed(t):r===1?(u||d)&&msRed(c)!==msRed(t):r===2?u:d};
+const msAny=(S,q)=>S.hand[q].some(c=>S.stk.some((_,i)=>msOk(S,q,c,i)));
+const msNext=S=>{S.played=0;for(let k=1;k<=4;k++){const q=(S.turn+k)%4;if(S.hand[q].length){S.turn=q;return}}};
+const msPlay=(S,c,i)=>{const q=S.turn,h=S.hand[q];h.splice(h.indexOf(c),1);S.stk[i].push(c);S.played++;if(rank(c)===11)S.role=S.role.map((_,k)=>S.role[(k+3)%4]);if(!h.length&&S.hand.some(x=>x.length))msNext(S)};
+const msSort=h=>h.sort((a,b)=>rank(a)-rank(b)||suit(a)-suit(b));
+G.multi={name:'マルチスタック',tn:'マルチ<br>スタック',op:[{k:'n',l:'山の数',c:[[5,'5つ'],[4,'4つ'],[3,'3つ（むずかしい）']],d:5},TL(0)],custom:1,
+  deal(o,seed){const d=shuffle({rs:seed},range(52)),n=o.n||5,stk=range(n,()=>[d.pop()]),hand=range(4,()=>msSort(d.splice(-4)));return mk('multi',o,seed,{st:d,stk,hand,role:[0,1,2,3],turn:0,played:0,dr:0})},
+  grid:(S,W)=>({w:6,h:5.75,max:W<640?104:92}),stock:()=>[5,0],
+  srcs:()=>[],opts:()=>[],
+  ok:msOk,play:msPlay,next:msNext,any:msAny,
+  won:S=>S.hand.every(h=>!h.length),
+  dead(S){if(S.hand.every(h=>!h.length))return null;const adj=S.hand.some(h=>h.some(c=>S.stk.some(k=>msUp(c,top(k))||msDn(c,top(k)))));if(adj)return null;return S.st.length&&S.hand.some(h=>h.length&&h.length<8)?null:['詰み','どの山にも、つながる札がありません']},
+  score:S=>`引いた札 ${S.dr}枚`,
+  btn(S,X){const q=S.turn,can=msAny(S,q);return btn('s:x:end','手番を終える',!can&&!(S.st.length&&!S.played&&S.hand[q].length<8)?'pri':'',!S.played&&can)},
+  lay(S,D,X){const C=[],L=[],q0=S.turn,ms=S.hand[q0].includes(X.ms)?X.ms:(X.ms=null);
+    S.stk.forEach((k,i)=>{const x=i+(5-S.stk.length)/2;L.push({x,y:0});const c=top(k);C.push({c,x,y:0,u:1,s:'k'+i,tg:ms!=null&&msOk(S,q0,ms,i)})});
+    L.push({x:5,y:0,k:'st',b:1});S.st.forEach(c=>C.push({c,x:5,y:0,u:0,s:'st'}));
+    L.push({x:0,y:1.02,w:5,cls:'lbl sm',h:ms!=null?'光った山へ出す。わたすなら、相手の役をタップ':S.played?'続けて出すか、手番を終える':'札を選ぶ。山札から引いてもいい（8枚まで）'},{x:5,y:1.02,w:1,cls:'lbl sm',h:`山 ${S.st.length}`});
+    S.hand.forEach((h,q)=>{const y=1.3+q*1.1,n=h.length,st=Math.min(.66,4.1/Math.max(1,n-1));
+      L.push({x:0,y,k:'p'+q,cls:'msr'+(q===q0?' now':'')+(ms!=null&&q!==q0&&h.length<8?' tgt':''),h:`<b>${MSR[S.role[q]]}</b><small>${q===q0?'手番':n+'枚'}</small>`,mh:D.ch});
+      h.forEach((c,j)=>C.push({c,x:.98+j*st,y,u:1,s:'h'+c,pick:c===ms,ok:q===q0&&S.stk.some((_,i)=>msOk(S,q,c,i))}))});
+    return{C,L}},
+  cmd(X,k){const S=X.S;if(k!=='end')return;const q=S.turn;if(!S.played&&msAny(S,q)){X.cb.say('出せる札があります。1枚は出します');return}X.ms=null;X.act({c:[],end:1,go(S){msNext(S)}},'flip')},
+  tap(X,src){const S=X.S,q=S.turn,h=S.hand[q];if(!src)return;
+    if(src==='st'){if(S.played){X.cb.say('出したあとは、引けません');return}if(h.length>=8){X.cb.say('手札は8枚までです');return}if(!S.st.length){X.cb.say('山札はもうありません');return}X.act({c:[top(S.st)],dr:1,go(S){S.hand[S.turn].push(S.st.pop());msSort(S.hand[S.turn]);S.dr++}},'flip');return}
+    if(src[0]==='h'){const c=+src.slice(1);if(!h.includes(c)){const o=S.hand.findIndex(x=>x.includes(c));if(X.ms!=null&&o>=0){this.give(X,o);return}X.cb.say('いまは「'+MSR[S.role[q]]+'」の人の番です');return}X.ms=X.ms===c?null:c;X.draw();return}
+    if(src[0]==='p'){const o=+src[1];if(X.ms==null){X.cb.say(o===q?'いまの手番です':'先に、わたす札を選びます');return}if(o===q){X.ms=null;X.draw();return}this.give(X,o);return}
+    if(src[0]==='k'){const i=+src[1],c=X.ms;if(c==null){X.cb.say('先に、出す札を選びます');return}if(!msOk(S,q,c,i)){const t=top(S.stk[i]),r=S.role[q];X.cb.say(!(msUp(c,t)||msDn(c,t))?'数字が1つちがいの札だけ出せます':r<2?`「${MSR[r]}」なので、${(r===0)===msRed(t)?'赤':'黒'}い札だけ`:`「${MSR[r]}」なので、${nm(t)}より1つ${r===2?'上':'下'}だけ`);return}
+      X.ms=null;X.act({c:[c,top(S.stk[i])],pl:[c,i],go(S){msPlay(S,c,i)}})}},
+  give(X,o){const S=X.S,c=X.ms;if(S.hand[o].length>=8){X.cb.say('相手の手札がいっぱいです');return}if(!S.played&&msAny(S,S.turn)){X.cb.say('わたすのは、1枚出したあとです');return}X.ms=null;X.act({c:[c],gv:[c,o],go(S){const h=S.hand[S.turn];h.splice(h.indexOf(c),1);S.hand[o].push(c);msSort(S.hand[o]);msNext(S)}})},
+  hint(S){const q=S.turn,h=S.hand[q];for(const c of h)for(let i=0;i<S.stk.length;i++)if(msOk(S,q,c,i))return{c:[c,top(S.stk[i])],t:`${nm(c)}を、${nm(top(S.stk[i]))}の上へ`};
+    if(S.played)return{f:'「手番を終える」'};
+    for(const c of h)for(let o=0;o<4;o++)if(o!==q&&S.hand[o].length<8){const T=Object.assign({},S,{turn:o});if(S.stk.some((_,i)=>msOk(T,o,c,i)))return{c:[c],t:`${nm(c)}を、「${MSR[S.role[o]]}」の人へわたす`}}
+    if(S.st.length&&h.length<8)return{f:'山札から引く'};return{f:'「手番を終える」'}}};
 /* ================= 画面 ================= */
 class SolX extends FD.Sol{
   get G(){return G[this.S.k]}
