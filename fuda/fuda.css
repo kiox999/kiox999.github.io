@@ -518,3 +518,17 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 
 /* 手引きつきの1回戦 */
 #les .gst{margin-left:auto;font-weight:700;font-size:14px;color:#6b2b1c;text-align:right}.ingd #les p{min-height:4.6em}#les .gr{display:block;color:#b02c10}#les p.gw{color:#5c4a40}
+/* 布と革の卓は、見本と対戦中で同じ素材・色を使う */
+[data-desk=dragon]{--tone:#18473d;--edge:#0d2a24}
+[data-desk=city]{--tone:#30465d;--edge:#132032}
+[data-desk=surge]{--tone:#4e716f;--edge:#244342}
+[data-desk=sun]{--tone:#744831;--edge:#3f281f}
+[data-desk=reign]{--tone:#663247;--edge:#391927}
+[data-desk=violet]{--tone:#635a70;--edge:#342f43}
+:is([data-desk=dragon],[data-desk=sun]){--cloth:url(cards/grain.svg) center/105px}
+:is([data-desk=city],[data-desk=violet]){--cloth:repeating-linear-gradient(125deg,#ffffff08 0 1px,#0b0c1214 1px 3px)}
+:is([data-desk=surge],[data-desk=reign]){--cloth:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#0001 0 1px,transparent 1px 3px)}
+:is(#play,.dsk):is([data-desk=dragon],[data-desk=city],[data-desk=surge],[data-desk=sun],[data-desk=reign],[data-desk=violet]){
+ background:var(--cloth),radial-gradient(ellipse at 50% 44%,var(--tone),var(--edge) 95%)}
+.wi .dsk:is([data-desk=dragon],[data-desk=city],[data-desk=surge],[data-desk=sun],[data-desk=reign],[data-desk=violet]){
+ outline:1px solid #ffdf967a;outline-offset:-5px}

@@ -102,4 +102,5 @@ FD.trumpSvg=(i,sk)=>{T=SK[sk]||STD;try{
   return wrap(corner(s,r)+b,i)}finally{T=STD}};
 FD.berry=berry;
 FD.suitPath=S;
+FD.atelierPips=(r,pipAt)=>P[r].map(([x,y])=>pipAt([34,50,66][x],yy(y),.88,yy(y)>71)).join('');
 })();

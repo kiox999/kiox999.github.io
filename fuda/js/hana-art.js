@@ -190,7 +190,16 @@ const uid=(s,i)=>s.replace(/id="cu"/g,`id="cu${i}"`).replace(/url\(#cu\)/g,`url(
 const BASE={...C},HS={yoko:{},koshi:{pap:'#e6d3a6',wht:'#f5e9c8',rim:'#5f2a1c',old:1},kin:{pap:'#e9c65c',yel:'#c9561f',rim:'#6a1712',kin:1},
  yoru:{pap:'#262b57',sky:{12:'#4a559c',29:'#7684c8',41:'#4a559c'},rim:'#e7bd70',ink:'#0e0f1f',grn:'#5fa572',dgrn:'#3f8259',lgrn:'#a9d67c',brn:'#b27a4c',lbrn:'#d8a468',blu:'#4f74d6',pur:'#9a6cc9',lpur:'#cdb0e6',dred:'#e0564a'}};
 /* 和紙の繊維、金の雲、星空は絵の下に敷く */
+// 箔押しの花札。伝統の色分けを保ち、地と縁を裏柄に合わせる
+const paper={
+ onyx:{pap:'#e9e9d8',rim:'#173e34',grn:'#265646',dgrn:'#153c33',red:'#b0362d',blu:'#374e85'},
+ pulse:{pap:'#fff8e9',rim:'#976439',red:'#b32e29',grn:'#325343',pur:'#735077'},
+ frost:{pap:'#e4f1ee',rim:'#42666b',grn:'#236365',dgrn:'#214947',red:'#b23839',blu:'#285081'},
+ ember:{pap:'#f6e5e0',rim:'#582539',red:'#a91d3c',pur:'#703150',grn:'#3f5f46'}
+};
+Object.assign(HS,paper);
 function ground(h,i){
+ if(Object.values(paper).includes(h))return '<path d="M6 154V6H94V154Z" stroke="#b99555" stroke-width=".9" fill="none"/>';
  if(h===HS.yoko)return '';
  const night=h===HS.yoru;
  const colors=night?['#111333','#313769','#99617a']:h.kin?['#ad691e','#ffe082','#d99b36']:['#d1b487','#f9e7bf','#cda673'];
