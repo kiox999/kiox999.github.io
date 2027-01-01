@@ -187,7 +187,8 @@ function onPack(p){
     if(x.t==='cfx'){const e=document.createElement('div'),c=cur;e.className='cfx';e.setAttribute('role','status');e.innerHTML=FD.cricketFx(x.f,x.x,x.f.k==='shot'?'':x.sub,x.s===me);setTimeout(()=>{if(cur!==c)return;$('#play').appendChild(e);if(x.f.k!=='shot'){SND.cfx();SND.clap()}else{SND.shot();SND.clap()};setTimeout(()=>e.remove(),1750)},60);return}
     if(x.s>=0&&x.x)cur.bub[x.s]={x:x.x,t:Date.now()+1700};else if(x.x&&x.s<0)toast(x.x)});
   if(V.g==='cricket'&&V.phase==='tally'&&V.gain&&cur.ty!==V.k){cur.ty=V.k;SND.tally(V.gain)}else if(V.g==='cricket'&&V.phase==='play')cur.ty=-1;
-  const sd=[...new Set(ne.map(x=>EVS[x.t]).filter(Boolean))];const pig=V.g==='buta'&&ne.some(x=>x.t==='doubt');if(V.g==='buta')puLoad();if(V.g==='cricket')clLoad();(sd.includes('acc')?[pig?'buta':'acc']:sd.slice(0,2)).forEach(x=>SND[x==='deal'&&V.round<=1&&!env.hana?'shuf':x]());
+  /* オールは1人ずつ勝負が続くので、ほかの人のチップや結果の音は鳴らさない（めくる音だけ） */
+  const nq=V.g==='ooru'?ne.filter(x=>x.t==='deal'||x.s===me||x.t==='flip'||x.t==='yaku').map(x=>x.s===me||x.t==='deal'?x:{t:'flip'}):ne,sd=[...new Set(nq.map(x=>EVS[x.t]).filter(Boolean))];const pig=V.g==='buta'&&ne.some(x=>x.t==='doubt');if(V.g==='buta')puLoad();if(V.g==='cricket')clLoad();(sd.includes('acc')?[pig?'buta':'acc']:sd.slice(0,2)).forEach(x=>SND[x==='deal'&&V.round<=1&&!env.hana?'shuf':x]());
   const sp=ne.filter(x=>['koi','rev','cut','doubt','win'].includes(x.t)&&x.x).pop();
   /* スピードの開始：3・2・1・スタート！ を画面のまん中に大きく出す */
   if(V.g==='speed'&&V.wait&&V.phase==='flip'&&!cur.cd){const c=cur;c.cd=1;['3','2','1'].forEach((t,i)=>setTimeout(()=>{if(cur===c&&c.cd===1){count(t);SND.count()}},300+i*900))}
