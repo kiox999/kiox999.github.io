@@ -119,7 +119,7 @@ const NM=id=>(FD.games[id]||FD.sols[id]).name,SNM=id=>(FD.games[id]||FD.sols[id]
 /* 並べかえと絞りこみ。並びだけ覚えておき、絞りこみは開くたびに戻す */
 const CT=[['hana','花札'],['trump','トランプ'],['cash','カジノゲーム'],['sol','ソリティア']],ctOf=id=>FD.sols[id]?'sol':FD.games[id].cat==='hana'?'hana':FD.games[id].cash?'cash':'trump',FL={c:'',n:'',d:''};
 const ALL=()=>FD.order.concat(Object.keys(FD.sols)),plays=id=>(REC.g[id]||{}).n||0;
-const tile=(id,n)=>`<button type="button" class="tile y${n%5}" data-g="${id}"><span class="aw"></span><span class="lt" aria-hidden="true">${CH[id]}</span><span class="nr"><b${(FD.games[id]||FD.sols[id]||{}).tn?' class="two"':''}>${(FD.games[id]||FD.sols[id]||{}).tn||NM(id)}</b></span><span class="art"><img src="shots/${id}.webp?v=da97c0" width="436" height="314" loading="lazy" decoding="async" alt="" draggable="false"></span><span class="dai"><small>${FD.games[id]?FD.games[id].sub:'1人'}</small></span><span class="cp">${star(id)}${LEAD[id]}</span></button>`;
+const tile=(id,n)=>`<button type="button" class="tile y${n%5}" data-g="${id}"><span class="aw"></span><span class="lt" aria-hidden="true">${CH[id]}</span><span class="nr"><b${(FD.games[id]||FD.sols[id]||{}).tn?' class="two"':''}>${(FD.games[id]||FD.sols[id]||{}).tn||NM(id)}</b></span><span class="art"><img src="shots/${id}.webp?v=753f6c" width="436" height="314" loading="lazy" decoding="async" alt="" draggable="false"></span><span class="dai"><small>${FD.games[id]?FD.games[id].sub:'1人'}</small></span><span class="cp">${star(id)}${LEAD[id]}</span></button>`;
 const SO=[['cat','種類ごと'],['easy','かんたんな順'],['hard','難しい順'],['rec','よく遊ぶ順']];
 /* 部屋の中で選ぶときは、いま居る人数で遊べるものだけを並べる */
 const inRoom=()=>room&&document.body.dataset.v==='lobby'?room.list().length||1:0;
@@ -202,7 +202,7 @@ function onPack(p){
   if(V.g==='speed'&&cur.cd===1&&V.phase==='play'){cur.cd=2;count('スタート！',1);SND.go()}
   /* 51のストップがかかった周と、ページワンで残り1枚の人がいるあいだは、急ぐ曲にする */
   if(['fifty','page','keiba','kaito'].includes(V.g)&&!V.over){const b=bgOf(V.g),hot=V.g==='kaito'?V.shown&&V.phase!=='end':V.g==='keiba'?!['bet','end'].includes(V.phase):V.g==='fifty'?V.stop>=0:V.phase==='play'&&V.hand.some(h=>(Array.isArray(h)?h.length:h)===1);if(bgW===(hot?b:'speed'))bgm(hot?'speed':b,1);bgLoad('speed')}
-  render();let shown=1;if(V.g==='kaito'&&cur.mode!=='les'&&V.phase==='play'&&ne.some(x=>x.t==='deal')){fx(V.thief===me?'怪盗':'刑事','oya',V.thief===me?'あなたは':'あなたは');SND.call(1)}else if(sp){const th=FXT.find(([r])=>r.test(sp.x));fx(sp.x,th?th[1]:'',fxWho(sp.s))}else shown=0;
+  render();let shown=1;if(V.g==='kaito'&&cur.mode!=='les'&&V.phase==='play'&&ne.some(x=>x.t==='deal')){fx(V.thief===me?'怪盗':'刑事','oya',V.thief===me?'あなたは':'あなたは');SND.call(1)}else if(sp){const th=FXT.find(([r])=>r.test(sp.x));fx(sp.x,th?th[1]:'',sp.x==='盗まれた！'?'ダイヤの7を':sp.x==='もう誰も返せません'?'':fxWho(sp.s))}else shown=0;
   /* ダウト：めくった結果を、判子で出す。引き取るのがダウトと言った人なら、出した札は本物で、ダウトは失敗 */
   if(V.g==='doubt'){const d=ne.find(x=>x.t==='doubt');if(d)cur.dbt=d.s;const t=ne.find(x=>x.t==='take');if(t&&cur.dbt!=null){const ok=t.s===cur.dbt;cur.dbt=null;fx(ok?'失敗':'成功！','stamp '+(ok?'ng':'ok'),fxWho(t.s)+'が引き取る')}}
   /* ババ抜き：自分がジョーカーを引いてしまったとき */
@@ -310,7 +310,7 @@ function lobby(){
   const m=room.m,G=FD.games[m.g],l=room.list(),h=room.host,n=seatN(m,l.length),bad=l.find(p=>!p.ok),w=m.w||{},pl=m.st==='play';room.url=location.origin+location.pathname+'#r='+room.code;
   $('#lb').innerHTML=`<div class="rmh"><p class="code"><small>部屋番号</small><b>${esc(room.code)}</b></p>${btn('l:share','友達を呼ぶ','pri')}<button type="button" class="btn" data-w="st">スタンプ</button>${btn('l:ask',h?'部屋を閉じる':'部屋を出る')}</div>
    <ul class="pls">${l.map(p=>`<li><span class="${p.on?'':'off'}">${esc(p.name)}${p.host?'<small>部屋主</small>':''}${p.id===room.pid?'<small>あなた</small>':''}${p.ok?'':'<small class="ng">カシス不足</small>'}</span>${FD.games[w[p.id]]?h?`<button type="button" class="wnt" data-a="l:game:${w[p.id]}">${SNM(w[p.id])}がやりたい</button>`:`<em class="wnt">${SNM(w[p.id])}がやりたい</em>`:''}${h&&!p.host?`<button type="button" class="lnk" data-a="l:kick:${p.id}">外す</button>`:''}</li>`).join('')}${G&&!pl?range(Math.max(0,n-l.length),()=>'<li class="cpu"><span>CPU</span></li>').join(''):''}</ul>
-   <section class="nx${G?'':' no'}">${G?`<img src="shots/${m.g}.webp?v=da97c0" width="436" height="314" alt=""><div><small>${pl?'対戦中':'つぎのゲーム'}</small><b>${G.name}</b><p>${esc(optText(m))}${m.tl&&G.live!==true?`${optText(m)?'・':''}1手${m.tl}秒`:''}${m.stake?'・カシスを賭ける':''}</p></div>
+   <section class="nx${G?'':' no'}">${G?`<img src="shots/${m.g}.webp?v=753f6c" width="436" height="314" alt=""><div><small>${pl?'対戦中':'つぎのゲーム'}</small><b>${G.name}</b><p>${esc(optText(m))}${m.tl&&G.live!==true?`${optText(m)?'・':''}1手${m.tl}秒`:''}${m.stake?'・カシスを賭ける':''}</p></div>
      <div class="acts">${pl?'<p class="nt">終わるまでお待ちください</p>':h?btn('l:start','はじめる','pri',!!bad||!n)+btn('l:game:'+m.g,'設定'):'<p class="nt">部屋主がはじめるのを待っています</p>'}${btn('l:rules','ルール')}</div>${pl?'':!n?`<p class="nt ng">${G.name}は${G.max}人までです</p>`:bad?`<p class="nt ng">${esc(bad.name)}さんのカシスが足りません</p>`:''}`:`<p>${h?'下からゲームをえらぶ':'部屋主がゲームを選んでいます'}</p>`}</section>`;
   /* 棚は、人数かゲームが変わったときだけ並べなおす（見ている途中で動かさない） */
   const e=$('#lsh'),k=l.length+'|'+m.g;if(nw){e.append($('#flt'),$('#shelf'));e.dataset.k=''}if(e.dataset.k!==k){if(e.dataset.k.split('|')[0]!==String(l.length))filters();e.dataset.k=k;shelf()}
