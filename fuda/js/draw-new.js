@@ -7,17 +7,18 @@ const slot='<span class="c slot"></span>',LB=['A','2','3','4','5','6','7','8','9
 const best=(V,me,lab,ex,sub)=>{const d=V.sum.d||V.sum.k;return table(V,['',lab,'合計'],range(V.n).sort((a,b)=>V.tot[a]-V.tot[b]).map(q=>({me:q===me,c:[nm(q),ex?ex(q):d[q],V.tot[q]]})))};
 
 /* ---- たこ焼き ---- */
-UI.tako={cw:70,draw(V,me){const E=V.phase==='end',my=V.turn===me&&!E,jk=my&&V.phase==='joker',t=V.turn,g=V.bd[me],up=V.u[me],c=V.cur;
+UI.tako={cw:70,draw(V,me){const E=V.phase==='end',my=V.turn===me&&!E,jk=my&&V.phase==='joker',t=V.turn,g=V.bd[me],up=V.u[me],c=V.cur,ko=V.o.len<0;
   const cw=Math.min((Math.min(env.TW,760)-46)/5,(env.H-(env.W>1000?500:env.H<700?462:450))/3.25,104*env.big);
-  const mini=q=>`<div class="tkm">${range(10,i=>`<i class="${V.u[q][i]?'on':''}${t===q&&V.at===i&&V.run?' at':''}">${LB[i]}</i>`).join('')}</div>`;
-  return{top:V.o.len>1?rd(V):'',seats:seats(V,q=>({on:t===q&&!E,t:num(V.u[q].filter(x=>x).length,'／10'),h:mini(q)})),fix:1,
-    mid:`<div class="tako" style="--cw:${cw.toFixed(1)}px"><div class="tkt"><button type="button" class="deck${my&&V.phase==='draw'?' glow':''}" data-z="deck" ${my&&V.phase==='draw'?'data-a="draw"':'disabled'} aria-label="山札から引く">${card(null,{k:'dk'})}<small>${V.deck}</small></button><div class="tkc">${c!=null?card(c,{f:V.run?t===me?'tp'+V.at:'s'+t:'deck',cls:(V.phase==='miss'?'fade':'hot')+(V.run?' tkf':'')}):slot}</div><p>${c!=null?`<b>${nm(t)}</b>${V.phase==='miss'?rank(c)>10?`${cn(c)}は返せない`:`${LB[rank(c)-1]}は、もう返してある`:V.phase==='joker'?c>=52?'ジョーカー！':'Jは、好きな場所へ':`${LB[rank(c)-1]}の場所へ`}`:E?'':my?'山札を1枚引く':nm(t)+'の番'}</p></div>
-      <div class="tkg" data-z="tg">${range(10,i=>`<span data-z="tp${i}" class="tkp${jk&&!up[i]?' can':''}${t===me&&V.at===i&&V.run?' at':''}"><small>${LB[i]}</small>${up[i]||E?card(g[i],{f:'deck',cls:up[i]?'':'dimc'}):card(null,{k:'tk'+i,a:jk?'put:'+i:'',cls:jk?'glow':''})}</span>`).join('')}</div></div>`,
-    low:meRow(me,`<span>あなた</span><span>${num(up.filter(x=>x).length,'／10')}</span>${V.run>1&&t===me?`<span class="hn">${V.run}連続</span>`:''}`),
+  const mini=q=>`<div class="tkm">${range(V.u[q].length,i=>`<i class="${V.u[q][i]?'on':''}${t===q&&V.at===i&&V.run?' at':''}">${LB[i]}</i>`).join('')}</div>`;
+  return{top:ko?`${V.round}回目`:V.o.len>1?rd(V):'',seats:seats(V,q=>({on:t===q&&!E,t:num(V.u[q].filter(x=>x).length,'／'+V.u[q].length),h:mini(q)})),fix:1,
+    mid:`<div class="tako" style="--cw:${cw.toFixed(1)}px"><div class="tkt"><button type="button" class="deck${my&&V.phase==='draw'?' glow':''}" data-z="deck" ${my&&V.phase==='draw'?'data-a="draw"':'disabled'} aria-label="山札から引く">${card(null,{k:'dk'})}<small>${V.deck}</small></button><div class="tkc">${c!=null?card(c,{f:V.run?t===me?'tp'+V.at:'s'+t:'deck',cls:(V.phase==='miss'?'fade':'hot')+(V.run?' tkf':'')}):slot}</div><p>${c!=null?`<b>${nm(t)}</b>${V.phase==='miss'?rank(c)>V.u[t].length?`${cn(c)}は返せない`:`${LB[rank(c)-1]}は、もう返してある`:V.phase==='joker'?c>=52?'ジョーカー！':'Jは、好きな場所へ':`${LB[rank(c)-1]}の場所へ`}`:E?'':my?'山札を1枚引く':nm(t)+'の番'}</p></div>
+      <div class="tkg" data-z="tg"${g.length<5?` style="grid-template-columns:repeat(${g.length},var(--cw))"`:''}>${range(g.length,i=>`<span data-z="tp${i}" class="tkp${jk&&!up[i]?' can':''}${t===me&&V.at===i&&V.run?' at':''}"><small>${LB[i]}</small>${up[i]||E?card(g[i],{f:'deck',cls:up[i]?'':'dimc'}):card(null,{k:'tk'+i,a:jk?'put:'+i:'',cls:jk?'glow':''})}</span>`).join('')}</div></div>`,
+    low:meRow(me,`<span>あなた</span><span>${num(up.filter(x=>x).length,'／'+up.length)}</span>${V.run>1&&t===me?`<span class="hn">${V.run}連続</span>`:''}`),
     msg:jk?'裏の札を1枚選んで、返せる':my?V.phase==='draw'?'':'':E?'':who(V,t),btns:my&&V.phase==='draw'?btn('draw','引く','pri'):'',hand:''}},
   on(V,me,s,a,v){if(a==='draw')return{t:'draw'};if(a==='put')return{t:'put',i:+v}},
   tip(V,me,s,a){return a.t==='draw'?['山札を引く','draw']:[`${LB[a.i]}の場所を返す`,'put:'+a.i]},
-  sum(V,me){const w=V.sum.w;return{t:w<0?'引き分け':w===me?'あなたの勝ち':nm(w)+'の勝ち',h:table(V,['','返した数','合計'],range(V.n).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q),V.sum.k[q]+'枚',V.tot[q]]})))}}};
+  sum(V,me){const w=V.sum.w,M=V.sum.m;if(M)return{t:w<0?'引き分け':w===me?'あなたの勝ち':nm(w)+'の勝ち',sub:w<0?'誰の場所も減りません':M[w]?`${w===me?'あなた':nm(w)}の場所が、1つ減って${M[w]}か所に`:`${w===me?'あなた':nm(w)}の場所が、全部なくなった`,h:table(V,['','返した数','残りの場所'],range(V.n).sort((a,b)=>M[a]-M[b]).map(q=>({me:q===me,c:[nm(q),V.sum.k[q]+'枚',M[q]+'か所']})))};
+    return{t:w<0?'引き分け':w===me?'あなたの勝ち':nm(w)+'の勝ち',h:table(V,['','返した数','合計'],range(V.n).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q),V.sum.k[q]+'枚',V.tot[q]]})))}}};
 
 /* ---- 99 ---- */
 const NN=FD.nn,lab=m=>m.top?'99に':m.x>0?'＋'+m.x:m.x<0?'−'+-m.x:'±0';

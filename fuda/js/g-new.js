@@ -11,24 +11,25 @@ const srt=h=>h.sort((a,b)=>[3,2,0,1].indexOf(suit(a))-[3,2,0,1].indexOf(suit(b))
 const wl=(S,c)=>c>=52||!!S.o.jw&&rank(c)===11;
 FD.reg({
   id:'tako',cat:'trump',name:'たこ焼き',min:2,max:4,n:3,sub:'2〜4人',
-  opts:[{k:'jk',l:'ジョーカー',c:[[0,'なし'],[1,'1枚'],[2,'2枚']],d:2},Object.assign({},LEN,{d:1}),{k:'jw',l:'Jも好きな場所に使える',b:1,d:false}],
+  opts:[{k:'jk',l:'ジョーカー',c:[[0,'なし'],[1,'1枚'],[2,'2枚']],d:2},Object.assign({},LEN,{d:1,c:LEN.c.concat([[-10,'勝ち抜け'],[-5,'短い勝ち抜け']])}),{k:'jw',l:'Jも好きな場所に使える',b:1,d:false}],
   all:S=>[S.bd,S.deck,S.dis,S.cur==null?[]:[S.cur]],
-  init(S){S.first=rnd(S)*S.n|0;this.deal(S)},
-  deal(S){S.round++;const d=shuffle(S,range(52+S.o.jk));S.bd=range(S.n,()=>d.splice(0,10));S.u=range(S.n,()=>Array(10).fill(false));S.deck=d;S.dis=[];S.cur=null;S.at=-1;S.run=0;S.sum=null;S.turn=S.first;S.first=(S.first+1)%S.n;S.phase='draw';ev(S,'deal')},
+  /* m＝それぞれの場所の数。勝ち抜け（len −10 は10か所から、−5 は5か所から）では、全部返した人の場所が1つずつ減る */
+  init(S){S.first=rnd(S)*S.n|0;S.m=Array(S.n).fill(S.o.len<0?-S.o.len:10);this.deal(S)},
+  deal(S){S.round++;S.m=S.m||Array(S.n).fill(10);const d=shuffle(S,range(52+S.o.jk));S.bd=S.m.map(k=>d.splice(0,k));S.u=S.m.map(k=>Array(k).fill(false));S.deck=d;S.dis=[];S.cur=null;S.at=-1;S.run=0;S.sum=null;S.turn=S.first;S.first=(S.first+1)%S.n;S.phase='draw';ev(S,'deal')},
   actors(S){return S.phase==='draw'||S.phase==='joker'?[S.turn]:[]},
   auto(S){return S.phase==='flip'?850:S.phase==='miss'?1150:0},
   /* 山札のどの札でも、もう誰も返せない（要る札が全部、裏に埋まっている） */
   dead(S){const A=S.deck.concat(S.dis),h=new Set(A.map(c=>wl(S,c)?0:rank(c)));return!h.has(0)&&S.u.every(u=>u.every((x,i)=>x||!h.has(i+1)))},
-  look(S){const c=S.cur,p=S.turn;if(wl(S,c)){S.phase='joker';return}const r=rank(c);S.phase=r<=10&&!S.u[p][r-1]?'flip':'miss'},
+  look(S){const c=S.cur,p=S.turn;if(wl(S,c)){S.phase='joker';return}const r=rank(c);S.phase=r<=S.u[p].length&&!S.u[p][r-1]?'flip':'miss'},
   put(S,i){const p=S.turn,o=S.bd[p][i];S.bd[p][i]=S.cur;S.u[p][i]=true;S.at=i;S.cur=o;S.run++;ev(S,'put',p,S.run>2?S.run+'連続！':'');if(S.u[p].every(x=>x)){S.dis.push(S.cur);S.cur=null;this.end(S,p);return}this.look(S)},
   act(S,p,a){if(p!==S.turn)bad();
     if(S.phase==='draw'&&a.t==='draw'){if(!S.deck.length){S.deck=shuffle(S,S.dis);S.dis=[];ev(S,'say',-1,'山札を切りなおし')}S.cur=S.deck.pop();S.run=0;S.at=-1;ev(S,'draw',p);this.look(S);return}
-    if(S.phase==='joker'&&a.t==='put'){if(!(a.i>=0&&a.i<10)||S.u[p][a.i])bad('裏の札を選んでください');this.put(S,a.i);return}bad()},
+    if(S.phase==='joker'&&a.t==='put'){if(!(a.i>=0&&a.i<S.u[p].length)||S.u[p][a.i])bad('裏の札を選んでください');this.put(S,a.i);return}bad()},
   step(S){if(S.phase==='flip'){this.put(S,rank(S.cur)-1);return}if(S.phase==='miss'){S.dis.push(S.cur);S.cur=null;S.turn=(S.turn+1)%S.n;S.at=-1;S.run=0;S.phase='draw';if(this.dead(S))this.end(S,-1)}},
-  end(S,w){const k=S.u.map(u=>u.filter(x=>x).length);if(w<0){const m=Math.max(...k);w=k.filter(x=>x===m).length===1?k.indexOf(m):-1}k.forEach((x,q)=>S.tot[q]+=x);S.sum={w,k};S.phase='end';ev(S,'win',w,S.sum.k[w]===10?'全部焼けた！':'もう誰も返せません');if(S.round>=S.o.len)FD.finish(S,S.tot)},next,
+  end(S,w){const k=S.u.map(u=>u.filter(x=>x).length);if(S.o.len<0){if(w>=0){S.m[w]--;S.tot[w]++}S.sum={w,k,m:S.m.slice()};S.phase='end';ev(S,'win',w,w>=0?'全部焼けた！':'もう誰も返せません');if(w>=0&&!S.m[w])FD.finish(S,S.tot,false,q=>S.m[q]?`あと${S.m[q]}か所`:'全部なくした');return}if(w<0){const m=Math.max(...k);w=k.filter(x=>x===m).length===1?k.indexOf(m):-1}k.forEach((x,q)=>S.tot[q]+=x);S.sum={w,k};S.phase='end';ev(S,'win',w,S.sum.k[w]===10?'全部焼けた！':'もう誰も返せません');if(S.round>=S.o.len)FD.finish(S,S.tot)},next,
   view(S){const V=clone(S);V.rs=0;V.deck=S.deck.length;V.bd=S.bd.map((g,q)=>g.map((c,i)=>S.u[q][i]||S.phase==='end'?c:null));V.dis=S.dis.slice(-1);V.seen=S.dis.slice();return V},
   cpu(V,p,r){if(V.phase==='draw')return{t:'draw'};/* もう見えている数字が多い所ほど、あとで引きにくいのでジョーカーを使う */
-    const vis=V.seen.concat(V.bd.flat().filter(c=>c!=null&&c<52)),L=range(10).filter(i=>!V.u[p][i]).map(i=>[vis.filter(c=>rank(c)===i+1).length+r()*.5,i]).sort((a,b)=>b[0]-a[0]);return{t:'put',i:L[0][1]}}
+    const vis=V.seen.concat(V.bd.flat().filter(c=>c!=null&&c<52)),L=range(V.u[p].length).filter(i=>!V.u[p][i]).map(i=>[vis.filter(c=>rank(c)===i+1).length+r()*.5,i]).sort((a,b)=>b[0]-a[0]);return{t:'put',i:L[0][1]}}
 });
 
 /* ================= 99 ================= 合計が99を超えたら負け */
