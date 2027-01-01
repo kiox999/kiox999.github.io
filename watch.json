@@ -64,7 +64,7 @@
   },
   "遺伝性不整脈の診療に関するガイドライン": {
    "版": "2026年改訂版",
-   "見た日": "2026-12-29",
+   "見た日": "2027-01-01",
    "URL": "https://www.j-circ.or.jp/cms/wp-content/uploads/2026/03/JCS2026_Makiyama.pdf"
   },
   "大型血管炎診療ガイドライン": {
@@ -136,6 +136,31 @@
    "版": "2026",
    "見た日": "2026-12-31",
    "URL": "https://cdn.jsn.or.jp/data/717-745_v3.pdf"
+  },
+  "乳癌診療ガイドライン": {
+   "版": "2026（2026-11-26公開）",
+   "見た日": "2027-01-01",
+   "URL": "https://jbcs.xsrv.jp/guideline/2026/y_index/cq1/"
+  },
+  "抗菌薬TDM臨床実践ガイドライン": {
+   "版": "2022",
+   "見た日": "2027-01-01",
+   "URL": "https://www.chemotherapy.or.jp/uploads/files/guideline/tdm2022.pdf"
+  },
+  "CKD診療ガイド": {
+   "版": "2024",
+   "見た日": "2027-01-01",
+   "URL": "https://jsn.or.jp/data/gl2024_ckd_ch12.pdf"
+  },
+  "先天性甲状腺機能低下症マススクリーニングガイドライン": {
+   "版": "2021",
+   "見た日": "2027-01-01",
+   "URL": "https://minds.jcqhc.or.jp/common/summary/pdf/c00692.pdf"
+  },
+  "遺伝性血管性浮腫ガイドライン（2014年より後の版は未確認）": {
+   "版": "2014",
+   "見た日": "2027-01-01",
+   "URL": "https://square.umin.ac.jp/compl/common/images/disease-information/hae/HAEGuideline2014.pdf"
   }
  }
 }
