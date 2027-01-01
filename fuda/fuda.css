@@ -533,3 +533,4 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 .wi .dsk:is([data-desk=dragon],[data-desk=city],[data-desk=surge],[data-desk=sun],[data-desk=reign],[data-desk=violet]){
  outline:1px solid #ffdf967a;outline-offset:-5px}
 @media(min-width:1001px){.nr b.two{--fs:15.5px}}
+#flt #enb{margin-left:auto}#frs:not([hidden])+#enb{margin-left:0}#dlg .gl{margin:0 0 4px;font-weight:700;color:#6b5a4c}
