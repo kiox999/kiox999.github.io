@@ -189,7 +189,8 @@ function onPack(p){
   if(V.g==='cricket'&&V.phase==='tally'&&V.gain&&cur.ty!==V.k){cur.ty=V.k;SND.tally(V.gain)}else if(V.g==='cricket'&&V.phase==='play')cur.ty=-1;
   /* オールは1人ずつ勝負が続くので、ほかの人のチップや結果の音は鳴らさない（めくる音だけ） */
   const nq=V.g==='ooru'?ne.filter(x=>x.t==='deal'||x.s===me||x.t==='flip'||x.t==='yaku').map(x=>x.s===me||x.t==='deal'?x:{t:'flip'}):ne,sd=[...new Set(nq.map(x=>EVS[x.t]).filter(Boolean))];const pig=V.g==='buta'&&ne.some(x=>x.t==='doubt');if(V.g==='buta')puLoad();if(V.g==='cricket')clLoad();(sd.includes('acc')?[pig?'buta':'acc']:sd.slice(0,2)).forEach(x=>SND[x==='deal'&&V.round<=1&&!env.hana?'shuf':x]());
-  const sp=ne.filter(x=>['koi','rev','cut','doubt','win'].includes(x.t)&&x.x).pop();
+  /* 専用の演出があるもの（GAME ON、うすのろの文字）は、ふつうの大きい文字を重ねない */
+  const sp=ne.filter(x=>['koi','rev','cut','doubt','win'].includes(x.t)&&x.x&&x.x!=='GAME ON'&&!(V.g==='usu'&&x.t==='doubt')).pop();
   /* スピードの開始：3・2・1・スタート！ を画面のまん中に大きく出す */
   if(V.g==='speed'&&V.wait&&V.phase==='flip'&&!cur.cd){const c=cur;c.cd=1;['3','2','1'].forEach((t,i)=>setTimeout(()=>{if(cur===c&&c.cd===1){count(t);SND.count()}},300+i*900))}
   if(V.g==='speed'&&cur.cd===1&&V.phase==='play'){cur.cd=2;count('スタート！',1);SND.go()}
