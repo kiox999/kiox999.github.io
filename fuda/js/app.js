@@ -202,7 +202,7 @@ function onPack(p){
   if(V.g==='speed'&&cur.cd===1&&V.phase==='play'){cur.cd=2;count('スタート！',1);SND.go()}
   /* 51のストップがかかった周と、ページワンで残り1枚の人がいるあいだは、急ぐ曲にする */
   if(['fifty','page','keiba','kaito'].includes(V.g)&&!V.over){const b=bgOf(V.g),hot=V.g==='kaito'?V.shown&&V.phase!=='end':V.g==='keiba'?!['bet','end'].includes(V.phase):V.g==='fifty'?V.stop>=0:V.phase==='play'&&V.hand.some(h=>(Array.isArray(h)?h.length:h)===1);if(bgW===(hot?b:'speed'))bgm(hot?'speed':b,1);bgLoad('speed')}
-  render();let shown=1;if(V.g==='kaito'&&cur.mode!=='les'&&V.phase==='play'&&ne.some(x=>x.t==='deal')){fx(V.thief===me?'怪盗':'刑事','oya',V.thief===me?'あなたは':'あなたは');SND.call(1)}else if(sp){const th=FXT.find(([r])=>r.test(sp.x));fx(sp.x,th?th[1]:'',sp.x==='盗まれた！'?'ダイヤの7を':sp.x==='もう誰も返せません'?'':fxWho(sp.s))}else shown=0;
+  render();let shown=1;if(V.g==='kaito'&&cur.mode!=='les'&&V.phase==='play'&&ne.some(x=>x.t==='deal')){fx(V.thief===me?'怪盗':'刑事','oya',V.thief===me?'あなたは':'あなたは');SND.call(1)}else if(sp){const th=FXT.find(([r])=>r.test(sp.x));fx(sp.x,th?th[1]:'',sp.x==='盗まれた！'||sp.x==='もう誰も返せません'?'':fxWho(sp.s))}else shown=0;
   /* ダウト：めくった結果を、判子で出す。引き取るのがダウトと言った人なら、出した札は本物で、ダウトは失敗 */
   if(V.g==='doubt'){const d=ne.find(x=>x.t==='doubt');if(d)cur.dbt=d.s;const t=ne.find(x=>x.t==='take');if(t&&cur.dbt!=null){const ok=t.s===cur.dbt;cur.dbt=null;fx(ok?'失敗':'成功！','stamp '+(ok?'ng':'ok'),fxWho(t.s)+'が引き取る')}}
   /* ババ抜き：自分がジョーカーを引いてしまったとき */
