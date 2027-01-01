@@ -102,4 +102,17 @@ UI.mstack={cw:74,
   on(V,me,s,a,v){if(a==='c'){v=+v;s.c=s.c===v?null:v;return}if(a==='k'){if(s.c==null)return;const c=s.c;if(!MK.ok(V,me,c,+v))return{t:'play',c,i:+v};s.c=null;return{t:'play',c,i:+v}}if(a==='g'&&s.c!=null){const c=s.c;s.c=null;return{t:'give',c,o:+v}}if(a==='dr')return{t:'draw'};if(a==='end')return{t:'end'}},
   tip(V,me,s,a){if(a.t==='play'){s.c=a.c;return[cn(a.c)+'を山へ','k:'+a.i]}if(a.t==='give'){s.c=a.c;return[cn(a.c)+'を'+nm(a.o)+'へわたす','g:'+a.o]}if(a.t==='draw')return['山札から引く','dr'];return['手番を終える','end']},
   sum(V,me){return{t:V.cw?'クリア！':'行きづまり',sub:`引いた札 ${V.dr}枚`,h:''}}};
+/* ---- シェリフ ---- */
+const SF=FD.sheriff,SFW=['QとJ','K','10'];
+UI.sheriff={cw:84,why:V=>V.trick.length&&SF.lead(V.trick)>=0?`${FD.SU[SF.lead(V.trick)]}を持っていれば、${FD.SU[SF.lead(V.trick)]}かジョーカーを出します`:'',
+  draw(V,me,s){const my=V.turn===me,ph=V.phase,h=V.hand[me],L=my&&ph==='play'?SF.legal(h,V.trick):null,ro=V.role[me],free=[0,1,2].filter(r=>!V.role.includes(r)),cnt=q=>{const r=V.role[q];return r<0?'':r===0?`Q・J ${V.got[q].filter(c=>rank(c)===11||rank(c)===12).length}枚`:r===1?`K ${V.got[q].filter(c=>rank(c)===13).length}枚`:`10が${V.got[q].filter(c=>rank(c)===10).length}枚`};
+  return{top:`${V.o.goal}点で終わり`,
+    seats:seats(V,q=>({on:(ph==='role'||ph==='trump'||ph==='play')&&V.turn===q,t:`${num(ruleS(V,q),'枚')}・${V.tot[q]}点`,h:`<i class="cnt role">${V.role[q]<0?(V.jk===q?'ジョーカー':'　'):SF.R[V.role[q]]}</i><i class="oh">${cnt(q)}</i>`})),
+    mid:`<div class="chips tnc"><span class="chip tns${V.tr>=0?' on':''}"><small>切り札</small><b>${V.tr<0?'？':V.tr<4?SC(V.tr):'なし'}</b><small>市長が決める</small></span></div>${ph==='role'?`<p class="tnp">${my?'あなたの役を選びます':nm(V.turn)+'が役を選んでいます'}</p>`:ph==='trump'?`<p class="tnp">${my?'切り札を決めます':nm(V.turn)+'（市長）が切り札を決めています'}</p>`:trk(V,me)}`,
+    low:meRow(me,`<span>あなた</span>${ro>=0?`<span class="mkr">${SF.R[ro]}</span>`:V.jk===me?'<span>ジョーカー持ち</span>':''}<span>${num(V.tot[me],'点')}</span>${ro>=0?`<span>${cnt(me)}</span>`:''}<span class="hn">${ro<0?'':ro===0?'Q・Jを取る。強盗の10と、逃したKは減点':ro===1?'Kを取る':'10を取る'}</span>`),
+    msg:!my?(ph==='trick'?nm(V.win)+'が取りました':''):ph==='role'?'役を選ぶ':ph==='trump'?'切り札にするマークを選ぶ':ph==='play'?V.trick.length?SF.lead(V.trick)>=0&&h.some(c=>c<52&&suit(c)===SF.lead(V.trick))?`${FD.SU[SF.lead(V.trick)]}かジョーカーを出す`:'どの札を出してもいい':'好きな札から始める':'',
+    btns:my&&ph==='role'?free.map(r=>btn('r:'+r,`${SF.R[r]}<small>${SFW[r]}</small>`)).join(''):my&&ph==='trump'?range(4,k=>btn('s:'+k,`<span class="su u${k}">${FD.SU[k]}</span>`)).join('')+btn('s:4','なし'):my&&ph==='play'?btn('go','出す','pri',s.c==null):'',hand:hd(h,s,L)}},
+  on(V,me,s,a,v){if(a==='r')return{t:'role',r:+v};if(a==='s')return{t:'trump',s:+v};return on1(V,me,s,a,v)},
+  tip(V,me,s,a){if(a.t==='role')return[SF.R[a.r],'r:'+a.r];if(a.t==='trump')return[a.s<4?FD.SN[a.s]:'切り札なし','s:'+a.s];return tip1(V,me,s,a)},
+  sum(V,me){const S=V.sum;return{t:`この回は ${S.d[me]}点`,sub:'',h:table(V,['','役','Q・J','K','10','この回','合計'],range(3).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q),SF.R[S.role[q]],S.role[q]===0?S.qj[q]+'枚':'',S.role[q]===1?S.k[q]+'枚':'',S.role[q]===2?S.t[q]+'枚':'',S.d[q]+'点',V.tot[q]+'点']})))+(V.over?'':`<p class="nt">だれかが${V.o.goal}点に届くまで続けます</p>`)}}};
 })();

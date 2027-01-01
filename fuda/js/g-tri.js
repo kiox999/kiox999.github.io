@@ -291,4 +291,52 @@ FD.reg({
     const help=()=>{for(const c of h)for(let k=1;k<4;k++){const o=(p+k)%4;if(V.hand[o].length<8){const T=Object.assign({},V,{turn:o});if(V.stk.some((_,i)=>mkOk(T,o,c,i)))return{t:'give',c,o}}}};
     const g=help();if(g)return g;if(V.played)return{t:'end'};if(V.st>0&&h.length<8)return{t:'draw'};return{t:'end'}}
 });
+/* ================= シェリフ ================= 3人。市長・保安官・強盗で、ねらう札がちがう */
+const SHD=range(52).filter(c=>rank(c)===1||rank(c)>=10).concat(52),shJ=c=>c===52,SHR=['市長','保安官','強盗'];
+const shLead=T=>{const x=T.find(x=>!shJ(x.c));return x?suit(x.c):-1};
+const shLegal=(h,T)=>{const L=shLead(T);if(L<0||!h.some(c=>!shJ(c)&&suit(c)===L))return h;return h.filter(c=>shJ(c)||suit(c)===L)};
+const shWin=(T,tr)=>{const L=shLead(T);if(L<0)return T[0].s;const u=tr<4&&T.some(x=>!shJ(x.c)&&suit(x.c)===tr)?tr:L;let b=-1,w=T[0].s;T.forEach(x=>{if(!shJ(x.c)&&suit(x.c)===u&&hi(x.c)>b){b=hi(x.c);w=x.s}});return w};
+/* 1回の点。市長はQ・Jから強盗の10を引く。保安官はKから、取れなかったKを引く */
+const shPts=(got,role,alt)=>{const n=(q,f)=>got[q].filter(f).length,m=role.indexOf(0),s=role.indexOf(1),r=role.indexOf(2),k=n(s,c=>rank(c)===13),t=n(r,c=>rank(c)===10),qj=n(m,c=>rank(c)===11||rank(c)===12),d=[0,0,0];
+  /* alt：取れなかったKのぶんも、市長から引く（保安官は取ったKがそのまま点） */
+  d[m]=Math.max(0,qj-t-(alt?4-k:0));d[s]=alt?k:Math.max(0,k-(4-k));d[r]=t;return d};
+const shSort=h=>h.sort((a,b)=>shJ(a)-shJ(b)||[3,2,0,1].indexOf(suit(a))-[3,2,0,1].indexOf(suit(b))||hi(b)-hi(a));
+FD.sheriff_D=SHD;FD.sheriff={R:SHR,legal:shLegal,lead:shLead,win:shWin,pts:shPts};
+/* その札が、自分にとってどれだけほしいか */
+const shVal=(c,ro)=>shJ(c)?0:ro===0?(rank(c)===11||rank(c)===12?1:rank(c)===10?.7:rank(c)===13?.15:0):ro===1?(rank(c)===13?1.6:0):(rank(c)===10?1:0);
+function shFast(W,p,r){const h=W.hand[p],T=W.trick,L=shLegal(h,T);if(L.length===1)return L[0];const ro=W.role[p],left=2-T.length;let b=L[0],bs=-1e9;
+  for(const c of L){const T2=T.concat({s:p,c}),w=shWin(T2,W.tr),win=w===p&&!shJ(c),v=sum(T2.map(x=>shVal(x.c,ro)));let sc;
+    if(!left)sc=win?v-hi(c)*.02:-sum(T2.map(x=>shVal(x.c,W.role[w])))*.6-shVal(c,ro)*.5-(shJ(c)?-.1:hi(c)*.015);
+    else{const k=win?Math.min(1,((hi(c)-9)/5)**(left*1.2)*(suit(c)===W.tr?1.6:1)):0;sc=k*(v+.4*left*(ro===0?.6:.35))-(1-k)*shVal(c,ro)*.8-(shJ(c)?.2:hi(c)*(k>.5?.01:.03))}
+    sc+=r()*.12;if(sc>bs){bs=sc;b=c}}return b}
+function shRoll(W,r,alt){for(let i=0;i<30;i++){if(W.trick.length===3){const w=shWin(W.trick,W.tr);W.got[w].push(...W.trick.map(x=>x.c));W.trick=[];W.turn=w;if(!W.hand[w].length)break}const p=W.turn,c=shFast(W,p,r);take(W.hand[p],c);W.trick.push({s:p,c});W.turn=(p+1)%3}return shPts(W.got,W.role,alt)}
+function shThink(V,p,K,r){const L=shLegal(V.hand[p],V.trick);if(L.length===1)return L[0];const seen=new Set(V.hand[p].concat(V.used,V.trick.map(x=>x.c))),un=SHD.filter(c=>!seen.has(c)),R={rs:r()*2**31|0},sc=L.map(()=>0),vd=range(3,()=>[0,0,0,0]);
+  V.hist.concat([{t:V.trick}]).forEach(h=>{const l=shLead(h.t);if(l>=0)h.t.forEach(x=>{if(!shJ(x.c)&&suit(x.c)!==l)vd[x.s][l]=1})});
+  for(let k=0;k<K;k++){let H;for(let a=0;a<30;a++){shuffle(R,un);let i=0,ok=true;H=range(3,q=>{if(q===p)return V.hand[p].slice();const m=V.hand[q],h=un.slice(i,i+m);i+=m;if(h.some(c=>!shJ(c)&&vd[q][suit(c)]))ok=false;return h});if(ok)break}
+    L.forEach((c,i)=>{const W={hand:H.map(h=>h.slice()),trick:V.trick.slice(),turn:(p+1)%3,tr:V.tr,role:V.role,got:V.got.map(g=>g.slice())};take(W.hand[p],c);W.trick.push({s:p,c});const d=shRoll(W,r,V.o.alt);sc[i]+=d[p]-(sum(d)-d[p])/2*.6})}
+  let b=0;sc.forEach((v,i)=>{if(v>sc[b]+1e-9)b=i});return L[b]}
+FD.reg({
+  id:'sheriff',cat:'trump',name:'シェリフ',min:3,max:3,n:3,sub:'3人',lv:true,
+  opts:[{k:'goal',l:'終わり',c:[[5,'5点'],[8,'8点（もとのルール）']],d:8},{k:'alt',l:'取れなかったKは、市長から引く',s:'切ると、保安官から引く',b:1,d:true}],
+  all:S=>[S.hand,S.trick.map(x=>x.c),S.used],
+  init(S){this.deal(S)},
+  deal(S){S.round++;const d=shuffle(S,SHD.slice());S.hand=range(3,()=>shSort(d.splice(0,7)));S.jk=S.hand.findIndex(h=>h.includes(52));S.role=[-1,-1,-1];S.tr=-1;S.trick=[];S.used=[];S.hist=[];S.got=[[],[],[]];S.sum=null;S.win=-1;S.tn=0;S.turn=S.jk;S.phase='role';ev(S,'deal')},
+  actors(S){return S.phase==='role'||S.phase==='trump'||S.phase==='play'?[S.turn]:[]},
+  auto(S){return S.phase==='trick'?1250:0},
+  step(S){if(S.phase!=='trick')return;const w=S.win,T=S.trick;S.hist.push({t:T,w});S.used.push(...T.map(x=>x.c));S.got[w].push(...T.map(x=>x.c));S.trick=[];S.tn++;S.turn=w;if(S.tn>=7){this.end(S);return}ev(S,'take',w);S.phase='play'},
+  act(S,p,a){if(p!==S.turn)bad();
+    if(S.phase==='role'&&a.t==='role'){if(!(a.r>=0&&a.r<3)||S.role.includes(a.r))bad();S.role[p]=a.r;ev(S,'say',p,SHR[a.r]);const left=range(3).filter(q=>S.role[q]<0);
+      if(left.length===1){const q=left[0];S.role[q]=[0,1,2].find(r=>!S.role.includes(r));ev(S,'say',q,SHR[S.role[q]]);S.turn=S.role.indexOf(0);S.phase='trump'}else S.turn=(p+1)%3;return}
+    if(S.phase==='trump'&&a.t==='trump'){if(!(a.s>=0&&a.s<=4))bad();S.tr=a.s;ev(S,'rev',p,a.s<4?'切り札は'+FD.SN[a.s]:'切り札なし');S.phase='play';return}
+    if(S.phase!=='play'||a.t!=='play')bad();const h=S.hand[p];if(!h.includes(a.c))bad();if(!shLegal(h,S.trick).includes(a.c))bad('最初と同じマークを出してください');
+    take(h,a.c);S.trick.push({s:p,c:a.c});ev(S,'play',p);if(S.trick.length===3){S.win=shWin(S.trick,S.tr);S.phase='trick'}else S.turn=(p+1)%3},
+  end(S){const d=shPts(S.got,S.role,S.o.alt);d.forEach((x,q)=>S.tot[q]+=x);S.sum={d,role:S.role.slice(),k:S.got.map(g=>g.filter(c=>rank(c)===13).length),qj:S.got.map(g=>g.filter(c=>rank(c)===11||rank(c)===12).length),t:S.got.map(g=>g.filter(c=>rank(c)===10).length)};S.phase='end';ev(S,'win',d.indexOf(Math.max(...d)));if(Math.max(...S.tot)>=S.o.goal)FD.finish(S,S.tot)},
+  next,
+  view(S,p){const V=clone(S);V.rs=0;const E=S.phase==='end';V.hand=S.hand.map((h,q)=>q===p||E?h:h.length);return V},
+  cpu(V,p,r,lv){const h=V.hand[p],n=f=>h.filter(f).length,A=n(c=>rank(c)===1),ln=range(4,s=>n(c=>!shJ(c)&&suit(c)===s));
+    if(V.phase==='role'){const w=[n(c=>rank(c)===11||rank(c)===12)*.55+A*.9+Math.max(...ln)*.25-n(c=>rank(c)===10)*.1,n(c=>rank(c)===13)*1.1+A*.8-(V.o.alt?.1:1.6),n(c=>rank(c)===10)*.9+A*.7+(h.includes(52)?.2:0)],o=[0,1,2].filter(x=>!V.role.includes(x)).sort((a,b)=>w[b]-w[a]);return{t:'role',r:o[!lv&&r()<.3&&o.length>1?1:0]}}
+    if(V.phase==='trump'){const w=range(4,s=>ln[s]+n(c=>!shJ(c)&&suit(c)===s&&hi(c)>=13)*.8),b=range(4).sort((a,c)=>w[c]-w[a])[0];return{t:'trump',s:A>=3&&w[b]<4?4:b}}
+    const L=shLegal(h,V.trick);if(L.length===1)return{t:'play',c:L[0]};if(!lv&&r()<.25)return{t:'play',c:L[r()*L.length|0]};
+    if(lv)return{t:'play',c:shThink(V,p,lv>1?70:16,r)};return{t:'play',c:shFast({hand:V.hand,trick:V.trick,tr:V.tr,role:V.role},p,r)}}
+});
 })();
