@@ -270,7 +270,7 @@ const mkDead=S=>{if(S.hand.some(h=>h.some(c=>S.stk.some(k=>mkUp(c,mkTop(k))||mkD
 const mkNext=S=>{S.played=0;if(++S.idle>12||mkDead(S)){mkEnd(S,false);return}for(let k=1;k<=4;k++){const q=(S.turn+k)%4;if(S.hand[q].length){S.turn=q;return}}};
 FD.mstack={ok:mkOk,any:mkAny,R:['同じ色','赤黒交互','1つ上','1つ下']};
 FD.reg({
-  id:'mstack',cat:'trump',name:'マルチスタック',tn:'マルチスタック協力',min:4,max:4,n:4,sub:'4人・協力',coop:true,
+  id:'mstack',cat:'trump',name:'マルチスタック',tn:'協力マルチスタック',min:4,max:4,n:4,sub:'4人・協力',coop:true,
   opts:[{k:'n',l:'山の数',c:[[5,'5つ'],[4,'4つ'],[3,'3つ（むずかしい）']],d:5}],
   all:S=>[S.hand,S.stk,S.st],
   init(S){this.deal(S)},
