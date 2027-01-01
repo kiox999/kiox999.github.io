@@ -128,7 +128,7 @@ function sim(V,H,c,R){const S={hand:H.map(h=>h.slice()),trick:V.trick.slice(),tu
 
 const VUL=[[0,0],0,0,[1,1]];
 FD.reg({
-  id:'bridge',cat:'trump',name:'コントラクトブリッジ',sn:'ブリッジ',tn:'コントラクト<br>ブリッジ',min:4,max:4,n:4,sub:'4人',lv:true,
+  id:'bridge',cat:'trump',name:'コントラクトブリッジ',sn:'ブリッジ',min:4,max:4,n:4,sub:'4人',lv:true,
   opts:[{k:'len',l:'回数',c:[[1,'1回'],[4,'4回'],[8,'8回']],d:4},{k:'auto',l:'ビッドはおまかせ',b:1,d:false}],
   all:S=>[S.hand,S.trick.map(x=>x.c),S.used],
   init(S){S.dealer=rnd(S)*4|0;this.deal(S)},

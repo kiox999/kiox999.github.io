@@ -10,7 +10,7 @@ const t3=(k,z)=>k===0?z:k<=3?k*k:-k;
 const t3Want=(S,q)=>{const g=S.got[q];if(g>=3)return-1;const h=S.hand[q];return Array.isArray(h)&&g+h.filter(c=>hi(c)>=13).length>3+(h.length>8?1:0)?-1:1};
 FD.t3=t3;
 FD.reg(Object.assign({},TR.base,{
-  id:'tricks3',cat:'trump',name:'スリートリックス',tn:'スリー<br>トリックス',min:4,max:4,n:4,sub:'4人',lv:true,
+  id:'tricks3',cat:'trump',name:'スリートリックス',min:4,max:4,n:4,sub:'4人',lv:true,
   opts:[{k:'len',l:'回数',c:[[4,'4回'],[8,'8回']],d:4},{k:'z',l:'0組の点',c:[[-5,'−5点'],[-3,'−3点（もとのルール）']],d:-5}],
   all:S=>[S.hand,S.trick.map(x=>x.c),S.used],
   init(S){S.dl=rnd(S)*4|0;this.deal(S)},
@@ -63,7 +63,7 @@ function kThink(V,p,K,r){let L=kLegal(V.hand[p],V.trick);if(L.length===1)return 
     L.forEach((c,i)=>{const X={hand:H.map(h=>h.slice()),thief:th,known:V.shown,dumb:!V.smart,trick:V.trick.slice(),turn:(p+1)%4};take(X.hand[p],c);if(c===JK)X.known=true;X.trick.push({s:p,c});const z=kRoll(X,r);sc[i]+=mine?z:1-z})}
   let b=0;sc.forEach((v,i)=>{if(v>sc[b])b=i});return L[b]}
 FD.reg({
-  id:'kaito',cat:'trump',name:'怪盗と3人の刑事たち',sn:'怪盗と刑事',tn:'怪盗と<br>3人の刑事たち',min:4,max:4,n:4,sub:'4人',lv:true,
+  id:'kaito',cat:'trump',name:'怪盗と3人の刑事たち',sn:'怪盗と刑事',min:4,max:4,n:4,sub:'4人',lv:true,
   opts:[{k:'len',l:'回数',c:[[4,'4回'],[8,'8回'],[12,'12回']],d:4},{k:'re',l:'怪盗にダイヤの7が来たら、配りなおす',b:1,d:false}],
   all:S=>[S.hand,S.trick.map(x=>x.c),S.used],
   init(S){this.deal(S)},
@@ -270,7 +270,7 @@ const mkDead=S=>{if(S.hand.some(h=>h.some(c=>S.stk.some(k=>mkUp(c,mkTop(k))||mkD
 const mkNext=S=>{S.played=0;if(++S.idle>12||mkDead(S)){mkEnd(S,false);return}for(let k=1;k<=4;k++){const q=(S.turn+k)%4;if(S.hand[q].length){S.turn=q;return}}};
 FD.mstack={ok:mkOk,any:mkAny,R:['同じ色','赤黒交互','1つ上','1つ下']};
 FD.reg({
-  id:'mstack',cat:'trump',name:'マルチスタック',tn:'マルチスタック<br>4人で協力',min:4,max:4,n:4,sub:'4人・協力',coop:true,
+  id:'mstack',cat:'trump',name:'マルチスタック',tn:'マルチスタック協力',min:4,max:4,n:4,sub:'4人・協力',coop:true,
   opts:[{k:'n',l:'山の数',c:[[5,'5つ'],[4,'4つ'],[3,'3つ（むずかしい）']],d:5}],
   all:S=>[S.hand,S.stk,S.st],
   init(S){this.deal(S)},

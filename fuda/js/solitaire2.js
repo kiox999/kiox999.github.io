@@ -147,7 +147,7 @@ function ccDraw(S){while(S.hand.length<4){if(!S.pd.length){if(!S.dis.length)brea
 function ccTurn(S){if(S.lost.some(ccFace)){S.dead=1;return}const L=S.row.filter(c=>c!=null);S.row=range(4,i=>i<4-L.length?null:L[i-(4-L.length)]);for(let i=3;i>=0;i--)if(S.row[i]==null&&S.ed.length)S.row[i]=S.ed.pop();
   if(S.row.every(c=>c==null))return;if(S.hand.length)S.phase='dis';else ccDraw(S)}
 const ccGone=(S,cs)=>{S.hand=S.hand.filter(c=>!cs.includes(c))};
-G.capture={name:'カードキャプチャー',tn:'カード<br>キャプチャー',op:[TL(0)],custom:1,
+G.capture={name:'カードキャプチャー',op:[TL(0)],custom:1,
   deal(o,seed){const R={rs:seed},pd=shuffle(R,range(54).filter(c=>c>=52||rank(c)>1&&rank(c)<5)),ed=shuffle(R,range(52).filter(c=>rank(c)===1||rank(c)>4)),row=[];while(row.length<4){const c=ed.pop();if(ccFace(c))ed.unshift(c);else row.push(c)}
     const S=mk('capture',o,seed,{ed,row,pd,hand:[],dis:[],lost:[],phase:'cap',dead:0});ccDraw(S);return S},
   grid:()=>({w:6,h:3.35,max:104}),stock:()=>[0,1.85],
@@ -182,7 +182,7 @@ const msAny=(S,q)=>S.hand[q].some(c=>S.stk.some((_,i)=>msOk(S,q,c,i)));
 const msNext=S=>{S.played=0;for(let k=1;k<=4;k++){const q=(S.turn+k)%4;if(S.hand[q].length){S.turn=q;return}}};
 const msPlay=(S,c,i)=>{const q=S.turn,h=S.hand[q];h.splice(h.indexOf(c),1);S.stk[i].push(c);S.played++;if(rank(c)===11)S.role=S.role.map((_,k)=>S.role[(k+3)%4]);if(!h.length&&S.hand.some(x=>x.length))msNext(S)};
 const msSort=h=>h.sort((a,b)=>rank(a)-rank(b)||suit(a)-suit(b));
-G.multi={name:'マルチスタック',tn:'マルチ<br>スタック',op:[{k:'n',l:'山の数',c:[[5,'5つ'],[4,'4つ'],[3,'3つ（むずかしい）']],d:5},TL(0)],custom:1,
+G.multi={name:'マルチスタック',op:[{k:'n',l:'山の数',c:[[5,'5つ'],[4,'4つ'],[3,'3つ（むずかしい）']],d:5},TL(0)],custom:1,
   deal(o,seed){const d=shuffle({rs:seed},range(52)),n=o.n||5,stk=range(n,()=>[d.pop()]),hand=range(4,()=>msSort(d.splice(-4)));return mk('multi',o,seed,{st:d,stk,hand,role:[0,1,2,3],turn:0,played:0,dr:0})},
   grid:(S,W)=>({w:6,h:5.75,max:W<640?104:92}),stock:()=>[5,0],
   srcs:()=>[],opts:()=>[],
@@ -226,7 +226,7 @@ function f4Enemy(S,s0){const m=S.o.m||0,pool=f4Pool(S),s=s0!=null?s0:S.fs!=null?
 const F4M=['ルーレット','カルマ','オラクル'];
 G.fantastic4={modes:F4M,
   /* パーティが4枚とも7のままクリアしたら、特別な演出 */
-  flair(X){const p=X.S.p;if(!p.every(c=>c!=null&&!f4J(c)&&rank(c)===7))return 0;const e=document.createElement('div');e.className='f4w';e.innerHTML=`<i>${p.map(c=>`<img src="${FD.img('t'+c)}" alt="">`).join('')}</i><strong>ファンタスティック4！</strong>`;setTimeout(()=>{if(X.gone)return;X.box.appendChild(e);X.cb.snd('deal');setTimeout(()=>e.remove(),2300)},350);return 2700},name:'ファンタスティック4',tn:'ファンタス<br>ティック4',op:[{k:'m',l:'遊び方',c:[[2,'オラクル（やさしい）'],[0,'ルーレット（ふつう）'],[1,'カルマ（むずかしい）']],d:0},TL(0)],custom:1,
+  flair(X){const p=X.S.p;if(!p.every(c=>c!=null&&!f4J(c)&&rank(c)===7))return 0;const e=document.createElement('div');e.className='f4w';e.innerHTML=`<i>${p.map(c=>`<img src="${FD.img('t'+c)}" alt="">`).join('')}</i><strong>ファンタスティック4！</strong>`;setTimeout(()=>{if(X.gone)return;X.box.appendChild(e);X.cb.snd('deal');setTimeout(()=>e.remove(),2300)},350);return 2700},name:'ファンタスティック4',op:[{k:'m',l:'遊び方',c:[[2,'オラクル（やさしい）'],[0,'ルーレット（ふつう）'],[1,'カルマ（むずかしい）']],d:0},TL(0)],custom:1,
   deal(o,seed){const R={rs:seed};let e;do{e=shuffle(R,range(52).filter(c=>(rank(c)>=8||rank(c)===1)&&c!==26));e.unshift(26)}while(e.slice(21).every(c=>f4V(c)>10));
     const h=shuffle(R,range(52).filter(c=>rank(c)>=3&&rank(c)<=7)),p=h.splice(0,4);return mk('fantastic4',o,seed,{e,p,h:f4Ord(h.concat(52,53)),used:[0,0,0,0],hit:0,turn:1,lost:0,phase:'play',back:[],bag:[0,1,2,3],next:shuffle(R,[0,1,2,3])[0],last:-1,dead:0})},
   grid:()=>({w:7,h:7.45,max:96}),stock:()=>[3,0],

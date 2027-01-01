@@ -171,7 +171,7 @@ FD.reg({
 /* ================= ババ抜き ================= */
 const pairs=(h,out)=>{const m={};h.forEach(c=>{const k=isJ(c)?'J':rank(c);(m[k]=m[k]||[]).push(c)});const keep=[];Object.values(m).forEach(g=>{while(g.length>1)out.push([g.pop(),g.pop()]);keep.push(...g)});return keep};
 FD.reg({
-  id:'baba',cat:'trump',name:'ババ抜き',tn:'ババ抜き<br>ジジ抜き',min:2,max:6,n:4,sub:'2〜6人',
+  id:'baba',cat:'trump',name:'ババ抜き',tn:'ババ抜き・ジジ抜き',min:2,max:6,n:4,sub:'2〜6人',
   opts:[{k:'jiji',l:'種類',c:[[0,'ババ抜き'],[1,'ジジ抜き']],d:0},Object.assign({},LEN,{d:1})],
   all:S=>[S.hand,S.dead,S.off==null?[]:[S.off]],
   init(S){this.deal(S)},

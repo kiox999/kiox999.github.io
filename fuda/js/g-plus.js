@@ -25,7 +25,7 @@ function ckeep(lv,h,l,me,op,fresh,R){if(lv===0&&R()<.35)return R()<.5?h:h.filter
     if(pr!==undefined){const q=h.filter(c=>ct(c)==pr),v=sm(q)+e[j]*.8+w[5]*P;if(v>best){best=v;bk=q}}}return bk}
 FD.crk={R:CR,V:CV,t:ct,k:ck,hit:chit,bed};
 FD.reg({
-  id:'cricket',cat:'trump',name:'トランプクリケット',tn:'トランプ<br>クリケット',sn:'クリケット',min:2,max:2,n:2,sub:'2人',lv:true,opts:[],
+  id:'cricket',cat:'trump',name:'トランプクリケット',sn:'クリケット',min:2,max:2,n:2,sub:'2人',lv:true,opts:[],
   init(S){S.m=[Array(7).fill(0),Array(7).fill(0)];S.sc=[0,0];S.mk=[0,0];S.tk=[0,0];S.bank=[0,0];S.k=0;S.round=1;S.hand=[[],[]];S.stuck=0;S.fx=null;this.cork(S)},
   /* 先手決め：5枚から1枚ずつ引いて、大きいほうが先手 */
   cork(S){S.ck=shuffle(S,C26.slice()).slice(0,5);S.got=[-1,-1];S.turn=0;S.phase='cork';ev(S,'deal')},
@@ -98,7 +98,7 @@ const S2=(V,p)=>{let q=p;do q=((q+V.dir)%V.n+V.n)%V.n;while(V.out[q]);const h=V.
 /* ================= インディアンポーカー ================= 自分の札だけ見えない */
 const iv=c=>hi(c)*4+3-suit(c);
 FD.reg({
-  id:'indian',cat:'trump',name:'インディアンポーカー',tn:'インディアン<br>ポーカー',sn:'インディアン',min:2,max:6,n:4,sub:'2〜6人',cash:true,lv:true,
+  id:'indian',cat:'trump',name:'インディアンポーカー',sn:'インディアン',min:2,max:6,n:4,sub:'2〜6人',cash:true,lv:true,
   opts:[BUY[0],{k:'an',l:'参加料',c:[[1,'1'],[2,'2'],[5,'5']],d:2},{k:'pen',l:'AかKで降りたら罰金',b:1,d:true},BUY[1]],
   all:S=>[S.hand.filter(c=>c!=null),S.deck],
   init(S){S.chip=Array(S.n).fill(S.o.buy);S.out=Array(S.n).fill(false);S.dl=rnd(S)*S.n|0;this.deal(S)},
@@ -150,7 +150,7 @@ FD.reg({
 /* ================= ジャーマンホイスト ================= 前半で手札を育てて、後半の13組で勝負 */
 const TK=FD.trk;
 FD.reg({
-  id:'gwhist',cat:'trump',name:'ジャーマンホイスト',tn:'ジャーマン<br>ホイスト',sn:'ジャーマン',min:2,max:2,n:2,sub:'2人',lv:true,opts:[LEN],
+  id:'gwhist',cat:'trump',name:'ジャーマンホイスト',sn:'ジャーマン',min:2,max:2,n:2,sub:'2人',lv:true,opts:[LEN],
   all:S=>[S.hand,S.deck,S.trick.map(x=>x.c),S.used,S.fc==null?[]:[S.fc]],
   init(S){S.dl=rnd(S)*2|0;this.deal(S)},
   deal(S){S.round++;S.dl=1-S.dl;const d=shuffle(S,range(52));S.hand=range(2,()=>TK.srt(d.splice(0,13)));S.fc=d.pop();S.deck=d;S.su=suit(S.fc);S.trick=[];S.used=[];S.got=[0,0];S.vd=[[0,0,0,0],[0,0,0,0]];S.half=1;S.kn=[[],[]];S.nw=null;S.win=-1;S.sum=null;S.turn=1-S.dl;S.phase='play';ev(S,'deal')},
