@@ -518,18 +518,3 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 
 /* 手引きつきの1回戦 */
 #les .gst{margin-left:auto;font-weight:700;font-size:14px;color:#6b2b1c;text-align:right}.ingd #les p{min-height:4.6em}#les .gr{display:block;color:#b02c10}#les p.gw{color:#5c4a40}
-/* 新作の卓。見本は原画を見せ、対戦中は手札の下に暗い色を重ねる */
-[data-desk=dragon]{--scene:url(cards/back-ryu.webp);--felt:#15100d}
-[data-desk=surge]{--scene:url(cards/back-nami.webp);--felt:#041332}
-[data-desk=sun]{--scene:url(cards/back-karasu.webp);--felt:#2a0f15}
-[data-desk=reign]{--scene:url(cards/back-hi.webp);--felt:#2c080b}
-[data-desk=city]{--scene:url(cards/back-neon.webp);--felt:#100633}
-[data-desk=violet]{--scene:url(cards/back-ageha.webp);--felt:#1e0925}
-#play:is([data-desk=dragon],[data-desk=surge],[data-desk=sun],[data-desk=reign],[data-desk=city],[data-desk=violet]){
- background:linear-gradient(#060512b8,#05040f44 43%,#05040fd0),linear-gradient(color-mix(in srgb,var(--felt) 75%,transparent),color-mix(in srgb,var(--felt) 75%,transparent)),var(--scene) center/cover;
- background-blend-mode:normal,hard-light,normal
-}
-.dsk:is([data-desk=dragon],[data-desk=surge],[data-desk=sun],[data-desk=reign],[data-desk=city],[data-desk=violet]){
- background:linear-gradient(#05041026,#05041030),var(--scene) center 42%/cover
-}
-.wardrobe .wi img[src*="cards/back-"]{box-shadow:0 2px 5px #1b0c1880;outline:1px solid #ffe6a570;outline-offset:-3px}

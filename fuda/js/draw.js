@@ -5,8 +5,7 @@ const FD=globalThis.FD,{suit,rank,month,range,sum}=FD,UI=FD.UI={};
 const esc=FD.esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* 札の絵：もとは cards/ の画像、着せ替えはその場で描く。どちらも img.src と比べられる絶対URLで返す */
 const WR=FD.wear={tb:'std',tf:'std',td:'std',hb:'std',hf:'std',hd:'std'},IC={};
-const img=(k,sk)=>{const bk=k[1]==='b';sk=sk||WR[bk?k:k[0]+'f'];if(bk&&FD.prints.has(sk))return new URL('cards/back-'+sk+'.webp',document.baseURI).href;
-const i=k+'|'+sk;return IC[i]||(IC[i]=sk==='std'?new URL('cards/'+k+(bk?'.svg':'.webp'),document.baseURI).href:URL.createObjectURL(new Blob([bk?FD.backSvg(k[0]==='h',sk):k[0]==='h'?FD.hanaSvg(+k.slice(1),sk):FD.trumpSvg(+k.slice(1),sk)],{type:'image/svg+xml'})))};
+const img=(k,sk)=>{const bk=k[1]==='b';sk=sk||WR[bk?k:k[0]+'f'];const i=k+'|'+sk;return IC[i]||(IC[i]=sk==='std'?new URL('cards/'+k+(bk?'.svg':'.webp'),document.baseURI).href:URL.createObjectURL(new Blob([bk?FD.backSvg(k[0]==='h',sk):k[0]==='h'?FD.hanaSvg(+k.slice(1),sk):FD.trumpSvg(+k.slice(1),sk)],{type:'image/svg+xml'})))};
 /* 着せ替えたあと、出ている札の絵を差しかえる */
 FD.reskin=()=>document.querySelectorAll('img[data-i]').forEach(e=>e.src=img(e.dataset.i));
 FD.img=img;

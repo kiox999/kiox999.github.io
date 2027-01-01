@@ -17,7 +17,7 @@ function dress(t,keep){
   dlg(head('着せ替え')+`<div class="wtop">${tabs()}
     <div class="dsk ${tab}${section===2?' sample-table':''}" data-desk="${on(p+'d')}">${im(p+'b',on(p+'b'),58)}${(h?[0,5,28,40]:[0,25,33,50]).map(c=>im(p+c,on(p+'f'),58)).join('')}</div>
     <div class="wcats" role="group" aria-label="着せ替える場所">${SEC().map(([, ,n],i)=>`<button type="button" data-w="sec:${i}" aria-pressed="${section===i}">${n}</button>`).join('')}</div></div>
-    <div class="db">${SEC().slice(section,section+1).map(([k,c,n])=>`<section aria-label="${n}"><div class="wg">${S[c].map(x=>{const me=own(c,x),u=W[k]===x[0];return`<button type="button" class="wi${on(k)===x[0]?' on':''}" data-w="it:${k}:${x[0]}" aria-pressed="${on(k)===x[0]}">${c==='d'?`<i class="dsk ${tab}" data-desk="${x[0]}"></i>`:im(c==='b'?p+'b':p+(h?0:12),x[0],54)}<b>${x[1]}</b><small>${u?'使用中':me?(x[2]?'購入済み':'無料'):x[2]+'カシス'}</small></button>`}).join('')}</div></section>`).join('')}</div>
+    <div class="db">${SEC().slice(section,section+1).map(([k,c,n])=>`<section aria-label="${n}"><div class="wg">${S[c].map(x=>{const me=own(c,x),u=W[k]===x[0];return`<button type="button" class="wi${on(k)===x[0]?' on':''}" data-w="it:${k}:${x[0]}" aria-pressed="${on(k)===x[0]}">${c==='d'?`<i class="dsk ${tab}" data-desk="${x[0]}"></i>`:im(c==='b'?p+'b':p+(h?8:37),x[0],54)}<b>${x[1]}</b><small>${u?'使用中':me?(x[2]?'購入済み':'無料'):x[2]+'カシス'}</small></button>`}).join('')}</div></section>`).join('')}</div>
     <div class="acts foot wf">${buy}<p class="nt">手もとのカシス ${num(bal())}</p></div>`,'wardrobe');
   $('#dlg').scrollTop=y}
 function wear(k,id){W[k]=id;REC.w=Object.assign({},REC.w,{[k]:id});ls('fuda-v1',REC);FD.desk();FD.reskin();if(A.cur)render()}
