@@ -504,3 +504,4 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 .f4w strong{font:400 min(9.6vw,64px)/1.15 Dela,"Zen Kaku Gothic New",sans-serif;color:#c3261c;background:#fffdf6;border:5px solid #1b1110;border-radius:6px;padding:8px 20px 12px;box-shadow:inset 0 0 0 3px #fffdf6,inset 0 0 0 5px #1b1110,7px 7px 0 rgba(0,0,0,.4);transform:rotate(-2deg);white-space:nowrap;animation:bfi .3s .6s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes f4c{from{transform:translateY(-60px) rotate(-14deg);opacity:0}}
 .f4w strong{font-size:min(7.2vw,56px);max-width:94vw}
+.bfx.stamp>div{padding:16px 40px 20px;max-width:88vw}.bfx.stamp small{font-size:13px;white-space:nowrap}.f4w strong{font-size:min(6.5vw,56px)}
