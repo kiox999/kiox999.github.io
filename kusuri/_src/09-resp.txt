@@ -249,8 +249,8 @@ x 本剤過敏
 a 眠気、口渇
 i アルコール
 m 1日1回で眠気は少なめ
-v 2026-12-18 | アレジオン錠10・20 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00004712
-pc 一般（ガイドライン） ; 0.25-0.5 mg/kg/日 分1 ; 1日1回 ; 上限 20mg/日 ; 10mg/g ドライシロップ1%
+v 2027-01-01 | アレジオン錠10・20 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00004712
+pc 3歳以上（旧ドライシロップの用量） ; 0.25-0.5 mg/kg/日 分1 ; 1日1回 ; 上限 20mg/日
 
 @ ロラタジン | loratadine | クラリチン | 第2世代抗ヒスタミン薬
 f 錠・レディタブ錠10mg／ドライシロップ1%（10mg/g）

@@ -150,7 +150,9 @@ ab CAM
 f 錠250・600mg／カプセル小児用100mg／細粒小児用10%（100mg/g）／点滴静注用500mg
 d 1日1回500mgを3日間
 d 尿道炎・子宮頸管炎（クラミジアなど）：1000mgを1回
-d MAC症（錠600mg）：治療は1日1回600mg（エタンブトール併用）、発症抑制は週1回1200mg
+d 点滴静注（肺炎・骨盤内炎症性疾患）：1日1回500mgを2時間かけて。よくなれば内服へ
+d エイズに伴う播種性MAC症（錠600mg）：治療は1日1回600mg（エタンブトールと併用）、発症抑制は週1回1200mg
+d 肺MAC症（適応外、審査では認められる）：1日1回250mgか、500mgを週3回。ほかの抗菌薬と併用
 o 市中肺炎・皮膚感染：初日500mg、2〜5日目250mgを1日1回
 o 副鼻腔炎：500mgを1日1回3日
 o クラミジア（代替）：1gを1回
@@ -158,10 +160,10 @@ r 減量不要
 p 1日1回10mg/kgを3日間（成人量を超えない）
 pc 一般 ; 10 mg/kg/日 分1 ; 1日1回・3日間 ; 上限 500mg/日 ; 100mg/g 細粒小児用10%
 x 本剤過敏
-a 下痢（ドライシロップで多い）、肝障害、QT延長
-i QT延長薬、ワルファリン
+a 下痢（2歳未満で多い）、肝障害、QT延長
+i QT延長薬、ワルファリン（INR上昇）、ジゴキシン（中毒）、シクロスポリン（濃度上昇）、ベネトクラクス（効果が落ちる。併用は避ける）
 m 3日間で1週間ほど効く。マイコプラズマ・クラミジア・百日咳に
-v 2026-12-18 | ジスロマック錠250mg・細粒小児用10%・錠600mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00046011
+v 2027-01-01 | ジスロマック錠250mg・600mg・細粒小児用10%・点滴静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00046011, https://www.kegg.jp/medicus-bin/japic_med?japic_code=00048429, https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057126, https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059735
 os FDA添付文書（Zithromax） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45／／CDC 性感染症治療ガイドライン（クラミジア） | https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm
 ab AZM, アジスロ
 
@@ -199,19 +201,20 @@ os FDA添付文書（ドキシサイクリン） | https://dailymed.nlm.nih.gov/
 ab DOXY, ドキシ
 
 @ ミノサイクリン | minocycline | ミノマイシン | テトラサイクリン系
-f 錠50mg／カプセル50・100mg／顆粒2%
+f 錠50mg／カプセル50・100mg／顆粒2%／点滴静注用100mg（後発品）
 d 初回100〜200mg、以後1回100mgを12〜24時間ごと
+d 点滴静注（飲めないとき・救急）：初回100〜200mg、以後100mgを12〜24時間ごとに、30分〜2時間かけて
 o 一般的な感染症：初回200mg、以後100mgを12時間ごと
 r 減量不要
 p 小児は他剤が使えないときのみ（8歳未満は歯の着色・骨発育不全）。顆粒：1日2〜4mg/kgを12または24時間ごと
 x テトラサイクリン過敏
 a めまい、色素沈着、肝障害、光線過敏、ループス様症状
-i カルシウム・マグネシウム・鉄（吸収低下）、ワルファリン
+i カルシウム・マグネシウム・アルミニウム・鉄（吸収低下、2〜4時間あける）、ワルファリン（作用増強）、SU薬（低血糖）、メトトレキサート・ジゴキシン（作用増強）、ビタミンA・レチノイド内服（頭蓋内圧上昇）、経口避妊薬（効果が落ちる）
 m めまいが出やすい。ざ瘡やリケッチアに
-pc 小児（顆粒） ; 2-4 mg/kg/日 分2 ; 12時間ごと（24時間ごとも可） ;  ; 20mg/g ミノマイシン顆粒2%
-v 2026-12-18 | ミノマイシン錠50mg・カプセル・顆粒2% | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067451
+v 2027-01-01 | ミノマイシン錠50mg・顆粒2%、ミノサイクリン点滴静注用「NIG」 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067451, https://www.kegg.jp/medicus-bin/japic_med?japic_code=00055285, https://www.kegg.jp/medicus-bin/japic_med?japic_code=00070907
 os FDA添付文書（ミノサイクリン） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a5fc4d50-50b2-46e0-b722-4c6b2ec47d06
 ab MINO, ミノマイ
+pc 小児（顆粒） ; 2-4 mg/kg/日 分2 ; 12時間ごと（24時間ごとも可） ; 上限 200mg/日 ; 20mg/g ミノマイシン顆粒2%
 
 @ レボフロキサシン | levofloxacin | クラビット | ニューキノロン系
 f 錠250・500mg／細粒10%／注500mg
@@ -273,10 +276,10 @@ r 高度の腎障害では量・間隔を調節
 p 小児：1回6mg/kgを1日2回（1回180mg・1日360mgまで）
 pc 小児 ; 6 mg/kg/回 ; 1日2回 ; 上限 180mg/回 ; 150mg/g 細粒小児用15%
 x 本剤過敏、妊婦（炭疽・コレラを除く）
-a 下痢、けいれん、関節痛、低血糖（小児）
-i 制酸剤・鉄（吸収低下）、NSAIDs、テオフィリン
-m 小児に使える唯一のキノロン。難治性中耳炎・肺炎に限って使う
-v 2026-12-18 | オゼックス錠75・150、細粒小児用15%・錠小児用60mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00002357
+a 下痢、けいれん、関節痛、低血糖（高齢者・腎障害・糖尿病）、結晶尿・尿路結石・急性腎障害（小児で多い）、腱障害
+i 制酸剤・鉄・カルシウム（吸収低下）、NSAIDs（けいれん）、テオフィリン（濃度上昇）、副腎皮質ステロイド（腱障害）
+m 小児に使える数少ないキノロン。難治性中耳炎・肺炎に限って使う
+v 2027-01-01 | オゼックス錠75・150、細粒小児用15%・錠小児用60mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00002357, https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067559
 ab TFLX
 
 @ スルファメトキサゾール・トリメトプリム | sulfamethoxazole/trimethoprim | バクタ, バクトラミン, ダイフェン | ST合剤

@@ -156,14 +156,15 @@ o 一般的な感染症：1回1gを8〜12時間ごと
 o 重症・免疫不全・髄膜炎：1回2gを8時間ごと（1日6g）
 r 添付文書の例（海外）：CCr 31〜50は1gを12時間ごと、16〜30は1gを24時間ごと、6〜15は0.5gを24時間ごと、5以下は0.5gを48時間ごと
 p 小児：1日40〜100mg/kgを2〜4回に、重症は1日150mg/kgまで。新生児は日齢0〜3で1回20mg/kgを1日2〜3回、4日以降は1日3〜4回
-pc 一般 ; 33-50 mg/kg/回 ; 8時間ごと ; 上限 2000mg/回
 x 本剤過敏
 a 過敏症、脳症（腎不全で）、下痢
-i 特になし
+i フロセミドなどの利尿薬（腎障害）、経口避妊薬（効果が落ちる）
 m 緑膿菌に。グラム陽性菌には弱い
-v 2026-12-18 | セフタジジム静注用「サワイ」（モダシンはKEGGに無し） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059519
+v 2027-01-01 | セフタジジム静注用「サワイ」（モダシンはKEGGに無し） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00059519
 os FDA添付文書（Tazicef） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=40d48c5d-650e-461b-a67b-7e65772d1b92／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
 ab CAZ, セフタジ
+pc 通常 ; 40-100 mg/kg/日 分3 ; 2〜4回に分けて ; 上限 2000mg/日
+pc 重症・難治 ; 100-150 mg/kg/日 分3 ; 2〜4回に分けて ; 上限 4000mg/日
 
 @ セフェピム | cefepime | マキシピーム | 第4世代セフェム
 f 注0.5・1g
