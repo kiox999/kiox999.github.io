@@ -224,7 +224,9 @@ function f4Enemy(S,s0){const m=S.o.m||0,pool=f4Pool(S),s=s0!=null?s0:S.fs!=null?
   const out=range(4).filter(i=>S.p[i]!=null&&(f4J(S.p[i])||suit(S.p[i])===s));S.gone=out.map(i=>S.p[i]);out.forEach(i=>S.p[i]=null);S.lost+=out.length;S.hit=0;S.used=[0,0,0,0];S.back=[];S.last=s;
   if(f4Lost(S)){S.dead=1;return}S.turn++;S.phase=S.p.some(c=>c==null)&&S.h.length?'refill':'play'}
 const F4M=['ルーレット','カルマ','オラクル'];
-G.fantastic4={modes:F4M,name:'ファンタスティック4',tn:'ファンタス<br>ティック4',op:[{k:'m',l:'遊び方',c:[[2,'オラクル（やさしい）'],[0,'ルーレット（ふつう）'],[1,'カルマ（むずかしい）']],d:0},TL(0)],custom:1,
+G.fantastic4={modes:F4M,
+  /* パーティが4枚とも7のままクリアしたら、特別な演出 */
+  flair(X){const p=X.S.p;if(!p.every(c=>c!=null&&!f4J(c)&&rank(c)===7))return 0;const e=document.createElement('div');e.className='f4w';e.innerHTML=`<i>${p.map(c=>`<img src="${FD.img('t'+c)}" alt="">`).join('')}</i><strong>ファンタスティック4！</strong>`;setTimeout(()=>{if(X.gone)return;X.box.appendChild(e);X.cb.snd('deal');setTimeout(()=>e.remove(),2300)},350);return 2700},name:'ファンタスティック4',tn:'ファンタス<br>ティック4',op:[{k:'m',l:'遊び方',c:[[2,'オラクル（やさしい）'],[0,'ルーレット（ふつう）'],[1,'カルマ（むずかしい）']],d:0},TL(0)],custom:1,
   deal(o,seed){const R={rs:seed};let e;do{e=shuffle(R,range(52).filter(c=>(rank(c)>=8||rank(c)===1)&&c!==26));e.unshift(26)}while(e.slice(21).every(c=>f4V(c)>10));
     const h=shuffle(R,range(52).filter(c=>rank(c)>=3&&rank(c)<=7)),p=h.splice(0,4);return mk('fantastic4',o,seed,{e,p,h:f4Ord(h.concat(52,53)),used:[0,0,0,0],hit:0,turn:1,lost:0,phase:'play',back:[],bag:[0,1,2,3],next:shuffle(R,[0,1,2,3])[0],last:-1,dead:0})},
   grid:()=>({w:7,h:7.45,max:96}),stock:()=>[3,0],
@@ -301,7 +303,7 @@ class SolX extends FD.Sol{
   save(){if(this.S.les)return;try{const o=JSON.parse(localStorage.getItem('fuda-sol')||'{}');if(this.won())delete o[this.S.k];else o[this.S.k]=this.S;localStorage.setItem('fuda-sol',JSON.stringify(o))}catch(e){}}
   xbtn(){return this.G.btn?this.G.btn(this.S,this):''}
   cmd(k){if(this.G.cmd)this.G.cmd(this,k);if(FD.lesMark)FD.lesMark()}
-  run(m,snd){this.push();this.sel=null;this.pk=[];this.sac=0;m.go(this.S);this.S.mv++;this.cb.snd(snd||'play');this.draw();if(this.won())setTimeout(()=>this.cb.win(this),500)}
+  run(m,snd){this.push();this.sel=null;this.pk=[];this.sac=0;m.go(this.S);this.S.mv++;this.cb.snd(snd||'play');this.draw();if(this.won()){const w=this.G.flair&&!this.S.les&&this.G.flair(this);setTimeout(()=>{if(!this.gone)this.cb.win(this)},w||500)}}
   /* 札を動かす（練習では、ここで正しい手かを確かめる） */
   act(m,snd){this.run(m,snd)}
   flip(){const m=this.G.flip&&this.G.flip(this.S);if(!m){this.cb.say(this.S.k==='montecarlo'?'つめるすきまがありません':this.S.k==='montana'?'もうまぜなおせません':'山札はもうありません');return}this.run(m,'flip')}
