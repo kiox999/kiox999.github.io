@@ -32,7 +32,7 @@ class Host{
     clearTimeout(this.at);this.at=null;
     /* 演出が出ているあいだは、次へ進むのを待つ */
     const fxw=()=>this.dead?0:(FD.fxLeft&&FD.fxLeft())||0;
-    if(ms){const go=()=>{const w=fxw();if(w>40){this.at=setTimeout(go,w+80);return}this.at=null;if(this.dead)return;G.step(S);this.after()};this.at=setTimeout(go,Math.max(250,G.even&&G.even(S)?ms:ms*(['show','trick','miss','lay','open'].includes(S.phase)?Math.max(.75,this.speed):this.speed)*(ru<1?.3:1)))}
+    if(ms){const go=()=>{const w=fxw();if(w>40){this.at=setTimeout(go,w+80);return}this.at=null;if(this.dead)return;G.step(S);this.after()};this.at=setTimeout(go,Math.max(250,G.even&&G.even(S)?ms:ms*(['show','trick','miss','lay','open'].includes(S.phase)?Math.max(.75,this.speed):this.speed)*(ru<1?.3:1)*(this.rd||1)))}
     A.forEach(q=>{if(this.human(q)||this.tm[q])return;
       const base=G.delay?G.delay(S,q,Math.random,this.lv):S.phase==='call'&&this.g==='doubt'?900+Math.random()*2600:S.phase==='claim'?600+Math.random()*900:(800+Math.random()*600)*this.speed+(G.wait?G.wait(S):0);
       const mv=()=>{const w=fxw();if(w>40){this.tm[q]=setTimeout(mv,w+80);return}delete this.tm[q];if(this.dead||this.human(q)||!G.actors(S).includes(q))return;const a=this.think(q);if(!a){this.pump();return}try{G.act(S,q,a)}catch(e){console.error('cpu',this.g,S.phase,a,e);return}this.after()};this.tm[q]=setTimeout(mv,base*ru)});

@@ -44,7 +44,7 @@ function clear(){L.ok=true;L.dp=0;L.at=performance.now();SND.acc();$('#play').cl
 function panel(){const T=L.T,n=FD.LES[L.id].length,last=L.i===n-1,e=P(),run=L.H&&L.H.lock&&!T.watch;
   const pr=pre(),pg=pr?[].concat(T.pre[L.pg]):null,D=L.ok?dn():null,more=D&&L.dp<D.length-1,say=tx(pr?pg[0]:D?D[L.dp]:T.say);$('#play').classList.toggle('lesp',!!pr);
   e.innerHTML=`<div class="lh"><b>練習</b><span class="ldots" role="img" aria-label="${n}のうち${L.i+1}">${range(n,k=>`<i class="${k<L.i||k===L.i&&L.ok?'d':k===L.i?'n':''}"></i>`).join('')}</span></div><p aria-live="polite"${L.ok?' class="lok"':''}>${say}</p>${L.ok&&last&&!more&&FD.GOAL[L.id]?`<dl class="lgo"><dt>勝ち</dt><dd>${FD.GOAL[L.id][0]}</dd><dt>負け</dt><dd>${FD.GOAL[L.id][1]}</dd></dl>`:''}${L.note&&!L.ok?`<p class="lno">${esc(L.note)}</p>`:''}
-   <div class="lb">${pr?(L.pg?ln('もどる','pb'):'')+ln('次へ','pg',1):more?ln('次へ','pg',1):L.ok?(last?btn('x','ほかのゲーム').replace('data-a="x"','data-ls="home"')+btn('x','実戦へ','pri').replace('data-a="x"','data-ls="real"'):btn('x','もう一度').replace('data-a="x"','data-ls="again"')+btn('x','次へ','pri').replace('data-a="x"','data-ls="next"')):T.watch?btn('x',T.watch,'pri').replace('data-a="x"','data-ls="watch"'):T.q&&!L.miss&&!run?btn('x','ヒント').replace('data-a="x"','data-ls="tip"')+(T.pre?ln('説明にもどる','pb'):''):T.pre&&!run?ln('説明にもどる','pb'):''}</div>`;
+   <div class="lb">${pr?(L.pg?ln('もどる','pb'):'')+ln('次へ','pg',1):more?ln('次へ','pg',1):L.ok?(last?(FD.GUIDE&&FD.GUIDE[L.id]?btn('x','実戦へ').replace('data-a="x"','data-ls="real"')+btn('x','手引きつきで1回','pri').replace('data-a="x"',`data-ls="gd"`):btn('x','ほかのゲーム').replace('data-a="x"','data-ls="home"')+btn('x','実戦へ','pri').replace('data-a="x"','data-ls="real"')):btn('x','もう一度').replace('data-a="x"','data-ls="again"')+btn('x','次へ','pri').replace('data-a="x"','data-ls="next"')):T.watch?btn('x',T.watch,'pri').replace('data-a="x"','data-ls="watch"'):T.q&&!L.miss&&!run?btn('x','ヒント').replace('data-a="x"','data-ls="tip"')+(T.pre?ln('説明にもどる','pb'):''):T.pre&&!run?ln('説明にもどる','pb'):''}</div>`;
   A.ui.fitEnv();if(L.sol&&L.so)L.sol.rs()}
 /* 次に押す所を光らせる */
 /* 示している所の名札 */
@@ -62,5 +62,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(!
   if(L&&L.at&&performance.now()-L.at<550&&!k.startsWith('go:'))return;
   if(k.startsWith('go:')){open(k.slice(3));return}if(!L)return;const id=L.id;
   if(k==='pg'||k==='pb'){if(k==='pb'){L.pg=Math.min(L.pg,L.T.pre.length)-1;L.note=''}else if(L.ok)L.dp++;else L.pg++;panel();if(L.H)L.H.push();mark();return}
-  if(k==='next')stage(L.i+1);else if(k==='again')stage(L.i,1);else if(k==='tip'){L.miss=1;panel();mark()}else if(k==='watch'){L.H.run()}else if(k==='home')A.ui.exit(true);else if(k==='real'){A.ui.exit(true);A.ui.setup(id)}});
+  if(k==='next')stage(L.i+1);else if(k==='again')stage(L.i,1);else if(k==='tip'){L.miss=1;panel();mark()}else if(k==='watch'){L.H.run()}else if(k==='gd'){A.ui.exit(true);FD.gdStart(id)}else if(k==='home')A.ui.exit(true);else if(k==='real'){A.ui.exit(true);A.ui.setup(id)}});
 })();
