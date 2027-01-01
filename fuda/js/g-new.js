@@ -22,7 +22,7 @@ FD.reg({
   act(S,p,a){if(p!==S.turn)bad();
     if(S.phase==='draw'&&a.t==='draw'){if(!S.deck.length){S.deck=shuffle(S,S.dis);S.dis=[];ev(S,'say',-1,'山札を切りなおし')}S.cur=S.deck.pop();S.run=0;S.at=-1;ev(S,'draw',p);this.look(S);return}
     if(S.phase==='joker'&&a.t==='put'){if(!(a.i>=0&&a.i<10)||S.u[p][a.i])bad('裏の札を選んでください');this.put(S,a.i);return}bad()},
-  step(S){if(S.phase==='flip'){this.put(S,rank(S.cur)-1);return}if(S.phase==='miss'){S.dis.push(S.cur);S.cur=null;S.turn=(S.turn+1)%S.n;S.phase='draw';if(this.dead(S))this.end(S,-1)}},
+  step(S){if(S.phase==='flip'){this.put(S,rank(S.cur)-1);return}if(S.phase==='miss'){S.dis.push(S.cur);S.cur=null;S.turn=(S.turn+1)%S.n;S.at=-1;S.run=0;S.phase='draw';if(this.dead(S))this.end(S,-1)}},
   end(S,w){const k=S.u.map(u=>u.filter(x=>x).length);if(w<0){const m=Math.max(...k);w=k.filter(x=>x===m).length===1?k.indexOf(m):-1}k.forEach((x,q)=>S.tot[q]+=x);S.sum={w,k};S.phase='end';ev(S,'win',w,S.sum.k[w]===10?'全部焼けた！':'もう誰も返せません');if(S.round>=S.o.len)FD.finish(S,S.tot)},next,
   view(S){const V=clone(S);V.rs=0;V.deck=S.deck.length;V.bd=S.bd.map((g,q)=>g.map((c,i)=>S.u[q][i]||S.phase==='end'?c:null));V.dis=S.dis.slice(-1);V.seen=S.dis.slice();return V},
   cpu(V,p,r){if(V.phase==='draw')return{t:'draw'};/* もう見えている数字が多い所ほど、あとで引きにくいのでジョーカーを使う */
