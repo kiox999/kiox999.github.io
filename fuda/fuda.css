@@ -533,3 +533,18 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 .wi .dsk:is([data-desk=dragon],[data-desk=city],[data-desk=surge],[data-desk=sun],[data-desk=reign],[data-desk=violet]){
  outline:1px solid #ffdf967a;outline-offset:-5px}
 @media(min-width:1001px){.nr b.two{--fs:15.5px}}
+
+/* スマホの一覧は、屋台のかわりに「お品書き」。1行に1ゲーム、左がプレイ画面 */
+@media(max-width:600px){
+#shelf .tiles{display:block;margin:0 0 30px;padding:4px 12px;border-radius:6px;background:linear-gradient(#fbf0d6,#f3e2bd);box-shadow:0 10px 22px rgba(0,0,0,.4)}
+#shelf .tile{display:grid;grid-template:auto 1fr/78px minmax(0,1fr) auto;grid-template-areas:"art nr dai" "art cp cp";column-gap:11px;width:100%;min-height:70px;padding:7px 0;filter:none;color:#2c1a10;text-align:left;border-top:1px solid #d9c08f}
+#shelf .tile:first-child{border-top:0}#shelf .tile:hover{transform:none}#shelf .tile:active{transform:none;background:rgba(200,50,20,.1)}
+#shelf .aw,#shelf .lt{display:none}
+#shelf .art{grid-area:art;align-self:start;margin:0;border:0;border-radius:4px;width:78px;box-shadow:0 1px 3px rgba(0,0,0,.45)}#shelf .art::after{display:none}
+#shelf .nr{grid-area:nr;margin:0;padding:0;border:0;background:none;place-items:center start}
+#shelf .nr b,#shelf .nr b.two{padding:0;text-align:left;line-height:1.3;color:#2c1a10;text-shadow:none;font-size:15px;font-size:min(18px,calc(100cqw/var(--m)))!important}#shelf .nr br{display:none}
+#shelf .dai{grid-area:dai;margin:0;background:none;box-shadow:none;place-items:center end}#shelf .dai small{padding:0;background:none;box-shadow:none;font-size:14px;color:#5a3a22}
+#shelf .cp{grid-area:cp;padding:3px 0 0;font-size:14px;line-height:1.4;color:#4a3222;text-wrap:pretty}
+#shelf .tile.sel{background:#ffe08a;margin:0 -12px;padding-left:12px;padding-right:12px;width:calc(100% + 24px)}#shelf .tile.sel .art{outline:0}#shelf .tile.sel .dai small{background:none}
+}
+@media(max-width:600px){#shelf .cp .df{float:right;margin:0 0 0 10px;font-size:14px;line-height:1.4}#shelf .cp .df i{color:#b8430f}#shelf .cp .df i.o{color:#d8bf92}#home h2,#lsh h2{margin:30px auto 12px}}
