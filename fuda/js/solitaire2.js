@@ -3,6 +3,7 @@
 (function(){
 'use strict';
 const FD=globalThis.FD,{suit,rank,range,shuffle,btn}=FD,U=FD.solU,TL=U.TL,top=a=>a[a.length-1],id=c=>c%100,hi=c=>rank(c)===1?14:rank(c),nm=c=>FD.cname(id(c));
+const sum=a=>a.reduce((x,y)=>x+y,0);
 const mk=(k,o,seed,x)=>Object.assign({k,o,seed,mv:0,t0:0,t:[],f:[],w:[],st:[],cell:[],done:[]},x);
 /* 列を下へずらして重ねる。長いときは、すきまをつめる */
 const fan=(n,maxV,step)=>{const need=1+(n-1)*step;return need>maxV&&n>1?Math.max(.12,(maxV-1)/(n-1)):step};
@@ -210,6 +211,60 @@ G.multi={name:'マルチスタック',tn:'マルチ<br>スタック',op:[{k:'n',
     if(S.played)return{f:'「手番を終える」'};
     for(const c of h)for(let o=0;o<4;o++)if(o!==q&&S.hand[o].length<8){const T=Object.assign({},S,{turn:o});if(S.stk.some((_,i)=>msOk(T,o,c,i)))return{c:[c],t:`${nm(c)}を、「${MSR[S.role[o]]}」の人へわたす`}}
     if(S.st.length&&h.length<8)return{f:'山札から引く'};return{f:'「手番を終える」'}}};
+/* ================= ファンタスティック4 ================= 考案：カシオレ侍。4枚のパーティで、ピラミッドを下から崩す */
+const F4K=[];for(let r=0;r<7;r++)for(let c=0;c<=r;c++){const k=(r+1)*(r+2)/2+c;F4K.push(r<6?[k,k+1]:[])}
+const f4J=c=>c>=52,f4V=c=>f4J(c)?0:rank(c)===1?14:rank(c),f4Open=(S,i)=>S.e[i]!=null&&F4K[i].every(k=>S.e[k]==null),f4Ord=h=>h.sort((a,b)=>f4J(a)-f4J(b)||suit(a)-suit(b)||rank(a)-rank(b));
+const f4Sum=(S,sel)=>sum(sel.map(i=>f4V(S.p[i]))),f4Jk=(S,sel)=>sel.length===1&&f4J(S.p[sel[0]]);
+const f4Can=(S,sel,i)=>f4Open(S,i)&&sel.length>0&&(f4Jk(S,sel)?f4V(S.e[i])!==14:f4Sum(S,sel)>=f4V(S.e[i]));
+function f4Lost(S){const all=S.p.filter(c=>c!=null).concat(S.h);if(!all.length)return true;const o=range(28).filter(i=>f4Open(S,i)).map(i=>f4V(S.e[i])),t=sum(all.map(f4V).sort((a,b)=>b-a).slice(0,4));return Math.min(...o)>t&&!(all.some(f4J)&&o.some(v=>v!==14))}
+/* エネミー・ターン：2を1枚引き、同じマークの仲間とジョーカーが去る */
+function f4Enemy(S){const m=S.o.m||0,pool=m===1?S.bag.slice():m===2?[S.next]:[0,1,2,3],s=S.fs!=null?S.fs:pool[Math.random()*pool.length|0];
+  if(m===2)S.next=Math.random()*4|0;if(m===1){S.bag=pool.filter(x=>x!==s);S.full=!S.bag.length;if(S.full)S.bag=[0,1,2,3]}
+  const out=range(4).filter(i=>S.p[i]!=null&&(f4J(S.p[i])||suit(S.p[i])===s));S.gone=out.map(i=>S.p[i]);out.forEach(i=>S.p[i]=null);S.lost+=out.length;S.hit=0;S.used=[0,0,0,0];S.back=[];S.last=s;
+  if(f4Lost(S)){S.dead=1;return}S.turn++;S.phase=S.p.some(c=>c==null)&&S.h.length?'refill':'play'}
+const F4M=['ルーレット','カルマ','オラクル'];
+G.fantastic4={name:'ファンタスティック4',tn:'ファンタス<br>ティック4',sn:'F4',op:[{k:'m',l:'遊び方',c:[[2,'オラクル（やさしい）'],[0,'ルーレット（ふつう）'],[1,'カルマ（むずかしい）']],d:0},TL(0)],custom:1,
+  deal(o,seed){const R={rs:seed};let e;do{e=shuffle(R,range(52).filter(c=>(rank(c)>=8||rank(c)===1)&&c!==26));e.unshift(26)}while(e.slice(21).every(c=>f4V(c)>10));
+    const h=shuffle(R,range(52).filter(c=>rank(c)>=3&&rank(c)<=7)),p=h.splice(0,4);return mk('fantastic4',o,seed,{e,p,h:f4Ord(h.concat(52,53)),used:[0,0,0,0],hit:0,turn:1,lost:0,phase:'play',back:[],bag:[0,1,2,3],next:shuffle(R,[0,1,2,3])[0],last:-1,dead:0})},
+  grid:()=>({w:7,h:7.45,max:96}),stock:()=>[3,0],
+  srcs:()=>[],opts:()=>[],
+  won:S=>!S.dead&&S.e.every(c=>c==null),
+  dead:S=>S.dead?['負け',S.p.some(c=>c!=null)||S.h.length?'残った仲間では、もう取れる札がありません':'仲間がいなくなりました']:null,
+  score:S=>`${S.turn}ターン`,
+  ui(X){return X.f4||(X.f4={sel:[],hs:null,sw:0})},
+  btn(S,X){const u=this.ui(X);if(S.dead)return'';if(S.phase==='refill')return btn('s:x:fill','決定','pri',!S.p.some(c=>c!=null));if(u.sw)return btn('s:x:cancel','やめる')+btn('s:x:swap','入れ替える','pri',u.hs==null||!u.sel.length);
+    return btn('s:x:form','編成','',!!S.hit||!S.h.length)+btn('s:x:end','ターン終了','pri',!S.hit&&S.h.length>0)},
+  lay(S,D,X){const C=[],L=[],u=this.ui(X),m=S.o.m||0,play=S.phase==='play'&&!S.dead;u.sel=u.sel.filter(i=>S.p[i]!=null&&(u.sw||!S.used[i]));if(!S.h.includes(u.hs))u.hs=null;if(!play)u.sw=0;
+    let z=1;S.e.forEach((c,i)=>{if(c==null)return;const r=Math.floor((Math.sqrt(8*i+1)-1)/2),k=i-r*(r+1)/2,op=f4Open(S,i);C.push({c,x:3-r/2+k,y:r*.5,u:1,s:'e'+i,z:z++,dim:!op,tg:play&&!u.sw&&f4Can(S,u.sel,i)})});
+    /* 場札の2。左上に4枚 */
+    [0,1,2,3].forEach(s=>{const c=s*13+1,out=m===1&&!S.bag.includes(s);C.push({c,x:(s%2)*.56,y:(s>>1)*.5,u:out?0:1,z:z++,pick:S.last===s&&S.phase!=='play'||S.last===s&&!S.hit,tg:m===2&&S.next===s&&!S.dead})});
+    L.push({x:0,y:1.55,w:1.6,cls:'lbl sm',h:m===2?`次は <b>${FD.SU[S.next]}</b>`:'場札'},{x:5.4,y:0,w:1.6,cls:'lbl sm',h:`のこり <b>${S.e.filter(c=>c!=null).length}</b><br>${S.turn}ターン目<br>${F4M[m]}`});
+    const sm=f4Sum(S,u.sel),any=range(28).some(i=>f4Can(S,u.sel,i));
+    L.push({x:0,y:4.08,w:7,cls:'lbl sm f4m',h:S.dead?'':S.phase==='refill'?(S.p.every(c=>c!=null)||!S.h.length?'この顔ぶれでよければ「決定」':'空いたところに、手札から入れる'):u.sw?(u.hs==null?'入れる手札を選ぶ':u.sel.length?`${nm(S.p[u.sel[0]])}と${nm(u.hs)}を入れ替える`:'外す仲間を選ぶ'):!u.sel.length?(S.hit?'続けて攻撃するか、ターン終了':'攻撃に使う仲間を選ぶ'):f4Jk(S,u.sel)?'A以外なら、どれでも取れる':`合計 <b>${sm}</b>${any?'　光った札を取れる':'　まだ届かない'}`});
+    S.p.forEach((c,i)=>{const x=1.26+i*1.16;L.push({x,y:4.42});if(c!=null)C.push({c,x,y:4.42,u:1,s:'p'+i,z:z++,pick:u.sel.includes(i),dim:play&&!u.sw&&!!S.used[i]})});
+    const n=S.h.length,per=n>9?Math.ceil(n/2):n,st=Math.min(.78,6/Math.max(1,per-1));S.h.forEach((c,j)=>{const r=j>=per?1:0,k=r?j-per:j,m2=r?n-per:per;C.push({c,x:3-(m2-1)*st/2+k*st,y:5.62+r*.62,u:1,s:'h'+c,z:z++,pick:c===u.hs,ok:S.phase==='refill'&&S.p.some(c=>c==null)||!!u.sw})});
+    return{C,L}},
+  cmd(X,k){const S=X.S,u=this.ui(X);if(S.dead)return;
+    if(k==='fill'&&S.phase==='refill'){X.act({c:[],go(S){S.phase='play';S.back=[]}},'flip');return}
+    if(S.phase!=='play')return;
+    if(k==='form'){if(S.hit||!S.h.length)return;u.sw=1;u.sel=[];u.hs=null;X.draw();return}
+    if(k==='cancel'){u.sw=0;u.sel=[];u.hs=null;X.draw();return}
+    if(k==='swap'&&u.sw&&u.hs!=null&&u.sel.length){const i=u.sel[0],c=u.hs;u.sw=0;u.sel=[];u.hs=null;this.turn(X,S=>{const j=S.h.indexOf(c);S.h[j]=S.p[i];S.p[i]=c;f4Ord(S.h)},[c]);return}
+    if(k==='end'){if(!S.hit&&S.h.length){X.cb.say('攻撃か編成を、どちらかします');return}u.sel=[];this.turn(X,()=>{},[])}},
+  /* ターンを終えて、エネミー・ターンへ。引いた2は、あとから戻して引きなおせない */
+  turn(X,f,c){const mv=X.S.mv;X.act({c,end:1,go(S){f(S);f4Enemy(S)}},'flip');const S=X.S;if(S.mv===mv)return;X.h=[];const g=(S.gone||[]).filter(c=>!f4J(c)).length,j=(S.gone||[]).length-g;X.cb.say(`${FD.SN[S.last]}の2　`+(g?`${FD.SN[S.last]}の${g}枚が去りました`:'同じマークはいません')+(j?'　ジョーカーも去りました':'')+(S.full?'　場札が戻ります':''));X.draw()},
+  tap(X,src){const S=X.S,u=this.ui(X);if(!src||S.dead)return;const t=src[0],v=+src.slice(1);
+    if(t==='p'){if(S.phase==='refill'){const k=S.back.indexOf(v);if(k<0){X.cb.say('残っている仲間は、そのままです');return}X.act({c:[S.p[v]],go(S){S.h.push(S.p[v]);f4Ord(S.h);S.p[v]=null;S.back.splice(S.back.indexOf(v),1)}});return}
+      if(u.sw){u.sel=[v];X.draw();return}if(S.used[v]){X.cb.say('このターンは、もう使いました');return}
+      if(u.sel.includes(v))u.sel=u.sel.filter(x=>x!==v);else if(f4J(S.p[v]))u.sel=[v];else u.sel=u.sel.filter(x=>!f4J(S.p[x])).concat(v);X.draw();return}
+    if(t==='h'){if(S.phase==='refill'){const k=S.p.indexOf(null);if(k<0){X.cb.say('パーティは4枚までです');return}X.act({c:[v],go(S){S.h.splice(S.h.indexOf(v),1);S.p[k]=v;S.back.push(k)}});return}
+      if(u.sw){u.hs=v;X.draw();return}X.cb.say(S.hit?'攻撃したターンは、編成できません':'手札を使うときは「編成」を押します');return}
+    if(t==='e'){if(S.phase!=='play'||u.sw)return;if(!f4Open(S,v)){X.cb.say('まだ下の札が重なっています');return}if(!u.sel.length){X.cb.say('先に、攻撃に使う仲間を選びます');return}
+      if(!f4Can(S,u.sel,v)){X.cb.say(f4Jk(S,u.sel)?'ジョーカーでは、Aを取れません':`合計${f4Sum(S,u.sel)}では届きません`);return}
+      const sel=u.sel.slice(),cs=sel.map(i=>S.p[i]).concat(S.e[v]);u.sel=[];X.act({c:cs,go(S){sel.forEach(k=>S.used[k]=1);S.e[v]=null;S.hit++}})}},
+  hint(S){if(S.phase==='refill')return{f:'空いたところへ手札を入れて「決定」。次に引かれそうなマークは避ける'};const free=range(4).filter(i=>S.p[i]!=null&&!S.used[i]);let b=null,bw=99;
+    for(let m=1;m<1<<free.length;m++){const sel=free.filter((_,k)=>m>>k&1);if(sel.some(i=>f4J(S.p[i]))&&sel.length>1)continue;range(28).forEach(i=>{if(!f4Can(S,sel,i))return;const w=f4Jk(S,sel)?20-f4V(S.e[i]):f4Sum(S,sel)-f4V(S.e[i])+sel.length*.1;if(w<bw){bw=w;b={c:sel.map(k=>S.p[k]).concat(S.e[i]),t:`${sel.map(k=>nm(S.p[k])).join('＋')}で、${nm(S.e[i])}を取る`}}})}
+    return b||{f:S.hit?'「ターン終了」':'取れる札がありません。「編成」で入れ替える'}}};
 /* ================= 画面 ================= */
 class SolX extends FD.Sol{
   get G(){return G[this.S.k]}

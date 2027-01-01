@@ -70,7 +70,7 @@ async def main():
             if g in('dobon','doubt'):await pg.evaluate("g=>{const e=document.createElement('div');e.className='splash big';e.style.cssText='display:block!important;font-size:50px;top:44.500%';e.setAttribute('style','display:block!important;font-size:48px;top:290px');e.textContent=g==='dobon'?'ドボン！！':'ダウト！';document.querySelector('#play').appendChild(e)}",g)
             await pg.screenshot(path=f'sh/{g}.png');print(g,r,bb,flush=True);await c.close()
         await asyncio.gather(*[one(g) for g in ids],return_exceptions=False);await b.close()
-SOL=(sys.argv[2].split(',') if len(sys.argv)>2 else ['klondike','freecell','spider','pyramid','tripeaks','golfs','acesup','montecarlo','montana','thieves','garden','clock','scoundrel','capture','multi'])
+SOL=(sys.argv[2].split(',') if len(sys.argv)>2 else ['klondike','freecell','spider','pyramid','tripeaks','golfs','acesup','montecarlo','montana','thieves','garden','clock','scoundrel','capture','multi','fantastic4'])
 async def sol():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
