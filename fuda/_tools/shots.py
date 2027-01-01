@@ -58,7 +58,7 @@ async def main():
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');sem=asyncio.Semaphore(4)
         async def one(g):
           async with sem:
-            n,cond,sel=C[g];c=await b.new_context(viewport=dict(width=390,height=760),device_scale_factor=2,service_workers='block');pg=await c.new_page();await pg.add_init_script("sessionStorage.setItem('fuda-in','1');Math.random=(()=>{let a=5;return()=>{a=(a*16807)%2147483647;return a/2147483647}})()")
+            n,cond,sel=C[g];c=await b.new_context(viewport=dict(width=390,height={'mstack':560}.get(g,760)),device_scale_factor=2,service_workers='block');pg=await c.new_page();await pg.add_init_script("sessionStorage.setItem('fuda-in','1');Math.random=(()=>{let a=5;return()=>{a=(a*16807)%2147483647;return a/2147483647}})()")
             await pg.goto('http://localhost:8123/fuda/');await pg.click(f'[data-g={g}]')
             if await pg.locator('[data-a="d:cpu"]').count():await pg.click('[data-a="d:cpu"]')
             await pg.wait_for_timeout(500)
@@ -66,9 +66,11 @@ async def main():
               for(let seed=1;seed<400;seed++){const S=FD.create(g,n,Object.assign({},H.o),seed*7+1,{hm:Array(n).fill(false)}),q={rs:seed},r=()=>FD.rnd(q);let t=0;while(!S.over&&t++<2500){if(f(S,FD)){S.ev=[];H.S=S;H.seats=H.seats.slice(0,1).concat(['まつ','うめ','さくら','ふじ','きく'].slice(0,n-1).map(x=>({k:'cpu',name:x})));H.dead=false;FD.app.cur.last=S.evn;FD.app.cur.key='';FD.app.cur.s={};document.querySelector('#tbl').innerHTML='';H.lim=null;H.push();return seed+'/'+t}
                 if(S.phase==='end'){if(S.round>8)break;G.next(S);continue}const A=G.actors(S);if(A.length){const p=A[r()*A.length|0],m=G.cpu(G.view(S,p,true),p,r,1);if(!m)break;try{G.act(S,p,m)}catch(e){break}}else if(G.auto(S))G.step(S);else break}}return null}""",[g,n,cond])
             await pg.wait_for_timeout(700)
-            await pg.add_style_tag(content='.bub,.splash,.cfx,.bfx:not(.keep),.gon,.usf,#sheet,#toast,.toast{display:none!important}*{animation:none!important}');await pg.wait_for_timeout(100)
+            await pg.add_style_tag(content='.bub,.splash,.cfx,.bfx:not(.keep),.gon,.usf:not(.keep),#sheet,#toast,.toast{display:none!important}*{animation:none!important}');await pg.wait_for_timeout(100)
             bb=await pg.evaluate("s=>{const e=document.querySelector('#tbl '+s);if(!e)return null;const r=e.getBoundingClientRect();return[r.left,r.top,r.width,r.height].map(Math.round)}",sel)
             if g in('dobon','doubt'):await pg.evaluate("g=>{const t=g==='dobon'?'ドボン！！':'ダウト！',e=document.createElement('div');e.className='bfx keep shout '+g;e.style.cssText='background:none;place-content:start center;padding-top:'+(g==='dobon'?232:176)+'px';e.innerHTML=`<div><small>${g==='dobon'?'あなた':'うめ'}</small><strong style=\"font-size:${(56/(t.length+.4)).toFixed(1)}vw\">${t}</strong></div>`;document.querySelector('#play').appendChild(e)}",g)
+            # うすのろは、文字がつく瞬間の画面
+            if g=='usu':await pg.evaluate("()=>{const e=document.createElement('div');e.className='usf keep';e.innerHTML=`<small>取りそこねた！</small><p>うめ</p><div>${[...'うすのろ'].map((l,i)=>`<b class=\"${i<2?'on':i===2?'on new':''}\">${l}</b>`).join('')}</div>`;document.querySelector('#play').appendChild(e)}")
             await pg.screenshot(path=f'sh/{g}.png');print(g,r,bb,flush=True);await c.close()
         await asyncio.gather(*[one(g) for g in ids],return_exceptions=False);await b.close()
 SOL=(sys.argv[2].split(',') if len(sys.argv)>2 else ['klondike','freecell','spider','pyramid','tripeaks','golfs','acesup','montecarlo','montana','thieves','garden','clock','scoundrel','capture','multi','fantastic4'])

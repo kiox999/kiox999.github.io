@@ -2,6 +2,9 @@
 import re,hashlib,json,pathlib
 R=pathlib.Path(__file__).resolve().parent.parent
 h=lambda b:hashlib.sha256(b).hexdigest()[:10]
+# サムネイルも、撮りなおしたら新しい絵が出るように版をつける（app.js を先に直す）
+_sv=h(b''.join(f.read_bytes() for f in sorted((R/'shots').glob('*.webp'))))[:6];_a=R/'js/app.js';_s=_a.read_text();_n=re.sub(r'(shots/\$\{[^}]*\}\.webp\?v=)\w+',lambda m:m[1]+_sv,_s)
+if _n!=_s:_a.write_text(_n)
 p=R/'index.html';s=p.read_text()
 s=re.sub(r'((?:js/[\w-]+\.js|fuda\.css))\?v=\w+',lambda m:m[1]+'?v='+h((R/m[1]).read_bytes()),s);p.write_text(s)
 A=re.findall(r'(?:js/[\w-]+\.js|fuda\.css)\?v=\w+',s)
