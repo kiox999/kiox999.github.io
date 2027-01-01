@@ -495,9 +495,7 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 .bfx strong{font:400 min(15vw,92px)/1.15 Dela,"Zen Kaku Gothic New",sans-serif;color:var(--bt,#1b1110);white-space:nowrap}.bfx small{font:700 16px/1.2 "Zen Kaku Gothic New",sans-serif;color:#fffdf6;background:var(--bt,#1b1110);padding:2px 14px;border-radius:3px}
 @keyframes bfo{0%{opacity:0}8%,84%{opacity:1}to{opacity:0}}@keyframes bfi{from{transform:rotate(-2deg) scale(1.9);opacity:0}}
 .bfx.kaku,.bfx.koi,.bfx.stop{--bt:#c3261c}.bfx.dobon,.bfx.zure{--bt:#14539a}.bfx.doubt,.bfx.baba{--bt:#5a2391}.bfx.scopa,.bfx.kiri{--bt:#14683f}
-#tbl.kspin{animation:ksp .9s cubic-bezier(.5,0,.3,1)}@keyframes ksp{0%{transform:none}50%{transform:rotate(180deg) scale(.86)}100%{transform:rotate(360deg)}}
 .bfx.stamp>div{padding:14px 34px 18px;border-radius:50%;background:rgba(255,253,246,.96);box-shadow:none;border:7px solid var(--sc);transform:rotate(-12deg);animation:stp .34s cubic-bezier(.2,1.6,.4,1) both}.bfx.stamp strong{color:var(--sc);font-size:min(16vw,86px)}.bfx.stamp small{color:var(--sc);background:none;padding:0}.bfx.stamp.ok{--sc:#1a7a4a}.bfx.stamp.ng{--sc:#c3261c}@keyframes stp{from{transform:rotate(-12deg) scale(2.6);opacity:0}}
-@media(prefers-reduced-motion:reduce){#tbl.kspin{animation:none}}
 .f4r b.on{box-shadow:0 0 0 5px var(--gold)}.f4r.bad b.hit{box-shadow:0 0 0 6px #ff5a3c}.usf b.new{box-shadow:none}
 .f4w{position:absolute;inset:0;z-index:210;display:grid;place-content:center;justify-items:center;gap:16px;background:rgba(0,0,0,.45);pointer-events:none;animation:bfo 2.3s both}
 .f4w i{display:flex;gap:min(2vw,10px)}.f4w i img{width:min(19vw,110px);border-radius:7px;box-shadow:4px 4px 0 rgba(0,0,0,.4);animation:f4c .3s cubic-bezier(.2,1.5,.4,1) both}.f4w i img:nth-child(2){animation-delay:.12s}.f4w i img:nth-child(3){animation-delay:.24s}.f4w i img:nth-child(4){animation-delay:.36s}
