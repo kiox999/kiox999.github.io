@@ -27,7 +27,7 @@ class Host{
   pump(){
     if(this.dead)return;const S=this.S,G=this.G;if(S.over){Object.values(this.tm).forEach(clearTimeout);this.tm={};clearTimeout(this.at);this.at=null;this.setLim(null);return}
     /* 残っているのがCPUだけなら、早送りする（ダウトで先にあがったあと） */
-    const A=G.actors(S),ms=G.auto(S),ru=this.g==='doubt'&&S.out.length&&this.seats.every((x,q)=>!this.human(q)||S.out.includes(q))?.15:1;
+    const A=G.actors(S),ms=G.auto(S),ru=this.g==='doubt'&&S.out.length&&this.seats.every((x,q)=>!this.human(q)||S.out.includes(q))?.15:this.g==='fuse'&&S.phase!=='end'&&this.seats.every((x,q)=>!this.human(q)||!S.alive[q])?.45:1;
     Object.keys(this.tm).forEach(q=>{if(!A.includes(+q)){clearTimeout(this.tm[q]);delete this.tm[q]}});
     clearTimeout(this.at);this.at=null;
     /* 演出が出ているあいだは、次へ進むのを待つ */

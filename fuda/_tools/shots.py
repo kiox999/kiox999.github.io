@@ -2,6 +2,7 @@ import asyncio,sys,json
 from playwright.async_api import async_playwright
 # id:(人数, 条件, 示す所, 横幅)  条件は S と FD を見る式。盤面は実際に CPU 同士で進めたもの
 C={
+'fuse':(5,"S.phase==='trick'&&S.fuse.length<8&&S.trick.filter(x=>x.off).length===1&&S.trick.length>4",'.fzg'),
 'spades':(4,"S.phase==='trick'&&S.got[0]>0&&S.trick[0].c>12&&S.trick[S.trick.findIndex(x=>x.s===0)].c<13&&S.win===0",'.trick'),
 'gonin':(5,"S.phase==='trick'&&S.trick.some(x=>x.c===52)&&S.trick[0].c!==52&&S.trick.filter(x=>FD.kan.pic(x.c)).length>1",'.trick'),
 'koikoi':(2,"S.phase==='play'&&S.turn===0&&S.cap[0].length>6",'.field'),
