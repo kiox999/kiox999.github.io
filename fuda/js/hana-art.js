@@ -114,8 +114,8 @@ const thunder=(()=>{ // 雷さまの太鼓と稲妻
   +g('translate(76 126) rotate(-14)',e(0,0,19,21,C.brn)+e(0,0,15.4,17.4,C.wht)+g('scale(.8)',p('M0 -3C-6 -12 -15 -6 -12 2C-10 -3 -4 -4 0 -3Z',C.ink)+`<g transform="rotate(120)">${p('M0 -3C-6 -12 -15 -6 -12 2C-10 -3 -4 -4 0 -3Z',C.ink)}</g><g transform="rotate(240)">${p('M0 -3C-6 -12 -15 -6 -12 2C-10 -3 -4 -4 0 -3Z',C.ink)}</g>`))
   +p('M-4 164V140Q8 132 16 142Q28 134 34 148Q40 156 36 164Z',C.ink)})();
 function tan(col,txt,x=50,y=24,rot=8){ // 短冊
-  let s=p('M-11 0H11V104H-11Z',col,`stroke="${C.ink}" stroke-width="1"`)+l('M-8.4 3V101M8.4 3V101',C.pap,.7,'opacity=".6"')+l('M0 0Q-5 -8 0 -13Q5 -8 0 0',C.yel,1.3);
-  if(txt){const n=txt.length,h=Math.min(18,92/n);[...txt].forEach((ch,i)=>{const k=G['y'+ch],q=(h+1.4)/88,cx=(k.x0+k.x1)/2,cy=(k.y0+k.y1)/2;s+=`<g transform="translate(${f(-cx*q)} ${f(6+(92-h*n)/2+h*(i+.5)-cy*q)}) scale(${q.toFixed(3)})"><path d="${k.d}" fill="${C.ink}"/></g>`})}
+  let s=p('M-11 0H11V104H-11Z',col,`stroke="${C.ribbonInk||C.ink}" stroke-width="1"`)+l('M-8.4 3V101M8.4 3V101',C.pap,.7,'opacity=".6"')+l('M0 0Q-5 -8 0 -13Q5 -8 0 0',C.yel,1.3);
+  if(txt){const n=txt.length,h=Math.min(18,92/n);[...txt].forEach((ch,i)=>{const k=G['y'+ch],q=(h+1.4)/88,cx=(k.x0+k.x1)/2,cy=(k.y0+k.y1)/2;s+=`<g transform="translate(${f(-cx*q)} ${f(6+(92-h*n)/2+h*(i+.5)-cy*q)}) scale(${q.toFixed(3)})"><path d="${k.d}" fill="${C.ribbonInk||C.ink}"/></g>`})}
   return g(`translate(${x} ${y}) rotate(${rot})`,s);
 }
 
@@ -190,7 +190,22 @@ const uid=(s,i)=>s.replace(/id="cu"/g,`id="cu${i}"`).replace(/url\(#cu\)/g,`url(
 const BASE={...C},HS={yoko:{},koshi:{pap:'#e6d3a6',wht:'#f5e9c8',rim:'#5f2a1c',old:1},kin:{pap:'#e9c65c',yel:'#c9561f',rim:'#6a1712',kin:1},
  yoru:{pap:'#262b57',sky:{12:'#4a559c',29:'#7684c8',41:'#4a559c'},rim:'#e7bd70',ink:'#0e0f1f',grn:'#5fa572',dgrn:'#3f8259',lgrn:'#a9d67c',brn:'#b27a4c',lbrn:'#d8a468',blu:'#4f74d6',pur:'#9a6cc9',lpur:'#cdb0e6',dred:'#e0564a'}};
 /* 和紙の繊維、金の雲、星空は絵の下に敷く */
+/* 背景の模様は札の絵より淡くして、短冊や月の形を残す。 */
+Object.assign(HS,{
+ onyx:{ribbonInk:'#1d0a13',pap:'#141217',rim:'#edc16c',grn:'#529675',dgrn:'#397858',brn:'#c29559',ink:'#77644b',blu:'#6587ee',pur:'#ad86d7',lpur:'#e6b9ff'},
+ frost:{pap:'#e9faff',rim:'#39719f',grn:'#227582',dgrn:'#124666',lgrn:'#67afbd',blu:'#114dba',brn:'#364c73'},
+ ember:{ribbonInk:'#1d0a13',pap:'#410f1e',rim:'#ffb252',grn:'#7d9944',dgrn:'#527643',brn:'#db8e47',red:'#ff5430',pur:'#b178da',blu:'#568fff',ink:'#d39557'},
+ pulse:{ribbonInk:'#1d0a13',pap:'#100c2c',rim:'#59eaff',grn:'#19bfaa',dgrn:'#19827d',brn:'#eb96c5',lgrn:'#87ffce',blu:'#687cff',pur:'#ce5cff',lpur:'#f390ff',red:'#ff376b',ink:'#8184d9'}
+});
+function pattern(h){
+ const tile=h===HS.onyx?'<path d="M0 0L15 26 30 0ZM0 0L30 26M30 0L0 26M15 0V26"/>':
+   h===HS.frost?'<path d="M0 26a15 15 0 0 1 30 0M4 26a11 11 0 0 1 22 0M8 26a7 7 0 0 1 14 0M0 13a13 13 0 0 0 13-13M17 0a13 13 0 0 0 13 13"/>':
+   h===HS.ember?'<path d="M0 26Q8 16 15 0Q25 18 30 26M5 26Q12 22 15 13L23 26"/>':
+   '<path d="M4 0V13L17 26M17 0V8L26 17V26"/><circle cx="4" cy="13" r="2"/>';
+ return `<pattern id="tile" patternUnits="userSpaceOnUse" width="30" height="26"><g stroke="${h.rim}" fill="none" stroke-width=".9">${tile}</g></pattern><rect width="100" height="160" fill="url(#tile)" opacity=".24"/>`;
+}
 function ground(h,i){
+ if([HS.onyx,HS.frost,HS.ember,HS.pulse].includes(h))return pattern(h);
  if(h===HS.yoko)return '';
  const night=h===HS.yoru;
  const colors=night?['#111333','#313769','#99617a']:h.kin?['#ad691e','#ffe082','#d99b36']:['#d1b487','#f9e7bf','#cda673'];

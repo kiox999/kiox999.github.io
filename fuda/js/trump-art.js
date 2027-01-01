@@ -91,7 +91,41 @@ function engraved(s,r){
  }else art=P[r].map(([x,y])=>pip(s,[34,50,66][x],yy(y),.91,yy(y)>71)).join('');
  return field+stars+pair(bar+index)+art;
 }
-FD.trumpSvg=(i,sk)=>{T=SK[sk]||STD;try{
+/* 左上と右下は絵と重ねず、数札は通常の配列で描く。 */
+const series={
+ onyx:['#0d1014','#efc46d','#ffe29a','#ff655f',['karasu','suija','ryu']],
+ frost:['#edf8fe','#4783a6','#0c365c','#bd163c',['nami','kitsune','tora']],
+ ember:['#240911','#ffa359','#fff0bf','#ff6655',['rose','hi','kabuto']],
+ pulse:['#0b0921','#6d78fc','#62efff','#ff60c6',['neon','ageha','wolf']]
+};
+function special(i,sk){
+ const [base,line,black,red,art]=series[sk],s=i/13|0,r=i%13+1;
+ const color=s===1||s===2?red:black;
+ const both=part=>part+`<g transform="rotate(180 50 71)">${part}</g>`;
+ const rank=word(RK[r],21,color);
+ const idx=`<g transform="translate(14 8) scale(${Math.min(1,19/rank.w)} 1) translate(${-rank.w/2} 0)">${rank.s}</g>`+pip(s,14,41,.88,false,color);
+ const decoration={
+   onyx:'M5 54V124L18 137H71M9 110V133H31M5 84L12 92 5 100M11 116L26 131',
+   frost:'M5 58L12 65 5 72V124L18 137H58L65 130 72 137M5 113L29 137M11 119L11 131H23',
+   ember:'M6 57Q22 71 7 104Q24 92 11 77M6 89Q-2 135 52 136Q24 128 22 115Q19 129 39 131',
+   pulse:'M6 55V74L14 82V106L6 114V136H33L41 128H59M6 80V101M31 136H64L71 129'
+ }[sk];
+ const frame=`<rect x="1.2" y="1.2" width="97.6" height="139.6" rx="6.8" fill="${base}" stroke="${line}" stroke-width="2.4"/>`+
+ both(`<path d="${decoration}" fill="none" stroke="${line}" stroke-width="1" opacity=".72"/>`);
+ let body;
+ if(i>=52){
+   const accent=i===52?red:black;
+   body=both(`<text x="34" y="22" font-size="15" font-family="serif" letter-spacing="0" font-weight="bold" text-anchor="middle" fill="${accent}">JOKER</text>`)+
+     `<circle cx="50" cy="71" r="33" stroke="${accent}" fill="${base}"/><g transform="translate(50 71) rotate(45)">${S.map((_,j)=>`<g transform="rotate(${j*90})">${pip(j,0,-18,.98,false,accent)}</g>`).join('')}</g>`;
+ }else if(r>=11){
+   body=both(idx)+`<image href="${FD.portraits[art[r-11]]}" x="25" y="22" width="50" height="98" preserveAspectRatio="xMidYMid slice"/><path d="M25 22H75V120H25Z" stroke="${line}" fill="none" stroke-width="1.5"/>`;
+ }else if(r===1){
+   const rays=Array.from({length:32},(_,j)=>`<path transform="rotate(${j*11.25})" d="M0-24L1.6-29 0-${j%2?31:36} -1.6-29Z"/>`).join('');
+   body=both(idx)+`<g transform="translate(50 71)" fill="${line}">${rays}</g>`+pip(s,50,71,2.02,false,color);
+ }else body=both(idx)+P[r].map(([x,y])=>pip(s,[35,50,65][x],yy(y),.86,yy(y)>71,color)).join('');
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 142" width="250" height="355">${frame}${body}</svg>`;
+}
+FD.trumpSvg=(i,sk)=>{if(Object.hasOwn(series,sk))return special(i,sk);T=SK[sk]||STD;try{
   if(i>=52)return wrap(joker(i-52),i);
   const s=i/13|0,r=i%13+1;let b='';
   if(T.old||T.kin||T===SK.yoru)return wrap(engraved(s,r),i);
