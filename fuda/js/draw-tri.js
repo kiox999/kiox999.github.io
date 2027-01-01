@@ -88,4 +88,18 @@ UI.tanuki={cw:80,why:V=>V.must&&V.trick.length?`この回は、${FD.SU[suit(V.tr
     h:`<div class="chips tnc">${[['切り札',S.tr,0],['プラス',S.pl,1],['マイナス',S.mi,2]].map(([l,x,k])=>`<span class="chip tns on"><small>${l}</small><b>${SC(x)}</b><small>${TK.seat({dl:S.dl},k)===me?'あなた':nm(TK.seat({dl:S.dl},k))}</small></span>`).join('')}</div>`
       +(same?`<p>プラスとマイナスが同じマークでした。<b>${col(S.pl)}い札が＋1点、${col(S.pl)==='赤'?'黒':'赤'}い札が−1点</b>になります。</p>`:'')
       +table(V,['','＋の札','−の札','この回','合計'],range(3).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q),S.pc[q]+'枚',S.mc[q]+'枚',sg(S.d[q]),V.tot[q]+'点']})))}}};
+/* ---- マルチスタック（4人・協力） ---- */
+const MK=FD.mstack;
+UI.mstack={cw:74,
+  draw(V,me,s){const my=V.phase==='play'&&V.turn===me,h=V.hand[me],sel=my&&h.includes(s.c)?s.c:(s.c=null),L=my?h.filter(c=>V.stk.some((_,i)=>MK.ok(V,me,c,i))):null,any=!!(L&&L.length),cg=my&&sel!=null&&(V.played||!any);
+  return{top:`山札 ${V.st}枚`,
+    seats:seats(V,q=>({on:V.phase==='play'&&V.turn===q,t:`<i class="cnt role">${MK.R[V.role[q]]}</i>`,h:`<div class="msh">${V.hand[q].map(c=>card(c)).join('')||'<small>あがり</small>'}</div>`})),
+    mid:`<div class="mss" style="--n:${V.stk.length}">${V.stk.map((k,i)=>{const ok=sel!=null&&MK.ok(V,me,sel,i);return card(k[k.length-1],{a:my?'k:'+i:'',cls:ok?'hot':'',f:'k'+i})}).join('')}</div>`,
+    low:meRow(me,`<span>あなた</span><span class="mkr">${MK.R[V.role[me]]}</span><span>${num(h.length,'枚')}</span><span class="hn">${['山と同じ色だけ出せる','山とちがう色だけ出せる','1つ大きい数字だけ出せる','1つ小さい数字だけ出せる'][V.role[me]]}</span>`),
+    msg:V.phase!=='play'?'':!my?who(V,V.turn):sel!=null?(cg?'山へ出すか、わたす相手を選ぶ':'光った山をタップ'):V.played?'続けて出すか、手番を終える':any?'出す札を選ぶ':'出せません。引くか、1枚わたす',
+    btns:my?(cg?range(3,k=>(me+k+1)%4).filter(q=>V.hand[q].length<8).map(q=>btn('g:'+q,nm(q)+'へわたす')).join(''):'')+(sel==null?btn('dr','山札から引く','',!!V.played||h.length>=8||!V.st):'')+btn('end','手番を終える',!any&&sel==null?'pri':'',!V.played&&any):'',
+    hand:hand(h,c=>card(c,{a:my?'c:'+c:'',cls:(sel===c?'up ':'')+(L&&!L.includes(c)?'fade':'')}))}},
+  on(V,me,s,a,v){if(a==='c'){v=+v;s.c=s.c===v?null:v;return}if(a==='k'){if(s.c==null)return;const c=s.c;if(!MK.ok(V,me,c,+v))return{t:'play',c,i:+v};s.c=null;return{t:'play',c,i:+v}}if(a==='g'&&s.c!=null){const c=s.c;s.c=null;return{t:'give',c,o:+v}}if(a==='dr')return{t:'draw'};if(a==='end')return{t:'end'}},
+  tip(V,me,s,a){if(a.t==='play'){s.c=a.c;return[cn(a.c)+'を山へ','k:'+a.i]}if(a.t==='give'){s.c=a.c;return[cn(a.c)+'を'+nm(a.o)+'へわたす','g:'+a.o]}if(a.t==='draw')return['山札から引く','dr'];return['手番を終える','end']},
+  sum(V,me){return{t:V.cw?'クリア！':'行きづまり',sub:`引いた札 ${V.dr}枚`,h:''}}};
 })();

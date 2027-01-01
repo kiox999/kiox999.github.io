@@ -259,4 +259,36 @@ FD.reg({
       sc-=(win&&v<=0?.02:.012)*hi(c)*(e[s]>0?1.6:1);if(win&&v>0)sc-=hi(c)*.004;
       sc+=r()*(lv>1?.02:.1);if(sc>bs){bs=sc;b=c}});return{t:'play',c:b}}
 });
+/* ================= マルチスタック（4人・協力） ================= 全員の手札を出しきれば、全員の勝ち */
+const mkRed=c=>suit(c)===1||suit(c)===2,mkUp=(c,t)=>rank(c)===rank(t)%13+1,mkDn=(c,t)=>rank(t)===rank(c)%13+1,mkTop=a=>a[a.length-1];
+const mkOk=(S,q,c,i)=>{const t=mkTop(S.stk[i]),u=mkUp(c,t),d=mkDn(c,t),r=S.role[q];return r===0?(u||d)&&mkRed(c)===mkRed(t):r===1?(u||d)&&mkRed(c)!==mkRed(t):r===2?u:d};
+const mkAny=(S,q)=>S.hand[q].some(c=>S.stk.some((_,i)=>mkOk(S,q,c,i)));
+const mkSort=h=>h.sort((a,b)=>rank(a)-rank(b)||suit(a)-suit(b));
+const mkStn=S=>typeof S.st==='number'?S.st:S.st.length;
+const mkEnd=(S,w)=>{S.cw=w;S.phase='end';S.sum={w,dr:S.dr};FD.finish(S,[1,1,1,1].map(()=>w?1:0),false,()=>w?'クリア':'失敗')};
+const mkDead=S=>{if(S.hand.some(h=>h.some(c=>S.stk.some(k=>mkUp(c,mkTop(k))||mkDn(c,mkTop(k))))))return false;return!(S.st.length&&S.hand.some(h=>h.length&&h.length<8))};
+const mkNext=S=>{S.played=0;if(++S.idle>12||mkDead(S)){mkEnd(S,false);return}for(let k=1;k<=4;k++){const q=(S.turn+k)%4;if(S.hand[q].length){S.turn=q;return}}};
+FD.mstack={ok:mkOk,any:mkAny,R:['同じ色','赤黒交互','1つ上','1つ下']};
+FD.reg({
+  id:'mstack',cat:'trump',name:'マルチスタック',tn:'マルチスタック<br>4人で協力',min:4,max:4,n:4,sub:'4人・協力',coop:true,
+  opts:[{k:'n',l:'山の数',c:[[5,'5つ'],[4,'4つ'],[3,'3つ（むずかしい）']],d:5}],
+  all:S=>[S.hand,S.stk,S.st],
+  init(S){this.deal(S)},
+  deal(S){S.round++;const d=shuffle(S,range(52));S.stk=range(S.o.n||5,()=>[d.pop()]);S.hand=range(4,()=>mkSort(d.splice(-4)));S.st=d;S.role=[0,1,2,3];S.turn=rnd(S)*4|0;S.played=0;S.dr=0;S.idle=0;S.cw=false;S.sum=null;S.phase='play';ev(S,'deal')},
+  actors(S){return S.phase==='play'?[S.turn]:[]},auto(){return 0},step(){},
+  act(S,p,a){if(S.phase!=='play'||p!==S.turn)bad();const h=S.hand[p];
+    if(a.t==='draw'){if(S.played)bad('出したあとは、引けません');if(h.length>=8)bad('手札は8枚までです');if(!S.st.length)bad('山札はもうありません');h.push(S.st.pop());mkSort(h);S.dr++;ev(S,'draw',p);return}
+    if(a.t==='play'){if(!h.includes(a.c)||!(a.i>=0&&a.i<S.stk.length))bad();if(!mkOk(S,p,a.c,a.i))bad('その山には出せません');take(h,a.c);S.stk[a.i].push(a.c);S.played++;S.idle=0;ev(S,'play',p);
+      if(rank(a.c)===11){S.role=S.role.map((_,k)=>S.role[(k+3)%4]);ev(S,'rev',p,'役がずれた')}
+      if(S.hand.every(x=>!x.length)){mkEnd(S,true);return}if(!h.length)mkNext(S);return}
+    if(a.t==='give'){const o=a.o;if(!h.includes(a.c)||!(o>=0&&o<4)||o===p)bad();if(S.hand[o].length>=8)bad('相手の手札がいっぱいです');if(!S.played&&mkAny(S,p))bad('わたすのは、1枚出したあとです');take(h,a.c);S.hand[o].push(a.c);mkSort(S.hand[o]);ev(S,'put',p);mkNext(S);return}
+    if(a.t==='end'){if(!S.played&&mkAny(S,p))bad('出せる札があります。1枚は出します');mkNext(S);return}bad()},
+  next,
+  view(S,p){const V=clone(S);V.rs=0;V.st=S.st.length;return V},
+  cpu(V,p,r){const h=V.hand[p],P=[];h.forEach(c=>V.stk.forEach((_,i)=>{if(mkOk(V,p,c,i))P.push({t:'play',c,i})}));
+    if(P.length){const n=P.filter(x=>rank(x.c)!==11);return(n.length?n:P)[0]}
+    /* 出せないなら、出せる人へ1枚わたす。それもなければ引く */
+    const help=()=>{for(const c of h)for(let k=1;k<4;k++){const o=(p+k)%4;if(V.hand[o].length<8){const T=Object.assign({},V,{turn:o});if(V.stk.some((_,i)=>mkOk(T,o,c,i)))return{t:'give',c,o}}}};
+    const g=help();if(g)return g;if(V.played)return{t:'end'};if(V.st>0&&h.length<8)return{t:'draw'};return{t:'end'}}
+});
 })();
