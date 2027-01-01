@@ -548,3 +548,7 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 #shelf .tile.sel{background:#ffe08a;margin:0 -12px;padding-left:12px;padding-right:12px;width:calc(100% + 24px)}#shelf .tile.sel .art{outline:0}#shelf .tile.sel .dai small{background:none}
 }
 @media(max-width:600px){#shelf .cp .df{float:right;margin:0 0 0 10px;font-size:14px;line-height:1.4}#shelf .cp .df i{color:#b8430f}#shelf .cp .df i.o{color:#d8bf92}#home h2,#lsh h2{margin:30px auto 12px}}
+/* ルーレット：大きくなった札が、上下の文字にかからないように */
+.f4r{gap:min(8.5vw,46px);background:rgba(6,16,14,.94)}.f4r b.on,.f4r b.hit{position:relative;z-index:1}.f4r small{font-size:19px}.f4r p{font-size:min(5.4vw,24px);text-align:center;white-space:nowrap}
+@keyframes f4h{0%{transform:scale(1.14)}40%{transform:scale(1.34) rotate(-4deg)}100%{transform:scale(1.18)}}
+@media(max-height:480px){.f4r{gap:30px}.f4r b{width:min(15vw,72px);font-size:min(10vw,44px)}}
