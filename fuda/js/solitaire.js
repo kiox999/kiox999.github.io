@@ -182,8 +182,9 @@ class Sol2 extends Sol{
   get deadT(){return this.S.o.en?'詰み':''}get deadM(){return(this.S.clr||0)+'面クリアでした'}
   flip(){if(this.nb)return;const S=this.S;if(!S.st.length&&!(this.py&&S.lap+1<S.o.ps&&S.w.length)){this.cb.say('山札はもうめくれません');return}this.fol=this.next&&this.next.f?1:0;this.push();this.sel=null;if(S.st.length)S.w.push(S.st.pop());else{S.st=S.w.reverse();S.w=[];S.lap++}S.mv++;this.cb.snd('flip');this.draw()}
   undo(){if(this.nb)return;this.sel=null;super.undo()}undoTo(n){this.sel=null;super.undoTo(n)}
-  /* 詰みを知らせるのは、山札を1周してから（めくる前に言うとつまらない） */
-  told(){return this.S.lap>0||!this.S.st.length}
+  /* 詰みを知らせるのは、めくる山札も取れる札もなくなって、本当に手が止まったときだけ。先を読んで言うと、答えがわかってしまう */
+  told(){const S=this.S;if(S.st.length||this.py&&S.lap+1<S.o.ps&&S.w.length)return false;const F=range(S.pyr.length).filter(i=>this.free(i)),A=S.w.length?F.concat('w'):F;
+    if(this.py)return!A.some(a=>this.val(a)===13)&&!F.some(a=>A.some(b=>a!==b&&this.val(a)+this.val(b)===13));return!(S.w.length&&F.some(a=>this.near(a)))}
   canFin(){return false}
   hint(){this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));if(!this.st){this.wantHint=1;this.cb.say('考えています…');return}if(this.st==='dead'&&this.told()){this.cb.dead(this);this.cb.say('ここからは完成できません');return}
     let n=this.next;if(!n){const F=range(this.S.pyr.length).filter(i=>this.free(i)),A=this.S.w.length?F.concat('w'):F;if(this.py){for(const a of A)if(this.val(a)===13)n=n||{r:[a]};for(const a of F)for(const b of A)if(!n&&a!==b&&this.val(a)+this.val(b)===13)n={r:[a,b]}}else for(const a of F)if(!n&&this.near(a))n={r:[a]};n=n||{f:1}}
