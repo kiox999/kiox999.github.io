@@ -126,7 +126,7 @@ UI.shichi={cw:64,draw(V,me,s){const my=V.phase==='play'&&V.turn===me,h=V.hand[me
 
 UI.baba={cw:74,draw(V,me){const my=V.phase==='play'&&V.turn===me,h=V.hand[me],f=V.from,n=ruleS(V,f);const sh=V.pair||(V.got!=null&&(V.turn===me||f===me)?[V.got]:null);
   const W=env.TW-30,cw=Math.min(84*env.big,W/4.6),st=Math.min(cw*.8,n>1?(W-cw)/(n-1):cw);
-  return{top:V.o.jiji?'ジジ抜き':V.o.len>1?`${V.round}／${V.o.len}回`:'',seats:seats(V,q=>({on:V.turn===q&&V.phase!=='end',dim:!ruleS(V,q)&&V.phase!=='end',t:V.fin.includes(q)?`${V.fin.indexOf(q)+1}位あがり`:num(ruleS(V,q),'枚')})),
+  return{top:V.o.len>1?`${V.round}／${V.o.len}回`:'',seats:seats(V,q=>({on:V.turn===q&&V.phase!=='end',dim:!ruleS(V,q)&&V.phase!=='end',t:V.fin.includes(q)?`${V.fin.indexOf(q)+1}位あがり`:num(ruleS(V,q),'枚')})),
     mid:`<div class="babam">${V.phase==='got'&&sh?`<div class="set">${sh.map(c=>card(c,{f:'s'+f,cls:'hot'})).join('')}</div>`:V.phase!=='end'?`<p class="ph">${my?`${nm(f)}から1枚引く`:f===me?`${nm(V.turn)}があなたから引きます`:`${nm(V.turn)}が${nm(f)}から引きます`}</p>${f===me?'':`<div class="fan" style="--cw:${cw}px;--ov:${st-cw}px">${range(n,i=>card(null,{a:my?'dr:'+i:'',k:`b${f}_${i}`})).join('')}</div>`}`:''}</div>`,
     low:`<div class="me-row" data-z="s${me}"><span>あなた</span><span>${num(h.length,'枚')}</span></div>`,msg:V.phase==='got'?V.pair?'そろった！':'':my?'裏の札を1枚タップ':h.length||V.phase==='end'?'':'あがり！',btns:'',hand:hand(h,c=>card(c,{}))}},
   on(V,me,s,a,v){if(a==='dr')return{t:'draw',i:+v}},
