@@ -7,17 +7,19 @@ const next=function(S){if(S.phase==='end'&&!S.over)this.deal(S)};
 const srt=h=>h.sort((a,b)=>[3,2,0,1].indexOf(suit(a))-[3,2,0,1].indexOf(suit(b))||hi(b)-hi(a));
 
 /* ================= たこ焼き ================= 裏向きの10枚を、A〜10の場所に返していく */
+/* どの場所にも使える札：ジョーカーと、設定によってはJ */
+const wl=(S,c)=>c>=52||!!S.o.jw&&rank(c)===11;
 FD.reg({
   id:'tako',cat:'trump',name:'たこ焼き',min:2,max:4,n:3,sub:'2〜4人',
-  opts:[{k:'jk',l:'ジョーカー',c:[[0,'なし'],[1,'1枚'],[2,'2枚']],d:2},Object.assign({},LEN,{d:1})],
+  opts:[{k:'jk',l:'ジョーカー',c:[[0,'なし'],[1,'1枚'],[2,'2枚']],d:2},Object.assign({},LEN,{d:1}),{k:'jw',l:'Jも好きな場所に使える',b:1,d:false}],
   all:S=>[S.bd,S.deck,S.dis,S.cur==null?[]:[S.cur]],
   init(S){S.first=rnd(S)*S.n|0;this.deal(S)},
   deal(S){S.round++;const d=shuffle(S,range(52+S.o.jk));S.bd=range(S.n,()=>d.splice(0,10));S.u=range(S.n,()=>Array(10).fill(false));S.deck=d;S.dis=[];S.cur=null;S.at=-1;S.run=0;S.sum=null;S.turn=S.first;S.first=(S.first+1)%S.n;S.phase='draw';ev(S,'deal')},
   actors(S){return S.phase==='draw'||S.phase==='joker'?[S.turn]:[]},
   auto(S){return S.phase==='flip'?850:S.phase==='miss'?1150:0},
   /* 山札のどの札でも、もう誰も返せない（要る札が全部、裏に埋まっている） */
-  dead(S){const A=S.deck.concat(S.dis),h=new Set(A.map(c=>c>=52?0:rank(c)));return!h.has(0)&&S.u.every(u=>u.every((x,i)=>x||!h.has(i+1)))},
-  look(S){const c=S.cur,p=S.turn;if(c>=52){S.phase='joker';return}const r=rank(c);S.phase=r<=10&&!S.u[p][r-1]?'flip':'miss'},
+  dead(S){const A=S.deck.concat(S.dis),h=new Set(A.map(c=>wl(S,c)?0:rank(c)));return!h.has(0)&&S.u.every(u=>u.every((x,i)=>x||!h.has(i+1)))},
+  look(S){const c=S.cur,p=S.turn;if(wl(S,c)){S.phase='joker';return}const r=rank(c);S.phase=r<=10&&!S.u[p][r-1]?'flip':'miss'},
   put(S,i){const p=S.turn,o=S.bd[p][i];S.bd[p][i]=S.cur;S.u[p][i]=true;S.at=i;S.cur=o;S.run++;ev(S,'put',p,S.run>2?S.run+'連続！':'');if(S.u[p].every(x=>x)){S.dis.push(S.cur);S.cur=null;this.end(S,p);return}this.look(S)},
   act(S,p,a){if(p!==S.turn)bad();
     if(S.phase==='draw'&&a.t==='draw'){if(!S.deck.length){S.deck=shuffle(S,S.dis);S.dis=[];ev(S,'say',-1,'山札を切りなおし')}S.cur=S.deck.pop();S.run=0;S.at=-1;ev(S,'draw',p);this.look(S);return}
