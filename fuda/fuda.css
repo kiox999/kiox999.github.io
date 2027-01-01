@@ -478,3 +478,4 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 .mss{display:flex;justify-content:center;gap:6px;margin:6px 0}.mss .c{--cw:min(calc((100vw - 60px)/var(--n)),84px)}.mss .c.hot{box-shadow:0 0 0 3px var(--gold),0 0 14px 4px rgba(255,210,62,.75)}.msh{display:flex;justify-content:center;margin-top:3px;min-height:34px}.msh .c{--cw:26px;margin-left:-9px}.msh .c:first-child{margin-left:0}.msh small{opacity:.8}.me-row .mkr{background:var(--gold);color:#2a1430;font-weight:700;border-radius:99px;padding:1px 10px}
 .msh .c{--cw:32px;margin-left:-12px}
 .sl.lbl.f4m{font-size:14px;opacity:1}
+.msh .c{--cw:clamp(32px,3.4vw,50px)}
