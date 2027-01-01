@@ -71,4 +71,21 @@ UI.skat={cw:80,why(V){if(!V.trick.length)return'';const g=V.game,k=SK.scl(V.tric
     const calc=nul?`ヌル${S.hd?'・ハンド':''}${S.ouv?'・オープン':''}は ${SK.val(5,[],S.hd,S.ouv)}点`:`${SK.GN[g]} ${SK.BASE[g]}点 ×（切り札 ${S.m>0?`上から${m}本あり`:`上の${m}本なし`}で${m}＋勝負1${S.hd?'＋ハンド1':''}${S.sn?'＋シュナイダー1':''}${S.sw?'＋シュバルツ1':''}）`;
     return{t:D===me?(S.won?'あなたの勝ち':'あなたの負け'):S.won?nm(D)+'の勝ち':nm(D)+'を止めた',sub:`${D===me?'あなた':nm(D)}に ${sg(S.d)}点`,
       h:`<p>${nul?`${S.tk[D]}組取った`:`ソロの取った点 <b>${S.pts}</b>／120（伏せ札の${S.skat.map(cn).join('・')}をふくむ）`}</p><p>${calc}${S.over?`。競りの${S.bid}に届かないので負け、${S.val}点あつかい`:nul?'':` ＝ ${S.val}点`}${S.won?'':'。負けは2倍'}</p>`+table(V,['','この回','合計'],range(3).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q)+(q===D?'（ソロ）':''),q===D?sg(S.d):'−',V.tot[q]+'点']})))}}};
+/* ---- たぬき ---- */
+const TK=FD.tanuki,TRN=['切り札','プラス','マイナス'],tq=(V,r,me)=>{const q=TK.seat(V,r);return q===me?'あなた':nm(q)};
+const tslot=(V,r,me)=>{const s=[V.tr,V.pl,V.mi][r],mine=TK.seat(V,r)===me;return`<span class="chip tns${s>=0?' on':''}${mine?' my':''}"><small>${TRN[r]}</small><b>${s>=0?SC(s):'？'}</b><small>${tq(V,r,me)}</small></span>`};
+UI.tanuki={cw:80,why:V=>V.must&&V.trick.length?`この回は、${FD.SU[suit(V.trick[0].c)]}を持っていれば必ず${FD.SU[suit(V.trick[0].c)]}を出します`:'',
+  draw(V,me,s){const pick=V.phase==='pick',my=V.phase==='play'&&V.turn===me,mp=pick&&V.pk[me]===null,h=V.hand[me],T=V.trick,L=my?TK.legal(h,T,V.must):null,r=TK.role(V,me),own=[V.tr,V.pl,V.mi][r];
+  return{top:`${V.round}／${V.o.len}回`,
+    seats:seats(V,q=>({on:V.phase==='play'&&V.turn===q||pick&&V.pk[q]===null,t:`${num(ruleS(V,q),'枚')}・${V.tot[q]}点`,h:`<i class="cnt role">${TRN[TK.role(V,q)]}</i><i class="oh">${V.got[q].length/3}組</i>`})),
+    mid:`<div class="chips tnc">${[0,1,2].map(k=>tslot(V,k,me)).join('')}</div><p class="tnr">この回は、<b>${V.must?'同じマークを必ず出す':'何を出してもいい'}</b></p>${pick?`<p class="tnp">${mp?`あなたは<b>${TRN[r]}</b>のマークを決めます`:'ほかの人が選んでいます'}</p>`:trk(V,me)}`,
+    low:meRow(me,`<span>あなた</span><span>${TRN[r]}</span><span>${num(V.tot[me],'点')}</span><span>${num(V.got[me].length/3,'組')}</span><span class="hn">${own<0?'':r===0?(V.open?'':'切り札を知っているのは、あなただけ'):r===1?`${FD.SU[own]}は1枚＋1点`:`${FD.SU[own]}は1枚−1点`}</span>`),
+    msg:mp?['切り札にするマークを選ぶ','取ると＋1点になるマークを選ぶ','取ると−1点になるマークを選ぶ'][r]:pick?'':my?T.length?V.must?h.some(c=>suit(c)===suit(T[0].c))?`${FD.SU[suit(T[0].c)]}を出す`:'何を出してもいい':'どのマークを出してもいい':'好きな札から始める':V.phase==='trick'?nm(V.win)+'が取りました':V.phase==='play'?who(V,V.turn):'',
+    btns:mp?range(4,k=>btn('s:'+[0,1,2,3][k],`<span class="su u${k}">${FD.SU[k]}</span>${FD.SN[k]}`)).join(''):my?btn('go','出す','pri',s.c==null):'',hand:hd(h,s,L)}},
+  on(V,me,s,a,v){if(a==='s')return{t:'pick',s:+v};return on1(V,me,s,a,v)},
+  tip(V,me,s,a){if(a.t==='pick')return[FD.SN[a.s],'s:'+a.s];return tip1(V,me,s,a)},
+  sum(V,me){const S=V.sum,same=S.pl===S.mi,col=x=>x===1||x===2?'赤':'黒';return{t:`この回は ${sg(S.d[me]).replace('-','−')}点`,sub:'',
+    h:`<div class="chips tnc">${[['切り札',S.tr,0],['プラス',S.pl,1],['マイナス',S.mi,2]].map(([l,x,k])=>`<span class="chip tns on"><small>${l}</small><b>${SC(x)}</b><small>${TK.seat({dl:S.dl},k)===me?'あなた':nm(TK.seat({dl:S.dl},k))}</small></span>`).join('')}</div>`
+      +(same?`<p>プラスとマイナスが同じマークでした。<b>${col(S.pl)}い札が＋1点、${col(S.pl)==='赤'?'黒':'赤'}い札が−1点</b>になります。</p>`:'')
+      +table(V,['','＋の札','−の札','この回','合計'],range(3).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q),S.pc[q]+'枚',S.mc[q]+'枚',sg(S.d[q]),V.tot[q]+'点']})))}}};
 })();

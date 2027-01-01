@@ -185,4 +185,78 @@ FD.reg({
     const mine=()=>sPick({hand:V.hand,trick:V.trick,used:V.used,game:V.game,dec:V.dec},p,r,lv?.2:5);if(!lv)return{t:'play',c:mine()};
     const N=lv>1?30:8,g0=mine(),me=p===V.dec;let b=null,bs=-1e9;L.forEach(c=>{let s=c===g0?.03:0;for(let i=0;i<N;i++){const z=sRoll(sDeal(V,p,r),p,c,r);s+=(me?z:1.15-z)/N}if(s>bs){bs=s;b=c}});return{t:'play',c:b}}
 });
+/* ================= たぬき ================= 3人。切り札・プラス・マイナスを1人ずつ伏せて決める（ゴクラクテンさんのルール） */
+const TN=range(52).filter(c=>hi(c)>=6),tRed=s=>s===1||s===2;
+const tnRole=(S,q)=>q===(S.dl+1)%3?0:q===S.dl?2:1; /* 0 切り札 1 プラス 2 マイナス */
+const tnSeat=(S,r)=>r===0?(S.dl+1)%3:r===2?S.dl:(S.dl+2)%3;
+const tnMust=S=>S.o.len===3?S.round===2:S.round>=4&&S.round<=6;
+const tnWin=(T,tr)=>{const L=suit(T[0].c),u=tr>=0&&T.some(x=>suit(x.c)===tr)?tr:L;let b=-1,w=T[0].s;T.forEach(x=>{if(suit(x.c)===u&&hi(x.c)>b){b=hi(x.c);w=x.s}});return w};
+const tnLegal=(h,T,must)=>must&&T.length&&h.some(c=>suit(c)===suit(T[0].c))?h.filter(c=>suit(c)===suit(T[0].c)):h;
+/* 1枚の点。プラスとマイナスが同じマークなら、その色が＋1、ちがう色が−1 */
+const tnPt=(c,pl,mi)=>pl===mi?(tRed(suit(c))===tRed(pl)?1:-1):suit(c)===pl?1:suit(c)===mi?-1:0;
+const tnSort=h=>h.sort((a,b)=>[3,2,0,1].indexOf(suit(a))-[3,2,0,1].indexOf(suit(b))||hi(b)-hi(a));
+FD.tanuki={TN,role:tnRole,seat:tnSeat,must:tnMust,win:tnWin,legal:tnLegal,pt:tnPt};
+/* マークごとの値打ちの見こみ。自分が伏せた札は確か。ほかは、取り方と捨て方から少しずつ読む */
+function tnEst(V,p,lv){const e=[0,0,0,0],r=tnRole(V,p),ps=tnSeat(V,1),ms=tnSeat(V,2);
+  if(lv)V.hist.forEach(h=>{h.t.forEach(x=>{const s=suit(x.c);if(h.w===ps)e[s]+=.12;if(h.w===ms)e[s]+=.06;if(x.s===ms&&h.w!==ms)e[s]-=.16;if(x.s===ps&&h.w!==ps)e[s]-=.05})});
+  for(let s=0;s<4;s++)e[s]=Math.max(-.8,Math.min(.8,e[s]*(lv>1?1:.6)));
+  if(V.pl>=0&&V.mi>=0){for(let s=0;s<4;s++)e[s]=tnPt(s*13+5,V.pl,V.mi);return e}
+  if(V.pl>=0){e[V.pl]=1}if(V.mi>=0){e[V.mi]=-1}return e}
+/* 先読み用の、手早い打ち方。点になるマークを全員が知っているものとして打つ */
+function tnFast(W,p,r){const h=W.hand[p],T=W.trick,L=tnLegal(h,T,W.must);if(L.length===1)return L[0];const pt=c=>tnPt(c,W.pl,W.mi);let b=L[0],bs=-1e9;
+  const v0=sum(T.map(x=>pt(x.c))),left=2-T.length;
+  for(const c of L){const v=v0+pt(c),win=tnWin(T.concat({s:p,c}),W.tr)===p;let sc;
+    if(!left)sc=win?v-hi(c)*.01:-v*.5-pt(c)*.3-hi(c)*.02;
+    else{const k=win?Math.min(1,((hi(c)-5)/9)**(left*1.4)*(suit(c)===W.tr?1.5:1)):0;sc=k*(v+left*.25*(pt(c)>0?1:0))-(1-k)*v*.5-hi(c)*(v>0?.004:.02)}
+    sc+=r()*.15;if(sc>bs){bs=sc;b=c}}return b}
+function tnRoll(W,r){const d=[0,0,0];for(let i=0;i<40;i++){if(W.trick.length===3){const w=tnWin(W.trick,W.tr);W.trick.forEach(x=>d[w]+=tnPt(x.c,W.pl,W.mi));W.trick=[];W.turn=w;if(!W.hand[w].length)break}
+    const p=W.turn,c=tnFast(W,p,r);take(W.hand[p],c);W.trick.push({s:p,c});W.turn=(p+1)%3}return d}
+function tnThink(V,p,K,r,lv){const L=tnLegal(V.hand[p],V.trick,V.must);if(L.length===1)return L[0];
+  const seen=new Set(V.hand[p].concat(V.used,V.trick.map(x=>x.c))),un=TN.filter(c=>!seen.has(c)),e=tnEst(V,p,lv),R={rs:r()*2**31|0},sc=L.map(()=>0),base=[0,0,0];
+  /* 切り札の候補は、これまで誰が取ったかと食いちがわないものだけ */
+  const trs=V.tr>=0?[V.tr]:range(4).filter(t=>V.hist.every(h=>tnWin(h.t,t)===h.w)),vd=range(3,()=>[0,0,0,0]);
+  V.hist.forEach((h,i)=>{if(h.m){const l=suit(h.t[0].c);h.t.forEach(x=>{if(suit(x.c)!==l)vd[x.s][l]=1})}});if(V.must&&V.trick.length){const l=suit(V.trick[0].c);V.trick.forEach(x=>{if(suit(x.c)!==l)vd[x.s][l]=1})}
+  const pickW=w=>{let t=sum(w),x=r()*t;for(let s=0;s<4;s++){x-=w[s];if(x<=0)return s}return 3};
+  for(let k=0;k<K;k++){let H;for(let a=0;a<30;a++){shuffle(R,un);let i=0,ok=true;H=range(3,q=>{if(q===p)return V.hand[p].slice();const m=V.hand[q],h=un.slice(i,i+m);i+=m;if(h.some(c=>vd[q][suit(c)]))ok=false;return h});if(ok)break}
+    const tr=trs.length?trs[r()*trs.length|0]:r()*4|0,pl=V.pl>=0?V.pl:pickW(e.map(x=>Math.exp(2.2*x))),mi=V.mi>=0?V.mi:pickW(e.map(x=>Math.exp(-2.2*x)));
+    L.forEach((c,i)=>{const W={hand:H.map(h=>h.slice()),trick:V.trick.slice(),turn:(p+1)%3,tr,pl,mi,must:V.must};take(W.hand[p],c);W.trick.push({s:p,c});const d=tnRoll(W,r);sc[i]+=d[p]-(sum(d)-d[p])/2})}
+  let b=0;sc.forEach((v,i)=>{if(v>sc[b]+1e-9||Math.abs(v-sc[b])<1e-9&&hi(L[i])<hi(L[b]))b=i});return L[b]}
+FD.reg({
+  id:'tanuki',cat:'trump',name:'たぬき',min:3,max:3,n:3,sub:'3人',lv:true,
+  opts:[{k:'len',l:'回数',c:[[3,'3回'],[9,'9回（もとのルール）']],d:3}],
+  all:S=>[S.hand,S.trick.map(x=>x.c),S.used],
+  init(S){S.dl=rnd(S)*3|0;this.deal(S)},
+  deal(S){S.round++;S.dl=(S.dl+1)%3;const d=shuffle(S,TN.slice());S.hand=range(3,()=>tnSort(d.splice(0,12)));S.pk=[null,null,null];S.tr=-1;S.pl=-1;S.mi=-1;S.open=false;S.must=tnMust(S);
+    S.trick=[];S.used=[];S.hist=[];S.got=[[],[],[]];S.sum=null;S.win=-1;S.tn=0;S.turn=(S.dl+1)%3;S.phase='pick';ev(S,'deal')},
+  actors(S){return S.phase==='pick'?range(3).filter(q=>S.pk[q]===null):S.phase==='play'?[S.turn]:[]},
+  auto(S){return S.phase==='trick'?(S.rv?2000:1250):0},
+  step(S){if(S.phase!=='trick')return;const w=S.win,T=S.trick;S.hist.push({t:T,w,m:S.must?1:0});S.used.push(...T.map(x=>x.c));S.got[w].push(...T.map(x=>x.c));S.trick=[];S.rv=false;S.tn++;S.turn=w;
+    if(S.tn>=12){this.end(S);return}ev(S,'take',w);S.phase='play'},
+  act(S,p,a){
+    if(S.phase==='pick'&&a.t==='pick'){if(S.pk[p]!==null||!(a.s>=0&&a.s<4))bad();S.pk[p]=a.s;ev(S,'put',p);
+      if(S.pk.every(x=>x!==null)){S.tr=S.pk[tnSeat(S,0)];S.pl=S.pk[tnSeat(S,1)];S.mi=S.pk[tnSeat(S,2)];S.phase='play'}return}
+    if(S.phase!=='play'||p!==S.turn||a.t!=='play')bad();const h=S.hand[p];if(!h.includes(a.c))bad();if(!tnLegal(h,S.trick,S.must).includes(a.c))bad('最初と同じマークを出してください');
+    take(h,a.c);S.trick.push({s:p,c:a.c});ev(S,'play',p);
+    if(S.trick.length===3){S.win=tnWin(S.trick,S.tr);const L=suit(S.trick[0].c);
+      /* 最初とちがうマークの切り札が出たら、切り札をあかす */
+      if(!S.open&&S.tr!==L&&S.trick.some(x=>suit(x.c)===S.tr)){S.open=true;S.rv=true;ev(S,'rev',tnSeat(S,0),'切り札は'+FD.SN[S.tr])}
+      S.phase='trick'}else S.turn=(p+1)%3},
+  end(S){const pc=S.got.map(g=>g.filter(c=>tnPt(c,S.pl,S.mi)>0).length),mc=S.got.map(g=>g.filter(c=>tnPt(c,S.pl,S.mi)<0).length),d=pc.map((x,q)=>x-mc[q]);d.forEach((x,q)=>S.tot[q]+=x);
+    S.open=true;S.sum={d,pc,mc,tr:S.tr,pl:S.pl,mi:S.mi,dl:S.dl};S.phase='end';ev(S,'win',d.indexOf(Math.max(...d)));if(S.round>=S.o.len)FD.finish(S,S.tot)},
+  next,
+  view(S,p){const V=clone(S);V.rs=0;const E=S.phase==='end',r=tnRole(S,p);V.hand=S.hand.map((h,q)=>q===p||E?h:h.length);V.pk=S.pk.map((x,q)=>q===p?x:x===null?null:-1);
+    if(!E){if(!S.open&&r!==0)V.tr=-1;if(r!==1)V.pl=-1;if(r!==2)V.mi=-1}return V},
+  cpu(V,p,r,lv){const h=V.hand[p];
+    if(V.phase==='pick'){const role=tnRole(V,p),sc=range(4,s=>{const a=h.filter(c=>suit(c)===s);return a.length+sum(a.map(c=>Math.max(0,hi(c)-10)))*.7});
+      /* 切り札とプラスは、長くて強いマーク。マイナスは、短くて弱いマーク */
+      const o=range(4).sort((a,b)=>role===2?sc[a]-sc[b]:sc[b]-sc[a]);return{t:'pick',s:o[!lv&&r()<.35?1:0]}}
+    const T=V.trick,L=tnLegal(h,T,V.must);if(L.length===1)return{t:'play',c:L[0]};if(!lv&&r()<.22)return{t:'play',c:L[r()*L.length|0]};if(lv)return{t:'play',c:tnThink(V,p,lv>1?60:14,r,lv)};
+    const e=tnEst(V,p,lv),tr=V.tr,val=sum(T.map(x=>e[suit(x.c)])),left=2-T.length;let b=L[0],bs=-1e9;
+    L.forEach(c=>{const v=val+e[suit(c)],win=tnWin(T.concat({s:p,c}),tr)===p,s=suit(c),top=win?Math.max(0,Math.min(1,left?((hi(c)-6)/8)**(left*1.3)*(tr>=0&&s===tr?1.25:T.length?1:.9):1)):0;
+      /* 取れそうなら、その回の値打ちがそのまま点。取れないなら、相手に渡る */
+      let sc=top*v-(1-top)*v*.5;
+      /* 値打ちのない回で、強い札をむだにしない。弱い札から手放す */
+      sc-=(win&&v<=0?.02:.012)*hi(c)*(e[s]>0?1.6:1);if(win&&v>0)sc-=hi(c)*.004;
+      sc+=r()*(lv>1?.02:.1);if(sc>bs){bs=sc;b=c}});return{t:'play',c:b}}
+});
 })();

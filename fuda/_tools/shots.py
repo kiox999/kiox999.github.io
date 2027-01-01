@@ -6,6 +6,7 @@ C={
 'hanaawase':(3,"S.phase==='play'&&S.turn===0&&S.cap[0].length>4&&S.field.length>5",'.field'),
 'roppyaku':(2,"S.phase==='play'&&S.turn===0&&S.cap[0].length>4&&S.field.length>5",'.field'),
 'tricks3':(4,"S.phase==='trick'&&S.got[0]>0",'.trick'),
+'tanuki':(3,"S.phase==='trick'&&S.tn>3&&S.open",'.trick'),
 'kaito':(4,"S.phase==='trick'&&S.tn>0&&S.trick.some(x=>x.c===32)",'.trick'),
 'skat':(3,"S.phase==='trick'&&S.used.length>5&&S.game<5",'.trick'),
 'scopa':(3,"S.phase==='play'&&S.turn===0&&S.table.length>3&&S.cap[0].length>3",'.scp'),
