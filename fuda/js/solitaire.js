@@ -101,11 +101,11 @@ class Sol{
   look(){if(this.S.les){this.st='?';return}const S=this.S,f=this.fol;this.fol=0;
     /* 解き方どおりに進んだら、残りの手順をそのまま使う（毎回考えなおすと遠回りになる） */
     if(f&&this.st==='win'&&this.plan){if(f===1)this.plan.shift();if(this.plan.length){this.next=this.plan[0];this.vis.add(this.sig(S));return}}
-    this.st='';this.next=null;this.plan=null;this.back=-1;clearTimeout(this.ct);wid++;this.vis.add(this.sig(S));if(won(S))return;
-    this.ct=setTimeout(()=>ask({t:'check',S:slim(S),cap:CAP[S.k]},r=>{if(!r)return;this.st=r.r;this.plan=r.path;this.next=r.path&&r.path[0]||null;if(this.wantHint){this.wantHint=0;this.hint()}
+    this.st='';this.next=null;this.plan=null;this.back=-1;clearTimeout(this.ct);wid++;{const g=this.sig(S);this.loop=this.vis.has(g)?(this.loop||0)+1:0;this.vis.add(g)}if(won(S))return;
+    this.ct=setTimeout(()=>ask({t:'check',S:slim(S),cap:CAP[S.k]},r=>{if(!r)return;this.st=r.r;this.fw=r.fw;this.plan=r.path;this.next=r.path&&r.path[0]||null;if(this.wantHint){this.wantHint=0;this.hint()}
       if(r.r==='dead'&&this.told()){this.cb.dead(this);if(this.h.length)ask({t:'back',H:this.h.slice().reverse(),cap:CAP[S.k]},q=>{if(q){this.back=q.k;this.cb.dead(this)}})}}),300)}
-  /* 詰みを言うのは、山札をめくり終わってから。それまでは黙っておく */
-  told(){const S=this.S;return S.k==='freecell'||!S.st.length||!!S.seen}
+  /* 詰みを言うのは、前に進む手がなくなったときか、同じ形を行ったり来たりしはじめたときだけ。先を読んで言うと、答えがわかってしまう */
+  told(){return this.fw===0||(this.loop||0)>=3}
   sig(S){return JSON.stringify([S.t.map(a=>a.map(x=>x.c)),S.cell,S.f.map(x=>x.length),S.w.length,S.st.length])}
   /* n手前まで戻す */
   undoTo(n){let s;for(let i=0;i<=n;i++)s=this.h.pop();if(!s)return;const t=this.S.t0,m=this.S.mv,sn=this.S.seen;this.S=JSON.parse(s);this.S.t0=t;this.S.mv=m+1;if(sn)this.S.seen=sn;this.draw()}
@@ -117,7 +117,7 @@ class Sol{
   go(src,to){const h=this.hm;if(h&&h.p&&h.s.join()===src.join()&&h.to.join()===to.join())this.fol=1;this.push();move(this.S,src,to);this.cb.snd('play');this.draw();if(won(this.S))setTimeout(()=>this.cb.win(this),500)}
   hint(){const S=this.S,L=[];
     if(!this.st){this.wantHint=1;this.cb.say('考えています…');return}
-    if(this.st==='dead'&&!this.told()){this.cb.say('おすすめ：山札をめくる');return}
+    if(this.st==='dead'&&!this.told()){this.cb.say('ここからは完成できません。戻すか、配りなおす');return}
     if(this.st==='dead'){this.cb.dead(this);this.cb.say('ここからは完成できません');return}
     if(this.next){this.lead(this.next);return}
 if(S.w.length)L.push(['w']);S.cell.forEach((c,i)=>c!=null&&L.push(['c',i]));S.t.forEach((a,i)=>{for(let j=0;j<a.length;j++)if(okSrc(S,['t',i,j])){L.push(['t',i,j]);if(j<a.length-1)L.push(['t',i,a.length-1]);break}});
@@ -186,7 +186,7 @@ class Sol2 extends Sol{
   told(){const S=this.S;if(S.st.length||this.py&&S.lap+1<S.o.ps&&S.w.length)return false;const F=range(S.pyr.length).filter(i=>this.free(i)),A=S.w.length?F.concat('w'):F;
     if(this.py)return!A.some(a=>this.val(a)===13)&&!F.some(a=>A.some(b=>a!==b&&this.val(a)+this.val(b)===13));return!(S.w.length&&F.some(a=>this.near(a)))}
   canFin(){return false}
-  hint(){this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));if(!this.st){this.wantHint=1;this.cb.say('考えています…');return}if(this.st==='dead'&&this.told()){this.cb.dead(this);this.cb.say('ここからは完成できません');return}
+  hint(){this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));if(!this.st){this.wantHint=1;this.cb.say('考えています…');return}if(this.st==='dead'&&this.told()){this.cb.dead(this);this.cb.say('ここからは完成できません');return}if(this.st==='dead'){this.cb.say('ここからは完成できません。戻すか、配りなおす');return}
     let n=this.next;if(!n){const F=range(this.S.pyr.length).filter(i=>this.free(i)),A=this.S.w.length?F.concat('w'):F;if(this.py){for(const a of A)if(this.val(a)===13)n=n||{r:[a]};for(const a of F)for(const b of A)if(!n&&a!==b&&this.val(a)+this.val(b)===13)n={r:[a,b]}}else for(const a of F)if(!n&&this.near(a))n={r:[a]};n=n||{f:1}}
     if(n.f){this.cb.say('おすすめ：山札をめくる');return}const c=n.r.map(x=>x==='w'?top(this.S.w):this.S.pyr[x]);c.forEach(x=>this.el[x].classList.add('hintc'));this.cb.say('おすすめ：'+c.map(FD.cname).join('と')+'を取る')}
   down(e){if(this.skip){this.skip();return}if(this.nb)return;const el=e.target.closest('.sc');if(!el||e.button)return;const x=el.src_;if(x==null)return;e.preventDefault();this.box.querySelectorAll('.hintc').forEach(q=>q.classList.remove('hintc'));if(x==='st'){this.flip();return}

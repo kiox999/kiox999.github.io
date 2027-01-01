@@ -224,7 +224,7 @@ function f4Enemy(S,s0){const m=S.o.m||0,pool=f4Pool(S),s=s0!=null?s0:S.fs!=null?
   const out=range(4).filter(i=>S.p[i]!=null&&(f4J(S.p[i])||suit(S.p[i])===s));S.gone=out.map(i=>S.p[i]);out.forEach(i=>S.p[i]=null);S.lost+=out.length;S.hit=0;S.used=[0,0,0,0];S.back=[];S.last=s;
   if(f4Lost(S)){S.dead=1;return}S.turn++;S.phase=S.p.some(c=>c==null)&&S.h.length?'refill':'play'}
 const F4M=['ルーレット','カルマ','オラクル'];
-G.fantastic4={name:'ファンタスティック4',tn:'ファンタス<br>ティック4',op:[{k:'m',l:'遊び方',c:[[2,'オラクル（やさしい）'],[0,'ルーレット（ふつう）'],[1,'カルマ（むずかしい）']],d:0},TL(0)],custom:1,
+G.fantastic4={modes:F4M,name:'ファンタスティック4',tn:'ファンタス<br>ティック4',op:[{k:'m',l:'遊び方',c:[[2,'オラクル（やさしい）'],[0,'ルーレット（ふつう）'],[1,'カルマ（むずかしい）']],d:0},TL(0)],custom:1,
   deal(o,seed){const R={rs:seed};let e;do{e=shuffle(R,range(52).filter(c=>(rank(c)>=8||rank(c)===1)&&c!==26));e.unshift(26)}while(e.slice(21).every(c=>f4V(c)>10));
     const h=shuffle(R,range(52).filter(c=>rank(c)>=3&&rank(c)<=7)),p=h.splice(0,4);return mk('fantastic4',o,seed,{e,p,h:f4Ord(h.concat(52,53)),used:[0,0,0,0],hit:0,turn:1,lost:0,phase:'play',back:[],bag:[0,1,2,3],next:shuffle(R,[0,1,2,3])[0],last:-1,dead:0})},
   grid:()=>({w:7,h:7.45,max:96}),stock:()=>[3,0],
@@ -260,7 +260,7 @@ G.fantastic4={name:'ファンタスティック4',tn:'ファンタス<br>ティ�
     const e=document.createElement('div'),m=pool.length,n=m>1?m*3+at:3;e.className='f4r';e.innerHTML=`<small>エネミー・ターン</small><div>${[0,1,2,3].map(k=>`<b class="u${k}${pool.includes(k)?'':' off'}">${FD.SU[k]}</b>`).join('')}</div><p>　</p>`;X.box.appendChild(e);u.busy=1;
     const B=[...e.querySelectorAll('b')],lit=k=>B.forEach((b,i)=>b.classList.toggle('on',i===k));let k=0,tm=0,done=0;
     const stop=()=>{if(done)return;done=1;clearTimeout(tm);lit(s);B[s].classList.add('hit');const w=range(4).filter(i=>S0.p[i]!=null&&(f4J(S0.p[i])||suit(S0.p[i])===s)).length;e.lastChild.textContent=`${FD.SN[s]}の2`+(w?`　${w}枚が去ります`:'　だれも去りません');e.classList.add(w?'bad':'safe');X.cb.snd('play');tm=setTimeout(()=>{e.remove();if(!X.gone&&X.S===S0)fin();else{u.busy=0;X.skip=null}},1050)};
-    const step=()=>{if(X.gone){e.remove();return}lit(pool[k%m]);if(k>=n){tm=setTimeout(stop,260);return}k++;tm=setTimeout(step,55+k*k*1.3)};
+    const step=()=>{if(X.gone){e.remove();return}lit(pool[k%m]);if(m>1)X.cb.snd('tick');if(k>=n){tm=setTimeout(stop,260);return}k++;tm=setTimeout(step,55+k*k*1.3)};
     X.skip=()=>{if(!done)stop();else{clearTimeout(tm);e.remove();if(X.S===S0)fin();else{u.busy=0;X.skip=null}}};step()},
   tap(X,src){const S=X.S,u=this.ui(X);if(!src||S.dead)return;const t=src[0],v=+src.slice(1);
     if(t==='p'){if(S.phase==='refill'){const k=S.back.indexOf(v);if(k<0){X.cb.say('残っている仲間は、そのままです');return}X.act({c:[S.p[v]],go(S){S.h.push(S.p[v]);f4Ord(S.h);S.p[v]=null;S.back.splice(S.back.indexOf(v),1)}});return}

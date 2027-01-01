@@ -121,7 +121,10 @@ if(typeof document==='undefined'&&typeof G.postMessage==='function'&&typeof G.im
   let cur=0;const nap=()=>new Promise(r=>setTimeout(r));
   const go=async(S,cap,id)=>{const g=search(S,cap);let x,t=Date.now();while(!(x=g.next()).done){if(Date.now()-t>25){await nap();if(cur!==id)return null;t=Date.now()}}return x.value};
   G.onmessage=async e=>{const m=e.data,id=cur=m.id;
-    if(m.t==='check'){const a=await go(m.S,m.cap,id);if(a)G.postMessage({id,t:'check',r:a.r,path:a.path||null})}
+    if(m.t==='check'){const a=await go(m.S,m.cap,id);if(!a)return;let fw=-1;
+      /* 詰みのとき：まだ「前に進む手」がいくつあるか。上がりから戻す手と、列をまるごと空の列へ移すだけの手は数えない */
+      if(a.r==='dead'&&!m.S.pyr){const N=from(m.S);fw=kids(N).filter(K=>{const x=K.m[0];return!x.back&&!(x.to==='e'&&x.i!==undefined&&x.j===0&&N.t[x.i].h===0)}).length}
+      G.postMessage({id,t:'check',r:a.r,path:a.path||null,fw})}
     /* どこまで戻せば解けるか（H は新しい順の履歴。文字列のまま受け取る） */
     if(m.t==='back'){let lo=0,hi=m.H.length-1,ans=-1;while(lo<=hi){const k=lo+hi>>1,b=await go(JSON.parse(m.H[k]),m.cap,id);if(!b)return;if(b.r==='win'){ans=k;hi=k-1}else lo=k+1}G.postMessage({id,t:'back',k:ans})}
     if(m.t==='pick'){const t0=Date.now();for(let i=0;i<m.L.length&&Date.now()-t0<m.ms;i++){const a=await go(m.L[i],m.cap,id);if(!a)return;if(a.r==='win'){G.postMessage({id,t:'pick',i});return}}G.postMessage({id,t:'pick',i:-1})}}}
