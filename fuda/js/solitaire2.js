@@ -2,7 +2,7 @@
    札をタップすると、行き先が1つならそのまま動く。いくつかあるときは、札が選ばれて、行き先が光る */
 (function(){
 'use strict';
-const FD=globalThis.FD,{suit,rank,range,shuffle,btn}=FD,U=FD.solU,TL=U.TL,top=a=>a[a.length-1],id=c=>c%100,hi=c=>rank(c)===1?14:rank(c),nm=c=>FD.cname(id(c));
+const FD=globalThis.FD,{suit,rank,range,shuffle,btn}=FD,U=FD.solU,TL=U.TL,SURE=U.SURE,top=a=>a[a.length-1],id=c=>c%100,hi=c=>rank(c)===1?14:rank(c),nm=c=>FD.cname(id(c));
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const mk=(k,o,seed,x)=>Object.assign({k,o,seed,mv:0,t0:0,t:[],f:[],w:[],st:[],cell:[],done:[]},x);
 /* 列を下へずらして重ねる。長いときは、すきまをつめる */
@@ -11,7 +11,7 @@ const G={};
 
 /* ================= エースアップ ================= 同じマークの弱いほうを捨てて、Aの4枚だけ残す */
 const auRm=(S,i)=>{const c=top(S.p[i]);return c!=null&&S.p.some((a,j)=>j!==i&&a.length&&suit(top(a))===suit(c)&&hi(top(a))>hi(c))};
-G.acesup={name:'エースアップ',op:[TL(5)],
+G.acesup={name:'エースアップ',op:[SURE,TL(5)],
   deal(o,seed){const d=shuffle({rs:seed},range(52));return mk('acesup',o,seed,{p:range(4,()=>[d.pop()]),st:d,out:[]})},
   grid:()=>({w:5.3,h:4.3,max:104}),stock:()=>[4.3,0],
   srcs:S=>range(4).filter(i=>S.p[i].length).map(i=>'p'+i),
@@ -29,7 +29,7 @@ G.acesup={name:'エースアップ',op:[TL(5)],
 /* ================= モンテカルロ ================= となり合う同じ数字を、2枚ずつ取る */
 const mcAdj=(a,b)=>a!==b&&Math.abs((a/5|0)-(b/5|0))<2&&Math.abs(a%5-b%5)<2;
 const mcPack=S=>{const L=S.g.filter(c=>c!=null);if(L.length===25)return null;const st=S.st.slice(),g=L.slice();while(g.length<25&&st.length)g.push(st.pop());while(g.length<25)g.push(null);return g.every((c,i)=>c===S.g[i])?null:{g,st}};
-G.montecarlo={name:'モンテカルロ',op:[TL(10)],
+G.montecarlo={name:'モンテカルロ',op:[SURE,TL(10)],
   deal(o,seed){const d=shuffle({rs:seed},range(52));return mk('montecarlo',o,seed,{g:d.splice(0,25),st:d,out:[]})},
   grid:(S,W)=>W<560?{w:5,h:6.5,max:104}:{w:6.3,h:5.3,max:104},stock:(S,D)=>D.nar?[4,5.4]:[5.3,0],
   srcs:S=>range(25).filter(i=>S.g[i]!=null).map(i=>'g'+i),
@@ -66,10 +66,10 @@ const tSrc=S=>range(S.t.length).filter(i=>S.t[i].length).map(i=>'t'+i);
 const tOpts=(S,c,from,ok,pop)=>{const O=[];S.t.forEach((a,i)=>{if('t'+i===from)return;if(a.length?ok(top(a),c):true)O.push({to:'t'+i,e:a.length?0:1,c:[c],go(S){pop(S);S.t[i].push(c)}})});return O.sort((a,b)=>a.e-b.e)};
 const tLay=(S,D,C,L,y0,maxV,step,x0=0)=>S.t.forEach((a,i)=>{L.push({x:x0+i,y:y0,k:'t'+i});const st=fan(a.length,maxV,step);a.forEach((c,j)=>C.push({c,x:x0+i,y:y0+j*st,u:1,s:j===a.length-1?'t'+i:null,d:'t'+i}))});
 /* おすすめ：土台へ → 札のある列へ → 山札 → 空いた列へ */
-function fHint(g,S,seen){const A=[];g.srcs(S).forEach(k=>g.opts(S,k).forEach(o=>A.push([k,o])));const f=A.find(x=>x[1].to[0]==='f');if(f)return{c:f[1].c,t:`${nm(f[1].c[0])}を土台へ`};
+function fHint(g,S,seen){const A=[];g.srcs(S).forEach(k=>g.opts(S,k).forEach(o=>A.push([k,o])));const f=A.find(x=>x[1].to[0]==='f');if(f)return{c:f[1].c,k:f[1].to,t:`${nm(f[1].c[0])}を土台へ`};
   const fresh=x=>{const Q=JSON.parse(JSON.stringify(S));x[1].go(Q);return!seen.has(JSON.stringify([Q.t,Q.f.map(a=>a.length),Q.w.length,(Q.r||[]).length]))};
   const a=A.find(x=>x[0][0]==='t'&&!x[1].e&&fresh(x))||A.find(x=>x[0][0]!=='t'&&!x[1].e);if(a)return{c:a[1].c,t:`${nm(a[1].c[0])}を${nm(top(S.t[+a[1].to.slice(1)]))}の上へ`,k:a[1].to};
-  if(g.flip&&g.flip(S))return{f:'山札をめくる'};const e=A.find(x=>x[1].e&&fresh(x));return e?{c:e[1].c,t:`${nm(e[1].c[0])}を空いた列へ`}:null}
+  if(g.flip&&g.flip(S))return{f:'山札をめくる'};const e=A.find(x=>x[1].e&&fresh(x));return e?{c:e[1].c,k:e[1].to,t:`${nm(e[1].c[0])}を空いた列へ`}:null}
 
 /* ---- 四十人の盗賊 ---- 2組104枚。同じマークで1つ小さい札を重ねる。動かせるのは1枚ずつ */
 const thF=(S,c)=>rank(c)===1?S.f.findIndex(a=>!a.length):S.f.findIndex(a=>a.length&&suit(top(a))===suit(c)&&rank(top(a))===rank(c)-1);
@@ -130,7 +130,7 @@ G.scoundrel={name:'悪党',op:[TL(0)],
   dead:S=>S.dead?['力尽きた','体力がなくなりました']:null,score:S=>`残った体力 ${S.hp}`,
   btn:S=>btn('s:x:run',S.ran?'続けては避けられない':'この部屋を避ける','',!scRun(S)),
   lay(S,D){const C=[],L=[],lim=S.wk.length?hi(top(S.wk)):0;S.room.forEach((c,i)=>{L.push({x:i,y:0});if(c!=null)C.push({c,x:i,y:0,u:1,s:'m'+i})});
-    L.push({x:0,y:1.22,k:'wp',t:'武器'},{x:3,y:1.22,k:'fist',t:'素手'},{x:0,y:2.5},{x:1,y:2.5,t:'捨'});if(S.wp!=null)C.push({c:S.wp,x:0,y:1.22,u:1,s:'wp',d:'wp'});S.wk.forEach((c,j)=>C.push({c,x:.34*(j+1),y:1.22,u:1,dim:1}));
+    L.push({x:0,y:1.22,k:'wp',t:'武器'},{x:3,y:1.22,k:'fist',t:'素手'},{x:0,y:2.5},{x:1,y:2.5,t:'捨'});if(S.wp!=null)C.push({c:S.wp,x:0,y:1.22,u:1,s:'wp',d:'wp'});S.wk.forEach((c,j)=>C.push({c,x:Math.min(.34,1.86/S.wk.length)*(j+1),y:1.22,u:1,dim:1}));
     S.st.forEach(c=>C.push({c,x:0,y:2.5,u:0}));S.out.forEach(c=>C.push({c,x:1,y:2.5,u:1,dim:1}));
     L.push({x:2,y:2.5,w:2,cls:'lbl hp'+(S.hp<8?' low':''),h:`<small>体力</small><b>${S.hp}</b><small>／20</small>`},{x:0,y:3.52,w:4,cls:'lbl',h:`迷宮 のこり${S.st.length}枚${S.wp!=null?`　武器 ${hi(S.wp)}${lim?`（${lim}以下の魔物に使える）`:''}`:''}${S.pot?'　薬はこの部屋ではもう効かない':''}`});return{C,L}},
   hint(S){const R=range(4).filter(i=>S.room[i]!=null),c=i=>S.room[i],W=R.filter(i=>suit(c(i))===2).sort((a,b)=>hi(c(b))-hi(c(a)))[0],P=R.filter(i=>suit(c(i))===1).sort((a,b)=>hi(c(b))-hi(c(a)))[0],M=R.filter(i=>suit(c(i))%3===0).sort((a,b)=>hi(c(b))-hi(c(a)));
@@ -208,9 +208,9 @@ G.multi={name:'マルチスタック',tn:'マルチ<br>スタック',op:[{k:'n',
       X.ms=null;X.act({c:[c,top(S.stk[i])],pl:[c,i],go(S){msPlay(S,c,i)}})}},
   give(X,o){const S=X.S,c=X.ms;if(S.hand[o].length>=8){X.cb.say('相手の手札がいっぱいです');return}if(!S.played&&msAny(S,S.turn)){X.cb.say('わたすのは、1枚出したあとです');return}X.ms=null;X.act({c:[c],gv:[c,o],go(S){const h=S.hand[S.turn];h.splice(h.indexOf(c),1);S.hand[o].push(c);msSort(S.hand[o]);msNext(S)}})},
   hint(S){const q=S.turn,h=S.hand[q];for(const c of h)for(let i=0;i<S.stk.length;i++)if(msOk(S,q,c,i))return{c:[c,top(S.stk[i])],t:`${nm(c)}を、${nm(top(S.stk[i]))}の上へ`};
-    if(S.played)return{f:'「手番を終える」'};
-    for(const c of h)for(let o=0;o<4;o++)if(o!==q&&S.hand[o].length<8){const T=Object.assign({},S,{turn:o});if(S.stk.some((_,i)=>msOk(T,o,c,i)))return{c:[c],t:`${nm(c)}を、「${MSR[S.role[o]]}」の人へわたす`}}
-    if(S.st.length&&h.length<8)return{f:'山札から引く'};return{f:'「手番を終える」'}}};
+    if(S.played&&!h.length)return{f:'手番を終える',b:'x:end'};
+    for(const c of h)for(let o=0;o<4;o++)if(o!==q&&S.hand[o].length<8){const T=Object.assign({},S,{turn:o});if(S.stk.some((_,i)=>msOk(T,o,c,i)))return{c:[c],k:'p'+o,t:`${nm(c)}を、「${MSR[S.role[o]]}」の人へわたす`}}
+    return S.st.length&&h.length<8&&!S.played?{f:'山札から引く',k:'st',b:'x:-'}:{f:'手番を終える',b:'x:end'}}};
 /* ================= ファンタスティック4 ================= 考案：カシオレ侍。4枚のパーティで、ピラミッドを下から崩す */
 const F4K=[];for(let r=0;r<7;r++)for(let c=0;c<=r;c++){const k=(r+1)*(r+2)/2+c;F4K.push(r<6?[k,k+1]:[])}
 const f4J=c=>c>=52,f4V=c=>f4J(c)?0:rank(c)===1?14:rank(c),f4Open=(S,i)=>S.e[i]!=null&&F4K[i].every(k=>S.e[k]==null),f4Ord=h=>h.sort((a,b)=>f4J(a)-f4J(b)||suit(a)-suit(b)||rank(a)-rank(b));
@@ -309,9 +309,21 @@ class SolX extends FD.Sol{
   flip(){const m=this.G.flip&&this.G.flip(this.S);if(!m){this.cb.say(this.S.k==='montecarlo'?'つめるすきまがありません':this.S.k==='montana'?'もうまぜなおせません':'山札はもうありません');return}this.run(m,'flip')}
   /* ルーレットが回っているあいだは、戻せない */
   undo(){if(this.f4&&this.f4.busy)return;this.sel=null;this.pk=[];super.undo()}undoTo(n){if(this.f4&&this.f4.busy)return;this.sel=null;this.pk=[];super.undoTo(n)}
-  hint(){this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));if(this.st==='dead'){this.cb.dead(this);this.cb.say(this.deadM||'もう動かせる札がありません');return}const h=this.G.hint(this.S,this.vis);
-    if(!h){this.cb.say('いい手がありません。戻すか、配りなおす');return}if(h.f){this.cb.say('おすすめ：'+h.f);return}h.c.forEach(c=>this.el[c]&&this.el[c].classList.add('hintc'));/* 行き先：列なら、いちばん下の札を囲む。空いた場所なら、その枠 */if(h.k){const e=Object.values(this.el).find(x=>x.src_===h.k&&(x.dst_===h.k||h.k==='wp'))||[...this.box.querySelectorAll('.sl')].find(x=>x.tok===h.k);if(e)e.classList.add('hintc')}this.cb.say('おすすめ：'+h.t)}
-  down(e){if(this.skip){this.skip();return}const el=e.target.closest('.sc,.sl');if(!el||e.button)return;const S=this.S,g=this.G,src=el.src_||el.tok||null,dst=el.dst_||el.tok||null;if(src==null&&dst==null||S.dead)return;e.preventDefault();this.box.querySelectorAll('.hintc').forEach(q=>q.classList.remove('hintc'));if(g.tap){g.tap(this,src);return}
+  /* ヒント：先を読む計算（solhint.js）は少しずつ進めて、画面を止めない。見つけた道どおりに進むあいだは、続きをそのまま見せる */
+  hint(){const S=this.S,k=S.k,P=!S.les&&FD.solPlan&&FD.solPlan[k];this.unh();if(this.st==='dead'){this.cb.dead(this);this.cb.say(this.deadM||'もう動かせる札がありません');return}if(!P){this.tell(this.G.hint(S,this.vis));return}
+    const key=FD.solPlanKey[k],q=this.hp&&this.hp.find(x=>x.k===key(S));if(q){this.tell(q.h,this.hw);return}
+    const id=this.hid=(this.hid||0)+1,mv=S.mv,t0=performance.now(),it=P(JSON.parse(JSON.stringify(S)));let said=0;
+    const step=()=>{if(this.gone||this.hid!==id||this.S!==S||S.mv!==mv)return;const a=performance.now();let r;do r=it.next(a-t0>4500);while(!r.done&&performance.now()-a<14);if(!r.done){if(!said&&a-t0>250){said=1;this.cb.say('考えています…')}setTimeout(step);return}
+      const v=r.value;this.hp=v.path;this.hw=v.r;const no=v.r==='dead'&&(k!=='montana'||!S.rd);if(no){this.hp=null;this.cb.say('ここからは完成できません。戻すか、配りなおす');return}if(v.path.length)this.tell(v.path[0].h,v.r);else this.tell(k==='montana'&&S.rd?{f:'まぜなおす'}:this.G.hint(S,this.vis),'?')};step()}
+  unh(){this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));this.hb=null}
+  /* ヒントを見せる。c 札　k 行き先　f 札を使わない手　b 押すボタン */
+  tell(h,w){if(!h){this.cb.say('いい手がありません。戻すか、配りなおす');return}const S=this.S,u=this.f4,sw=u&&u.sw;let c=h.c||[],b=h.b||null,t=h.t||h.f;
+    if(h.pre&&!sw){c=[];b=h.pre}else if(sw&&!h.pre){c=[];b='x:cancel'}
+    c.forEach(c=>this.el[c]&&this.el[c].classList.add('hintc'));if(h.f&&!b&&this.G.flip){if(S.st.length)this.stk();b='deal'}
+    /* 行き先：列や土台なら、いちばん上の札を囲む。空いた場所なら、その枠 */
+    if(h.k&&!(h.pre&&!sw)){if(h.k==='st')this.stk();else{const e=Object.values(this.el).filter(x=>x.dst_===h.k&&(x.src_===h.k||h.k==='wp'||h.k[0]==='f')).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0]||[...this.box.querySelectorAll('.sl')].find(x=>x.tok===h.k);if(e)e.classList.add('hintc')}}
+    this.hb=b?'s:'+b:null;this.cb.info(this);this.cb.say((w==='?'?'ひとまず：':'おすすめ：')+t)}
+  down(e){if(this.skip){this.skip();return}const el=e.target.closest('.sc,.sl');if(!el||e.button)return;const S=this.S,g=this.G,src=el.src_||el.tok||null,dst=el.dst_||el.tok||null;if(src==null&&dst==null||S.dead)return;e.preventDefault();/* 札を何枚か選ぶ遊びでは、選び終わるまで光らせておく */if(g.tap){g.tap(this,src);return}this.unh();
     if(src==='st'){this.flip();return}
     if(this.sel!=null){const o=g.opts(S,this.sel).find(o=>o.to===dst||o.to===src);if(o){this.act(o);return}if(this.sel===src){this.sel=null;this.draw();return}}
     const O=src!=null?g.opts(S,src):[];

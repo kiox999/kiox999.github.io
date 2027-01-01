@@ -36,7 +36,7 @@ function auto(S,src){const cs=getC(S,src),c=cs[0],n=cs.length;if(src[0]!=='f'&&f
   const T=range(S.t.length).filter(i=>S.t[i].length&&fits(S,c,n,['t',i],src));if(S.k==='spider')T.sort((a,b)=>(suit(top(S.t[b]).c)===suit(c))-(suit(top(S.t[a]).c)===suit(c)));if(T.length)return['t',T[0]];
   const E=range(S.t.length).find(i=>!S.t[i].length&&fits(S,c,n,['t',i],src));if(E!==undefined&&!(src[0]==='t'&&src[2]===0))return['t',E];
   if(S.k==='freecell'&&n===1&&src[0]!=='c'){const i=S.cell.findIndex(x=>x==null);if(i>=0)return['c',i]}return null}
-FD.solLogic={deal,fits,move,auto,won,okSrc,getC};FD.solU={TL,get face(){return face},get still(){return still}};
+FD.solLogic={deal,fits,move,auto,won,okSrc,getC};FD.solU={SURE,TL,get face(){return face},get still(){return still}};
 
 /* 解けるか調べる係（solver.js を Worker で動かす） */
 let W=null,wid=0,wcb=null;
@@ -100,7 +100,7 @@ class Sol{
   /* 局面が変わるたびに、まだ解けるかを裏で調べる。st：''調べ中 win解ける dead詰み ?わからない */
   look(){if(this.S.les){this.st='?';return}const S=this.S,f=this.fol;this.fol=0;
     /* 解き方どおりに進んだら、残りの手順をそのまま使う（毎回考えなおすと遠回りになる） */
-    if(f&&this.st==='win'&&this.plan){if(f===1)this.plan.shift();if(this.plan.length){this.next=this.plan[0];this.vis.add(this.sig(S));return}}
+    if(f&&this.onp()){if(f===1)this.plan.shift();if(this.plan.length){this.next=this.plan[0];this.vis.add(this.sig(S));return}}
     this.st='';this.next=null;this.plan=null;this.back=-1;clearTimeout(this.ct);wid++;{const g=this.sig(S);this.loop=this.vis.has(g)?(this.loop||0)+1:0;this.vis.add(g)}if(won(S))return;
     this.ct=setTimeout(()=>ask({t:'check',S:slim(S),cap:CAP[S.k]},r=>{if(!r)return;this.st=r.r;this.fw=r.fw;this.plan=r.path;this.next=r.path&&r.path[0]||null;if(this.wantHint){this.wantHint=0;this.hint()}
       if(r.r==='dead'&&this.told()){this.cb.dead(this);if(this.h.length)ask({t:'back',H:this.h.slice().reverse(),cap:CAP[S.k]},q=>{if(q){this.back=q.k;this.cb.dead(this)}})}}),300)}
@@ -109,9 +109,9 @@ class Sol{
   sig(S){return JSON.stringify([S.t.map(a=>a.map(x=>x.c)),S.cell,S.f.map(x=>x.length),S.w.length,S.st.length])}
   /* n手前まで戻す */
   undoTo(n){let s;for(let i=0;i<=n;i++)s=this.h.pop();if(!s)return;const t=this.S.t0,m=this.S.mv,sn=this.S.seen;this.S=JSON.parse(s);this.S.t0=t;this.S.mv=m+1;if(sn)this.S.seen=sn;this.draw()}
-  push(){this.hm=null;this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));this.h.push(JSON.stringify(this.S));if(this.h.length>300)this.h.shift()}
-  undo(){if(!this.h.length)return;this.fol=0;const t=this.S.t0,m=this.S.mv,sn=this.S.seen;this.S=JSON.parse(this.h.pop());this.S.t0=t;this.S.mv=m+1;if(sn)this.S.seen=sn;this.draw()}
-  flip(){const S=this.S;if(this.st==='win'&&this.next&&(S.k==='klondike'||this.next.to==='d'))this.fol=S.k==='klondike'?2:1;if(S.k==='spider'){if(!S.st.length)return;if(S.t.some(a=>!a.length)){this.cb.say('空いた列をうめてからめくれます');return}this.push();S.t.forEach(a=>a.push({c:S.st.pop(),u:true}));S.mv++;move(S,['t',0,S.t[0].length],['t',0]);S.mv--}
+  push(){this.hm=null;this.hb=null;this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));this.h.push(JSON.stringify(this.S));if(this.h.length>300)this.h.shift()}
+  undo(){if(!this.h.length)return;this.fol=0;this.hm=null;this.hb=null;this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));const t=this.S.t0,m=this.S.mv,sn=this.S.seen;this.S=JSON.parse(this.h.pop());this.S.t0=t;this.S.mv=m+1;if(sn)this.S.seen=sn;this.draw()}
+  flip(){const S=this.S;if(this.onp()&&this.next&&(S.k==='klondike'||this.next.to==='d'))this.fol=S.k==='klondike'?2:1;if(S.k==='spider'){if(!S.st.length)return;if(S.t.some(a=>!a.length)){this.cb.say('空いた列をうめてからめくれます');return}this.push();S.t.forEach(a=>a.push({c:S.st.pop(),u:true}));S.mv++;move(S,['t',0,S.t[0].length],['t',0]);S.mv--}
     else{if(!S.st.length&&!S.w.length)return;this.push();if(!S.st.length){S.st=S.w.reverse();S.w=[]}else{for(let i=0;i<S.o.dr&&S.st.length;i++)S.w.push(S.st.pop());if(!S.st.length)S.seen=1}S.mv++}
     this.cb.snd('flip');this.draw()}
   go(src,to){const h=this.hm;if(h&&h.p&&h.s.join()===src.join()&&h.to.join()===to.join())this.fol=1;this.push();move(this.S,src,to);this.cb.snd('play');this.draw();if(won(this.S))setTimeout(()=>this.cb.win(this),500)}
@@ -124,14 +124,21 @@ if(S.w.length)L.push(['w']);S.cell.forEach((c,i)=>c!=null&&L.push(['c',i]));S.t.
     let b=null,bs=0;L.forEach(s=>{const to=auto(S,s);if(!to)return;const a=s[0]==='t'?S.t[s[1]]:null,j=s[2],c=getC(S,s)[0],d=to[0]==='t'?S.t[to[1]]:null;let v=to[0]==='f'?9:to[0]==='c'?.5:s[0]==='w'?5:s[0]==='c'?6:j>0&&!a[j-1].u?8:j===0&&d&&d.length?6:0;
       if(!v&&S.k==='spider'&&d&&d.length&&suit(top(d).c)===suit(c)&&(!j||suit(a[j-1].c)!==suit(c)))v=4;if(!v&&S.k==='freecell'&&d&&d.length&&j>0&&!run(S,s[1],j-1))v=3;if(v>bs){const Q=JSON.parse(JSON.stringify(S));move(Q,s,to);if(this.vis.has(this.sig(Q)))v=.1}if(v>bs){bs=v;b=[s,to]}});
     this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));
-    if(!b){this.cb.say(S.k!=='freecell'&&(S.st.length||S.w.length&&S.k==='klondike')?'おすすめ：山札をめくる':'いい手がありません。戻すか、配りなおす');return}
+    if(!b){const em=S.k==='spider'&&S.st.length?S.t.findIndex(a=>!a.length):-1;
+      /* スパイダーは、空いた列をうめないとめくれない */
+      if(em>=0){const c=[];S.t.forEach((a,i)=>{for(let j=0;j<a.length;j++)if(okSrc(S,['t',i,j])){if(j||a.length>1)c.push([a.length-j-(j?0:20),['t',i,j||a.length-1]]);break}});if(c.length){c.sort((x,y)=>y[0]-x[0]);this.mark(c[0][1],['t',em]);return}}
+      if(S.k!=='freecell'&&(S.st.length||S.w.length&&S.k==='klondike'))this.sayF();else this.cb.say('いい手がありません。戻すか、配りなおす');return}
     this.mark(b[0],b[1])}
   /* 解き方の1手を、いまの盤面の札に置きかえて見せる */
-  lead(m){const S=this.S,L=[];if(m.to==='d'){this.cb.say('おすすめ：山札をめくる');return}
+  lead(m){const S=this.S,L=[];if(m.to==='d'){this.sayF();return}
     if(m.back)range(4).forEach(i=>S.f[i].length&&L.push(['f',i]));else if(m.i!==undefined)L.push(['t',m.i,m.j]);else{if(S.w.length)L.push(['w']);S.cell.forEach((c,i)=>c!=null&&L.push(['c',i]));S.t.forEach((a,i)=>a.forEach((x,j)=>{if(x.u)L.push(['t',i,j])}))}
-    const s=L.find(x=>okSrc(S,x)&&getC(S,x)[0]%100===m.c);if(!s){this.cb.say('おすすめ：山札をめくる');return}
-    const c=getC(S,s),T=m.to==='f'?[['f',suit(m.c)]]:m.to==='c'?range(4,i=>['c',i]):m.i2!==undefined?[['t',m.i2]]:range(S.t.length,i=>['t',i]).filter(z=>{const a=S.t[z[1]];return m.to==='e'?!a.length:a.length&&top(a).c%100===m.to});const to=T.find(z=>fits(S,c[0],c.length,z,s));if(to)this.mark(s,to);else this.cb.say('おすすめ：山札をめくる')}
-  mark(s,to){const S=this.S,cs=getC(S,s);this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));this.hm={s,to,p:this.st==='win'&&!!this.next};cs.forEach(c=>this.el[c].classList.add('hintc'));const d=to[0]==='t'&&S.t[to[1]].length?FD.cname(id(top(S.t[to[1]]).c))+'の上へ':to[0]==='t'?'空いた列へ':to[0]==='f'?'右上に積む':'左上に仮置き';this.cb.say(`おすすめ：${FD.cname(id(cs[0]))}を${d}`)}
+    const s=L.find(x=>okSrc(S,x)&&getC(S,x)[0]%100===m.c);if(!s){this.sayF();return}
+    const c=getC(S,s),T=m.to==='f'?[['f',suit(m.c)]]:m.to==='c'?range(4,i=>['c',i]):m.i2!==undefined?[['t',m.i2]]:range(S.t.length,i=>['t',i]).filter(z=>{const a=S.t[z[1]];return m.to==='e'?!a.length:a.length&&top(a).c%100===m.to});const to=T.find(z=>fits(S,c[0],c.length,z,s));if(to)this.mark(s,to);else this.sayF()}
+  mark(s,to){const S=this.S,cs=getC(S,s);this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));this.hm={s,to,p:this.onp()&&!!this.next};cs.forEach(c=>this.el[c].classList.add('hintc'));const d=to[0]==='t'&&S.t[to[1]].length?FD.cname(id(top(S.t[to[1]]).c))+'の上へ':to[0]==='t'?'空いた列へ':to[0]==='f'?'右上に積む':'左上に仮置き';this.cb.say(`おすすめ：${FD.cname(id(cs[0]))}を${d}`)}
+  onp(){return !!this.plan&&(this.st==='win'||this.st==='?')}
+  /* 山札を光らせる */
+  stk(){this.hm=null;const S=this.S,c=S.st[S.st.length-1],e=c!=null?this.el[c]:this.box.querySelector('button.sl');if(e)e.classList.add('hintc')}
+  sayF(){this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));this.stk();this.cb.say(!this.S.st.length?'おすすめ：山札をもう一度めくる':'おすすめ：山札をめくる')}
   canFin(){const S=this.S;if(S.k==='spider'||won(S))return false;return S.t.every(a=>a.every((x,j)=>x.u&&(!j||rank(a[j-1].c)>=rank(x.c))))&&(S.k==='freecell'||(!S.st.length&&S.w.length<=1))}
   finish(){const st=()=>{const S=this.S;const L=[...S.t.map((a,i)=>a.length?['t',i,a.length-1]:null),...(S.w.length?[['w']]:[]),...S.cell.map((c,i)=>c==null?null:['c',i])].filter(Boolean),s=L.find(x=>{const c=getC(S,x)[0];return fits(S,c,1,['f',suit(c)],x)});if(!s)return;this.go(s,['f',suit(getC(S,s)[0])]);setTimeout(st,70)};st()}
   down(e){if(this.skip){this.skip();return}const el=e.target.closest('.sc');if(!el||e.button||this.dg)return;let src=el.src_;if(!src)return;if(this.hm&&el.classList.contains('hintc'))src=this.hm.s;if(src[0]==='st'){this.flip();return}
@@ -188,7 +195,7 @@ class Sol2 extends Sol{
   canFin(){return false}
   hint(){this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));if(!this.st){this.wantHint=1;this.cb.say('考えています…');return}if(this.st==='dead'&&this.told()){this.cb.dead(this);this.cb.say('ここからは完成できません');return}if(this.st==='dead'){this.cb.say('ここからは完成できません。戻すか、配りなおす');return}
     let n=this.next;if(!n){const F=range(this.S.pyr.length).filter(i=>this.free(i)),A=this.S.w.length?F.concat('w'):F;if(this.py){for(const a of A)if(this.val(a)===13)n=n||{r:[a]};for(const a of F)for(const b of A)if(!n&&a!==b&&this.val(a)+this.val(b)===13)n={r:[a,b]}}else for(const a of F)if(!n&&this.near(a))n={r:[a]};n=n||{f:1}}
-    if(n.f){this.cb.say('おすすめ：山札をめくる');return}const c=n.r.map(x=>x==='w'?top(this.S.w):this.S.pyr[x]);c.forEach(x=>this.el[x].classList.add('hintc'));this.cb.say('おすすめ：'+c.map(FD.cname).join('と')+'を取る')}
+    if(n.f){this.sayF();return}const c=n.r.map(x=>x==='w'?top(this.S.w):this.S.pyr[x]);c.forEach(x=>this.el[x].classList.add('hintc'));this.cb.say('おすすめ：'+c.map(FD.cname).join('と')+'を取る')}
   down(e){if(this.skip){this.skip();return}if(this.nb)return;const el=e.target.closest('.sc');if(!el||e.button)return;const x=el.src_;if(x==null)return;e.preventDefault();this.box.querySelectorAll('.hintc').forEach(q=>q.classList.remove('hintc'));if(x==='st'){this.flip();return}
     const no=()=>el.animate([{translate:'0'},{translate:'-5px'},{translate:'5px'},{translate:'0'}],180);
     if(!this.py){if(x!=='w'&&this.near(x))this.rm([x]);else if(x!=='w')no();return}

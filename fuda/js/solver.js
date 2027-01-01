@@ -107,12 +107,13 @@ function* search(S,cap){
   if(S.pyr)return yield* seek(S,cap);
   const N=from(S);if(goal(N))return{r:'win',path:[]};
   N.q=null;const seen=new Set([key(N)]),B=[];let lo=0,open=0,cnt=0,cut=false;
-  const push=(M,d)=>{const b=Math.max(0,Math.min(3999,Math.round((est(M)+40)*4+d*.35)));(B[b]=B[b]||[]).push(M);if(b<lo)lo=b;open++};N.d=0;push(N,0);
+  let bs=N,bv=1e9;const back=(x,r)=>{const p=[];for(;x.q;x=x.q)p.push(x.m);return{r,path:p.reverse().flat(),n:cnt}};const push=(M,d)=>{const e=est(M),b=Math.max(0,Math.min(3999,Math.round((e+40)*4+d*.35)));if(e<bv){bv=e;bs=M}(B[b]=B[b]||[]).push(M);if(b<lo)lo=b;open++};N.d=0;push(N,0);
   while(open){while(!B[lo]||!B[lo].length)lo++;const M=B[lo].pop();open--;
     for(const K of kids(M)){const q=key(K);if(seen.has(q))continue;seen.add(q);K.q=M;K.d=M.d+1;
-      if(goal(K)){const p=[];for(let x=K;x.q;x=x.q)p.push(x.m);return{r:'win',path:p.reverse().flat(),n:cnt}}
+      if(goal(K))return back(K,'win');
       push(K,K.d)}
-    if(++cnt>=cap||seen.size>cap*4)return{r:'?',n:cnt};if(cnt%400===0)yield cnt}
+    /* わからなかったときは、いちばん片づいた所までの道を返す */
+    if(++cnt>=cap||seen.size>cap*4)return back(bs,'?');if(cnt%400===0)yield cnt}
   return{r:'dead',n:cnt}}
 const solve=(S,cap)=>{const g=search(S,cap||60000);let x;while(!(x=g.next()).done);return x.value};
 G.SOLVE={solve,search,from,kids,key};
