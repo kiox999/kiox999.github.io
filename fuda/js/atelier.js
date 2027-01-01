@@ -62,7 +62,7 @@ F.backSvg=(h,k)=>{
 const faces=[['onyx','深緑',0],['pulse','象牙',0],['frost','青磁',100],['ember','葡萄酒',150]];
 const desks=[['dragon','深緑の革',0],['city','藍の綾織',0],['surge','青磁の布',100],['sun','胡桃の革',150],['reign','葡萄の布',150],['violet','藤鼠の綾織',100]];
 F.SKINS.b.unshift(...backs.map(a=>a.slice(0,3)));
-F.SKINS.h.unshift(...faces);
+F.SKINS.h.unshift(['kacho','花鳥版画',0],...faces);
 F.SKINS.t.unshift(...faces);
 F.SKINS.d.unshift(...desks);
 const papers={

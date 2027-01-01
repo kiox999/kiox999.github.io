@@ -1,3 +1,6 @@
+花鳥版画（kacho-0〜47）
+切り札横丁用に画像生成で制作。赤短の文字は佑字 肅（SIL Open Font License 1.1）。
+
 花札 48枚（h0〜h47）
 Louie Mantia、すけじょ / Wikimedia Commons
 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
