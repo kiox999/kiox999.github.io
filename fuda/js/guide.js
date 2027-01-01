@@ -14,7 +14,7 @@ function trick(X){const{c,h,L,T,cls,pw,win,tr,mate,un,q,n,want=1,pt=()=>0}=X,k=c
     if(k===tr)return ut?`先に切り札を出して、相手の切り札を減らします。まだ見えていない切り札は${ut}枚です。`:'相手の切り札はもうありません。これは必ず取れます。';
     if(boss)return`まだ出ていない${SN(k)}の中で、これより強い札はありません。${ut?'切り札を出されなければ取れます。':'必ず取れます。'}`;
     return'強い札はあとに残して、ほかの札から始めます。'}
-  const lk=cls(T[0].c),has=h.some(x=>cls(x)===lk),w=win(T),wc=T.find(x=>x.s===w).c,me=x=>win(T.concat({s:q,c:x}))===q,wn=me(c),f=has?`最初の札が${SN(lk)}なので、${SN(lk)}を出します。`:`${SN(lk)}が1枚もないので、何を出してもかまいません。`;
+  /* ジョーカーから始まった回は、cls だけではマークがわからないので、lead で受け取る */const lk=X.lead==null?cls(T[0].c):X.lead,has=h.some(x=>cls(x)===lk),w=win(T),wc=T.find(x=>x.s===w).c,me=x=>win(T.concat({s:q,c:x}))===q,wn=me(c),f=X.lead!=null&&lk!==cls(T[0].c)?has?`ジョーカーから始まったので、切り札の${SN(lk)}を出します。`:`ジョーカーから始まりましたが、切り札の${SN(lk)}が1枚もないので、何を出してもかまいません。`:has?`最初の札が${SN(lk)}なので、${SN(lk)}を出します。`:`${SN(lk)}が1枚もないので、何を出してもかまいません。`;
   if(L.length===1)return f+(has?'出せるのは、この1枚だけです。':'');
   if(want<0){if(wn)return f+(last&&!T.some(x=>pt(x.c)<0)&&pt(c)>=0?'取ることになっても、減点の札が入っていません。大きい札を片づけておきます。':!T.some(x=>pt(x.c)<0)?'いまはいちばん強くなりますが、まだ減点の札は出ていません。':L.every(me)?'どれを出してもいちばん強くなります。あとの人がもっと大きい札を出すのを待ちます。':'取らされるかもしれませんが、あとで困る札を先に出しておきます。');
     return f+(has?`いちばん強いのは${cn(wc)}です。それより小さい札なら、もらわずに済みます。`:pt(c)<0?`減点になる${cn(c)}を、ここで押しつけます。`:'あとで取らされそうな札を、いまのうちに捨てます。')}
@@ -52,7 +52,7 @@ G.napoleon={n:5,seeds:[7,16,17,37,53,54,74,75],o:{len:1,yoro:false,same2:false},
     const first=V.tn===0,pw=c=>c===52?0:first?hi(c):c===0?40:c===J(t)?39:c===J(UR[t])?38:suit(c)===t?20+hi(c):hi(c),N=V.high.s,mate=q=>q===me?1:me===N?q===V.adjS?1:V.adjS<0?0:-1:V.imAdj?q===N?1:-1:q===N||q===V.adjS?-1:V.adjS>=0?1:0,np=V.trick.filter(x=>pic(x.c)).length;
     if(!first&&pw(a.c)>=38&&!(V.trick.length&&FD.napWin(V.trick.concat({s:me,c:a.c}),t,first,V.o)!==me))return`${cn(a.c)}は${spn(a.c,t)}です。${V.trick.length?np?`場の絵札${np}枚を、これで取ります。`:'これなら勝てます。':'ほかの人の絵札を集めにいきます。'}`;
     if(a.c===52)return V.trick.length?'ジョーカーはふだんいちばん弱い札です。使いどころがないので、ここで手放します。':'ジョーカーから始めると、ほかの全員に切り札を出させられます。';
-    return(first?'1回目だけは、切り札も特別な札も効きません。':'')+trick({c:a.c,h,L:FD.napLegal(V,me),T:V.trick,cls:c=>c===52?9:suit(c),pw,win:T=>FD.napWin(T,t,first,V.o),tr:first?null:t,mate,un:unseen(V,range(53)),q:me,n:5,pt:c=>pic(c)?1:0})},
+    return(first?'1回目だけは、切り札も特別な札も効きません。':'')+trick({c:a.c,lead:V.trick.length?V.trick[0].c===52?t:suit(V.trick[0].c):null,h,L:FD.napLegal(V,me),T:V.trick,cls:c=>c===52?9:suit(c),pw,win:T=>FD.napWin(T,t,first,V.o),tr:first?null:t,mate,un:unseen(V,range(53)),q:me,n:5,pt:c=>pic(c)?1:0})},
   see(V,me){if(V.phase==='trick'){const n=V.trick.filter(x=>pic(x.c)).length;return took(V,n?`絵札は${n}枚入っていました。`:'絵札は入っていません。')}if(V.phase==='bid')return V.high?`いまは、${nm(V.high.s)}の「${SU[V.high.su]}で${V.high.n}枚」がいちばん上です。`:'';if(V.phase==='call'||V.phase==='bury')return`${nm(V.high.s)}がナポレオンです。味方にする札を決めて、いらない札を捨てます。`;return''}};
 
 /* ================= スカート ================= */
