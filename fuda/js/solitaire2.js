@@ -259,9 +259,9 @@ G.fantastic4={name:'ファンタスティック4',tn:'ファンタス<br>ティ�
     /* ルーレット：4つのマークを光が回り、だんだん遅くなって止まる */
     const e=document.createElement('div'),m=pool.length,n=m>1?m*3+at:3;e.className='f4r';e.innerHTML=`<small>エネミー・ターン</small><div>${[0,1,2,3].map(k=>`<b class="u${k}${pool.includes(k)?'':' off'}">${FD.SU[k]}</b>`).join('')}</div><p>　</p>`;X.box.appendChild(e);u.busy=1;
     const B=[...e.querySelectorAll('b')],lit=k=>B.forEach((b,i)=>b.classList.toggle('on',i===k));let k=0,tm=0,done=0;
-    const stop=()=>{if(done)return;done=1;clearTimeout(tm);lit(s);B[s].classList.add('hit');const w=range(4).filter(i=>S0.p[i]!=null&&(f4J(S0.p[i])||suit(S0.p[i])===s)).length;e.lastChild.textContent=`${FD.SN[s]}の2`+(w?`　${w}枚が去ります`:'　だれも去りません');e.classList.add(w?'bad':'safe');X.cb.snd('play');tm=setTimeout(()=>{e.remove();if(!X.gone&&X.S===S0)fin()},1050)};
+    const stop=()=>{if(done)return;done=1;clearTimeout(tm);lit(s);B[s].classList.add('hit');const w=range(4).filter(i=>S0.p[i]!=null&&(f4J(S0.p[i])||suit(S0.p[i])===s)).length;e.lastChild.textContent=`${FD.SN[s]}の2`+(w?`　${w}枚が去ります`:'　だれも去りません');e.classList.add(w?'bad':'safe');X.cb.snd('play');tm=setTimeout(()=>{e.remove();if(!X.gone&&X.S===S0)fin();else{u.busy=0;X.skip=null}},1050)};
     const step=()=>{if(X.gone){e.remove();return}lit(pool[k%m]);if(k>=n){tm=setTimeout(stop,260);return}k++;tm=setTimeout(step,55+k*k*1.3)};
-    X.skip=()=>{if(!done)stop();else{clearTimeout(tm);e.remove();fin()}};step()},
+    X.skip=()=>{if(!done)stop();else{clearTimeout(tm);e.remove();if(X.S===S0)fin();else{u.busy=0;X.skip=null}}};step()},
   tap(X,src){const S=X.S,u=this.ui(X);if(!src||S.dead)return;const t=src[0],v=+src.slice(1);
     if(t==='p'){if(S.phase==='refill'){const k=S.back.indexOf(v);if(k<0){X.cb.say('残っている仲間は、そのままです');return}X.act({c:[S.p[v]],go(S){S.h.push(S.p[v]);f4Ord(S.h);S.p[v]=null;S.back.splice(S.back.indexOf(v),1)}});return}
       if(u.sw){u.sel=[v];X.draw();return}if(S.used[v]){X.cb.say('このターンは、もう使いました');return}
@@ -305,7 +305,8 @@ class SolX extends FD.Sol{
   /* 札を動かす（練習では、ここで正しい手かを確かめる） */
   act(m,snd){this.run(m,snd)}
   flip(){const m=this.G.flip&&this.G.flip(this.S);if(!m){this.cb.say(this.S.k==='montecarlo'?'つめるすきまがありません':this.S.k==='montana'?'もうまぜなおせません':'山札はもうありません');return}this.run(m,'flip')}
-  undo(){this.sel=null;this.pk=[];super.undo()}undoTo(n){this.sel=null;this.pk=[];super.undoTo(n)}
+  /* ルーレットが回っているあいだは、戻せない */
+  undo(){if(this.f4&&this.f4.busy)return;this.sel=null;this.pk=[];super.undo()}undoTo(n){if(this.f4&&this.f4.busy)return;this.sel=null;this.pk=[];super.undoTo(n)}
   hint(){this.box.querySelectorAll('.hintc').forEach(e=>e.classList.remove('hintc'));if(this.st==='dead'){this.cb.dead(this);this.cb.say(this.deadM||'もう動かせる札がありません');return}const h=this.G.hint(this.S,this.vis);
     if(!h){this.cb.say('いい手がありません。戻すか、配りなおす');return}if(h.f){this.cb.say('おすすめ：'+h.f);return}h.c.forEach(c=>this.el[c]&&this.el[c].classList.add('hintc'));/* 行き先：列なら、いちばん下の札を囲む。空いた場所なら、その枠 */if(h.k){const e=Object.values(this.el).find(x=>x.src_===h.k&&(x.dst_===h.k||h.k==='wp'))||[...this.box.querySelectorAll('.sl')].find(x=>x.tok===h.k);if(e)e.classList.add('hintc')}this.cb.say('おすすめ：'+h.t)}
   down(e){if(this.skip){this.skip();return}const el=e.target.closest('.sc,.sl');if(!el||e.button)return;const S=this.S,g=this.G,src=el.src_||el.tok||null,dst=el.dst_||el.tok||null;if(src==null&&dst==null||S.dead)return;e.preventDefault();this.box.querySelectorAll('.hintc').forEach(q=>q.classList.remove('hintc'));if(g.tap){g.tap(this,src);return}
