@@ -30,10 +30,12 @@ class Host{
     const A=G.actors(S),ms=G.auto(S),ru=this.g==='doubt'&&S.out.length&&this.seats.every((x,q)=>!this.human(q)||S.out.includes(q))?.15:1;
     Object.keys(this.tm).forEach(q=>{if(!A.includes(+q)){clearTimeout(this.tm[q]);delete this.tm[q]}});
     clearTimeout(this.at);this.at=null;
-    if(ms)this.at=setTimeout(()=>{this.at=null;if(this.dead)return;G.step(S);this.after()},Math.max(250,G.even&&G.even(S)?ms:ms*(['show','trick','miss','lay','open'].includes(S.phase)?Math.max(.75,this.speed):this.speed)*(ru<1?.3:1)));
+    /* 演出が出ているあいだは、次へ進むのを待つ */
+    const fxw=()=>this.dead?0:(FD.fxLeft&&FD.fxLeft())||0;
+    if(ms){const go=()=>{const w=fxw();if(w>40){this.at=setTimeout(go,w+80);return}this.at=null;if(this.dead)return;G.step(S);this.after()};this.at=setTimeout(go,Math.max(250,G.even&&G.even(S)?ms:ms*(['show','trick','miss','lay','open'].includes(S.phase)?Math.max(.75,this.speed):this.speed)*(ru<1?.3:1)))}
     A.forEach(q=>{if(this.human(q)||this.tm[q])return;
       const base=G.delay?G.delay(S,q,Math.random,this.lv):S.phase==='call'&&this.g==='doubt'?900+Math.random()*2600:S.phase==='claim'?600+Math.random()*900:(800+Math.random()*600)*this.speed+(G.wait?G.wait(S):0);
-      this.tm[q]=setTimeout(()=>{delete this.tm[q];if(this.dead||this.human(q)||!G.actors(S).includes(q))return;const a=this.think(q);if(!a){this.pump();return}try{G.act(S,q,a)}catch(e){console.error('cpu',this.g,S.phase,a,e);return}this.after()},base*ru)});
+      const mv=()=>{const w=fxw();if(w>40){this.tm[q]=setTimeout(mv,w+80);return}delete this.tm[q];if(this.dead||this.human(q)||!G.actors(S).includes(q))return;const a=this.think(q);if(!a){this.pump();return}try{G.act(S,q,a)}catch(e){console.error('cpu',this.g,S.phase,a,e);return}this.after()};this.tm[q]=setTimeout(mv,base*ru)});
     /* 人の持ち時間：場面ごとの制限と、オンラインの1手の制限 */
     const H=A.filter(q=>this.human(q)),gl=G.limit&&this.turn?Math.min(G.limit(S)||0,this.turn):0,t=H.length&&!(G.free&&G.free(S))?(gl||this.turn):0,key=t?S.phase+':'+(gl?S.evn-(S.ans||[]).filter(x=>x!==null).length:S.evn)+':'+(gl?'':H.join()):'';
     if(!t)this.setLim(null);else if(!this.lim||this.lim.key!==key)this.setLim((()=>{const f=()=>{this.lim=null;if(this.dead)return;

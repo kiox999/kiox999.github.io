@@ -137,7 +137,7 @@ FD.reg({
   delay(S,q,r,lv){if(S.phase==='swap')return 120+r()*420;if(!S.tk.length)return 600+r()*[2600,2000,1500][lv];return([1500,950,620][lv])*(.55+r()*.9)+S.tk.length*60},
   act(S,p,a){
     if(S.phase==='swap'&&S.sel[p]===null&&a.t==='pass'){if(!S.hand[p].includes(a.c))bad();S.sel[p]=a.c;ev(S,'put',p);if(S.sel.every(x=>x!==null))S.phase='move';return}
-    if(a.t==='coin'){if(S.tk.includes(p))bad();if(S.phase==='race'&&(S.tk.length||four(S.hand[p]))){S.tk.push(p);S.coin--;ev(S,'coin',p,S.tk.length===1?'コイン！':'');if(S.tk.length===S.n-1){S.lose=range(S.n).find(q=>!S.tk.includes(q));this.mark(S,S.lose)}return}
+    if(a.t==='coin'){if(S.tk.includes(p))bad();if(S.phase==='race'&&(S.tk.length||four(S.hand[p]))){S.tk.push(p);S.coin--;ev(S,'coin',p);if(S.tk.length===S.n-1){S.lose=range(S.n).find(q=>!S.tk.includes(q));this.mark(S,S.lose)}return}
       if(S.o.ote&&['swap','move','race'].includes(S.phase)){S.lose=p;S.ot=true;this.mark(S,p);return}bad('まだ取れません')}bad()},
   mark(S,q){S.let[q]++;S.phase='lost';ev(S,'doubt',q,S.ot?'お手つき！':UL.slice(0,S.let[q])+(S.let[q]<4?'…':'！'));S.ot=false},
   step(S){if(S.phase==='move'){const x=S.sel.slice();S.hand.forEach((h,q)=>{take(h,x[q])});S.hand.forEach((h,q)=>{const c=x[(q-1+S.n)%S.n];h.push(c);S.got[q]=c;h.sort((a,b)=>rank(a)-rank(b)||a-b)});S.sel=Array(S.n).fill(null);ev(S,'take',-1);S.phase=S.hand.some(four)?'race':'swap';return}
