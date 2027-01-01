@@ -88,6 +88,9 @@ const PL={};const preload=h=>{const x=h?'h':'t',k=x+FD.wear[x+'f']+FD.wear[x+'b'
 /* ---- 小さな知らせ ---- */
 let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
 const CALL1=/^(ページワン！|ノック！|ジン！|カナスタ！|赤いカナスタ！|♠Q！|ファンタジーランド(へ|続行)|都落ち|反則あがり|バースト|鬼札！|コイン！|怪盗！|切り札は(スペード|ハート|ダイヤ|クラブ)|切り札なし)$/,CALL2=/^(1人とばし|逆回り|もう1回|＋\d+枚|\d+人スキップ|9リバース|11バック|しばり|数字しばり|\d+連続！|ポン|チー|ハート解禁|切り札請求|追加！|あと1枚|.{1,3}にする|ダイヤの7|ハンド|(スペード|ハート|ダイヤ|クラブ|グランド|ヌル)(・オープン)?)$/;
+/* 山場の言葉ごとの演出。帯の色と動きを変える。続けて出るときは、前のが終わるまで待つ */
+const FXT=[[/^(革命|下剋上)/,'kaku'],[/ドボン/,'dobon'],[/^ダウト/,'doubt'],[/^(ナポレオン！|地主！)$/,'oya'],[/^(こいこい！|サゲ！)$/,'koi'],[/^スコパ！$/,'scopa'],[/^(ストップ！|51！)$/,'stop'],[/^切り札(は|なし)/,'kiri'],[/^役がずれた$/,'zure']];
+let fxT=0;const fx=(t,cls,who)=>{const c=cur,w=Math.max(0,fxT-Date.now());fxT=Date.now()+w+1450;setTimeout(()=>{if(cur!==c)return;const e=document.createElement('div');e.className='bfx '+cls;e.setAttribute('role','status');e.innerHTML=`<div>${who?`<small>${esc(who)}</small>`:''}<strong style="font-size:min(92px,${(84/(Math.max(3,[...t].length)+.6)).toFixed(1)}vw)">${esc(t)}</strong></div>`;$('#play').appendChild(e);if(cls==='kaku'){const T=$('#tbl');T.classList.remove('kspin');void T.offsetWidth;T.classList.add('kspin');setTimeout(()=>T.classList.remove('kspin'),950)}setTimeout(()=>e.remove(),1500)},w)},fxWho=s=>s>=0?s===env.me?'あなた':env.names[s]||'':'';
 const splash=(t,big,sub,cl)=>{const e=document.createElement('div');e.className='splash'+(big?' big':'')+(cl?' cl':'');e.textContent=t;if(sub!=null){e.classList.add(big?'ha':'wz');const u=document.createElement('small');u.textContent=sub;e.prepend(u)}e.style.fontSize=`min(${big?92:sub!=null?48:62}px,${(86/(Math.max(2,[...t].length)+1.7)).toFixed(1)}vw)`;$('#tbl').parentNode.appendChild(e);setTimeout(()=>e.remove(),sub!=null?1550:1150)};
 const count=(t,go)=>{document.querySelectorAll('.cdn').forEach(e=>e.remove());const e=document.createElement('div');e.className='cdn'+(go?' go':'');e.textContent=t;$('#play').appendChild(e);setTimeout(()=>e.remove(),go?800:880)};
 const trap=()=>{if(!history.state||!history.state.f)history.pushState({f:1},'')};
@@ -184,7 +187,7 @@ function onPack(p){
   /* ナポレオン：札が置かれたのを見せてから、副官発覚 → 勝ち方の名前 の順に出す */
   let wt=350;ne.filter(x=>x.t==='adj'||x.t==='waza').forEach(x=>{const c=cur,a=x.t==='adj';setTimeout(()=>{if(cur!==c)return;splash(x.x,a,x.s===env.me?'あなた':env.names[x.s]||'');SND[a?'hakkaku':'waza']()},wt*Math.max(.75,SPD()));wt+=1500});
   ne.forEach(x=>{if(x.t==='adj'||x.t==='waza')return;
-    if(x.t==='dart'){SND.dart(x.k,x);return}if(x.t==='boom'){splash(x.x,1);SND.boom();return}
+    if(x.t==='dart'){SND.dart(x.k,x);return}if(x.t==='boom'){/ドボン/.test(x.x)?fx(x.x,'dobon',fxWho(x.s)):splash(x.x,1);SND.boom();return}
     if(x.t==='rev'&&x.x==='GAME ON'){const e=document.createElement('div'),c=cur;e.className='gon';e.setAttribute('role','status');e.innerHTML=`<i></i><i></i><b></b><strong>${[...'GAME'].map((l,i)=>`<u style="animation-delay:${.18+i*.05}s">${l}</u>`).join('')}<u class="sp"></u>${[...'ON'].map((l,i)=>`<u style="animation-delay:${.45+i*.06}s">${l}</u>`).join('')}</strong><span>${x.s===me?'あなた':esc(env.names[x.s]||'')}が先攻</span>`;setTimeout(()=>{if(cur!==c)return;$('#play').appendChild(e);SND.gon();setTimeout(()=>e.remove(),1900)},60);return}
     if(V.g==='usu'&&x.t==='doubt'&&x.s>=0){const e=document.createElement('div'),c=cur,n=V.let[x.s],ote=/お手つき/.test(x.x);e.className='usf'+(n>=4?' all':'');e.setAttribute('role','status');e.innerHTML=`<small>${ote?'お手つき！':n>=4?'4文字そろった…':'取りそこねた！'}</small><p>${x.s===me?'あなた':esc(env.names[x.s]||'')}</p><div>${[...'うすのろ'].map((l,i)=>`<b class="${i<n-1?'on':i===n-1?'on new':''}">${l}</b>`).join('')}</div>`;setTimeout(()=>{if(cur!==c)return;$('#play').appendChild(e);SND.usu(n>=4);setTimeout(()=>e.remove(),1750)},250);return}
     if(x.t==='cfx'){const e=document.createElement('div'),c=cur;e.className='cfx';e.setAttribute('role','status');e.innerHTML=FD.cricketFx(x.f,x.x,x.f.k==='shot'?'':x.sub,x.s===me);setTimeout(()=>{if(cur!==c)return;$('#play').appendChild(e);if(x.f.k!=='shot'){SND.cfx();SND.clap()}else{SND.shot();SND.clap()};setTimeout(()=>e.remove(),1750)},60);return}
@@ -199,7 +202,13 @@ function onPack(p){
   if(V.g==='speed'&&cur.cd===1&&V.phase==='play'){cur.cd=2;count('スタート！',1);SND.go()}
   /* 51のストップがかかった周と、ページワンで残り1枚の人がいるあいだは、急ぐ曲にする */
   if(['fifty','page','keiba','kaito'].includes(V.g)&&!V.over){const b=bgOf(V.g),hot=V.g==='kaito'?V.shown&&V.phase!=='end':V.g==='keiba'?!['bet','end'].includes(V.phase):V.g==='fifty'?V.stop>=0:V.phase==='play'&&V.hand.some(h=>(Array.isArray(h)?h.length:h)===1);if(bgW===(hot?b:'speed'))bgm(hot?'speed':b,1);bgLoad('speed')}
-  render();if(V.g==='kaito'&&cur.mode!=='les'&&V.phase==='play'&&ne.some(x=>x.t==='deal')){splash(V.thief===me?'あなたは怪盗':'あなたは刑事',1,V.thief===me?'ダイヤの7を奪え':'ダイヤの7を守れ');SND.call(1)}else if(sp)splash(sp.x,sp.t==='koi'||sp.t==='rev');
+  render();if(V.g==='kaito'&&cur.mode!=='les'&&V.phase==='play'&&ne.some(x=>x.t==='deal')){splash(V.thief===me?'あなたは怪盗':'あなたは刑事',1,V.thief===me?'ダイヤの7を奪え':'ダイヤの7を守れ');SND.call(1)}else if(sp){const th=FXT.find(([r])=>r.test(sp.x));th?fx(sp.x,th[1],fxWho(sp.s)):splash(sp.x,sp.t==='koi'||sp.t==='rev')}
+  /* ダウト：めくった結果を、判子で出す。引き取るのがダウトと言った人なら、出した札は本物 */
+  if(V.g==='doubt'){const d=ne.find(x=>x.t==='doubt');if(d)cur.dbt=d.s;const t=ne.find(x=>x.t==='take');if(t&&cur.dbt!=null){const ok=t.s===cur.dbt;cur.dbt=null;fx(ok?'セーフ':'ウソ！','stamp '+(ok?'ok':'ng'),fxWho(t.s)+'が引き取る')}}
+  /* ババ抜き：自分がジョーカーを引いてしまったとき */
+  if(V.g==='baba'&&Array.isArray(V.hand[me])){const has=V.hand[me].some(c=>c>=52);if(has&&cur.hadJ===false&&cur.mode!=='les')fx('ババ！','baba','引いてしまった');cur.hadJ=has}
+  /* シェリフ：3人の役が決まったら、自分の役を大きく出す */
+  if(V.g==='sheriff'&&cur.mode!=='les'&&cur.shr!==V.round&&V.role.every(r=>r>=0)){cur.shr=V.round;fx(FD.sheriff.R[V.role[me]],'oya','あなたは')}
   /* 見せ場のひとこと：大きいものは名前つきでまん中に、小さいものは下に帯で出す */
   else{const who=x=>x.s===me?'あなた':env.names[x.s]||'',c1=ne.filter(x=>x.s>=0&&typeof x.x==='string'&&CALL1.test(x.x)).pop(),c2=c1?null:ne.filter(x=>x.s>=0&&typeof x.x==='string'&&CALL2.test(x.x)).pop();
     if(c1){splash(c1.x,1,who(c1));if(!sd.includes('acc'))SND.call(1)}else if(c2){splash(c2.x,0,who(c2),1);SND.call(0)}}
