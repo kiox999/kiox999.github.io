@@ -218,12 +218,13 @@ const f4Sum=(S,sel)=>sum(sel.map(i=>f4V(S.p[i]))),f4Jk=(S,sel)=>sel.length===1&&
 const f4Can=(S,sel,i)=>f4Open(S,i)&&sel.length>0&&(f4Jk(S,sel)?f4V(S.e[i])!==14:f4Sum(S,sel)>=f4V(S.e[i]));
 function f4Lost(S){const all=S.p.filter(c=>c!=null).concat(S.h);if(!all.length)return true;const o=range(28).filter(i=>f4Open(S,i)).map(i=>f4V(S.e[i])),t=sum(all.map(f4V).sort((a,b)=>b-a).slice(0,4));return Math.min(...o)>t&&!(all.some(f4J)&&o.some(v=>v!==14))}
 /* エネミー・ターン：2を1枚引き、同じマークの仲間とジョーカーが去る */
-function f4Enemy(S){const m=S.o.m||0,pool=m===1?S.bag.slice():m===2?[S.next]:[0,1,2,3],s=S.fs!=null?S.fs:pool[Math.random()*pool.length|0];
+const f4Pool=S=>{const m=S.o.m||0;return m===1?S.bag.slice():m===2?[S.next]:[0,1,2,3]};
+function f4Enemy(S,s0){const m=S.o.m||0,pool=f4Pool(S),s=s0!=null?s0:S.fs!=null?S.fs:pool[Math.random()*pool.length|0];
   if(m===2)S.next=Math.random()*4|0;if(m===1){S.bag=pool.filter(x=>x!==s);S.full=!S.bag.length;if(S.full)S.bag=[0,1,2,3]}
   const out=range(4).filter(i=>S.p[i]!=null&&(f4J(S.p[i])||suit(S.p[i])===s));S.gone=out.map(i=>S.p[i]);out.forEach(i=>S.p[i]=null);S.lost+=out.length;S.hit=0;S.used=[0,0,0,0];S.back=[];S.last=s;
   if(f4Lost(S)){S.dead=1;return}S.turn++;S.phase=S.p.some(c=>c==null)&&S.h.length?'refill':'play'}
 const F4M=['ルーレット','カルマ','オラクル'];
-G.fantastic4={name:'ファンタスティック4',tn:'ファンタス<br>ティック4',sn:'F4',op:[{k:'m',l:'遊び方',c:[[2,'オラクル（やさしい）'],[0,'ルーレット（ふつう）'],[1,'カルマ（むずかしい）']],d:0},TL(0)],custom:1,
+G.fantastic4={name:'ファンタスティック4',tn:'ファンタス<br>ティック4',op:[{k:'m',l:'遊び方',c:[[2,'オラクル（やさしい）'],[0,'ルーレット（ふつう）'],[1,'カルマ（むずかしい）']],d:0},TL(0)],custom:1,
   deal(o,seed){const R={rs:seed};let e;do{e=shuffle(R,range(52).filter(c=>(rank(c)>=8||rank(c)===1)&&c!==26));e.unshift(26)}while(e.slice(21).every(c=>f4V(c)>10));
     const h=shuffle(R,range(52).filter(c=>rank(c)>=3&&rank(c)<=7)),p=h.splice(0,4);return mk('fantastic4',o,seed,{e,p,h:f4Ord(h.concat(52,53)),used:[0,0,0,0],hit:0,turn:1,lost:0,phase:'play',back:[],bag:[0,1,2,3],next:shuffle(R,[0,1,2,3])[0],last:-1,dead:0})},
   grid:()=>({w:7,h:7.45,max:96}),stock:()=>[3,0],
@@ -244,7 +245,7 @@ G.fantastic4={name:'ファンタスティック4',tn:'ファンタス<br>ティ�
     S.p.forEach((c,i)=>{const x=1.26+i*1.16;L.push({x,y:4.42});if(c!=null)C.push({c,x,y:4.42,u:1,s:'p'+i,z:z++,pick:u.sel.includes(i),dim:play&&!u.sw&&!!S.used[i]})});
     const n=S.h.length,per=n>9?Math.ceil(n/2):n,st=Math.min(.78,6/Math.max(1,per-1));S.h.forEach((c,j)=>{const r=j>=per?1:0,k=r?j-per:j,m2=r?n-per:per;C.push({c,x:3-(m2-1)*st/2+k*st,y:5.62+r*.62,u:1,s:'h'+c,z:z++,pick:c===u.hs,ok:S.phase==='refill'&&S.p.some(c=>c==null)||!!u.sw})});
     return{C,L}},
-  cmd(X,k){const S=X.S,u=this.ui(X);if(S.dead)return;
+  cmd(X,k){const S=X.S,u=this.ui(X);if(S.dead||u.busy)return;
     if(k==='fill'&&S.phase==='refill'){X.act({c:[],go(S){S.phase='play';S.back=[]}},'flip');return}
     if(S.phase!=='play')return;
     if(k==='form'){if(S.hit||!S.h.length)return;u.sw=1;u.sel=[];u.hs=null;X.draw();return}
@@ -252,7 +253,15 @@ G.fantastic4={name:'ファンタスティック4',tn:'ファンタス<br>ティ�
     if(k==='swap'&&u.sw&&u.hs!=null&&u.sel.length){const i=u.sel[0],c=u.hs;u.sw=0;u.sel=[];u.hs=null;this.turn(X,S=>{const j=S.h.indexOf(c);S.h[j]=S.p[i];S.p[i]=c;f4Ord(S.h)},[c]);return}
     if(k==='end'){if(!S.hit&&S.h.length){X.cb.say('攻撃か編成を、どちらかします');return}u.sel=[];this.turn(X,()=>{},[])}},
   /* ターンを終えて、エネミー・ターンへ。引いた2は、あとから戻して引きなおせない */
-  turn(X,f,c){const mv=X.S.mv;X.act({c,end:1,go(S){f(S);f4Enemy(S)}},'flip');const S=X.S;if(S.mv===mv)return;X.h=[];const g=(S.gone||[]).filter(c=>!f4J(c)).length,j=(S.gone||[]).length-g;X.cb.say(`${FD.SN[S.last]}の2　`+(g?`${FD.SN[S.last]}の${g}枚が去りました`:'同じマークはいません')+(j?'　ジョーカーも去りました':'')+(S.full?'　場札が戻ります':''));X.draw()},
+  turn(X,f,c){const S0=X.S,u=this.ui(X),pool=f4Pool(S0),at=Math.random()*pool.length|0,s=S0.fs!=null?S0.fs:pool[at];
+    const fin=()=>{u.busy=0;X.skip=null;const mv=X.S.mv;X.act({c,end:1,go(S){f(S);f4Enemy(S,s)}},'flip');const S=X.S;if(S.mv===mv)return;X.h=[];const g=(S.gone||[]).filter(c=>!f4J(c)).length,j=(S.gone||[]).length-g;X.cb.say(`${FD.SN[S.last]}の2　`+(g?`${FD.SN[S.last]}の${g}枚が去りました`:'同じマークはいません')+(j?'　ジョーカーも去りました':'')+(S.full?'　場札が戻ります':''));X.draw()};
+    if(S0.les||matchMedia('(prefers-reduced-motion:reduce)').matches){fin();return}
+    /* ルーレット：4つのマークを光が回り、だんだん遅くなって止まる */
+    const e=document.createElement('div'),m=pool.length,n=m>1?m*3+at:3;e.className='f4r';e.innerHTML=`<small>エネミー・ターン</small><div>${[0,1,2,3].map(k=>`<b class="u${k}${pool.includes(k)?'':' off'}">${FD.SU[k]}</b>`).join('')}</div><p>　</p>`;X.box.appendChild(e);u.busy=1;
+    const B=[...e.querySelectorAll('b')],lit=k=>B.forEach((b,i)=>b.classList.toggle('on',i===k));let k=0,tm=0,done=0;
+    const stop=()=>{if(done)return;done=1;clearTimeout(tm);lit(s);B[s].classList.add('hit');const w=range(4).filter(i=>S0.p[i]!=null&&(f4J(S0.p[i])||suit(S0.p[i])===s)).length;e.lastChild.textContent=`${FD.SN[s]}の2`+(w?`　${w}枚が去ります`:'　だれも去りません');e.classList.add(w?'bad':'safe');X.cb.snd('play');tm=setTimeout(()=>{e.remove();if(!X.gone&&X.S===S0)fin()},1050)};
+    const step=()=>{if(X.gone){e.remove();return}lit(pool[k%m]);if(k>=n){tm=setTimeout(stop,260);return}k++;tm=setTimeout(step,55+k*k*1.3)};
+    X.skip=()=>{if(!done)stop();else{clearTimeout(tm);e.remove();fin()}};step()},
   tap(X,src){const S=X.S,u=this.ui(X);if(!src||S.dead)return;const t=src[0],v=+src.slice(1);
     if(t==='p'){if(S.phase==='refill'){const k=S.back.indexOf(v);if(k<0){X.cb.say('残っている仲間は、そのままです');return}X.act({c:[S.p[v]],go(S){S.h.push(S.p[v]);f4Ord(S.h);S.p[v]=null;S.back.splice(S.back.indexOf(v),1)}});return}
       if(u.sw){u.sel=[v];X.draw();return}if(S.used[v]){X.cb.say('このターンは、もう使いました');return}
