@@ -505,3 +505,8 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 .bfx.stamp>div{padding:16px 40px 20px;max-width:88vw}.bfx.stamp small{font-size:13px;white-space:nowrap}.f4w strong{font-size:min(6.5vw,56px)}
 .bfx.shout>div{position:relative;background:none;border:0;border-radius:0;box-shadow:none;padding:min(9vw,52px) min(15vw,96px) min(10vw,58px);transform:rotate(-3deg);isolation:isolate;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.4))}
 .bfx.shout>div::before,.bfx.shout>div::after{content:"";position:absolute;z-index:-1;clip-path:polygon(50.0% 2.4%,58.3% 13.7%,71.2% 6.1%,73.0% 21.2%,87.8% 19.8%,84.5% 33.4%,95.5% 39.6%,89.0% 50.0%,95.5% 60.4%,84.8% 66.8%,86.5% 79.1%,73.0% 78.9%,70.8% 93.2%,59.0% 89.6%,50.0% 96.9%,41.6% 86.7%,28.9% 93.9%,24.3% 82.2%,12.1% 80.3%,15.3% 66.7%,1.3% 61.1%,13.3% 50.0%,1.7% 39.0%,15.8% 33.5%,13.3% 20.7%,26.9% 21.0%,29.4% 7.1%,41.0% 10.4%)}.bfx.shout>div::before{inset:0;background:#1b1110}.bfx.shout>div::after{inset:7px;background:#fffdf6}
+.bfx.ann{place-content:start stretch;background:none;padding-top:max(58px,14vh);animation:bfo 1.7s both}
+.bfx.ann>div{max-width:none;display:flex;justify-content:center;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 14px 11px;background:rgba(20,14,12,.94);border:0;border-block:2px solid var(--gold);border-radius:0;box-shadow:none;transform:none;animation:ani .3s ease-out both}
+.bfx.ann strong.an{font:700 min(6.4vw,30px)/1.3 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif!important;color:#fff;letter-spacing:.06em;white-space:normal;text-align:center}.bfx.ann small{font-size:14px;color:var(--gold);background:none;padding:0}
+@keyframes ani{from{transform:translateY(-120%)}}
+.bfx.ann{display:block}
