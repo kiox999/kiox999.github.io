@@ -123,8 +123,16 @@ const star=(id,w,o)=>w?st5('プレイ難易度',DF[id],DW[DF[id]])+(CF[id]?st5('
 const CH={sheriff:'官',fantastic4:'四',mstack:'協',multi:'積',tanuki:'狸',scoundrel:'悪',capture:'捕',acesup:'捨',montecarlo:'対',montana:'並',thieves:'賊',garden:'園',clock:'時',tricks3:'三',kaito:'盗',skat:'伏',roppyaku:'六',scopa:'掃',dou:'闘',cribbage:'釘',durak:'愚',hachi:'八',cricket:'的',dobon:'沈',indian:'額',usu:'鈍',gwhist:'独',ofc:'段',canasta:'籠',barbu:'髭',bridge:'約',koikoi:'来',mushi:'虫',hearts:'心',page:'頁',fifty:'止',gin:'組',highlow:'高',bacc:'庄',pyramid:'塔',tripeaks:'峰',golfs:'芝',tako:'蛸',n99:'九',keiba:'馬',ooru:'間',golf:'球',whist:'静',ohhell:'獄',buta:'豚',hanaawase:'花',oicho:'株',daifugo:'富',shichi:'七',baba:'婆',doubt:'嘘',shinkei:'憶',speed:'速',seven:'橋',napoleon:'皇',poker:'賭',blackjack:'廿一',klondike:'金',freecell:'空',spider:'蜘'};
 const NM=id=>(FD.games[id]||FD.sols[id]).name,SNM=id=>(FD.games[id]||FD.sols[id]||{}).sn||NM(id),NS=G=>G.ns||range(G.max-G.min+1,i=>G.min+i);
 /* 並べかえと絞りこみ。並びだけ覚えておき、絞りこみは開くたびに戻す */
-const CT=[['hana','花札'],['trump','トランプ'],['cash','カジノゲーム'],['sol','ソリティア']],ctOf=id=>FD.sols[id]?'sol':FD.games[id].cat==='hana'?'hana':FD.games[id].cash?'cash':'trump',FL={c:'',n:'',d:''};
-const ALL=()=>FD.order.concat(Object.keys(FD.sols)),plays=id=>(REC.g[id]||{}).n||0;
+/* 棚の見出しと並び。中は、有名・かんたんなものから重いものへ。新しいゲームはここに足す（書き忘れたものは、近い見出しの最後に出る） */
+const GR=[['std','定番トランプ','baba shinkei shichi daifugo speed doubt page buta usu n99'],
+  ['hana','花札','koikoi hanaawase mushi roppyaku hachi oicho'],
+  ['set','そろえて集める','tako fifty golf scopa seven gin cricket cribbage canasta ofc'],
+  ['trick','強い札で取り合う','hearts whist tricks3 gwhist ohhell tanuki napoleon barbu skat bridge'],
+  ['role','役割と駆け引き','dou durak kaito sheriff mstack'],
+  ['cash','カジノゲーム','blackjack poker highlow bacc keiba ooru indian dobon'],
+  ['sol','ソリティア','klondike spider freecell pyramid tripeaks golfs montecarlo acesup clock garden montana thieves multi fantastic4 capture scoundrel']].map(([k,t,l])=>[k,t,l.split(' ')]),
+  CT=GR.map(([k,t])=>[k,t]),ctOf=id=>(GR.find(g=>g[2].includes(id))||[FD.sols[id]?'sol':FD.games[id].cat==='hana'?'hana':FD.games[id].cash?'cash':'std'])[0],FL={c:'',n:'',d:''};
+const ALL=()=>{const A=FD.order.concat(Object.keys(FD.sols));return GR.flatMap(([k,,l])=>l.filter(id=>A.includes(id)).concat(A.filter(id=>!l.includes(id)&&ctOf(id)===k)))},plays=id=>(REC.g[id]||{}).n||0;
 /* 看板の名前：いちばん長い行の字数（半角は0.7字）を渡して、幅に収まる大きさにする */
 const sign=t=>{const L=t.split('<br>'),n=Math.max(...L.map(x=>[...x].reduce((a,c)=>a+(c.charCodeAt(0)<256?.7:1),0)));return`<span class="nr"><b${L.length>1?' class="two"':''} style="--n:${n}">${t}</b></span>`};
 const tile=(id,n)=>`<button type="button" class="tile y${n%5}" data-g="${id}"><span class="aw"></span><span class="lt" aria-hidden="true">${CH[id]}</span>${sign((FD.games[id]||FD.sols[id]||{}).tn||NM(id))}<span class="art"><img src="shots/${id}.webp?v=753f6c" width="436" height="314" loading="lazy" decoding="async" alt="" draggable="false"></span><span class="dai"><small>${FD.games[id]?FD.games[id].sub:'1人'}</small></span><span class="cp">${star(id)}${LEAD[id]}</span></button>`;
