@@ -14,7 +14,13 @@ let cur=null,room=null,sol=null,pick=null;
 /* ---- 音 ---- */
 /* 効果音はすべて1本にまとめて、大きすぎる音と重なりをおさえてから出す（BGMは別） */
 let MO=null;const OUT=a=>{if(MO&&MO.context===a)return MO;const g=a.createGain(),c=a.createDynamicsCompressor();c.threshold.value=-18;c.knee.value=8;c.ratio.value=14;c.attack.value=.002;c.release.value=.2;g.gain.value=.9;g.connect(c).connect(a.destination);return MO=g};
-let AC=null;const ctx=()=>SET.sv>0||SET.cv>0?mctx():null,mctx=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC};
+let AC=null;const ctx=()=>SET.sv>0||SET.cv>0?mctx():null,mctx=()=>{try{if(AC&&AC.state==='closed')AC=null;AC=AC||new(window.AudioContext||window.webkitAudioContext)();acUp()}catch(e){AC=null}return AC};
+/* iPad・iPhoneでは、ほかのアプリから戻ると音の出口が 'interrupted' のまま止まる。戻ったときと画面に触れたときに動かし、それでも進まなければ作りなおす */
+let acSick=0,acT=0;const acUp=()=>{if(AC&&AC.state!=='running'){const p=AC.resume();if(p&&p.catch)p.catch(()=>{})}};
+function acWake(){if(!AC)return;const a=AC,t=a.currentTime;acUp();clearTimeout(acT);acT=setTimeout(()=>{if(AC===a&&!document.hidden)acSick=a.state==='running'&&a.currentTime>t?0:1},450)}
+function acNew(){acSick=0;const o=AC;if(bgN){if(BG[bgN.k].b)BG[bgN.k].p=bgP(bgN);bgN=null}AC=null;try{o.close()}catch(e){}if(mctx()){bgm(bgW,1);acWake()}}
+['pointerdown','pointerup','touchend','click','keydown'].forEach(k=>addEventListener(k,()=>{if(!AC)return;if(acSick&&k!=='pointerdown')acNew();else if(AC.state!=='running')acWake()},{capture:true,passive:true}));
+addEventListener('pageshow',e=>{if(e.persisted){acWake();bgm(bgW,1)}});addEventListener('focus',()=>{if(AC&&AC.state!=='running')acWake()});
 addEventListener('pointerdown',()=>{if(ctx())seLoad()},{once:true,capture:true});
 /* 弦をはじく音（合図・勝ち負け）。一度作ったら使い回す */
 const PK={};const pluck=(f,t=0,v=.5,d=.9)=>{const a=ctx();if(!SET.sv||!a||a.state!=='running')return;const k=f+'|'+d;let b=PK[k];if(!b){const R=a.sampleRate,n=R*d|0,N=Math.round(R/f),y=(b=PK[k]=a.createBuffer(1,n,R)).getChannelData(0);let p=0;for(let i=0;i<N;i++){p+=((Math.random()*2-1)-p)*.22;y[i]=p}let m=0;for(let i=0;i<N;i++)m+=y[i]/N;for(let i=0;i<N;i++)y[i]-=m;for(let i=N;i<n;i++)y[i]=(y[i-N]*.5+y[i-N+1]*.5)*.9965;let M=0;for(const x of y)M=Math.max(M,Math.abs(x));for(let i=0;i<n;i++)y[i]*=.4/M*Math.min(1,i/(R*.014))*Math.min(1,(n-i)/(R*.12))}
@@ -62,9 +68,9 @@ SND.ann=()=>{tn('sine',659.3,659.3,.05,.32,.05);tn('sine',523.3,523.3,.05,.5,.27
 SND.stamp=ok=>{tn('sine',165,52,.12,.2,.1);tn('triangle',300,120,.04,.06,.1);if(ok){tn('sine',523.3,523.3,.05,.16,.38);tn('sine',784,784,.05,.4,.5)}else tn('sine',246.9,185,.065,.42,.38)};
 SND.baba=()=>{tn('sine',392,147,.07,.5,.05);tn('triangle',196,98,.04,.3,.5)};
 SND.buta=()=>{const a=ctx(),L=puB.filter(Boolean);if(!SET.sv||!a||a.state!=='running')return;if(!L.length){SND.acc();return}const s=a.createBufferSource(),g=a.createGain();s.buffer=L[Math.random()*L.length|0];s.playbackRate.value=.95+Math.random()*.12;g.gain.value=.36*SET.sv/50;s.connect(g).connect(OUT(a));s.start(a.currentTime+.18)};
-/* クリケットの拍手。名前が出そろうところで入って、2秒半で消える */
+/* クリケットとファンタジーランドの拍手。名前が出そろうところで入って、2秒半で消える */
 let clB=[];const clLoad=()=>{const a=ctx();if(!a||clB.length)return;clB=[0,0];clB.forEach((_,i)=>fetch(`se/clap${i+1}.m4a`).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(b=>clB[i]=b).catch(()=>{}))};
-SND.clap=()=>{const a=ctx(),L=clB.filter(Boolean);if(!SET.sv||!a||a.state!=='running'||!L.length)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=L[Math.random()*L.length|0];g.gain.value=.45*SET.sv/50;s.connect(g).connect(OUT(a));s.start(a.currentTime+.7)};
+SND.clap=(d=.7)=>{const a=ctx(),L=clB.filter(Boolean);if(!SET.sv||!a||a.state!=='running'||!L.length)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=L[Math.random()*L.length|0];g.gain.value=.45*SET.sv/50;s.connect(g).connect(OUT(a));s.start(a.currentTime+d)};
 const EVS={deal:'deal',play:'card',put:'card',get:'take',flip:'draw',draw:'draw',meld:'fan',pair:'take',take:'take',chip:'chip',settle:'pot',rev:'acc',koi:'acc',doubt:'acc',cut:'acc',yaku:'acc',coin:'chip'};
 
 /* ---- BGM ---- 頭（f）から鳴らし、s〜e をくり返す。前奏つきの曲は f:0（_tools/mkloop*.py） */
@@ -81,7 +87,7 @@ function bgm(k,re){bgW=k||'';const on=SET.bv>0&&k&&!document.hidden;
   bgLoad(k).then(ok=>ok&&go())}
 /* 先に読んでおく（最終結果の曲は、対戦が終わった時点で読みはじめる） */
 const bgLoad=k=>{const B=BG[k],a=mctx();if(!a||!SET.bv)return Promise.resolve(0);return B.l=B.l||fetch(B.u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>a.decodeAudioData(b,y,n))).then(b=>{B.b=b;return 1}).catch(()=>{B.l=0;return 0})};
-document.addEventListener('visibilitychange',()=>bgm(bgW));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)acWake();bgm(bgW,1)});
 /* ---- アプリとして入れる ---- ブラウザが対応していれば確認画面を出し、なければ入れ方を案内する */
 let ip=null;const isApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,instB=()=>{$('#inst').hidden=isApp()};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;instB()});addEventListener('appinstalled',()=>{ip=null;$('#inst').hidden=true;shut();toast('アプリを入れました')});
@@ -215,7 +221,7 @@ function onPack(p){
     if(x.s>=0&&x.x&&!(V.g==='fuse'&&x.t==='rev')&&!(V.g==='ofc'&&x.s===me&&x.t==='say'))cur.bub[x.s]={x:x.x,t:Date.now()+1700};else if(x.x&&x.s<0&&!(V.g==='fuse'&&x.t==='cut'))toast(x.x)});
   if(V.g==='cricket'&&V.phase==='tally'&&V.gain&&cur.ty!==V.k){cur.ty=V.k;SND.tally(V.gain)}else if(V.g==='cricket'&&V.phase==='play')cur.ty=-1;
   /* オールは1人ずつ勝負が続くので、ほかの人のチップや結果の音は鳴らさない（めくる音だけ） */
-  const nq=V.g==='ooru'?ne.filter(x=>x.t==='deal'||x.s===me||x.t==='flip'||x.t==='yaku').map(x=>x.s===me||x.t==='deal'?x:{t:'flip'}):ne,sd=[...new Set(nq.map(x=>EVS[x.t]).filter(Boolean))];const pig=V.g==='buta'&&ne.some(x=>x.t==='doubt');if(V.g==='buta')puLoad();if(V.g==='cricket')clLoad();
+  const nq=V.g==='ooru'?ne.filter(x=>x.t==='deal'||x.s===me||x.t==='flip'||x.t==='yaku').map(x=>x.s===me||x.t==='deal'?x:{t:'flip'}):ne,sd=[...new Set(nq.map(x=>EVS[x.t]).filter(Boolean))];const pig=V.g==='buta'&&ne.some(x=>x.t==='doubt');if(V.g==='buta')puLoad();if(V.g==='cricket'||V.g==='ofc')clLoad();
   /* 演出が出るときは、演出のほうの音だけにする */const own=ne.some(x=>['koi','rev','cut','doubt'].includes(x.t)&&x.x),acc=sd.includes('acc')&&(pig||!own);(acc?[pig?'buta':'acc']:sd.filter(x=>x!=='acc').slice(0,2)).forEach(x=>SND[x==='deal'&&V.round<=1&&!env.hana?'shuf':x]());
   /* 専用の演出があるもの（GAME ON、うすのろの文字）は、ふつうの大きい文字を重ねない */
   const sp=ne.filter(x=>['koi','rev','cut','doubt','win'].includes(x.t)&&x.x&&x.x!=='GAME ON'&&!(V.g==='usu'&&x.t==='doubt')).pop();
@@ -246,7 +252,7 @@ function ofcFan(V,me,ne){const P=$('#play'),E=V.phase==='end',inF=E?V.sum.was[me
   if(E&&ne.some(x=>x.t==='win')&&V.sum.fan[me]){const was=V.sum.was[me],b=V.row[me][FD.ofc.key(V.row[me],was)];fxT=Math.max(fxT,Date.now()+2900);setTimeout(()=>{if(cur===c)add('ftk',`<div><p>招待券</p><section><small>${was?'次の回も':'次の回'}</small><strong>FANTASY<br>LAND</strong><span class="set" style="--cw:min(${b.length>3?8.4:10.5}vw,${b.length>3?40:50}px)">${b.map(x=>FD.card(x,{k:''})).join('')}</span></section><em>${was?'続行':'入場'}</em></div>`,2700,SND.ftick)},250)}
   if(!inF){if(P.classList.contains('fland')){P.classList.remove('fland');bgm(bgOf('ofc'),1)}c.fls=0;return}
   if(V.phase==='put'&&ne.some(x=>x.t==='deal')){c.fls=(c.fls||0)+1;const n=c.fls;fxT=Math.max(fxT,Date.now()+3000);
-    setTimeout(()=>{if(cur!==c)return;add('flc',`<i></i><i></i><div><strong>${L('FANTASY',.62)}</strong><strong>${L('LAND',.95)}</strong><span>${n>1?n+'回つづけて！':'13枚まるごと！'}</span></div><aside>${FD.range(34,i=>`<s style="left:${(i*37+11)%100}%;--d:${(2.05+(i*7%10)*.05).toFixed(2)}s;--x:${(i*53%120)-60}px;--c:${['#ffd34d','#fff6dd','#f0603a','#3fb7a6'][i%4]}"></s>`).join('')}</aside>`,4300,SND.fland)},60);
+    setTimeout(()=>{if(cur!==c)return;add('flc',`<i></i><i></i><div><strong>${L('FANTASY',.62)}</strong><strong>${L('LAND',.95)}</strong><span>${n>1?n+'回つづけて！':'13枚まるごと！'}</span></div><aside>${FD.range(34,i=>`<s style="left:${(i*37+11)%100}%;--d:${(2.05+(i*7%10)*.05).toFixed(2)}s;--x:${(i*53%120)-60}px;--c:${['#ffd34d','#fff6dd','#f0603a','#3fb7a6'][i%4]}"></s>`).join('')}</aside>`,4300,()=>{SND.fland();SND.clap(1.3)})},60);
     setTimeout(()=>{if(cur===c){P.classList.add('fland');bgm('yoru',1)}},620)}
   /* 再開や途中からのときは、幕なしで切りかえる */else if(!P.classList.contains('fland')&&!c.fls){c.fls=1;P.classList.add('fland');bgm('yoru',1)}}
 
@@ -391,6 +397,22 @@ const Lb={share,start:startRoom,ask(){askLeave()},leave(){shut();ls('fuda-live',
   again(){const c=cur;c.H.stop();clearTimeout(c.sh);if(!startRoom())Lb.back()}};
 /* 早い者勝ちのゲームは、押した瞬間に動かす。指を離すまで待つと、その間にほかの人の手で画面が描きなおされて、押したことにならない */
 const live=b=>b&&cur&&cur.pack&&FD.games[cur.pack.V.g].live&&!b.disabled;
+/* 札をつかんで運ぶ（UI に drag があるゲームだけ）。動かさずに離したら、いつものタップになる */
+let dg=null,dgT=0;const kEl=c=>$(`#tbl [data-k="t${c}"]`);
+function drag(e,b,a,c){if(dg)return;const C=cur,x0=e.clientX,y0=e.clientY,id=e.pointerId,tc=e.pointerType!=='mouse',D=()=>FD.UI[C.pack.V.g].drag,ok=()=>cur===C&&D().can(C.pack.V,C.pack.me,c);
+  const r=b.getBoundingClientRect(),ox=x0-r.left-r.width/2,oy=y0-r.top-r.height/2;let g=null,w=r.width,h=r.height,cx=0,cy=0;dg={c};
+  const mark=()=>{document.querySelectorAll('#tbl .drop,#tbl .swp').forEach(x=>x.classList.remove('drop','swp'));if(!g||!ok())return null;const t=D().at(C.pack.V,C.pack.me,C.s,c,cx,cy);if(t&&t.el)t.el.classList.add('drop');if(t&&t.sw!=null){const s=kEl(t.sw);if(s)s.classList.add('swp')}const o=kEl(c);if(o)o.classList.add('lift');return t};
+  const mv=v=>{if(v.pointerId!==id)return;const dx=v.clientX-x0,dy=v.clientY-y0;if(!g){if(Math.hypot(dx,dy)<7)return;if(!ok()){end();return}
+      g=document.createElement('div');g.className='dgh';const im=(kEl(c)||b).querySelector('img');w=Math.max(w,54);h=w*1.42;g.style.cssText=`width:${w}px;height:${h}px`;if(im)g.appendChild(im.cloneNode());$('#play').appendChild(g)}
+    /* 指で隠れないように、タッチのときは札を少し上に出す */cx=v.clientX-(tc?0:ox);cy=v.clientY-(tc?h*.55:oy);g.style.transform=`translate(${cx-w/2}px,${cy-h/2}px)`;mark()};
+  const end=()=>{['pointermove','pointerup','pointercancel'].forEach((k,i)=>removeEventListener(k,[mv,up,up][i]));dg=null;if(g)g.remove();document.querySelectorAll('#tbl .lift,#tbl .drop,#tbl .swp').forEach(x=>x.classList.remove('lift','drop','swp'))};
+  const up=v=>{if(v.pointerId!==id)return;dgT=Date.now();if(!g){end();if(v.type==='pointerup'&&ok()){C.s.hb='';FD.UI[C.pack.V.g].on(C.pack.V,C.pack.me,C.s,a,String(c));render()}return}const t=v.type==='pointerup'?mark():null;/* 離した場所から、置き場所まで動かす */const o=kEl(c);if(o){const q=o.getBoundingClientRect();o.style.transform=`translate(${cx-q.left-q.width/2}px,${cy-q.top-q.height/2}px)`}
+    end();if(cur!==C)return;if(t&&ok()){D().put(C.pack.V,C.pack.me,C.s,c,t);SND.card()}render()};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+/* 札は指を離したときにもう動かしているので、そのあとに来るクリックは使わない */
+addEventListener('click',e=>{const t=Date.now()-dgT;if(!e.detail||t>500)return;const b=e.target.closest&&e.target.closest('#tbl [data-a]'),D=cur&&cur.pack&&FD.UI[cur.pack.V.g].drag;if(t<80||b&&D&&D.by.includes(b.dataset.a.split(':')[0])){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('#tbl'))e.preventDefault()});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('#tbl [data-a]');if(!b||e.button||!cur||!cur.pack)return;const{V,me}=cur.pack,D=FD.UI[V.g].drag,[a,c]=b.dataset.a.split(':');if(D&&D.by.includes(a)&&D.can(V,me,+c))drag(e,b,a,+c)});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('#tbl [data-a]');if(!live(b)||e.button)return;const s=b.dataset.a,i=s.indexOf(':'),{V,me}=cur.pack,a=i<0?s:s.slice(0,i);if(['cap','no','sheet'].includes(a))return;const r=FD.UI[V.g].on(V,me,cur.s,a,i<0?'':s.slice(i+1));if(r)act(r);else render()});
 document.addEventListener('click',e=>{if(e.detail&&live(e.target.closest('#tbl [data-a]'))&&!/^(cap|no|sheet)/.test(e.target.closest('#tbl [data-a]').dataset.a))return;
   const g=e.target.closest('[data-g]');if(g){if(inRoom())Lb.game(g.dataset.g);else{pick=null;setup(g.dataset.g)}return}

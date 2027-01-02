@@ -598,3 +598,6 @@ body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-
 .ofb.fh .ofl{min-height:0}@media(max-width:700px){.ofb.fh{gap:5px}}
 #tbl:has(.ofb.sd){grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto;column-gap:10px;max-width:none}#tbl:has(.ofb.sd)>*{grid-column:1}#tbl:has(.ofb.sd)>.mid{grid-column:2;grid-row:1/-1}#tbl:has(.ofb.sd)>.sts{grid-row:1}#tbl:has(.ofb.sd)>.low{grid-row:2}#tbl:has(.ofb.sd)>.msg{grid-row:3;align-self:center}#tbl:has(.ofb.sd)>.hand{grid-row:4}#tbl:has(.ofb.sd) .seat{display:flex;gap:8px;flex-wrap:wrap;align-content:flex-start;padding:4px 8px}#tbl:has(.ofb.sd) .seat .ofo{margin:0}#tbl:has(.ofb.sd) .ofo .tx{width:16px;height:20px;font-size:11px}#tbl:has(.ofb.sd) .ofo .tx i{font-size:8px}.ofb.sd .ofl{min-height:0}
 .ofl{min-width:0}.ofl small{max-width:100%;overflow-wrap:anywhere}
+/* 札をつかんで運ぶ（OFC） */
+#tbl:has(.ofb) .hand button.c,.ofc .pend{touch-action:none;-webkit-touch-callout:none}.dgh{position:fixed;left:0;top:0;z-index:55;pointer-events:none;border-radius:6px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}.dgh img{width:100%;height:100%;display:block}
+.c.lift{opacity:.25}.ofr.drop{box-shadow:0 0 0 3px var(--gold);background:rgba(255,211,77,.16)}.c.swp{outline:3px solid #fff;outline-offset:1px;filter:brightness(.7)}
