@@ -145,7 +145,7 @@ x 本剤過敏、高ビリルビン血症の低出生体重児・新生児
 a 偽胆石（胆泥）、過敏症、下痢、ビタミンK欠乏
 i カルシウム含有の注射剤・輸液（同時投与しない・配合不可。新生児で結晶による死亡例）、利尿薬（腎障害）
 m 1日1回で済み、外来でも使える。肺炎・腎盂腎炎・髄膜炎・淋菌に
-v 2026-12-18 | ロセフィン静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049429
+v 2027-01-02 | ロセフィン静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049429
 os FDA添付文書（ceftriaxone） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96f3fc1e-84f4-4e9b-91ac-19a1692f227a／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080／／CDC 性感染症治療ガイドライン（淋菌） | https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm
 ab CTRX, セフトリ
 
@@ -176,12 +176,12 @@ o 発熱性好中球減少症：1回2gを8時間ごと
 o 緑膿菌：1回2gを8時間ごと
 o 細菌性髄膜炎：1日6g（1回2gを8時間ごと）
 r CCr 30〜50：1回0.5g（重症・FNは1g）を12時間ごと、10〜30：0.5gを12時間ごと、<10・透析：0.5gを24時間ごと（透析後）。腎障害で脳症に注意
-p 小児の用量は添付文書では未確立。ガイドラインでは1回50mg/kgを8〜12時間ごと
-x セフェム過敏
+p 添付文書に小児の用量はない。FDAは1回50mg/kgを12時間ごと（発熱性好中球減少・緑膿菌の肺炎は8時間ごと）、成人量まで
+x 本剤過敏（ほかのセフェム・ペニシリンの過敏は慎重に）
 a 脳症（意識障害・ミオクローヌス、特に腎機能低下時）、過敏症
-i 特になし
+i フロセミドなどの利尿薬（腎障害）
 m 緑膿菌とグラム陽性菌の両方に。発熱性好中球減少の初期治療に
-v 2026-12-18 | セフェピム塩酸塩静注用「サンド」（先発マキシピームはKEGGに掲載なし） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057883
+v 2027-01-02 | セフェピム塩酸塩静注用「サンド」（先発マキシピームはKEGGに掲載なし） | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00057883
 os FDA添付文書（cefepime） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f64c181e-28c5-48ab-aa67-5ca0e3fd079c／／IDSA 細菌性髄膜炎ガイドライン（2004） | https://academic.oup.com/cid/article/39/9/1267/402080
 ab CFPM
 
@@ -192,12 +192,12 @@ d 敗血症・肺炎：1回3gを1日3回、60分かけて
 o 尿路・腹腔内感染：1回1.5gを8時間ごと、1時間で点滴（腹腔内はメトロニダゾール併用）
 o 院内肺炎・人工呼吸器関連肺炎：1回3gを8時間ごと
 r 尿路・腹腔内：CCr 30〜50は1回750mg、15〜29は1回375mg、透析は初回750mg・以後150mg（各1日3回）／／敗血症・肺炎：CCr 30〜50は1回1.5g、15〜29は1回750mg、透析は初回2.25g・以後450mg（各1日3回）
-p 小児の用量は決まっていない
+p 国内では小児の用量は決まっていない。FDAは腹腔内・尿路感染に1回30mg/kg（1.5gまで）を8時間ごと
 x 本剤・セフェム過敏、ほかのβラクタム（ペニシリン・カルバペネムなど）への重篤な過敏症
 a 下痢、悪心、頭痛
-i 特になし
+i プロベネシド（タゾバクタムの濃度上昇）
 m 耐性緑膿菌・ESBL産生菌に。感染症科と相談して使う薬
-v 2026-12-18 | ザバクサ配合点滴静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067880
+v 2027-01-02 | ザバクサ配合点滴静注用 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00067880
 os FDA添付文書（Zerbaxa） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70ac1d90-eff3-4f0b-9f46-5846c571b32f
 ab CTLZ/TAZ
 

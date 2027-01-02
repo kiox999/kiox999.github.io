@@ -51,13 +51,13 @@ r 高度の腎障害（CCr≦30など）では血中濃度が持続。高齢者�
 p 小児：1日40〜80mg/kgを3〜4回に。重症は1日160mg/kg、化膿性髄膜炎は200mg/kgまで（1日4gまで）／／新生児：1回20mg/kgを、0日齢は1日1〜2回、1〜7日齢は2〜3回、8日齢以降は3〜4回（重症は1回40mg/kgまで）
 x 本剤過敏
 a 過敏症、下痢、けいれん（腎障害）
-i 特になし
+i フロセミドなどの利尿薬（腎障害）
 m 緑膿菌とグラム陽性菌の両方に
 pc 通常 ; 40-80 mg/kg/日 分3 ; 3〜4回に分けて静注 ; 上限 4000mg/日
 pc 重症 ; 160 mg/kg/日 分4 ; 3〜4回に分けて静注 ; 上限 4000mg/日
 pc 髄膜炎 ; 200 mg/kg/日 分4 ; 3〜4回に分けて静注 ; 上限 4000mg/日
 pc 新生児 ; 20 mg/kg/回 ; 日齢で1日1〜4回（上限 40mg/kg/回）
-v 2026-12-18 | ファーストシン静注用0.5g・1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071694
+v 2027-01-02 | ファーストシン静注用0.5g・1g | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071694
 ab CZOP
 
 @ セフィデロコル | cefiderocol | フェトロージャ | シデロフォアセフェム
@@ -256,13 +256,13 @@ r 高度の腎障害では減量し間隔をあける
 p 小児（細粒）：1回1.5〜3mg/kgを1日2回。重症は1回6mg/kgを1日2回
 x 本剤過敏
 a 下痢、皮疹
-i 特になし
+i ワルファリン（作用が強まるおそれ）
 m 淋菌などで使われてきた
-pc 通常 ; 1.5-3 mg/kg/回 ; 1日2回 ;  ; 50mg/g 細粒5%
-pc 重症 ; 6 mg/kg/回 ; 1日2回 ;  ; 50mg/g 細粒5%
-v 2026-12-18 | セフスパン細粒50mg・カプセル50mg・100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00004392
+v 2027-01-02 | セフスパン細粒50mg・カプセル50mg・100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00004392
 os FDA添付文書（cefixime） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec／／CDC 性感染症治療ガイドライン（淋菌） | https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm
 ab CFIX
+pc 通常 ; 1.5-3 mg/kg/回 ; 1日2回 ; 上限 100mg/回 ; 50mg/g 細粒5%
+pc 重症 ; 6 mg/kg/回 ; 1日2回 ; 上限 200mg/回 ; 50mg/g 細粒5%
 
 @ セフテラムピボキシル | cefteram pivoxil | トミロン | 第3世代セフェム（経口）
 f 錠50・100mg／細粒小児用20%

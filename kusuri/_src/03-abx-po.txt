@@ -68,7 +68,8 @@ ab CEX
 
 @ セファクロル | cefaclor | ケフラール, L-ケフラール | 第1世代セフェム
 f カプセル250mg／細粒小児用10%（100mg/g）／徐放顆粒
-d 1日750mgを3回に分けて（成人・20kg以上の小児）。重症は1日1500mgまで
+d カプセル・細粒：1日750mgを3回に分けて（成人・20kg以上の小児）。重症は1日1500mgまで
+d L-ケフラール：1日750mgを朝・夕食後の2回に分けて。重症は1日1500mgまで（肺炎・尿路感染の適応はない）
 o 一般的な感染症：1回250mgを8時間ごと
 o 重症（肺炎など）：1回500mgを8時間ごと
 r 高度の腎障害では減量か間隔をあける
@@ -76,9 +77,9 @@ p 1日20〜40mg/kgを3回に分けて
 pc 一般 ; 20-40 mg/kg/日 分3 ; 1日3回 ; 上限 1500mg/日 ; 100mg/g 細粒小児用10%
 x 本剤過敏
 a 血清病様反応（小児）、下痢、皮疹
-i 特になし
+i L-ケフラール：制酸剤（同時に飲まない）
 m 血清病様反応が他のセフェムより多い
-v 2026-12-18 | ケフラールカプセル250mg・細粒小児用100mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00044326
+v 2027-01-02 | ケフラールカプセル250mg・細粒小児用100mg・L-ケフラール顆粒 | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00044326, https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043842, https://www.kegg.jp/medicus-bin/japic_med?japic_code=00043728
 os FDA添付文書（セファクロル） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f61354e-bcb0-41aa-955f-51eabc11387b
 ab CCL
 
@@ -246,9 +247,9 @@ r 高度の腎障害では減量か間隔をあける
 p 小児・妊婦は禁忌（炭疽のみ例外。CDCは小児の炭疽に1回15mg/kgを1日2回、成人量まで）
 x 本剤過敏、ケトプロフェン（注・坐剤）・チザニジン・ロミタピド併用、妊婦・小児（炭疽を除く）
 a QT延長、腱障害、低血糖、けいれん
-i チザニジン（禁忌）、テオフィリン（濃度上昇）、制酸剤・鉄（吸収低下）
-m 緑膿菌に使える経口薬。肺炎球菌には弱い
-v 2026-12-18 | シプロキサン錠100mg・200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049279
+i チザニジン・ロミタピド・ケトプロフェン（注・坐剤）（禁忌）、テオフィリン（濃度上昇）、ワルファリン・SU薬（作用が強まる）、NSAIDs（けいれん）、ステロイド（腱障害）、クラスIA・III抗不整脈薬（QT延長）、制酸剤・鉄（吸収低下。2時間以上あける）
+m 緑膿菌に使える経口薬。肺炎球菌には弱い。小児の尿路感染・嚢胞性線維症には注射がある
+v 2027-01-02 | シプロキサン錠100mg・200mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00049279
 os FDA添付文書（シプロフロキサシン錠） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68
 ab CPFX, シプロ
 

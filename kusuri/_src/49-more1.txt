@@ -41,26 +41,26 @@ ab PAPM/BP
 
 @ リンコマイシン | lincomycin | リンコシン | リンコマイシン系
 f 注300・600mg、1・1.5g／カプセル250mg
-d 点滴：1回600mgを1日2〜3回
+d 点滴：1回600mgを1日2〜3回。100mL以上に薄め、600mgあたり1時間以上かけて（急速静注は心停止のおそれ）
 d 筋注：1回300mgを1日2〜3回、または1回600mgを1日2回
 d 内服：1日1.5〜2gを3〜4回に分けて
 o 筋注：600mgを24時間ごと、重症は12時間ごと以上
 o 点滴：600mg〜1gを8〜12時間ごと（1gあたり100mL以上で1時間以上）
 o 最大：1日8gまで
-r 減量不要（半減期は延びることがある）
+r 添付文書に減量の数値はない（半減期が延びるおそれ）。FDAは重い腎障害で通常の25〜30%に減量
 p 筋注：1回10〜15mg/kgを1日2〜3回。内服：1日20〜30mg/kgを3〜4回に
 x 本剤・クリンダマイシンに過敏症の既往、エリスロマイシン投与中
-a 下痢・CDI
+a 下痢・CDI、心停止（急速静注）
 i エリスロマイシン（禁忌）、筋弛緩薬
 m クリンダマイシンが主
 
 
 # abxpo | x | x
-pc 小児 筋注 ; 10-15 mg/kg/回 ; 1日2〜3回筋注
-pc 小児 内服 ; 20-30 mg/kg/日 分3 ; 分3〜4
-v 2026-12-18 | リンコシン注射液／カプセル250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054325
+v 2027-01-02 | リンコシン注射液／カプセル250mg | https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054325, https://www.kegg.jp/medicus-bin/japic_med?japic_code=00054324
 os FDA添付文書（リンコマイシン注） | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61f4851d-d919-400d-912a-05eb9dca11d4
 ab LCM
+pc 小児 筋注 ; 10-15 mg/kg/回 ; 1日2〜3回筋注 ; 上限 600mg/回
+pc 小児 内服 ; 20-30 mg/kg/日 分3 ; 分3〜4 ; 上限 2000mg/日
 
 @ オフロキサシン | ofloxacin | タリビッド | ニューキノロン系
 f 錠100mg
