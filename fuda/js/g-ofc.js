@@ -48,6 +48,10 @@ function land(cs,n){let b=-1e9,bw=null;const five=FD.combos(cs,5).map(h=>[val(h)
   for(const[v2,h2]of L){const rest=cs.filter(c=>!h2.includes(c));for(const m of FD.combos(rest,5)){const v1=val(m);if(v1>v2)continue;const t=rest.filter(c=>!m.includes(c)),v0=val(t);if(v0>v1)continue;const s=worth([v0,v1,v2],n,true);if(s>b){b=s;bw=[t,m,h2]}}}
   return bw||finish([[],[],[]],cs,n,true,true)}
 FD.ofc.land=land;
+/* どこで強さの順が崩れたか */
+FD.ofc.why=b=>{const v=b.map(val),R=['上','中','下'],i=v[1]>v[2]?1:v[0]>v[1]?0:-1;if(i<0)return'';const x=FD.pkName(v[i]),y=FD.pkName(v[i+1]);return x===y?`${R[i]}も${R[i+1]}も${x}で、${R[i]}のほうが強い`:`${R[i]}の${x}が、${R[i+1]}の${y}より強い`};
+/* 手にある札の置き方で、バーストしないものがあるか */
+FD.ofc.safe=(rows,cs)=>cs.length>5||ways(rows,cs).some(w=>!foul(rows.map((r,i)=>r.concat(w[i]))));
 
 FD.reg({
   id:'ofc',cat:'trump',name:'オープンフェイス・チャイニーズポーカー・ターボ',tn:'オープンフェイス<br>ポーカー・ターボ',sn:'OFCターボ',min:2,max:4,n:3,sub:'2〜4人',lv:true,
@@ -67,7 +71,8 @@ FD.reg({
     d.forEach((x,q)=>S.tot[q]+=x);const f=S.row.map(foul),was=S.fan.slice();S.fan=S.row.map((b,q)=>!!S.o.fl&&!f[q]&&(was[q]?stay(b):enter(b)));S.sum={d,D,foul:f,roy:S.row.map((b,q)=>f[q]?[0,0,0]:b.map((r,i)=>roy(i,val(r)))),fan:S.fan.slice(),was};S.phase='end';const m=Math.max(...d);ev(S,'win',d.filter(x=>x===m).length===1?d.indexOf(m):-1);
     S.fan.forEach((x,q)=>{if(x)ev(S,'say',q,was[q]?'ファンタジーランド続行':'ファンタジーランドへ')});if(S.round>=S.o.len)FD.finish(S,S.tot)},
   next(S){if(S.phase==='end'&&!S.over)this.deal(S)},
-  def(S,p){const w=[[],[],[]];S.get[p].slice().sort((a,b)=>hv(b)-hv(a)).forEach(c=>{const i=[2,1,0].find(i=>S.row[p][i].length+w[i].length<CAP[i]);w[i].push(c)});return S.fan[p]?{t:'set',r:land(S.get[p],S.n)}:{t:'set',r:w}},
+  /* 時間切れ：なるべくバーストしない置き方にする */
+  def(S,p){const g=S.get[p];return{t:'set',r:S.fan[p]?land(g,S.n):choose(S.row[p],g,new Set(S.row.flat(2).concat(g)),S.n,()=>rnd(S),0)}},
   view(S,p){const V=clone(S);V.rs=0;V.deck=S.deck.length;V.get=S.get.map((g,q)=>q===p?g:g.length);V.set=S.set.map((x,q)=>q===p?x:x?1:null);return V},
   cpu(V,p,r,lv){const g=V.get[p];if(V.fan[p])return{t:'set',r:land(g,V.n)};const seen=new Set(V.row.flat(2).concat(g));return{t:'set',r:choose(V.row[p],g,seen,V.n,r,lv,false)}}
 });

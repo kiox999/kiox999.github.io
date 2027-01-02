@@ -14,15 +14,16 @@ UI.ofc={cw:62,draw(V,me,s){const g=Array.isArray(V.get[me])?V.get[me]:[],my=V.ph
   return{top:rd(V),seats:seats(V,q=>{const f=V.row[q].every((r,i)=>r.length===O.CAP[i])&&O.foul(V.row[q]);return{on:V.phase==='put'&&!V.set[q]&&(Array.isArray(V.get[q])?V.get[q].length:V.get[q])>0,t:num(V.tot[q],'点'),h:`<div class="ofo${f?' foul':''}">${V.fan[q]&&!E&&V.st<3?'<em>ファンタジーランド</em>':V.row[q].map((r,i)=>`<div>${r.map(tx).join('')}${range(O.CAP[i]-r.length,()=>'<span class="tx e"></span>').join('')}</div>`).join('')}</div>${f?'<i class="cnt">バースト</i>':''}`}}),
     mid:`<div class="ofb" style="--cw:${cw.toFixed(1)}px">${range(3,line).join('')}</div>`,fix:1,
     low:meRow(me,`<span>あなた</span><span>${num(V.tot[me],'点')}</span>${fan?'<span class="hn">ファンタジーランド</span>':''}${fl?`<span class="hn red">${E||V.st>2?'バースト':'このままだとバースト'}</span>`:''}`),
-    msg:my?left.length?s.c!=null?'どの段に置く？':`残り${left.length}枚。札を選んで、段に置く`:fl?'下の段ほど強くないと、バースト':'これでいい？':V.phase==='put'?'ほかの人を待っています':'',
-    btns:my?(V.fan[me]?btn('auto','おまかせ'):'')+btn('go','決定','pri',left.length>0):'',
+    msg:my?left.length?s.c!=null?'どの段に置く？':`残り${left.length}枚。札を選んで、段に置く`:fl?O.why(rows)+(O.safe(V.row[me],g)?'。置き方を変えれば、バーストしない':'。どう置いてもバースト'):'これでいい？':V.phase==='put'?'ほかの人を待っています':E&&fl?O.why(rows):'',
+    btns:my?(V.fan[me]?btn('auto','おまかせ'):'')+btn('go',fl?'バーストで決定':'決定',fl?'':'pri',left.length>0):'',
     hand:my?hand(left,c=>card(c,{a:'c:'+c,f:'deck',cls:s.c===c?'up':''}),{max:92,fit:5.6}):''}},
   on(V,me,s,a,v){v=+v;const g=V.get[me],un=()=>g.filter(c=>s.pl[c]==null);if(a==='c'){s.c=s.c===v?null:v;return}if(a==='u'){delete s.pl[v];s.c=v;return}
     if(a==='r'){const L=un(),c=s.c!=null?s.c:L[0];if(c==null)return;s.pl[c]=v;const r=un();s.c=r.length?r[0]:null;return}
     if(a==='auto'){O.land(g,V.n).forEach((r,i)=>r.forEach(c=>s.pl[c]=i));s.c=null;return}if(a==='go')return{t:'set',r:range(3,i=>g.filter(c=>s.pl[c]===i))}},
   tip(V,me,s,a){a.r.forEach((r,i)=>r.forEach(c=>s.pl[c]=i));s.c=null;return[a.r.map((r,i)=>r.length?`${RN3[i]}に ${r.map(cn).join(' ')}`:'').filter(Boolean).reverse().join('、'),'go']},
-  sum(V,me){const S=V.sum,n=S.fan[me]?S.was[me]?'ファンタジーランド続行！':'次はファンタジーランド！':S.foul[me]?'バースト':'';return{t:S.d[me]>0?`＋${S.d[me]}点`:S.d[me]<0?`${S.d[me]}点`:'引き分け',sub:n,
-    h:`<div class="ofs">${range(V.n).filter(q=>q!==me).map(q=>{const x=S.D[me][q];return`<p><b>${nm(q)}</b>${S.foul[me]||S.foul[q]?`<span>${S.foul[me]&&S.foul[q]?'2人ともバースト':S.foul[me]?'バースト −6':'相手がバースト ＋6'}</span>`:x.w.map((w,i)=>`<span class="w${w}">${RN3[i]}${w>0?'○':w<0?'×':'−'}</span>`).join('')+(Math.abs(x.k)===6?'<span>3段とも 2倍</span>':'')}<strong>${sg(x.p)}</strong></p>`}).join('')}</div>`+table(V,['','役の点','この回','合計'],range(V.n).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q),S.foul[q]?'バースト':'＋'+sum(S.roy[q]),sg(S.d[q]),sg(V.tot[q])]})))}}};
+  sum(V,me){const S=V.sum,n=S.fan[me]?S.was[me]?'ファンタジーランド続行！':'次はファンタジーランド！':S.foul[me]?'バースト':'';const mi=x=>x>0?'＋'+x:x<0?'−'+-x:'0',R2=x=>[x.ra?`あなたの役 ${mi(x.ra)}`:'',x.rb?`相手の役 ${mi(-x.rb)}`:''].filter(Boolean).map(t=>`<span>${t}</span>`).join('');
+    return{t:S.d[me]?mi(S.d[me])+'点':'引き分け',sub:n,
+    h:`${S.foul[me]?`<p>${O.why(V.row[me])}。<br>${V.n>2?'ほかの全員に':'相手に'}6点${V.n>2?'ずつ':''}払います</p>`:''}<div class="ofs">${range(V.n).filter(q=>q!==me).map(q=>{const x=S.D[me][q];return`<p><b>${nm(q)}</b>${S.foul[me]||S.foul[q]?`<span>${S.foul[me]&&S.foul[q]?'どちらもバースト 0':S.foul[me]?'あなたのバースト −6':'相手のバースト ＋6'}</span>`:x.w.map((w,i)=>`<span class="w${w}">${RN3[i]}${w>0?'○':w<0?'×':'−'}</span>`).join('')+`<span>${Math.abs(x.k)===6?'3段とも ':''}${mi(x.k)}</span>`}${R2(x)}<strong>${mi(x.p)}</strong></p>`}).join('')}</div>`+table(V,['','役の点','この回','合計'],range(V.n).sort((a,b)=>V.tot[b]-V.tot[a]).map(q=>({me:q===me,c:[nm(q),S.foul[q]?'バースト':mi(sum(S.roy[q])),mi(S.d[q]),mi(V.tot[q])]})))}}};
 
 /* ---- カナスタ ---- */
 const C=FD.can;
