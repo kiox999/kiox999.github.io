@@ -53,6 +53,9 @@ const TN0=tn;SND.shot=()=>{/* 大きい演出の音は、ほかの音の6割に�
   [82.4,164.8,246.9,329.6].forEach(f=>{tn('sawtooth',f,f,.05,.9,.48);tn('square',f*2,f*2,.018,.7,.48)});tn('sine',110,40,.4,.4,.48);
   [[659.3,.48,.13],[830.6,.6,.13],[987.8,.72,.13],[1318.5,.84,1.1]].forEach(([f,t,d])=>{tn('triangle',f,f,.15,d,t);tn('square',f,f,.03,d,t)});tn('sine',2637,2637,.04,1,.84);tn('sine',1975.5,1975.5,.03,1,.84)};
 SND.call=b=>{if(b){pluck(659.3,0,.42);pluck(987.8,.09,.5);pluck(1318.5,.18,.4)}else{tn('sine',440,440,.04,.1,0);tn('sine',587.3,587.3,.04,.2,.08)}};
+/* ファンタジーランド：幕が閉まる → ドン → 文字 → 幕が開く。招待券：すべり込む音と、判子 */
+SND.fland=()=>{se('fan',.55);tn('sine',130,46,.11,.34,.5);tn('triangle',82,55,.05,.16,.5);[196,246.9,293.7,392].forEach((f,i)=>tn('triangle',f,f,.035,.34,.62+i*.09));tn('sine',587.3,587.3,.03,.5,1);se('fan',.6,2.15);[392,493.9,587.3,784].forEach((f,i)=>tn('triangle',f,f,.032,.26,2.2+i*.08))};
+SND.ftick=()=>{se('shove',.7);tn('sine',160,55,.1,.2,.62);tn('triangle',95,60,.045,.12,.62);[293.7,392,493.9].forEach((f,i)=>tn('triangle',f,f,.035,.24,.8+i*.09))};
 /* 演出の音。叫ぶせりふは太鼓、知らせは案内の2音、判子は「ドン」のあとに結果の音。弦の音は使わない */
 SND.say=k=>{const m=k==='doubt'?1.22:k==='kaku'?.86:1;(k==='kaku'?[0,.13,.26]:[0,.13]).forEach((t,i,L)=>{const z=i===L.length-1;tn('sine',230*m,78*m,z?.1:.06,z?.26:.13,t);tn('triangle',500*m,250*m,.03,.06,t)})};
 SND.ann=()=>{tn('sine',659.3,659.3,.05,.32,.05);tn('sine',523.3,523.3,.05,.5,.27)};
@@ -209,7 +212,7 @@ function onPack(p){
     if(x.t==='rev'&&x.x==='GAME ON'){fxT=Math.max(fxT,Date.now()+1950);const e=document.createElement('div'),c=cur;e.className='gon';e.setAttribute('role','status');e.innerHTML=`<i></i><i></i><b></b><strong>${[...'GAME'].map((l,i)=>`<u style="animation-delay:${.18+i*.05}s">${l}</u>`).join('')}<u class="sp"></u>${[...'ON'].map((l,i)=>`<u style="animation-delay:${.45+i*.06}s">${l}</u>`).join('')}</strong><span>${x.s===me?'あなた':esc(env.names[x.s]||'')}が先攻</span>`;setTimeout(()=>{if(cur!==c)return;$('#play').appendChild(e);SND.gon();setTimeout(()=>e.remove(),1900)},60);return}
     if(V.g==='usu'&&x.t==='doubt'&&x.s>=0){fxT=Math.max(fxT,Date.now()+2050);const e=document.createElement('div'),c=cur,n=V.let[x.s],ote=/お手つき/.test(x.x);e.className='usf'+(n>=4?' all':'');e.setAttribute('role','status');e.innerHTML=`<small>${ote?'お手つき！':n>=4?'4文字そろった…':'取りそこねた！'}</small><p>${x.s===me?'あなた':esc(env.names[x.s]||'')}</p><div>${[...'うすのろ'].map((l,i)=>`<b class="${i<n-1?'on':i===n-1?'on new':''}">${l}</b>`).join('')}</div>`;setTimeout(()=>{if(cur!==c)return;$('#play').appendChild(e);SND.usu(n>=4);setTimeout(()=>e.remove(),1750)},250);return}
     if(x.t==='cfx'){const e=document.createElement('div'),c=cur;e.className='cfx';e.setAttribute('role','status');e.innerHTML=FD.cricketFx(x.f,x.x,x.f.k==='shot'?'':x.sub,x.s===me);setTimeout(()=>{if(cur!==c)return;$('#play').appendChild(e);if(x.f.k!=='shot'){SND.cfx();SND.clap()}else{SND.shot();SND.clap()};setTimeout(()=>e.remove(),1750)},60);return}
-    if(x.s>=0&&x.x&&!(V.g==='fuse'&&x.t==='rev'))cur.bub[x.s]={x:x.x,t:Date.now()+1700};else if(x.x&&x.s<0&&!(V.g==='fuse'&&x.t==='cut'))toast(x.x)});
+    if(x.s>=0&&x.x&&!(V.g==='fuse'&&x.t==='rev')&&!(V.g==='ofc'&&x.s===me&&x.t==='say'))cur.bub[x.s]={x:x.x,t:Date.now()+1700};else if(x.x&&x.s<0&&!(V.g==='fuse'&&x.t==='cut'))toast(x.x)});
   if(V.g==='cricket'&&V.phase==='tally'&&V.gain&&cur.ty!==V.k){cur.ty=V.k;SND.tally(V.gain)}else if(V.g==='cricket'&&V.phase==='play')cur.ty=-1;
   /* オールは1人ずつ勝負が続くので、ほかの人のチップや結果の音は鳴らさない（めくる音だけ） */
   const nq=V.g==='ooru'?ne.filter(x=>x.t==='deal'||x.s===me||x.t==='flip'||x.t==='yaku').map(x=>x.s===me||x.t==='deal'?x:{t:'flip'}):ne,sd=[...new Set(nq.map(x=>EVS[x.t]).filter(Boolean))];const pig=V.g==='buta'&&ne.some(x=>x.t==='doubt');if(V.g==='buta')puLoad();if(V.g==='cricket')clLoad();
@@ -221,6 +224,7 @@ function onPack(p){
   if(V.g==='speed'&&cur.cd===1&&V.phase==='play'){cur.cd=2;count('スタート！',1);SND.go()}
   /* 51のストップがかかった周と、ページワンで残り1枚の人がいるあいだは、急ぐ曲にする */
   if(['fifty','page','keiba','kaito'].includes(V.g)&&!V.over){const b=bgOf(V.g),hot=V.g==='kaito'?V.shown&&V.phase!=='end':V.g==='keiba'?!['bet','end'].includes(V.phase):V.g==='fifty'?V.stop>=0:V.phase==='play'&&V.hand.some(h=>(Array.isArray(h)?h.length:h)===1);if(bgW===(hot?b:'speed'))bgm(hot?'speed':b,1);bgLoad('speed')}
+  if(V.g==='ofc'&&cur.mode!=='les')ofcFan(V,me,ne);
   render();let shown=1;if(V.g==='kaito'&&cur.mode!=='les'&&V.phase==='play'&&ne.some(x=>x.t==='deal')){fx(V.thief===me?'怪盗':'刑事','oya','あなたは')}else if(V.g==='fuse'&&cur.mode!=='les'&&V.phase==='play'&&ne.some(x=>x.t==='deal')){fx(V.role[me]===1?'爆弾魔':'市民','oya','あなたは')}else if(sp){const th=FXT.find(([r])=>r.test(sp.x));fx(sp.x,th?th[1]:'',sp.x==='盗まれた！'||sp.x==='もう誰も返せません'||V.g==='gonin'?'':fxWho(sp.s),sp.t==='win'||pig)}else shown=0;
   /* ダウト：めくった結果を、判子で出す。引き取るのがダウトと言った人なら、出した札は本物で、ダウトは失敗 */
   if(V.g==='doubt'){const d=ne.find(x=>x.t==='doubt');if(d)cur.dbt=d.s;const t=ne.find(x=>x.t==='take');if(t&&cur.dbt!=null){const ok=t.s===cur.dbt;cur.dbt=null;fx(ok?'失敗':'成功！','stamp '+(ok?'ng':'ok'),fxWho(t.s)+'が引き取る')}}
@@ -229,12 +233,22 @@ function onPack(p){
   /* シェリフ：3人の役が決まったら、自分の役を大きく出す */
   if(V.g==='sheriff'&&cur.mode!=='les'&&cur.shr!==V.round&&V.role.every(r=>r>=0)){cur.shr=V.round;fx(FD.sheriff.R[V.role[me]],'oya','あなたは')}
   /* 見せ場のひとこと：大きいものは名前つきでまん中に、小さいものは下に帯で出す */
-  if(!shown){const who=x=>x.s===me?'あなた':env.names[x.s]||'',c1=ne.filter(x=>x.s>=0&&typeof x.x==='string'&&CALL1.test(x.x)).pop(),c2=c1?null:ne.filter(x=>x.s>=0&&typeof x.x==='string'&&CALL2.test(x.x)).pop();
+  if(!shown){const who=x=>x.s===me?'あなた':env.names[x.s]||'',c1=ne.filter(x=>!(V.g==='ofc'&&x.s===me&&/^ファンタジー/.test(x.x))&&x.s>=0&&typeof x.x==='string'&&CALL1.test(x.x)).pop(),c2=c1?null:ne.filter(x=>x.s>=0&&typeof x.x==='string'&&CALL2.test(x.x)).pop();
     if(c1)fx(c1.x,'',who(c1),acc);else if(c2){splash(c2.x,0,who(c2),1);SND.call(0)}}
   if(p.act&&!was&&V.n>1&&!V.over&&FD.games[V.g].id!=='speed')SND.turn();
   const w=ne.find(x=>x.t==='win'||x.t==='settle'||x.t==='over');if(w){const d=w.d?w.d[me]:null,good=d!=null?d>0:V.over&&FD.games[V.g].coop?V.cw:V.over&&V.rank?V.rank.some(r=>r.s===me&&r.r===1):w.s===me;setTimeout(()=>good?SND.win():d===0||0||d==null&&w.s<0?0:SND.lose(),250)}
   if(V.over&&!cur.done&&cur.mode!=='les'&&!cur.gd){cur.done=true;if(V.n>1||FD.games[V.g].cash){const r=REC.g[V.g]=REC.g[V.g]||{n:0,w:0};r.n++;if(FD.games[V.g].cash?V.chip[me]>V.o.buy:(FD.games[V.g].coop?V.cw:V.rank.some(x=>x.s===me&&x.r===1)))r.w++;ls('fuda-v1',REC)}if(p.stake)cur.back=payOut();if(cur.mode==='guest'&&room){ls('fuda-live',{mode:'lobby',room:room.save()});setTimeout(okFlag,400)}}
-  if(V.over&&AC)bgLoad('kekka');clearTimeout(cur.sh);const need=(V.phase==='end'||V.over)&&cur.mode!=='les';if(!need)$('#sheet').hidden=true;else if(!$('#sheet').hidden)sheet();else cur.sh=setTimeout(()=>{if(cur&&!cur.hide)sheet()},V.g==='poker'||V.g==='blackjack'||V.g==='oicho'?1500:1300)}
+  if(V.over&&AC)bgLoad('kekka');clearTimeout(cur.sh);const need=(V.phase==='end'||V.over)&&cur.mode!=='les';if(!need)$('#sheet').hidden=true;else if(!$('#sheet').hidden)sheet();else cur.sh=setTimeout(()=>{if(cur&&!cur.hide)sheet()},V.g==='ofc'&&V.sum&&V.sum.fan[me]&&!V.over?3100:V.g==='poker'||V.g==='blackjack'||V.g==='oicho'?1500:1300)}
+
+/* OFC：ファンタジーランドのあいだは、卓がサーカスのテントに変わる。入れたときは招待券、始まるときは幕 */
+function ofcFan(V,me,ne){const P=$('#play'),E=V.phase==='end',inF=E?V.sum.was[me]:V.fan[me],c=cur,add=(cls,h,ms,snd)=>{const e=document.createElement('div');e.className=cls;e.setAttribute('role','status');e.innerHTML=h;P.appendChild(e);snd();setTimeout(()=>e.remove(),ms)};
+  const L=(w,t)=>[...w].map((l,i)=>`<u style="animation-delay:${(t+i*.045).toFixed(3)}s">${l}</u>`).join('');
+  if(E&&ne.some(x=>x.t==='win')&&V.sum.fan[me]){const was=V.sum.was[me],b=V.row[me][FD.ofc.key(V.row[me],was)];fxT=Math.max(fxT,Date.now()+2900);setTimeout(()=>{if(cur===c)add('ftk',`<div><p>招待券</p><section><small>${was?'次の回も':'次の回'}</small><strong>FANTASY<br>LAND</strong><span class="set" style="--cw:min(${b.length>3?8.4:10.5}vw,${b.length>3?40:50}px)">${b.map(x=>FD.card(x,{k:''})).join('')}</span></section><em>${was?'続行':'入場'}</em></div>`,2700,SND.ftick)},250)}
+  if(!inF){if(P.classList.contains('fland')){P.classList.remove('fland');bgm(bgOf('ofc'),1)}c.fls=0;return}
+  if(V.phase==='put'&&ne.some(x=>x.t==='deal')){c.fls=(c.fls||0)+1;const n=c.fls;fxT=Math.max(fxT,Date.now()+3000);
+    setTimeout(()=>{if(cur!==c)return;add('flc',`<i></i><i></i><div><strong>${L('FANTASY',.62)}</strong><strong>${L('LAND',.95)}</strong><span>${n>1?n+'回つづけて！':'13枚まるごと！'}</span></div><aside>${FD.range(34,i=>`<s style="left:${(i*37+11)%100}%;--d:${(2.05+(i*7%10)*.05).toFixed(2)}s;--x:${(i*53%120)-60}px;--c:${['#ffd34d','#fff6dd','#f0603a','#3fb7a6'][i%4]}"></s>`).join('')}</aside>`,4300,SND.fland)},60);
+    setTimeout(()=>{if(cur===c){P.classList.add('fland');bgm('yoru',1)}},620)}
+  /* 再開や途中からのときは、幕なしで切りかえる */else if(!P.classList.contains('fland')&&!c.fls){c.fls=1;P.classList.add('fland');bgm('yoru',1)}}
 
 /* 札の移動を見せながら描きなおす */
 function patch(root,h){

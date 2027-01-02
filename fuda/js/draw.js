@@ -32,7 +32,7 @@ FD.btn=btn;
 /* 手札：幅に合わせて段と重なりを決める */
 function hand(cs,f,o={}){
   if(!cs.length)return'<div class="hand"></div>';
-  const W=env.TW-20,rt=env.hana?1.6:1.42,big=Math.min((o.max||92)*env.big,env.H*(o.hp||.15)/rt*1.35),cw=Math.max(44,Math.min(big,W/Math.min(o.fit||6.4,Math.max(5.5,cs.length)))),mn=Math.min(cw,o.min||34);
+  const W=(o.W||env.TW)-20,rt=env.hana?1.6:1.42,big=Math.min((o.max||92)*env.big,env.H*(o.hp||.15)/rt*1.35),cw=Math.max(o.lo||44,Math.min(big,W/Math.min(o.fit||6.4,Math.max(5.5,cs.length)))),mn=Math.min(cw,o.min||34);
   let r=1;while(r<6&&cs.length>1&&(W-cw)/(Math.ceil(cs.length/r)-1)<mn)r++;
   const per=Math.ceil(cs.length/r),st=Math.min(cw+6,per>1?(W-cw)/(per-1):cw);let h='';
   for(let i=0;i<r;i++)h+=`<div class="hr">${cs.slice(i*per,i*per+per).map((c,j)=>f(c,i*per+j)).join('')}</div>`;

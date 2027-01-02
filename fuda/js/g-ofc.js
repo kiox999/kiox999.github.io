@@ -48,6 +48,8 @@ function land(cs,n){let b=-1e9,bw=null;const five=FD.combos(cs,5).map(h=>[val(h)
   for(const[v2,h2]of L){const rest=cs.filter(c=>!h2.includes(c));for(const m of FD.combos(rest,5)){const v1=val(m);if(v1>v2)continue;const t=rest.filter(c=>!m.includes(c)),v0=val(t);if(v0>v1)continue;const s=worth([v0,v1,v2],n,true);if(s>b){b=s;bw=[t,m,h2]}}}
   return bw||finish([[],[],[]],cs,n,true,true)}
 FD.ofc.land=land;
+/* ファンタジーランドに入れた（続けられた）段 */
+FD.ofc.key=(b,was)=>{const v=b.map(val);return!was?0:cat(v[2])>=7?2:cat(v[1])>=6?1:0};
 /* どこで強さの順が崩れたか */
 FD.ofc.why=b=>{const v=b.map(val),R=['上','中','下'],i=v[1]>v[2]?1:v[0]>v[1]?0:-1;if(i<0)return'';const x=FD.pkName(v[i]),y=FD.pkName(v[i+1]);return x===y?`${R[i]}も${R[i+1]}も${x}で、${R[i]}のほうが強い`:`${R[i]}の${x}が、${R[i+1]}の${y}より強い`};
 /* 手にある札の置き方で、バーストしないものがあるか */
@@ -68,7 +70,7 @@ FD.reg({
   open(S){S.st++;S.last=[];range(S.n).forEach(q=>{if(S.set[q]&&(!S.fan[q]||S.st===3)){S.set[q].forEach((c,i)=>{S.row[q][i].push(...c);S.last.push(...c)});S.get[q]=[]}});S.phase='show';ev(S,'flip')},
   step(S){if(S.phase!=='show')return;if(S.st<3){this.give(S,4);S.phase='put';ev(S,'draw');return}this.end(S)},
   end(S){const n=S.n,d=Array(n).fill(0),D=range(n,()=>Array(n).fill(null));for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const x=duel(S.row[a],S.row[b]);d[a]+=x.p;d[b]-=x.p;D[a][b]=x;D[b][a]={p:-x.p||0,k:-x.k||0,w:x.w.map(v=>-v||0),ra:x.rb,rb:x.ra}}
-    d.forEach((x,q)=>S.tot[q]+=x);const f=S.row.map(foul),was=S.fan.slice();S.fan=S.row.map((b,q)=>!!S.o.fl&&!f[q]&&(was[q]?stay(b):enter(b)));S.sum={d,D,foul:f,roy:S.row.map((b,q)=>f[q]?[0,0,0]:b.map((r,i)=>roy(i,val(r)))),fan:S.fan.slice(),was};S.phase='end';const m=Math.max(...d);ev(S,'win',d.filter(x=>x===m).length===1?d.indexOf(m):-1);
+    d.forEach((x,q)=>S.tot[q]+=x);const f=S.row.map(foul),was=S.fan.slice();S.fan=S.row.map((b,q)=>!!S.o.fl&&S.round<S.o.len&&!f[q]&&(was[q]?stay(b):enter(b)));S.sum={d,D,foul:f,roy:S.row.map((b,q)=>f[q]?[0,0,0]:b.map((r,i)=>roy(i,val(r)))),fan:S.fan.slice(),was};S.phase='end';const m=Math.max(...d);ev(S,'win',d.filter(x=>x===m).length===1?d.indexOf(m):-1);
     S.fan.forEach((x,q)=>{if(x)ev(S,'say',q,was[q]?'ファンタジーランド続行':'ファンタジーランドへ')});if(S.round>=S.o.len)FD.finish(S,S.tot)},
   next(S){if(S.phase==='end'&&!S.over)this.deal(S)},
   /* 時間切れ：なるべくバーストしない置き方にする */
