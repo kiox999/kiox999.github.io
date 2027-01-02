@@ -41,8 +41,7 @@ G.bridge={n:4,seeds:[53,78,113,130,138,140,146,150],o:{len:1,auto:false},
 /* ================= ナポレオン ================= */
 const J=s=>s*13+10,UR=[3,2,1,0],pic=c=>c!==52&&(rank(c)===1||rank(c)>=10);
 const spn=(c,t)=>c===0?'どの札よりも強いオールマイティ':c===J(t)?'2番目に強い正ジャック':c===J(UR[t])?'3番目に強い裏ジャック':c===52?'ジョーカー':suit(c)===t?`切り札の${FD.RN[rank(c)]}`:'強い札';
-/* よろめきとセイムツーは、はじめての1回ではなしにする */
-G.napoleon={n:5,seeds:[7,16,17,37,53,54,74,75],o:{len:1,yoro:false,same2:false},
+G.napoleon={n:5,seeds:[6,53,193,321,325,537,599,637,644],o:{len:1},
   st(V,me){if(!V.high||V.phase==='end'||V.phase==='bid')return V.phase==='bid'&&V.high?`いまの宣言 ${SU[V.high.su]}で${V.high.n}枚`:'';const N=V.high.s,g=V.got[N].length+(V.adjS>=0&&V.adjS!==N?V.got[V.adjS].length:0);return`${N===me?'':'ナポレオンの'}約束 ${SU[V.high.su]}で絵札${V.high.n}枚　いま ${g}枚`},
   why(V,me,a){const h=V.hand[me];
     if(a.t==='bid'){const n=h.filter(c=>c!==52&&suit(c)===a.su).length,s=[0,J(a.su),J(UR[a.su])].filter(c=>h.includes(c));return`${SU[a.su]}が${n}枚${s.length?`あり、特別に強い${s.map(cn).join('と')}も持っています`:'あります'}。${SU[a.su]}を切り札にすれば、絵札（A・K・Q・J・10）を${a.n}枚取れそうです。`}
@@ -51,9 +50,11 @@ G.napoleon={n:5,seeds:[7,16,17,37,53,54,74,75],o:{len:1,yoro:false,same2:false},
     if(a.t==='bury'){const r=h.filter(c=>!a.c.includes(c)),v=range(4).filter(s=>s!==t&&h.some(c=>c!==52&&suit(c)===s)&&!r.some(c=>c!==52&&suit(c)===s));return`場の3枚をもらったので、かわりに3枚捨てます。強い札と切り札は残します。${v.length?`${v.map(s=>SU[s]).join('と')}がなくなるので、${v.length>1?'その':'そこで'}${v.length>1?'マークが出たときは':'は'}切り札を使えます。`:''}${a.c.some(pic)?'':'捨てた絵札は相手のものになるので、絵札は入れません。'}`}
     const first=V.tn===0,pw=c=>c===52?0:first?hi(c):c===0?40:c===J(t)?39:c===J(UR[t])?38:suit(c)===t?20+hi(c):hi(c),N=V.high.s,mate=q=>q===me?1:me===N?q===V.adjS?1:V.adjS<0?0:-1:V.imAdj?q===N?1:-1:q===N||q===V.adjS?-1:V.adjS>=0?1:0,np=V.trick.filter(x=>pic(x.c)).length;
     if(!first&&pw(a.c)>=38&&!(V.trick.length&&FD.napWin(V.trick.concat({s:me,c:a.c}),t,first,V.o)!==me))return`${cn(a.c)}は${spn(a.c,t)}です。${V.trick.length?np?`場の絵札${np}枚を、これで取ります。`:'これなら勝てます。':'ほかの人の絵札を集めにいきます。'}`;
+    const T5=V.trick.concat({s:me,c:a.c}),s2=!first&&V.o.same2&&T5.length===5&&rank(a.c)===2&&FD.napWaza(T5,t,first,V.o)==='セイムツー！';if(s2)return`5枚とも${SU[suit(a.c)]}になります。全部同じマークのときは、2がいちばん強くなります（セイムツー）。`;
+    if(!first&&V.o.yoro&&a.c===24&&V.trick.some(x=>x.c===0)&&FD.napWin(T5,t,first,V.o)===me)return'♠Aが出ています。♥Qだけは、♠Aに勝てます（よろめき）。';
     if(a.c===52)return V.trick.length?'ジョーカーはふだんいちばん弱い札です。使いどころがないので、ここで手放します。':'ジョーカーから始めると、ほかの全員に切り札を出させられます。';
-    return(first?'1回目だけは、切り札も特別な札も効きません。':'')+trick({c:a.c,lead:V.trick.length?V.trick[0].c===52?t:suit(V.trick[0].c):null,h,L:FD.napLegal(V,me),T:V.trick,cls:c=>c===52?9:suit(c),pw,win:T=>FD.napWin(T,t,first,V.o),tr:first?null:t,mate,un:unseen(V,range(53)),q:me,n:5,pt:c=>pic(c)?1:0})},
-  see(V,me){if(V.phase==='trick'){const n=V.trick.filter(x=>pic(x.c)).length;return took(V,n?`絵札は${n}枚入っていました。`:'絵札は入っていません。')}if(V.phase==='bid')return V.high?`いまは、${nm(V.high.s)}の「${SU[V.high.su]}で${V.high.n}枚」がいちばん上です。`:'';if(V.phase==='call'||V.phase==='bury')return`${nm(V.high.s)}がナポレオンです。味方にする札を決めて、いらない札を捨てます。`;return''}};
+    return(first?'1回目だけは、切り札も特別な札も効きません。':'')+trick({c:a.c,lead:V.trick.length?V.trick[0].c===52?t:suit(V.trick[0].c):null,h,L:FD.napLegal(V,me),T:V.trick,cls:c=>c===52?9:suit(c),pw,win:T=>FD.napWin(T,t,first,V.o),tr:first?null:t,mate,un:unseen(V,range(53)),q:me,n:5,pt:c=>pic(c)?1:0}).replace('必ず取れます',V.o.same2&&a.c!==52&&!first&&unseen(V,range(53)).includes(suit(a.c)*13+1)?'まず取れます':'必ず取れます')},
+  see(V,me){if(V.phase==='trick'){const w2=V.wz==='セイムツー！'?'5枚とも同じマークだったので、2がいちばん強くなりました（セイムツー）。':V.wz==='よろめき！'?'♥Qは、♠Aと同じ回に出ると勝ちます（よろめき）。':'';if(w2)return w2+`${V.win===me?'あなた':nm(V.win)}が5枚とも取ります。`;const n=V.trick.filter(x=>pic(x.c)).length;return took(V,n?`絵札は${n}枚入っていました。`:'絵札は入っていません。')}if(V.phase==='bid')return V.high?`いまは、${nm(V.high.s)}の「${SU[V.high.su]}で${V.high.n}枚」がいちばん上です。`:'';if(V.phase==='call'||V.phase==='bury')return`${nm(V.high.s)}がナポレオンです。味方にする札を決めて、いらない札を捨てます。`;return''}};
 
 /* ================= スカート ================= */
 const SK=FD.skat,sk=h=>range(4).map(g=>({g,n:h.filter(c=>SK.scl(c,g)===4).length,v:SK.val(g,h,false,false)})).sort((a,c)=>c.n-a.n||c.v-a.v)[0];

@@ -437,7 +437,7 @@ img[data-i="t53"]{filter:grayscale(1)}.crm .n9 small.b1{background:#12633c;color
 body[data-v=play] #stf{top:7px;left:46px;translate:none;justify-items:start;max-width:calc(100vw - 54px)}body[data-v=play] #stf p{font-size:15px;padding:5px 14px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}body[data-v=play] #stf p:not(:last-child){display:none}
 #dlg .df b{min-width:6.4em}#dlg .df+.df{margin-top:-8px}
 #dlg .df em{white-space:nowrap}@media(max-width:380px){#dlg .df b{min-width:0;margin-right:8px;font-size:14px}#dlg .df em{font-size:14px}}
-.splash.wz.cl{bottom:auto;top:30%;font-size:min(40px,9vw)!important}
+.splash.wz.cl{bottom:auto;top:22%;font-size:min(40px,9vw)!important}
 /* 演出の文字は、太くて勢いのある書体で。名前の小さい字は今までどおり */
 @font-face{font-family:Dela;src:url(fonts/dela.woff2) format("woff2");font-display:swap}
 .splash,.cdn{font-family:Dela,"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:400;letter-spacing:.02em}
