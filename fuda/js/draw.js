@@ -114,12 +114,13 @@ UI.daifugo={cw:86,draw(V,me,s){s.c=s.c||[];const h=V.hand[me],X=V.phase==='xchg'
     if(a==='bn'){v=+v;const i=s.r.indexOf(v),n=V.q[0].n;if(i>=0)s.r.splice(i,1);else if(n===1)s.r=[v];else if(s.r.length<n)s.r.push(v);return}if(a==='bomb')return{t:'bomb',r:s.r};if(a==='toss')return{t:'toss',c:s.c};if(a==='pass')return{t:'pass'};if(a==='play')return{t:'play',c:s.c};if(a==='give')return{t:'give',c:s.c}},
   sum(V,me){const x=rankSum(V,me,'身分',q=>V.title[q]);x.t=V.title[me];return x}};
 
-UI.shichi={cw:64,draw(V,me,s){const my=V.phase==='play'&&V.turn===me,h=V.hand[me],W=env.TW-16,cw=Math.min((W-24)/13,(env.H*.78-(env.W>1000?305:235))/5.9),pic=cw>=46;const any=h.some(c=>FD.shOk(V,c));
+const narW=FD.narW=()=>Math.min((env.H-86)/7.2,env.W*.555/13-2);
+UI.shichi={cw:64,draw(V,me,s){const my=V.phase==='play'&&V.turn===me,h=V.hand[me],W=env.TW-16,/* 横向きのスマホは、左に相手と手札、右に盤 */sd=env.H<480&&env.W>600&&!document.body.classList.contains('lesbig'),cw=Math.min((W-24)/13,(env.H*.78-(env.W>1000?305:235))/5.9),pic=!sd&&cw>=46;const any=h.some(c=>FD.shOk(V,c));
   const cell=c=>V.board[c]?pic?card(c,{cls:V.hot===c?'hot':'',f:'last'}):`<span class="tc u${suit(c)}${V.hot===c?' hot':''}" data-k="t${c}" data-f="last"><b>${FD.RN[rank(c)]}</b><i>${FD.SU[suit(c)]}</i></span>`:`<span class="tc no${s.c===c?' tgt':''}"><b>${FD.RN[rank(c)]}</b></span>`;
   return{top:`${V.round}／${V.o.len}回`,seats:seats(V,q=>({on:V.turn===q&&V.phase==='play',dim:!ruleS(V,q),t:V.fin.includes(q)?`${V.fin.indexOf(q)+1}位あがり`:V.low.includes(q)?'脱落':`${num(ruleS(V,q),'枚')}・パス${V.ps[q]}`})),
-    mid:`<div class="narabe${pic?' pic':''}" style="--cw:${Math.min(pic||env.W>1000?cw:(W-24)/13,92*env.big).toFixed(1)}px">${range(4,s=>range(13,r=>cell(s*13+r)).join('')).join('')}</div>`,fix:1,low:`<div class="me-row" data-z="s${me}"><span>あなた</span><span>${num(h.length,'枚')}</span></div>`,
+    mid:`<div class="narabe${pic?' pic':''}${sd?' sd':''}" style="--cw:${Math.min(sd?narW():pic||env.W>1000?cw:(W-24)/13,92*env.big).toFixed(1)}px">${range(4,s=>range(13,r=>cell(s*13+r)).join('')).join('')}</div>`,fix:1,low:`<div class="me-row" data-z="s${me}"><span>あなた</span><span>${num(h.length,'枚')}</span></div>`,
     msg:my?s.sure?'パスを使いきっています。脱落していい？':s.c!=null?`${FD.cname(s.c)}を置く`:any?'光っている札が置ける':V.ps[me]>=V.o.ps?'置ける札も、パスも残っていない':'置ける札がない':V.phase==='play'?h.length?who(V,V.turn):'観戦中':'',btns:my?btn('pass',V.ps[me]>=V.o.ps?s.sure?'脱落する':'あきらめる':`パス<small>のこり${V.o.ps-V.ps[me]}回</small>`,any?'':'pri')+(any?btn('go','置く','pri',s.c==null):''):'',
-    hand:hand(h,c=>card(c,{a:my?(FD.shOk(V,c)?'c:':'no:')+c:'',cls:my?FD.shOk(V,c)?s.c===c?'up':'can':'fade':''}))}},
+    hand:hand(h,c=>card(c,{a:my?(FD.shOk(V,c)?'c:':'no:')+c:'',cls:my?FD.shOk(V,c)?s.c===c?'up':'can':'fade':''}),sd?{max:env.W<740?46:58,lo:36,min:22,W:env.W*.42}:{})}},
   why(V,me,s,c){const k=suit(c),r=rank(c),d=r<7?1:-1;for(let i=r+d;i!==7;i+=d)if(!V.board[k*13+i-1])return`先に${FD.SU[k]}${FD.RN[i]}が出ていないと置けません`;return''},
   on(V,me,s,a,v){if(a==='c'){if(env.quick||s.c===+v)return{t:'play',c:+v};s.c=+v;s.sure=0;return}if(a==='go')return{t:'play',c:s.c};if(a==='pass'){if(V.ps[me]>=V.o.ps&&V.hand[me].some(c=>FD.shOk(V,c))&&!s.sure){s.sure=1;return}return{t:'pass'}}},
   sum(V,me){return rankSum(V,me,'順位',(q,i)=>V.low.includes(q)?'脱落':(i+1)+'位')}};
