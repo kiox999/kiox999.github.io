@@ -27,7 +27,7 @@ function units() {
   const drugs = js(R.k + '/kusuri/data/drugs.json').drugs, sr = win(R.s + '/data/ref.js').BOARD_REF, kr = win(R.k + '/kokushi/data/ref.js').BOARD_REF;
   const norm = s => s.replace(/[（(].*$/, '').trim(), D = new Map();
   const put = (n, k, v) => { if (!D.has(n)) D.set(n, {}); D.get(n)[k] = v; };
-  for (const x of drugs) put(D.has(norm(x.n)) && D.get(norm(x.n)).ku ? x.n : norm(x.n), 'ku', x);
+  for (const x of [...drugs].sort((p, q) => (norm(p.n) !== p.n) - (norm(q.n) !== q.n))) put(D.has(norm(x.n)) && D.get(norm(x.n)).ku ? x.n : norm(x.n), 'ku', x);
   for (const x of sr.drugs) put(norm(x.n), 'se', x);
   for (const x of kr.drugs) put(norm(x.n), 'ko', x);
   for (const [n, o] of D) {
