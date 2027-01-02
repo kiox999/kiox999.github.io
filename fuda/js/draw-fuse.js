@@ -20,7 +20,7 @@ UI.fuse={cw:78,
     else if(ph==='voted'){mid=`${rope(V)}<ul class="fzw">${range(V.n).filter(q=>V.alive[q]).map(q=>`<li><b>${nm(q)}</b><span>→</span><em>${V.vt&&V.vt[q]>=0?nm(V.vt[q]):'見送り'}</em></li>`).join('')}</ul>`;msg=V.out>=0?nm(V.out)+'を追放':'追放なし'}
     else{const w=ph==='trick'?V.win:-1;mid=`${rope(V)}<div class="fzg" style="--cx:${cw.toFixed(1)}px"><div class="fzs">${tp!=null?card(tp,{a:stk?'c:-1':'',cls:(stk?'glow ':'')+(s.c===-1?'up':'')}):'<span class="c slot"></span>'}<small>山札 ${V.sk}</small></div><div class="fzq">${T.map(x=>`<div>${card(x.c,{f:x.st?'deck':'s'+x.s,cls:(x.s===w?'hot ':'')+(x.off?'of':'')})}<small>${nm(x.s)}</small></div>`).join('')}</div></div>`;
       if(ph==='pass'){msg=act.pass?`左どなりの${nm(F.left(V,me))}にわたす1枚を選ぶ`:V.pw.includes(me)?'みんなが選ぶのを待っています':'みんなが1枚ずつわたしています';btns=act.pass?btn('give','わたす','pri',s.c==null):''}
-      else if(my){msg=l<0?'好きな札から始める':off?own?`${FD.SU[l]}を持っているのに、出さない`:'導火線を1枚めくる':own?`${FD.SU[l]}を出せば安全`:stk?'山札の札が使える':`${FD.SU[l]}がない。1枚捨てて、導火線をめくる`;btns=btn('go',off?'出して、めくる':s.c===-1?'山札から出す':'出す',off?'dark':'pri',s.c==null)}
+      else if(my){msg=l<0?'好きな札から始める':off?own?`${FD.SU[l]}を持っているのに、出さない`:'導火線を1枚めくる':own?`${FD.SU[l]}を出せば安全`:stk?'山札の札が使える':`${FD.SU[l]}がない。1枚捨てて、導火線をめくる`;btns=btn('go',off?'出して、めくる':s.c===-1?'山札から出す':'出す','pri',s.c==null)}
       else msg=ph==='trick'?`${nm(w)}が${T.length}枚取りました`:V.rc&&V.rc[me]!=null?`${cn(V.rc[me])}が届きました。${who(V,V.turn)}`:who(V,V.turn)}
     if(E){msg=S0[V.sum.win];btns=''}
     const sus=q=>al&&q!==me&&V.alive[q]&&['play','trick'].includes(ph)&&V.pt[me]!==V.tn;
@@ -29,7 +29,7 @@ UI.fuse={cw:78,
       seats:seats(V,q=>({on:!E&&V.alive[q]&&(['play','peek'].includes(ph)?V.turn===q:ph==='vote'&&V.vt[q]===null||ph==='pass'&&V.ps&&V.ps[q]===null&&V.pw.includes(q)||ph==='defuse'&&V.pw.includes(q)&&V.df[q]===null),dim:!V.alive[q],
         t:V.alive[q]?`${num(F.len(V.hand[q]),'枚')}・取${V.cap[q]}`:`追放・取${V.cap[q]}`,h:`<div class="fzb">${V.role[q]===1&&(evil||!V.alive[q]||E)?`<i class="fzt al">${evil&&!E?'仲間':'爆弾魔'}</i>`:V.role[q]===0&&!V.alive[q]?'<i class="fzt">市民</i>':''}${V.alive[q]?tg(V,q):''}</div>${sus(q)?`<button type="button" class="seatb" data-a="sus:${q}" aria-label="${nm(q)}があやしいと言う"></button>`:''}`})),
       mid,low:`<div class="me-row fzm" data-z="s${me}"><span class="chip ${evil?'red':'done'}">${evil?'爆弾魔':'市民'}</span><span>取った札 ${num(V.cap[me],'枚')}</span><span>${num(V.tot[me],'点')}</span>${al?tg(V,me):''}<span class="hn">${info[0]}</span></div>`,
-      msg,btns,hand:hand(h,c=>{const ok=my&&l>=0&&suit(c)===l;return card(c,{a:my||act.pass?'c:'+c:'',cls:(s.c===c?'up ':'')+(my&&l>=0?ok?'can':'dm':'')})})}},
+      msg,btns,hand:hand(h,c=>{const ok=my&&l>=0&&suit(c)===l;return card(c,{a:my||act.pass?'c:'+c:'',cls:(s.c===c?'up ':'')+(my&&l>=0?ok?'can':(own||stk)&&s.c!==c?'dm':'':'')})})}},
   on(V,me,s,a,v){const l=V.lead;
     if(a==='sus')return{t:'sus',to:+v};if(a==='mix'||a==='keep')return{t:'peek',mix:a==='mix'};if(a==='yes'||a==='no')return{t:'def',yes:a==='yes'};
     if(a==='v'){v=+v;if(v<0)return{t:'vote',to:-1};s.v=v;return}if(a==='vote'&&s.v!=null)return{t:'vote',to:s.v};
